@@ -29,12 +29,12 @@ comes even if one ball misses.** Each TIP is 20 points.
 ## In AUTO: two targets, LEFT and RIGHT
 
 Our Autos take your NECTAR in AUTO at one of **two spots**, the same in every Auto, so you practise two rolls
-(mentor, 28 Nov 2026); the one exception is R-Solo, below. Release from the same place each time: low, on the
+(mentor, 28 Nov 2026). Release from the same place each time: low, on the
 LOADING ZONE's tile, at your release mark (tape marks below). The robot that wants it turns its intake straight at you.
 
 | Target | Where the robot stands | How far | Used by |
 |---|---|---|---|
-| **LEFT** (`NECTAR_LEFT_CATCH`) | On the LEFT end's OFFSET spot, intake turned at you | **about 3 ft out** | L-RightUnderHive (NECTAR 1) |
+| **LEFT** (`NECTAR_LEFT_CATCH`) | On the LEFT end's OFFSET spot, intake turned at you | **about 3 ft out** | L-RightUnderHive (NECTAR 1), R-Solo |
 | **RIGHT** (`NECTAR_RIGHT_CATCH`) | Out at the RIGHT end, beside the HIVE, intake turned at you | **about 6 ft out** | L-RightUnderHive (NECTAR 2) |
 
 **Watch the robot's light:** it flashes our alliance colour when the robot wants the NECTAR, and flashes **faster**
@@ -46,9 +46,8 @@ when it is about to give up and leave.
   light flashing. **Roll the second NECTAR firmly at L's intake**: it has to cover the 6 ft in about 3 s. It is
   TIP 3's spare: with it, TIP 3 still comes if one ball misses.
 
-**R-Solo** (our robot alone at the RIGHT start) asks once, about 19 s in, during its last LEFT volley: it stands
-further out than the LEFT target, beside the HIVE (about 4.5 ft from your mark), not on the OFFSET spot. Same roll,
-a little firmer.
+**R-Solo** (our robot alone at the RIGHT start) asks once, about 19 s in, during its last LEFT volley, at the same
+LEFT target: the same roll as L-RightUnderHive's first.
 
 If you can't roll in time, or a robot is in the way, **keep the NECTAR**: the robot gives up, leaves as planned, and
 the NECTAR is still yours for TELEOP. The usual rules hold: release low, onto a tile inside the LOADING ZONE, never onto
