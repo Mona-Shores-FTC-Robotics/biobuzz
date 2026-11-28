@@ -2,8 +2,8 @@
   "pp": "TeamCode/autos/r-left-under-hive.pp",
   "spec": "RLeftUnderHiveAuto",
   "design": "real robot",
-  "partnerDesign": null,
-  "partnerSpeed": null,
+  "partnerDesign": "real robot",
+  "calibration": "fruitport",
   "seeds": [
     1,
     2,
@@ -49,66 +49,65 @@
     20
   ],
   "alliance": "RED",
-  "calibration": "belding",
   "partners": [
     {
-      "name": "as drawn",
-      "partner": "LLeftUnderHiveAuto",
-      "timing": {
-        "speed": 50
-      }
+      "name": "pair: NECTAR 1 rolled at R on NECTAR_LEFT_CATCH",
+      "partner": "LLeftUnderHiveAuto"
     },
     {
-      "name": "as drawn, L 20 percent slower",
+      "name": "NECTAR 1 never comes (the human keeps it): R fires its own four and leaves at 14.5 s",
+      "partner": "LLeftUnderHiveAuto",
+      "humanAimRolls": "none"
+    },
+    {
+      "name": "NECTAR 1 rolled slowly (16 in/s)",
+      "partner": "LLeftUnderHiveAuto",
+      "humanAimRolls": "40.2,120.8,215|8,98.3|16|facing"
+    },
+    {
+      "name": "R's preloads miss (L crosses and fixes TIP 1)",
+      "partner": "LLeftUnderHiveAuto",
+      "oursFails": "misses preloads"
+    },
+    {
+      "name": "L's preloads miss",
+      "partner": "LLeftUnderHiveAuto",
+      "fails": "misses preloads"
+    },
+    {
+      "name": "R 20% slow",
+      "partner": "LLeftUnderHiveAuto",
+      "ourSpeed": 40
+    },
+    {
+      "name": "L 20% slow",
       "partner": "LLeftUnderHiveAuto",
       "timing": {
         "speed": 40
       }
     },
     {
-      "name": "as drawn, L misses every shot",
+      "name": "L misses every shot",
       "partner": "LLeftUnderHiveAuto",
-      "fails": "misses",
-      "timing": {
-        "speed": 50
-      }
+      "fails": "misses"
     },
     {
-      "name": "partner dead on its left start (never seen)",
-      "partner": "PartnerLBrokenDownAuto"
-    },
-    {
-      "name": "contingency: nothing tips (both preloads miss, L misses every shot)",
+      "name": "contingency: nothing tips (R's preloads miss, L misses every shot)",
       "partner": "LLeftUnderHiveAuto",
-      "timing": {
-        "speed": 50
-      },
       "oursFails": "misses preloads",
       "fails": "misses"
     },
     {
-      "name": "R's preloads miss",
-      "partner": "LLeftUnderHiveAuto",
-      "timing": {
-        "speed": 50
-      },
-      "oursFails": "misses preloads"
-    },
-    {
-      "name": "L's preloads miss",
-      "partner": "LLeftUnderHiveAuto",
-      "timing": {
-        "speed": 50
-      },
-      "fails": "misses preloads"
+      "name": "partner dead on its left start (never seen)",
+      "partner": "PartnerLBrokenDownAuto"
     }
   ],
+  "humanAimRolls": "40.2,120.8,215|8,98.3|24|facing",
   "metadata": {
     "AutoSource": "r-left-under-hive.pp",
-    "SavedBy": "dustinhans",
-    "SavedAt": "2026-11-18T22:15:00+00:00",
-    "SimNote": "Fresh run from master 23 Nov 2026: real robot (turret aiming), as both robots run now"
+    "SavedBy": "R receives NECTAR 1 on NECTAR_LEFT_CATCH (draft #804, promoted 28 Nov 2026)",
+    "SavedAt": "2026-11-28T20:00:00+00:00",
+    "SimNote": "Fruitport calibration (the realistic case). R turns to 215 deg on NECTAR_LEFT_CATCH, fires its WALL FLOWER load at LEFT turret-aimed while the human player rolls NECTAR 1 from the release mark (8, 98.3), holds for it until 14.5 s and fires it at LEFT. Placeholder roll: 24 in/s, released once R faces the zone."
   },
-  "usual": true,
-  "scenario": "best"
+  "usual": true
 }

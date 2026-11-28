@@ -34,7 +34,7 @@ LOADING ZONE's tile, at your release mark (tape marks below). The robot that wan
 
 | Target | Where the robot stands | How far | Used by |
 |---|---|---|---|
-| **LEFT** (`NECTAR_LEFT_CATCH`) | On the LEFT end's OFFSET spot, intake turned at you | **about 3 ft out** | L-RightUnderHive (NECTAR 1), R-Solo |
+| **LEFT** (`NECTAR_LEFT_CATCH`) | On the LEFT end's OFFSET spot, intake turned at you | **about 3 ft out** | L-RightUnderHive (NECTAR 1), R-LeftUnderHive, R-Solo |
 | **RIGHT** (`NECTAR_RIGHT_CATCH`) | Out at the RIGHT end, beside the HIVE, intake turned at you | **about 6 ft out** | L-RightUnderHive (NECTAR 2) |
 
 **Watch the robot's light:** it flashes our alliance colour when the robot wants the NECTAR, and flashes **faster**
@@ -45,6 +45,10 @@ when it is about to give up and leave.
 - **RIGHT, about 19 to 22 s in** (L-RightUnderHive, after TIP 2). L is at the RIGHT end and turns toward you again,
   light flashing. **Roll the second NECTAR firmly at L's intake**: it has to cover the 6 ft in about 3 s. It is
   TIP 3's spare: with it, TIP 3 still comes if one ball misses.
+
+**R-LeftUnderHive** (beside L-LeftUnderHive) asks once, **about 11 to 14 s in**, at the LEFT target: R comes up the
+wall lane with its FLOWER load at about 11.4 s, turns at you and fires while you roll, and gives up at 14.5 s. Same roll
+as L-RightUnderHive's first, a few seconds later. It never asks for the second NECTAR: keep that one for TELEOP.
 
 **R-Solo** (our robot alone at the RIGHT start) asks once, about 19 s in, during its last LEFT volley, at the same
 LEFT target: the same roll as L-RightUnderHive's first.

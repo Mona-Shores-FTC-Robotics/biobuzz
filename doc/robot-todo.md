@@ -520,6 +520,7 @@ missed shot, so the checks below in this order decide it.
 - [ ] **A volley that fires nothing with balls in the lane** (any Auto, any run): count it with the volleys it was
       among. The simulator assumes no feed jams (`BeldingCalibration.feedJamChance` 0): at 10% a volley the pair's
       three-TIP runs fall from 91 to 50 of 120, so the real rate matters. The count goes in a PR.
+- [ ] **R-LeftUnderHive's catch on `NECTAR_LEFT_CATCH`** (R arrives with its WALL FLOWER load at about 11.4 s, turns to 215°, fires it at LEFT aimed, holds to 14.5 s): the same roll as L's NECTAR 1, five runs beside L-LeftUnderHive, filmed. **Good:** in by 14.5 s and fired at LEFT, R away to the SCORING FLOWER before 16 s.
 - [ ] **Then the whole pair, filmed,** a human player for both NECTARs: five runs,
       the match logs pulled (`tools/pull-logs`).
 
