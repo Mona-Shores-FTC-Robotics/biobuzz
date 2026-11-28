@@ -1,0 +1,52 @@
+{
+  "pp": "TeamCode/autos/l-clockwise.pp",
+  "spec": "LClockwiseAuto@50",
+  "folder": "playbook-l-clockwise",
+  "design": "real robot",
+  "calibration": "fruitport",
+  "scenario": "best",
+  "seeds": [
+    1
+  ],
+  "partnerSeeds": [
+    1,
+    2,
+    3
+  ],
+  "alliance": "RED",
+  "partners": [
+    {
+      "name": "RIGHT shoot + park: preloads at RIGHT, last out 2.5 s, hits",
+      "partner": "PartnerRLaunchParkAuto",
+      "lastShotS": 2.5
+    },
+    {
+      "name": "RIGHT shoot + park: misses, leaves at once",
+      "partner": "PartnerRLaunchParkAuto",
+      "lastShotS": 2.5,
+      "fails": "misses"
+    },
+    {
+      "name": "RIGHT shoot + park: misses, sits on its start to about 12 s",
+      "partner": "PartnerRLaunchParkAuto",
+      "fails": "misses",
+      "timing": {
+        "startDelayS": 9
+      }
+    },
+    {
+      "name": "STILL in the corner past the LOADING ZONE",
+      "partner": "PartnerStillAuto"
+    },
+    {
+      "name": "dead on the right start, said 3 s (never seen)",
+      "partner": "PartnerRBrokenDownAuto",
+      "lastShotS": 3
+    }
+  ],
+  "metadata": {
+    "AutoSource": "l-clockwise.pp",
+    "SavedBy": "Auto Playbook: our Auto beside each outside-partner archetype (doc/partner-autos-belding-fruitport.md), best case and the archetype's likeliest failure; results under sim-results playbook-l-clockwise",
+    "SavedAt": "2026-11-28T12:00:00Z"
+  }
+}

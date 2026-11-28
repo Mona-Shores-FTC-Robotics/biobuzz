@@ -1,0 +1,66 @@
+{
+  "pp": "TeamCode/autos/r-solo.pp",
+  "spec": "RSoloAuto",
+  "folder": "playbook-r-solo",
+  "design": "real robot",
+  "calibration": "fruitport",
+  "scenario": "best",
+  "seeds": [
+    1
+  ],
+  "partnerSeeds": [
+    1,
+    2,
+    3
+  ],
+  "alliance": "RED",
+  "partners": [
+    {
+      "name": "LEAVE-PARK early: left start, in the LOADING ZONE corner by about 3 s",
+      "partner": "PartnerLeaveParkAuto"
+    },
+    {
+      "name": "LEAVE-PARK late: left start, sits to 22 s, then parks in the zone corner",
+      "partner": "PartnerLeaveParkAuto",
+      "timing": {
+        "startDelayS": 22
+      }
+    },
+    {
+      "name": "STILL in the corner past the LOADING ZONE",
+      "partner": "PartnerStillAuto"
+    },
+    {
+      "name": "dead on the left start (never seen)",
+      "partner": "PartnerLBrokenDownAuto"
+    },
+    {
+      "name": "LEFT shoot + park: preloads at LEFT, last out 5 s, hits",
+      "partner": "PartnerLLaunchParkAuto",
+      "lastShotS": 5
+    },
+    {
+      "name": "LEFT shoot + park: preloads at LEFT, last out 5 s, misses",
+      "partner": "PartnerLLaunchParkAuto",
+      "lastShotS": 5,
+      "fails": "misses"
+    },
+    {
+      "name": "LEFT two volleys: preloads, a FLOWER, again at LEFT, hits",
+      "partner": "PartnerLTipParkAuto",
+      "lastShotS": 5
+    },
+    {
+      "name": "LEFT two volleys: misses every shot",
+      "partner": "PartnerLTipParkAuto",
+      "lastShotS": 5,
+      "fails": "misses"
+    }
+  ],
+  "metadata": {
+    "AutoSource": "r-solo.pp",
+    "SavedBy": "Auto Playbook: our Auto beside each outside-partner archetype (doc/partner-autos-belding-fruitport.md), best case and the archetype's likeliest failure; results under sim-results playbook-r-solo",
+    "SavedAt": "2026-11-28T12:00:00Z"
+  },
+  "humanAimRolls": "40.2,120.8,215|8,98.3|24|facing"
+}

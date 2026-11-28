@@ -1,0 +1,90 @@
+{
+  "pp": "TeamCode/autos/r-no-cross.pp",
+  "spec": "RNoCrossAuto",
+  "folder": "playbook-r-no-cross",
+  "design": "real robot",
+  "calibration": "fruitport",
+  "scenario": "best",
+  "seeds": [
+    1
+  ],
+  "partnerSeeds": [
+    1,
+    2,
+    3
+  ],
+  "alliance": "RED",
+  "partners": [
+    {
+      "name": "LEAVE-PARK early: left start, in the LOADING ZONE corner by about 3 s",
+      "partner": "PartnerLeaveParkAuto"
+    },
+    {
+      "name": "LEAVE-PARK late: left start, sits to 22 s, then parks in the zone corner",
+      "partner": "PartnerLeaveParkAuto",
+      "timing": {
+        "startDelayS": 22
+      }
+    },
+    {
+      "name": "STILL in the corner past the LOADING ZONE",
+      "partner": "PartnerStillAuto"
+    },
+    {
+      "name": "dead on the left start (never seen)",
+      "partner": "PartnerLBrokenDownAuto"
+    },
+    {
+      "name": "LEFT shoot + park: preloads at LEFT, last out 5 s, hits",
+      "partner": "PartnerLLaunchParkAuto",
+      "lastShotS": 5
+    },
+    {
+      "name": "LEFT shoot + park: preloads at LEFT, last out 5 s, misses",
+      "partner": "PartnerLLaunchParkAuto",
+      "lastShotS": 5,
+      "fails": "misses"
+    },
+    {
+      "name": "LEFT two volleys: preloads, a FLOWER, again at LEFT, hits",
+      "partner": "PartnerLTipParkAuto",
+      "lastShotS": 5
+    },
+    {
+      "name": "LEFT two volleys: misses every shot",
+      "partner": "PartnerLTipParkAuto",
+      "lastShotS": 5,
+      "fails": "misses"
+    },
+    {
+      "name": "LEFT shoot + park misses, we CROSS AND FIX IT",
+      "partner": "PartnerLLaunchParkAuto",
+      "lastShotS": 5,
+      "fails": "misses",
+      "picks": {
+        "if no TIP 2": "CROSS AND FIX IT"
+      }
+    },
+    {
+      "name": "LEFT two volleys misses, we CROSS AND FIX IT",
+      "partner": "PartnerLTipParkAuto",
+      "lastShotS": 5,
+      "fails": "misses",
+      "picks": {
+        "if no TIP 2": "CROSS AND FIX IT"
+      }
+    },
+    {
+      "name": "dead on the left start, we CROSS AND FIX IT (never seen)",
+      "partner": "PartnerLBrokenDownAuto",
+      "picks": {
+        "if no TIP 2": "CROSS AND FIX IT"
+      }
+    }
+  ],
+  "metadata": {
+    "AutoSource": "r-no-cross.pp",
+    "SavedBy": "Auto Playbook: our Auto beside each outside-partner archetype (doc/partner-autos-belding-fruitport.md), best case and the archetype's likeliest failure; results under sim-results playbook-r-no-cross",
+    "SavedAt": "2026-11-28T12:00:00Z"
+  }
+}

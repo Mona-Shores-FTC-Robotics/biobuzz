@@ -1,0 +1,80 @@
+{
+  "pp": "TeamCode/autos/l-no-cross.pp",
+  "spec": "LNoCrossAuto",
+  "folder": "playbook-l-no-cross",
+  "design": "real robot",
+  "calibration": "fruitport",
+  "scenario": "best",
+  "seeds": [
+    1
+  ],
+  "partnerSeeds": [
+    1,
+    2,
+    3
+  ],
+  "alliance": "RED",
+  "partners": [
+    {
+      "name": "RIGHT shoot + park: preloads at RIGHT, last out 2.5 s, hits",
+      "partner": "PartnerRLaunchParkAuto",
+      "lastShotS": 2.5
+    },
+    {
+      "name": "RIGHT shoot + park: misses, leaves at once",
+      "partner": "PartnerRLaunchParkAuto",
+      "lastShotS": 2.5,
+      "fails": "misses"
+    },
+    {
+      "name": "RIGHT shoot + park: misses, sits on its start to about 12 s",
+      "partner": "PartnerRLaunchParkAuto",
+      "fails": "misses",
+      "timing": {
+        "startDelayS": 9
+      }
+    },
+    {
+      "name": "STILL in the corner past the LOADING ZONE",
+      "partner": "PartnerStillAuto"
+    },
+    {
+      "name": "dead on the right start, said 3 s (never seen)",
+      "partner": "PartnerRBrokenDownAuto",
+      "lastShotS": 3
+    },
+    {
+      "name": "RIGHT shoot + park misses, leaves at once, we WAIT FOR PARTNER FIX",
+      "partner": "PartnerRLaunchParkAuto",
+      "lastShotS": 2.5,
+      "fails": "misses",
+      "picks": {
+        "if no TIP 1": "WAIT FOR PARTNER FIX"
+      }
+    },
+    {
+      "name": "RIGHT shoot + park misses, sits to about 12 s, we WAIT FOR PARTNER FIX",
+      "partner": "PartnerRLaunchParkAuto",
+      "fails": "misses",
+      "timing": {
+        "startDelayS": 9
+      },
+      "picks": {
+        "if no TIP 1": "WAIT FOR PARTNER FIX"
+      }
+    },
+    {
+      "name": "dead on the right start, we WAIT FOR PARTNER FIX (never seen)",
+      "partner": "PartnerRBrokenDownAuto",
+      "lastShotS": 3,
+      "picks": {
+        "if no TIP 1": "WAIT FOR PARTNER FIX"
+      }
+    }
+  ],
+  "metadata": {
+    "AutoSource": "l-no-cross.pp",
+    "SavedBy": "Auto Playbook: our Auto beside each outside-partner archetype (doc/partner-autos-belding-fruitport.md), best case and the archetype's likeliest failure; results under sim-results playbook-l-no-cross",
+    "SavedAt": "2026-11-28T12:00:00Z"
+  }
+}
