@@ -15,6 +15,21 @@ R-Solo running build `733501e`, with the fourth-shot cutoff active and the park 
 at about 28.5 s. Earlier claims that nothing after PR #422 had run are superseded;
 this is not a claim that every unchecked item below has passed.
 
+## Next robot session: the top 5 (28 Nov 2026, mentor)
+
+Everything below waits on the robot; these five settle the decisions in flight, in this order. Each
+says what it decides. Take a line off here when its item below is done.
+
+1. **The LEFT offset volley against `LEFT_AUTO_HIVE`** ("Human NECTAR in AUTO" below). Decides whether
+   the shared LEFT NECTAR spot stays where it is, which every NECTAR Auto uses.
+2. **The NECTAR roll reaches the intake, 9 of 10** (same group). Decides whether the human-NECTAR plans
+   are real at all, and gives the simulator its roll speed.
+3. **The colour sensor reads a rolled NECTAR right after a volley** (same group). A misread keeps the
+   gate shut and loses the NECTAR shot.
+4. **`LaunchOneAimed` feeds and counts one ball** (same group). Every NECTAR shot is this card.
+5. **The turret's swing before the NoCross NECTAR draft's last volley** (PR #805). The simulator logged
+   342°. Bench only, and only if the trace in #805 finds the code really turns that far.
+
 ## Heading lock, the driver's R1 (Saturday 28 Nov 2026, either robot, Basic Drive, a stopwatch)
 
 R1 held: the robot turns to the nearest field cardinal and holds it, and the left stick within 20°
@@ -456,6 +471,16 @@ has run on a robot. Simulated at Fruitport rates with FLOWER picks 4 of 4 and no
 every one parked, one contact; the failures are NECTARs not caught (NECTAR 1 82 of 120, NECTAR 2 71 of 108) with a
 missed shot, so the checks below in this order decide it.
 
+- [ ] **The LEFT offset volley against `LEFT_AUTO_HIVE`** (decides the shared LEFT NECTAR spot). HIVE
+      upright with the LEFT CELL set up, 4 POLLEN a volley, phone filming the CELL. **A:** 5 volleys from
+      `LEFT_AUTO_HIVE`, locked forward, as the Autos fire there today (L-NoCross's preloads). **B:** 5 volleys
+      from `NECTAR_LEFT_CATCH` (40.2, 120.8, 215°), turret-aimed about 84° left of forward, as L-RightUnderHive,
+      R-Solo, R-LeftUnderHive and the Clockwise draft fire there; someone rolls a NECTAR into the intake
+      during the last 3, to check a piece coming in does not upset the feed. **Record** balls in of 20 for each,
+      and whether the misses go long, short or wide. **Good:** B within 1 ball of A → the spot stays.
+      **Tune:** B 2 to 3 worse → a session tries a `LaunchSpeedTable` fix for that range and turret angle,
+      and B runs once more. **Stop:** still worse → the shared LEFT spot moves toward the HIVE, and every
+      Auto that uses it is re-simulated (L-RightUnderHive is the hard one: R stands by `LEFT_AUTO_HIVE` then).
 - [ ] **The colour sensor reads a rolled NECTAR at the entrance, during and after a volley.** Basic Drive,
       alliance set, intake on: roll our NECTAR in from 30 in, ten times with the lane empty and the launcher
       idle, ten with the launcher at speed just after a volley (the wheels still spinning down, the feeder
