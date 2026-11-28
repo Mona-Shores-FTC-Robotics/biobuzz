@@ -470,12 +470,13 @@ There is no INIT row to set (the old `FLOWER load` row is gone: R always takes T
 has run on a robot. Simulated at Fruitport rates with FLOWER picks 4 of 4 and no feed jams: 91 of 120 three-TIP runs,
 every one parked, one contact; the failures are NECTARs not caught (NECTAR 1 82 of 120, NECTAR 2 71 of 108) with a
 missed shot, so the checks below in this order decide it.
+**Clockwise takes NECTAR too** (draft #797, promoted 28 Nov 2026): R-Clockwise at `NECTAR_LEFT_CATCH` (receive until 16.2 s), L-Clockwise at `NECTAR_RIGHT_CATCH` (until 24 s); the checks below cover both, and the pair's first run together waits on them.
 
 - [ ] **The LEFT offset volley against `LEFT_AUTO_HIVE`** (decides the shared LEFT NECTAR spot). HIVE
       upright with the LEFT CELL set up, 4 POLLEN a volley, phone filming the CELL. **A:** 5 volleys from
       `LEFT_AUTO_HIVE`, locked forward, as the Autos fire there today (L-NoCross's preloads). **B:** 5 volleys
       from `NECTAR_LEFT_CATCH` (40.2, 120.8, 215°), turret-aimed about 84° left of forward, as L-RightUnderHive,
-      R-Solo, R-LeftUnderHive and the Clockwise draft fire there; someone rolls a NECTAR into the intake
+      R-Solo, R-LeftUnderHive and R-Clockwise fire there; someone rolls a NECTAR into the intake
       during the last 3, to check a piece coming in does not upset the feed. **Record** balls in of 20 for each,
       and whether the misses go long, short or wide. **Good:** B within 1 ball of A → the spot stays.
       **Tune:** B 2 to 3 worse → a session tries a `LaunchSpeedTable` fix for that range and turret angle,

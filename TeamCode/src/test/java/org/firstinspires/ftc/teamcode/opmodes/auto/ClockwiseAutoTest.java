@@ -15,6 +15,8 @@ import org.firstinspires.ftc.teamcode.autokit.AutoKit;
 import org.firstinspires.ftc.teamcode.autokit.AutoOption;
 import org.firstinspires.ftc.teamcode.autokit.AutoRegistry;
 import org.firstinspires.ftc.teamcode.localization.AutoLaunchSpots;
+import org.firstinspires.ftc.teamcode.localization.TeamSpot;
+import org.firstinspires.ftc.teamcode.localization.generated.TeamSpots;
 import org.firstinspires.ftc.teamcode.opmodes.auto.generated.LClockwiseAuto;
 import org.firstinspires.ftc.teamcode.opmodes.auto.generated.RClockwiseAuto;
 import org.junit.Before;
@@ -26,7 +28,7 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * The Clockwise pair's stops, as the generated Autos run them: which row each takes and what it
+ * The Clockwise pair's stops (each robot with one human NECTAR since 28 Nov 2026), as the generated Autos run them: which row each takes and what it
  * does then. Control flow only: every drive takes half a second and every command three, so the
  * times here are not the field's (the simulator has those, {@code TeamCode/autos/clockwise.md}).
  */
@@ -36,6 +38,8 @@ public class ClockwiseAutoTest {
     private double firstTip = 5;
     private double secondTip = 12;
     private boolean feeding;
+    /** When the human player's NECTAR is in the lane (NectarIn); never unless a test rolls it. */
+    private double nectarAt = Double.POSITIVE_INFINITY;
     /** Where the robot stood, along the field's y, when its first LaunchAll began. */
     private double launchedFromY = Double.NaN;
     /** Where each LaunchAll began, in order. */
@@ -58,7 +62,7 @@ public class ClockwiseAutoTest {
                     began[0] = now;
                     actions.add(name);
                     startedAt.putIfAbsent(name, now);
-                    feeding = name.equals("LaunchAll");
+                    feeding = name.equals("LaunchAll") || name.equals("LaunchAllAimed");
                     if (feeding && Double.isNaN(launchedFromY)) launchedFromY = drive.pose.y();
                     if (feeding) launchedFrom.add(drive.pose);
                 })
@@ -73,6 +77,11 @@ public class ClockwiseAutoTest {
                 .command("PickFlower", 3, () -> lasting("PickFlower", 3))
                 .command("GardenGather", 3, () -> lasting("GardenGather", 3))
                 .parkedVolley("LaunchAllAimed", 3, 3, () -> lasting("LaunchAllAimed", 3))
+                .command("LaunchOneAimed", 1, () -> lasting("LaunchOneAimed", 1))
+                .command("CallNectar", 0, () -> lasting("CallNectar", 0))
+                // The intake running for the rolled NECTAR: never ends by itself, a wait ends it.
+                .command("CatchNectar", 2, () -> lasting("CatchNectar", Double.POSITIVE_INFINITY))
+                .trigger("NectarIn", () -> now >= nectarAt)
                 .trigger("LeftCellUp", () -> now >= firstTip && now < secondTip)
                 .trigger("RightCellUp", () -> now >= secondTip + 0.7)
                 .trigger("Always", () -> true);
@@ -115,22 +124,50 @@ public class ClockwiseAutoTest {
     }
 
     private static final String CROSS = "path BACKWARD under the HIVE from the scoring FLOWER to RIGHT_AUTO_FIX_TIP";
+    private static final String LOOK = "path turn to LEFT_CLOCKWISE_HOLD";
 
     // ---- R-Clockwise -------------------------------------------------------------------------
 
     /**
-     * The normal plan with time to spare (Endgame TIPS FIRST, so Priority's THREE_TIP leg): three volleys, the WALL FLOWER then the SCORING
-     * FLOWER, from which R backs straight under the HIVE without looking, fires at RIGHT and parks on RIGHT_PARK.
+     * The normal plan with time to spare (Endgame TIPS FIRST, so Priority's THREE_TIP leg): the preloads at RIGHT, the
+     * WALL FLOWER load at LEFT turret-aimed from NECTAR_LEFT_CATCH, the SCORING FLOWER, from which R backs straight under
+     * the HIVE without looking, fires at RIGHT and parks on RIGHT_PARK once L is up the outside lane (26.0 s).
      */
     @Test public void rightShootsThreeVolleysAndParksRightWhenThereIsTime() {
         choices.put(AutoOption.ENDGAME, AutoOption.TIPS_FIRST_INDEX);
         run(RClockwiseAuto.build(kit(), false));
-        assertEquals(3, count("LaunchAll"));
+        assertEquals("the preloads and the RIGHT volley", 2, count("LaunchAll"));
+        assertEquals("the WALL FLOWER load at LEFT", 1, count("LaunchAllAimed"));
         assertEquals(2, count("PickFlower"));
         assertEquals(0, count("GardenGather"));
+        assertEquals("it called the NECTAR", 1, count("CallNectar"));
+        assertEquals("no NECTAR came", 0, count("LaunchOneAimed"));
         assertTrue("it crossed under the HIVE: " + trace, trace.contains(CROSS));
-        assertFalse("THREE_TIP does not look: " + trace, trace.contains("path turn to LEFT_AUTO_HIVE"));
+        assertFalse("THREE_TIP does not look: " + trace, trace.contains(LOOK));
+        assertTrue("not before L is up the lane: " + drive.parkAt, drive.parkAt >= 26.0);
         parked(98.7);
+    }
+
+    /** The human player's NECTAR comes in while LEFT is still up: R fires it at LEFT before the SCORING FLOWER. */
+    @Test public void rightFiresTheNectarAtLeftWhenItComesIn() {
+        choices.put(AutoOption.ENDGAME, AutoOption.TIPS_FIRST_INDEX);
+        firstTip = 5;
+        secondTip = 20;
+        nectarAt = 14;
+        run(RClockwiseAuto.build(kit(), false));
+        assertEquals(1, count("LaunchOneAimed"));
+        assertTrue("after the aimed volley: " + startedAt, startedAt.get("LaunchOneAimed") > startedAt.get("LaunchAllAimed"));
+        assertEquals(2, count("PickFlower"));
+        parked(98.7);
+    }
+
+    /** The NECTAR never comes: the hold ends at 16.2 s and R goes on to the SCORING FLOWER with nothing lost. */
+    @Test public void rightGivesUpOnTheNectarAt16() {
+        choices.put(AutoOption.ENDGAME, AutoOption.TIPS_FIRST_INDEX);
+        run(RClockwiseAuto.build(kit(), false));
+        assertEquals(0, count("LaunchOneAimed"));
+        assertTrue(trace.toString(), trace.contains("path to SCORING_FLOWER_STAGING"));
+        assertTrue("the SCORING FLOWER after the hold: " + actions, actions.lastIndexOf("PickFlower") > actions.indexOf("CatchNectar"));
     }
 
     /**
@@ -142,7 +179,8 @@ public class ClockwiseAutoTest {
         secondTip = Double.POSITIVE_INFINITY;
         run(RClockwiseAuto.build(kit(), false));
         assertTrue(trace.toString(), trace.contains(CROSS));
-        assertEquals("the preloads and the first load", 2, count("LaunchAll"));
+        assertEquals("the preloads", 1, count("LaunchAll"));
+        assertEquals("the first load", 1, count("LaunchAllAimed"));
         assertTrue("not before 25.5 s: " + drive.parkAt, drive.parkAt >= 25.5);
         parked(98.7);
     }
@@ -152,85 +190,85 @@ public class ClockwiseAutoTest {
         run(RClockwiseAuto.build(kit(), false));
         assertEquals(1, count("GardenGather"));
         assertEquals("only the SCORING FLOWER", 1, count("PickFlower"));
-        assertTrue(trace.toString(), trace.contains("path outside lane BACKWARD from the GARDEN to LEFT_AUTO_HIVE"));
+        assertTrue(trace.toString(), trace.contains("path outside lane BACKWARD from the GARDEN to NECTAR_LEFT_CATCH"));
         assertFalse(trace.toString(), trace.contains("path to WALL_FLOWER_STAGING"));
         parked(98.7);
     }
 
-    /** R2 "no": LEFT is not up by T2, so R parks with its load. */
-    @Test public void rightParksAtT2WhenLeftNeverComesUp() {
+    /** R2 "no": LEFT is not up by 15.5 s, so R moves to its hold, keeps its load (LEFT never comes up) and parks after L has passed. */
+    @Test public void rightParksWithItsLoadWhenLeftNeverComesUp() {
         firstTip = secondTip = Double.POSITIVE_INFINITY;
         run(RClockwiseAuto.build(kit(), false));
         assertEquals("the preloads only", 1, count("LaunchAll"));
+        assertEquals(0, count("LaunchAllAimed"));
         assertEquals(1, count("PickFlower"));
-        assertTrue("not before T2: " + drive.parkAt, drive.parkAt >= 15.5);
+        assertTrue(trace.toString(), trace.contains("path NECTAR_LEFT_CATCH to LEFT_CLOCKWISE_HOLD"));
+        assertTrue("not before L has passed: " + drive.parkAt, drive.parkAt >= 26.8);
         parked(98.7);
     }
 
-    /** Endgame PARK FIRST (picked; Priority's PARK leg), RIGHT never comes up (TIP 2 has not come): R looks from the left end, stays, and finishes TIP 2 there. */
+    /** R2 "no", then L's rescue tips LEFT up late: R fires its load at LEFT from the hold, then parks. */
+    @Test public void rightFiresAtLeftFromTheHoldWhenLeftComesUpLate() {
+        firstTip = 18;
+        secondTip = Double.POSITIVE_INFINITY;
+        run(RClockwiseAuto.build(kit(), false));
+        assertEquals(1, count("LaunchAllAimed"));
+        assertTrue("from the hold, after 15.5 s: " + startedAt, startedAt.get("LaunchAllAimed") >= 18);
+        parked(98.7);
+    }
+
+    /** Endgame PARK FIRST (Priority's PARK leg), RIGHT up by 22 s: R parks at once from the SCORING FLOWER, ahead of L. */
+    @Test public void rightParksAtOnceWhenRightIsUpAndThePriorityIsThePark() {
+        run(RClockwiseAuto.build(kit(), false));
+        assertEquals(1, count("LaunchAll"));
+        assertEquals(1, count("LaunchAllAimed"));
+        assertFalse(trace.toString(), trace.contains(CROSS));
+        assertFalse(trace.toString(), trace.contains(LOOK));
+        assertTrue("before 22 s: " + drive.parkAt, drive.parkAt < 22);
+        parked(98.7);
+    }
+
+    /** PARK FIRST, RIGHT never comes up (TIP 2 has not come): R looks from LEFT_CLOCKWISE_HOLD and finishes TIP 2 at LEFT. */
     @Test public void rightStaysLeftAndFinishesTip2WhenRightIsNotUp() {
         secondTip = Double.POSITIVE_INFINITY;
         run(RClockwiseAuto.build(kit(), false));
         assertFalse(trace.toString(), trace.contains(CROSS));
-        assertTrue(trace.toString(), trace.contains("path turn to LEFT_AUTO_HIVE"));
-        assertEquals("the preloads, the first load, and the SCORING FLOWER load at LEFT", 3, count("LaunchAll"));
+        assertTrue(trace.toString(), trace.contains(LOOK));
+        assertEquals("the WALL FLOWER load and the SCORING FLOWER load at LEFT", 2, count("LaunchAllAimed"));
+        assertTrue("not before L has passed: " + drive.parkAt, drive.parkAt >= 26.8);
         parked(98.7);
     }
 
-    /**
-     * A late pick (before T3b), and RIGHT is not up by T3: R goes to the close-row spot
-     * in front of the LEFT CELL (the close row), finishes TIP 2 there, then waits for L to pass before it parks.
-     */
-    @Test public void rightShootsAtLeftAgainWhenRightIsNotUpAndParksAfterLHasPassed() {
-        secondTip = Double.POSITIVE_INFINITY;
-        drive.arriveAt(47.2, 119.3, 18.0);  // the pick ends at 21.0 s: before T3b
-        run(RClockwiseAuto.build(kit(), false));
-        assertEquals("preloads, the first load, the SCORING FLOWER load", 3, count("LaunchAll"));
-        assertFalse("it never crossed: " + trace, trace.contains(CROSS));
-        assertTrue(trace.toString(), trace.contains("path turn to LEFT_AUTO_HIVE"));
-        assertTrue("not before TR: " + drive.parkAt, drive.parkAt >= 26.8);
-        parked(98.7);
-    }
-
-    /** Past T3b the rescue volley and the park after it would not fit: R parks straight from the SCORING FLOWER. */
-    @Test public void rightParksFromTheScoringFlowerWhenTheRescueWouldNotFit() {
-        secondTip = Double.POSITIVE_INFINITY;
-        drive.arriveAt(47.2, 119.3, 20.0);
-        run(RClockwiseAuto.build(kit(), false));
-        assertEquals(2, count("LaunchAll"));
-        assertFalse(trace.toString(), trace.contains("path turn to LEFT_AUTO_HIVE"));
-        assertTrue("straight from the FLOWER: " + drive.parkAt, drive.parkAt >= 23 && drive.parkAt < 23.5);
-        parked(98.7);
-    }
-
-    /** RIGHT is up, and the drive team's Endgame is PARK FIRST, so Priority's park leg: R keeps its load, waits for L to pass and parks. */
-    @Test public void rightParksWithItsLoadWhenThePriorityIsThePark() {
-        run(RClockwiseAuto.build(kit(), false));
-        assertEquals(2, count("LaunchAll"));
-        assertFalse(trace.toString(), trace.contains(CROSS));
-        assertTrue(drive.parkAt >= 26.8);
-        parked(98.7);
-    }
-
-    /** After a late first LEFT volley there is no time for the SCORING FLOWER: R parks from the left spot. */
-    @Test public void rightSkipsTheScoringFlowerAfterTs() {
+    /** After a late first LEFT volley there is no time for the SCORING FLOWER: R parks from the catch spot. */
+    @Test public void rightSkipsTheScoringFlowerAfter17_6() {
         firstTip = 15.0;
         secondTip = Double.POSITIVE_INFINITY;
         run(RClockwiseAuto.build(kit(), false));
-        assertEquals(2, count("LaunchAll"));
+        assertEquals(1, count("LaunchAllAimed"));
         assertEquals("the WALL FLOWER only", 1, count("PickFlower"));
+        assertTrue(trace.toString(), trace.contains("path catch park to RIGHT_PARK"));
         parked(98.7);
     }
 
     // ---- L-Clockwise -------------------------------------------------------------------------
 
-    @Test public void leftShootsAtLeftThenGathersAndShootsAtRightAndLeavesAtTl() {
+    @Test public void leftShootsAtLeftThenGathersAndShootsAtRightAndLeaves() {
         run(LClockwiseAuto.build(kit(), false));
-        assertEquals(2, count("LaunchAll"));
+        assertEquals(1, count("LaunchAll"));
+        assertEquals("the GARDEN load at RIGHT, from NECTAR_RIGHT_CATCH", 1, count("LaunchAllAimed"));
         assertFalse(trace.toString(), trace.contains("path under the HIVE to RIGHT_AUTO_FIX_TIP"));
         assertEquals(1, count("GardenGather"));
+        assertEquals(1, count("CallNectar"));
         assertTrue("it waited for TIP 1", startedAt.get("LaunchAll") >= firstTip);
-        assertTrue("not before TL: " + drive.parkAt, drive.parkAt >= 22.7);
+        assertTrue("not before R has left the scoring FLOWER: " + drive.parkAt, drive.parkAt >= 22.7);
+        parkedLeft();
+    }
+
+    /** L's NECTAR comes in with RIGHT still up: L fires it at RIGHT, then parks. */
+    @Test public void leftFiresTheNectarAtRightWhenItComesIn() {
+        nectarAt = 20;
+        run(LClockwiseAuto.build(kit(), false));
+        assertEquals(1, count("LaunchOneAimed"));
         parkedLeft();
     }
 
@@ -287,39 +325,44 @@ public class ClockwiseAutoTest {
         shotFrom(volley, spot.name(), spot.red);
     }
 
+    private void shotFrom(int volley, TeamSpot spot) {
+        shotFrom(volley, spot.name, spot.pose());
+    }
+
     private void again() {
         reset();
         launchedFrom.clear();
         actions.clear();
         trace.clear();
+        startedAt.clear();
         now = 0;
     }
 
     /**
-     * Every volley of the pair is from a start or an Auto launch spot ({@link AutoLaunchSpots}). R fires its
-     * preloads from the right HIVE spot, moving up to it as it spins up, its second load from the left HIVE spot, and after crossing under the HIVE
-     * from the fix-TIP spot straight below the lane; L moves up to the left HIVE spot and fires its second
-     * load from the right OFFSET spot, clear of R arriving beside it.
+     * Every volley of the pair is from a start, an Auto launch spot ({@link AutoLaunchSpots}) or, turret-aimed, a NECTAR
+     * catch spot. R fires its preloads from the right HIVE spot, moving up to it as it spins up, its second load from
+     * NECTAR_LEFT_CATCH, and after crossing under the HIVE from the fix-TIP spot straight below the lane; L moves up to the
+     * left HIVE spot and fires its second load from NECTAR_RIGHT_CATCH.
      */
     @Test public void everyVolleyIsFromAStartOrAnAutoLaunchSpot() {
         choices.put(AutoOption.ENDGAME, AutoOption.TIPS_FIRST_INDEX);
         run(RClockwiseAuto.build(kit(), false));
         shotFrom(0, AutoLaunchSpots.Spot.RIGHT_AUTO_HIVE);
-        shotFrom(1, AutoLaunchSpots.Spot.LEFT_AUTO_HIVE);
+        shotFrom(1, TeamSpots.NECTAR_LEFT_CATCH);
         shotFrom(2, AutoLaunchSpots.Spot.RIGHT_AUTO_FIX_TIP);
         again();
         run(LClockwiseAuto.build(kit(), false));
         shotFrom(0, AutoLaunchSpots.Spot.LEFT_AUTO_HIVE);
-        shotFrom(1, AutoLaunchSpots.Spot.RIGHT_AUTO_OFFSET);
+        shotFrom(1, TeamSpots.NECTAR_RIGHT_CATCH);
     }
 
-    @Test public void theRescueVolleysAreFromAutoLaunchSpotsToo() {
+    @Test public void theRescueVolleysAreFromTheirSpotsToo() {
+        firstTip = 18;
         secondTip = Double.POSITIVE_INFINITY;
-        drive.arriveAt(47.2, 119.3, 18.0);
         run(RClockwiseAuto.build(kit(), false));
-        shotFrom(2, AutoLaunchSpots.Spot.LEFT_AUTO_HIVE);
+        shotFrom(1, "LEFT_CLOCKWISE_HOLD", new Pose(58.5, 120.45, Math.toRadians(205)));
         again();
-        firstTip = Double.POSITIVE_INFINITY;
+        firstTip = secondTip = Double.POSITIVE_INFINITY;
         run(LClockwiseAuto.build(kit(), false));
         shotFrom(0, AutoLaunchSpots.Spot.RIGHT_AUTO_FIX_TIP);
     }

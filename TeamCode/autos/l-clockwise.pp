@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "timestamp": "2026-11-20T18:31:08.154Z",
+  "timestamp": "2026-11-28T13:05:27.000Z",
   "startPoint": {
     "x": 62.3,
     "y": 133.8,
@@ -235,7 +235,7 @@
     {
       "id": "l-to-offset-garden",
       "color": "#4e79a7",
-      "name": "GARDEN to RIGHT_AUTO_OFFSET",
+      "name": "GARDEN to NECTAR_RIGHT_CATCH",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
@@ -255,7 +255,7 @@
       "heading": {
         "type": "linear",
         "startDeg": 270,
-        "endDeg": 61
+        "endDeg": 85
       }
     },
     {
@@ -307,7 +307,7 @@
               "endProgress": 0.15,
               "interpolationType": "linear",
               "parameters": {
-                "startDeg": 61,
+                "startDeg": 109,
                 "endDeg": 90
               }
             },
@@ -639,7 +639,7 @@
     {
       "id": "l-to-offset-flower",
       "color": "#4e79a7",
-      "name": "FLOWER to RIGHT_AUTO_OFFSET",
+      "name": "FLOWER to NECTAR_RIGHT_CATCH",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
@@ -687,7 +687,7 @@
               "interpolationType": "linear",
               "parameters": {
                 "startDeg": 270,
-                "endDeg": 421
+                "endDeg": 445
               }
             }
           ]
@@ -846,6 +846,42 @@
           ]
         }
       }
+    },
+    {
+      "id": "l-turn-catch",
+      "color": "#e15759",
+      "name": "NECTAR_RIGHT_CATCH: turn the intake to the LOADING ZONE",
+      "locked": false,
+      "waitBeforeMs": 0,
+      "waitAfterMs": 0,
+      "waitBeforeName": "",
+      "waitAfterName": "",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 32.1,
+        "y": 17
+      },
+      "controlPoints": [],
+      "heading": {
+        "type": "linear",
+        "startDeg": 85,
+        "endDeg": 109
+      }
+    },
+    {
+      "id": "link-7",
+      "name": "Link (never driven)",
+      "color": "#6b7280",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 32.1,
+        "y": 17
+      },
+      "controlPoints": [],
+      "heading": {
+        "type": "constant",
+        "degrees": 109
+      }
     }
   ],
   "shapes": [],
@@ -877,6 +913,10 @@
     {
       "kind": "path",
       "lineId": "l-to-offset-garden"
+    },
+    {
+      "kind": "path",
+      "lineId": "l-turn-catch"
     },
     {
       "kind": "path",
@@ -913,6 +953,10 @@
     {
       "kind": "path",
       "lineId": "l-to-offset-flower"
+    },
+    {
+      "kind": "path",
+      "lineId": "link-7"
     },
     {
       "kind": "path",
@@ -962,7 +1006,10 @@
         "LaunchOne",
         "SpinUp",
         "PickFlower",
-        "GardenGather"
+        "GardenGather",
+        "LaunchOneAimed",
+        "CallNectar",
+        "CatchNectar"
       ],
       "conditions": [
         "Empty",
@@ -972,7 +1019,8 @@
         "CellUp",
         "Tip",
         "CameraBlind",
-        "Always"
+        "Always",
+        "NectarIn"
       ],
       "events": [
         "Tip"
@@ -983,7 +1031,10 @@
         "SpinUp": 0.1,
         "PickFlower": 4,
         "GardenGather": 3,
-        "LaunchAllAimed": 2.5
+        "LaunchAllAimed": 2.5,
+        "LaunchOneAimed": 1.2,
+        "CallNectar": 0.1,
+        "CatchNectar": 2
       }
     },
     "points": {
@@ -1017,31 +1068,30 @@
         34,
         270
       ],
-      "RIGHT_AUTO_OFFSET": [
-        32.1,
-        16.4,
-        61
-      ],
       "LEFT_AIMED_PARK": [
         13,
         119,
         345
+      ],
+      "NECTAR_RIGHT_CATCH": [
+        32.1,
+        17,
+        109
       ]
     },
     "pathEnds": {
       "l-open": "LEFT_AUTO_HIVE",
       "l-catch-park": "LEFT_AIMED_PARK",
-      "l-to-offset-garden": "RIGHT_AUTO_OFFSET",
       "l-under-flower": "LANE_END",
       "l-pickup-flower": "WALL_FLOWER_STAGING",
-      "l-to-offset-flower": "RIGHT_AUTO_OFFSET",
       "l-pickup-garden": "GARDEN_STAGING",
       "l-rescue": "RIGHT_AUTO_FIX_TIP",
       "l-pickup-park-garden": "LEFT_AIMED_PARK",
       "l-park": "LEFT_AIMED_PARK",
       "l-under-park-flower": "LEFT_AIMED_PARK",
       "l-pickup-park-flower": "LEFT_AIMED_PARK",
-      "l-rescue-park": "LEFT_AIMED_PARK"
+      "l-rescue-park": "LEFT_AIMED_PARK",
+      "l-turn-catch": "NECTAR_RIGHT_CATCH"
     },
     "cards": [
       {
@@ -1099,6 +1149,17 @@
                         "kind": "path",
                         "lineId": "l-to-offset-garden",
                         "park": false
+                      },
+                      {
+                        "id": "l-c-offset-garden-call",
+                        "kind": "action",
+                        "name": "CallNectar"
+                      },
+                      {
+                        "id": "l-c-offset-garden-turn",
+                        "kind": "path",
+                        "lineId": "l-turn-catch",
+                        "park": false
                       }
                     ]
                   },
@@ -1141,6 +1202,17 @@
                         "kind": "path",
                         "lineId": "l-to-offset-flower",
                         "park": false
+                      },
+                      {
+                        "id": "l-c-offset-flower-call",
+                        "kind": "action",
+                        "name": "CallNectar"
+                      },
+                      {
+                        "id": "l-c-offset-flower-turn",
+                        "kind": "path",
+                        "lineId": "l-turn-catch",
+                        "park": false
                       }
                     ]
                   }
@@ -1160,8 +1232,52 @@
                       {
                         "id": "l-launch-right",
                         "kind": "action",
-                        "name": "LaunchAll",
-                        "timeoutS": 1
+                        "name": "LaunchAllAimed",
+                        "timeoutS": 2
+                      },
+                      {
+                        "id": "l-nectar-2",
+                        "kind": "firstOf",
+                        "label": "Optional earned NECTAR: receive until 24 s",
+                        "rows": [
+                          {
+                            "afterMs": 24000,
+                            "matchClock": true,
+                            "cards": []
+                          },
+                          {
+                            "when": [
+                              "NectarIn"
+                            ],
+                            "cards": [
+                              {
+                                "id": "l-nectar-2-cell",
+                                "kind": "firstOf",
+                                "label": "Right still up for the extra NECTAR?",
+                                "rows": [
+                                  {
+                                    "when": [
+                                      "RightCellUp"
+                                    ],
+                                    "cards": [
+                                      {
+                                        "id": "l-nectar-2-shot",
+                                        "kind": "action",
+                                        "name": "LaunchOneAimed",
+                                        "timeoutS": 1.6
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "afterMs": 80,
+                                    "cards": []
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ],
+                        "alongside": "CatchNectar"
                       },
                       {
                         "id": "l-hold-yes",
@@ -1284,7 +1400,8 @@
       "link-3",
       "link-4",
       "link-5",
-      "link-6"
+      "link-6",
+      "link-7"
     ],
     "parkFrom": {
       "l-c-offset-garden": "l-park",
@@ -1292,14 +1409,16 @@
       "l-c-under-flower": "l-under-park-flower",
       "l-c-offset-flower": "l-park",
       "l-c-pickup-flower": "l-pickup-park-flower",
-      "l-c-open": "l-catch-park"
+      "l-c-open": "l-catch-park",
+      "l-c-offset-garden-turn": "l-park",
+      "l-c-offset-flower-turn": "l-park"
     },
     "teamSpots": [
       "GARDEN_STAGING",
       "LEFT_AUTO_HIVE",
       "LEFT_START",
+      "NECTAR_RIGHT_CATCH",
       "RIGHT_AUTO_FIX_TIP",
-      "RIGHT_AUTO_OFFSET",
       "WALL_FLOWER_STAGING"
     ],
     "exportName": "L-Clockwise"

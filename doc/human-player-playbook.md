@@ -34,8 +34,8 @@ LOADING ZONE's tile, at your release mark (tape marks below). The robot that wan
 
 | Target | Where the robot stands | How far | Used by |
 |---|---|---|---|
-| **LEFT** (`NECTAR_LEFT_CATCH`) | On the LEFT end's OFFSET spot, intake turned at you | **about 3 ft out** | L-RightUnderHive (NECTAR 1), R-LeftUnderHive, R-Solo |
-| **RIGHT** (`NECTAR_RIGHT_CATCH`) | Out at the RIGHT end, beside the HIVE, intake turned at you | **about 6 ft out** | L-RightUnderHive (NECTAR 2) |
+| **LEFT** (`NECTAR_LEFT_CATCH`) | On the LEFT end's OFFSET spot, intake turned at you | **about 3 ft out** | L-RightUnderHive (NECTAR 1), R-LeftUnderHive, R-Solo, R-Clockwise |
+| **RIGHT** (`NECTAR_RIGHT_CATCH`) | Out at the RIGHT end, beside the HIVE, intake turned at you | **about 6 ft out** | L-RightUnderHive (NECTAR 2), L-Clockwise |
 
 **Watch the robot's light:** it flashes our alliance colour when the robot wants the NECTAR, and flashes **faster**
 when it is about to give up and leave.
@@ -52,6 +52,10 @@ as L-RightUnderHive's first, a few seconds later. It never asks for the second N
 
 **R-Solo** (our robot alone at the RIGHT start) asks once, about 19 s in, during its last LEFT volley, at the same
 LEFT target: the same roll as L-RightUnderHive's first.
+
+**The Clockwise pair** asks twice, once per robot: **R-Clockwise** at the LEFT target, **about 12 to 16 s in**, as R
+comes up the outside lane with its pickup, turns at you and fires while you roll (it gives up at 16.2 s); **L-Clockwise** at
+the RIGHT target, **about 19 to 24 s in**, after its pickup at the RIGHT end (it gives up at 24 s). The same two rolls.
 
 If you can't roll in time, or a robot is in the way, **keep the NECTAR**: the robot gives up, leaves as planned, and
 the NECTAR is still yours for TELEOP. The usual rules hold: release low, onto a tile inside the LOADING ZONE, never onto
