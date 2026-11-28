@@ -3,8 +3,7 @@
   "spec": "LClockwiseAuto@50",
   "design": "real robot",
   "partnerDesign": "real robot",
-  "partnerSpeed": null,
-  "calibration": "belding",
+  "calibration": "fruitport",
   "loop": "clockwise",
   "seeds": [
     1
@@ -36,6 +35,7 @@
     24
   ],
   "alliance": "RED",
+  "humanAimRolls": "40.2,120.8,215|8,98.3|26|facing|4;32.1,17.0,109|8,98.3|28|facing|1",
   "partners": [
     {
       "name": "R takes the WALL FLOWER: normal",
@@ -174,6 +174,48 @@
       }
     },
     {
+      "name": "NECTAR: both rolls late (6 s and 3 s after their TIPs)",
+      "partner": "RClockwiseAuto",
+      "humanAimRolls": "40.2,120.8,215|8,98.3|26|facing|6;32.1,17.0,109|8,98.3|28|facing|3",
+      "timing": {
+        "speed": 50
+      },
+      "picks": {
+        "Pickup": "GARDEN"
+      },
+      "partnerPicks": {
+        "Pickup": "WALL_FLOWER"
+      }
+    },
+    {
+      "name": "NECTAR: L's roll withheld through AUTO",
+      "partner": "RClockwiseAuto",
+      "humanAimRolls": "40.2,120.8,215|8,98.3|26|facing|4;32.1,17.0,109|8,98.3|28|facing|99",
+      "timing": {
+        "speed": 50
+      },
+      "picks": {
+        "Pickup": "GARDEN"
+      },
+      "partnerPicks": {
+        "Pickup": "WALL_FLOWER"
+      }
+    },
+    {
+      "name": "NECTAR: both rolls withheld through AUTO",
+      "partner": "RClockwiseAuto",
+      "humanAimRolls": "40.2,120.8,215|8,98.3|26|facing|99;32.1,17.0,109|8,98.3|28|facing|99",
+      "timing": {
+        "speed": 50
+      },
+      "picks": {
+        "Pickup": "GARDEN"
+      },
+      "partnerPicks": {
+        "Pickup": "WALL_FLOWER"
+      }
+    },
+    {
       "name": "contingency: nothing tips (both preloads miss, R misses every shot)",
       "partner": "RClockwiseAuto",
       "timing": {
@@ -209,14 +251,28 @@
       "picks": {
         "Pickup": "GARDEN"
       }
+    },
+    {
+      "name": "R takes the WALL FLOWER: Endgame PARK FIRST",
+      "partner": "RClockwiseAuto",
+      "timing": {
+        "speed": 50
+      },
+      "picks": {
+        "Pickup": "GARDEN",
+        "Endgame": "PARK FIRST"
+      },
+      "partnerPicks": {
+        "Pickup": "WALL_FLOWER",
+        "Endgame": "PARK FIRST"
+      }
     }
   ],
   "metadata": {
     "AutoSource": "l-clockwise.pp",
-    "SavedBy": "Clockwise pair, from L's side: both pickup choices, normal, either robot 20% slow, either robot's preloads missed; LEFT_AUTO_HIVE 0.5 in off the centre line",
-    "SavedAt": "2026-11-18T19:45:00+00:00",
-    "SimNote": "Fresh run from master 23 Nov 2026: real robot (turret aiming), as both robots run now"
+    "SavedBy": "Clockwise pair, from L's side: both pickup choices, normal, either robot 20% slow, either robot's preloads missed, the NECTAR rolls late or withheld, PARK FIRST",
+    "SavedAt": "2026-11-28T21:00:00+00:00",
+    "SimNote": "Promoted Clockwise NECTAR pair (draft #797), Fruitport calibration (the realistic case). R turns to 215 deg on NECTAR_LEFT_CATCH and L to 109 deg on NECTAR_RIGHT_CATCH, calls the NECTAR and fires it in its aimed volley. Placeholder rolls from the playbook release mark (8, 98.3): R's at 26 in/s 4 s after its TIP, L's at 28 in/s 1 s after, each once the robot faces it; no physical roll calibration."
   },
-  "usual": true,
-  "scenario": "best"
+  "usual": true
 }
