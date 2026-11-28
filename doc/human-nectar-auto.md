@@ -2,9 +2,9 @@
 
 > **What is on master now (late 28 Nov 2026):** R-RightUnderHive with L-RightUnderHive takes **both** NECTARs
 > (#792), and the sections below describe steps on the way there. NECTAR 1: once LEFT is up, L lights the alliance
-> colour (`CallNectar`), turns to 215° at `L_NECTAR_TURN`, fires its preloads turret-aimed while the human player
+> colour (`CallNectar`), turns to 215° at `NECTAR_LEFT_CATCH`, fires its preloads turret-aimed while the human player
 > rolls, holds at most 2.5 s for the NECTAR and fires it at LEFT. NECTAR 2: after its WALL FLOWER volley at RIGHT, L
-> lights again, turns to 106.5° at `L_NECTAR2_SHOT`, holds until it is in or 26.0 s, fires it at RIGHT and parks by
+> lights again, turns to 109° at `NECTAR_RIGHT_CATCH`, holds until it is in or 26.0 s, fires it at RIGHT and parks by
 > the wall, while R parks at `LEFT_PARK` back under the HIVE. There is no INIT row (#793). The simulator now keeps
 > every piece a robot picks, assumes FLOWER picks of four and no feed jams (#790): **91 of 120 three-TIP runs at
 > Fruitport rates**, 2+ TIPs in 119, both parked in 120, one contact. The 29 misses are a NECTAR not caught
@@ -54,7 +54,7 @@ R's park or L's park redrawn, which is R's route and was not touched.
 
 **The draft** (`auto/l-right-under-hive-nectar`, L-RightUnderHive only; R is untouched). L fires its preloads
 from `LEFT_AUTO_OFFSET` as now. If that volley is done by 11.0 s, it turns on the spot to 215° (its own spot
-`L_NECTAR_TURN`: the intake at the LOADING ZONE, the turret left on the LEFT CELL, about 84° left of forward),
+`L_NECTAR_TURN`, since the team spot `NECTAR_LEFT_CATCH`: the intake at the LOADING ZONE, the turret left on the LEFT CELL, about 84° left of forward),
 holds there with the intake on (`CatchNectar`) until 12.0 s on the match clock while the human player rolls the
 NECTAR TIP 1 earned at it, fires that NECTAR at LEFT with the turret if the lane holds one (`NectarIn`,
 `LaunchOneAimed`), and leaves for the WALL FLOWER. LEFT then holds 4 POLLEN and a NECTAR (5.65 POLLEN-weights)

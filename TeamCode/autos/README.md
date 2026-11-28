@@ -91,10 +91,10 @@ match-clock limit that leaves its park:
 - **R's park from the left end** waits to 22.6 s, then goes nose first down the corridor and round the HIVE's foot, so it
   never meets L in the outer lane; L's lane paths run at x 33 to pass a parked R.
 - **The human player's two NECTARs** (#792, mentor, 28 Nov 2026). NECTAR 1: once LEFT is up, L lights the alliance
-  colour (`CallNectar`), turns to 215° at its own `L_NECTAR_TURN`, fires its preloads turret-aimed there
+  colour (`CallNectar`), turns to 215° at the team spot `NECTAR_LEFT_CATCH` (`LEFT_AUTO_OFFSET`'s place), fires its preloads turret-aimed there
   (`kit.commandAwayFromPark`) while the human player rolls, holds at most 2.5 s for the NECTAR (`CatchNectar` until
   `NectarIn`) and fires it at LEFT (`LaunchOneAimed`); a late TIP 1 skips the hold. NECTAR 2: after its WALL FLOWER
-  volley at RIGHT, L lights again, turns to 106.5° at `L_NECTAR2_SHOT`, holds until it is in or 26.0 s, fires it at
+  volley at RIGHT, L lights again, turns to 109° at `NECTAR_RIGHT_CATCH`, holds until it is in or 26.0 s, fires it at
   RIGHT and parks at its own `L_WALL_PARK`; when RIGHT is already up as R arrives, R fires and parks at `LEFT_PARK` back
   under the HIVE (4.1 s), leaving L the lane. How the human player rolls: `doc/human-player-playbook.md`.
 
@@ -327,6 +327,7 @@ these spots**, so a reviewer reads steps and triggers, never coordinates:
 | `WALL_FLOWER_STAGING`, `SCORING_FLOWER_STAGING` | Where a Pick flower step starts (on the FLOWER's line, 18–24 in out). |
 | `GARDEN_STAGING` | Where a Garden gather step starts; the gather pose itself is the robot code's (`GardenFieldPoints`). |
 | `RIGHT_PARK`, `LEFT_PARK` | 14.5 in off the alliance wall, facing 0 (the intake toward the field), in the LOADING ZONE. |
+| `NECTAR_LEFT_CATCH`, `NECTAR_RIGHT_CATCH` | **Where an Auto receives the human player's NECTAR**, so the human player practises two targets (mentor, 28 Nov 2026; R-Solo still receives at its own `R_NECTAR_TURN`, (58.5, 120.45, 203.7°): at `NECTAR_LEFT_CATCH` it simulated a hair worse, 2+ TIPs 1 to 2 runs in 360 fewer per partner). LEFT (40.2, 120.8, 215°): `LEFT_AUTO_OFFSET`'s place, the intake turned at the LOADING ZONE, about 3 ft from the release; L-RightUnderHive's NECTAR 1. RIGHT (32.1, 17.0, 109°, the heading the Clockwise draft uses too): the intake turned at the release, about 6 ft off; L-RightUnderHive's NECTAR 2. The NECTAR is fired from there turret-aimed (`LaunchOneAimed`, `AutoLaunchSpots.aimedShotProblem`), so they are not `…_AUTO_…` launch spots, whose heading aims a locked turret. How the human player rolls: `doc/human-player-playbook.md`. |
 | `PARTNER_STAGED_POLLEN` | Where a partner on `LEFT_START` sets its four preloads down for us: a drawing until a partner says where they stage (`partners/partner-l-stage-park` is the simulator's guess; see "Partner stand-ins"). |
 
 The eight old launch spots (`LAUNCH_CATCH`, `LAUNCH_CLOSE`, `LAUNCH_OFFSET` and `LAUNCH_CORNER` at each end) are no
