@@ -24,7 +24,7 @@
     12
   ],
   "alliance": "RED",
-  "humanAimRolls": "40.2,120.8,215|8,98.3|26||4;32.1,17.0,109|8,98.3|28||1",
+  "humanAimRolls": "40.2,120.8,215|8,98.3|26|facing|4;32.1,17.0,109|8,98.3|28|facing|1",
   "partners": [
     {
       "name": "WALL FLOWER nominal",
@@ -89,7 +89,7 @@
     },
     {
       "name": "Both rolls late",
-      "humanAimRolls": "40.2,120.8,215|8,98.3|26||6;32.1,17.0,109|8,98.3|28||3",
+      "humanAimRolls": "40.2,120.8,215|8,98.3|26|facing|6;32.1,17.0,109|8,98.3|28|facing|3",
       "partner": "LClockwiseNectarChallengerAuto",
       "timing": {
         "speed": 50
@@ -105,7 +105,7 @@
     },
     {
       "name": "Second roll withheld through AUTO",
-      "humanAimRolls": "40.2,120.8,215|8,98.3|26||4;32.1,17.0,109|8,98.3|28||99",
+      "humanAimRolls": "40.2,120.8,215|8,98.3|26|facing|4;32.1,17.0,109|8,98.3|28|facing|99",
       "partner": "LClockwiseNectarChallengerAuto",
       "timing": {
         "speed": 50
@@ -121,7 +121,7 @@
     },
     {
       "name": "Both rolls withheld through AUTO",
-      "humanAimRolls": "40.2,120.8,215|8,98.3|26||99;32.1,17.0,109|8,98.3|28||99",
+      "humanAimRolls": "40.2,120.8,215|8,98.3|26|facing|99;32.1,17.0,109|8,98.3|28|facing|99",
       "partner": "LClockwiseNectarChallengerAuto",
       "timing": {
         "speed": 50

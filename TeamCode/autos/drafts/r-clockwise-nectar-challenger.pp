@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "timestamp": "2026-11-28T12:36:55.000Z",
+  "timestamp": "2026-11-28T13:05:27.000Z",
   "startPoint": {
     "x": 55.6,
     "y": 7.7,
@@ -102,8 +102,8 @@
       "waitAfterName": "",
       "kind": "atomic",
       "endPoint": {
-        "x": 40.2,
-        "y": 120.8
+        "x": 39.6,
+        "y": 120.2
       },
       "controlPoints": [
         {
@@ -134,19 +134,10 @@
             },
             {
               "startProgress": 0.15,
-              "endProgress": 0.8,
+              "endProgress": 1,
               "interpolationType": "constant",
               "parameters": {
                 "degrees": 270
-              }
-            },
-            {
-              "startProgress": 0.8,
-              "endProgress": 1,
-              "interpolationType": "linear",
-              "parameters": {
-                "startDeg": 270,
-                "endDeg": 215
               }
             }
           ]
@@ -342,8 +333,8 @@
       "waitAfterName": "",
       "kind": "atomic",
       "endPoint": {
-        "x": 40.2,
-        "y": 120.8
+        "x": 39.6,
+        "y": 120.2
       },
       "controlPoints": [
         {
@@ -369,19 +360,10 @@
           "segments": [
             {
               "startProgress": 0,
-              "endProgress": 0.8,
+              "endProgress": 1,
               "interpolationType": "constant",
               "parameters": {
                 "degrees": 270
-              }
-            },
-            {
-              "startProgress": 0.8,
-              "endProgress": 1,
-              "interpolationType": "linear",
-              "parameters": {
-                "startDeg": 270,
-                "endDeg": 215
               }
             }
           ]
@@ -684,6 +666,42 @@
         "startDeg": 215,
         "endDeg": 205
       }
+    },
+    {
+      "id": "r-turn-catch",
+      "color": "#e15759",
+      "name": "NECTAR_LEFT_CATCH: turn the intake to the LOADING ZONE",
+      "locked": false,
+      "waitBeforeMs": 0,
+      "waitAfterMs": 0,
+      "waitBeforeName": "",
+      "waitAfterName": "",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 40.2,
+        "y": 120.8
+      },
+      "controlPoints": [],
+      "heading": {
+        "type": "linear",
+        "startDeg": 270,
+        "endDeg": 215
+      }
+    },
+    {
+      "id": "link-7",
+      "name": "Link (never driven)",
+      "color": "#6b7280",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 40.2,
+        "y": 120.8
+      },
+      "controlPoints": [],
+      "heading": {
+        "type": "constant",
+        "degrees": 215
+      }
     }
   ],
   "shapes": [],
@@ -707,6 +725,10 @@
     {
       "kind": "path",
       "lineId": "r-lane-north-flower"
+    },
+    {
+      "kind": "path",
+      "lineId": "r-turn-catch"
     },
     {
       "kind": "path",
@@ -735,6 +757,10 @@
     {
       "kind": "path",
       "lineId": "r-lane-north-garden"
+    },
+    {
+      "kind": "path",
+      "lineId": "link-7"
     },
     {
       "kind": "path",
@@ -897,15 +923,14 @@
       "r-pickup-park-turn-garden": "RIGHT_PARK",
       "r-scoring-flower": "SCORING_FLOWER_STAGING",
       "r-flower-park": "RIGHT_PARK",
-      "r-lane-north-flower": "NECTAR_LEFT_CATCH",
-      "r-lane-north-garden": "NECTAR_LEFT_CATCH",
       "r-catch-park": "RIGHT_PARK",
       "r-right-park": "RIGHT_PARK",
       "line-r-clockwise-to-right-auto-hive": "RIGHT_AUTO_HIVE",
       "r-cross-back": "RIGHT_AUTO_FIX_TIP",
       "r-to-hold": "LEFT_CLOCKWISE_HOLD",
       "r-hold-park": "RIGHT_PARK",
-      "r-catch-to-hold": "LEFT_CLOCKWISE_HOLD"
+      "r-catch-to-hold": "LEFT_CLOCKWISE_HOLD",
+      "r-turn-catch": "NECTAR_LEFT_CATCH"
     },
     "cards": [
       {
@@ -960,14 +985,20 @@
                 ]
               },
               {
+                "id": "r-c-lane-flower",
+                "kind": "path",
+                "lineId": "r-lane-north-flower",
+                "park": false
+              },
+              {
                 "id": "r-c-lane-flower-call",
                 "kind": "action",
                 "name": "CallNectar"
               },
               {
-                "id": "r-c-lane-flower",
+                "id": "r-c-lane-flower-turn",
                 "kind": "path",
-                "lineId": "r-lane-north-flower",
+                "lineId": "r-turn-catch",
                 "park": false
               }
             ]
@@ -1001,14 +1032,20 @@
                 ]
               },
               {
+                "id": "r-c-lane-garden",
+                "kind": "path",
+                "lineId": "r-lane-north-garden",
+                "park": false
+              },
+              {
                 "id": "r-c-lane-garden-call",
                 "kind": "action",
                 "name": "CallNectar"
               },
               {
-                "id": "r-c-lane-garden",
+                "id": "r-c-lane-garden-turn",
                 "kind": "path",
-                "lineId": "r-lane-north-garden",
+                "lineId": "r-turn-catch",
                 "park": false
               }
             ]
@@ -1210,16 +1247,17 @@
                             "label": "PARK",
                             "cards": [
                               {
-                                "id": "r-gate-left-p",
+                                "id": "r-right-up-22-p",
                                 "kind": "firstOf",
-                                "label": "Time to look at the HIVE from the left: before 22.2 s",
+                                "label": "RIGHT up by 22 s? Park now, ahead of L",
                                 "rows": [
                                   {
-                                    "afterMs": 22200,
-                                    "matchClock": true,
+                                    "when": [
+                                      "RightCellUp"
+                                    ],
                                     "cards": [
                                       {
-                                        "id": "r-c-flower-park-p",
+                                        "id": "r-c-flower-park-now-p",
                                         "kind": "path",
                                         "lineId": "r-flower-park",
                                         "park": true
@@ -1227,70 +1265,61 @@
                                     ]
                                   },
                                   {
-                                    "when": [
-                                      "Always"
-                                    ],
+                                    "afterMs": 22000,
+                                    "matchClock": true,
                                     "cards": [
                                       {
-                                        "id": "r-c-catch-p",
-                                        "kind": "path",
-                                        "lineId": "r-to-hold",
-                                        "park": false
-                                      },
-                                      {
-                                        "id": "r-stop-3-p",
+                                        "id": "r-gate-left-p",
                                         "kind": "firstOf",
-                                        "label": "R3 RIGHT up by",
+                                        "label": "Time to look at the HIVE from the left: before 22.2 s",
                                         "rows": [
                                           {
-                                            "when": [
-                                              "RightCellUp"
-                                            ],
+                                            "afterMs": 22200,
+                                            "matchClock": true,
                                             "cards": [
                                               {
-                                                "id": "r-c-catch-park-c-p",
+                                                "id": "r-c-flower-park-p",
                                                 "kind": "path",
-                                                "lineId": "r-hold-park",
+                                                "lineId": "r-flower-park",
                                                 "park": true
                                               }
                                             ]
                                           },
                                           {
-                                            "afterMs": 23200,
-                                            "matchClock": true,
-                                            "adjustable": true,
-                                            "tip": 2,
+                                            "when": [
+                                              "Always"
+                                            ],
                                             "cards": [
                                               {
-                                                "id": "r-left-still-up-p",
+                                                "id": "r-c-catch-p",
+                                                "kind": "path",
+                                                "lineId": "r-to-hold",
+                                                "park": false
+                                              },
+                                              {
+                                                "id": "r-stop-3-p",
                                                 "kind": "firstOf",
-                                                "label": "LEFT CELL still up?",
+                                                "label": "R3 RIGHT up by",
                                                 "rows": [
                                                   {
                                                     "when": [
-                                                      "LeftCellUp"
+                                                      "RightCellUp"
                                                     ],
                                                     "cards": [
                                                       {
-                                                        "id": "r-launch-left-again-p",
-                                                        "kind": "action",
-                                                        "name": "LaunchAllAimed",
-                                                        "timeoutS": 2
-                                                      },
-                                                      {
-                                                        "id": "r-hold-a-p",
+                                                        "id": "r-hold-c-p",
                                                         "kind": "firstOf",
-                                                        "label": "L has passed: park at 26.8 s",
+                                                        "label": "L went up the lane at 22 s: park at 25.0 s",
                                                         "rows": [
                                                           {
-                                                            "afterMs": 26800,
+                                                            "afterMs": 25000,
                                                             "matchClock": true,
                                                             "cards": []
                                                           }
                                                         ]
                                                       },
                                                       {
-                                                        "id": "r-c-catch-park-a-p",
+                                                        "id": "r-c-catch-park-c-p",
                                                         "kind": "path",
                                                         "lineId": "r-hold-park",
                                                         "park": true
@@ -1298,25 +1327,71 @@
                                                     ]
                                                   },
                                                   {
-                                                    "afterMs": 750,
+                                                    "afterMs": 23200,
+                                                    "matchClock": true,
+                                                    "adjustable": true,
+                                                    "tip": 2,
                                                     "cards": [
                                                       {
-                                                        "id": "r-hold-a-skip-p",
+                                                        "id": "r-left-still-up-p",
                                                         "kind": "firstOf",
-                                                        "label": "L has passed: park at 26.8 s",
+                                                        "label": "LEFT CELL still up?",
                                                         "rows": [
                                                           {
-                                                            "afterMs": 26800,
-                                                            "matchClock": true,
-                                                            "cards": []
+                                                            "when": [
+                                                              "LeftCellUp"
+                                                            ],
+                                                            "cards": [
+                                                              {
+                                                                "id": "r-launch-left-again-p",
+                                                                "kind": "action",
+                                                                "name": "LaunchAllAimed",
+                                                                "timeoutS": 2
+                                                              },
+                                                              {
+                                                                "id": "r-hold-a-p",
+                                                                "kind": "firstOf",
+                                                                "label": "L has passed: park at 26.8 s",
+                                                                "rows": [
+                                                                  {
+                                                                    "afterMs": 26800,
+                                                                    "matchClock": true,
+                                                                    "cards": []
+                                                                  }
+                                                                ]
+                                                              },
+                                                              {
+                                                                "id": "r-c-catch-park-a-p",
+                                                                "kind": "path",
+                                                                "lineId": "r-hold-park",
+                                                                "park": true
+                                                              }
+                                                            ]
+                                                          },
+                                                          {
+                                                            "afterMs": 750,
+                                                            "cards": [
+                                                              {
+                                                                "id": "r-hold-a-skip-p",
+                                                                "kind": "firstOf",
+                                                                "label": "L has passed: park at 26.8 s",
+                                                                "rows": [
+                                                                  {
+                                                                    "afterMs": 26800,
+                                                                    "matchClock": true,
+                                                                    "cards": []
+                                                                  }
+                                                                ]
+                                                              },
+                                                              {
+                                                                "id": "r-c-catch-park-a-skip-p",
+                                                                "kind": "path",
+                                                                "lineId": "r-hold-park",
+                                                                "park": true
+                                                              }
+                                                            ]
                                                           }
                                                         ]
-                                                      },
-                                                      {
-                                                        "id": "r-c-catch-park-a-skip-p",
-                                                        "kind": "path",
-                                                        "lineId": "r-hold-park",
-                                                        "park": true
                                                       }
                                                     ]
                                                   }
@@ -1406,7 +1481,8 @@
       "link-3",
       "link-4",
       "link-5",
-      "link-6"
+      "link-6",
+      "link-7"
     ],
     "parkFrom": {
       "r-c-pickup-flower": "r-pickup-park-flower",
@@ -1417,7 +1493,9 @@
       "r-c-catch": "r-catch-park",
       "r-c-cross-back": "r-right-park",
       "r-c-catch-p": "r-hold-park",
-      "r-c-to-hold-late": "r-hold-park"
+      "r-c-to-hold-late": "r-hold-park",
+      "r-c-lane-flower-turn": "r-catch-park",
+      "r-c-lane-garden-turn": "r-catch-park"
     },
     "teamSpots": [
       "GARDEN_STAGING",

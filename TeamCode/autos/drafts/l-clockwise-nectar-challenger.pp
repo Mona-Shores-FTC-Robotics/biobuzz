@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "timestamp": "2026-11-28T12:36:55.000Z",
+  "timestamp": "2026-11-28T13:05:27.000Z",
   "startPoint": {
     "x": 62.3,
     "y": 133.8,
@@ -244,7 +244,7 @@
       "kind": "atomic",
       "endPoint": {
         "x": 32.1,
-        "y": 17
+        "y": 16.4
       },
       "controlPoints": [
         {
@@ -255,7 +255,7 @@
       "heading": {
         "type": "linear",
         "startDeg": 270,
-        "endDeg": 109
+        "endDeg": 85
       }
     },
     {
@@ -648,7 +648,7 @@
       "kind": "atomic",
       "endPoint": {
         "x": 32.1,
-        "y": 17
+        "y": 16.4
       },
       "controlPoints": [
         {
@@ -687,7 +687,7 @@
               "interpolationType": "linear",
               "parameters": {
                 "startDeg": 270,
-                "endDeg": 469
+                "endDeg": 445
               }
             }
           ]
@@ -846,6 +846,42 @@
           ]
         }
       }
+    },
+    {
+      "id": "l-turn-catch",
+      "color": "#e15759",
+      "name": "NECTAR_RIGHT_CATCH: turn the intake to the LOADING ZONE",
+      "locked": false,
+      "waitBeforeMs": 0,
+      "waitAfterMs": 0,
+      "waitBeforeName": "",
+      "waitAfterName": "",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 32.1,
+        "y": 17
+      },
+      "controlPoints": [],
+      "heading": {
+        "type": "linear",
+        "startDeg": 85,
+        "endDeg": 109
+      }
+    },
+    {
+      "id": "link-7",
+      "name": "Link (never driven)",
+      "color": "#6b7280",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 32.1,
+        "y": 17
+      },
+      "controlPoints": [],
+      "heading": {
+        "type": "constant",
+        "degrees": 109
+      }
     }
   ],
   "shapes": [],
@@ -877,6 +913,10 @@
     {
       "kind": "path",
       "lineId": "l-to-offset-garden"
+    },
+    {
+      "kind": "path",
+      "lineId": "l-turn-catch"
     },
     {
       "kind": "path",
@@ -913,6 +953,10 @@
     {
       "kind": "path",
       "lineId": "l-to-offset-flower"
+    },
+    {
+      "kind": "path",
+      "lineId": "link-7"
     },
     {
       "kind": "path",
@@ -1038,17 +1082,16 @@
     "pathEnds": {
       "l-open": "LEFT_AUTO_HIVE",
       "l-catch-park": "LEFT_AIMED_PARK",
-      "l-to-offset-garden": "NECTAR_RIGHT_CATCH",
       "l-under-flower": "LANE_END",
       "l-pickup-flower": "WALL_FLOWER_STAGING",
-      "l-to-offset-flower": "NECTAR_RIGHT_CATCH",
       "l-pickup-garden": "GARDEN_STAGING",
       "l-rescue": "RIGHT_AUTO_FIX_TIP",
       "l-pickup-park-garden": "LEFT_AIMED_PARK",
       "l-park": "LEFT_AIMED_PARK",
       "l-under-park-flower": "LEFT_AIMED_PARK",
       "l-pickup-park-flower": "LEFT_AIMED_PARK",
-      "l-rescue-park": "LEFT_AIMED_PARK"
+      "l-rescue-park": "LEFT_AIMED_PARK",
+      "l-turn-catch": "NECTAR_RIGHT_CATCH"
     },
     "cards": [
       {
@@ -1102,14 +1145,20 @@
                         "timeoutS": 5.5
                       },
                       {
+                        "id": "l-c-offset-garden",
+                        "kind": "path",
+                        "lineId": "l-to-offset-garden",
+                        "park": false
+                      },
+                      {
                         "id": "l-c-offset-garden-call",
                         "kind": "action",
                         "name": "CallNectar"
                       },
                       {
-                        "id": "l-c-offset-garden",
+                        "id": "l-c-offset-garden-turn",
                         "kind": "path",
-                        "lineId": "l-to-offset-garden",
+                        "lineId": "l-turn-catch",
                         "park": false
                       }
                     ]
@@ -1149,14 +1198,20 @@
                         "timeoutS": 4.5
                       },
                       {
+                        "id": "l-c-offset-flower",
+                        "kind": "path",
+                        "lineId": "l-to-offset-flower",
+                        "park": false
+                      },
+                      {
                         "id": "l-c-offset-flower-call",
                         "kind": "action",
                         "name": "CallNectar"
                       },
                       {
-                        "id": "l-c-offset-flower",
+                        "id": "l-c-offset-flower-turn",
                         "kind": "path",
-                        "lineId": "l-to-offset-flower",
+                        "lineId": "l-turn-catch",
                         "park": false
                       }
                     ]
@@ -1345,7 +1400,8 @@
       "link-3",
       "link-4",
       "link-5",
-      "link-6"
+      "link-6",
+      "link-7"
     ],
     "parkFrom": {
       "l-c-offset-garden": "l-park",
@@ -1353,7 +1409,9 @@
       "l-c-under-flower": "l-under-park-flower",
       "l-c-offset-flower": "l-park",
       "l-c-pickup-flower": "l-pickup-park-flower",
-      "l-c-open": "l-catch-park"
+      "l-c-open": "l-catch-park",
+      "l-c-offset-garden-turn": "l-park",
+      "l-c-offset-flower-turn": "l-park"
     },
     "teamSpots": [
       "GARDEN_STAGING",
