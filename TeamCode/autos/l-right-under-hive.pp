@@ -2385,11 +2385,6 @@
                     ],
                     "cards": [
                       {
-                        "id": "c41-launchall",
-                        "kind": "action",
-                        "name": "LaunchAll"
-                      },
-                      {
                         "id": "c61-callnectar2-0",
                         "kind": "action",
                         "name": "CallNectar"
@@ -2399,6 +2394,11 @@
                         "kind": "path",
                         "lineId": "roff-turn2-b",
                         "park": false
+                      },
+                      {
+                        "id": "c41-launchallaimed",
+                        "kind": "action",
+                        "name": "LaunchAllAimed"
                       },
                       {
                         "id": "c207-hold",
