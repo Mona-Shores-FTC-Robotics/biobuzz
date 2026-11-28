@@ -25,9 +25,10 @@ import java.util.Map;
 
 /**
  * L-NoCross's INIT row {@code then}: what it does when TIP 1 has not come by its wait's time.
- * CROSS AND FIX IT (as drawn) crosses under the HIVE and fixes TIP 1 itself; WAIT FOR PARTNER FIX stays on
- * LEFT_AUTO_HIVE for a partner that fixes its own miss (R-NoCross does). Control flow only: every
- * drive takes half a second and every command three, so the times are not the field's.
+ * CROSS AND FIX IT (as drawn) goes back to LEFT_AUTO_HIVE, crosses under the HIVE and fixes TIP 1 itself;
+ * WAIT FOR PARTNER FIX stays by SCORING_FLOWER_STAGING for a partner that fixes its own miss (R-NoCross
+ * does), then runs the same cycle as on time. Control flow only: every drive takes half a second and every
+ * command three, so the times are not the field's; the human player's NECTAR never comes here.
  */
 public class LNoCrossAutoTest {
     private static final String CROSSING = "path under the HIVE to RIGHT_AUTO_FIX_TIP";
@@ -36,7 +37,7 @@ public class LNoCrossAutoTest {
     /** When the RIGHT CELL tips and the LEFT comes up (TIP 1). */
     private double tip1 = Double.POSITIVE_INFINITY;
     private boolean feeding;
-    /** Where each LaunchAll began, in order. */
+    /** Where each LaunchAll or LaunchAllAimed began, in order. */
     private final List<Pose> launchedFrom = new ArrayList<>();
     private final List<String> trace = new ArrayList<>();
     private final Map<String, Integer> choices = new HashMap<>();
@@ -52,7 +53,7 @@ public class LNoCrossAutoTest {
         return new CommandBuilder()
                 .setStart(() -> {
                     began[0] = now;
-                    feeding = name.equals("LaunchAll");
+                    feeding = name.startsWith("LaunchAll");
                     if (feeding) launchedFrom.add(drive.pose);
                 })
                 .setDone(() -> now - began[0] >= seconds)
@@ -65,6 +66,11 @@ public class LNoCrossAutoTest {
         AutoRegistry registry = new AutoRegistry().holdTimeLimitsWhile(() -> feeding)
                 .command("SpinUp", 0, () -> lasting("SpinUp", 0))
                 .command("LaunchAll", 3, () -> lasting("LaunchAll", 3))
+                .command("LaunchAllAimed", 3, () -> lasting("LaunchAllAimed", 3))
+                .command("LaunchOneAimed", 1, () -> lasting("LaunchOneAimed", 1))
+                .command("CallNectar", 0, () -> lasting("CallNectar", 0))
+                .command("CatchNectar", 30, () -> lasting("CatchNectar", 30))
+                .trigger("NectarIn", () -> false)
                 .command("PickFlower", 3, () -> lasting("PickFlower", 3))
                 // The CELL at the robot's end of the field (red: LEFT at the scoring end).
                 .trigger("CellUp", () -> drive.pose.y() >= FieldFrame.FIELD_CENTRE_INCHES ? leftUp() : !leftUp())

@@ -179,7 +179,7 @@ robot keeps its load, never a shot from home at a heading nobody aimed. `LaunchA
 adds no park after it (`AutoRegistry.parkedVolley`), but its last piece is out by 30 s or it does not fire and
 the robot stays parked. Drawn anywhere else it is an ordinary aimed volley the guard parks after, exported as
 `kit.commandAwayFromPark` (L-RightUnderHive's preloads from its NECTAR turn; mentor, 28 Nov 2026). `LaunchOneAimed` is one piece, ended at its counted shot: L-RightUnderHive's two human NECTARs,
-fired at LEFT from `NECTAR_LEFT_CATCH` and at RIGHT from `NECTAR_RIGHT_CATCH` (R-LeftUnderHive's NECTAR 1 and R-Clockwise's from `NECTAR_LEFT_CATCH` too, L-Clockwise's from `NECTAR_RIGHT_CATCH`), the robot's intake turned to the LOADING ZONE
+fired at LEFT from `NECTAR_LEFT_CATCH` and at RIGHT from `NECTAR_RIGHT_CATCH` (R-LeftUnderHive's NECTAR 1, R-Clockwise's and L-NoCross's from `NECTAR_LEFT_CATCH` too, L-Clockwise's from `NECTAR_RIGHT_CATCH`), the robot's intake turned to the LOADING ZONE
 and its light calling the roll (`CallNectar`). Those two team spots are where an Auto receives the human player's NECTAR, so
 the human player practises two targets in every Auto, R-Solo's included (mentor, 28 Nov 2026: one target beats a
 hair of simulated TIPs); they are not `…_AUTO_…` launch spots, whose heading aims a locked turret. Every volley

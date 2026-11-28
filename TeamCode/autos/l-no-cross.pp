@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "timestamp": "2026-11-25T14:41:00.441Z",
+  "timestamp": "2026-11-28T14:19:10.000Z",
   "startPoint": {
     "x": 62.3,
     "y": 133.8,
@@ -11,7 +11,7 @@
     {
       "id": "line-mw0c4s2s-i6yeu6",
       "color": "#76b7b2",
-      "name": "to LEFT_AUTO_HIVE",
+      "name": "LEFT_START to L_NOCROSS_OBSERVE: camera toward LEFT",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
@@ -19,20 +19,20 @@
       "waitAfterName": "",
       "kind": "atomic",
       "endPoint": {
-        "x": 61.4,
-        "y": 120.45
+        "x": 47.4,
+        "y": 119.3
       },
       "controlPoints": [],
       "heading": {
         "type": "linear",
         "startDeg": 270,
-        "endDeg": 268.9
+        "endDeg": 290
       }
     },
     {
-      "id": "line-mw0c4s32-8noomj",
-      "color": "#9c755f",
-      "name": "LEFT_AUTO_HIVE park",
+      "id": "lnc-observe-park",
+      "color": "#59a14f",
+      "name": "L_NOCROSS_OBSERVE to LEFT_PARK",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
@@ -46,7 +46,7 @@
       "controlPoints": [],
       "heading": {
         "type": "linear",
-        "startDeg": 268.1,
+        "startDeg": 290,
         "endDeg": 0
       }
     },
@@ -56,19 +56,76 @@
       "color": "#6b7280",
       "kind": "atomic",
       "endPoint": {
-        "x": 61.4,
-        "y": 120.45
+        "x": 47.4,
+        "y": 119.3
       },
       "controlPoints": [],
       "heading": {
         "type": "constant",
-        "degrees": 268.9
+        "degrees": 290
       }
     },
     {
-      "id": "line-mw0c4s2t-ne8h5h",
-      "color": "#f28e2b",
-      "name": "to SCORING_FLOWER_STAGING",
+      "id": "lnc-observe-receive",
+      "color": "#59a14f",
+      "name": "TIP 1 seen: turn to NECTAR_LEFT_CATCH for the roll",
+      "locked": false,
+      "waitBeforeMs": 0,
+      "waitAfterMs": 0,
+      "waitBeforeName": "",
+      "waitAfterName": "",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 40.2,
+        "y": 120.8
+      },
+      "controlPoints": [],
+      "heading": {
+        "type": "linear",
+        "startDeg": 290,
+        "endDeg": 215
+      }
+    },
+    {
+      "id": "lnc-shot-park",
+      "color": "#59a14f",
+      "name": "NECTAR_LEFT_CATCH to LEFT_PARK",
+      "locked": false,
+      "waitBeforeMs": 0,
+      "waitAfterMs": 0,
+      "waitBeforeName": "",
+      "waitAfterName": "",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 14.5,
+        "y": 117.4
+      },
+      "controlPoints": [],
+      "heading": {
+        "type": "linear",
+        "startDeg": 215,
+        "endDeg": 0
+      }
+    },
+    {
+      "id": "link-2",
+      "name": "Link (never driven)",
+      "color": "#6b7280",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 40.2,
+        "y": 120.8
+      },
+      "controlPoints": [],
+      "heading": {
+        "type": "constant",
+        "degrees": 215
+      }
+    },
+    {
+      "id": "lnc-shot-flower",
+      "color": "#59a14f",
+      "name": "Turn to the SCORING FLOWER from NECTAR_LEFT_CATCH",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
@@ -82,7 +139,7 @@
       "controlPoints": [],
       "heading": {
         "type": "linear",
-        "startDeg": 268.9,
+        "startDeg": 215,
         "endDeg": 90
       }
     },
@@ -108,7 +165,7 @@
       }
     },
     {
-      "id": "link-2",
+      "id": "link-3",
       "name": "Link (never driven)",
       "color": "#6b7280",
       "kind": "atomic",
@@ -123,9 +180,9 @@
       }
     },
     {
-      "id": "line-mw0c4s2t-m8fs6x",
-      "color": "#f28e2b",
-      "name": "to LEFT_AUTO_HIVE",
+      "id": "lnc-flower-shot",
+      "color": "#59a14f",
+      "name": "After the pick: turn camera toward LEFT at L_NOCROSS_OBSERVE",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
@@ -133,41 +190,25 @@
       "waitAfterName": "",
       "kind": "atomic",
       "endPoint": {
-        "x": 61.4,
-        "y": 120.45
+        "x": 47.4,
+        "y": 119.3
       },
       "controlPoints": [],
       "heading": {
         "type": "linear",
         "startDeg": 90,
-        "endDeg": 268.9
+        "endDeg": 290
       }
     },
     {
-      "id": "line-mw0c4s2u-8wbzmf",
-      "color": "#9c755f",
-      "name": "to LEFT_PARK",
+      "id": "lnc-restore-hive",
+      "color": "#59a14f",
+      "name": "No TIP 1: restore the existing LEFT_AUTO_HIVE repair entry",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
       "waitBeforeName": "",
       "waitAfterName": "",
-      "kind": "atomic",
-      "endPoint": {
-        "x": 14.5,
-        "y": 117.4
-      },
-      "controlPoints": [],
-      "heading": {
-        "type": "linear",
-        "startDeg": 268.9,
-        "endDeg": 0
-      }
-    },
-    {
-      "id": "link-3",
-      "name": "Link (never driven)",
-      "color": "#6b7280",
       "kind": "atomic",
       "endPoint": {
         "x": 61.4,
@@ -175,14 +216,15 @@
       },
       "controlPoints": [],
       "heading": {
-        "type": "constant",
-        "degrees": 268.9
+        "type": "linear",
+        "startDeg": 290,
+        "endDeg": 268.9
       }
     },
     {
-      "id": "line-mwdn0a03-lnp3c",
+      "id": "line-mw0c4s32-8noomj",
       "color": "#9c755f",
-      "name": "to LEFT_PARK",
+      "name": "LEFT_AUTO_HIVE park",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
@@ -196,48 +238,12 @@
       "controlPoints": [],
       "heading": {
         "type": "linear",
-        "startDeg": 268.9,
+        "startDeg": 268.1,
         "endDeg": 0
       }
     },
     {
       "id": "link-4",
-      "name": "Link (never driven)",
-      "color": "#6b7280",
-      "kind": "atomic",
-      "endPoint": {
-        "x": 61.4,
-        "y": 120.45
-      },
-      "controlPoints": [],
-      "heading": {
-        "type": "constant",
-        "degrees": 268.9
-      }
-    },
-    {
-      "id": "line-mwdn0a03-lnp2c",
-      "color": "#9c755f",
-      "name": "to LEFT_PARK",
-      "locked": false,
-      "waitBeforeMs": 0,
-      "waitAfterMs": 0,
-      "waitBeforeName": "",
-      "waitAfterName": "",
-      "kind": "atomic",
-      "endPoint": {
-        "x": 14.5,
-        "y": 117.4
-      },
-      "controlPoints": [],
-      "heading": {
-        "type": "linear",
-        "startDeg": 268.9,
-        "endDeg": 0
-      }
-    },
-    {
-      "id": "link-5",
       "name": "Link (never driven)",
       "color": "#6b7280",
       "kind": "atomic",
@@ -395,7 +401,7 @@
       }
     },
     {
-      "id": "link-6",
+      "id": "link-5",
       "name": "Link (never driven)",
       "color": "#6b7280",
       "kind": "atomic",
@@ -443,9 +449,14 @@
       }
     },
     {
-      "id": "link-7",
-      "name": "Link (never driven)",
-      "color": "#6b7280",
+      "id": "line-mw0c4s2t-m8fs6x",
+      "color": "#f28e2b",
+      "name": "to LEFT_AUTO_HIVE",
+      "locked": false,
+      "waitBeforeMs": 0,
+      "waitAfterMs": 0,
+      "waitBeforeName": "",
+      "waitAfterName": "",
       "kind": "atomic",
       "endPoint": {
         "x": 61.4,
@@ -453,8 +464,9 @@
       },
       "controlPoints": [],
       "heading": {
-        "type": "constant",
-        "degrees": 268.9
+        "type": "linear",
+        "startDeg": 90,
+        "endDeg": 268.9
       }
     },
     {
@@ -479,7 +491,7 @@
       }
     },
     {
-      "id": "link-8",
+      "id": "link-6",
       "name": "Link (never driven)",
       "color": "#6b7280",
       "kind": "atomic",
@@ -515,7 +527,7 @@
       }
     },
     {
-      "id": "link-9",
+      "id": "link-7",
       "name": "Link (never driven)",
       "color": "#6b7280",
       "kind": "atomic",
@@ -603,6 +615,42 @@
       }
     },
     {
+      "id": "line-mw0c4s2t-ne8h5h",
+      "color": "#f28e2b",
+      "name": "to SCORING_FLOWER_STAGING",
+      "locked": false,
+      "waitBeforeMs": 0,
+      "waitAfterMs": 0,
+      "waitBeforeName": "",
+      "waitAfterName": "",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 47.2,
+        "y": 119.3
+      },
+      "controlPoints": [],
+      "heading": {
+        "type": "linear",
+        "startDeg": 268.9,
+        "endDeg": 90
+      }
+    },
+    {
+      "id": "link-8",
+      "name": "Link (never driven)",
+      "color": "#6b7280",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 61.4,
+        "y": 120.45
+      },
+      "controlPoints": [],
+      "heading": {
+        "type": "constant",
+        "degrees": 268.9
+      }
+    },
+    {
       "id": "line-lnc-park-3",
       "color": "#9c755f",
       "name": "to LEFT_PARK",
@@ -624,7 +672,7 @@
       }
     },
     {
-      "id": "link-10",
+      "id": "link-9",
       "name": "Link (never driven)",
       "color": "#6b7280",
       "kind": "atomic",
@@ -660,7 +708,7 @@
       }
     },
     {
-      "id": "link-11",
+      "id": "link-10",
       "name": "Link (never driven)",
       "color": "#6b7280",
       "kind": "atomic",
@@ -692,114 +740,6 @@
       "heading": {
         "type": "linear",
         "startDeg": 268.1,
-        "endDeg": 0
-      }
-    },
-    {
-      "id": "link-12",
-      "name": "Link (never driven)",
-      "color": "#6b7280",
-      "kind": "atomic",
-      "endPoint": {
-        "x": 61.4,
-        "y": 120.45
-      },
-      "controlPoints": [],
-      "heading": {
-        "type": "constant",
-        "degrees": 268.9
-      }
-    },
-    {
-      "id": "line-lnc-park-6",
-      "color": "#9c755f",
-      "name": "to LEFT_PARK",
-      "locked": false,
-      "waitBeforeMs": 0,
-      "waitAfterMs": 0,
-      "waitBeforeName": "",
-      "waitAfterName": "",
-      "kind": "atomic",
-      "endPoint": {
-        "x": 14.5,
-        "y": 117.4
-      },
-      "controlPoints": [],
-      "heading": {
-        "type": "linear",
-        "startDeg": 268.9,
-        "endDeg": 0
-      }
-    },
-    {
-      "id": "link-13",
-      "name": "Link (never driven)",
-      "color": "#6b7280",
-      "kind": "atomic",
-      "endPoint": {
-        "x": 61.4,
-        "y": 120.45
-      },
-      "controlPoints": [],
-      "heading": {
-        "type": "constant",
-        "degrees": 268.9
-      }
-    },
-    {
-      "id": "line-lnc-park-7",
-      "color": "#9c755f",
-      "name": "to LEFT_PARK",
-      "locked": false,
-      "waitBeforeMs": 0,
-      "waitAfterMs": 0,
-      "waitBeforeName": "",
-      "waitAfterName": "",
-      "kind": "atomic",
-      "endPoint": {
-        "x": 14.5,
-        "y": 117.4
-      },
-      "controlPoints": [],
-      "heading": {
-        "type": "linear",
-        "startDeg": 268.9,
-        "endDeg": 0
-      }
-    },
-    {
-      "id": "link-14",
-      "name": "Link (never driven)",
-      "color": "#6b7280",
-      "kind": "atomic",
-      "endPoint": {
-        "x": 61.4,
-        "y": 120.45
-      },
-      "controlPoints": [],
-      "heading": {
-        "type": "constant",
-        "degrees": 268.9
-      }
-    },
-    {
-      "id": "line-lnc-park-8",
-      "color": "#9c755f",
-      "name": "to LEFT_PARK",
-      "locked": false,
-      "waitBeforeMs": 0,
-      "waitAfterMs": 0,
-      "waitBeforeName": "",
-      "waitAfterName": "",
-      "kind": "atomic",
-      "endPoint": {
-        "x": 14.5,
-        "y": 117.4
-      },
-      "controlPoints": [],
-      "heading": {
-        "type": "linear",
-        "startDeg": 268.9,
         "endDeg": 0
       }
     }
@@ -973,7 +913,7 @@
     },
     {
       "kind": "path",
-      "lineId": "line-mw0c4s32-8noomj"
+      "lineId": "lnc-observe-park"
     },
     {
       "kind": "path",
@@ -981,11 +921,11 @@
     },
     {
       "kind": "path",
-      "lineId": "line-mw0c4s2t-ne8h5h"
+      "lineId": "lnc-observe-receive"
     },
     {
       "kind": "path",
-      "lineId": "line-mw0c4s32-ave4gg"
+      "lineId": "lnc-shot-park"
     },
     {
       "kind": "path",
@@ -993,11 +933,11 @@
     },
     {
       "kind": "path",
-      "lineId": "line-mw0c4s2t-m8fs6x"
+      "lineId": "lnc-shot-flower"
     },
     {
       "kind": "path",
-      "lineId": "line-mw0c4s2u-8wbzmf"
+      "lineId": "line-mw0c4s32-ave4gg"
     },
     {
       "kind": "path",
@@ -1005,19 +945,19 @@
     },
     {
       "kind": "path",
-      "lineId": "line-mwdn0a03-lnp3c"
+      "lineId": "lnc-flower-shot"
+    },
+    {
+      "kind": "path",
+      "lineId": "lnc-restore-hive"
+    },
+    {
+      "kind": "path",
+      "lineId": "line-mw0c4s32-8noomj"
     },
     {
       "kind": "path",
       "lineId": "link-4"
-    },
-    {
-      "kind": "path",
-      "lineId": "line-mwdn0a03-lnp2c"
-    },
-    {
-      "kind": "path",
-      "lineId": "link-5"
     },
     {
       "kind": "path",
@@ -1029,7 +969,7 @@
     },
     {
       "kind": "path",
-      "lineId": "link-6"
+      "lineId": "link-5"
     },
     {
       "kind": "path",
@@ -1037,7 +977,7 @@
     },
     {
       "kind": "path",
-      "lineId": "link-7"
+      "lineId": "line-mw0c4s2t-m8fs6x"
     },
     {
       "kind": "path",
@@ -1045,7 +985,7 @@
     },
     {
       "kind": "path",
-      "lineId": "link-8"
+      "lineId": "link-6"
     },
     {
       "kind": "path",
@@ -1053,7 +993,7 @@
     },
     {
       "kind": "path",
-      "lineId": "link-9"
+      "lineId": "link-7"
     },
     {
       "kind": "path",
@@ -1061,11 +1001,19 @@
     },
     {
       "kind": "path",
+      "lineId": "line-mw0c4s2t-ne8h5h"
+    },
+    {
+      "kind": "path",
+      "lineId": "link-8"
+    },
+    {
+      "kind": "path",
       "lineId": "line-lnc-park-3"
     },
     {
       "kind": "path",
-      "lineId": "link-10"
+      "lineId": "link-9"
     },
     {
       "kind": "path",
@@ -1073,35 +1021,11 @@
     },
     {
       "kind": "path",
-      "lineId": "link-11"
+      "lineId": "link-10"
     },
     {
       "kind": "path",
       "lineId": "line-lnc-park-5"
-    },
-    {
-      "kind": "path",
-      "lineId": "link-12"
-    },
-    {
-      "kind": "path",
-      "lineId": "line-lnc-park-6"
-    },
-    {
-      "kind": "path",
-      "lineId": "link-13"
-    },
-    {
-      "kind": "path",
-      "lineId": "line-lnc-park-7"
-    },
-    {
-      "kind": "path",
-      "lineId": "link-14"
-    },
-    {
-      "kind": "path",
-      "lineId": "line-lnc-park-8"
     }
   ],
   "fieldPoints": [],
@@ -1135,10 +1059,14 @@
     "registry": {
       "actions": [
         "LaunchAll",
+        "LaunchAllAimed",
         "PickFlower",
         "GardenGather",
         "LaunchOne",
-        "SpinUp"
+        "SpinUp",
+        "LaunchOneAimed",
+        "CatchNectar",
+        "CallNectar"
       ],
       "conditions": [
         "Empty",
@@ -1148,7 +1076,8 @@
         "CellUp",
         "Tip",
         "CameraBlind",
-        "Always"
+        "Always",
+        "NectarIn"
       ],
       "events": [
         "Tip"
@@ -1158,7 +1087,11 @@
         "PickFlower": 4,
         "GardenGather": 3,
         "LaunchOne": 0.5,
-        "SpinUp": 0.1
+        "SpinUp": 0.1,
+        "LaunchOneAimed": 1.2,
+        "CatchNectar": 0.6,
+        "LaunchAllAimed": 2.5,
+        "CallNectar": 0.1
       }
     },
     "points": {
@@ -1186,29 +1119,39 @@
         55.3,
         25.7,
         90
+      ],
+      "L_NOCROSS_OBSERVE": [
+        47.4,
+        119.3,
+        290
+      ],
+      "NECTAR_LEFT_CATCH": [
+        40.2,
+        120.8,
+        215
       ]
     },
     "pathEnds": {
-      "line-mw0c4s2s-i6yeu6": "LEFT_AUTO_HIVE",
+      "line-mw0c4s2s-i6yeu6": "L_NOCROSS_OBSERVE",
       "line-mw0c4s2t-ne8h5h": "SCORING_FLOWER_STAGING",
       "line-mw0c4s2t-m8fs6x": "LEFT_AUTO_HIVE",
-      "line-mw0c4s2u-8wbzmf": "LEFT_PARK",
       "line-mw0c4s32-8noomj": "LEFT_PARK",
       "line-mw0c4s32-ave4gg": "LEFT_PARK",
       "line-mw0eq8bt-go9gl6": "RIGHT_AUTO_FIX_TIP",
       "line-mw0rkae5-kh7tv8": "LEFT_PARK",
       "line-mwbksy73-ypsvit": "LEFT_AUTO_HIVE",
-      "line-mwdn0a03-lnp3c": "LEFT_PARK",
-      "line-mwdn0a03-lnp2c": "LEFT_PARK",
       "line-lnc-fixtip-to-scoring-flower": "SCORING_FLOWER_STAGING",
       "line-lnc-park-1": "LEFT_PARK",
       "line-lnc-park-2": "LEFT_PARK",
       "line-lnc-park-3": "LEFT_PARK",
       "line-lnc-park-4": "LEFT_PARK",
       "line-lnc-park-5": "LEFT_PARK",
-      "line-lnc-park-6": "LEFT_PARK",
-      "line-lnc-park-7": "LEFT_PARK",
-      "line-lnc-park-8": "LEFT_PARK"
+      "lnc-shot-park": "LEFT_PARK",
+      "lnc-shot-flower": "SCORING_FLOWER_STAGING",
+      "lnc-flower-shot": "L_NOCROSS_OBSERVE",
+      "lnc-restore-hive": "LEFT_AUTO_HIVE",
+      "lnc-observe-receive": "NECTAR_LEFT_CATCH",
+      "lnc-observe-park": "LEFT_PARK"
     },
     "cards": [
       {
@@ -1243,32 +1186,87 @@
                     ],
                     "cards": [
                       {
-                        "id": "c-mw0c4s2t-8epji",
+                        "id": "lnc-call-nectar",
                         "kind": "action",
-                        "name": "LaunchAll"
+                        "name": "CallNectar"
                       },
                       {
-                        "id": "c-mw0c4s2t-jqsjs",
+                        "id": "lnc-observe-receive",
                         "kind": "path",
-                        "lineId": "line-mw0c4s2t-ne8h5h",
+                        "lineId": "lnc-observe-receive",
                         "park": false
                       },
                       {
-                        "id": "c-mw0c4s2t-sfdhk",
+                        "id": "lnc-preloads-aimed",
+                        "kind": "action",
+                        "name": "LaunchAllAimed"
+                      },
+                      {
+                        "id": "lnc-nectar-catch",
+                        "kind": "firstOf",
+                        "label": "Earned NECTAR 1 by 12 s? (otherwise take the SCORING FLOWER)",
+                        "rows": [
+                          {
+                            "afterMs": 12000,
+                            "matchClock": true,
+                            "cards": []
+                          },
+                          {
+                            "when": [
+                              "NectarIn"
+                            ],
+                            "cards": [
+                              {
+                                "id": "lnc-nectar-cell",
+                                "kind": "firstOf",
+                                "label": "LEFT still up, before 12 s? (one extra for TIP 2)",
+                                "rows": [
+                                  {
+                                    "afterMs": 12000,
+                                    "matchClock": true,
+                                    "cards": []
+                                  },
+                                  {
+                                    "when": [
+                                      "CellUp"
+                                    ],
+                                    "cards": [
+                                      {
+                                        "id": "lnc-nectar-shot",
+                                        "kind": "action",
+                                        "name": "LaunchOneAimed"
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ],
+                        "alongside": "CatchNectar"
+                      },
+                      {
+                        "id": "lnc-turn-flower",
+                        "kind": "path",
+                        "lineId": "lnc-shot-flower",
+                        "park": false
+                      },
+                      {
+                        "id": "lnc-pick-flower",
                         "kind": "action",
                         "name": "PickFlower",
                         "timeoutS": 8
                       },
                       {
-                        "id": "c-mw0c4s2t-lhsjw",
+                        "id": "lnc-turn-shot",
                         "kind": "path",
-                        "lineId": "line-mw0c4s2t-m8fs6x",
+                        "lineId": "lnc-flower-shot",
                         "park": false
                       },
                       {
-                        "id": "c-mwdn0a03-lnv3c",
+                        "id": "lnc-final-cell",
                         "kind": "firstOf",
-                        "label": "LEFT CELL back up?",
+                        "label": "LEFT still up by 23 s? (the SCORING FLOWER's four)",
                         "rows": [
                           {
                             "when": [
@@ -1276,14 +1274,14 @@
                             ],
                             "cards": [
                               {
-                                "id": "c-mw0c4s2u-axth1",
+                                "id": "lnc-flower-aimed",
                                 "kind": "action",
-                                "name": "LaunchAll"
+                                "name": "LaunchAllAimed"
                               },
                               {
-                                "id": "c-mw0c4s2u-u2yl0",
+                                "id": "lnc-park-shot",
                                 "kind": "path",
-                                "lineId": "line-mw0c4s2u-8wbzmf",
+                                "lineId": "lnc-observe-park",
                                 "park": true
                               }
                             ]
@@ -1293,9 +1291,9 @@
                             "matchClock": true,
                             "cards": [
                               {
-                                "id": "c-mwdn0a03-lnp3c",
+                                "id": "lnc-park-timeout",
                                 "kind": "path",
-                                "lineId": "line-mwdn0a03-lnp3c",
+                                "lineId": "lnc-observe-park",
                                 "park": true
                               }
                             ]
@@ -1311,7 +1309,7 @@
                       {
                         "id": "c-mwdn0a03-lnp2c",
                         "kind": "path",
-                        "lineId": "line-mwdn0a03-lnp2c",
+                        "lineId": "lnc-observe-park",
                         "park": true
                       }
                     ]
@@ -1337,6 +1335,12 @@
                     ],
                     "label": "CROSS AND FIX IT",
                     "cards": [
+                      {
+                        "id": "lnc-restore-hive",
+                        "kind": "path",
+                        "lineId": "lnc-restore-hive",
+                        "park": false
+                      },
                       {
                         "id": "c-mw0eq8bt-2vuzy",
                         "kind": "path",
@@ -1522,9 +1526,9 @@
                     "label": "WAIT FOR PARTNER FIX",
                     "cards": [
                       {
-                        "id": "c-mwdn0a03-lnv2c-keep",
+                        "id": "lnw-cell",
                         "kind": "firstOf",
-                        "label": "LEFT CELL up?",
+                        "label": "LEFT CELL up? (TIP 1 came late: the same cycle from here, no NECTAR hold)",
                         "rows": [
                           {
                             "when": [
@@ -1532,32 +1536,43 @@
                             ],
                             "cards": [
                               {
-                                "id": "c-mw0c4s2t-8epji-keep",
+                                "id": "lnw-call-nectar",
                                 "kind": "action",
-                                "name": "LaunchAll"
+                                "name": "CallNectar"
                               },
                               {
-                                "id": "c-mw0c4s2t-jqsjs-keep",
+                                "id": "lnw-turn-catch",
                                 "kind": "path",
-                                "lineId": "line-mw0c4s2t-ne8h5h",
+                                "lineId": "lnc-observe-receive",
                                 "park": false
                               },
                               {
-                                "id": "c-mw0c4s2t-sfdhk-keep",
+                                "id": "lnw-preloads",
+                                "kind": "action",
+                                "name": "LaunchAllAimed"
+                              },
+                              {
+                                "id": "lnw-turn-flower",
+                                "kind": "path",
+                                "lineId": "lnc-shot-flower",
+                                "park": false
+                              },
+                              {
+                                "id": "lnw-pick",
                                 "kind": "action",
                                 "name": "PickFlower",
                                 "timeoutS": 8
                               },
                               {
-                                "id": "c-mw0c4s2t-lhsjw-keep",
+                                "id": "lnw-turn-shot",
                                 "kind": "path",
-                                "lineId": "line-mw0c4s2t-m8fs6x",
+                                "lineId": "lnc-flower-shot",
                                 "park": false
                               },
                               {
-                                "id": "c-mwdn0a03-lnv3c-keep",
+                                "id": "lnw-final-cell",
                                 "kind": "firstOf",
-                                "label": "LEFT CELL back up?",
+                                "label": "LEFT still up by 23 s? (the SCORING FLOWER's four)",
                                 "rows": [
                                   {
                                     "when": [
@@ -1565,14 +1580,14 @@
                                     ],
                                     "cards": [
                                       {
-                                        "id": "c-mw0c4s2u-axth1-keep",
+                                        "id": "lnw-flower-aimed",
                                         "kind": "action",
-                                        "name": "LaunchAll"
+                                        "name": "LaunchAllAimed"
                                       },
                                       {
-                                        "id": "c-mw0c4s2u-u2yl0-keep",
+                                        "id": "lnw-park-shot",
                                         "kind": "path",
-                                        "lineId": "line-lnc-park-6",
+                                        "lineId": "lnc-observe-park",
                                         "park": true
                                       }
                                     ]
@@ -1582,9 +1597,9 @@
                                     "matchClock": true,
                                     "cards": [
                                       {
-                                        "id": "c-mwdn0a03-lnp3c-keep",
+                                        "id": "lnw-park-timeout",
                                         "kind": "path",
-                                        "lineId": "line-lnc-park-7",
+                                        "lineId": "lnc-observe-park",
                                         "park": true
                                       }
                                     ]
@@ -1598,9 +1613,9 @@
                             "matchClock": true,
                             "cards": [
                               {
-                                "id": "c-mwdn0a03-lnp2c-keep",
+                                "id": "lnw-park-none",
                                 "kind": "path",
-                                "lineId": "line-lnc-park-8",
+                                "lineId": "lnc-observe-park",
                                 "park": true
                               }
                             ]
@@ -1629,14 +1644,10 @@
       "link-7",
       "link-8",
       "link-9",
-      "link-10",
-      "link-11",
-      "link-12",
-      "link-13",
-      "link-14"
+      "link-10"
     ],
     "parkFrom": {
-      "c-mw0c4s2s-oo8yq": "line-mw0c4s32-8noomj",
+      "c-mw0c4s2s-oo8yq": "lnc-observe-park",
       "c-mw0c4s2t-jqsjs": "line-mw0c4s32-ave4gg",
       "c-mw0eq8bt-2vuzy": "line-mw0rkae5-kh7tv8",
       "c-mwbksy73-u5fhh": "line-mw0c4s32-8noomj",
@@ -1645,12 +1656,20 @@
       "c-mw0c4s2t-lhsjw-late": "line-mw0c4s32-8noomj",
       "c-lnc-fixtip-sf": "line-mw0c4s32-ave4gg",
       "c-lnc-fixtip-left": "line-mw0c4s32-8noomj",
-      "c-mw0c4s2t-lhsjw-keep": "line-mw0c4s32-8noomj"
+      "c-mw0c4s2t-lhsjw-keep": "line-mw0c4s32-8noomj",
+      "lnc-turn-flower": "line-mw0c4s32-ave4gg",
+      "lnc-turn-shot": "lnc-observe-park",
+      "lnc-restore-hive": "line-mw0c4s32-8noomj",
+      "lnc-observe-receive": "lnc-shot-park",
+      "lnw-turn-catch": "lnc-shot-park",
+      "lnw-turn-flower": "line-mw0c4s32-ave4gg",
+      "lnw-turn-shot": "lnc-observe-park"
     },
     "teamSpots": [
       "LEFT_AUTO_HIVE",
       "LEFT_PARK",
       "LEFT_START",
+      "NECTAR_LEFT_CATCH",
       "RIGHT_AUTO_FIX_TIP",
       "SCORING_FLOWER_STAGING"
     ],

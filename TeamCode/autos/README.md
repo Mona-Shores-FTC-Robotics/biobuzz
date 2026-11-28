@@ -156,11 +156,39 @@ with backward legs, which has time for a third TIP, was the draft pair `r-clockw
 `l-clockwise-backward.pp`, removed with the other drafts on 19 Nov 2026 (in Git history at `f2c9bb7`).
 L-NoCross was L-Partner; R-NoCross was R-Partner-Tip. This lineup change only renames
 those routines: their paths, waits and fallback behavior have not been tuned yet.
+**Since 28 Nov 2026 L-NoCross receives the human player's NECTAR 1** (drafts #800 and #805, promoted; mentor). It waits
+for TIP 1 on its own spot `L_NOCROSS_OBSERVE` (47.4, 119.3, 290°), beside `SCORING_FLOWER_STAGING`, its camera on LEFT.
+When LEFT is up it calls the NECTAR (`CallNectar`), turns its intake to the LOADING ZONE onto `NECTAR_LEFT_CATCH`, fires
+its preloads at LEFT turret-aimed (`LaunchAllAimed`) while the NECTAR rolls, holds for it (`CatchNectar`) until 12 s and
+fires it at LEFT (`LaunchOneAimed`) if LEFT is still up. It then turns 7 in east onto `SCORING_FLOWER_STAGING`, picks the
+SCORING FLOWER, turns back to `L_NOCROSS_OBSERVE` and fires that load turret-aimed behind its CELL check (until 23 s),
+then parks on `LEFT_PARK`. The NECTAR is a ninth piece for TIP 2, which still settles at about 22 to 23 s: it buys TIP 2's
+reliability, not a third TIP. In the simulator (28 Nov 2026, Fruitport calibration, seeds 1 to 120, beside R-NoCross,
+L on WAIT FOR PARTNER FIX, the rolls in `sim-requests/r-no-cross.json`, placeholders), 2+ TIPs (by 38 s):
+
+| Case | L-NoCross before | With the NECTAR |
+|---|---|---|
+| NECTAR on time | 83 of 120 | 105 (the NECTAR caught and fired in 87) |
+| R on CROSS AND FIX IT | 120 | 120 |
+| R's preloads miss | 80, L parked in 95 | 93, L parked in 117 |
+| L's preloads miss, R on CROSS AND FIX IT | 79 | 103 |
+| NECTAR late (4 s after TIP 1) | 91 | 101 |
+| NECTAR absent (dropped mid-zone) | 83 | 80 (one piece fewer from a worse spot) |
+
+Both robots parked in every other run, with no contact and nothing over the centre line; no run made a third TIP.
+**Beside a partner that shoots its preloads at RIGHT and parks** (`partner-r-launch-park`, `sim-requests/l-no-cross.json`,
+120 seeds) it is a little worse than before: that stand-in parks at (9.6, 95.7), beside the human player's release mark,
+by about 5 s, so no NECTAR is rolled (the human waits while a robot is on the mark). 2+ TIPs 78 against 82 (last shot
+2 s) and 66 against 70 (5 s), from the weaker final-volley spot; and with a late TIP 1 on CROSS AND FIX IT the drive
+back to `LEFT_AUTO_HIVE` first leaves L unparked in 19 of 120 (last shot 2 s; before, none), its late volley going first
+on TIPS FIRST. Ask such a partner to park clear of the LOADING ZONE's wall end, or run the Endgame row's PARK FIRST.
+None of it has run on a robot (`doc/robot-todo.md`, "Human NECTAR in AUTO").
 **When TIP 1 does not come, the drive team picks what L-NoCross does** (INIT row `if no TIP 1`,
 17 Nov 2026, mentor): **CROSS AND FIX IT** (as drawn) crosses under the HIVE to
 `RIGHT_AUTO_FIX_TIP` and fixes TIP 1 itself, for a partner that will not shoot at its CELL
-again; **WAIT FOR PARTNER FIX** stays on `LEFT_AUTO_HIVE` and waits for the LEFT CELL until 23 s, for a
-partner that fixes its own miss. Beside R-NoCross pick WAIT FOR PARTNER FIX: R-NoCross fixes a missed
+again; **WAIT FOR PARTNER FIX** stays on `L_NOCROSS_OBSERVE` and waits for the LEFT CELL until 23 s, for a
+partner that fixes its own miss, then runs the same cycle from there with no NECTAR hold (a route through
+`LEFT_AUTO_HIVE` left about a second later and touched R's CROSS AND FIX IT in 8 of 120 simulated runs). Beside R-NoCross pick WAIT FOR PARTNER FIX: R-NoCross fixes a missed
 TIP 1 itself, since its CELL check at `RIGHT_AUTO_HIVE` fires whenever the RIGHT CELL is still up,
 and with both robots fixing it the simulator had them collide at 12.5 s and make one TIP.
 **When TIP 2 has not come by its wait, R-NoCross's INIT row `if no TIP 2` picks: play it safe,
