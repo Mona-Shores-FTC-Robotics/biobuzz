@@ -470,7 +470,12 @@ public class TurretBench extends OpMode {
                 + "\", which has no turret. Driver Station: Configure Robot -> robot_20245 (or robot_19429) -> Activate.";
     }
 
-    /** Whether the active configuration's robot has a device of this name; false when it cannot be read. */
+    /**
+     * Whether the active configuration's robot has, or may have, a device of this name: its device
+     * list or its optional ones (the home switch is optional, {@code DeviceNames.TURRET_HOME_SWITCH});
+     * false when it cannot be read. An optional device the XML leaves out then shows as a FAULT line
+     * saying so, not as "none on this robot".
+     */
     private static boolean configHas(String name) {
         RobotIdentity identity;
         try {
@@ -480,6 +485,9 @@ public class TurretBench extends OpMode {
         }
         if (identity == null) return false;
         for (DeviceNames.Device device : identity.devices) {
+            if (name.equals(device.name)) return true;
+        }
+        for (DeviceNames.Device device : identity.optional) {
             if (name.equals(device.name)) return true;
         }
         return false;

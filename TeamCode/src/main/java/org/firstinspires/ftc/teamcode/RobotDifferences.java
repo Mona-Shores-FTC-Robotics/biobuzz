@@ -6,6 +6,7 @@ import org.firstinspires.ftc.teamcode.opmodes.GardenGather;
 import org.firstinspires.ftc.teamcode.opmodes.TeleOpConfig;
 import org.firstinspires.ftc.teamcode.opmodes.auto.LaunchCards;
 import org.firstinspires.ftc.teamcode.subsystems.ColorSensorSubsystem;
+import org.firstinspires.ftc.teamcode.subsystems.CornerWheelSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.FlowerStickSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.IntakeSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.PrefeedSubsystem;
@@ -142,6 +143,15 @@ public final class RobotDifferences {
                 () -> {
                     CameraMount.mountForwardIn = 2.63;
                     CameraMount.mountLeftIn = 1.85;
+                });
+
+        differs(RobotIdentity.TEAM_19429,
+                "Corner wheels flat (take 2c printed mounts): both turn the other way from 20245's"
+                        + " upright SWYFT wheels; reversed on the bench and good in a GARDEN gather"
+                        + " (mentor, 28 Nov 2026)",
+                () -> {
+                    CornerWheelSubsystem.leftReversed = true;
+                    CornerWheelSubsystem.rightReversed = false;
                 });
 
         // ---------------------------------------------------------------- 20245 (Ultraviolet)
