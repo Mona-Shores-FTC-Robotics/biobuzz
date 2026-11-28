@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "timestamp": "2026-11-28T05:14:20.000Z",
+  "timestamp": "2026-11-28T11:24:23.576Z",
   "startPoint": {
     "x": 55.6,
     "y": 7.7,
@@ -30,8 +30,15 @@
       }
     },
     {
-      "kind": "atomic",
       "id": "line-mwz1k4kk-1hgwv3",
+      "color": "#59a14f",
+      "name": "RIGHT_AUTO_HIVE park",
+      "locked": false,
+      "waitBeforeMs": 0,
+      "waitAfterMs": 0,
+      "waitBeforeName": "",
+      "waitAfterName": "",
+      "kind": "atomic",
       "endPoint": {
         "x": 14.5,
         "y": 92.5
@@ -46,14 +53,7 @@
         "type": "linear",
         "startDeg": 96.1,
         "endDeg": 270
-      },
-      "color": "#59a14f",
-      "locked": false,
-      "waitBeforeMs": 0,
-      "waitAfterMs": 0,
-      "waitBeforeName": "",
-      "waitAfterName": "",
-      "name": "RIGHT_AUTO_HIVE park"
+      }
     },
     {
       "id": "link-1",
@@ -424,7 +424,7 @@
     {
       "id": "line-mw2z8m8r-d4cyle",
       "color": "#e15759",
-      "name": "to R_NECTAR_TURN",
+      "name": "to NECTAR_LEFT_CATCH",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
@@ -432,20 +432,20 @@
       "waitAfterName": "",
       "kind": "atomic",
       "endPoint": {
-        "x": 58.5,
-        "y": 120.45
+        "x": 40.2,
+        "y": 120.8
       },
       "controlPoints": [],
       "heading": {
         "type": "linear",
         "startDeg": 90,
-        "endDeg": 203.7
+        "endDeg": 215
       }
     },
     {
       "id": "line-mw2h249a-0a0w4q",
       "color": "#b07aa1",
-      "name": "R_NECTAR_TURN to RIGHT_PARK_WALL",
+      "name": "NECTAR_LEFT_CATCH to RIGHT_PARK_WALL",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
@@ -488,7 +488,7 @@
       ],
       "heading": {
         "type": "piecewise",
-        "startDeg": 203.7,
+        "startDeg": 215,
         "endDeg": 270,
         "degrees": 0,
         "reverse": false,
@@ -501,7 +501,7 @@
               "reversed": false,
               "continueFromPrevious": false,
               "parameters": {
-                "startDeg": 203.7,
+                "startDeg": 215,
                 "endDeg": 270
               }
             },
@@ -525,19 +525,19 @@
       "color": "#6b7280",
       "kind": "atomic",
       "endPoint": {
-        "x": 58.5,
-        "y": 120.45
+        "x": 40.2,
+        "y": 120.8
       },
       "controlPoints": [],
       "heading": {
         "type": "constant",
-        "degrees": 203.7
+        "degrees": 215
       }
     },
     {
       "id": "line-mwdn0a01-rsp3c",
       "color": "#b07aa1",
-      "name": "R_NECTAR_TURN to RIGHT_PARK_WALL",
+      "name": "NECTAR_LEFT_CATCH to RIGHT_PARK_WALL",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
@@ -580,7 +580,7 @@
       ],
       "heading": {
         "type": "piecewise",
-        "startDeg": 203.7,
+        "startDeg": 215,
         "endDeg": 270,
         "degrees": 0,
         "reverse": false,
@@ -593,7 +593,7 @@
               "reversed": false,
               "continueFromPrevious": false,
               "parameters": {
-                "startDeg": 203.7,
+                "startDeg": 215,
                 "endDeg": 270
               }
             },
@@ -1181,10 +1181,10 @@
         92.5,
         270
       ],
-      "R_NECTAR_TURN": [
-        58.5,
-        120.45,
-        203.7
+      "NECTAR_LEFT_CATCH": [
+        40.2,
+        120.8,
+        215
       ]
     },
     "pathEnds": {
@@ -1197,7 +1197,7 @@
       "line-mw2z05td-jkwfz4": "LEFT_AUTO_HIVE",
       "line-mw2z05th-whpzzi": "RIGHT_PARK_WALL",
       "line-mw2z1rrz-ltmk3y": "RIGHT_AUTO_HIVE",
-      "line-mw2z8m8r-d4cyle": "R_NECTAR_TURN",
+      "line-mw2z8m8r-d4cyle": "NECTAR_LEFT_CATCH",
       "line-mwdn0a01-rsp3c": "RIGHT_PARK_WALL",
       "line-mwdn0a01-rspfb": "RIGHT_PARK_WALL",
       "line-r-solo-to-right-auto-hive": "RIGHT_AUTO_HIVE",
@@ -1295,7 +1295,6 @@
                         "id": "c-rsn-hold",
                         "kind": "firstOf",
                         "label": "Hold for the human player's NECTAR, intake on: until it is in, at most 1.5 s",
-                        "alongside": "CatchNectar",
                         "rows": [
                           {
                             "afterMs": 1500,
@@ -1331,7 +1330,8 @@
                               }
                             ]
                           }
-                        ]
+                        ],
+                        "alongside": "CatchNectar"
                       },
                       {
                         "id": "c-mw2h249a-nxkzp",
@@ -1425,6 +1425,7 @@
     "teamSpots": [
       "GARDEN_STAGING",
       "LEFT_AUTO_HIVE",
+      "NECTAR_LEFT_CATCH",
       "RIGHT_AUTO_HIVE",
       "RIGHT_PARK",
       "RIGHT_START",
