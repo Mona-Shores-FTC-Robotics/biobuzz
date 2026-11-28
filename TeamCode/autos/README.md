@@ -37,6 +37,8 @@ One link each, always the latest on `master` (the Visualizer reads the file from
 | R-LeftUnderHive + L-LeftUnderHive (a pair) | <https://mona-shores-ftc-robotics.github.io/Visualizer/#team=master/r-left-under-hive.pp,l-left-under-hive.pp> |
 | R-RightUnderHive + L-RightUnderHive (a pair) | <https://mona-shores-ftc-robotics.github.io/Visualizer/#team=master/r-right-under-hive.pp,l-right-under-hive.pp> |
 
+A pair also opens by its name in `pairs.json` (`#team=master/RightUnderHive`, `LeftUnderHive`, `Clockwise`, `NoCross`), and in a checkout the Visualizer's **Compare with partner** picks the other half from it. Add a pair there when you add one.
+
 The Belding work order is **L-NoCross, R-NoCross, then R-Solo-Nudge**. R-Solo stays the
 existing reference. The Infraviolet pair was retired on 16 Nov 2026 (mentor); its drawings and
 notes are in Git history.
@@ -67,6 +69,20 @@ points as nose-first and about 0.7 more balls scored a run (20 Nov 2026, `sim-re
 the best case (`"scenario": "best"`) R then has time for a third TIP: 2.0 TIPs a run become 2.9 (2.95 with L 20% slow),
 56 points 74-75, every robot parked and no contact.
 
+**The human player's NECTAR 1** (draft #804, promoted 28 Nov 2026, mentor). Once LEFT is up as R reaches `LEFT_AUTO_OFFSET`
+with its WALL FLOWER load (about 11.4 s; L has left the left end by then, median 9.3 s), R lights the alliance colour
+(`CallNectar`), turns on the spot to 215° at the team spot `NECTAR_LEFT_CATCH`, fires the load at LEFT turret-aimed there
+(`LaunchAllAimed`, `kit.commandAwayFromPark`) while the human player rolls the NECTAR TIP 1 earned, holds with the intake on
+(`CatchNectar`) until `NectarIn` or 14.5 s, and fires it at LEFT (`LaunchOneAimed`, behind "LEFT still up, and before
+14.5 s?"; later, it rides to RIGHT in the SCORING FLOWER load). Its "LEFT volley done" check moved from 15.5 to 16 s. L is
+unchanged. NECTAR 2 is not taken: R reaches the right end at about 22.5 s, so a 6 ft roll to `NECTAR_RIGHT_CATCH` arrives
+after 26 s, too late to fire and park (drawn and simulated: caught 0 of 118). In the simulator (Fruitport calibration,
+FLOWER picks 4 of 4, no feed jams, seeds 1-120, `sim-requests/r-left-under-hive.json`): **3 TIPs in 78 of 120** (53
+before), 2+ in 118 (118), both parked in 120, no contact, nothing over the centre line; the runs where LEFT was one piece
+short after 8 fell from 41 to 12. With no NECTAR rolled, 54 of 120. Best case, 3 TIPs and 76 points in 40 of 40 either
+way. R finishes its LEFT work about 1.5 s later and parks at 28.2 s (27.3). The roll is a placeholder (24 in/s, released
+once R faces the zone); the robot check is `doc/robot-todo.md`, "Human NECTAR in AUTO".
+
 **R-RightUnderHive / L-RightUnderHive** (`r-right-under-hive.pp`, `l-right-under-hive.pp`) is the third pair, on the
 Autonomous menu since 27 Nov 2026 (mentor; a draft from 19 Nov, [its notes](drafts/README.md#the-rightunderhive-pair-r-rightunderhive-and-l-rightunderhive)).
 R goes under the HIVE, always backward up and down the corridor (x 59 to 61, so it never turns there and never crosses the
@@ -83,10 +99,24 @@ match-clock limit that leaves its park:
   until LEFT is up (at most 22.3 s).
 - **No TIP 2 by 21.5 s (L):** L takes its WALL FLOWER load back up the lane and fires at LEFT if it is still up.
 - **R's GARDEN gather short (lane not full):** R keeps the SCORING FLOWER load at the left end and tops LEFT up with it.
-- **INIT row `FLOWER load` (R):** TIP 3, as drawn; SURE TIP 2 always checks LEFT after the pick and tops it up. Pick SURE
-  TIP 2 beside a partner whose shots are weak.
+- **No INIT row** (mentor, 28 Nov 2026): R's SCORING FLOWER load always goes to RIGHT for TIP 3 when the GARDEN load was
+  full; a late TIP 2 is L's fallback above. The `FLOWER load` row it replaced had to be set the same on both robots, and
+  deciding it on the field instead would need both robots to agree on when TIP 2 came, which no trigger records.
 - **R's park from the left end** waits to 22.6 s, then goes nose first down the corridor and round the HIVE's foot, so it
   never meets L in the outer lane; L's lane paths run at x 33 to pass a parked R.
+- **The human player's two NECTARs** (#792, mentor, 28 Nov 2026). NECTAR 1: once LEFT is up, L lights the alliance
+  colour (`CallNectar`), turns to 215° at the team spot `NECTAR_LEFT_CATCH` (`LEFT_AUTO_OFFSET`'s place), fires its preloads turret-aimed there
+  (`kit.commandAwayFromPark`) while the human player rolls, holds at most 2.5 s for the NECTAR (`CatchNectar` until
+  `NectarIn`) and fires it at LEFT (`LaunchOneAimed`); a late TIP 1 skips the hold. NECTAR 2: after its WALL FLOWER
+  volley at RIGHT, L lights again, turns to 109° at `NECTAR_RIGHT_CATCH`, holds until it is in or 26.0 s, fires it at
+  RIGHT and parks at its own `L_WALL_PARK`; when RIGHT is already up as R arrives, R fires and parks at `LEFT_PARK` back
+  under the HIVE (4.1 s), leaving L the lane. How the human player rolls: `doc/human-player-playbook.md`.
+
+On master since 28 Nov 2026, in the simulator (`sim-requests/r-right-under-hive.json`; the realistic case at Fruitport
+rates with FLOWER picks of four and no feed jams, #790): **3 TIPs in 91 of 120**, 2+ in 119, both parked in 120, one
+contact; the misses are a NECTAR not caught (NECTAR 1 82 of 120, NECTAR 2 71 of 108) plus one missed shot, mostly long
+from 51 in. Best case, 3 TIPs and 76 points whether or not the NECTARs come; R 20% slow does not finish its park in 10
+of 10 (the longer park under the HIVE). The paragraph below is the pair before the NECTARs.
 
 In the simulator (27 Nov 2026, `sim-requests/r-right-under-hive.json`, 10 seeds a case, corner-wheel GARDEN model): best
 case, every shot in and either robot 20% slow, 3 TIPs and 76 points in every run; any one preload, GARDEN or FLOWER volley
@@ -223,7 +253,6 @@ accepts a `SOURCE` here as it does in the folder itself.
 | Stand-in | What it does |
 |---|---|
 | `partner-leave-park` | **LEAVE-PARK**, the commonest partner at Belding and Fruitport (11 of 32): leaves `LEFT_START` at 1 s, launches nothing, and is at `PARTNER_PARK` (9.8, 117.4), the top of the LOADING ZONE, by about 3 s. |
-| `partner-zone-still` | **STILL** in the LOADING ZONE (3 of 32): never moves, back to the alliance wall at (8.2, 110). Its frame overlaps `RIGHT_PARK`'s. |
 | `partner-still` | **STILL** in the corner (4 of 32). A partner that is not going to move: it starts where we ask it to, out of the way, back on the side wall in the corner by our alliance wall at (15, 133.8), and sits there for the whole of AUTO. One spot, ours to pick, so there is no right-side twin (mentor, 3 Nov 2026). |
 | `partner-r-broken-down`, `partner-l-broken-down` | A partner that meant to run an Auto and broke down: sits on the right or left start for the whole of AUTO. The "dead" runs use it. **Never seen** in 32 partner runs: their runs are labelled so, and do not drive decisions. |
 | `partner-park-1`, `partner-park-2` | Sits on the left start until 15 s, then parks (two different starts and park spots). Never seen: leavers left at 0.5–2 s; `partner-leave-park` replaces them. |
@@ -258,8 +287,8 @@ they said" and "breaks down partway" are not modelled (mentor, 3 Nov 2026). The 
 | Auto | Alone | On time | Missing | Dead |
 |---|---|---|---|---|
 | L-NoCross | yes | `partner-r-launch-park`, last shot at 2, 5, 8 and 12 s: our partner wait runs to 6, 9, 12 and 16 s (seen: 1.0–5.3 s) | the same, said 5 and 8 s; and missed, staying on its start to 10.3 or 12.3 s (`startDelayS`) | `partner-r-broken-down`, said 8 s: we wait to 12 s, then take the Otherwise branch (never seen) |
-| R-NoCross | yes | `partner-l-tip-park` at 50 in/s; `partner-leave-park`; `partner-still`; `partner-zone-still` | the same | `partner-l-broken-down` (never seen) |
-| R-Solo | yes | `partner-leave-park`, `partner-still`, `partner-zone-still`, `partner-l-tip-park`; `partner-park-1` (never seen) | | `partner-l-broken-down` (never seen) |
+| R-NoCross | yes | `partner-l-tip-park` at 50 in/s; `partner-leave-park`; `partner-still` | the same | `partner-l-broken-down` (never seen) |
+| R-Solo | yes | `partner-leave-park`, `partner-still`; `partner-park-1` (never seen). Not `partner-l-tip-park`: a partner that shoots at LEFT is not who R-Solo runs beside (mentor, 28 Nov 2026) | | `partner-l-broken-down` (never seen) |
 | R-Solo-Nudge (draft, `drafts/`) | yes | `partner-push-start`, pushable: pushed off the wall into the LOADING ZONE | | |
 
 **The results table** in the workflow's job summary has a row per seed of each run: points, our
@@ -312,6 +341,7 @@ these spots**, so a reviewer reads steps and triggers, never coordinates:
 | `WALL_FLOWER_STAGING`, `SCORING_FLOWER_STAGING` | Where a Pick flower step starts (on the FLOWER's line, 18–24 in out). |
 | `GARDEN_STAGING` | Where a Garden gather step starts; the gather pose itself is the robot code's (`GardenFieldPoints`). |
 | `RIGHT_PARK`, `LEFT_PARK` | 14.5 in off the alliance wall, facing 0 (the intake toward the field), in the LOADING ZONE. |
+| `NECTAR_LEFT_CATCH`, `NECTAR_RIGHT_CATCH` | **Where an Auto receives the human player's NECTAR**, so the human player practises two targets (mentor, 28 Nov 2026; every Auto, R-Solo's last LEFT volley included). LEFT (40.2, 120.8, 215°): `LEFT_AUTO_OFFSET`'s place, the intake turned at the LOADING ZONE, about 3 ft from the release; L-RightUnderHive's NECTAR 1. RIGHT (32.1, 17.0, 109°, the heading the Clockwise draft uses too): the intake turned at the release, about 6 ft off; L-RightUnderHive's NECTAR 2. The NECTAR is fired from there turret-aimed (`LaunchOneAimed`, `AutoLaunchSpots.aimedShotProblem`), so they are not `…_AUTO_…` launch spots, whose heading aims a locked turret. How the human player rolls: `doc/human-player-playbook.md`. |
 | `PARTNER_STAGED_POLLEN` | Where a partner on `LEFT_START` sets its four preloads down for us: a drawing until a partner says where they stage (`partners/partner-l-stage-park` is the simulator's guess; see "Partner stand-ins"). |
 
 The eight old launch spots (`LAUNCH_CATCH`, `LAUNCH_CLOSE`, `LAUNCH_OFFSET` and `LAUNCH_CORNER` at each end) are no
@@ -334,6 +364,10 @@ turret, locked, aims at the CELL at that end from there, the frame stays inside 
 centre line (`AutoLaunchSpots.launchSpotProblem`, which `AutoVolleySpotsTest` holds every Auto to). The
 Visualizer turns a spot a Launch all fires from to face its CELL as you make or move it, so there is
 nothing to do by hand. A spot earns its place here when a second Auto wants it.
+A turret-aimed launch (`LaunchAllAimed` after a park, `LaunchOneAimed` for one piece) may be fired from any
+named spot whose heading keeps the near CELL inside the firing arc by 5 degrees, with the same frame rule
+(`AutoLaunchSpots.aimedShotProblem`; mentor, 28 Nov 2026): the robot need not face the CELL. It does not fire
+without a referenced pose, and a turret that cannot aim fires from home only where home points at the CELL.
 
 - **Using one.** In the Visualizer, pick it from a step's spot dropdown (under "Team spots"), or
   select a path and press 🔗 on its end in the Path panel, then pick the spot: the end jumps to it

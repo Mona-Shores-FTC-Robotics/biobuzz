@@ -21,13 +21,13 @@ public final class LRightUnderHiveAuto {
     public static final String SOURCE = "l-right-under-hive.pp";
 
     /** When the .pp was saved, Michigan time (empty if unknown); the OpMode's name on the Driver Station ends with it. */
-    public static final String SAVED = "11-27|1:36PM";
+    public static final String SAVED = "11-28|6:26AM";
 
     /** Registered robot commands this Auto uses; checked when the OpMode initialises. */
-    public static final String[] COMMANDS = {"LaunchAll", "PickFlower", "SpinUp"};
+    public static final String[] COMMANDS = {"CallNectar", "CatchNectar", "LaunchAll", "LaunchAllAimed", "LaunchOneAimed", "PickFlower", "SpinUp"};
 
     /** Registered robot triggers this Auto uses; checked when the OpMode initialises. */
-    public static final String[] TRIGGERS = {"CellUp"};
+    public static final String[] TRIGGERS = {"Always", "CellUp", "NectarIn"};
 
     /** The alliance the Auto was drawn for ("RED" or "BLUE"); the other alliance runs it rotated half a turn about the field centre. */
     public static final String DRAWN_FOR = "RED";
@@ -54,6 +54,9 @@ public final class LRightUnderHiveAuto {
         Pose leftStart = p.of(62.3, 133.8, 270);
         Pose rightAutoOffset = p.of(32.1, 16.4, 61);
         Pose wallFlowerStaging = p.of(23.1, 47.2, 180);
+        Pose lWallPark = p.of(14.5, 92.5, 90);
+        Pose nectarLeftCatch = p.of(40.2, 120.8, 215);
+        Pose nectarRightCatch = p.of(32.1, 17, 109);
 
         // Other poses the paths need (control points, unnamed endpoints).
         Pose leftStartStraightToLeftAutoOffsetControl1 = p.of(56, 124, 0);
@@ -91,34 +94,44 @@ public final class LRightUnderHiveAuto {
         Pose lateTip1RightAutoOffsetUpTheOuterLaneToLeftParkControl3 = p.of(33, 105, 0);
         Pose lateTip1RightAutoOffsetUpTheOuterLaneToLeftParkControl4 = p.of(22, 116, 0);
         Pose lateTip1RightAutoOffsetUpTheOuterLaneToLeftParkSegment1Start = p.of(14.5, 117.4, 61);
-        Pose leftAutoOffsetDownTheOuterLaneToWallFlowerStagingControl1 = p.of(32, 105, 0);
-        Pose leftAutoOffsetDownTheOuterLaneToWallFlowerStagingControl2 = p.of(30, 80, 0);
-        Pose leftAutoOffsetDownTheOuterLaneToWallFlowerStagingControl3 = p.of(27, 62, 0);
-        Pose guardAfterLoffWfWallFlowerStagingToLeftParkControl1 = p.of(30, 75, 0);
-        Pose guardAfterLoffWfWallFlowerStagingToLeftParkControl2 = p.of(30, 105, 0);
-        Pose guardAfterLoffWfWallFlowerStagingToLeftParkControl3 = p.of(22, 115, 0);
-        Pose wallFlowerStagingToRightAutoOffsetControl1 = p.of(26, 30, 0);
-        Pose guardAfterWfRoffRightAutoOffsetUpTheOuterLaneToLeftParkControl1 = p.of(30, 40, 0);
-        Pose guardAfterWfRoffRightAutoOffsetUpTheOuterLaneToLeftParkControl2 = p.of(33, 80, 0);
-        Pose guardAfterWfRoffRightAutoOffsetUpTheOuterLaneToLeftParkControl3 = p.of(33, 105, 0);
-        Pose guardAfterWfRoffRightAutoOffsetUpTheOuterLaneToLeftParkControl4 = p.of(22, 116, 0);
-        Pose guardAfterWfRoffRightAutoOffsetUpTheOuterLaneToLeftParkSegment1Start = p.of(14.5, 117.4, 61);
-        Pose rightAutoOffsetUpTheOuterLaneToLeftAutoOffsetControl1 = p.of(30, 30, 0);
-        Pose rightAutoOffsetUpTheOuterLaneToLeftAutoOffsetControl2 = p.of(33, 50, 0);
-        Pose rightAutoOffsetUpTheOuterLaneToLeftAutoOffsetControl3 = p.of(33, 80, 0);
-        Pose rightAutoOffsetUpTheOuterLaneToLeftAutoOffsetControl4 = p.of(33, 105, 0);
-        Pose rightAutoOffsetUpTheOuterLaneToLeftAutoOffsetSegment1Start = p.of(40.7, 121.1, 61);
-        Pose rightAutoOffsetUpTheOuterLaneToLeftAutoOffsetSegment1End = p.of(40.7, 121.1, 0);
-        Pose rightAutoOffsetUpTheOuterLaneToLeftAutoOffsetSegment2Heading = p.of(40.7, 121.1, 0);
-        Pose rightAutoOffsetUpTheOuterLaneToLeftAutoOffsetSegment3Start = p.of(40.7, 121.1, 0);
-        Pose guardAfterRoffLoffLeftAutoOffsetToLeftParkControl1 = p.of(28, 121, 0);
-        Pose leftDownLeftAutoOffsetToLeftParkControl1 = p.of(28, 121, 0);
-        Pose leftAutoOffsetToLeftParkControl1 = p.of(28, 121, 0);
-        Pose rightAutoOffsetUpTheOuterLaneToLeftParkControl1 = p.of(30, 40, 0);
-        Pose rightAutoOffsetUpTheOuterLaneToLeftParkControl2 = p.of(33, 80, 0);
-        Pose rightAutoOffsetUpTheOuterLaneToLeftParkControl3 = p.of(33, 105, 0);
-        Pose rightAutoOffsetUpTheOuterLaneToLeftParkControl4 = p.of(22, 116, 0);
-        Pose rightAutoOffsetUpTheOuterLaneToLeftParkSegment1Start = p.of(14.5, 117.4, 61);
+        Pose lateTip1Tip2EarlyRightAutoOffsetUpTheOuterLaneToLWallParkControl1 = p.of(30, 40, 0);
+        Pose lateTip1Tip2EarlyRightAutoOffsetUpTheOuterLaneToLWallParkControl2 = p.of(17, 62, 0);
+        Pose lateTip1Tip2EarlyRightAutoOffsetUpTheOuterLaneToLWallParkControl3 = p.of(14.5, 74, 0);
+        Pose nectarLeftCatchDownTheOuterLaneToWallFlowerStagingControl1 = p.of(31, 105, 0);
+        Pose nectarLeftCatchDownTheOuterLaneToWallFlowerStagingControl2 = p.of(30, 80, 0);
+        Pose nectarLeftCatchDownTheOuterLaneToWallFlowerStagingControl3 = p.of(27, 62, 0);
+        Pose guardAfterTurnWfWallFlowerStagingToLeftParkControl1 = p.of(30, 75, 0);
+        Pose guardAfterTurnWfWallFlowerStagingToLeftParkControl2 = p.of(30, 105, 0);
+        Pose guardAfterTurnWfWallFlowerStagingToLeftParkControl3 = p.of(22, 115, 0);
+        Pose nectarWallFlowerStagingToRightAutoOffsetControl1 = p.of(26, 30, 0);
+        Pose guardAfterWfRoff2RightAutoOffsetUpTheOuterLaneToLeftParkControl1 = p.of(30, 40, 0);
+        Pose guardAfterWfRoff2RightAutoOffsetUpTheOuterLaneToLeftParkControl2 = p.of(33, 80, 0);
+        Pose guardAfterWfRoff2RightAutoOffsetUpTheOuterLaneToLeftParkControl3 = p.of(33, 105, 0);
+        Pose guardAfterWfRoff2RightAutoOffsetUpTheOuterLaneToLeftParkControl4 = p.of(22, 116, 0);
+        Pose guardAfterWfRoff2RightAutoOffsetUpTheOuterLaneToLeftParkSegment1Start = p.of(14.5, 117.4, 61);
+        Pose nectarRightAutoOffsetUpTheOuterLaneToLeftAutoOffsetControl1 = p.of(30, 30, 0);
+        Pose nectarRightAutoOffsetUpTheOuterLaneToLeftAutoOffsetControl2 = p.of(33, 50, 0);
+        Pose nectarRightAutoOffsetUpTheOuterLaneToLeftAutoOffsetControl3 = p.of(33, 80, 0);
+        Pose nectarRightAutoOffsetUpTheOuterLaneToLeftAutoOffsetControl4 = p.of(33, 105, 0);
+        Pose nectarRightAutoOffsetUpTheOuterLaneToLeftAutoOffsetSegment1Start = p.of(40.7, 121.1, 61);
+        Pose nectarRightAutoOffsetUpTheOuterLaneToLeftAutoOffsetSegment1End = p.of(40.7, 121.1, 0);
+        Pose nectarRightAutoOffsetUpTheOuterLaneToLeftAutoOffsetSegment2Heading = p.of(40.7, 121.1, 0);
+        Pose nectarRightAutoOffsetUpTheOuterLaneToLeftAutoOffsetSegment3Start = p.of(40.7, 121.1, 0);
+        Pose guardAfterRoffLoff2LeftAutoOffsetToLeftParkControl1 = p.of(28, 121, 0);
+        Pose nectarLeftDownLeftAutoOffsetToLeftParkControl1 = p.of(28, 121, 0);
+        Pose nectarLeftAutoOffsetToLeftParkControl1 = p.of(28, 121, 0);
+        Pose guardAfterRoffTurn2NectarRightCatchUpTheOuterLaneToLWallParkControl1 = p.of(30, 40, 0);
+        Pose guardAfterRoffTurn2NectarRightCatchUpTheOuterLaneToLWallParkControl2 = p.of(17, 62, 0);
+        Pose guardAfterRoffTurn2NectarRightCatchUpTheOuterLaneToLWallParkControl3 = p.of(14.5, 74, 0);
+        Pose nectar2FiredNectarRightCatchUpTheOuterLaneToLWallParkControl1 = p.of(30, 40, 0);
+        Pose nectar2FiredNectarRightCatchUpTheOuterLaneToLWallParkControl2 = p.of(17, 62, 0);
+        Pose nectar2FiredNectarRightCatchUpTheOuterLaneToLWallParkControl3 = p.of(14.5, 74, 0);
+        Pose nectar2KeptRightDownNectarRightCatchUpTheOuterLaneToLWallParkControl1 = p.of(30, 40, 0);
+        Pose nectar2KeptRightDownNectarRightCatchUpTheOuterLaneToLWallParkControl2 = p.of(17, 62, 0);
+        Pose nectar2KeptRightDownNectarRightCatchUpTheOuterLaneToLWallParkControl3 = p.of(14.5, 74, 0);
+        Pose noNectar2NectarRightCatchUpTheOuterLaneToLWallParkControl1 = p.of(30, 40, 0);
+        Pose noNectar2NectarRightCatchUpTheOuterLaneToLWallParkControl2 = p.of(17, 62, 0);
+        Pose noNectar2NectarRightCatchUpTheOuterLaneToLWallParkControl3 = p.of(14.5, 74, 0);
 
         // Paths, written as the stock Visualizer export writes them.
         Path leftStartStraightToLeftAutoOffset = Paths.curve(leftStart, leftStartStraightToLeftAutoOffsetControl1, leftAutoOffset).linear(leftStart, leftAutoOffset);
@@ -133,15 +146,22 @@ public final class LRightUnderHiveAuto {
         Path afterTheFixLeftAutoOffsetToLeftPark = Paths.curve(leftAutoOffset, afterTheFixLeftAutoOffsetToLeftParkControl1, leftPark).linear(leftAutoOffset, leftPark);
         Path lateTip1NoTip2RightAutoOffsetUpTheOuterLaneToLeftPark = Paths.curve(rightAutoOffset, lateTip1NoTip2RightAutoOffsetUpTheOuterLaneToLeftParkControl1, lateTip1NoTip2RightAutoOffsetUpTheOuterLaneToLeftParkControl2, lateTip1NoTip2RightAutoOffsetUpTheOuterLaneToLeftParkControl3, lateTip1NoTip2RightAutoOffsetUpTheOuterLaneToLeftParkControl4, leftPark).heading(Interpolator.piecewise().until(0.3, Interpolator.linear(lateTip1NoTip2RightAutoOffsetUpTheOuterLaneToLeftParkSegment1Start, leftPark)).until(1, Interpolator.constant(leftPark)));
         Path lateTip1RightAutoOffsetUpTheOuterLaneToLeftPark = Paths.curve(rightAutoOffset, lateTip1RightAutoOffsetUpTheOuterLaneToLeftParkControl1, lateTip1RightAutoOffsetUpTheOuterLaneToLeftParkControl2, lateTip1RightAutoOffsetUpTheOuterLaneToLeftParkControl3, lateTip1RightAutoOffsetUpTheOuterLaneToLeftParkControl4, leftPark).heading(Interpolator.piecewise().until(0.3, Interpolator.linear(lateTip1RightAutoOffsetUpTheOuterLaneToLeftParkSegment1Start, leftPark)).until(1, Interpolator.constant(leftPark)));
-        Path leftAutoOffsetDownTheOuterLaneToWallFlowerStaging = Paths.curve(leftAutoOffset, leftAutoOffsetDownTheOuterLaneToWallFlowerStagingControl1, leftAutoOffsetDownTheOuterLaneToWallFlowerStagingControl2, leftAutoOffsetDownTheOuterLaneToWallFlowerStagingControl3, wallFlowerStaging).linear(leftAutoOffset, wallFlowerStaging);
-        Path guardAfterLoffWfWallFlowerStagingToLeftPark = Paths.curve(wallFlowerStaging, guardAfterLoffWfWallFlowerStagingToLeftParkControl1, guardAfterLoffWfWallFlowerStagingToLeftParkControl2, guardAfterLoffWfWallFlowerStagingToLeftParkControl3, leftPark).linear(wallFlowerStaging, leftPark);
-        Path wallFlowerStagingToRightAutoOffset = Paths.curve(wallFlowerStaging, wallFlowerStagingToRightAutoOffsetControl1, rightAutoOffset).linear(wallFlowerStaging, rightAutoOffset);
-        Path guardAfterWfRoffRightAutoOffsetUpTheOuterLaneToLeftPark = Paths.curve(rightAutoOffset, guardAfterWfRoffRightAutoOffsetUpTheOuterLaneToLeftParkControl1, guardAfterWfRoffRightAutoOffsetUpTheOuterLaneToLeftParkControl2, guardAfterWfRoffRightAutoOffsetUpTheOuterLaneToLeftParkControl3, guardAfterWfRoffRightAutoOffsetUpTheOuterLaneToLeftParkControl4, leftPark).heading(Interpolator.piecewise().until(0.3, Interpolator.linear(guardAfterWfRoffRightAutoOffsetUpTheOuterLaneToLeftParkSegment1Start, leftPark)).until(1, Interpolator.constant(leftPark)));
-        Path rightAutoOffsetUpTheOuterLaneToLeftAutoOffset = Paths.curve(rightAutoOffset, rightAutoOffsetUpTheOuterLaneToLeftAutoOffsetControl1, rightAutoOffsetUpTheOuterLaneToLeftAutoOffsetControl2, rightAutoOffsetUpTheOuterLaneToLeftAutoOffsetControl3, rightAutoOffsetUpTheOuterLaneToLeftAutoOffsetControl4, leftAutoOffset).heading(Interpolator.piecewise().until(0.25, Interpolator.linear(rightAutoOffsetUpTheOuterLaneToLeftAutoOffsetSegment1Start, rightAutoOffsetUpTheOuterLaneToLeftAutoOffsetSegment1End)).until(0.8, Interpolator.constant(rightAutoOffsetUpTheOuterLaneToLeftAutoOffsetSegment2Heading)).until(1, Interpolator.linear(rightAutoOffsetUpTheOuterLaneToLeftAutoOffsetSegment3Start, leftAutoOffset)));
-        Path guardAfterRoffLoffLeftAutoOffsetToLeftPark = Paths.curve(leftAutoOffset, guardAfterRoffLoffLeftAutoOffsetToLeftParkControl1, leftPark).linear(leftAutoOffset, leftPark);
-        Path leftDownLeftAutoOffsetToLeftPark = Paths.curve(leftAutoOffset, leftDownLeftAutoOffsetToLeftParkControl1, leftPark).linear(leftAutoOffset, leftPark);
-        Path leftAutoOffsetToLeftPark = Paths.curve(leftAutoOffset, leftAutoOffsetToLeftParkControl1, leftPark).linear(leftAutoOffset, leftPark);
-        Path rightAutoOffsetUpTheOuterLaneToLeftPark = Paths.curve(rightAutoOffset, rightAutoOffsetUpTheOuterLaneToLeftParkControl1, rightAutoOffsetUpTheOuterLaneToLeftParkControl2, rightAutoOffsetUpTheOuterLaneToLeftParkControl3, rightAutoOffsetUpTheOuterLaneToLeftParkControl4, leftPark).heading(Interpolator.piecewise().until(0.3, Interpolator.linear(rightAutoOffsetUpTheOuterLaneToLeftParkSegment1Start, leftPark)).until(1, Interpolator.constant(leftPark)));
+        Path lateTip1Tip2EarlyRightAutoOffsetUpTheOuterLaneToLWallPark = Paths.curve(rightAutoOffset, lateTip1Tip2EarlyRightAutoOffsetUpTheOuterLaneToLWallParkControl1, lateTip1Tip2EarlyRightAutoOffsetUpTheOuterLaneToLWallParkControl2, lateTip1Tip2EarlyRightAutoOffsetUpTheOuterLaneToLWallParkControl3, lWallPark).linear(rightAutoOffset, lWallPark);
+        Path leftAutoOffsetTurnTheIntakeToTheLoadingZone = Paths.line(leftAutoOffset, nectarLeftCatch).linear(leftAutoOffset, nectarLeftCatch);
+        Path guardAfterLoffTurnNectarLeftCatchToLeftPark = Paths.line(nectarLeftCatch, leftPark).linear(nectarLeftCatch, leftPark);
+        Path nectarLeftCatchDownTheOuterLaneToWallFlowerStaging = Paths.curve(nectarLeftCatch, nectarLeftCatchDownTheOuterLaneToWallFlowerStagingControl1, nectarLeftCatchDownTheOuterLaneToWallFlowerStagingControl2, nectarLeftCatchDownTheOuterLaneToWallFlowerStagingControl3, wallFlowerStaging).linear(nectarLeftCatch, wallFlowerStaging);
+        Path guardAfterTurnWfWallFlowerStagingToLeftPark = Paths.curve(wallFlowerStaging, guardAfterTurnWfWallFlowerStagingToLeftParkControl1, guardAfterTurnWfWallFlowerStagingToLeftParkControl2, guardAfterTurnWfWallFlowerStagingToLeftParkControl3, leftPark).linear(wallFlowerStaging, leftPark);
+        Path nectarWallFlowerStagingToRightAutoOffset = Paths.curve(wallFlowerStaging, nectarWallFlowerStagingToRightAutoOffsetControl1, rightAutoOffset).linear(wallFlowerStaging, rightAutoOffset);
+        Path guardAfterWfRoff2RightAutoOffsetUpTheOuterLaneToLeftPark = Paths.curve(rightAutoOffset, guardAfterWfRoff2RightAutoOffsetUpTheOuterLaneToLeftParkControl1, guardAfterWfRoff2RightAutoOffsetUpTheOuterLaneToLeftParkControl2, guardAfterWfRoff2RightAutoOffsetUpTheOuterLaneToLeftParkControl3, guardAfterWfRoff2RightAutoOffsetUpTheOuterLaneToLeftParkControl4, leftPark).heading(Interpolator.piecewise().until(0.3, Interpolator.linear(guardAfterWfRoff2RightAutoOffsetUpTheOuterLaneToLeftParkSegment1Start, leftPark)).until(1, Interpolator.constant(leftPark)));
+        Path nectarRightAutoOffsetUpTheOuterLaneToLeftAutoOffset = Paths.curve(rightAutoOffset, nectarRightAutoOffsetUpTheOuterLaneToLeftAutoOffsetControl1, nectarRightAutoOffsetUpTheOuterLaneToLeftAutoOffsetControl2, nectarRightAutoOffsetUpTheOuterLaneToLeftAutoOffsetControl3, nectarRightAutoOffsetUpTheOuterLaneToLeftAutoOffsetControl4, leftAutoOffset).heading(Interpolator.piecewise().until(0.25, Interpolator.linear(nectarRightAutoOffsetUpTheOuterLaneToLeftAutoOffsetSegment1Start, nectarRightAutoOffsetUpTheOuterLaneToLeftAutoOffsetSegment1End)).until(0.8, Interpolator.constant(nectarRightAutoOffsetUpTheOuterLaneToLeftAutoOffsetSegment2Heading)).until(1, Interpolator.linear(nectarRightAutoOffsetUpTheOuterLaneToLeftAutoOffsetSegment3Start, leftAutoOffset)));
+        Path guardAfterRoffLoff2LeftAutoOffsetToLeftPark = Paths.curve(leftAutoOffset, guardAfterRoffLoff2LeftAutoOffsetToLeftParkControl1, leftPark).linear(leftAutoOffset, leftPark);
+        Path nectarLeftDownLeftAutoOffsetToLeftPark = Paths.curve(leftAutoOffset, nectarLeftDownLeftAutoOffsetToLeftParkControl1, leftPark).linear(leftAutoOffset, leftPark);
+        Path nectarLeftAutoOffsetToLeftPark = Paths.curve(leftAutoOffset, nectarLeftAutoOffsetToLeftParkControl1, leftPark).linear(leftAutoOffset, leftPark);
+        Path rightAutoOffsetTurnTheIntakeToTheLoadingZone = Paths.line(rightAutoOffset, nectarRightCatch).linear(rightAutoOffset, nectarRightCatch);
+        Path guardAfterRoffTurn2NectarRightCatchUpTheOuterLaneToLWallPark = Paths.curve(nectarRightCatch, guardAfterRoffTurn2NectarRightCatchUpTheOuterLaneToLWallParkControl1, guardAfterRoffTurn2NectarRightCatchUpTheOuterLaneToLWallParkControl2, guardAfterRoffTurn2NectarRightCatchUpTheOuterLaneToLWallParkControl3, lWallPark).linear(nectarRightCatch, lWallPark);
+        Path nectar2FiredNectarRightCatchUpTheOuterLaneToLWallPark = Paths.curve(nectarRightCatch, nectar2FiredNectarRightCatchUpTheOuterLaneToLWallParkControl1, nectar2FiredNectarRightCatchUpTheOuterLaneToLWallParkControl2, nectar2FiredNectarRightCatchUpTheOuterLaneToLWallParkControl3, lWallPark).linear(nectarRightCatch, lWallPark);
+        Path nectar2KeptRightDownNectarRightCatchUpTheOuterLaneToLWallPark = Paths.curve(nectarRightCatch, nectar2KeptRightDownNectarRightCatchUpTheOuterLaneToLWallParkControl1, nectar2KeptRightDownNectarRightCatchUpTheOuterLaneToLWallParkControl2, nectar2KeptRightDownNectarRightCatchUpTheOuterLaneToLWallParkControl3, lWallPark).linear(nectarRightCatch, lWallPark);
+        Path noNectar2NectarRightCatchUpTheOuterLaneToLWallPark = Paths.curve(nectarRightCatch, noNectar2NectarRightCatchUpTheOuterLaneToLWallParkControl1, noNectar2NectarRightCatchUpTheOuterLaneToLWallParkControl2, noNectar2NectarRightCatchUpTheOuterLaneToLWallParkControl3, lWallPark).linear(nectarRightCatch, lWallPark);
 
         return kit.sequence(
                 kit.guarded("Auto", guardAfterStartLoffLeftAutoOffsetToLeftPark, 1.5,
@@ -168,35 +188,79 @@ public final class LRightUnderHiveAuto {
                                                                                                 kit.path("After the fix: LEFT_AUTO_OFFSET to LEFT_PARK", afterTheFixLeftAutoOffsetToLeftPark, 1.5)))))),
                                                         kit.afterMs(750).then(
                                                                 kit.guarded("Timed out", lateTip1NoTip2RightAutoOffsetUpTheOuterLaneToLeftPark, 3.2,
-                                                                        kit.firstOf("RIGHT up? (TIP 1 came late; now TIP 2)",
-                                                                                kit.atMatchSeconds(24.6).then(
+                                                                        kit.firstOf("RIGHT up by 22.4 s? (then R parks left: park by the wall)",
+                                                                                kit.atMatchSeconds(22.4).then(
                                                                                         kit.guarded("Timed out", lateTip1NoTip2RightAutoOffsetUpTheOuterLaneToLeftPark, 3.2,
-                                                                                                kit.path("Late TIP 1, no TIP 2: RIGHT_AUTO_OFFSET up the outer lane to LEFT_PARK", lateTip1NoTip2RightAutoOffsetUpTheOuterLaneToLeftPark, 3.2))),
+                                                                                                kit.firstOf("RIGHT up? (TIP 1 came late; now TIP 2)",
+                                                                                                        kit.atMatchSeconds(24.6).then(
+                                                                                                                kit.guarded("Timed out", lateTip1NoTip2RightAutoOffsetUpTheOuterLaneToLeftPark, 3.2,
+                                                                                                                        kit.path("Late TIP 1, no TIP 2: RIGHT_AUTO_OFFSET up the outer lane to LEFT_PARK", lateTip1NoTip2RightAutoOffsetUpTheOuterLaneToLeftPark, 3.2))),
+                                                                                                        kit.when("CellUp").then(
+                                                                                                                kit.guarded("If CellUp", lateTip1RightAutoOffsetUpTheOuterLaneToLeftPark, 3.2,
+                                                                                                                        kit.command("LaunchAll"),
+                                                                                                                        kit.path("Late TIP 1: RIGHT_AUTO_OFFSET up the outer lane to LEFT_PARK", lateTip1RightAutoOffsetUpTheOuterLaneToLeftPark, 3.2)))))),
                                                                                 kit.when("CellUp").then(
-                                                                                        kit.guarded("If CellUp", lateTip1RightAutoOffsetUpTheOuterLaneToLeftPark, 3.2,
+                                                                                        kit.guarded("If CellUp", lateTip1Tip2EarlyRightAutoOffsetUpTheOuterLaneToLWallPark, 2.6,
                                                                                                 kit.command("LaunchAll"),
-                                                                                                kit.path("Late TIP 1: RIGHT_AUTO_OFFSET up the outer lane to LEFT_PARK", lateTip1RightAutoOffsetUpTheOuterLaneToLeftPark, 3.2))))))))),
+                                                                                                kit.path("Late TIP 1, TIP 2 early: RIGHT_AUTO_OFFSET up the outer lane to L_WALL_PARK", lateTip1Tip2EarlyRightAutoOffsetUpTheOuterLaneToLWallPark, 2.6))))))))),
                                 kit.when("CellUp").then(
-                                        kit.guarded("If CellUp", rightAutoOffsetUpTheOuterLaneToLeftPark, 3.2,
-                                                kit.command("LaunchAll"),
-                                                kit.path("LEFT_AUTO_OFFSET down the outer lane to WALL_FLOWER_STAGING", leftAutoOffsetDownTheOuterLaneToWallFlowerStaging, 2.6, guardAfterLoffWfWallFlowerStagingToLeftPark, 2.6),
+                                        kit.guarded("If CellUp", guardAfterWfRoff2RightAutoOffsetUpTheOuterLaneToLeftPark, 3.2,
+                                                kit.command("CallNectar"),
+                                                kit.path("LEFT_AUTO_OFFSET: turn the intake to the LOADING ZONE", leftAutoOffsetTurnTheIntakeToTheLoadingZone, 0.5, guardAfterLoffTurnNectarLeftCatchToLeftPark, 1.5),
+                                                kit.commandAwayFromPark("LaunchAllAimed"),
+                                                kit.firstOf("Time for the human player's NECTAR? (a late TIP 1 skips the hold)",
+                                                        kit.atMatchSeconds(11),
+                                                        kit.when("Always").then(
+                                                                kit.firstOf("TIP 1 early? (then hold at most 2.5 s; else only to 12 s)",
+                                                                        kit.atMatchSeconds(9.5).then(
+                                                                                kit.firstOf("Hold for the human player's NECTAR, intake on: until it is in, or 12 s", kit.command("CatchNectar"),
+                                                                                        kit.atMatchSeconds(12),
+                                                                                        kit.when("NectarIn").then(
+                                                                                                kit.firstOf("LEFT up, and before 12 s? (fire the NECTAR at LEFT: R may then miss one)",
+                                                                                                        kit.atMatchSeconds(12),
+                                                                                                        kit.when("CellUp").then(
+                                                                                                                kit.command("LaunchOneAimed")))))),
+                                                                        kit.when("Always").then(
+                                                                                kit.firstOf("Hold for the human player's NECTAR, intake on: until it is in, at most 2.5 s", kit.command("CatchNectar"),
+                                                                                        kit.afterMs(2500),
+                                                                                        kit.when("NectarIn").then(
+                                                                                                kit.firstOf("LEFT up, and before 12 s? (fire the NECTAR at LEFT: R may then miss one)",
+                                                                                                        kit.atMatchSeconds(12),
+                                                                                                        kit.when("CellUp").then(
+                                                                                                                kit.command("LaunchOneAimed"))))))))),
+                                                kit.path("NECTAR_LEFT_CATCH down the outer lane to WALL_FLOWER_STAGING", nectarLeftCatchDownTheOuterLaneToWallFlowerStaging, 2.6, guardAfterTurnWfWallFlowerStagingToLeftPark, 2.6),
                                                 kit.command("PickFlower", 8),
-                                                kit.path("WALL_FLOWER_STAGING to RIGHT_AUTO_OFFSET", wallFlowerStagingToRightAutoOffset, 1.7, guardAfterWfRoffRightAutoOffsetUpTheOuterLaneToLeftPark, 3.2),
+                                                kit.path("NECTAR: WALL_FLOWER_STAGING to RIGHT_AUTO_OFFSET", nectarWallFlowerStagingToRightAutoOffset, 1.7, guardAfterWfRoff2RightAutoOffsetUpTheOuterLaneToLeftPark, 3.2),
                                                 kit.firstOf("RIGHT up? (TIP 2 came; else take this load to LEFT)",
                                                         kit.atMatchSeconds(21.5).then(
-                                                                kit.guarded("Timed out", leftDownLeftAutoOffsetToLeftPark, 1.5,
-                                                                        kit.path("RIGHT_AUTO_OFFSET up the outer lane to LEFT_AUTO_OFFSET", rightAutoOffsetUpTheOuterLaneToLeftAutoOffset, 3.2, guardAfterRoffLoffLeftAutoOffsetToLeftPark, 1.5),
+                                                                kit.guarded("Timed out", nectarLeftDownLeftAutoOffsetToLeftPark, 1.5,
+                                                                        kit.path("NECTAR: RIGHT_AUTO_OFFSET up the outer lane to LEFT_AUTO_OFFSET", nectarRightAutoOffsetUpTheOuterLaneToLeftAutoOffset, 3.2, guardAfterRoffLoff2LeftAutoOffsetToLeftPark, 1.5),
                                                                         kit.firstOf("LEFT still up? (TIP 2 is short: add this load)",
                                                                                 kit.atMatchSeconds(25.6).then(
-                                                                                        kit.guarded("Timed out", leftDownLeftAutoOffsetToLeftPark, 1.5,
-                                                                                                kit.path("LEFT down: LEFT_AUTO_OFFSET to LEFT_PARK", leftDownLeftAutoOffsetToLeftPark, 1.5))),
+                                                                                        kit.guarded("Timed out", nectarLeftDownLeftAutoOffsetToLeftPark, 1.5,
+                                                                                                kit.path("NECTAR, LEFT down: LEFT_AUTO_OFFSET to LEFT_PARK", nectarLeftDownLeftAutoOffsetToLeftPark, 1.5))),
                                                                                 kit.when("CellUp").then(
-                                                                                        kit.guarded("If CellUp", leftAutoOffsetToLeftPark, 1.5,
+                                                                                        kit.guarded("If CellUp", nectarLeftAutoOffsetToLeftPark, 1.5,
                                                                                                 kit.command("LaunchAll"),
-                                                                                                kit.path("LEFT_AUTO_OFFSET to LEFT_PARK", leftAutoOffsetToLeftPark, 1.5)))))),
+                                                                                                kit.path("NECTAR: LEFT_AUTO_OFFSET to LEFT_PARK", nectarLeftAutoOffsetToLeftPark, 1.5)))))),
                                                         kit.when("CellUp").then(
-                                                                kit.guarded("If CellUp", rightAutoOffsetUpTheOuterLaneToLeftPark, 3.2,
+                                                                kit.guarded("If CellUp", noNectar2NectarRightCatchUpTheOuterLaneToLWallPark, 2.6,
                                                                         kit.command("LaunchAll"),
-                                                                        kit.path("RIGHT_AUTO_OFFSET up the outer lane to LEFT_PARK", rightAutoOffsetUpTheOuterLaneToLeftPark, 3.2)))))))));
+                                                                        kit.command("CallNectar"),
+                                                                        kit.path("RIGHT_AUTO_OFFSET: turn the intake to the LOADING ZONE", rightAutoOffsetTurnTheIntakeToTheLoadingZone, 0.4, guardAfterRoffTurn2NectarRightCatchUpTheOuterLaneToLWallPark, 2.6),
+                                                                        kit.firstOf("Hold for NECTAR 2 (TIP 2 earned it), intake on: until it is in, or 26.0 s", kit.command("CatchNectar"),
+                                                                                kit.when("NectarIn").then(
+                                                                                        kit.guarded("If NectarIn", nectar2KeptRightDownNectarRightCatchUpTheOuterLaneToLWallPark, 2.6,
+                                                                                                kit.firstOf("RIGHT still up? (fire NECTAR 2 at RIGHT: TIP 3's spare)",
+                                                                                                        kit.when("CellUp").then(
+                                                                                                                kit.guarded("If CellUp", nectar2FiredNectarRightCatchUpTheOuterLaneToLWallPark, 2.6,
+                                                                                                                        kit.command("LaunchOneAimed"),
+                                                                                                                        kit.path("NECTAR 2 fired: NECTAR_RIGHT_CATCH up the outer lane to L_WALL_PARK", nectar2FiredNectarRightCatchUpTheOuterLaneToLWallPark, 2.6))),
+                                                                                                        kit.afterMs(150).then(
+                                                                                                                kit.guarded("Timed out", nectar2KeptRightDownNectarRightCatchUpTheOuterLaneToLWallPark, 2.6,
+                                                                                                                        kit.path("NECTAR 2 kept (RIGHT down): NECTAR_RIGHT_CATCH up the outer lane to L_WALL_PARK", nectar2KeptRightDownNectarRightCatchUpTheOuterLaneToLWallPark, 2.6)))))),
+                                                                                kit.atMatchSeconds(26).then(
+                                                                                        kit.guarded("Timed out", noNectar2NectarRightCatchUpTheOuterLaneToLWallPark, 2.6,
+                                                                                                kit.path("No NECTAR 2: NECTAR_RIGHT_CATCH up the outer lane to L_WALL_PARK", noNectar2NectarRightCatchUpTheOuterLaneToLWallPark, 2.6))))))))))));
     }
 }

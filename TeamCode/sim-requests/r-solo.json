@@ -35,17 +35,6 @@
       "partner": "PartnerStillAuto"
     },
     {
-      "name": "STILL in the LOADING ZONE (seen 3 of 32)",
-      "partner": "PartnerZoneStillAuto"
-    },
-    {
-      "name": "LEFT-SHOOT-PARK on time (seen 3 of 32)",
-      "partner": "PartnerLTipParkAuto",
-      "timing": {
-        "speed": 50
-      }
-    },
-    {
       "name": "dead on its start (never seen)",
       "partner": "PartnerLBrokenDownAuto"
     },
@@ -67,20 +56,16 @@
       "name": "contingency: our preloads miss, partner dead on its start (never seen)",
       "partner": "PartnerLBrokenDownAuto",
       "oursFails": "misses preloads"
-    },
-    {
-      "name": "contingency: our preloads miss, partner misses every shot",
-      "partner": "PartnerLTipParkAuto",
-      "oursFails": "misses preloads",
-      "fails": "misses"
     }
   ],
   "metadata": {
     "AutoSource": "r-solo.pp",
     "SavedBy": "dustinhans; the drive to RIGHT_AUTO_HIVE turns clear of the centre line",
     "SavedAt": "2026-11-18T21:08:00+00:00",
-    "SimNote": "Fresh run from master 23 Nov 2026: real robot (turret aiming), as both robots run now"
+    "SimNote": "R-Solo NECTAR draft 28 Nov 2026: the human player's NECTAR rolled at NECTAR_LEFT_CATCH (the team's LEFT NECTAR receive, LEFT_AUTO_OFFSET's place) during the last LEFT volley (placeholder roll: 24 in/s, released once R faces the zone)"
   },
-  "usual": true
+  "usual": true,
+  "scenario": "best",
+  "humanAimRolls": "40.2,120.8,215|8,98.3|24|facing"
 }
 

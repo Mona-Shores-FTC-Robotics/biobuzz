@@ -123,7 +123,7 @@ partner is **the park**, not `LEFT_AUTO_HIVE`.
 | Stand-in | Archetype | Verdict |
 |---|---|---|
 | `partner-leave-park` (new) | LEAVE-PARK | **added**: the commonest partner |
-| `partner-zone-still` (new) | STILL, in the LOADING ZONE | **added** |
+| `partner-zone-still` (new) | STILL, in the LOADING ZONE | added, then **retired**: not allowed at States (mentor, 28 Nov 2026) |
 | `partner-still` | STILL, in the corner | keep |
 | `partner-r-launch-park` | RIGHT-SHOOT-PARK | keep; vary with `lastShotS` (1–5 s seen) and `"fails": "misses"` |
 | `partner-l-tip-park` | LEFT-SHOOT-PARK | keep |

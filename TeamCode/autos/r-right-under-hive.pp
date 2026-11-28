@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "timestamp": "2026-11-27T18:36:20.000Z",
+  "timestamp": "2026-11-28T04:30:00.000Z",
   "startPoint": {
     "x": 55.6,
     "y": 7.7,
@@ -2479,6 +2479,99 @@
         "type": "constant",
         "degrees": 270
       }
+    },
+    {
+      "id": "link-31",
+      "name": "Link (never driven)",
+      "color": "#6b7280",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 59.2,
+        "y": 18.5
+      },
+      "controlPoints": [],
+      "heading": {
+        "type": "constant",
+        "degrees": 95.7
+      }
+    },
+    {
+      "id": "right-left-park",
+      "color": "#9c755f",
+      "name": "NECTAR 2 lane clear: R_RIGHT_CATCH nose first up the corridor under the HIVE to LEFT_PARK",
+      "locked": false,
+      "waitBeforeMs": 0,
+      "waitAfterMs": 0,
+      "waitBeforeName": "",
+      "waitAfterName": "",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 14.5,
+        "y": 117.4
+      },
+      "controlPoints": [
+        {
+          "x": 59.5,
+          "y": 40
+        },
+        {
+          "x": 60,
+          "y": 70
+        },
+        {
+          "x": 61,
+          "y": 100
+        },
+        {
+          "x": 62,
+          "y": 118
+        },
+        {
+          "x": 58,
+          "y": 112
+        },
+        {
+          "x": 40,
+          "y": 106
+        },
+        {
+          "x": 28,
+          "y": 112
+        }
+      ],
+      "heading": {
+        "type": "piecewise",
+        "startDeg": 95.7,
+        "endDeg": 0,
+        "degrees": 0,
+        "reverse": false,
+        "piecewiseHeading": {
+          "segments": [
+            {
+              "startProgress": 0,
+              "endProgress": 0.55,
+              "interpolationType": "linear",
+              "reversed": false,
+              "continueFromPrevious": false,
+              "parameters": {
+                "startDeg": 95.7,
+                "endDeg": 90
+              }
+            },
+            {
+              "startProgress": 0.55,
+              "endProgress": 1,
+              "interpolationType": "linear",
+              "reversed": false,
+              "continueFromPrevious": false,
+              "parameters": {
+                "startDeg": 90,
+                "endDeg": 0
+              }
+            }
+          ]
+        }
+      }
     }
   ],
   "shapes": [
@@ -2967,6 +3060,14 @@
     {
       "kind": "path",
       "lineId": "exit-park-16"
+    },
+    {
+      "kind": "path",
+      "lineId": "link-31"
+    },
+    {
+      "kind": "path",
+      "lineId": "right-left-park"
     }
   ],
   "fieldPoints": [],
@@ -3073,6 +3174,11 @@
         59.2,
         20.9,
         96.1
+      ],
+      "LEFT_PARK": [
+        14.5,
+        117.4,
+        0
       ]
     },
     "pathEnds": {
@@ -3126,7 +3232,8 @@
       "left-down-10": "R_UNDER_EXIT",
       "exit-park-19": "RIGHT_PARK_WALL",
       "exit-park-20": "RIGHT_PARK_WALL",
-      "start-hive": "RIGHT_AUTO_HIVE"
+      "start-hive": "RIGHT_AUTO_HIVE",
+      "right-left-park": "LEFT_PARK"
     },
     "cards": [
       {
@@ -3261,35 +3368,31 @@
                             ],
                             "cards": [
                               {
-                                "id": "c28-choice",
+                                "id": "c5-left-sf",
+                                "kind": "path",
+                                "lineId": "left-sf",
+                                "park": false
+                              },
+                              {
+                                "id": "c6-pickflower",
+                                "kind": "action",
+                                "name": "PickFlower",
+                                "timeoutS": 8
+                              },
+                              {
+                                "id": "c7-sf-down",
+                                "kind": "path",
+                                "lineId": "sf-down",
+                                "park": false
+                              },
+                              {
+                                "id": "c202-check",
                                 "kind": "firstOf",
-                                "label": "SCORING FLOWER load: to RIGHT for TIP 3, or to LEFT first",
-                                "choice": "FLOWER load",
+                                "label": "RIGHT up already? (TIP 2 came in time for L's NECTAR 2: fire, park left)",
                                 "rows": [
                                   {
-                                    "when": [
-                                      "FLOWER load"
-                                    ],
-                                    "label": "TIP 3",
+                                    "afterMs": 300,
                                     "cards": [
-                                      {
-                                        "id": "c5-left-sf",
-                                        "kind": "path",
-                                        "lineId": "left-sf",
-                                        "park": false
-                                      },
-                                      {
-                                        "id": "c6-pickflower",
-                                        "kind": "action",
-                                        "name": "PickFlower",
-                                        "timeoutS": 8
-                                      },
-                                      {
-                                        "id": "c7-sf-down",
-                                        "kind": "path",
-                                        "lineId": "sf-down",
-                                        "park": false
-                                      },
                                       {
                                         "id": "c11-check",
                                         "kind": "firstOf",
@@ -3330,157 +3433,20 @@
                                     ]
                                   },
                                   {
-                                    "afterMs": 0,
-                                    "label": "SURE TIP 2",
+                                    "when": [
+                                      "RightCellUp"
+                                    ],
                                     "cards": [
                                       {
-                                        "id": "c24-left-sf",
-                                        "kind": "path",
-                                        "lineId": "left-sf-2",
-                                        "park": false
-                                      },
-                                      {
-                                        "id": "c25-pickflower",
+                                        "id": "c203-launchall",
                                         "kind": "action",
-                                        "name": "PickFlower",
-                                        "timeoutS": 8
+                                        "name": "LaunchAll"
                                       },
                                       {
-                                        "id": "c26-sf-left",
+                                        "id": "c201-right-left-park",
                                         "kind": "path",
-                                        "lineId": "sf-left",
-                                        "park": false
-                                      },
-                                      {
-                                        "id": "c27-hold",
-                                        "kind": "firstOf",
-                                        "label": "TIP 2, if LEFT has its 8, has come by now",
-                                        "rows": [
-                                          {
-                                            "afterMs": 19800,
-                                            "matchClock": true,
-                                            "cards": []
-                                          }
-                                        ]
-                                      },
-                                      {
-                                        "id": "c23-check",
-                                        "kind": "firstOf",
-                                        "label": "LEFT still up? (TIP 2 has not come: this load tops LEFT up)",
-                                        "rows": [
-                                          {
-                                            "when": [
-                                              "LeftCellUp"
-                                            ],
-                                            "cards": [
-                                              {
-                                                "id": "c19-check",
-                                                "kind": "firstOf",
-                                                "label": "Time to top LEFT up?",
-                                                "rows": [
-                                                  {
-                                                    "afterMs": 21300,
-                                                    "cards": [
-                                                      {
-                                                        "id": "c16-hold",
-                                                        "kind": "firstOf",
-                                                        "label": "Until L is off the outer lane",
-                                                        "rows": [
-                                                          {
-                                                            "afterMs": 22600,
-                                                            "matchClock": true,
-                                                            "cards": []
-                                                          }
-                                                        ]
-                                                      },
-                                                      {
-                                                        "id": "c17-left-down",
-                                                        "kind": "path",
-                                                        "lineId": "left-down-2",
-                                                        "park": false,
-                                                        "through": true
-                                                      },
-                                                      {
-                                                        "id": "c18-exit-park",
-                                                        "kind": "path",
-                                                        "lineId": "exit-park-4",
-                                                        "park": true
-                                                      }
-                                                    ],
-                                                    "matchClock": true
-                                                  },
-                                                  {
-                                                    "when": [
-                                                      "Always"
-                                                    ],
-                                                    "cards": [
-                                                      {
-                                                        "id": "c12-launchall",
-                                                        "kind": "action",
-                                                        "name": "LaunchAll"
-                                                      },
-                                                      {
-                                                        "id": "c13-hold",
-                                                        "kind": "firstOf",
-                                                        "label": "Until L is off the outer lane",
-                                                        "rows": [
-                                                          {
-                                                            "afterMs": 22600,
-                                                            "matchClock": true,
-                                                            "cards": []
-                                                          }
-                                                        ]
-                                                      },
-                                                      {
-                                                        "id": "c14-left-down",
-                                                        "kind": "path",
-                                                        "lineId": "left-down",
-                                                        "park": false,
-                                                        "through": true
-                                                      },
-                                                      {
-                                                        "id": "c15-exit-park",
-                                                        "kind": "path",
-                                                        "lineId": "exit-park-2",
-                                                        "park": true
-                                                      }
-                                                    ]
-                                                  }
-                                                ]
-                                              }
-                                            ]
-                                          },
-                                          {
-                                            "afterMs": 150,
-                                            "cards": [
-                                              {
-                                                "id": "c20-hold",
-                                                "kind": "firstOf",
-                                                "label": "Until L is off the outer lane",
-                                                "rows": [
-                                                  {
-                                                    "afterMs": 22600,
-                                                    "matchClock": true,
-                                                    "cards": []
-                                                  }
-                                                ]
-                                              },
-                                              {
-                                                "id": "c21-left-down",
-                                                "kind": "path",
-                                                "lineId": "left-down-3",
-                                                "park": false,
-                                                "through": true
-                                              },
-                                              {
-                                                "id": "c22-exit-park",
-                                                "kind": "path",
-                                                "lineId": "exit-park-6",
-                                                "park": true
-                                              }
-                                            ]
-                                          }
-                                        ]
+                                        "lineId": "right-left-park",
+                                        "park": true
                                       }
                                     ]
                                   }
@@ -3785,7 +3751,8 @@
       "link-27",
       "link-28",
       "link-29",
-      "link-30"
+      "link-30",
+      "link-31"
     ],
     "parkFrom": {
       "c3-start-garden": "garden-park",
@@ -3810,9 +3777,10 @@
     },
     "teamSpots": [
       "GARDEN_STAGING",
-      "SCORING_FLOWER_STAGING",
+      "LEFT_PARK",
+      "RIGHT_AUTO_HIVE",
       "RIGHT_START",
-      "RIGHT_AUTO_HIVE"
+      "SCORING_FLOWER_STAGING"
     ],
     "exportName": "R-RightUnderHive"
   }

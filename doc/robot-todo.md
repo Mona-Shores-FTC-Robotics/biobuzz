@@ -15,6 +15,21 @@ R-Solo running build `733501e`, with the fourth-shot cutoff active and the park 
 at about 28.5 s. Earlier claims that nothing after PR #422 had run are superseded;
 this is not a claim that every unchecked item below has passed.
 
+## Next robot session: the top 5 (28 Nov 2026, mentor)
+
+Everything below waits on the robot; these five settle the decisions in flight, in this order. Each
+says what it decides. Take a line off here when its item below is done.
+
+1. **The LEFT offset volley against `LEFT_AUTO_HIVE`** ("Human NECTAR in AUTO" below). Decides whether
+   the shared LEFT NECTAR spot stays where it is, which every NECTAR Auto uses.
+2. **The NECTAR roll reaches the intake, 9 of 10** (same group). Decides whether the human-NECTAR plans
+   are real at all, and gives the simulator its roll speed.
+3. **The colour sensor reads a rolled NECTAR right after a volley** (same group). A misread keeps the
+   gate shut and loses the NECTAR shot.
+4. **`LaunchOneAimed` feeds and counts one ball** (same group). Every NECTAR shot is this card.
+5. **The turret's swing before the NoCross NECTAR draft's last volley** (PR #805). The simulator logged
+   342°. Bench only, and only if the trace in #805 finds the code really turns that far.
+
 ## Heading lock, the driver's R1 (Saturday 28 Nov 2026, either robot, Basic Drive, a stopwatch)
 
 R1 held: the robot turns to the nearest field cardinal and holds it, and the left stick within 20°
@@ -440,6 +455,99 @@ median 20 ms on both robots at both events; the subsystems' updates are 18 of it
       call; about 13 log channels and some logic), and `/Loop/Subsystem/LauncherSubsystemMs` no longer
       shows 8–9 ms loops every 250 ms while spinning, only single 4–5 ms ones. **Stop:** the median up by
       more than 1 ms → the PR, with both logs.
+
+## Human NECTAR in AUTO: L-RightUnderHive's NECTAR shot (either robot, a NECTAR of each colour, a second person, the phone)
+
+Master's R-RightUnderHive with L-RightUnderHive (both NECTARs, PR #792).
+**NECTAR 1:** once LEFT is up, L lights the alliance colour (`CallNectar`), turns on the spot at `LEFT_AUTO_OFFSET` to
+215° (`NECTAR_LEFT_CATCH`: its intake at the LOADING ZONE, the turret on the LEFT CELL about 84° left of forward), fires its
+preloads there turret-aimed (`LaunchAllAimed`, `kit.commandAwayFromPark`) while the human player rolls the NECTAR TIP 1
+earned, holds with the intake on (`CatchNectar`) until `NectarIn` or at most 2.5 s, fires it at LEFT (`LaunchOneAimed`)
+and leaves for the WALL FLOWER. **NECTAR 2:** after its WALL FLOWER volley at `RIGHT_AUTO_OFFSET`, L lights again, turns
+to 109° (`NECTAR_RIGHT_CATCH`), holds until `NectarIn` or 26.0 s, fires it at RIGHT (the turret about 45° right) and
+parks at `L_WALL_PARK`; R, if RIGHT is already up when it arrives, fires and parks at `LEFT_PARK` back under the HIVE.
+There is no INIT row to set (the old `FLOWER load` row is gone: R always takes TIP 3). None of it
+has run on a robot. Simulated at Fruitport rates with FLOWER picks 4 of 4 and no feed jams: 91 of 120 three-TIP runs,
+every one parked, one contact; the failures are NECTARs not caught (NECTAR 1 82 of 120, NECTAR 2 71 of 108) with a
+missed shot, so the checks below in this order decide it.
+
+- [ ] **The LEFT offset volley against `LEFT_AUTO_HIVE`** (decides the shared LEFT NECTAR spot). HIVE
+      upright with the LEFT CELL set up, 4 POLLEN a volley, phone filming the CELL. **A:** 5 volleys from
+      `LEFT_AUTO_HIVE`, locked forward, as the Autos fire there today (L-NoCross's preloads). **B:** 5 volleys
+      from `NECTAR_LEFT_CATCH` (40.2, 120.8, 215°), turret-aimed about 84° left of forward, as L-RightUnderHive,
+      R-Solo, R-LeftUnderHive and the Clockwise draft fire there; someone rolls a NECTAR into the intake
+      during the last 3, to check a piece coming in does not upset the feed. **Record** balls in of 20 for each,
+      and whether the misses go long, short or wide. **Good:** B within 1 ball of A → the spot stays.
+      **Tune:** B 2 to 3 worse → a session tries a `LaunchSpeedTable` fix for that range and turret angle,
+      and B runs once more. **Stop:** still worse → the shared LEFT spot moves toward the HIVE, and every
+      Auto that uses it is re-simulated (L-RightUnderHive is the hard one: R stands by `LEFT_AUTO_HIVE` then).
+- [ ] **The colour sensor reads a rolled NECTAR at the entrance, during and after a volley.** Basic Drive,
+      alliance set, intake on: roll our NECTAR in from 30 in, ten times with the lane empty and the launcher
+      idle, ten with the launcher at speed just after a volley (the wheels still spinning down, the feeder
+      just stopped). **Good:** the lane shows it as ours every time (`read_logs.py series <log> /Events |
+      grep "NECTAR in"`, and the Robot page's lane letters), no reject burst. **Stop:** one read as the other
+      alliance's or as unknown → the gate stays shut and L carries it, which is safe, but the shot is lost:
+      the log's hue and brightness to the PR.
+- [ ] **The one-ball feed is long enough, and the shot is counted.** A two-card test Auto, one NECTAR in the
+      lane, `LaunchOneAimed` at a spot that aims the turret about 80° left; five times, filmed. **Good:** the
+      ball leaves every time, and the log says `LaunchOneAimed fed … (…, ended at the last counted shot): 1
+      shots detected` in under 1.2 s. **Tune:** it ends on its 1.2 s backstop with the ball already gone →
+      the dip detector missed a lone NECTAR (`read_logs.py launcher`); the ball is still in the lane at the
+      backstop → raise `LaunchCards.launchOneAimedFeedS`. `LaunchOne` itself still feeds 0.5 s
+      (`launchOneFeedS`, never measured), shorter than the 0.75 to 0.85 s from gate to first ball: with one
+      piece and a shut gate it probably fires nothing. Try it five times and put the number that works in a PR.
+- [ ] **The light tells the human player when to roll** (`claude/nectar-light`). The draft L alone, five runs,
+      the human player at the LOADING ZONE. **Good:** as L starts its turn to 215° (`CallNectar`) the light
+      flashes the alliance's colour at 2 Hz, through the volley, flashes faster (4 Hz) from 1.5 s into the hold
+      (`IndicatorSubsystem.NECTAR_FAST_AFTER_MS`), and goes dark (or green, the NECTAR in) as the hold ends;
+      the human player can see it from the zone and rolls on it. **Tune:** the fast flash comes too late to act
+      on → lower `NECTAR_FAST_AFTER_MS` in Panels; nobody can tell the two rates apart → note it in the PR.
+- [ ] **The turret holds the CELL through the turn, at about 84° left.** The draft L alone, five runs, filmed
+      from above the turret. **Good:** `/Turret/…` shows the aim within 2° of the LEFT CELL from the end of
+      the turn to the shot, inside the arc (the shot needs 5° of margin: `AutoLaunchSpots.AIMED_SHOT_ARC_MARGIN_DEG`),
+      and the NECTAR goes in. **Stop:** `LaunchOneAimed: not firing, …` in the log (the hold dropped, the aim
+      at the arc's edge, the pose not referenced) → the reason to the PR; the robot kept the NECTAR, as it should.
+      **Never** run it with the turret locked forward expecting a shot: it refuses, by design, because home at
+      215° points at the alliance wall and the human player.
+- [ ] **A turn on the spot as a drawn path.** The draft's turn is a 0.6 in path that turns 84°. **Good:** it
+      ends within 1 in and 2° of the drawn end in under 1 s (`read_logs.py legs`; the simulator gives it
+      0.3 s, a real turn at 150°/s takes about 0.6). **Stop:** it wanders or takes over 1.5 s → say so in the PR.
+- [ ] **The human player's release after TIP 1.** With the robot running the draft, the human releases the
+      NECTAR low onto the LOADING ZONE tile as the CELL settles, rolled at the robot's intake (about 30 in
+      away), and never before L has started turning (a ball at a robot that still holds 4, or at its side,
+      is wasted). Ten runs: write down the seconds from TIP 1 settled to release and to the ball in the
+      intake, and how many are in by 12.0 s. The simulator uses 1 s to release and about 2.4 s of roll,
+      placeholders both. **Good:** 8 of 10 in the lane by 12.0 s. If most are in by 11 s, move the hold
+      earlier in the Visualizer: each half second is L's margin at `RIGHT_AUTO_OFFSET`.
+- [ ] **`PickNectar`, the drive-in grab, stays a placeholder.** If the roll proves unreliable and a still drop
+      mid-zone is wanted instead: NECTAR's webcam HSV range (`PieceVisionSubsystem`, still -1), and a FLOWER
+      pick that starts with one piece held stopping at four (feed one NECTAR in by hand, D-pad up at the WALL
+      FLOWER, five times: 3 POLLEN come in and the light goes green).
+
+- [ ] **The NECTAR roll reaches L, both NECTARs** (the draft above; the human player at the LOADING ZONE, L placed
+      by hand). NECTAR 1: L at `NECTAR_LEFT_CATCH` (40.2, 120.8, 215°), released as L's light starts. NECTAR 2: L at
+      `NECTAR_RIGHT_CATCH` (32.1, 17.0, 109°), a 76 in roll, released once TIP 2 has settled. Ten each, filmed.
+      **Good:** caught 9 of 10 or better, within about 5 in of the intake's middle. **Record** the release to
+      catch time and the misses' reason (short, wide, knocked by a loose piece). The simulator assumes 24 in/s, 2°
+      spread, released 0.5 s after the cue: put the measured speed and spread in a PR (`humanAimRolls` in
+      `TeamCode/sim-requests/r-right-under-hive.json`). **If 76 in does not reach:** the NECTAR 2 hold has a 20 to
+      30 in drive-forward version, one parameter away (the study's scripts); check the intake runs on that drive.
+- [ ] **Shots from 51 in stay in.** From `RIGHT_AUTO_OFFSET` and `R_RIGHT_CATCH`, a volley of 4, five volleys each,
+      filmed. **Record** how many of 20 stay in. The simulator uses Belding's 0.90 there (Fruitport's Autos fired
+      only from 39 in, 0.94), and most of its missed shots are long ones from here: the count goes in a PR
+      (`FruitportCalibration.STAY_IN`'s 53.9 in row, or a new 51 in row).
+- [ ] **The NECTAR 2 shot:** `LaunchOneAimed` from 109° at `NECTAR_RIGHT_CATCH`, the turret about 45° right of
+      forward. Five times. **Good:** the NECTAR goes in and the log's `LaunchOneAimed fed … 1 shots detected`.
+- [ ] **R's park back under the HIVE** (`R_RIGHT_CATCH` nose first to `LEFT_PARK`). Five runs, filmed from the end
+      of the field. **Good:** about 4.1 s, clear of the HIVE's foot bar (2.2 in in the plan) and short of the centre
+      line (1.2 in). **Stop:** it touches the foot bar or reaches over the line: the clearance to the PR, and the
+      NECTAR 2 draft does not go to an event until the path is moved.
+- [ ] **A volley that fires nothing with balls in the lane** (any Auto, any run): count it with the volleys it was
+      among. The simulator assumes no feed jams (`BeldingCalibration.feedJamChance` 0): at 10% a volley the pair's
+      three-TIP runs fall from 91 to 50 of 120, so the real rate matters. The count goes in a PR.
+- [ ] **R-LeftUnderHive's catch on `NECTAR_LEFT_CATCH`** (R arrives with its WALL FLOWER load at about 11.4 s, turns to 215°, fires it at LEFT aimed, holds to 14.5 s): the same roll as L's NECTAR 1, five runs beside L-LeftUnderHive, filmed. **Good:** in by 14.5 s and fired at LEFT, R away to the SCORING FLOWER before 16 s.
+- [ ] **Then the whole pair, filmed,** a human player for both NECTARs: five runs,
+      the match logs pulled (`tools/pull-logs`).
 
 ## The NECTAR gate (Fruitport, 21 Nov): before the State Championship
 

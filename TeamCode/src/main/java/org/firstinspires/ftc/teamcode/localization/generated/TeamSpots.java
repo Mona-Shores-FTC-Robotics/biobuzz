@@ -16,6 +16,8 @@ public final class TeamSpots {
     public static final TeamSpot LEFT_AUTO_OFFSET = new TeamSpot("LEFT_AUTO_OFFSET", 40.7, 121.1, 298.7);
     public static final TeamSpot LEFT_PARK = new TeamSpot("LEFT_PARK", 14.5, 117.4, 0.0);
     public static final TeamSpot LEFT_START = new TeamSpot("LEFT_START", 62.3, 133.8, 270.0);
+    public static final TeamSpot NECTAR_LEFT_CATCH = new TeamSpot("NECTAR_LEFT_CATCH", 40.2, 120.8, 215.0);
+    public static final TeamSpot NECTAR_RIGHT_CATCH = new TeamSpot("NECTAR_RIGHT_CATCH", 32.1, 17.0, 109.0);
     public static final TeamSpot PARTNER_STAGED_POLLEN = new TeamSpot("PARTNER_STAGED_POLLEN", 25.6, 130.8, 95.0);
     public static final TeamSpot RIGHT_AUTO_FIX_TIP = new TeamSpot("RIGHT_AUTO_FIX_TIP", 55.3, 25.7, 90.0);
     public static final TeamSpot RIGHT_AUTO_HIVE = new TeamSpot("RIGHT_AUTO_HIVE", 59.2, 20.9, 96.1);
@@ -27,6 +29,6 @@ public final class TeamSpots {
 
     /** Every spot, in spots.json's order. */
     public static TeamSpot[] all() {
-        return new TeamSpot[] {GARDEN_STAGING, LEFT_AUTO_HIVE, LEFT_AUTO_OFFSET, LEFT_PARK, LEFT_START, PARTNER_STAGED_POLLEN, RIGHT_AUTO_FIX_TIP, RIGHT_AUTO_HIVE, RIGHT_AUTO_OFFSET, RIGHT_PARK, RIGHT_START, SCORING_FLOWER_STAGING, WALL_FLOWER_STAGING};
+        return new TeamSpot[] {GARDEN_STAGING, LEFT_AUTO_HIVE, LEFT_AUTO_OFFSET, LEFT_PARK, LEFT_START, NECTAR_LEFT_CATCH, NECTAR_RIGHT_CATCH, PARTNER_STAGED_POLLEN, RIGHT_AUTO_FIX_TIP, RIGHT_AUTO_HIVE, RIGHT_AUTO_OFFSET, RIGHT_PARK, RIGHT_START, SCORING_FLOWER_STAGING, WALL_FLOWER_STAGING};
     }
 }
