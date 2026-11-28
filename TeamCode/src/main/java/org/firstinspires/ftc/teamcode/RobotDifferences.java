@@ -163,6 +163,12 @@ public final class RobotDifferences {
                     TurretSubsystem.homeSwitchMaxBandDeg = 14.0;
                 });
 
+        differs(RobotIdentity.TEAM_19429,
+                "Auto INIT sweeps the turret to find its home switch: bench-checked and reliable"
+                        + " from its starts, zero on the mark, holding at the 5 deg aim offset (mentor,"
+                        + " 28 Nov 2026)",
+                () -> TurretSubsystem.homeSweep = true);
+
         // ---------------------------------------------------------------- 20245 (Ultraviolet)
         // The shared values were mostly measured on 20245.
         differs(RobotIdentity.TEAM_20245,

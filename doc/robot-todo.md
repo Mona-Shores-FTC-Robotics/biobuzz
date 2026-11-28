@@ -817,6 +817,8 @@ Each step stands alone: what to run, what good looks like, when to stop. Push th
       0.4 to 1.3° off it (19 Nov 2026, 00:18 logs). Leave 0.2 unless it swings past.
 - [ ] Orange light on 20245; LOCKED Circle on 20245
 12. **The turret home switch, both robots** (for States; 20 Nov 2026 on 19429, 22 Nov 2026 on 20245;
+    **19429 passed (28 Nov 2026, mentor):** switch reads, band calibrated (offset -0.5°, max band 14°,
+    #817), INIT sweep reliable; `homeSweep` on in its `RobotDifferences`. 20245 still to do.
     none of it has run on a robot yet). A REV Magnetic Limit Switch (`DeviceNames.TURRET_HOME`, an
     optional device like the beam breaks) under a magnet on the back of the turret, over it on the
     mark. Both XMLs declare it on the Control Hub's digital connector 0-1, channel 1. Two switches,
