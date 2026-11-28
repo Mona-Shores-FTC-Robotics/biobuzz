@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "timestamp": "2026-11-28T11:13:29.205Z",
+  "timestamp": "2026-11-28T12:36:55.000Z",
   "startPoint": {
     "x": 62.3,
     "y": 133.8,
@@ -235,7 +235,7 @@
     {
       "id": "l-to-offset-garden",
       "color": "#4e79a7",
-      "name": "GARDEN to RIGHT_CLOCKWISE_NECTAR",
+      "name": "GARDEN to NECTAR_RIGHT_CATCH",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
@@ -244,7 +244,7 @@
       "kind": "atomic",
       "endPoint": {
         "x": 32.1,
-        "y": 16.4
+        "y": 17
       },
       "controlPoints": [
         {
@@ -639,7 +639,7 @@
     {
       "id": "l-to-offset-flower",
       "color": "#4e79a7",
-      "name": "FLOWER to RIGHT_CLOCKWISE_NECTAR",
+      "name": "FLOWER to NECTAR_RIGHT_CATCH",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
@@ -648,7 +648,7 @@
       "kind": "atomic",
       "endPoint": {
         "x": 32.1,
-        "y": 16.4
+        "y": 17
       },
       "controlPoints": [
         {
@@ -1029,19 +1029,19 @@
         119,
         345
       ],
-      "RIGHT_CLOCKWISE_NECTAR": [
+      "NECTAR_RIGHT_CATCH": [
         32.1,
-        16.4,
+        17,
         109
       ]
     },
     "pathEnds": {
       "l-open": "LEFT_AUTO_HIVE",
       "l-catch-park": "LEFT_AIMED_PARK",
-      "l-to-offset-garden": "RIGHT_CLOCKWISE_NECTAR",
+      "l-to-offset-garden": "NECTAR_RIGHT_CATCH",
       "l-under-flower": "LANE_END",
       "l-pickup-flower": "WALL_FLOWER_STAGING",
-      "l-to-offset-flower": "RIGHT_CLOCKWISE_NECTAR",
+      "l-to-offset-flower": "NECTAR_RIGHT_CATCH",
       "l-pickup-garden": "GARDEN_STAGING",
       "l-rescue": "RIGHT_AUTO_FIX_TIP",
       "l-pickup-park-garden": "LEFT_AIMED_PARK",
@@ -1359,6 +1359,7 @@
       "GARDEN_STAGING",
       "LEFT_AUTO_HIVE",
       "LEFT_START",
+      "NECTAR_RIGHT_CATCH",
       "RIGHT_AUTO_FIX_TIP",
       "WALL_FLOWER_STAGING"
     ],
