@@ -169,6 +169,29 @@ public final class AutoSim {
      * drill has timed a human's release or measured a roll's speed and spread.
      */
     static String[] humanAimRolls;
+
+    /** Each generated Auto's INIT menu, built once ({@link #menuOf}). */
+    private static final java.util.Map<Class<?>, org.firstinspires.ftc.teamcode.autokit.AutoOption[]> MENUS =
+            new java.util.concurrent.ConcurrentHashMap<>();
+
+    static org.firstinspires.ftc.teamcode.autokit.AutoOption[] menuOf(Class<?> auto) {
+        try {
+            Class<?> opMode = Class.forName("org.firstinspires.ftc.teamcode.opmodes.auto." + auto.getSimpleName() + "OpMode");
+            if (org.firstinspires.ftc.teamcode.opmodes.auto.BuiltAuto.class.isAssignableFrom(opMode)) {
+                return ((org.firstinspires.ftc.teamcode.opmodes.auto.BuiltAuto) opMode.getDeclaredConstructor().newInstance()).menu();
+            }
+        } catch (ClassNotFoundException e) {
+            // no OpMode: a stand-in or a draft, with the Endgame row
+        } catch (ReflectiveOperationException e) {
+            throw new IllegalStateException(auto.getSimpleName() + "'s OpMode could not be built for its INIT menu", e);
+        }
+        try {
+            return org.firstinspires.ftc.teamcode.autokit.AutoOption.withEndgame(
+                    (org.firstinspires.ftc.teamcode.autokit.AutoOption[]) auto.getField("OPTIONS").get(null));
+        } catch (ReflectiveOperationException e) {
+            return new org.firstinspires.ftc.teamcode.autokit.AutoOption[0];
+        }
+    }
     /** A request's {@code "launchOneFeedS"}: a LaunchOne's feed time in the simulator, s; NaN leaves the robot's ({@code Bot.launchOneFeedS}). */
     static double launchOneFeedOverrideS = Double.NaN;
     static double humanAimReactS = 0.5;
@@ -3786,19 +3809,33 @@ public final class AutoSim {
                 picked = System.getenv("BIOBUZZ_AUTO_ENDGAME");
             }
             if (!(picked instanceof String)) return -1;
-            try {
-                // The menu BuiltAuto shows: the Auto's OPTIONS with the Endgame row every Auto has.
-                for (org.firstinspires.ftc.teamcode.autokit.AutoOption o : org.firstinspires.ftc.teamcode.autokit.AutoOption.withEndgame(
-                        (org.firstinspires.ftc.teamcode.autokit.AutoOption[]) auto.getField("OPTIONS").get(null))) {
-                    if (!o.name.equals(option)) continue;
-                    int index = o.choices.indexOf(picked);
-                    if (index < 0) throw new IllegalArgumentException(auto.getSimpleName() + ": \"" + option + "\" has no choice \"" + picked + "\": " + o.choices);
-                    return index == 0 ? -1 : index;
-                }
-            } catch (ReflectiveOperationException e) {
-                return -1;
+            // The menu BuiltAuto shows: the Auto's OPTIONS, with the Endgame row only where its OpMode has it.
+            org.firstinspires.ftc.teamcode.autokit.AutoOption[] menu = menu(auto);
+            if (menu == null) return -1;
+            boolean endgame = org.firstinspires.ftc.teamcode.autokit.AutoOption.ENDGAME.equals(option);
+            for (org.firstinspires.ftc.teamcode.autokit.AutoOption o : menu) {
+                if (!o.name.equals(option)) continue;
+                int index = o.choices.indexOf(picked);
+                if (index < 0) throw new IllegalArgumentException(auto.getSimpleName() + ": \"" + option + "\" has no choice \"" + picked + "\": " + o.choices);
+                return index == 0 ? -1 : index;
+            }
+            // A paired three-TIP Auto has no Endgame row and always runs TIPS FIRST: a request that picks PARK FIRST
+            // for it asks for a case the robot cannot run, so it fails; TIPS FIRST is what it runs anyway.
+            if (endgame && picks != null && picks.get(option) != null
+                    && !org.firstinspires.ftc.teamcode.autokit.AutoOption.TIPS_FIRST.equals(picked)) {
+                throw new IllegalArgumentException(auto.getSimpleName() + " has no Endgame row (it always runs TIPS FIRST): drop the \""
+                        + option + "\": \"" + picked + "\" pick");
             }
             return -1;
+        }
+
+        /**
+         * The INIT menu the robot shows for a generated Auto: its OpMode's ({@code BuiltAuto.menu()}, which knows whether it
+         * has the Endgame row), else, for a class with no OpMode (a stand-in, a draft), its OPTIONS with the Endgame row.
+         * Null when the class has no OPTIONS.
+         */
+        private org.firstinspires.ftc.teamcode.autokit.AutoOption[] menu(Class<?> auto) {
+            return MENUS.computeIfAbsent(auto, AutoSim::menuOf);
         }
 
         private boolean hasOption(Class<?> auto, String option) {

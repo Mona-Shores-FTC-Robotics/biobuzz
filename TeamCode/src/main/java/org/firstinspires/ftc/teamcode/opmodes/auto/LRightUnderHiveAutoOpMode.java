@@ -9,6 +9,7 @@ import org.firstinspires.ftc.teamcode.opmodes.auto.generated.LRightUnderHiveAuto
 public class LRightUnderHiveAutoOpMode extends BuiltAuto {
     public LRightUnderHiveAutoOpMode() {
         super(LRightUnderHiveAuto.SOURCE, LRightUnderHiveAuto.COMMANDS, LRightUnderHiveAuto.TRIGGERS, LRightUnderHiveAuto.DRAWN_FOR,
-                LRightUnderHiveAuto::startPose, LRightUnderHiveAuto::build, LRightUnderHiveAuto.OPTIONS);
+                LRightUnderHiveAuto::startPose, LRightUnderHiveAuto::build, LRightUnderHiveAuto.OPTIONS,
+                Endgame.TIPS_FIRST_ONLY);
     }
 }

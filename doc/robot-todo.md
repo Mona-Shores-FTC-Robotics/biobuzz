@@ -87,9 +87,12 @@ PR: the Endgame row (`AutoOption.ENDGAME`). Every Auto's INIT menu ends with the
 TIPS FIRST line in `RobotDifferences` is gone, and R-Clockwise shows no Priority row (it follows Endgame). The
 guard's PARK FIRST budget is now a volley's last piece out plus the park, with no 1 s margin.
 
-- [ ] **INIT only, any Auto, each robot:** the menu's last row reads `Endgame: TIPS FIRST` (the default since
+- [ ] **INIT only, R-Solo or a NoCross Auto, each robot:** the menu's last row reads `Endgame: TIPS FIRST` (the default since
       27 Nov 2026); D-pad down to it, right once: `Endgame ◀▶: PARK FIRST`, amber. PLAY, then the match log's
-      `auto options` event says `Endgame=PARK FIRST (drawn TIPS FIRST)`. **Stop:** no Endgame row, or R-Clockwise still shows Priority.
+      `auto options` event says `Endgame=PARK FIRST (drawn TIPS FIRST)`. **Stop:** no Endgame row there.
+- [ ] **INIT only, a paired three-TIP Auto (RightUnderHive, LeftUnderHive, Clockwise), each robot** (PR paired
+      Autos TIPS FIRST only, 28 Nov 2026): the menu has **no** Endgame row (R-Clockwise: only `Pickup`), and the match
+      log's `auto options` event names no Endgame. **Stop:** an Endgame or a Priority row shows.
 - [ ] **R-NoCross on 20245, PARK FIRST, loaded, HIVE upright, partner stand-in TIPping early:** the GARDEN volley
       fires only if its last ball and the park fit by 30 s; else the log says `no time to park after it,
       parking now`. Then the same on TIPS FIRST: the volley goes, its last ball out by 30 s. **Good:** every

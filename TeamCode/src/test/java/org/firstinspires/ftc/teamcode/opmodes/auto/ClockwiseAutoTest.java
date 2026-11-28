@@ -86,9 +86,9 @@ public class ClockwiseAutoTest {
                 .trigger("RightCellUp", () -> now >= secondTip + 0.7)
                 .trigger("Always", () -> true);
         return new AutoKit(drive, registry, () -> now).trace(trace::add).picks(new AutoKit.Picks() {
-            // Endgame on PARK FIRST unless a test picks TIPS FIRST, the robot's default.
+            // Nothing picked unless a test picks it. The pair has no Endgame row, so it always runs TIPS FIRST.
                     @Override public int choice(String option) {
-                        return choices.getOrDefault(option, AutoOption.ENDGAME.equals(option) ? AutoOption.PARK_FIRST_INDEX : -1);
+                        return choices.getOrDefault(option, -1);
                     }
             @Override public double seconds(String option) { return Double.NaN; }
         });
@@ -124,17 +124,15 @@ public class ClockwiseAutoTest {
     }
 
     private static final String CROSS = "path BACKWARD under the HIVE from the scoring FLOWER to RIGHT_AUTO_FIX_TIP";
-    private static final String LOOK = "path turn to LEFT_CLOCKWISE_HOLD";
 
     // ---- R-Clockwise -------------------------------------------------------------------------
 
     /**
-     * The normal plan with time to spare (Endgame TIPS FIRST, so Priority's THREE_TIP leg): the preloads at RIGHT, the
+     * The normal plan with time to spare (always TIPS FIRST: the pair has no Endgame row): the preloads at RIGHT, the
      * WALL FLOWER load at LEFT turret-aimed from NECTAR_LEFT_CATCH, the SCORING FLOWER, from which R backs straight under
      * the HIVE without looking, fires at RIGHT and parks on RIGHT_PARK once L is up the outside lane (26.0 s).
      */
     @Test public void rightShootsThreeVolleysAndParksRightWhenThereIsTime() {
-        choices.put(AutoOption.ENDGAME, AutoOption.TIPS_FIRST_INDEX);
         run(RClockwiseAuto.build(kit(), false));
         assertEquals("the preloads and the RIGHT volley", 2, count("LaunchAll"));
         assertEquals("the WALL FLOWER load at LEFT", 1, count("LaunchAllAimed"));
@@ -143,14 +141,12 @@ public class ClockwiseAutoTest {
         assertEquals("it called the NECTAR", 1, count("CallNectar"));
         assertEquals("no NECTAR came", 0, count("LaunchOneAimed"));
         assertTrue("it crossed under the HIVE: " + trace, trace.contains(CROSS));
-        assertFalse("THREE_TIP does not look: " + trace, trace.contains(LOOK));
         assertTrue("not before L is up the lane: " + drive.parkAt, drive.parkAt >= 26.0);
         parked(98.7);
     }
 
     /** The human player's NECTAR comes in while LEFT is still up: R fires it at LEFT before the SCORING FLOWER. */
     @Test public void rightFiresTheNectarAtLeftWhenItComesIn() {
-        choices.put(AutoOption.ENDGAME, AutoOption.TIPS_FIRST_INDEX);
         firstTip = 5;
         secondTip = 20;
         nectarAt = 14;
@@ -163,7 +159,6 @@ public class ClockwiseAutoTest {
 
     /** The NECTAR never comes: the hold ends at 16.2 s and R goes on to the SCORING FLOWER with nothing lost. */
     @Test public void rightGivesUpOnTheNectarAt16() {
-        choices.put(AutoOption.ENDGAME, AutoOption.TIPS_FIRST_INDEX);
         run(RClockwiseAuto.build(kit(), false));
         assertEquals(0, count("LaunchOneAimed"));
         assertTrue(trace.toString(), trace.contains("path to SCORING_FLOWER_STAGING"));
@@ -171,11 +166,10 @@ public class ClockwiseAutoTest {
     }
 
     /**
-     * TIPS FIRST (THREE_TIP) and TIP 2 never comes: R has crossed blind, so it waits at RIGHT_AUTO_FIX_TIP for RIGHT until 25.5 s
+     * TIP 2 never comes: R has crossed blind, so it waits at RIGHT_AUTO_FIX_TIP for RIGHT until 25.5 s
      * and then parks with its load. (L's park shot is what finishes TIP 2 then.)
      */
     @Test public void rightParksWithItsLoadAtTheRightEndWhenRightNeverComesUp() {
-        choices.put(AutoOption.ENDGAME, AutoOption.TIPS_FIRST_INDEX);
         secondTip = Double.POSITIVE_INFINITY;
         run(RClockwiseAuto.build(kit(), false));
         assertTrue(trace.toString(), trace.contains(CROSS));
@@ -214,28 +208,6 @@ public class ClockwiseAutoTest {
         run(RClockwiseAuto.build(kit(), false));
         assertEquals(1, count("LaunchAllAimed"));
         assertTrue("from the hold, after 15.5 s: " + startedAt, startedAt.get("LaunchAllAimed") >= 18);
-        parked(98.7);
-    }
-
-    /** Endgame PARK FIRST (Priority's PARK leg), RIGHT up by 22 s: R parks at once from the SCORING FLOWER, ahead of L. */
-    @Test public void rightParksAtOnceWhenRightIsUpAndThePriorityIsThePark() {
-        run(RClockwiseAuto.build(kit(), false));
-        assertEquals(1, count("LaunchAll"));
-        assertEquals(1, count("LaunchAllAimed"));
-        assertFalse(trace.toString(), trace.contains(CROSS));
-        assertFalse(trace.toString(), trace.contains(LOOK));
-        assertTrue("before 22 s: " + drive.parkAt, drive.parkAt < 22);
-        parked(98.7);
-    }
-
-    /** PARK FIRST, RIGHT never comes up (TIP 2 has not come): R looks from LEFT_CLOCKWISE_HOLD and finishes TIP 2 at LEFT. */
-    @Test public void rightStaysLeftAndFinishesTip2WhenRightIsNotUp() {
-        secondTip = Double.POSITIVE_INFINITY;
-        run(RClockwiseAuto.build(kit(), false));
-        assertFalse(trace.toString(), trace.contains(CROSS));
-        assertTrue(trace.toString(), trace.contains(LOOK));
-        assertEquals("the WALL FLOWER load and the SCORING FLOWER load at LEFT", 2, count("LaunchAllAimed"));
-        assertTrue("not before L has passed: " + drive.parkAt, drive.parkAt >= 26.8);
         parked(98.7);
     }
 
@@ -345,7 +317,6 @@ public class ClockwiseAutoTest {
      * left HIVE spot and fires its second load from NECTAR_RIGHT_CATCH.
      */
     @Test public void everyVolleyIsFromAStartOrAnAutoLaunchSpot() {
-        choices.put(AutoOption.ENDGAME, AutoOption.TIPS_FIRST_INDEX);
         run(RClockwiseAuto.build(kit(), false));
         shotFrom(0, AutoLaunchSpots.Spot.RIGHT_AUTO_HIVE);
         shotFrom(1, TeamSpots.NECTAR_LEFT_CATCH);
@@ -376,26 +347,23 @@ public class ClockwiseAutoTest {
         assertEquals(141.5 - 98.7, drive.pose.y(), .01);
     }
 
-    /** The whole INIT menu: one time each (the wait for the partner's TIP), the pickup, and the Endgame row (R's Priority follows it). */
-    @Test public void theMenusAreOneTimeAndTheChoices() {
-        assertEquals(3, RClockwiseAuto.OPTIONS.length);
-        assertEquals(AutoOption.Kind.MATCH_SECONDS, RClockwiseAuto.OPTIONS[0].kind);
-        assertEquals("Pickup", RClockwiseAuto.OPTIONS[1].name);
-        assertEquals("[WALL_FLOWER, GARDEN]", RClockwiseAuto.OPTIONS[1].choices.toString());
-        assertEquals(AutoOption.PRIORITY, RClockwiseAuto.OPTIONS[2].name);
-        assertEquals("[THREE_TIP, PARK]", RClockwiseAuto.OPTIONS[2].choices.toString());
-        // On the DS the Priority row is not shown: the Endgame row every Auto has drives it.
-        AutoOption[] menu = AutoOption.withEndgame(RClockwiseAuto.OPTIONS);
-        assertEquals(3, menu.length);
-        assertEquals("Pickup", menu[1].name);
-        assertEquals(AutoOption.ENDGAME, menu[2].name);
-        assertEquals("[TIPS FIRST, PARK FIRST]", menu[2].choices.toString());
-        assertEquals(AutoOption.ENDGAME, AutoOption.withEndgame(LClockwiseAuto.OPTIONS)[2].name);
-        assertEquals(2, LClockwiseAuto.OPTIONS.length);
-        assertEquals(AutoOption.Kind.MATCH_SECONDS, LClockwiseAuto.OPTIONS[0].kind);
-        assertEquals("Pickup", LClockwiseAuto.OPTIONS[1].name);
+    /**
+     * The whole INIT menu: the pickup on each, and L's one time (the wait for TIP 1). No Endgame row: the pair always
+     * runs TIPS FIRST (mentor, 28 Nov 2026), and R has no Priority route or partner wait of its own any more.
+     */
+    @Test public void theMenusAreThePickupAndLsOneTime() {
+        assertEquals(1, RClockwiseAuto.OPTIONS.length);
+        assertEquals("Pickup", RClockwiseAuto.OPTIONS[0].name);
+        assertEquals("[WALL_FLOWER, GARDEN]", RClockwiseAuto.OPTIONS[0].choices.toString());
+        AutoOption[] r = new RClockwiseAutoOpMode().menu();
+        assertEquals(1, r.length);
+        assertEquals("Pickup", r[0].name);
+        AutoOption[] l = new LClockwiseAutoOpMode().menu();
+        assertEquals(2, l.length);
+        assertEquals(AutoOption.Kind.MATCH_SECONDS, l[0].kind);
+        assertEquals("Pickup", l[1].name);
         // R on its first pickup needs L on L's first: the two lists pair in order.
-        assertEquals("[GARDEN, WALL_FLOWER]", LClockwiseAuto.OPTIONS[1].choices.toString());
+        assertEquals("[GARDEN, WALL_FLOWER]", l[1].choices.toString());
     }
 
     private final class FakeDrive implements AutoDrive {
