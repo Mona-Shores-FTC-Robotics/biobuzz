@@ -69,6 +69,20 @@ points as nose-first and about 0.7 more balls scored a run (20 Nov 2026, `sim-re
 the best case (`"scenario": "best"`) R then has time for a third TIP: 2.0 TIPs a run become 2.9 (2.95 with L 20% slow),
 56 points 74-75, every robot parked and no contact.
 
+**The human player's NECTAR 1** (draft #804, promoted 28 Nov 2026, mentor). Once LEFT is up as R reaches `LEFT_AUTO_OFFSET`
+with its WALL FLOWER load (about 11.4 s; L has left the left end by then, median 9.3 s), R lights the alliance colour
+(`CallNectar`), turns on the spot to 215° at the team spot `NECTAR_LEFT_CATCH`, fires the load at LEFT turret-aimed there
+(`LaunchAllAimed`, `kit.commandAwayFromPark`) while the human player rolls the NECTAR TIP 1 earned, holds with the intake on
+(`CatchNectar`) until `NectarIn` or 14.5 s, and fires it at LEFT (`LaunchOneAimed`, behind "LEFT still up, and before
+14.5 s?"; later, it rides to RIGHT in the SCORING FLOWER load). Its "LEFT volley done" check moved from 15.5 to 16 s. L is
+unchanged. NECTAR 2 is not taken: R reaches the right end at about 22.5 s, so a 6 ft roll to `NECTAR_RIGHT_CATCH` arrives
+after 26 s, too late to fire and park (drawn and simulated: caught 0 of 118). In the simulator (Fruitport calibration,
+FLOWER picks 4 of 4, no feed jams, seeds 1-120, `sim-requests/r-left-under-hive.json`): **3 TIPs in 78 of 120** (53
+before), 2+ in 118 (118), both parked in 120, no contact, nothing over the centre line; the runs where LEFT was one piece
+short after 8 fell from 41 to 12. With no NECTAR rolled, 54 of 120. Best case, 3 TIPs and 76 points in 40 of 40 either
+way. R finishes its LEFT work about 1.5 s later and parks at 28.2 s (27.3). The roll is a placeholder (24 in/s, released
+once R faces the zone); the robot check is `doc/robot-todo.md`, "Human NECTAR in AUTO".
+
 **R-RightUnderHive / L-RightUnderHive** (`r-right-under-hive.pp`, `l-right-under-hive.pp`) is the third pair, on the
 Autonomous menu since 27 Nov 2026 (mentor; a draft from 19 Nov, [its notes](drafts/README.md#the-rightunderhive-pair-r-rightunderhive-and-l-rightunderhive)).
 R goes under the HIVE, always backward up and down the corridor (x 59 to 61, so it never turns there and never crosses the

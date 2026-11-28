@@ -107,5 +107,6 @@
     "SimNote": "Fresh run from master 23 Nov 2026: real robot (turret aiming), as both robots run now"
   },
   "usual": true,
-  "scenario": "best"
+  "scenario": "best",
+  "humanAimRolls": "40.2,120.8,215|8,98.3|24|facing"
 }
