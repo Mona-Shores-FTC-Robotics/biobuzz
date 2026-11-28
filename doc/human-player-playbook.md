@@ -26,6 +26,48 @@ comes even if one ball misses.** Each TIP is 20 points.
 - Take anything off the field (G428), or score anything by hand (G427 note, G202).
 - Be the drive coach: a coach may not touch NECTAR (G424).
 
+## In AUTO: two targets, LEFT and RIGHT
+
+Our Autos take your NECTAR in AUTO at one of **two spots**, the same in every Auto, so you practise two rolls
+(mentor, 28 Nov 2026); the one exception is R-Solo, below. Release from the same place each time: low, on the
+LOADING ZONE's tile, at your release mark (tape marks below). The robot that wants it turns its intake straight at you.
+
+| Target | Where the robot stands | How far | Used by |
+|---|---|---|---|
+| **LEFT** (`NECTAR_LEFT_CATCH`) | On the LEFT end's OFFSET spot, intake turned at you | **about 3 ft out** | L-RightUnderHive (NECTAR 1) |
+| **RIGHT** (`NECTAR_RIGHT_CATCH`) | Out at the RIGHT end, beside the HIVE, intake turned at you | **about 6 ft out** | L-RightUnderHive (NECTAR 2) |
+
+**Watch the robot's light:** it flashes our alliance colour when the robot wants the NECTAR, and flashes **faster**
+when it is about to give up and leave.
+
+- **LEFT, about 7 to 9 s in** (after our first TIP). The robot turns at you on the OFFSET spot and its light starts
+  flashing. **Roll one NECTAR straight at its intake**, along the floor, as soon as the light starts. It fires its own balls while the NECTAR rolls, then catches it and shoots it.
+- **RIGHT, about 19 to 22 s in** (L-RightUnderHive, after TIP 2). L is at the RIGHT end and turns toward you again,
+  light flashing. **Roll the second NECTAR firmly at L's intake**: it has to cover the 6 ft in about 3 s. It is
+  TIP 3's spare: with it, TIP 3 still comes if one ball misses.
+
+**R-Solo** (our robot alone at the RIGHT start) asks once, about 19 s in, during its last LEFT volley: it stands
+further out than the LEFT target, beside the HIVE (about 4.5 ft from your mark), not on the OFFSET spot. Same roll,
+a little firmer.
+
+If you can't roll in time, or a robot is in the way, **keep the NECTAR**: the robot gives up, leaves as planned, and
+the NECTAR is still yours for TELEOP. The usual rules hold: release low, onto a tile inside the LOADING ZONE, never onto
+a robot. These rolls are practice targets, not yet measured: practise both until 9 of 10 reach the intake, and tell the
+programmers how fast you roll (`doc/robot-todo.md`, "The NECTAR roll reaches L").
+
+**Practice tape marks.** On the practice field, tape each target so the rolls are always at the same place, robot or
+no robot. Measured from our alliance wall and the side walls as you face the field, the same for red and blue
+(in the Auto's numbers, drawn for red: x out from our wall, y from the right side wall):
+
+- **Your release mark:** a short strip on the LOADING ZONE's tile about 8 in off our wall and 43 in from the left side
+  wall (8, 98.3). Kneel there every time.
+- **LEFT target:** an X 40 in out from our wall and 21 in from the left side wall (40.2, 120.8), with an arrow
+  pointing back at your release mark: the robot's intake faces along it. About 3 ft from your mark.
+- **RIGHT target:** an X 32 in out from our wall and 17 in from the right side wall (32.1, 17.0), arrow back at your
+  mark. About 7 ft from your mark, the intake's front about 6 ft.
+- With no robot, roll at the X and count a roll **good** when it stops on or crosses the X within about 5 in of the
+  arrow; with a robot placed on the X by hand, count the catches.
+
 ## Where
 
 Our LOADING ZONE is the taped box against our wall, on the **second tile from the left corner** as
