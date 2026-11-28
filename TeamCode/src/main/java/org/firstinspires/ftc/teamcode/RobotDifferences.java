@@ -108,6 +108,10 @@ public final class RobotDifferences {
                         + " 20 Nov 2026; its port is in robot_19429.xml)",
                 () -> TurretSubsystem.homeSwitch = true);
         differs(RobotIdentity.TEAM_19429,
+                "Shots sit to one side: turret aimed 5 degrees round from its mark, what worked in"
+                        + " Panels with the speed and gate lines here (mentor, 18 Nov 2026)",
+                () -> TurretSubsystem.aimOffsetDeg = 5.0);
+        differs(RobotIdentity.TEAM_19429,
                 "Turret floor 0.065: on Bench: Turret it turns steadily at +0.06 (10 to 12 deg/s) and"
                         + " -0.065 (10 to 13 deg/s), the larger kept; smoother than 20245 (0.09, sticky below"
                         + " that). With 20245's floor it came in fast, coasted past its band and hunted (mentor,"
