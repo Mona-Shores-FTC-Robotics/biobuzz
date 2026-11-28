@@ -115,6 +115,8 @@ public class SimRequestsTest {
                             + ", which is not in TeamCode/autos/partners/ (a partner is a stand-in, not an Auto we run)");
                 }
                 checkDesign(problems, file, entry.get("design"), designs);
+                checkEndgame(problems, file, entry, "picks", ours);
+                checkEndgame(problems, file, entry, "partnerPicks", partnerClass);
             }
         }
         if (!problems.isEmpty()) fail(String.join("\n", problems));
@@ -309,6 +311,28 @@ public class SimRequestsTest {
         assertEquals("12.0 s on the match clock", first.get("outcome"));
         assertEquals(false, first.get("fired"));
         assertEquals(15.5, (Double) SimRunTest.firstCellUp(waits), 1e-9);
+    }
+
+    /**
+     * A paired three-TIP Auto has no Endgame row and always runs TIPS FIRST (mentor, 28 Nov 2026): a request that picks
+     * PARK FIRST for it asks for a case the robot cannot run.
+     */
+    @SuppressWarnings("unchecked")
+    private static void checkEndgame(List<String> problems, File file, Map<String, Object> entry, String key, String autoClass) {
+        Object picks = entry.get(key);
+        if (!(picks instanceof Map)) return;
+        Object endgame = ((Map<String, Object>) picks).get(org.firstinspires.ftc.teamcode.autokit.AutoOption.ENDGAME);
+        if (endgame == null || org.firstinspires.ftc.teamcode.autokit.AutoOption.TIPS_FIRST.equals(endgame)) return;
+        if (!generatedExists(autoClass)) return;
+        try {
+            for (org.firstinspires.ftc.teamcode.autokit.AutoOption o : AutoSim.menuOf(Class.forName(AutoStudyTest.PKG + autoClass))) {
+                if (o.name.equals(org.firstinspires.ftc.teamcode.autokit.AutoOption.ENDGAME)) return;
+            }
+        } catch (ClassNotFoundException e) {
+            return;
+        }
+        problems.add(file.getName() + ": \"" + entry.get("name") + "\" picks Endgame " + endgame + " in " + key + " for "
+                + autoClass + ", which has no Endgame row (it always runs TIPS FIRST)");
     }
 
     private static void checkDesign(List<String> problems, File file, Object design, Set<String> designs) {

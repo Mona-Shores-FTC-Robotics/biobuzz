@@ -18,6 +18,14 @@ now R-Solo's own).
 - Drafts: `l-clockwise-backward`, `l-clockwise-close`, `l-clockwise-flower`, `l-clockwise-garden`, `l-clockwise-next`, `l-pair-flowers`, `l-three-tip` (likewise reused), `l-under-hive-fix`, `l-under-hive-park-shot` (became l-under-hive.pp), `partner-nudge-test`, `r-clockwise-19429` (rebuilt on 20 Nov 2026 as `r-clockwise-backwards`, below), `r-clockwise-backward`, `r-clockwise-close`, `r-clockwise-flower`, `r-clockwise-garden`, `r-clockwise-next`, `r-outside-lane-fix`, `r-pair-garden`, `r-pair-garden-sweep`, `r-solo-19429` (brought back on 20 Nov 2026 as `r-solo-backwards`, whose backward leg is now R-Solo's, below), `r-solo-human-player`, `r-solo-nudge`, `r-three-tip` (the name now holds the new ThreeTip draft below), `r-three-tip-still`, `r-three-tip-stream`, `r-two-tip`, `r-two-tip-with`.
 - Stand-ins in `partners/`: `partner-l-fill-hide-park`, `partner-l-stage-leave-park`, `partner-l-timed-fill-hide-park`, `partner-r-launch-stay`, `partner-r-tip-far-park`.
 
+## Clockwise-Nectar-Challenger: promoted into the Clockwise pair (28 Nov 2026)
+
+`r-clockwise-nectar-challenger.pp` and `l-clockwise-nectar-challenger.pp` (draft PR #797) gave each Clockwise robot one
+human NECTAR, R at `NECTAR_LEFT_CATCH` and L at `NECTAR_RIGHT_CATCH`. In the simulator (Fruitport, 120 seeds) it beat
+master's pair on TIP 3 (48 vs 28 with R on the WALL FLOWER, 40 vs 29 on the GARDEN) with fewer contacts, so the mentor
+made it the real Clockwise: `../r-clockwise.pp` and `../l-clockwise.pp` are now the drafts' content under the real names,
+and the drafts, their classes and their sim request are gone (Git history, `c93e02bf`).
+
 ## R-Solo-Backwards: promoted into R-Solo (20 Nov 2026)
 
 `r-solo-backwards.pp` was master's `r-solo.pp` of 18 Nov with one leg's heading changed, so the robot no longer turned

@@ -9,6 +9,7 @@ import org.firstinspires.ftc.teamcode.opmodes.auto.generated.LClockwiseAuto;
 public class LClockwiseAutoOpMode extends BuiltAuto {
     public LClockwiseAutoOpMode() {
         super(LClockwiseAuto.SOURCE, LClockwiseAuto.COMMANDS, LClockwiseAuto.TRIGGERS, LClockwiseAuto.DRAWN_FOR,
-                LClockwiseAuto::startPose, LClockwiseAuto::build, LClockwiseAuto.OPTIONS);
+                LClockwiseAuto::startPose, LClockwiseAuto::build, LClockwiseAuto.OPTIONS,
+                Endgame.TIPS_FIRST_ONLY);
     }
 }

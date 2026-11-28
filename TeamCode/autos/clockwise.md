@@ -147,10 +147,11 @@ ends, R on PARK asks only the clock:
 - **After T3b: park straight from the SCORING FLOWER.** The look, a volley and the park after it
   would not fit.
 
-**Priority** follows the Endgame row every Auto has (`AutoOption.ENDGAME`; 22 Nov 2026): on TIPS FIRST R
-drives the THREE_TIP leg and the guard asks of a volley only that its last ball is out by 30 s; on PARK
-FIRST, the default, R drives the PARK leg and a volley must leave time for the park, as in every other
-Auto. The DS shows no Priority row.
+**Always TIPS FIRST** (mentor, 28 Nov 2026). The pair has no Endgame row, and R's Priority route
+(THREE_TIP / PARK) is gone: R always drives what was the THREE_TIP leg, and the guard asks of a volley only
+that its last ball is out by 30 s. The PARK leg (RIGHT up by 22 s: park at once; else look at LEFT from
+`LEFT_CLOCKWISE_HOLD`, wait until 25.0 s, fire at LEFT by the 23.2 s partner wait) and its INIT row went with it
+(Git history, PR #810's `r-clockwise.pp`). The PARK-leg paragraphs above and the older tables below describe it.
 
 **One more clock check**, TS, sits after R's first LEFT volley: go for the SCORING FLOWER only
 before TS. Later than that R parks from LEFT_CLOSE_HIVE at once, before L comes up the lane.
@@ -220,13 +221,13 @@ first contact was with L 30% slow (2 of 8 runs).
 
 ## The INIT menu
 
-Gamepad 1's D-pad: **up / down selects a row, left / right changes it.** Three rows on R, two on L.
+Gamepad 1's D-pad: **up / down selects a row, left / right changes it.** One row on R, two on L, and no
+Endgame row on either (always TIPS FIRST, mentor, 28 Nov 2026).
 
 | Row | R-Clockwise | L-Clockwise |
 |---|---|---|
-| Waiting for TIP … until | **TIP 2** until 23.2 s (T3: RIGHT up, seen from LEFT_AUTO_HIVE; Priority PARK only) | **TIP 1** until 9.5 s (T1: LEFT up) |
+| Waiting for TIP … until | | **TIP 1** until 9.5 s (T1: LEFT up) |
 | Pickup | WALL_FLOWER (drawn), GARDEN | GARDEN (drawn), WALL_FLOWER |
-| Priority | THREE_TIP (drawn), PARK | |
 
 The two Pickup rows pair in order: R on WALL_FLOWER needs L on GARDEN, R on GARDEN needs L on
 WALL_FLOWER. The page no longer says so; the drive teams read the rows to each other.

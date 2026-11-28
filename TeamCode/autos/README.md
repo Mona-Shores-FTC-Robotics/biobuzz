@@ -137,7 +137,21 @@ alone; the pair has not yet run together
 ([its notes](clockwise.md)). Its volleys are from the
 Autos' launch spots, as every Auto's are. Since 20 Nov 2026 R drives both its loaded outside lanes backward, each
 after a match-clock wait (9.8 / 9.9 s); L drives nose-first with a load (driven backward its FLOWER leg gained nothing
-in the simulator, [clockwise.md](clockwise.md)). The older version
+in the simulator, [clockwise.md](clockwise.md)).
+**Since 28 Nov 2026 each robot receives one human NECTAR** (draft #797, promoted; mentor). R, after its outside lane,
+stops just short of `NECTAR_LEFT_CATCH`, calls the NECTAR (`CallNectar`), turns its intake to the LOADING ZONE onto
+the spot, fires its load at LEFT turret-aimed (`LaunchAllAimed`) while the NECTAR rolls, holds for it (`CatchNectar`)
+until 16.2 s and fires it at LEFT (`LaunchOneAimed`) if LEFT is still up, then goes on to the scoring FLOWER. L does the
+same at `NECTAR_RIGHT_CATCH` after its pickup, its receive ending at 24 s, and fires at RIGHT. R's late LEFT waits hold
+at its own spot `LEFT_CLOCKWISE_HOLD` (58.5, 120.45, 205°), since L's outside-lane park runs through
+`NECTAR_LEFT_CATCH`. In the simulator (28 Nov 2026, Fruitport calibration, partner seeds 1 to 120, the rolls in
+`sim-requests/r-clockwise.json`, placeholders): R takes the WALL FLOWER, TIP 3 in 48 runs (master's pair before it: 28),
+2+ TIPs in 117, both parked in all 120, no contact (master: 3); R takes the GARDEN, TIP 3 in 40 (29), 2+ TIPs in 117,
+all parked, one contact (master: 6), seed 46 at 23.3 s, L's rescue branch crossing R's return, which master has too.
+R's NECTAR is caught and fired in 94 and 96 of 120; L's in 20 (R WALL FLOWER) and none (R GARDEN), L reaching its spot at about
+21 to 22 s. None of it has run on a robot (`doc/robot-todo.md`, "Human NECTAR in AUTO"). **The pair always runs TIPS FIRST** (mentor,
+28 Nov 2026): no Endgame row on either INIT menu, and R's PARK leg (with its INIT wait) is gone, as on the RightUnderHive
+and LeftUnderHive pairs. The older version
 with backward legs, which has time for a third TIP, was the draft pair `r-clockwise-backward.pp` and
 `l-clockwise-backward.pp`, removed with the other drafts on 19 Nov 2026 (in Git history at `f2c9bb7`).
 L-NoCross was L-Partner; R-NoCross was R-Partner-Tip. This lineup change only renames
@@ -341,7 +355,7 @@ these spots**, so a reviewer reads steps and triggers, never coordinates:
 | `WALL_FLOWER_STAGING`, `SCORING_FLOWER_STAGING` | Where a Pick flower step starts (on the FLOWER's line, 18–24 in out). |
 | `GARDEN_STAGING` | Where a Garden gather step starts; the gather pose itself is the robot code's (`GardenFieldPoints`). |
 | `RIGHT_PARK`, `LEFT_PARK` | 14.5 in off the alliance wall, facing 0 (the intake toward the field), in the LOADING ZONE. |
-| `NECTAR_LEFT_CATCH`, `NECTAR_RIGHT_CATCH` | **Where an Auto receives the human player's NECTAR**, so the human player practises two targets (mentor, 28 Nov 2026; every Auto, R-Solo's last LEFT volley included). LEFT (40.2, 120.8, 215°): `LEFT_AUTO_OFFSET`'s place, the intake turned at the LOADING ZONE, about 3 ft from the release; L-RightUnderHive's NECTAR 1. RIGHT (32.1, 17.0, 109°, the heading the Clockwise draft uses too): the intake turned at the release, about 6 ft off; L-RightUnderHive's NECTAR 2. The NECTAR is fired from there turret-aimed (`LaunchOneAimed`, `AutoLaunchSpots.aimedShotProblem`), so they are not `…_AUTO_…` launch spots, whose heading aims a locked turret. How the human player rolls: `doc/human-player-playbook.md`. |
+| `NECTAR_LEFT_CATCH`, `NECTAR_RIGHT_CATCH` | **Where an Auto receives the human player's NECTAR**, so the human player practises two targets (mentor, 28 Nov 2026; every Auto, R-Solo's last LEFT volley included). LEFT (40.2, 120.8, 215°): `LEFT_AUTO_OFFSET`'s place, the intake turned at the LOADING ZONE, about 3 ft from the release; L-RightUnderHive's NECTAR 1, R-LeftUnderHive's, R-Solo's and R-Clockwise's. RIGHT (32.1, 17.0, 109°): the intake turned at the release, about 6 ft off; L-RightUnderHive's NECTAR 2 and L-Clockwise's. The NECTAR is fired from there turret-aimed (`LaunchOneAimed`, `AutoLaunchSpots.aimedShotProblem`), so they are not `…_AUTO_…` launch spots, whose heading aims a locked turret. How the human player rolls: `doc/human-player-playbook.md`. |
 | `PARTNER_STAGED_POLLEN` | Where a partner on `LEFT_START` sets its four preloads down for us: a drawing until a partner says where they stage (`partners/partner-l-stage-park` is the simulator's guess; see "Partner stand-ins"). |
 
 The eight old launch spots (`LAUNCH_CATCH`, `LAUNCH_CLOSE`, `LAUNCH_OFFSET` and `LAUNCH_CORNER` at each end) are no
@@ -475,7 +489,8 @@ row has it selected already.
 |---|---|---|
 | The partner wait | the second the wait for the partner's TIP gives up, on the match clock, 1 s a press. The page reads "waiting for TIP 1 until 9 s": the TIP is the one the builder's *It waits for* names (an Auto that names none reads "partner's TIP"). Left to 0 does not wait | a Wait step set to *until the match clock reads …* with *The drive team can change it in INIT* ticked (one per Auto) |
 | Park | the PARK spot: `LEFT_PARK` or `RIGHT_PARK` | a Park step with *Drive team may pick in INIT* ticked; no Auto on master does (below) |
-| A route choice (Clockwise's Pickup, R's Priority (it follows the Endgame row, no row of its own), L-NoCross's `if no TIP 1`, R-NoCross's `if no TIP 2`) | the leg the robot drives | a *Choose in INIT* step (`clockwise.md`); in a wait's Otherwise, each leg may end with a check whose every outcome parks (L-NoCross) |
+| A route choice (Clockwise's Pickup, L-NoCross's `if no TIP 1`, R-NoCross's `if no TIP 2`) | the leg the robot drives | a *Choose in INIT* step (`clockwise.md`); in a wait's Otherwise, each leg may end with a check whose every outcome parks (L-NoCross) |
+| Endgame | TIPS FIRST (the default) or PARK FIRST (`doc/drive-coach-checklist.md`) | R-Solo, L-NoCross and R-NoCross only: the kit adds it, never drawn. The paired three-TIP Autos (RightUnderHive, LeftUnderHive, Clockwise) have none and always run TIPS FIRST (mentor, 28 Nov 2026; their OpMode passes `BuiltAuto.Endgame.TIPS_FIRST_ONLY`) |
 
 - **Nothing touched, the Auto runs as drawn.** The INIT page shows the options on one line, green
   as drawn and amber once changed; PLAY locks them, and the match log records them

@@ -12,6 +12,7 @@ import com.pedropathing.paths.Path;
 import org.firstinspires.ftc.teamcode.autokit.AutoDrive;
 import org.firstinspires.ftc.teamcode.subsystems.BeamBreakSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.FlowerStickSubsystem;
+import org.firstinspires.ftc.teamcode.subsystems.TurretArc;
 import org.firstinspires.ftc.teamcode.autokit.AutoKit;
 import org.firstinspires.ftc.teamcode.autokit.AutoRegistry;
 import org.firstinspires.ftc.teamcode.localization.FlowerFieldPoints;
@@ -168,6 +169,29 @@ public final class AutoSim {
      * drill has timed a human's release or measured a roll's speed and spread.
      */
     static String[] humanAimRolls;
+
+    /** Each generated Auto's INIT menu, built once ({@link #menuOf}). */
+    private static final java.util.Map<Class<?>, org.firstinspires.ftc.teamcode.autokit.AutoOption[]> MENUS =
+            new java.util.concurrent.ConcurrentHashMap<>();
+
+    static org.firstinspires.ftc.teamcode.autokit.AutoOption[] menuOf(Class<?> auto) {
+        try {
+            Class<?> opMode = Class.forName("org.firstinspires.ftc.teamcode.opmodes.auto." + auto.getSimpleName() + "OpMode");
+            if (org.firstinspires.ftc.teamcode.opmodes.auto.BuiltAuto.class.isAssignableFrom(opMode)) {
+                return ((org.firstinspires.ftc.teamcode.opmodes.auto.BuiltAuto) opMode.getDeclaredConstructor().newInstance()).menu();
+            }
+        } catch (ClassNotFoundException e) {
+            // no OpMode: a stand-in or a draft, with the Endgame row
+        } catch (ReflectiveOperationException e) {
+            throw new IllegalStateException(auto.getSimpleName() + "'s OpMode could not be built for its INIT menu", e);
+        }
+        try {
+            return org.firstinspires.ftc.teamcode.autokit.AutoOption.withEndgame(
+                    (org.firstinspires.ftc.teamcode.autokit.AutoOption[]) auto.getField("OPTIONS").get(null));
+        } catch (ReflectiveOperationException e) {
+            return new org.firstinspires.ftc.teamcode.autokit.AutoOption[0];
+        }
+    }
     /** A request's {@code "launchOneFeedS"}: a LaunchOne's feed time in the simulator, s; NaN leaves the robot's ({@code Bot.launchOneFeedS}). */
     static double launchOneFeedOverrideS = Double.NaN;
     static double humanAimReactS = 0.5;
@@ -777,6 +801,19 @@ public final class AutoSim {
         }
         // The next of a bank follows after a gap.
         if (!due.isEmpty()) due.set(0, Math.max(due.get(0), now + HUMAN_ROLL_GAP_S));
+    }
+
+    /**
+     * One loop's goal for a turret that keeps to the firing arc ({@link RobotDesign#firingArc}), as the robot's
+     * TurretSubsystem steers it: {@code targetRad} is the aim, rad left of forward, {@code yawRad} where the turret
+     * points, {@code lastEdgeDeg} the edge it held the loop before (NaN: none). Returns {goal, rad, reached from
+     * {@code yawRad} without crossing the robot's back; the edge now held, degrees, or NaN}.
+     */
+    static double[] arcTurretGoal(double targetRad, double yawRad, double lastEdgeDeg) {
+        double targetDeg = Math.toDegrees(targetRad);
+        double held = TurretArc.hold(targetDeg, lastEdgeDeg, 0);
+        double edge = TurretArc.contains(targetDeg, 0) ? Double.NaN : held;
+        return new double[] {yawRad + Math.toRadians(TurretArc.errorDeg(held, Math.toDegrees(yawRad), 0)), edge};
     }
 
     /** {@link #humanAims}: one owed NECTAR rolled from the zone at the intake of a robot on {@link #humanAimSpot}. */
@@ -1468,6 +1505,11 @@ public final class AutoSim {
          * internals log's TurretYawDeg shows how far it has wound.
          */
         double turretYaw;
+        /**
+         * {@link RobotDesign#firingArc}: the arc edge the turret held the loop before, degrees from forward (NaN: the
+         * target was inside), as the robot's TurretSubsystem keeps it ({@link TurretArc#hold}).
+         */
+        double arcEdgeDeg = Double.NaN;
         /** How often the turret went the long way round to stay inside its window, and the time that took, s. */
         int longWayRound;
         double longWayS;
@@ -3691,7 +3733,15 @@ public final class AutoSim {
                     : turretTravelOverrideDeg <= 0 ? Double.NaN : turretTravelOverrideDeg;
             double error = AdvantageScopeFrame.wrap(target - turretYaw);
             double goal = turretYaw + error;
-            if (!Double.isNaN(travel)) {
+            if (design.firingArc && TurretArc.active()) {
+                // The robot's turret (TurretSubsystem, TurretArc): an aim behind the firing arc is held at the arc's
+                // edge, the edge it held before while the aim stays behind, and the way to the held aim never
+                // crosses the robot's back. Its arc is less than a turn, so it never winds and no travel window
+                // applies; an aim outside the arc is never on target, so nothing fires at it (an Auto enforces the arc).
+                double[] arc = arcTurretGoal(target, turretYaw, arcEdgeDeg);
+                goal = arc[0];
+                arcEdgeDeg = arc[1];
+            } else if (!Double.isNaN(travel)) {
                 double half = Math.toRadians(travel) / 2;
                 boolean launching = firing || streaming;
                 if (goal > half) goal -= 2 * Math.PI;
@@ -3759,19 +3809,33 @@ public final class AutoSim {
                 picked = System.getenv("BIOBUZZ_AUTO_ENDGAME");
             }
             if (!(picked instanceof String)) return -1;
-            try {
-                // The menu BuiltAuto shows: the Auto's OPTIONS with the Endgame row every Auto has.
-                for (org.firstinspires.ftc.teamcode.autokit.AutoOption o : org.firstinspires.ftc.teamcode.autokit.AutoOption.withEndgame(
-                        (org.firstinspires.ftc.teamcode.autokit.AutoOption[]) auto.getField("OPTIONS").get(null))) {
-                    if (!o.name.equals(option)) continue;
-                    int index = o.choices.indexOf(picked);
-                    if (index < 0) throw new IllegalArgumentException(auto.getSimpleName() + ": \"" + option + "\" has no choice \"" + picked + "\": " + o.choices);
-                    return index == 0 ? -1 : index;
-                }
-            } catch (ReflectiveOperationException e) {
-                return -1;
+            // The menu BuiltAuto shows: the Auto's OPTIONS, with the Endgame row only where its OpMode has it.
+            org.firstinspires.ftc.teamcode.autokit.AutoOption[] menu = menu(auto);
+            if (menu == null) return -1;
+            boolean endgame = org.firstinspires.ftc.teamcode.autokit.AutoOption.ENDGAME.equals(option);
+            for (org.firstinspires.ftc.teamcode.autokit.AutoOption o : menu) {
+                if (!o.name.equals(option)) continue;
+                int index = o.choices.indexOf(picked);
+                if (index < 0) throw new IllegalArgumentException(auto.getSimpleName() + ": \"" + option + "\" has no choice \"" + picked + "\": " + o.choices);
+                return index == 0 ? -1 : index;
+            }
+            // A paired three-TIP Auto has no Endgame row and always runs TIPS FIRST: a request that picks PARK FIRST
+            // for it asks for a case the robot cannot run, so it fails; TIPS FIRST is what it runs anyway.
+            if (endgame && picks != null && picks.get(option) != null
+                    && !org.firstinspires.ftc.teamcode.autokit.AutoOption.TIPS_FIRST.equals(picked)) {
+                throw new IllegalArgumentException(auto.getSimpleName() + " has no Endgame row (it always runs TIPS FIRST): drop the \""
+                        + option + "\": \"" + picked + "\" pick");
             }
             return -1;
+        }
+
+        /**
+         * The INIT menu the robot shows for a generated Auto: its OpMode's ({@code BuiltAuto.menu()}, which knows whether it
+         * has the Endgame row), else, for a class with no OpMode (a stand-in, a draft), its OPTIONS with the Endgame row.
+         * Null when the class has no OPTIONS.
+         */
+        private org.firstinspires.ftc.teamcode.autokit.AutoOption[] menu(Class<?> auto) {
+            return MENUS.computeIfAbsent(auto, AutoSim::menuOf);
         }
 
         private boolean hasOption(Class<?> auto, String option) {

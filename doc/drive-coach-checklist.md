@@ -40,7 +40,9 @@ Controls page and the printed cheat sheet are the only place for those.
       FIX IT`. At 20 s R then drives the wall side to the left end, puts its four in the LEFT CELL
       if it is still up, and parks on `RIGHT_PARK`, beside a partner on `LEFT_PARK`. Ask the
       partner where it parks and when; one in that lane, or still there after 20 s, means stay safe.
-- [ ] **Every Auto: Endgame, TIPS FIRST or PARK FIRST?** The last row of the INIT menu reads
+- [ ] **R-Solo, L-NoCross, R-NoCross: Endgame, TIPS FIRST or PARK FIRST?** The paired three-TIP Autos
+      (R-/L-RightUnderHive, R-/L-LeftUnderHive, R-/L-Clockwise) have no Endgame row and always run TIPS FIRST
+      (mentor, 28 Nov 2026): nothing to set there. On R-Solo and the NoCross pair the last row of the INIT menu reads
       `Endgame: TIPS FIRST`, the default (mentor, 27 Nov 2026). That fires a late volley whose last ball is
       out by 30 s even if the park is lost: a TIP is 20 points. PARK FIRST (D-pad down to the row, right
       once) keeps AUTO PARK (5 points, and it decides the SWARM RP whenever a partner misses its LEAVE or
@@ -56,8 +58,7 @@ Controls page and the printed cheat sheet are the only place for those.
       at 4 and 7 TIPs in the match. Playoffs award no RPs (§13.7).
       In the simulator at Belding's shot rates (27 Nov 2026, 10 runs a case) the two picks scored the same
       for R-Solo and the NoCross pair; beside R-ShootPreloadsPark TIPS FIRST was 1 point ahead and lost the
-      park in 2 of 10. Beside a fast L (TIP 2 by about 18 s) it scored 68–71 against 56. R-Clockwise's Priority
-      follows this row: TIPS FIRST is its THREE_TIP leg.
+      park in 2 of 10. Beside a fast L (TIP 2 by about 18 s) it scored 68–71 against 56.
 - [ ] No amber or red line on the Match page; the light shows our alliance.
 
 ## At the start
