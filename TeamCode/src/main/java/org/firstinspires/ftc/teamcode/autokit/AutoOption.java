@@ -20,9 +20,10 @@ public final class AutoOption {
     public static final String PARK = "Park";
 
     /**
-     * The one choice between the park and one more TIP, the same row on every Auto's INIT menu
-     * ({@link #withEndgame}: added by the kit, never drawn), set by the drive team per match after
-     * talking to the partner (mentor, 22 Nov 2026). {@link #TIPS_FIRST}, the default (mentor, 27 Nov
+     * The one choice between the park and one more TIP, the same row on the INIT menu of R-Solo and
+     * the NoCross pair ({@link #withEndgame}: added by the kit, never drawn), set by the drive team per
+     * match after talking to the partner (mentor, 22 Nov 2026). The paired three-TIP Autos have no such
+     * row and always run TIPS FIRST ({@link #tipsFirstOnly}; mentor, 28 Nov 2026). {@link #TIPS_FIRST}, the default (mentor, 27 Nov
      * 2026): a volley whose last piece is out by 30 s comes first, and the park may be lost.
      * {@link #PARK_FIRST}: the endgame guard goes for a volley only when the park still fits after it,
      * for a qualifier where our AUTO PARK decides SWARM.
@@ -144,17 +145,33 @@ public final class AutoOption {
 
     /**
      * The INIT menu of an Auto whose generated {@code OPTIONS} are {@code drawn}: those, without a
-     * {@link #PRIORITY} route choice (it follows {@link #ENDGAME}), then the {@link #ENDGAME} row,
-     * which every Auto has. What {@code BuiltAuto} shows and the simulator picks from.
+     * {@link #PRIORITY} route choice (it follows {@link #ENDGAME}), then the {@link #ENDGAME} row.
+     * What {@code BuiltAuto} shows and the simulator picks from, for an Auto with the row (R-Solo and
+     * the NoCross pair); a paired three-TIP Auto has none ({@link #tipsFirstOnly}).
      */
     public static AutoOption[] withEndgame(AutoOption... drawn) {
+        List<AutoOption> out = drawnRows(drawn);
+        out.add(endgame());
+        return out.toArray(new AutoOption[0]);
+    }
+
+    /**
+     * The INIT menu of an Auto that always runs {@link #TIPS_FIRST} (the paired three-TIP Autos, RightUnderHive,
+     * LeftUnderHive and Clockwise; mentor, 28 Nov 2026): {@code drawn} without a {@link #PRIORITY} route choice and
+     * with no {@link #ENDGAME} row. Nothing then picks PARK FIRST, so the kit reads the Endgame as unpicked, which
+     * is TIPS FIRST, and a {@link #PRIORITY} route drives its TIP leg.
+     */
+    public static AutoOption[] tipsFirstOnly(AutoOption... drawn) {
+        return drawnRows(drawn).toArray(new AutoOption[0]);
+    }
+
+    private static List<AutoOption> drawnRows(AutoOption... drawn) {
         List<AutoOption> out = new java.util.ArrayList<>();
         for (AutoOption option : drawn) {
             if (PRIORITY.equals(option.name) || ENDGAME.equals(option.name)) continue;
             out.add(option);
         }
-        out.add(endgame());
-        return out.toArray(new AutoOption[0]);
+        return out;
     }
 
     /** {@link #SHOT_TRIGGER}: the camera (the drawing's) or the timer. */

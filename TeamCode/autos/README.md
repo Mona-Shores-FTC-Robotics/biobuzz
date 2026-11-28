@@ -149,7 +149,9 @@ at its own spot `LEFT_CLOCKWISE_HOLD` (58.5, 120.45, 205°), since L's outside-l
 2+ TIPs in 117, both parked in all 120, no contact (master: 3); R takes the GARDEN, TIP 3 in 40 (29), 2+ TIPs in 117,
 all parked, one contact (master: 6), seed 46 at 23.3 s, L's rescue branch crossing R's return, which master has too.
 R's NECTAR is caught and fired in 94 and 96 of 120; L's in 20 (R WALL FLOWER) and none (R GARDEN), L reaching its spot at about
-21 to 22 s. None of it has run on a robot (`doc/robot-todo.md`, "Human NECTAR in AUTO"). The older version
+21 to 22 s. None of it has run on a robot (`doc/robot-todo.md`, "Human NECTAR in AUTO"). **The pair always runs TIPS FIRST** (mentor,
+28 Nov 2026): no Endgame row on either INIT menu, and R's PARK leg (with its INIT wait) is gone, as on the RightUnderHive
+and LeftUnderHive pairs. The older version
 with backward legs, which has time for a third TIP, was the draft pair `r-clockwise-backward.pp` and
 `l-clockwise-backward.pp`, removed with the other drafts on 19 Nov 2026 (in Git history at `f2c9bb7`).
 L-NoCross was L-Partner; R-NoCross was R-Partner-Tip. This lineup change only renames
@@ -487,7 +489,8 @@ row has it selected already.
 |---|---|---|
 | The partner wait | the second the wait for the partner's TIP gives up, on the match clock, 1 s a press. The page reads "waiting for TIP 1 until 9 s": the TIP is the one the builder's *It waits for* names (an Auto that names none reads "partner's TIP"). Left to 0 does not wait | a Wait step set to *until the match clock reads …* with *The drive team can change it in INIT* ticked (one per Auto) |
 | Park | the PARK spot: `LEFT_PARK` or `RIGHT_PARK` | a Park step with *Drive team may pick in INIT* ticked; no Auto on master does (below) |
-| A route choice (Clockwise's Pickup, R's Priority (it follows the Endgame row, no row of its own), L-NoCross's `if no TIP 1`, R-NoCross's `if no TIP 2`) | the leg the robot drives | a *Choose in INIT* step (`clockwise.md`); in a wait's Otherwise, each leg may end with a check whose every outcome parks (L-NoCross) |
+| A route choice (Clockwise's Pickup, L-NoCross's `if no TIP 1`, R-NoCross's `if no TIP 2`) | the leg the robot drives | a *Choose in INIT* step (`clockwise.md`); in a wait's Otherwise, each leg may end with a check whose every outcome parks (L-NoCross) |
+| Endgame | TIPS FIRST (the default) or PARK FIRST (`doc/drive-coach-checklist.md`) | R-Solo, L-NoCross and R-NoCross only: the kit adds it, never drawn. The paired three-TIP Autos (RightUnderHive, LeftUnderHive, Clockwise) have none and always run TIPS FIRST (mentor, 28 Nov 2026; their OpMode passes `BuiltAuto.Endgame.TIPS_FIRST_ONLY`) |
 
 - **Nothing touched, the Auto runs as drawn.** The INIT page shows the options on one line, green
   as drawn and amber once changed; PLAY locks them, and the match log records them

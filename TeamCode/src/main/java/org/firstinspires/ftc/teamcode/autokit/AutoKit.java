@@ -880,7 +880,7 @@ public final class AutoKit {
      * nothing parks or cuts it, whatever the park needs.
      *
      * <p><b>On {@link AutoOption#PARK_FIRST}, the park comes too.</b> The drive team's
-     * {@link AutoOption#ENDGAME} row, on every Auto, decides this (mentor, 22 Nov 2026; before, it was
+     * {@link AutoOption#ENDGAME} row decides this (R-Solo's and the NoCross pair's; an Auto without it runs TIPS FIRST) (mentor, 22 Nov 2026; before, it was
      * {@code BuiltAuto.parkAfterVolley}, on since 6 Nov 2026 and off on 20245 from 21 Nov). PARK FIRST,
      * the default, adds the park after the volley's last piece, with no margin (the robot parks from
      * the spot it fired on, along a path drawn from there; mentor, 22 Nov 2026: the whole card plus a

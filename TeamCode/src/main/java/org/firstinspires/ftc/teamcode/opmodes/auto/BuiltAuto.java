@@ -125,6 +125,8 @@ public abstract class BuiltAuto extends RobotOpMode {
     private final BiFunction<AutoKit, Boolean, Command> build;
     /** What the drive team may change in INIT, and their picks. */
     private final InitOptions options;
+    /** The rows of that menu, as built: the simulator and the tests read them through {@link #menu()}. */
+    private final AutoOption[] menu;
     /** The two places this Auto can start, built once so INIT never allocates. */
     private final StartPosition drawnStart;
     private final StartPosition rotatedStart;
@@ -149,18 +151,44 @@ public abstract class BuiltAuto extends RobotOpMode {
     private final Pose[] candidatePoses;
     private final Pose[] candidateFixes;
 
+    /**
+     * Whether an Auto's INIT menu has the Endgame row ({@link AutoOption#ENDGAME}), which its five-line
+     * OpMode declares. The States plan picks PARK FIRST in qualifiers only for R-Solo and the NoCross pair
+     * ({@code TeamCode/autos/states-partners.json}, {@code doc/drive-coach-checklist.md}); the paired three-TIP
+     * Autos always run TIPS FIRST (mentor, 28 Nov 2026).
+     */
+    public enum Endgame {
+        /** The Endgame row, TIPS FIRST (the default) or PARK FIRST, at the end of the menu. */
+        ROW,
+        /** No Endgame row: the Auto always runs TIPS FIRST, and a Priority route always drives its TIP leg. */
+        TIPS_FIRST_ONLY;
+
+        /** The INIT menu of an Auto whose generated {@code OPTIONS} are {@code drawn}. */
+        public AutoOption[] menu(AutoOption[] drawn) {
+            return this == ROW ? AutoOption.withEndgame(drawn) : AutoOption.tipsFirstOnly(drawn);
+        }
+    }
+
+    /** An Auto with the Endgame row ({@link Endgame#ROW}). */
     protected BuiltAuto(String source, String[] commands, String[] triggers, String drawnFor,
                         Function<Boolean, Pose> startPose, BiFunction<AutoKit, Boolean, Command> build,
                         AutoOption[] options) {
+        this(source, commands, triggers, drawnFor, startPose, build, options, Endgame.ROW);
+    }
+
+    protected BuiltAuto(String source, String[] commands, String[] triggers, String drawnFor,
+                        Function<Boolean, Pose> startPose, BiFunction<AutoKit, Boolean, Command> build,
+                        AutoOption[] options, Endgame endgame) {
         this.source = source;
         this.commands = commands;
         this.triggers = triggers;
         this.drawnFor = drawnFor;
         this.startPose = startPose;
         this.build = build;
-        // Every Auto's menu ends with the Endgame row (TIPS FIRST / PARK FIRST), which also drives a
-        // drawn Priority route; that one is not a row of its own (AutoOption.withEndgame).
-        this.options = new InitOptions(AutoOption.withEndgame(options));
+        // With the Endgame row the menu ends with it (TIPS FIRST / PARK FIRST), which also drives a drawn
+        // Priority route; that one is never a row of its own. Without it the Auto runs TIPS FIRST.
+        this.menu = endgame.menu(options);
+        this.options = new InitOptions(menu);
         Alliance drawn = Alliance.valueOf(drawnFor);
         Alliance other = drawn == Alliance.RED ? Alliance.BLUE : Alliance.RED;
         // A drawing that starts on a declared start takes its name and placement sentence.
@@ -178,6 +206,11 @@ public abstract class BuiltAuto extends RobotOpMode {
         candidatePoses = new Pose[startCandidates.length];
         for (int i = 0; i < startCandidates.length; i++) candidatePoses[i] = startCandidates[i].pose;
         candidateFixes = new Pose[startCandidates.length];
+    }
+
+    /** This Auto's INIT menu: its drawn rows, with or without the Endgame row ({@link Endgame}). A copy. */
+    public final AutoOption[] menu() {
+        return menu.clone();
     }
 
     private static boolean near(Pose a, Pose b) {

@@ -1022,6 +1022,31 @@ public class AutoKitTest {
     }
 
     /**
+     * An Auto with no Endgame row ({@link AutoOption#tipsFirstOnly}: the paired three-TIP Autos, mentor, 28 Nov 2026):
+     * its INIT menu has no row to answer for the Endgame, so the kit reads it unpicked, which is TIPS FIRST. The same
+     * late trip as above then takes a Priority route's TIP leg and fires before the park.
+     */
+    @Test
+    public void withNoEndgameRowTheKitRunsTipsFirst() {
+        org.firstinspires.ftc.teamcode.opmodes.auto.InitOptions menu = new org.firstinspires.ftc.teamcode.opmodes.auto.InitOptions(
+                AutoOption.tipsFirstOnly(AutoOption.choice("Pickup", "A", "B"), AutoOption.choice(AutoOption.PRIORITY, "THREE_TIP", "PARK")));
+        assertEquals("no Endgame row, and no Priority row", -1, menu.choice(AutoOption.ENDGAME));
+        assertEquals(-1, menu.choice(AutoOption.PRIORITY));
+        AutoKit kit = parkKeepingKit(new AutoRegistry()
+                .grab("GardenGather", 5.0, () -> lasting("GardenGather", 4.5))).picks(menu);
+        Path toGarden = line(0, 10), gardenPark = line(10, 20), back = line(10, 0), park = line(0, 40);
+        now = 15.5;
+        run(kit.guarded("If CellUp", park, 2.9,
+                kit.route(AutoOption.PRIORITY, 0, () -> kit.path("to GARDEN_STAGING", toGarden, 2.0, gardenPark, 2.6)),
+                kit.route(AutoOption.PRIORITY, 0, () -> kit.command("GardenGather", 8.0)),
+                kit.route(AutoOption.PRIORITY, 0, () -> kit.path("to RIGHT_LAUNCH_CATCH", back, 2.0)),
+                kit.route(AutoOption.PRIORITY, 0, () -> kit.command("LaunchAll")),
+                kit.route(AutoOption.PRIORITY, 1, () -> kit.path("to RIGHT_PARK", park, 2.9))), 20);
+        assertFalse(trace.toString(), traced("no time to park after it, parking now"));
+        assertTrue(log.toString(), log.contains("LaunchAll start"));
+    }
+
+    /**
      * On PARK FIRST (picked), a Priority route drives its second leg, and the park's rule stands: the
      * late trip is not begun. A pick of "Priority" itself (an old menu's) changes nothing: the Endgame row decides.
      */
