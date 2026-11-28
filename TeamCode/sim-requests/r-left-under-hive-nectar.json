@@ -1,0 +1,99 @@
+{
+  "pp": "TeamCode/autos/drafts/r-left-under-hive-nectar.pp",
+  "spec": "RLeftUnderHiveNectarAuto",
+  "design": "real robot",
+  "partnerDesign": "real robot",
+  "calibration": "fruitport",
+  "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+  ],
+  "partnerSeeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+  ],
+  "alliance": "RED",
+  "partners": [
+    {
+      "name": "pair: NECTAR 1 rolled at R on NECTAR_LEFT_CATCH",
+      "partner": "LLeftUnderHiveAuto"
+    },
+    {
+      "name": "NECTAR 1 never comes (the human keeps it): R fires its own four and leaves at 14.5 s",
+      "partner": "LLeftUnderHiveAuto",
+      "humanAimRolls": "none"
+    },
+    {
+      "name": "NECTAR 1 rolled slowly (16 in/s)",
+      "partner": "LLeftUnderHiveAuto",
+      "humanAimRolls": "40.2,120.8,215|8,98.3|16|facing"
+    },
+    {
+      "name": "R's preloads miss (L crosses and fixes TIP 1)",
+      "partner": "LLeftUnderHiveAuto",
+      "oursFails": "misses preloads"
+    },
+    {
+      "name": "L's preloads miss",
+      "partner": "LLeftUnderHiveAuto",
+      "fails": "misses preloads"
+    },
+    {
+      "name": "R 20% slow",
+      "partner": "LLeftUnderHiveAuto",
+      "ourSpeed": 40
+    },
+    {
+      "name": "L 20% slow",
+      "partner": "LLeftUnderHiveAuto",
+      "timing": {
+        "speed": 40
+      }
+    },
+    {
+      "name": "L dead on its start (never seen)",
+      "partner": "PartnerLBrokenDownAuto"
+    }
+  ],
+  "humanAimRolls": "40.2,120.8,215|8,98.3|24|facing",
+  "metadata": {
+    "AutoSource": "drafts/r-left-under-hive-nectar.pp",
+    "SimNote": "R-LeftUnderHive-Nectar draft 28 Nov 2026, beside master's L-LeftUnderHive: R turns to 215 deg on NECTAR_LEFT_CATCH, fires its WALL FLOWER load at LEFT turret-aimed while the human player rolls NECTAR 1 from the release mark (8, 98.3), holds for it until 14.5 s and fires it at LEFT (TIP 2's spare). Placeholder roll: 24 in/s, released once R faces the zone."
+  }
+}
