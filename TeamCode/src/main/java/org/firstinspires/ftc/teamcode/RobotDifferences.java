@@ -154,6 +154,15 @@ public final class RobotDifferences {
                     CornerWheelSubsystem.rightReversed = false;
                 });
 
+        differs(RobotIdentity.TEAM_19429,
+                "Home switch calibrated on Bench: Turret: band 8.9 deg wide counter-clockwise, 8.6"
+                        + " clockwise, middles +0.4 and +0.6 deg from the mark, so the mark is -0.5 deg"
+                        + " from the band's middle; widest band + 5 (mentor, 28 Nov 2026)",
+                () -> {
+                    TurretSubsystem.homeSwitchOffsetDeg = -0.5;
+                    TurretSubsystem.homeSwitchMaxBandDeg = 14.0;
+                });
+
         // ---------------------------------------------------------------- 20245 (Ultraviolet)
         // The shared values were mostly measured on 20245.
         differs(RobotIdentity.TEAM_20245,
