@@ -1,199 +1,12 @@
 {
   "version": "2.0.0",
-  "timestamp": "2026-11-28T04:30:00.000Z",
+  "timestamp": "2026-11-28T11:26:51.489Z",
   "startPoint": {
     "x": 62.3,
     "y": 133.8,
     "locked": false,
     "headingDeg": 270
   },
-  "shapes": [
-    {
-      "id": "biobuzz-red-hive",
-      "name": "Red HIVE",
-      "vertices": [
-        {
-          "x": 46,
-          "y": 50
-        },
-        {
-          "x": 48.6,
-          "y": 50
-        },
-        {
-          "x": 48.6,
-          "y": 91.4
-        },
-        {
-          "x": 46,
-          "y": 91.4
-        }
-      ],
-      "color": "#dc2626",
-      "fillColor": "#ff6b6b"
-    },
-    {
-      "id": "biobuzz-blue-hive",
-      "name": "Blue HIVE",
-      "vertices": [
-        {
-          "x": 96.5,
-          "y": 91.4
-        },
-        {
-          "x": 93.9,
-          "y": 91.4
-        },
-        {
-          "x": 93.9,
-          "y": 50
-        },
-        {
-          "x": 96.5,
-          "y": 50
-        }
-      ],
-      "color": "#2563eb",
-      "fillColor": "#60a5fa"
-    },
-    {
-      "id": "biobuzz-flower-top",
-      "name": "Scoring-Side FLOWER",
-      "vertices": [
-        {
-          "x": 43.4,
-          "y": 141.5
-        },
-        {
-          "x": 50.1,
-          "y": 141.5
-        },
-        {
-          "x": 50.1,
-          "y": 139.4
-        },
-        {
-          "x": 46.75,
-          "y": 137.7
-        },
-        {
-          "x": 43.4,
-          "y": 139.4
-        }
-      ],
-      "color": "#dc2626",
-      "fillColor": "#ff6b6b"
-    },
-    {
-      "id": "biobuzz-flower-right",
-      "name": "Blue Alliance FLOWER",
-      "vertices": [
-        {
-          "x": 141.5,
-          "y": 98.1
-        },
-        {
-          "x": 139.4,
-          "y": 98.1
-        },
-        {
-          "x": 137.7,
-          "y": 94.75
-        },
-        {
-          "x": 139.4,
-          "y": 91.4
-        },
-        {
-          "x": 141.5,
-          "y": 91.4
-        }
-      ],
-      "color": "#2563eb",
-      "fillColor": "#60a5fa"
-    },
-    {
-      "id": "biobuzz-flower-bottom",
-      "name": "Audience-Side FLOWER",
-      "vertices": [
-        {
-          "x": 91.15,
-          "y": 0
-        },
-        {
-          "x": 97.8,
-          "y": 0
-        },
-        {
-          "x": 97.8,
-          "y": 2.1
-        },
-        {
-          "x": 94.5,
-          "y": 3.8
-        },
-        {
-          "x": 91.15,
-          "y": 2.1
-        }
-      ],
-      "color": "#2563eb",
-      "fillColor": "#60a5fa"
-    },
-    {
-      "id": "biobuzz-flower-left",
-      "name": "Red Alliance FLOWER",
-      "vertices": [
-        {
-          "x": 0,
-          "y": 50.35
-        },
-        {
-          "x": 2.1,
-          "y": 50.35
-        },
-        {
-          "x": 3.8,
-          "y": 47
-        },
-        {
-          "x": 2.1,
-          "y": 43.65
-        },
-        {
-          "x": 0,
-          "y": 43.65
-        }
-      ],
-      "color": "#dc2626",
-      "fillColor": "#ff6b6b"
-    }
-  ],
-  "fieldPoints": [],
-  "robot": {
-    "forwardVelocity": 75,
-    "strafeVelocity": 65,
-    "aVelocity": 3.141592653589793,
-    "kFriction": 0.1,
-    "rLength": 15.44,
-    "rWidth": 16,
-    "rForward": 0,
-    "safetyMargin": 1,
-    "maxVelocity": 50,
-    "maxAcceleration": 50,
-    "maxDeceleration": 50,
-    "features": [
-      {
-        "name": "FLOWER poker",
-        "length": 1.5,
-        "width": 1.5,
-        "forward": 8.5,
-        "left": 0,
-        "collides": true
-      }
-    ]
-  },
-  "activePaths": [],
   "lines": [
     {
       "id": "start-loff",
@@ -259,7 +72,7 @@
       "controlPoints": [],
       "heading": {
         "type": "constant",
-        "degrees": 298.7
+        "degrees": 298.70000000000005
       }
     },
     {
@@ -377,7 +190,7 @@
       "controlPoints": [],
       "heading": {
         "type": "constant",
-        "degrees": 61
+        "degrees": 420.99999999999994
       }
     },
     {
@@ -565,7 +378,7 @@
       "controlPoints": [],
       "heading": {
         "type": "constant",
-        "degrees": 298.7
+        "degrees": 298.70000000000005
       }
     },
     {
@@ -606,7 +419,7 @@
       "controlPoints": [],
       "heading": {
         "type": "constant",
-        "degrees": 298.7
+        "degrees": 298.70000000000005
       }
     },
     {
@@ -647,7 +460,7 @@
       "controlPoints": [],
       "heading": {
         "type": "constant",
-        "degrees": 61
+        "degrees": 420.99999999999994
       }
     },
     {
@@ -727,7 +540,7 @@
       "controlPoints": [],
       "heading": {
         "type": "constant",
-        "degrees": 61
+        "degrees": 420.99999999999994
       }
     },
     {
@@ -796,7 +609,56 @@
       }
     },
     {
-      "id": "link-14",
+      "id": "link-8",
+      "name": "Link (never driven)",
+      "color": "#6b7280",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 32.1,
+        "y": 16.4
+      },
+      "controlPoints": [],
+      "heading": {
+        "type": "constant",
+        "degrees": 420.99999999999994
+      }
+    },
+    {
+      "id": "roff-wall-park",
+      "color": "#9c755f",
+      "name": "Late TIP 1, TIP 2 early: RIGHT_AUTO_OFFSET up the outer lane to L_WALL_PARK",
+      "locked": false,
+      "waitBeforeMs": 0,
+      "waitAfterMs": 0,
+      "waitBeforeName": "",
+      "waitAfterName": "",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 14.5,
+        "y": 92.5
+      },
+      "controlPoints": [
+        {
+          "x": 30,
+          "y": 40
+        },
+        {
+          "x": 17,
+          "y": 62
+        },
+        {
+          "x": 14.5,
+          "y": 74
+        }
+      ],
+      "heading": {
+        "type": "linear",
+        "startDeg": 61,
+        "endDeg": 90
+      }
+    },
+    {
+      "id": "link-9",
       "name": "Link (never driven)",
       "color": "#6b7280",
       "kind": "atomic",
@@ -807,7 +669,7 @@
       "controlPoints": [],
       "heading": {
         "type": "constant",
-        "degrees": 298.7
+        "degrees": 298.70000000000005
       }
     },
     {
@@ -828,13 +690,13 @@
       "heading": {
         "type": "linear",
         "startDeg": 298.7,
-        "endDeg": 215.0
+        "endDeg": 215
       }
     },
     {
       "id": "turn-park",
       "color": "#f28e2b",
-      "name": "guard after loff-turn: L_NECTAR_TURN to LEFT_PARK",
+      "name": "guard after loff-turn: NECTAR_LEFT_CATCH to LEFT_PARK",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
@@ -848,12 +710,12 @@
       "controlPoints": [],
       "heading": {
         "type": "linear",
-        "startDeg": 215.0,
+        "startDeg": 215,
         "endDeg": 0
       }
     },
     {
-      "id": "link-15",
+      "id": "link-10",
       "name": "Link (never driven)",
       "color": "#6b7280",
       "kind": "atomic",
@@ -864,13 +726,13 @@
       "controlPoints": [],
       "heading": {
         "type": "constant",
-        "degrees": 215.0
+        "degrees": 214.99999999999994
       }
     },
     {
       "id": "turn-wf",
       "color": "#76b7b2",
-      "name": "L_NECTAR_TURN down the outer lane to WALL_FLOWER_STAGING",
+      "name": "NECTAR_LEFT_CATCH down the outer lane to WALL_FLOWER_STAGING",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
@@ -897,7 +759,7 @@
       ],
       "heading": {
         "type": "linear",
-        "startDeg": 215.0,
+        "startDeg": 215,
         "endDeg": 180
       }
     },
@@ -936,7 +798,7 @@
       }
     },
     {
-      "id": "link-16",
+      "id": "link-11",
       "name": "Link (never driven)",
       "color": "#6b7280",
       "kind": "atomic",
@@ -1042,7 +904,7 @@
       }
     },
     {
-      "id": "link-17",
+      "id": "link-12",
       "name": "Link (never driven)",
       "color": "#6b7280",
       "kind": "atomic",
@@ -1159,7 +1021,7 @@
       }
     },
     {
-      "id": "link-18",
+      "id": "link-13",
       "name": "Link (never driven)",
       "color": "#6b7280",
       "kind": "atomic",
@@ -1170,7 +1032,7 @@
       "controlPoints": [],
       "heading": {
         "type": "constant",
-        "degrees": -61.3
+        "degrees": -61.30000000000001
       }
     },
     {
@@ -1200,7 +1062,7 @@
       }
     },
     {
-      "id": "link-19",
+      "id": "link-14",
       "name": "Link (never driven)",
       "color": "#6b7280",
       "kind": "atomic",
@@ -1211,7 +1073,7 @@
       "controlPoints": [],
       "heading": {
         "type": "constant",
-        "degrees": -61.3
+        "degrees": -61.30000000000001
       }
     },
     {
@@ -1241,7 +1103,7 @@
       }
     },
     {
-      "id": "link-20",
+      "id": "link-15",
       "name": "Link (never driven)",
       "color": "#6b7280",
       "kind": "atomic",
@@ -1253,6 +1115,223 @@
       "heading": {
         "type": "constant",
         "degrees": 61
+      }
+    },
+    {
+      "id": "roff-turn2-b",
+      "color": "#59a14f",
+      "name": "RIGHT_AUTO_OFFSET: turn the intake to the LOADING ZONE",
+      "locked": false,
+      "waitBeforeMs": 0,
+      "waitAfterMs": 0,
+      "waitBeforeName": "",
+      "waitAfterName": "",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 32.1,
+        "y": 17
+      },
+      "controlPoints": [],
+      "heading": {
+        "type": "linear",
+        "startDeg": 61,
+        "endDeg": 109
+      }
+    },
+    {
+      "id": "turn2-guard-b",
+      "color": "#9c755f",
+      "name": "guard after roff-turn2: NECTAR_RIGHT_CATCH up the outer lane to L_WALL_PARK",
+      "locked": false,
+      "waitBeforeMs": 0,
+      "waitAfterMs": 0,
+      "waitBeforeName": "",
+      "waitAfterName": "",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 14.5,
+        "y": 92.5
+      },
+      "controlPoints": [
+        {
+          "x": 30,
+          "y": 40
+        },
+        {
+          "x": 17,
+          "y": 62
+        },
+        {
+          "x": 14.5,
+          "y": 74
+        }
+      ],
+      "heading": {
+        "type": "linear",
+        "startDeg": 109,
+        "endDeg": 90
+      }
+    },
+    {
+      "id": "link-16",
+      "name": "Link (never driven)",
+      "color": "#6b7280",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 32.1,
+        "y": 17
+      },
+      "controlPoints": [],
+      "heading": {
+        "type": "constant",
+        "degrees": 109
+      }
+    },
+    {
+      "id": "turn2-park-b-1",
+      "color": "#9c755f",
+      "name": "NECTAR 2 fired: NECTAR_RIGHT_CATCH up the outer lane to L_WALL_PARK",
+      "locked": false,
+      "waitBeforeMs": 0,
+      "waitAfterMs": 0,
+      "waitBeforeName": "",
+      "waitAfterName": "",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 14.5,
+        "y": 92.5
+      },
+      "controlPoints": [
+        {
+          "x": 30,
+          "y": 40
+        },
+        {
+          "x": 17,
+          "y": 62
+        },
+        {
+          "x": 14.5,
+          "y": 74
+        }
+      ],
+      "heading": {
+        "type": "linear",
+        "startDeg": 109,
+        "endDeg": 90
+      }
+    },
+    {
+      "id": "link-17",
+      "name": "Link (never driven)",
+      "color": "#6b7280",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 32.1,
+        "y": 17
+      },
+      "controlPoints": [],
+      "heading": {
+        "type": "constant",
+        "degrees": 109
+      }
+    },
+    {
+      "id": "turn2-park-b-2",
+      "color": "#9c755f",
+      "name": "NECTAR 2 kept (RIGHT down): NECTAR_RIGHT_CATCH up the outer lane to L_WALL_PARK",
+      "locked": false,
+      "waitBeforeMs": 0,
+      "waitAfterMs": 0,
+      "waitBeforeName": "",
+      "waitAfterName": "",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 14.5,
+        "y": 92.5
+      },
+      "controlPoints": [
+        {
+          "x": 30,
+          "y": 40
+        },
+        {
+          "x": 17,
+          "y": 62
+        },
+        {
+          "x": 14.5,
+          "y": 74
+        }
+      ],
+      "heading": {
+        "type": "linear",
+        "startDeg": 109,
+        "endDeg": 90
+      }
+    },
+    {
+      "id": "link-18",
+      "name": "Link (never driven)",
+      "color": "#6b7280",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 32.1,
+        "y": 17
+      },
+      "controlPoints": [],
+      "heading": {
+        "type": "constant",
+        "degrees": 109
+      }
+    },
+    {
+      "id": "turn2-park-b-3",
+      "color": "#9c755f",
+      "name": "No NECTAR 2: NECTAR_RIGHT_CATCH up the outer lane to L_WALL_PARK",
+      "locked": false,
+      "waitBeforeMs": 0,
+      "waitAfterMs": 0,
+      "waitBeforeName": "",
+      "waitAfterName": "",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 14.5,
+        "y": 92.5
+      },
+      "controlPoints": [
+        {
+          "x": 30,
+          "y": 40
+        },
+        {
+          "x": 17,
+          "y": 62
+        },
+        {
+          "x": 14.5,
+          "y": 74
+        }
+      ],
+      "heading": {
+        "type": "linear",
+        "startDeg": 109,
+        "endDeg": 90
+      }
+    },
+    {
+      "id": "link-19",
+      "name": "Link (never driven)",
+      "color": "#6b7280",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 32.1,
+        "y": 16.4
+      },
+      "controlPoints": [],
+      "heading": {
+        "type": "constant",
+        "degrees": 0
       }
     },
     {
@@ -1321,7 +1400,7 @@
       }
     },
     {
-      "id": "link-21",
+      "id": "link-20",
       "name": "Link (never driven)",
       "color": "#6b7280",
       "kind": "atomic",
@@ -1332,288 +1411,7 @@
       "controlPoints": [],
       "heading": {
         "type": "constant",
-        "degrees": 61
-      }
-    },
-    {
-      "id": "roff-turn2-b",
-      "color": "#59a14f",
-      "name": "RIGHT_AUTO_OFFSET: turn the intake to the LOADING ZONE",
-      "locked": false,
-      "waitBeforeMs": 0,
-      "waitAfterMs": 0,
-      "waitBeforeName": "",
-      "waitAfterName": "",
-      "kind": "atomic",
-      "endPoint": {
-        "x": 32.1,
-        "y": 17.0
-      },
-      "controlPoints": [],
-      "heading": {
-        "type": "linear",
-        "startDeg": 61,
-        "endDeg": 106.5
-      }
-    },
-    {
-      "id": "link-22",
-      "name": "Link (never driven)",
-      "color": "#6b7280",
-      "kind": "atomic",
-      "endPoint": {
-        "x": 32.1,
-        "y": 17.0
-      },
-      "controlPoints": [],
-      "heading": {
-        "type": "constant",
-        "degrees": 106.5
-      }
-    },
-    {
-      "id": "turn2-guard-b",
-      "color": "#9c755f",
-      "name": "guard after roff-turn2: L_NECTAR2_SHOT up the outer lane to L_WALL_PARK",
-      "locked": false,
-      "waitBeforeMs": 0,
-      "waitAfterMs": 0,
-      "waitBeforeName": "",
-      "waitAfterName": "",
-      "kind": "atomic",
-      "endPoint": {
-        "x": 14.5,
-        "y": 92.5
-      },
-      "controlPoints": [
-        {
-          "x": 30,
-          "y": 40
-        },
-        {
-          "x": 17,
-          "y": 62
-        },
-        {
-          "x": 14.5,
-          "y": 74
-        }
-      ],
-      "heading": {
-        "type": "linear",
-        "startDeg": 106.5,
-        "endDeg": 90
-      }
-    },
-    {
-      "id": "link-23",
-      "name": "Link (never driven)",
-      "color": "#6b7280",
-      "kind": "atomic",
-      "endPoint": {
-        "x": 32.1,
-        "y": 17.0
-      },
-      "controlPoints": [],
-      "heading": {
-        "type": "constant",
-        "degrees": 106.5
-      }
-    },
-    {
-      "id": "turn2-park-b-1",
-      "color": "#9c755f",
-      "name": "NECTAR 2 fired: L_NECTAR2_SHOT up the outer lane to L_WALL_PARK",
-      "locked": false,
-      "waitBeforeMs": 0,
-      "waitAfterMs": 0,
-      "waitBeforeName": "",
-      "waitAfterName": "",
-      "kind": "atomic",
-      "endPoint": {
-        "x": 14.5,
-        "y": 92.5
-      },
-      "controlPoints": [
-        {
-          "x": 30,
-          "y": 40
-        },
-        {
-          "x": 17,
-          "y": 62
-        },
-        {
-          "x": 14.5,
-          "y": 74
-        }
-      ],
-      "heading": {
-        "type": "linear",
-        "startDeg": 106.5,
-        "endDeg": 90
-      }
-    },
-    {
-      "id": "link-24",
-      "name": "Link (never driven)",
-      "color": "#6b7280",
-      "kind": "atomic",
-      "endPoint": {
-        "x": 32.1,
-        "y": 17.0
-      },
-      "controlPoints": [],
-      "heading": {
-        "type": "constant",
-        "degrees": 106.5
-      }
-    },
-    {
-      "id": "turn2-park-b-2",
-      "color": "#9c755f",
-      "name": "NECTAR 2 kept (RIGHT down): L_NECTAR2_SHOT up the outer lane to L_WALL_PARK",
-      "locked": false,
-      "waitBeforeMs": 0,
-      "waitAfterMs": 0,
-      "waitBeforeName": "",
-      "waitAfterName": "",
-      "kind": "atomic",
-      "endPoint": {
-        "x": 14.5,
-        "y": 92.5
-      },
-      "controlPoints": [
-        {
-          "x": 30,
-          "y": 40
-        },
-        {
-          "x": 17,
-          "y": 62
-        },
-        {
-          "x": 14.5,
-          "y": 74
-        }
-      ],
-      "heading": {
-        "type": "linear",
-        "startDeg": 106.5,
-        "endDeg": 90
-      }
-    },
-    {
-      "id": "link-25",
-      "name": "Link (never driven)",
-      "color": "#6b7280",
-      "kind": "atomic",
-      "endPoint": {
-        "x": 32.1,
-        "y": 17.0
-      },
-      "controlPoints": [],
-      "heading": {
-        "type": "constant",
-        "degrees": 106.5
-      }
-    },
-    {
-      "id": "turn2-park-b-3",
-      "color": "#9c755f",
-      "name": "No NECTAR 2: L_NECTAR2_SHOT up the outer lane to L_WALL_PARK",
-      "locked": false,
-      "waitBeforeMs": 0,
-      "waitAfterMs": 0,
-      "waitBeforeName": "",
-      "waitAfterName": "",
-      "kind": "atomic",
-      "endPoint": {
-        "x": 14.5,
-        "y": 92.5
-      },
-      "controlPoints": [
-        {
-          "x": 30,
-          "y": 40
-        },
-        {
-          "x": 17,
-          "y": 62
-        },
-        {
-          "x": 14.5,
-          "y": 74
-        }
-      ],
-      "heading": {
-        "type": "linear",
-        "startDeg": 106.5,
-        "endDeg": 90
-      }
-    },
-    {
-      "id": "link-26",
-      "name": "Link (never driven)",
-      "color": "#6b7280",
-      "kind": "atomic",
-      "endPoint": {
-        "x": 32.1,
-        "y": 16.4
-      },
-      "controlPoints": [],
-      "heading": {
-        "type": "constant",
-        "degrees": 61
-      }
-    },
-    {
-      "id": "roff-wall-park",
-      "color": "#9c755f",
-      "name": "Late TIP 1, TIP 2 early: RIGHT_AUTO_OFFSET up the outer lane to L_WALL_PARK",
-      "locked": false,
-      "waitBeforeMs": 0,
-      "waitAfterMs": 0,
-      "waitBeforeName": "",
-      "waitAfterName": "",
-      "kind": "atomic",
-      "endPoint": {
-        "x": 14.5,
-        "y": 92.5
-      },
-      "controlPoints": [
-        {
-          "x": 30,
-          "y": 40
-        },
-        {
-          "x": 17,
-          "y": 62
-        },
-        {
-          "x": 14.5,
-          "y": 74
-        }
-      ],
-      "heading": {
-        "type": "linear",
-        "startDeg": 61,
-        "endDeg": 90
-      }
-    },
-    {
-      "id": "link-27",
-      "name": "Link (never driven)",
-      "color": "#6b7280",
-      "kind": "atomic",
-      "endPoint": {
-        "x": 32.1,
-        "y": 16.4
-      },
-      "controlPoints": [],
-      "heading": {
-        "type": "constant",
-        "degrees": 61
+        "degrees": 0
       }
     },
     {
@@ -1680,6 +1478,168 @@
           ]
         }
       }
+    }
+  ],
+  "shapes": [
+    {
+      "id": "biobuzz-red-hive",
+      "name": "Red HIVE",
+      "vertices": [
+        {
+          "x": 46,
+          "y": 50
+        },
+        {
+          "x": 48.6,
+          "y": 50
+        },
+        {
+          "x": 48.6,
+          "y": 91.4
+        },
+        {
+          "x": 46,
+          "y": 91.4
+        }
+      ],
+      "color": "#dc2626",
+      "fillColor": "#ff6b6b"
+    },
+    {
+      "id": "biobuzz-blue-hive",
+      "name": "Blue HIVE",
+      "vertices": [
+        {
+          "x": 96.5,
+          "y": 91.4
+        },
+        {
+          "x": 93.9,
+          "y": 91.4
+        },
+        {
+          "x": 93.9,
+          "y": 50
+        },
+        {
+          "x": 96.5,
+          "y": 50
+        }
+      ],
+      "color": "#2563eb",
+      "fillColor": "#60a5fa"
+    },
+    {
+      "id": "biobuzz-flower-top",
+      "name": "Scoring-Side FLOWER",
+      "vertices": [
+        {
+          "x": 43.4,
+          "y": 141.5
+        },
+        {
+          "x": 50.1,
+          "y": 141.5
+        },
+        {
+          "x": 50.1,
+          "y": 139.4
+        },
+        {
+          "x": 46.75,
+          "y": 137.7
+        },
+        {
+          "x": 43.4,
+          "y": 139.4
+        }
+      ],
+      "color": "#dc2626",
+      "fillColor": "#ff6b6b"
+    },
+    {
+      "id": "biobuzz-flower-right",
+      "name": "Blue Alliance FLOWER",
+      "vertices": [
+        {
+          "x": 141.5,
+          "y": 98.1
+        },
+        {
+          "x": 139.4,
+          "y": 98.1
+        },
+        {
+          "x": 137.7,
+          "y": 94.75
+        },
+        {
+          "x": 139.4,
+          "y": 91.4
+        },
+        {
+          "x": 141.5,
+          "y": 91.4
+        }
+      ],
+      "color": "#2563eb",
+      "fillColor": "#60a5fa"
+    },
+    {
+      "id": "biobuzz-flower-bottom",
+      "name": "Audience-Side FLOWER",
+      "vertices": [
+        {
+          "x": 91.15,
+          "y": 0
+        },
+        {
+          "x": 97.8,
+          "y": 0
+        },
+        {
+          "x": 97.8,
+          "y": 2.1
+        },
+        {
+          "x": 94.5,
+          "y": 3.8
+        },
+        {
+          "x": 91.15,
+          "y": 2.1
+        }
+      ],
+      "color": "#2563eb",
+      "fillColor": "#60a5fa"
+    },
+    {
+      "id": "biobuzz-flower-left",
+      "name": "Red Alliance FLOWER",
+      "vertices": [
+        {
+          "x": 0,
+          "y": 50.35
+        },
+        {
+          "x": 2.1,
+          "y": 50.35
+        },
+        {
+          "x": 3.8,
+          "y": 47
+        },
+        {
+          "x": 2.1,
+          "y": 43.65
+        },
+        {
+          "x": 0,
+          "y": 43.65
+        }
+      ],
+      "color": "#dc2626",
+      "fillColor": "#ff6b6b"
     }
   ],
   "sequence": [
@@ -1761,7 +1721,15 @@
     },
     {
       "kind": "path",
-      "lineId": "link-14"
+      "lineId": "link-8"
+    },
+    {
+      "kind": "path",
+      "lineId": "roff-wall-park"
+    },
+    {
+      "kind": "path",
+      "lineId": "link-9"
     },
     {
       "kind": "path",
@@ -1773,7 +1741,7 @@
     },
     {
       "kind": "path",
-      "lineId": "link-15"
+      "lineId": "link-10"
     },
     {
       "kind": "path",
@@ -1785,7 +1753,7 @@
     },
     {
       "kind": "path",
-      "lineId": "link-16"
+      "lineId": "link-11"
     },
     {
       "kind": "path",
@@ -1797,7 +1765,7 @@
     },
     {
       "kind": "path",
-      "lineId": "link-17"
+      "lineId": "link-12"
     },
     {
       "kind": "path",
@@ -1809,7 +1777,7 @@
     },
     {
       "kind": "path",
-      "lineId": "link-18"
+      "lineId": "link-13"
     },
     {
       "kind": "path",
@@ -1817,7 +1785,7 @@
     },
     {
       "kind": "path",
-      "lineId": "link-19"
+      "lineId": "link-14"
     },
     {
       "kind": "path",
@@ -1825,15 +1793,7 @@
     },
     {
       "kind": "path",
-      "lineId": "link-20"
-    },
-    {
-      "kind": "path",
-      "lineId": "roff-park-7"
-    },
-    {
-      "kind": "path",
-      "lineId": "link-21"
+      "lineId": "link-15"
     },
     {
       "kind": "path",
@@ -1841,15 +1801,11 @@
     },
     {
       "kind": "path",
-      "lineId": "link-22"
-    },
-    {
-      "kind": "path",
       "lineId": "turn2-guard-b"
     },
     {
       "kind": "path",
-      "lineId": "link-23"
+      "lineId": "link-16"
     },
     {
       "kind": "path",
@@ -1857,7 +1813,7 @@
     },
     {
       "kind": "path",
-      "lineId": "link-24"
+      "lineId": "link-17"
     },
     {
       "kind": "path",
@@ -1865,7 +1821,7 @@
     },
     {
       "kind": "path",
-      "lineId": "link-25"
+      "lineId": "link-18"
     },
     {
       "kind": "path",
@@ -1873,21 +1829,46 @@
     },
     {
       "kind": "path",
-      "lineId": "link-26"
+      "lineId": "link-19"
     },
     {
       "kind": "path",
-      "lineId": "roff-wall-park"
+      "lineId": "roff-park-7"
     },
     {
       "kind": "path",
-      "lineId": "link-27"
+      "lineId": "link-20"
     },
     {
       "kind": "path",
       "lineId": "roff-park-sure"
     }
   ],
+  "fieldPoints": [],
+  "robot": {
+    "forwardVelocity": 75,
+    "strafeVelocity": 65,
+    "aVelocity": 3.141592653589793,
+    "kFriction": 0.1,
+    "rLength": 15.44,
+    "rWidth": 16,
+    "rForward": 0,
+    "safetyMargin": 1,
+    "maxVelocity": 50,
+    "maxAcceleration": 50,
+    "maxDeceleration": 50,
+    "features": [
+      {
+        "name": "FLOWER poker",
+        "length": 1.5,
+        "width": 1.5,
+        "forward": 8.5,
+        "left": 0,
+        "collides": true
+      }
+    ]
+  },
+  "activePaths": [],
   "auto": {
     "version": 1,
     "drawnFor": "RED",
@@ -1955,20 +1936,20 @@
         47.2,
         180
       ],
-      "L_NECTAR_TURN": [
-        40.2,
-        120.8,
-        215.0
-      ],
-      "L_NECTAR2_SHOT": [
-        32.1,
-        17.0,
-        106.5
-      ],
       "L_WALL_PARK": [
         14.5,
         92.5,
         90
+      ],
+      "NECTAR_LEFT_CATCH": [
+        40.2,
+        120.8,
+        215
+      ],
+      "NECTAR_RIGHT_CATCH": [
+        32.1,
+        17,
+        109
       ]
     },
     "pathEnds": {
@@ -1984,7 +1965,7 @@
       "roff-park-5": "LEFT_PARK",
       "start-loff": "LEFT_AUTO_OFFSET",
       "loff-park-7": "LEFT_PARK",
-      "loff-turn": "L_NECTAR_TURN",
+      "loff-turn": "NECTAR_LEFT_CATCH",
       "turn-park": "LEFT_PARK",
       "turn-wf": "WALL_FLOWER_STAGING",
       "wf-park-3": "LEFT_PARK",
@@ -1995,7 +1976,7 @@
       "loff-park-9": "LEFT_PARK",
       "loff-park-10": "LEFT_PARK",
       "roff-park-7": "LEFT_PARK",
-      "roff-turn2-b": "L_NECTAR2_SHOT",
+      "roff-turn2-b": "NECTAR_RIGHT_CATCH",
       "turn2-guard-b": "L_WALL_PARK",
       "turn2-park-b-1": "L_WALL_PARK",
       "turn2-park-b-2": "L_WALL_PARK",
@@ -2022,6 +2003,7 @@
         "rows": [
           {
             "afterMs": 9500,
+            "matchClock": true,
             "cards": [
               {
                 "id": "c13-loff-roff",
@@ -2069,6 +2051,7 @@
                         "rows": [
                           {
                             "afterMs": 25600,
+                            "matchClock": true,
                             "cards": [
                               {
                                 "id": "c20-loff-park",
@@ -2076,8 +2059,7 @@
                                 "lineId": "loff-park-6",
                                 "park": true
                               }
-                            ],
-                            "matchClock": true
+                            ]
                           },
                           {
                             "when": [
@@ -2120,6 +2102,7 @@
                                 "rows": [
                                   {
                                     "afterMs": 24600,
+                                    "matchClock": true,
                                     "cards": [
                                       {
                                         "id": "c24-roff-park",
@@ -2127,8 +2110,7 @@
                                         "lineId": "roff-park-5",
                                         "park": true
                                       }
-                                    ],
-                                    "matchClock": true
+                                    ]
                                   },
                                   {
                                     "when": [
@@ -2176,8 +2158,7 @@
                   }
                 ]
               }
-            ],
-            "matchClock": true
+            ]
           },
           {
             "when": [
@@ -2228,7 +2209,6 @@
                                 "id": "c31-hold",
                                 "kind": "firstOf",
                                 "label": "Hold for the human player's NECTAR, intake on: until it is in, or 12 s",
-                                "alongside": "CatchNectar",
                                 "rows": [
                                   {
                                     "afterMs": 12000,
@@ -2266,7 +2246,8 @@
                                       }
                                     ]
                                   }
-                                ]
+                                ],
+                                "alongside": "CatchNectar"
                               }
                             ]
                           },
@@ -2279,7 +2260,6 @@
                                 "id": "c47-hold",
                                 "kind": "firstOf",
                                 "label": "Hold for the human player's NECTAR, intake on: until it is in, at most 2.5 s",
-                                "alongside": "CatchNectar",
                                 "rows": [
                                   {
                                     "afterMs": 2500,
@@ -2316,7 +2296,8 @@
                                       }
                                     ]
                                   }
-                                ]
+                                ],
+                                "alongside": "CatchNectar"
                               }
                             ]
                           }
@@ -2423,7 +2404,6 @@
                         "id": "c207-hold",
                         "kind": "firstOf",
                         "label": "Hold for NECTAR 2 (TIP 2 earned it), intake on: until it is in, or 26.0 s",
-                        "alongside": "CatchNectar",
                         "rows": [
                           {
                             "when": [
@@ -2480,7 +2460,8 @@
                               }
                             ]
                           }
-                        ]
+                        ],
+                        "alongside": "CatchNectar"
                       }
                     ]
                   }
@@ -2491,20 +2472,6 @@
         ]
       }
     ],
-    "parkFrom": {
-      "c1-roff-loff": "loff-park",
-      "c7-loff-wf": "wf-park",
-      "c9-wf-roff": "roff-park",
-      "c13-loff-roff": "roff-park-3",
-      "c15-roff-wf": "wf-park-2",
-      "c17-wf-loff": "loff-park-4",
-      "c28-start-loff": "loff-park-7",
-      "c30-loff-turn": "turn-park",
-      "c32-turn-wf": "wf-park-3",
-      "c34-wf-roff": "roff-park-6",
-      "c35-roff-loff": "loff-park-8",
-      "c201-roff-turn2": "turn2-guard-b"
-    },
     "startAt": "LEFT_START",
     "linkPaths": [
       "link-1",
@@ -2526,19 +2493,28 @@
       "link-17",
       "link-18",
       "link-19",
-      "link-20",
-      "link-21",
-      "link-22",
-      "link-23",
-      "link-24",
-      "link-25",
-      "link-26",
-      "link-27"
+      "link-20"
     ],
+    "parkFrom": {
+      "c1-roff-loff": "loff-park",
+      "c7-loff-wf": "wf-park",
+      "c9-wf-roff": "roff-park",
+      "c13-loff-roff": "roff-park-3",
+      "c15-roff-wf": "wf-park-2",
+      "c17-wf-loff": "loff-park-4",
+      "c28-start-loff": "loff-park-7",
+      "c30-loff-turn": "turn-park",
+      "c32-turn-wf": "wf-park-3",
+      "c34-wf-roff": "roff-park-6",
+      "c35-roff-loff": "loff-park-8",
+      "c201-roff-turn2": "turn2-guard-b"
+    },
     "teamSpots": [
       "LEFT_AUTO_OFFSET",
       "LEFT_PARK",
       "LEFT_START",
+      "NECTAR_LEFT_CATCH",
+      "NECTAR_RIGHT_CATCH",
       "RIGHT_AUTO_OFFSET",
       "WALL_FLOWER_STAGING"
     ],

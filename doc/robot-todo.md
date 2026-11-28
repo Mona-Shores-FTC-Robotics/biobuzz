@@ -445,11 +445,11 @@ median 20 ms on both robots at both events; the subsystems' updates are 18 of it
 
 Master's R-RightUnderHive with L-RightUnderHive (both NECTARs, PR #792).
 **NECTAR 1:** once LEFT is up, L lights the alliance colour (`CallNectar`), turns on the spot at `LEFT_AUTO_OFFSET` to
-215° (`L_NECTAR_TURN`: its intake at the LOADING ZONE, the turret on the LEFT CELL about 84° left of forward), fires its
+215° (`NECTAR_LEFT_CATCH`: its intake at the LOADING ZONE, the turret on the LEFT CELL about 84° left of forward), fires its
 preloads there turret-aimed (`LaunchAllAimed`, `kit.commandAwayFromPark`) while the human player rolls the NECTAR TIP 1
 earned, holds with the intake on (`CatchNectar`) until `NectarIn` or at most 2.5 s, fires it at LEFT (`LaunchOneAimed`)
 and leaves for the WALL FLOWER. **NECTAR 2:** after its WALL FLOWER volley at `RIGHT_AUTO_OFFSET`, L lights again, turns
-to 106.5° (`L_NECTAR2_SHOT`), holds until `NectarIn` or 26.0 s, fires it at RIGHT (the turret about 45° right) and
+to 109° (`NECTAR_RIGHT_CATCH`), holds until `NectarIn` or 26.0 s, fires it at RIGHT (the turret about 45° right) and
 parks at `L_WALL_PARK`; R, if RIGHT is already up when it arrives, fires and parks at `LEFT_PARK` back under the HIVE.
 There is no INIT row to set (the old `FLOWER load` row is gone: R always takes TIP 3). None of it
 has run on a robot. Simulated at Fruitport rates with FLOWER picks 4 of 4 and no feed jams: 91 of 120 three-TIP runs,
@@ -500,8 +500,8 @@ missed shot, so the checks below in this order decide it.
       FLOWER, five times: 3 POLLEN come in and the light goes green).
 
 - [ ] **The NECTAR roll reaches L, both NECTARs** (the draft above; the human player at the LOADING ZONE, L placed
-      by hand). NECTAR 1: L at `L_NECTAR_TURN` (40.2, 120.8, 215°), released as L's light starts. NECTAR 2: L at
-      `L_NECTAR2_SHOT` (32.1, 17.0, 106.5°), a 76 in roll, released once TIP 2 has settled. Ten each, filmed.
+      by hand). NECTAR 1: L at `NECTAR_LEFT_CATCH` (40.2, 120.8, 215°), released as L's light starts. NECTAR 2: L at
+      `NECTAR_RIGHT_CATCH` (32.1, 17.0, 109°), a 76 in roll, released once TIP 2 has settled. Ten each, filmed.
       **Good:** caught 9 of 10 or better, within about 5 in of the intake's middle. **Record** the release to
       catch time and the misses' reason (short, wide, knocked by a loose piece). The simulator assumes 24 in/s, 2°
       spread, released 0.5 s after the cue: put the measured speed and spread in a PR (`humanAimRolls` in
@@ -511,7 +511,7 @@ missed shot, so the checks below in this order decide it.
       filmed. **Record** how many of 20 stay in. The simulator uses Belding's 0.90 there (Fruitport's Autos fired
       only from 39 in, 0.94), and most of its missed shots are long ones from here: the count goes in a PR
       (`FruitportCalibration.STAY_IN`'s 53.9 in row, or a new 51 in row).
-- [ ] **The NECTAR 2 shot:** `LaunchOneAimed` from 106.5° at `RIGHT_AUTO_OFFSET`, the turret about 45° right of
+- [ ] **The NECTAR 2 shot:** `LaunchOneAimed` from 109° at `NECTAR_RIGHT_CATCH`, the turret about 45° right of
       forward. Five times. **Good:** the NECTAR goes in and the log's `LaunchOneAimed fed … 1 shots detected`.
 - [ ] **R's park back under the HIVE** (`R_RIGHT_CATCH` nose first to `LEFT_PARK`). Five runs, filmed from the end
       of the field. **Good:** about 4.1 s, clear of the HIVE's foot bar (2.2 in in the plan) and short of the centre
