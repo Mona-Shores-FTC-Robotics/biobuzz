@@ -12,6 +12,7 @@ import com.pedropathing.paths.Path;
 import org.firstinspires.ftc.teamcode.autokit.AutoDrive;
 import org.firstinspires.ftc.teamcode.subsystems.BeamBreakSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.FlowerStickSubsystem;
+import org.firstinspires.ftc.teamcode.subsystems.TurretArc;
 import org.firstinspires.ftc.teamcode.autokit.AutoKit;
 import org.firstinspires.ftc.teamcode.autokit.AutoRegistry;
 import org.firstinspires.ftc.teamcode.localization.FlowerFieldPoints;
@@ -779,6 +780,19 @@ public final class AutoSim {
         if (!due.isEmpty()) due.set(0, Math.max(due.get(0), now + HUMAN_ROLL_GAP_S));
     }
 
+    /**
+     * One loop's goal for a turret that keeps to the firing arc ({@link RobotDesign#firingArc}), as the robot's
+     * TurretSubsystem steers it: {@code targetRad} is the aim, rad left of forward, {@code yawRad} where the turret
+     * points, {@code lastEdgeDeg} the edge it held the loop before (NaN: none). Returns {goal, rad, reached from
+     * {@code yawRad} without crossing the robot's back; the edge now held, degrees, or NaN}.
+     */
+    static double[] arcTurretGoal(double targetRad, double yawRad, double lastEdgeDeg) {
+        double targetDeg = Math.toDegrees(targetRad);
+        double held = TurretArc.hold(targetDeg, lastEdgeDeg, 0);
+        double edge = TurretArc.contains(targetDeg, 0) ? Double.NaN : held;
+        return new double[] {yawRad + Math.toRadians(TurretArc.errorDeg(held, Math.toDegrees(yawRad), 0)), edge};
+    }
+
     /** {@link #humanAims}: one owed NECTAR rolled from the zone at the intake of a robot on {@link #humanAimSpot}. */
     private void aimedEntry(Alliance a, List<Double> due, int side, Result result) {
         if (!Double.isNaN(humanAimReleaseAtS) && now < humanAimReleaseAtS) return;
@@ -1468,6 +1482,11 @@ public final class AutoSim {
          * internals log's TurretYawDeg shows how far it has wound.
          */
         double turretYaw;
+        /**
+         * {@link RobotDesign#firingArc}: the arc edge the turret held the loop before, degrees from forward (NaN: the
+         * target was inside), as the robot's TurretSubsystem keeps it ({@link TurretArc#hold}).
+         */
+        double arcEdgeDeg = Double.NaN;
         /** How often the turret went the long way round to stay inside its window, and the time that took, s. */
         int longWayRound;
         double longWayS;
@@ -3691,7 +3710,15 @@ public final class AutoSim {
                     : turretTravelOverrideDeg <= 0 ? Double.NaN : turretTravelOverrideDeg;
             double error = AdvantageScopeFrame.wrap(target - turretYaw);
             double goal = turretYaw + error;
-            if (!Double.isNaN(travel)) {
+            if (design.firingArc && TurretArc.active()) {
+                // The robot's turret (TurretSubsystem, TurretArc): an aim behind the firing arc is held at the arc's
+                // edge, the edge it held before while the aim stays behind, and the way to the held aim never
+                // crosses the robot's back. Its arc is less than a turn, so it never winds and no travel window
+                // applies; an aim outside the arc is never on target, so nothing fires at it (an Auto enforces the arc).
+                double[] arc = arcTurretGoal(target, turretYaw, arcEdgeDeg);
+                goal = arc[0];
+                arcEdgeDeg = arc[1];
+            } else if (!Double.isNaN(travel)) {
                 double half = Math.toRadians(travel) / 2;
                 boolean launching = firing || streaming;
                 if (goal > half) goal -= 2 * Math.PI;

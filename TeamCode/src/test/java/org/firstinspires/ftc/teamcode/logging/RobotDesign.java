@@ -193,6 +193,15 @@ final class RobotDesign {
      * even at 393. BIOBUZZ_AUTO_TURRET_TRAVEL_DEG tries another window; 0 is without limit.
      */
     double turretTravelDeg = TURRET_TRAVEL_DEG;
+    /**
+     * Whether the turret keeps to master's firing arc ({@code TurretArc}: {@code TurretSubsystem.arcLeftDeg} and
+     * {@code arcRightDeg} either side of forward), as the robot's does: an aim behind it is held at the edge, the
+     * turret never turns through the robot's back, and nothing fires outside it. Off, the older model: the turret
+     * follows the CELL all the way round inside {@link #turretTravelDeg}, which let it track the CELL behind the
+     * robot and then unwind the long way round (28 Nov 2026: 342 deg logged before L-NoCross-Nectar's last volley).
+     * {@link #real()} sets it.
+     */
+    boolean firingArc = false;
     static final double TURRET_TRAVEL_DEG = 720, TURRET_ENCODER_WINDOW_DEG = 1178, TURRET_TWO_ENCODER_WINDOW_DEG = 393;
     /** Whether it can take in and launch NECTAR (3.6 in) as well as POLLEN (2.8 in). */
     boolean launchesNectar = true;
@@ -462,6 +471,8 @@ final class RobotDesign {
         d.gateToFirstBallS = 0.85;
         d.shotIntervalS = 0.46;
         d.fixedSetpoint = true;
+        // The turret keeps to master's firing arc (TurretArc), as the robot's does.
+        d.firingArc = true;
         return d;
     }
 
@@ -606,6 +617,7 @@ final class RobotDesign {
         d.spinUpS = spinUpS;
         d.turretSlewRadPerS = turretSlewRadPerS;
         d.turretTravelDeg = turretTravelDeg;
+        d.firingArc = firingArc;
         d.launchesNectar = launchesNectar;
         d.countsPieces = countsPieces;
         d.fullSenseDelayS = fullSenseDelayS;
