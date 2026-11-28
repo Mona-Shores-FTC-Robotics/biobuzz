@@ -15,9 +15,9 @@ R-Solo running build `733501e`, with the fourth-shot cutoff active and the park 
 at about 28.5 s. Earlier claims that nothing after PR #422 had run are superseded;
 this is not a claim that every unchecked item below has passed.
 
-## Next robot session: the top 5 (28 Nov 2026, mentor)
+## Next robot session: the top 4 (28 Nov 2026, mentor)
 
-Everything below waits on the robot; these five settle the decisions in flight, in this order. Each
+Everything below waits on the robot; these four settle the decisions in flight, in this order. Each
 says what it decides. Take a line off here when its item below is done.
 
 1. **The LEFT offset volley against `LEFT_AUTO_HIVE`** ("Human NECTAR in AUTO" below). Decides whether
@@ -27,8 +27,6 @@ says what it decides. Take a line off here when its item below is done.
 3. **The colour sensor reads a rolled NECTAR right after a volley** (same group). A misread keeps the
    gate shut and loses the NECTAR shot.
 4. **`LaunchOneAimed` feeds and counts one ball** (same group). Every NECTAR shot is this card.
-5. **The turret's swing before the NoCross NECTAR draft's last volley** (PR #805). The simulator logged
-   342°. Bench only, and only if the trace in #805 finds the code really turns that far.
 
 ## Heading lock, the driver's R1 (Saturday 28 Nov 2026, either robot, Basic Drive, a stopwatch)
 
@@ -474,6 +472,7 @@ has run on a robot. Simulated at Fruitport rates with FLOWER picks 4 of 4 and no
 every one parked, one contact; the failures are NECTARs not caught (NECTAR 1 82 of 120, NECTAR 2 71 of 108) with a
 missed shot, so the checks below in this order decide it.
 **Clockwise takes NECTAR too** (draft #797, promoted 28 Nov 2026): R-Clockwise at `NECTAR_LEFT_CATCH` (receive until 16.2 s), L-Clockwise at `NECTAR_RIGHT_CATCH` (until 24 s); the checks below cover both, and the pair's first run together waits on them.
+**L-NoCross takes NECTAR 1 too** (drafts #800 and #805, promoted 28 Nov 2026): after TIP 1 it turns from `L_NOCROSS_OBSERVE` onto `NECTAR_LEFT_CATCH`, fires its preloads there turret-aimed, holds until 12 s and fires the NECTAR at LEFT, then picks the SCORING FLOWER and fires it turret-aimed from `L_NOCROSS_OBSERVE` (290°); the checks below cover it, and its first run beside R-NoCross waits on them. (The 342° turret swing the simulator logged before that last volley was the simulator's own turret model, fixed in #812; the robot's turret holds its arc's edge.)
 
 - [ ] **The LEFT offset volley against `LEFT_AUTO_HIVE`** (decides the shared LEFT NECTAR spot). HIVE
       upright with the LEFT CELL set up, 4 POLLEN a volley, phone filming the CELL. **A:** 5 volleys from

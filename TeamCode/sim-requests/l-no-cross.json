@@ -72,8 +72,21 @@
       "timing": {
         "startDelayS": 9
       }
+    },
+    {
+      "name": "Hits, last shot 5 s, NECTAR absent (dropped mid-zone)",
+      "partner": "PartnerRLaunchParkAuto",
+      "lastShotS": 5,
+      "humanAimRolls": "none"
+    },
+    {
+      "name": "Hits, last shot 5 s, NECTAR late (rolled 4 s after TIP 1)",
+      "partner": "PartnerRLaunchParkAuto",
+      "lastShotS": 5,
+      "humanAimRolls": "40.2,120.8,215|8,98.3|24||4"
     }
   ],
+  "humanAimRolls": "40.2,120.8,215|8,98.3|24|facing",
   "metadata": {
     "AutoSource": "l-no-cross.pp",
     "SavedBy": "dustinhans",

@@ -71,6 +71,22 @@
       }
     },
     {
+      "name": "NECTAR absent (L gets no roll; the human drops it mid-zone)",
+      "partner": "LNoCrossAuto",
+      "partnerPicks": {
+        "if no TIP 1": "WAIT FOR PARTNER FIX"
+      },
+      "humanAimRolls": "none"
+    },
+    {
+      "name": "NECTAR late (rolled 4 s after TIP 1, after L's receive ends)",
+      "partner": "LNoCrossAuto",
+      "partnerPicks": {
+        "if no TIP 1": "WAIT FOR PARTNER FIX"
+      },
+      "humanAimRolls": "40.2,120.8,215|8,98.3|24||4"
+    },
+    {
       "name": "L dead on LEFT_START, we CROSS AND FIX IT",
       "partner": "PartnerLBrokenDownAuto",
       "picks": {
@@ -82,11 +98,12 @@
       "partner": "PartnerLBrokenDownAuto"
     }
   ],
+  "humanAimRolls": "40.2,120.8,215|8,98.3|24|facing",
   "metadata": {
     "AutoSource": "r-no-cross.pp",
     "SavedBy": "dustinhans; LEFT_AUTO_HIVE 0.5 in off the centre line",
     "SavedAt": "2026-11-18T19:45:00+00:00",
-    "SimNote": "27 Nov 2026: pared to one row per partner kind, best case (mentor)"
+    "SimNote": "27 Nov 2026: pared to one row per partner kind, best case (mentor); 28 Nov 2026: L-NoCross takes the human player's NECTAR 1 at NECTAR_LEFT_CATCH (rolled from the playbook mark), with NECTAR absent and late cases"
   },
   "usual": true,
   "scenario": "best"
