@@ -49,13 +49,13 @@ ARCHETYPES = {
         'sim': 'R-Solo 36 pts, 0 contacts (with #759). R-NoCross on CROSS AND FIX IT 36 pts, no contact.',
         'watch': 'SWARM needs their LEAVE and PARK too.'},
     'STILL': {
-        'label': 'STILL', 'standIn': 'partner-still (corner) / partner-zone-still (LOADING ZONE)',
+        'label': 'STILL', 'standIn': 'partner-still (corner)',
         'auto': 'R-Solo or R-NoCross', 'weStart': 'RIGHT_START',
         'init': ['R-NoCross: if no TIP 2: CROSS AND FIX IT (28 pts, no contact beside a partner in the corner)',
                  'Endgame: PARK FIRST'],
         'ask': ['Do you have an Auto at all?', 'If you won\'t move, sit in the corner past the LOADING ZONE tape.'],
-        'sim': 'In the corner: R-NoCross on CROSS AND FIX IT 28 pts, no contact. In the LOADING ZONE: 33 pts, contact at 26.5 s at our RIGHT_PARK.',
-        'watch': 'A still partner in the LOADING ZONE touches our RIGHT_PARK: ask it to sit in the corner.'},
+        'sim': 'In the corner: R-NoCross on CROSS AND FIX IT 28 pts, no contact.',
+        'watch': 'A partner may not sit still in the LOADING ZONE at States (mentor, 28 Nov 2026): it sits in the corner.'},
     'CROSSER': {
         'label': 'CROSSER', 'standIn': None,
         'auto': 'L-NoCross on WAIT FOR PARTNER FIX, or R-NoCross', 'weStart': 'the start it leaves free',
@@ -79,7 +79,7 @@ PLANS = {
                  'R-Solo: nothing else to set',
                  'Endgame: PARK FIRST (quals); TIPS FIRST in playoffs only if our shots land'],
         'ask': [ASK_LEFT, ASK_LEAVE, ASK_PARK],
-        'sim': 'Beside a LEAVE-PARK partner 36 pts, 0 contacts (needs #759 on the robot). Why the ask: a partner leaving at 9 s is hit at 10.5 s; one stopping a tile along the scoring-table wall is hit at 10.9 s; one still in the LOADING ZONE touches our RIGHT_PARK.',
+        'sim': 'Beside a LEAVE-PARK partner 36 pts, 0 contacts (needs #759 on the robot). Why the ask: a partner leaving at 9 s is hit at 10.5 s; one stopping a tile along the scoring-table wall is hit at 10.9 s.',
         'why': 'Default: not seen on video starting RIGHT and tipping.'},
     'L-NOCROSS': {
         'auto': 'L-NoCross', 'weStart': 'LEFT_START',

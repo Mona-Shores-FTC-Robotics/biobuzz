@@ -35,10 +35,6 @@
       "partner": "PartnerStillAuto"
     },
     {
-      "name": "STILL in the LOADING ZONE (seen 3 of 32)",
-      "partner": "PartnerZoneStillAuto"
-    },
-    {
       "name": "dead on its start (never seen)",
       "partner": "PartnerLBrokenDownAuto"
     },
