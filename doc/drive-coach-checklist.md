@@ -59,7 +59,10 @@ Controls page and the printed cheat sheet are the only place for those.
       In the simulator at Belding's shot rates (27 Nov 2026, 10 runs a case) the two picks scored the same
       for R-Solo and the NoCross pair; beside R-ShootPreloadsPark TIPS FIRST was 1 point ahead and lost the
       park in 2 of 10. Beside a fast L (TIP 2 by about 18 s) it scored 68–71 against 56.
-- [ ] No amber or red line on the Match page; the light shows our alliance.
+- [ ] No amber or red line on the Match page; the light shows our alliance, steady. **White flashing means
+      don't press PLAY yet:** the turret is still sweeping for its mark (up to about 10 s after INIT; the
+      Turret line says "wait before PLAY"), or the Driver Station has a warning to read. If the match starts
+      anyway, press PLAY: the turret zeroes where it stands and re-zeroes as it crosses its magnet.
 
 ## At the start
 

@@ -244,8 +244,12 @@ public class TurretHomeSwitchTest {
             turret.initialize();
             turret.holdAtInit();
             assertEquals(TurretHomeSweep.State.SEARCH, turret.sweepState());
+            assertTrue("sweeping: the light flashes white", turret.sweeping());
+            assertTrue(turret.initStatus().contains("wait before PLAY"));
             rig.run(turret, 25.0);
             assertEquals("from " + startDeg, TurretHomeSweep.State.FOUND, turret.sweepState());
+            assertFalse("found: the light goes back to the alliance", turret.sweeping());
+            assertFalse(turret.initStatus().contains("wait"));
             assertEquals("from " + startDeg, TurretSubsystem.ZeroSource.SWITCH, turret.zeroSource());
             assertEquals("from " + startDeg + ": the zero is on the mark",
                     0.0, TurretEncoder.wrap180(rig.atDeg - turret.angleDegrees()), 0.2);
@@ -304,6 +308,17 @@ public class TurretHomeSwitchTest {
     }
 
     @Test
+    public void theInitLineSaysWhereTheTurretAimsFromItsMark() {
+        assertEquals("aiming 5.0\u00b0 left of the mark (aim offset), now +5.3\u00b0",
+                TurretSubsystem.aimingText(5.0, 0.3));
+        assertEquals("aiming 2.0\u00b0 right of the mark (aim offset), now -2.0\u00b0",
+                TurretSubsystem.aimingText(-2.0, 0.0));
+        assertEquals("aiming straight at the mark, now +0.4\u00b0", TurretSubsystem.aimingText(0.0, 0.4));
+        assertEquals("aiming straight at the mark, angle unknown",
+                TurretSubsystem.aimingText(0.0, Double.NaN));
+    }
+
+    @Test
     public void playStopsASweepStillLookingAndATeleOpNeverSweeps() {
         Rig rig = new Rig();
         rig.atDeg = 100.0;
@@ -314,6 +329,7 @@ public class TurretHomeSwitchTest {
         rig.run(turret, 1.0);
         turret.start();
         assertEquals(TurretHomeSweep.State.STOPPED, turret.sweepState());
+        assertFalse(turret.sweeping());
 
         Rig teleOp = new Rig();
         teleOp.atDeg = 20.0;

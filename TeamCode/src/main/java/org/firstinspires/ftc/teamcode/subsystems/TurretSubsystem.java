@@ -600,6 +600,14 @@ public class TurretSubsystem implements Subsystem {
     }
 
     /**
+     * Whether an Autonomous's INIT sweep is still turning the turret to find its mark: the drive team
+     * waits for it before PLAY, so the light flashes white meanwhile ({@code RobotOpMode}).
+     */
+    public boolean sweeping() {
+        return sweep.sweeping();
+    }
+
+    /**
      * What is wrong with the mark an Autonomous's INIT zeroed the turret on, for the INIT warning, or
      * null: the sweep did not find the magnet, or with no sweep the switch saw none at the zero.
      */
@@ -618,11 +626,27 @@ public class TurretSubsystem implements Subsystem {
     public String initStatus() {
         if (homeInput == null) return null;
         if (faultNote != null) return faultNote;
-        return String.format(Locale.US, "%s · switch: %s · %s · power %s",
-                sweep.state().text, magnet ? "MAGNET" : "no magnet",
-                Double.isNaN(encoderAngleDeg) ? "angle unknown"
-                        : String.format(Locale.US, "%.1f\u00b0", TurretEncoder.wrap180(encoderAngleDeg)),
+        return String.format(Locale.US, "%s · %s · switch: %s · power %s",
+                sweep.sweeping() ? sweep.state().text + ": wait before PLAY" : sweep.state().text,
+                aimingText(aimOffset(), encoderAngleDeg),
+                magnet ? "MAGNET" : "no magnet",
                 Double.isNaN(power) ? "limp" : String.format(Locale.US, "%+.2f", power));
+    }
+
+    /**
+     * Where the turret aims and where it is, both from its mark, for the INIT line: "aiming 5.0° left
+     * of the mark (aim offset), now 5.3°", or "aiming straight at the mark, now 0.4°" with no offset.
+     *
+     * @param offsetDeg the aim offset, CCW positive (left)
+     * @param angleDeg  the turret's angle in the aim frame ({@code encoderAngleDeg}), NaN if unknown
+     */
+    static String aimingText(double offsetDeg, double angleDeg) {
+        String aiming = offsetDeg == 0.0 ? "aiming straight at the mark"
+                : String.format(Locale.US, "aiming %.1f\u00b0 %s of the mark (aim offset)",
+                        Math.abs(offsetDeg), offsetDeg > 0.0 ? "left" : "right");
+        String now = Double.isNaN(angleDeg) ? "angle unknown"
+                : String.format(Locale.US, "now %+.1f\u00b0", TurretEncoder.wrap180(angleDeg + offsetDeg));
+        return aiming + ", " + now;
     }
 
     /** Whether the INIT status is a fault: the hold dropped, or the sweep found no magnet. */
