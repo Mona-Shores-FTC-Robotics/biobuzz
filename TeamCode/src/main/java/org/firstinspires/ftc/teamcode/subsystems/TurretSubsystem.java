@@ -253,6 +253,13 @@ public class TurretSubsystem implements Subsystem {
     public static double homeSwitchMaxCorrectionDeg = 30.0;
 
     /**
+     * A pass this far or further from the zero is a slip (the encoder skipped, the turret was hit): the
+     * pass history starts over from it, degrees. Closer, the pass joins the sliding average
+     * ({@link TurretMarkAverage}), so one pass's noise never replaces a sweep's zero (mentor, 29 Nov 2026).
+     */
+    public static double homeSwitchSlipDeg = 2.0;
+
+    /**
      * An Autonomous's INIT sweeps the turret to find its mark ({@link TurretHomeSweep}), on a turret
      * with a {@link #homeSwitch}: R103.B lets an Auto's INIT move it (mentor, 21 Nov 2026). Never a
      * TeleOp's INIT. Off, an Auto's INIT zeroes where the turret stands, as without a switch.
@@ -310,6 +317,8 @@ public class TurretSubsystem implements Subsystem {
     private final DigitalChannel homeInput;
     private final TurretHomeSwitch home = new TurretHomeSwitch();
     private final TurretHomeSweep sweep = new TurretHomeSweep();
+    /** The mark from recent passes, both ways averaged: the zero a pass moves to. */
+    private final TurretMarkAverage markAverage = new TurretMarkAverage();
     private final TurretHomeSweep.Limits sweepLimits = new TurretHomeSweep.Limits();
     /** The clock, nanoseconds; a test's own. */
     private LongSupplier clock = System::nanoTime;
@@ -405,6 +414,7 @@ public class TurretSubsystem implements Subsystem {
         zeroCounts = counts;
         zeroed = true;
         zeroSource = ZeroSource.HAND;
+        markAverage.reset();
     }
 
     /**
@@ -421,6 +431,7 @@ public class TurretSubsystem implements Subsystem {
             zeroCounts = counts;
             zeroed = true;
             zeroSource = ZeroSource.INIT;
+            markAverage.reset();   // assumed, not measured: the first pass is the mark
         }
         home();
         initHold = true;
@@ -439,6 +450,7 @@ public class TurretSubsystem implements Subsystem {
         zeroCounts = counts;
         zeroed = true;
         zeroSource = ZeroSource.PLAY;
+        markAverage.reset();   // assumed, not measured: the first pass is the mark
     }
 
     /**
@@ -449,6 +461,10 @@ public class TurretSubsystem implements Subsystem {
         zeroCounts = autoZeroCounts;
         zeroed = true;
         zeroSource = ZeroSource.AUTO;
+        // The Auto's zero on a robot that sweeps was measured both ways: passes refine it. Otherwise
+        // it may have been only assumed, and the first pass replaces it.
+        if (homeSwitch && homeSweep) markAverage.seed(autoZeroCounts);
+        else markAverage.reset();
     }
 
     /** The offset that makes an angle: the encoder count at home. For the handoff to carry. */
@@ -464,6 +480,7 @@ public class TurretSubsystem implements Subsystem {
         if (zeroSource == ZeroSource.AUTO) {
             zeroed = false;
             zeroSource = ZeroSource.NONE;
+            markAverage.reset();
         }
     }
 
@@ -649,6 +666,40 @@ public class TurretSubsystem implements Subsystem {
         return aiming + ", " + now;
     }
 
+    /**
+     * One line for a TeleOp's INIT page: where the turret's straight-ahead comes from (mentor, 29 Nov
+     * 2026), so the drive team knows whether to line it up. Null on a turret locked forward.
+     */
+    public String teleOpInitStatus() {
+        if (lockedForward) return null;
+        double offset = aimOffset();
+        return teleOpInitStatus(zeroed, zeroSource, homeInput != null, magnet)
+                + (offset == 0.0 ? "" : String.format(Locale.US, " \u00b7 aims %.1f\u00b0 %s of the mark (aim offset)",
+                        Math.abs(offset), offset > 0.0 ? "left" : "right"));
+    }
+
+    /** {@link #teleOpInitStatus()}'s words, apart from the hardware so they can be tested. */
+    static String teleOpInitStatus(boolean zeroed, ZeroSource source, boolean switchFitted, boolean magnet) {
+        if (zeroed) {
+            switch (source) {
+                case AUTO: return "straight-ahead from the Auto \u2713";
+                case SWITCH: return "straight-ahead set by the magnet sensor \u2713";
+                case HAND: return "straight-ahead set by hand \u2713";
+                default: return "zeroed (" + source.text + ")";
+            }
+        }
+        if (switchFitted && !magnet) {
+            return "NOT HOME: turn it by hand across its mark (it sets itself), or line it up before PLAY";
+        }
+        return switchFitted ? "on its mark: takes straight-ahead at PLAY"
+                : "takes straight-ahead at PLAY: line it up on its mark";
+    }
+
+    /** Whether a TeleOp's INIT line is a fault: a turret with a home switch, not zeroed, off its mark. */
+    public boolean teleOpInitFault() {
+        return !lockedForward && !zeroed && homeInput != null && !magnet;
+    }
+
     /** Whether the INIT status is a fault: the hold dropped, or the sweep found no magnet. */
     public boolean initStatusFault() {
         return faultNote != null || sweep.state() == TurretHomeSweep.State.NOT_FOUND;
@@ -694,6 +745,7 @@ public class TurretSubsystem implements Subsystem {
         watch.reset();
         home.reset();
         sweep.reset();
+        markAverage.reset();
         magnet = readMagnet();
         magnetAtInitZero = false;
         lastSwitchCorrectionDeg = Double.NaN;
@@ -821,12 +873,27 @@ public class TurretSubsystem implements Subsystem {
                 homeSwitchMaxCorrectionDeg)) {
             case ZERO_AT_SWITCH:
                 if (zeroed) {
-                    zeroCounts += Math.round(disagree / (encoder.direction * encoder.degreesPerCount()));
-                    lastSwitchCorrectionDeg = disagree;
-                    note(pass + String.format(Locale.US, ": zero moved %+.1f° (was %s)", disagree,
+                    // The pass's mark unwound to near the zero, so a turret a turn round keeps its winding.
+                    double near = zeroCounts + disagree / (encoder.direction * encoder.degreesPerCount());
+                    boolean slip = Math.abs(disagree) >= (Double.isNaN(homeSwitchSlipDeg) ? 2.0 : homeSwitchSlipDeg);
+                    if (slip) markAverage.reset();
+                    boolean first = markAverage.isEmpty();
+                    markAverage.add(home.passDirection(), near);
+                    long moved = Math.round(markAverage.markCounts());
+                    double movedDeg = TurretEncoder.wrap180(encoder.degrees(moved, zeroCounts));
+                    zeroCounts = moved;
+                    lastSwitchCorrectionDeg = movedDeg;
+                    note(pass + String.format(Locale.US, ": mark %+.1f°, zero moved %+.1f° (%s; was %s)",
+                            disagree, movedDeg,
+                            slip ? "a slip: started over from this pass"
+                                    : first ? "the first measured pass"
+                                    : "average of " + markAverage.ccwCount() + " counter-clockwise, "
+                                            + markAverage.cwCount() + " clockwise",
                             zeroSource.text));
                 } else {
                     zeroCounts = mark;
+                    markAverage.reset();
+                    markAverage.add(home.passDirection(), mark);
                     note(pass + ": first zero");
                 }
                 zeroed = true;
@@ -862,8 +929,15 @@ public class TurretSubsystem implements Subsystem {
         if (state == TurretHomeSweep.State.FOUND || state == TurretHomeSweep.State.ROUGH) {
             long mark = Math.round(sweep.markCounts());
             lastSwitchCorrectionDeg = TurretEncoder.wrap180(encoder.degrees(mark, zeroCounts));
-            // The mark the turret just crossed: the angle reads from it, unwound.
+            // The mark the turret just crossed: the angle reads from it, unwound. Found both ways, it
+            // seeds the pass average; from the fast pass only, it is one pass.
             zeroCounts = mark;
+            if (state == TurretHomeSweep.State.FOUND) {
+                markAverage.seed(mark);
+            } else {
+                markAverage.reset();
+                markAverage.add(1, mark);
+            }
             zeroed = true;
             zeroSource = ZeroSource.SWITCH;
             note(String.format(Locale.US, "turret: %s, %+.2f° from where it stood", state.text,
