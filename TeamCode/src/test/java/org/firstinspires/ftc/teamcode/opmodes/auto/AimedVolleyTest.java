@@ -62,4 +62,26 @@ public class AimedVolleyTest {
         assertTrue(AimedVolley.parkRefusal(true, Alliance.RED, 28.0, 4).contains("after AUTO"));
         assertNull("no clock is never too late", AimedVolley.parkRefusal(true, Alliance.RED, Double.NaN, 4));
     }
+
+    /**
+     * The gate waits for the turret on the volley's own aim (19429, 29 Nov 2026, R-Solo 17-32-25): on the card's
+     * first loop the turret still held home, read on target there, and the aim 77 deg left was set only that loop.
+     */
+    @Test
+    public void theGateWaitsForTheTurretOnTheVolleysOwnAim() {
+        // First loop: at home, still holding home (the aim not yet applied), the aim 77 deg left.
+        assertFalse("target still home", AimedVolley.onOwnAim(0.0, 0.0, 77.0, 2.0));
+        // Told the aim this loop, still at home.
+        assertFalse("told, not turned", AimedVolley.onOwnAim(0.0, 77.0, 77.0, 2.0));
+        // Swinging through it, overshooting.
+        assertFalse("mid-swing", AimedVolley.onOwnAim(40.0, 77.0, 77.0, 2.0));
+        assertFalse("overshoot", AimedVolley.onOwnAim(86.5, 77.0, 77.0, 2.0));
+        // Settled on it.
+        assertTrue(AimedVolley.onOwnAim(78.2, 77.0, 77.0, 2.0));
+        assertTrue("wraps", AimedVolley.onOwnAim(-179.0, 179.5, 179.5, 2.0));
+        // No aim this loop, no hold, no reading: not on target.
+        assertFalse(AimedVolley.onOwnAim(0.0, 0.0, Double.NaN, 2.0));
+        assertFalse(AimedVolley.onOwnAim(77.0, Double.NaN, 77.0, 2.0));
+        assertFalse(AimedVolley.onOwnAim(Double.NaN, 77.0, 77.0, 2.0));
+    }
 }

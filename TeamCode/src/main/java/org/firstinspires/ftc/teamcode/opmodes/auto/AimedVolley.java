@@ -95,9 +95,34 @@ final class AimedVolley implements LaunchCards.AimedShot {
         return false;
     }
 
+    /**
+     * On this volley's own aim: the turret's measured angle within its hold tolerance of {@link TurretAimer#aimDeg()}
+     * (this loop's CELL bearing, set by {@link #aim()} just before), the turret told that aim, and the aim inside the
+     * firing arc less the card's margin. Never the turret's own {@code onTarget()} alone: its error is from the last
+     * update, when it still held home, so on the card's first loop it read on target at 0 deg with the aim 77 deg away
+     * (19429, 29 Nov 2026, R-Solo 17-32-25: the gate opened 0.03 s in, nothing fired for 1.2 s while it swung).
+     */
     @Override public boolean onTarget() {
-        return robot.turret.onTarget() && TurretArc.allowsFeed(robot.turret.angleDegrees(), aimer.aimDeg(), 0.0)
+        return robot.turret.onTarget()
+                && onOwnAim(robot.turret.angleDegrees(), robot.turret.targetDegrees(), aimer.aimDeg(),
+                        TurretSubsystem.holdToleranceDeg)
+                && TurretArc.allowsFeed(robot.turret.angleDegrees(), aimer.aimDeg(), 0.0)
                 && insideArcBy(aimer.aimDeg(), TurretSubsystem.arcLeftDeg, TurretSubsystem.arcRightDeg, arcMarginDeg);
+    }
+
+    /** How far the turret's held target may sit from the volley's aim and still be that aim, degrees (rounding only). */
+    static final double TOLD_AIM_DEG = 0.5;
+
+    /**
+     * Whether a turret at {@code turretDeg}, holding {@code targetDeg} (NaN: not holding), is on the volley's aim
+     * {@code aimDeg} (NaN: none this loop): the aim known, the turret told it, and the turret within
+     * {@code toleranceDeg} of it. All degrees from home, + left; differences wrapped. A turret with no reading is
+     * not on target. Pure.
+     */
+    static boolean onOwnAim(double turretDeg, double targetDeg, double aimDeg, double toleranceDeg) {
+        if (Double.isNaN(aimDeg) || Double.isNaN(targetDeg) || Double.isNaN(turretDeg)) return false;
+        if (Math.abs(Math.IEEEremainder(targetDeg - aimDeg, 360.0)) > TOLD_AIM_DEG) return false;
+        return Math.abs(Math.IEEEremainder(aimDeg - turretDeg, 360.0)) <= toleranceDeg;
     }
 
     @Override public String refusal() {

@@ -43,6 +43,12 @@ public final class AutoOption {
      * the default until the transfer works on the robot (mentor, 29 Nov 2026), runs the Auto POLLEN only:
      * no CallNectar light, no hold for the roll, no NECTAR shot ({@code AutoKit}). {@link #NECTAR_ON} runs it
      * as drawn.
+     *
+     * <p>It is also the reserved name of a drawn route choice that follows the row ({@code AutoKit.route}):
+     * its first leg, {@link #NECTAR_OFF}, on OFF, its second, {@link #NECTAR_ON}, on ON, so one drawing holds
+     * what differs beyond the dropped cards (R-Solo: OFF faces the HIVE for its third volley, ON turns the intake
+     * to the LOADING ZONE; mentor, 29 Nov 2026). Like {@link #PRIORITY} it is no row of its own: the drawn choice
+     * is left off the menu and the kit's row decides.
      */
     public static final String NECTAR = "NECTAR";
     /** {@link #NECTAR}'s choices, in order: the default first. */

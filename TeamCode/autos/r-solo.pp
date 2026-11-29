@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "timestamp": "2026-11-28T11:24:23.576Z",
+  "timestamp": "2026-11-29T21:00:00.000Z",
   "startPoint": {
     "x": 55.6,
     "y": 7.7,
@@ -824,6 +824,211 @@
           ]
         }
       }
+    },
+    {
+      "id": "link-8",
+      "name": "Link (never driven)",
+      "color": "#6b7280",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 47.2,
+        "y": 119.3
+      },
+      "controlPoints": [],
+      "heading": {
+        "type": "constant",
+        "degrees": 90
+      }
+    },
+    {
+      "id": "line-rsolo-to-left-aimed",
+      "color": "#e15759",
+      "name": "to SOLO_LEFT_AIMED (NECTAR OFF: face the HIVE)",
+      "locked": false,
+      "waitBeforeMs": 0,
+      "waitAfterMs": 0,
+      "waitBeforeName": "",
+      "waitAfterName": "",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 40.2,
+        "y": 120.8
+      },
+      "controlPoints": [],
+      "heading": {
+        "type": "linear",
+        "startDeg": 90,
+        "endDeg": -60.5
+      }
+    },
+    {
+      "id": "line-rsolo-left-aimed-park-1",
+      "color": "#b07aa1",
+      "name": "SOLO_LEFT_AIMED to RIGHT_PARK_WALL",
+      "locked": false,
+      "waitBeforeMs": 0,
+      "waitAfterMs": 0,
+      "waitBeforeName": "",
+      "waitAfterName": "",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 14.5,
+        "y": 92.5
+      },
+      "controlPoints": [
+        {
+          "x": 32,
+          "y": 121
+        },
+        {
+          "x": 33,
+          "y": 104
+        },
+        {
+          "x": 33,
+          "y": 86
+        },
+        {
+          "x": 33,
+          "y": 76
+        },
+        {
+          "x": 33,
+          "y": 72
+        },
+        {
+          "x": 14.5,
+          "y": 70
+        },
+        {
+          "x": 14.5,
+          "y": 80
+        }
+      ],
+      "heading": {
+        "type": "piecewise",
+        "startDeg": -60.5,
+        "endDeg": 270,
+        "degrees": 0,
+        "reverse": false,
+        "piecewiseHeading": {
+          "segments": [
+            {
+              "startProgress": 0,
+              "endProgress": 0.2,
+              "interpolationType": "linear",
+              "reversed": false,
+              "continueFromPrevious": false,
+              "parameters": {
+                "startDeg": -60.5,
+                "endDeg": 270
+              }
+            },
+            {
+              "startProgress": 0.2,
+              "endProgress": 1,
+              "interpolationType": "constant",
+              "reversed": false,
+              "continueFromPrevious": false,
+              "parameters": {
+                "degrees": 270
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "link-9",
+      "name": "Link (never driven)",
+      "color": "#6b7280",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 40.2,
+        "y": 120.8
+      },
+      "controlPoints": [],
+      "heading": {
+        "type": "constant",
+        "degrees": -60.5
+      }
+    },
+    {
+      "id": "line-rsolo-left-aimed-park-2",
+      "color": "#b07aa1",
+      "name": "SOLO_LEFT_AIMED to RIGHT_PARK_WALL",
+      "locked": false,
+      "waitBeforeMs": 0,
+      "waitAfterMs": 0,
+      "waitBeforeName": "",
+      "waitAfterName": "",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 14.5,
+        "y": 92.5
+      },
+      "controlPoints": [
+        {
+          "x": 32,
+          "y": 121
+        },
+        {
+          "x": 33,
+          "y": 104
+        },
+        {
+          "x": 33,
+          "y": 86
+        },
+        {
+          "x": 33,
+          "y": 76
+        },
+        {
+          "x": 33,
+          "y": 72
+        },
+        {
+          "x": 14.5,
+          "y": 70
+        },
+        {
+          "x": 14.5,
+          "y": 80
+        }
+      ],
+      "heading": {
+        "type": "piecewise",
+        "startDeg": -60.5,
+        "endDeg": 270,
+        "degrees": 0,
+        "reverse": false,
+        "piecewiseHeading": {
+          "segments": [
+            {
+              "startProgress": 0,
+              "endProgress": 0.2,
+              "interpolationType": "linear",
+              "reversed": false,
+              "continueFromPrevious": false,
+              "parameters": {
+                "startDeg": -60.5,
+                "endDeg": 270
+              }
+            },
+            {
+              "startProgress": 0.2,
+              "endProgress": 1,
+              "interpolationType": "constant",
+              "reversed": false,
+              "continueFromPrevious": false,
+              "parameters": {
+                "degrees": 270
+              }
+            }
+          ]
+        }
+      }
     }
   ],
   "shapes": [
@@ -1186,6 +1391,11 @@
         40.2,
         120.8,
         215
+      ],
+      "SOLO_LEFT_AIMED": [
+        40.2,
+        120.8,
+        299.5
       ]
     },
     "pathEnds": {
@@ -1202,7 +1412,10 @@
       "line-mwdn0a01-rsp3c": "RIGHT_PARK_WALL",
       "line-mwdn0a01-rspfb": "RIGHT_PARK_WALL",
       "line-r-solo-to-right-auto-hive": "RIGHT_AUTO_HIVE",
-      "line-mwz1k4kk-1hgwv3": "RIGHT_PARK_WALL"
+      "line-mwz1k4kk-1hgwv3": "RIGHT_PARK_WALL",
+      "line-rsolo-to-left-aimed": "SOLO_LEFT_AIMED",
+      "line-rsolo-left-aimed-park-1": "RIGHT_PARK_WALL",
+      "line-rsolo-left-aimed-park-2": "RIGHT_PARK_WALL"
     },
     "cards": [
       {
@@ -1267,93 +1480,157 @@
                 "timeoutS": 4.5
               },
               {
-                "id": "c-rsn-callnectar",
-                "kind": "action",
-                "name": "CallNectar"
-              },
-              {
-                "id": "c-mw2z8m8r-obclc",
-                "kind": "path",
-                "lineId": "line-mw2z8m8r-d4cyle",
-                "park": false
-              },
-              {
-                "id": "c-mwdn0a01-rsv3c",
+                "id": "c-rsolo-nectar-route",
                 "kind": "firstOf",
-                "label": "LEFT CELL still up?",
+                "label": "NECTAR: OFF faces the HIVE, ON catches the roll",
                 "rows": [
                   {
                     "when": [
-                      "CellLastSeenUp"
+                      "NECTAR"
                     ],
+                    "label": "OFF",
                     "cards": [
                       {
-                        "id": "c-mw2h249a-p5yh3",
-                        "kind": "action",
-                        "name": "LaunchAllAimed"
+                        "id": "c-rsolo-to-left-aimed",
+                        "kind": "path",
+                        "lineId": "line-rsolo-to-left-aimed",
+                        "park": false
                       },
                       {
-                        "id": "c-rsn-hold",
+                        "id": "c-rsolo-left-aimed-check",
                         "kind": "firstOf",
-                        "label": "Hold for the human player's NECTAR, intake on: until it is in, at most 1.5 s",
+                        "label": "LEFT CELL still up? (facing the HIVE)",
                         "rows": [
                           {
-                            "afterMs": 1500,
-                            "cards": []
-                          },
-                          {
                             "when": [
-                              "NectarIn"
+                              "CellUp"
                             ],
                             "cards": [
                               {
-                                "id": "c-rsn-check",
-                                "kind": "firstOf",
-                                "label": "LEFT still up? (fire the NECTAR at LEFT)",
-                                "rows": [
-                                  {
-                                    "when": [
-                                      "CellLastSeenUp"
-                                    ],
-                                    "cards": [
-                                      {
-                                        "id": "c-rsn-launchoneaimed",
-                                        "kind": "action",
-                                        "name": "LaunchOneAimed"
-                                      }
-                                    ]
-                                  },
-                                  {
-                                    "afterMs": 750,
-                                    "cards": []
-                                  }
-                                ]
+                                "id": "c-rsolo-left-aimed-launch",
+                                "kind": "action",
+                                "name": "LaunchAllAimed"
+                              },
+                              {
+                                "id": "c-rsolo-left-aimed-park-1",
+                                "kind": "path",
+                                "lineId": "line-rsolo-left-aimed-park-1",
+                                "park": true
+                              }
+                            ]
+                          },
+                          {
+                            "afterMs": 750,
+                            "cards": [
+                              {
+                                "id": "c-rsolo-left-aimed-park-2",
+                                "kind": "path",
+                                "lineId": "line-rsolo-left-aimed-park-2",
+                                "park": true
                               }
                             ]
                           }
-                        ],
-                        "alongside": "CatchNectar"
-                      },
-                      {
-                        "id": "c-mw2h249a-nxkzp",
-                        "kind": "path",
-                        "lineId": "line-mw2h249a-0a0w4q",
-                        "park": true
+                        ]
                       }
                     ]
                   },
                   {
-                    "afterMs": 750,
+                    "afterMs": 0,
+                    "label": "ON",
                     "cards": [
                       {
-                        "id": "c-mwdn0a01-rsp3c",
+                        "id": "c-rsn-callnectar",
+                        "kind": "action",
+                        "name": "CallNectar"
+                      },
+                      {
+                        "id": "c-mw2z8m8r-obclc",
                         "kind": "path",
-                        "lineId": "line-mwdn0a01-rsp3c",
-                        "park": true
+                        "lineId": "line-mw2z8m8r-d4cyle",
+                        "park": false
+                      },
+                      {
+                        "id": "c-mwdn0a01-rsv3c",
+                        "kind": "firstOf",
+                        "label": "LEFT CELL still up?",
+                        "rows": [
+                          {
+                            "when": [
+                              "CellLastSeenUp"
+                            ],
+                            "cards": [
+                              {
+                                "id": "c-mw2h249a-p5yh3",
+                                "kind": "action",
+                                "name": "LaunchAllAimed"
+                              },
+                              {
+                                "id": "c-rsn-hold",
+                                "kind": "firstOf",
+                                "label": "Hold for the human player's NECTAR, intake on: until it is in, at most 1.5 s",
+                                "rows": [
+                                  {
+                                    "afterMs": 1500,
+                                    "cards": []
+                                  },
+                                  {
+                                    "when": [
+                                      "NectarIn"
+                                    ],
+                                    "cards": [
+                                      {
+                                        "id": "c-rsn-check",
+                                        "kind": "firstOf",
+                                        "label": "LEFT still up? (fire the NECTAR at LEFT)",
+                                        "rows": [
+                                          {
+                                            "when": [
+                                              "CellLastSeenUp"
+                                            ],
+                                            "cards": [
+                                              {
+                                                "id": "c-rsn-launchoneaimed",
+                                                "kind": "action",
+                                                "name": "LaunchOneAimed"
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "afterMs": 750,
+                                            "cards": []
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ],
+                                "alongside": "CatchNectar"
+                              },
+                              {
+                                "id": "c-mw2h249a-nxkzp",
+                                "kind": "path",
+                                "lineId": "line-mw2h249a-0a0w4q",
+                                "park": true
+                              }
+                            ]
+                          },
+                          {
+                            "afterMs": 750,
+                            "cards": [
+                              {
+                                "id": "c-mwdn0a01-rsp3c",
+                                "kind": "path",
+                                "lineId": "line-mwdn0a01-rsp3c",
+                                "park": true
+                              }
+                            ]
+                          }
+                        ]
                       }
                     ]
                   }
-                ]
+                ],
+                "choice": "NECTAR"
               }
             ]
           },
@@ -1415,7 +1692,9 @@
       "link-4",
       "link-5",
       "link-6",
-      "link-7"
+      "link-7",
+      "link-8",
+      "link-9"
     ],
     "parkFrom": {
       "c-mw0be8id-e596r": "line-mw0cnl7i-qkksz9",
