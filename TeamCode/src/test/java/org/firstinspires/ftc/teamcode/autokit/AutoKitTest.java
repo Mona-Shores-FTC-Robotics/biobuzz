@@ -281,6 +281,35 @@ public class AutoKitTest {
         assertEquals(java.util.Arrays.asList(b, park), kit.paths());
     }
 
+    /** One leg per NECTAR row choice: a NECTAR route ({@link AutoOption#NECTAR}, R-Solo's third volley). */
+    private Command nectarLegs(Path off, Path on, Path park) {
+        return kit.guarded("Auto", park, 1.0,
+                kit.route(AutoOption.NECTAR, 0, () -> kit.path("face the HIVE", off)),
+                kit.route(AutoOption.NECTAR, 0, () -> kit.command("IntakeOn")),
+                kit.route(AutoOption.NECTAR, 1, () -> kit.path("intake to the LOADING ZONE", on)),
+                kit.route(AutoOption.NECTAR, 1, () -> kit.command("IntakeOff")),
+                kit.command("ShootAll"),
+                kit.path("park", park));
+    }
+
+    /** A NECTAR route follows the NECTAR row: OFF (and unpicked, the default) drives its first leg (mentor, 29 Nov 2026). */
+    @Test
+    public void aNectarRouteFollowsTheNectarRowOffFirst() {
+        Path off = line(0, 10), on = line(0, 20), park = line(20, 30);
+        run(nectarLegs(off, on, park), 10);
+        assertEquals("unpicked: OFF", "[IntakeOn, ShootAll]", log.toString());
+        assertEquals(java.util.Arrays.asList(off, park), kit.paths());
+    }
+
+    @Test
+    public void aNectarRouteDrivesItsSecondLegOnNectarOn() {
+        pick(AutoOption.NECTAR, AutoOption.NECTAR_ON_INDEX);
+        Path off = line(0, 10), on = line(0, 20), park = line(20, 30);
+        run(nectarLegs(off, on, park), 10);
+        assertEquals("[IntakeOff, ShootAll]", log.toString());
+        assertEquals(java.util.Arrays.asList(on, park), kit.paths());
+    }
+
     /** A card off the route is dropped from a row's cards and a plain sequence too, not run as an empty step. */
     @Test
     public void aCardOffTheRouteIsDroppedFromEveryList() {
