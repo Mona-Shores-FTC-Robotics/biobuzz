@@ -187,7 +187,8 @@ public abstract class BuiltAuto extends RobotOpMode {
         this.build = build;
         // With the Endgame row the menu ends with it (TIPS FIRST / PARK FIRST), which also drives a drawn
         // Priority route; that one is never a row of its own. Without it the Auto runs TIPS FIRST.
-        this.menu = endgame.menu(options);
+        // An Auto that takes the human player's NECTAR also has the NECTAR row (OFF by default: POLLEN only).
+        this.menu = AutoOption.withNectar(endgame.menu(options), commands);
         this.options = new InitOptions(menu);
         Alliance drawn = Alliance.valueOf(drawnFor);
         Alliance other = drawn == Alliance.RED ? Alliance.BLUE : Alliance.RED;

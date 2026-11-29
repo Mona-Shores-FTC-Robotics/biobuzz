@@ -51,6 +51,22 @@
       }
     },
     {
+      "name": "NECTAR OFF (POLLEN only, the INIT default): R takes the WALL FLOWER: normal",
+      "partner": "RClockwiseAuto",
+      "timing": {
+        "speed": 50
+      },
+      "picks": {
+        "Pickup": "GARDEN",
+        "NECTAR": "OFF"
+      },
+      "partnerPicks": {
+        "Pickup": "WALL_FLOWER",
+        "NECTAR": "OFF"
+      },
+      "humanAimRolls": "none"
+    },
+    {
       "name": "R takes the WALL FLOWER: R 20 percent slow",
       "partner": "RClockwiseAuto",
       "timing": {
@@ -259,5 +275,11 @@
     "SavedAt": "2026-11-28T21:00:00+00:00",
     "SimNote": "Promoted Clockwise NECTAR pair (draft #797), Fruitport calibration (the realistic case). R turns to 215 deg on NECTAR_LEFT_CATCH and L to 109 deg on NECTAR_RIGHT_CATCH, calls the NECTAR and fires it in its aimed volley. Placeholder rolls from the playbook release mark (8, 98.3): R's at 26 in/s 4 s after its TIP, L's at 28 in/s 1 s after, each once the robot faces it; no physical roll calibration."
   },
-  "usual": true
+  "usual": true,
+  "picks": {
+    "NECTAR": "ON"
+  },
+  "partnerPicks": {
+    "NECTAR": "ON"
+  }
 }

@@ -84,6 +84,16 @@ public class SimRunTest {
 
     static final String DEFAULT_DESIGN = RobotDesign.REAL;
 
+    /** A request's picks with an entry's on top, key by key; null when neither has any. */
+    @SuppressWarnings("unchecked")
+    static Map<String, Object> merged(Object requestPicks, Map<String, Object> entryPicks) {
+        if (!(requestPicks instanceof Map)) return entryPicks;
+        if (entryPicks == null) return (Map<String, Object>) requestPicks;
+        Map<String, Object> out = new java.util.LinkedHashMap<>((Map<String, Object>) requestPicks);
+        out.putAll(entryPicks);
+        return out;
+    }
+
     @Test
     public void run() throws Exception {
         String folder = System.getenv("BIOBUZZ_SIM_RUN");
@@ -382,10 +392,9 @@ public class SimRunTest {
                     String requestRolls = request.get("humanAimRolls") instanceof String ? (String) request.get("humanAimRolls") : null;
                     String rolls = entry.humanAimRolls != null ? entry.humanAimRolls : requestRolls;
                     AutoStudyTest.requestHumanAimRolls = rolls == null || "none".equals(rolls) ? null : rolls;
-                    AutoStudyTest.picks = entry.picks != null ? entry.picks
-                            : request.get("picks") instanceof Map ? (Map<String, Object>) request.get("picks") : null;
-                    AutoStudyTest.partnerPicks = entry.partnerPicks != null ? entry.partnerPicks
-                            : request.get("partnerPicks") instanceof Map ? (Map<String, Object>) request.get("partnerPicks") : null;
+                    // The request's picks, then the entry's on top (an entry's Pickup, the request's NECTAR ON).
+                    AutoStudyTest.picks = merged(request.get("picks"), entry.picks);
+                    AutoStudyTest.partnerPicks = merged(request.get("partnerPicks"), entry.partnerPicks);
                     Object launchS = entry.ourLaunchS != null ? entry.ourLaunchS : request.get("ourLaunchS");
                     AutoStudyTest.oursLaunchS = launchS instanceof Number ? ((Number) launchS).doubleValue() : Double.NaN;
                     AutoStudyTest.oursFails = entry.oursFails != null ? entry.oursFails

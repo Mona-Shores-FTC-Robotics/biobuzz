@@ -55,6 +55,14 @@
       "partner": "LLeftUnderHiveAuto"
     },
     {
+      "name": "NECTAR OFF (POLLEN only, the INIT default): pair: NECTAR 1 rolled at R on NECTAR_LEFT_CATCH",
+      "partner": "LLeftUnderHiveAuto",
+      "humanAimRolls": "none",
+      "picks": {
+        "NECTAR": "OFF"
+      }
+    },
+    {
       "name": "NECTAR 1 never comes (the human keeps it): R fires its own four and leaves at 14.5 s",
       "partner": "LLeftUnderHiveAuto",
       "humanAimRolls": "none"
@@ -109,5 +117,8 @@
     "SavedAt": "2026-11-28T20:00:00+00:00",
     "SimNote": "Fruitport calibration (the realistic case). R turns to 215 deg on NECTAR_LEFT_CATCH, fires its WALL FLOWER load at LEFT turret-aimed while the human player rolls NECTAR 1 from the release mark (8, 98.3), holds for it until 14.5 s and fires it at LEFT. Placeholder roll: 24 in/s, released once R faces the zone."
   },
-  "usual": true
+  "usual": true,
+  "picks": {
+    "NECTAR": "ON"
+  }
 }

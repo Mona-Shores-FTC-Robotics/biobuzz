@@ -28,6 +28,16 @@
       }
     },
     {
+      "name": "NECTAR OFF (POLLEN only, the INIT default): R dead on RIGHT_START, L waits",
+      "partner": "PartnerRBrokenDownAuto",
+      "lastShotS": 8,
+      "picks": {
+        "if no TIP 1": "WAIT FOR PARTNER FIX",
+        "NECTAR": "OFF"
+      },
+      "humanAimRolls": "none"
+    },
+    {
       "name": "R dead on RIGHT_START, L crosses",
       "partner": "PartnerRBrokenDownAuto",
       "lastShotS": 8
@@ -93,5 +103,8 @@
     "SavedAt": "2026-11-25T14:41:03.550Z"
   },
   "usual": true,
-  "scenario": "best"
+  "scenario": "best",
+  "picks": {
+    "NECTAR": "ON"
+  }
 }
