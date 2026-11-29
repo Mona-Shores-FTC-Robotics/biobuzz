@@ -105,6 +105,17 @@ public class AutoRegistrationTest {
         assertFalse(AutoRegistration.cellUp(hive, true));
     }
 
+    /** CellLastSeenUp: no HIVE, nothing seen, or only the assumed start is false; a CELL seen up is true. */
+    @Test
+    public void cellLastSeenUpNeedsASighting() {
+        assertFalse(AutoRegistration.cellLastSeenUp(null, true));
+        assertFalse("no robot, no CELL", AutoRegistration.aimedCellLastSeenUp(null, null));
+        HiveTracker hive = new HiveTracker();
+        assertFalse(AutoRegistration.cellLastSeenUp(hive, false));
+        hive.assumeMatchStart();
+        assertFalse("the assumed start is not a sighting", AutoRegistration.cellLastSeenUp(hive, false));
+    }
+
     /** The TeamCode module: the working directory under Gradle, a child of it in an IDE. */
     private static File teamCode() {
         File dir = new File(System.getProperty("user.dir"));

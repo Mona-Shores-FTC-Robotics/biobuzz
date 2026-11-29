@@ -1122,6 +1122,7 @@
         "Tip",
         "CameraBlind",
         "CellUp",
+        "CellLastSeenUp",
         "Always",
         "NectarIn"
       ],
@@ -1283,7 +1284,7 @@
                 "rows": [
                   {
                     "when": [
-                      "CellUp"
+                      "CellLastSeenUp"
                     ],
                     "cards": [
                       {
@@ -1312,7 +1313,7 @@
                                 "rows": [
                                   {
                                     "when": [
-                                      "CellUp"
+                                      "CellLastSeenUp"
                                     ],
                                     "cards": [
                                       {

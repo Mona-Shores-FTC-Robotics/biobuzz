@@ -85,6 +85,11 @@ public final class HiveTracker {
     private long tipStartMs;
     private boolean tipping;
     private boolean assumed;
+    /**
+     * {@link #settled} is a camera sighting, and no TIP has been seen to start since it: what
+     * {@link #lastSeenUp} trusts. False after {@link #reset()} and {@link #assumeMatchStart()}.
+     */
+    private boolean sighted;
     private int tips;
     private int tipsStarted;
 
@@ -147,6 +152,7 @@ public final class HiveTracker {
     }
 
     private void startTip(long startMs) {
+        sighted = false; // seen leaving: the last sighting no longer says where it rests
         if (!tipping) {
             tipping = true;
             tipStartMs = startMs;
@@ -163,6 +169,7 @@ public final class HiveTracker {
         settled = position;
         state = position;
         tipping = false;
+        sighted = true;
     }
 
     /** The TIP in progress has gone too long without the camera seeing the HIVE settle. */
@@ -218,6 +225,20 @@ public final class HiveTracker {
 
     public boolean leftCellUp() { return state == HiveState.LEFT_CELL_UP; }
 
+    /**
+     * The camera's latest settled sighting of this HIVE had that CELL ({@code left}, else RIGHT) up,
+     * and nothing since showed it leaving: no TIP seen to start (TRANSITION) and the other CELL not
+     * seen up. Out of view ({@link HiveState#UNSEEN}) keeps it, which {@link #leftCellUp()} and
+     * {@link #rightCellUp()} do not: for a check made where the camera faces away from the HIVE
+     * (R-Solo at NECTAR_LEFT_CATCH, 29 Nov 2026: LEFT seen up at LEFT_AUTO_HIVE, then UNSEEN facing
+     * the LOADING ZONE, and its third volley parked unfired). The match-start position an
+     * Autonomous assumes is not a sighting: false until the camera sees the HIVE settle.
+     */
+    public boolean lastSeenUp(boolean left) {
+        return sighted && !tipping
+                && settled == (left ? HiveState.LEFT_CELL_UP : HiveState.RIGHT_CELL_UP);
+    }
+
     /** The RIGHT CELL is down or on its way down: LEFT_CELL_UP, or a TIP away from RIGHT_CELL_UP. */
     public boolean rightCellDown() {
         return state == HiveState.LEFT_CELL_UP
@@ -239,6 +260,7 @@ public final class HiveTracker {
         settled = HiveState.RIGHT_CELL_UP;
         state = HiveState.RIGHT_CELL_UP;
         assumed = true;
+        sighted = false;
         tipping = false;
         midTipSinceMs = Double.NaN;
     }
@@ -249,6 +271,7 @@ public final class HiveTracker {
         state = HiveState.UNSEEN;
         tipping = false;
         assumed = false;
+        sighted = false;
         tips = 0;
         tipsStarted = 0;
         midTipSinceMs = Double.NaN;

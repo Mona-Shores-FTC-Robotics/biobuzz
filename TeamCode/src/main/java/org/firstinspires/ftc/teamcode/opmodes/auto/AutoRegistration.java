@@ -124,6 +124,18 @@ import java.util.function.Function;
  * looking at it. {@code Tip}, {@code LeftCellUp} and {@code RightCellUp} stay registered for the
  * benched Autos that use them.
  *
+ * <h2>CellLastSeenUp</h2>
+ *
+ * <p>{@code CellUp} on the last sighting, for a check made where the camera faces away from the HIVE
+ * (mentor, 29 Nov 2026): the same CELL ({@link #aimedLeft}), true while the camera's latest settled
+ * sighting of our HIVE had it up and nothing since showed it leaving: no TIP seen to start, the other
+ * CELL not seen up ({@link HiveTracker#lastSeenUp}). Out of view keeps it true, which {@code CellUp}
+ * does not. Why: R-Solo, 29 Nov 2026 (19429, two runs), saw LEFT up at LEFT_AUTO_HIVE and fired
+ * volley 2; at NECTAR_LEFT_CATCH, facing the LOADING ZONE, the HIVE read UNSEEN, {@code CellUp} was
+ * false, and the third volley parked unfired after its 750 ms. The match-start assumption is not a
+ * sighting, so a robot that never saw its HIVE never fires on it. Use {@code CellUp} where the
+ * robot faces its CELL; this one only where it cannot see it.
+ *
  * <h2>Tip</h2>
  *
  * <p>True once one of our CELLs settles, in the camera, opposite to where it was last known to rest
@@ -373,6 +385,9 @@ public final class AutoRegistration {
                 // true at once if it already is, else when the camera sees it settle up. See the class
                 // comment.
                 .trigger("CellUp", () -> aimedCellUp(robot, setup))
+                // ---- real: the same CELL, last seen up and not seen leaving since; UNSEEN keeps it. For a
+                // check where the camera faces away from the HIVE. See the class comment.
+                .trigger("CellLastSeenUp", () -> aimedCellLastSeenUp(robot, setup))
                 // Our HIVE has tipped since this wait began: one of our CELLs is now settled opposite
                 // to where it was last known to rest (seeded at an Auto's PLAY). See the class
                 // comment. Mid-tip detection (tags vanishing while the robot holds still) is #173's.
@@ -439,6 +454,21 @@ public final class AutoRegistration {
     static boolean aimedCellUp(Robot robot, MatchSetup setup) {
         if (robot == null || setup == null || setup.alliance() == null) return false;
         return cellUp(ourHive(robot, setup), aimedLeft(setup.alliance(), robot.drive.pose().y()));
+    }
+
+    /**
+     * {@code CellLastSeenUp}: the CELL {@link #aimedCellUp} names was up in the camera's latest settled
+     * sighting and has not been seen leaving since ({@link HiveTracker#lastSeenUp}). False with no
+     * robot, no alliance, or no sighting since PLAY's assumption.
+     */
+    static boolean aimedCellLastSeenUp(Robot robot, MatchSetup setup) {
+        if (robot == null || setup == null || setup.alliance() == null) return false;
+        return cellLastSeenUp(ourHive(robot, setup), aimedLeft(setup.alliance(), robot.drive.pose().y()));
+    }
+
+    /** {@link HiveTracker#lastSeenUp} on {@code hive}; false with no tracker. Pure. */
+    static boolean cellLastSeenUp(HiveTracker hive, boolean left) {
+        return hive != null && hive.lastSeenUp(left);
     }
 
     /**

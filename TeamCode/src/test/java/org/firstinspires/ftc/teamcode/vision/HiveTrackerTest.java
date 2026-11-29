@@ -354,4 +354,72 @@ public class HiveTrackerTest {
         assertFalse("60 deg/s across the wrap",
                 HiveSubsystem.steady(new Pose(50, 50, Math.toRadians(359.4)), new Pose(50, 50, Math.toRadians(0.6)), 0.02));
     }
+
+    // ---- lastSeenUp: "last seen up, not seen tipping since" (R-Solo's checks facing the LOADING ZONE)
+
+    /** Seen LEFT up, then out of view: still LEFT last seen up, though leftCellUp() is false. */
+    @Test
+    public void aCellSeenUpStaysLastSeenUpOutOfView() {
+        see(LEFT_CELL_UP, 0);
+        assertTrue(hive.lastSeenUp(true));
+        assertFalse(hive.lastSeenUp(false));
+        assertEquals(UNSEEN, lose(UNSEEN, 5000, 5000));
+        assertFalse("the live state says nothing out of view", hive.leftCellUp());
+        assertTrue("the last sighting stands", hive.lastSeenUp(true));
+        assertFalse(hive.lastSeenUp(false));
+    }
+
+    /** A TIP seen to start ends it, and it stays false out of view after: the CELL was seen leaving. */
+    @Test
+    public void aTipSeenStartingEndsIt() {
+        HiveTracker.Tuning.tipSeconds = 3.5;
+        see(LEFT_CELL_UP, 0);
+        assertEquals(TRANSITION, seeTipping(1000));
+        assertFalse(hive.lastSeenUp(true));
+        assertFalse(hive.lastSeenUp(false));
+        lose(UNSEEN, 6000, 7000); // never seen to finish: dropped, UNSEEN
+        assertEquals(UNSEEN, hive.state());
+        assertFalse("seen leaving, not seen back", hive.lastSeenUp(true));
+        assertFalse(hive.lastSeenUp(false));
+    }
+
+    /** The other CELL seen up since ends it, and makes that CELL the one last seen up. */
+    @Test
+    public void theOtherCellSeenUpEndsIt() {
+        see(LEFT_CELL_UP, 0);
+        lose(UNSEEN, 1000, 1000);
+        see(RIGHT_CELL_UP, 2000);
+        lose(UNSEEN, 1000, 3000);
+        assertFalse(hive.lastSeenUp(true));
+        assertTrue(hive.lastSeenUp(false));
+    }
+
+    /** Never seen: false for both. */
+    @Test
+    public void neverSeenIsNeither() {
+        lose(UNSEEN, NEVER, 0);
+        assertFalse(hive.lastSeenUp(true));
+        assertFalse(hive.lastSeenUp(false));
+    }
+
+    /** The match-start position an Autonomous assumes is not a sighting, nor is a glimpse on one tag. */
+    @Test
+    public void theAssumedStartAndOneTagAreNotSightings() {
+        hive.assumeMatchStart();
+        assertTrue("the tracker believes it", hive.rightCellUp());
+        assertFalse(hive.lastSeenUp(false));
+        glimpse(RIGHT_CELL_UP, 100);
+        assertFalse(hive.lastSeenUp(false));
+        see(RIGHT_CELL_UP, 200);
+        assertTrue(hive.lastSeenUp(false));
+    }
+
+    /** A sighting before an Autonomous's PLAY does not survive the assumption: only one after it counts. */
+    @Test
+    public void theAssumptionClearsAnEarlierSighting() {
+        see(LEFT_CELL_UP, 0);
+        hive.assumeMatchStart();
+        assertFalse(hive.lastSeenUp(true));
+        assertFalse(hive.lastSeenUp(false));
+    }
 }
