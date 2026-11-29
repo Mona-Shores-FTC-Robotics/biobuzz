@@ -1,0 +1,218 @@
+{
+  "pp": "TeamCode/autos/drafts/r-clockwise-pollen-only.pp",
+  "spec": "RClockwisePollenOnlyAuto@50",
+  "design": "real robot, POLLEN only",
+  "partnerDesign": "real robot, POLLEN only",
+  "calibration": "fruitport",
+  "loop": "clockwise",
+  "seeds": [
+    1
+  ],
+  "partnerSeeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24
+  ],
+  "alliance": "RED",
+  "partners": [
+    {
+      "name": "R takes the WALL FLOWER: normal",
+      "partner": "LClockwisePollenOnlyAuto",
+      "timing": {
+        "speed": 50
+      },
+      "picks": {
+        "Pickup": "WALL_FLOWER"
+      },
+      "partnerPicks": {
+        "Pickup": "GARDEN"
+      }
+    },
+    {
+      "name": "R takes the WALL FLOWER: R 20 percent slow",
+      "partner": "LClockwisePollenOnlyAuto",
+      "ourSpeed": 40,
+      "timing": {
+        "speed": 50
+      },
+      "picks": {
+        "Pickup": "WALL_FLOWER"
+      },
+      "partnerPicks": {
+        "Pickup": "GARDEN"
+      }
+    },
+    {
+      "name": "R takes the WALL FLOWER: L 20 percent slow",
+      "partner": "LClockwisePollenOnlyAuto",
+      "timing": {
+        "speed": 40
+      },
+      "picks": {
+        "Pickup": "WALL_FLOWER"
+      },
+      "partnerPicks": {
+        "Pickup": "GARDEN"
+      }
+    },
+    {
+      "name": "R takes the WALL FLOWER: R preloads missed",
+      "partner": "LClockwisePollenOnlyAuto",
+      "oursFails": "misses preloads",
+      "timing": {
+        "speed": 50
+      },
+      "picks": {
+        "Pickup": "WALL_FLOWER"
+      },
+      "partnerPicks": {
+        "Pickup": "GARDEN"
+      }
+    },
+    {
+      "name": "R takes the WALL FLOWER: L preloads missed",
+      "partner": "LClockwisePollenOnlyAuto",
+      "fails": "misses preloads",
+      "timing": {
+        "speed": 50
+      },
+      "picks": {
+        "Pickup": "WALL_FLOWER"
+      },
+      "partnerPicks": {
+        "Pickup": "GARDEN"
+      }
+    },
+    {
+      "name": "R takes the GARDEN: normal",
+      "partner": "LClockwisePollenOnlyAuto",
+      "timing": {
+        "speed": 50
+      },
+      "picks": {
+        "Pickup": "GARDEN"
+      },
+      "partnerPicks": {
+        "Pickup": "WALL_FLOWER"
+      }
+    },
+    {
+      "name": "R takes the GARDEN: R 20 percent slow",
+      "partner": "LClockwisePollenOnlyAuto",
+      "ourSpeed": 40,
+      "timing": {
+        "speed": 50
+      },
+      "picks": {
+        "Pickup": "GARDEN"
+      },
+      "partnerPicks": {
+        "Pickup": "WALL_FLOWER"
+      }
+    },
+    {
+      "name": "R takes the GARDEN: L 20 percent slow",
+      "partner": "LClockwisePollenOnlyAuto",
+      "timing": {
+        "speed": 40
+      },
+      "picks": {
+        "Pickup": "GARDEN"
+      },
+      "partnerPicks": {
+        "Pickup": "WALL_FLOWER"
+      }
+    },
+    {
+      "name": "R takes the GARDEN: R preloads missed",
+      "partner": "LClockwisePollenOnlyAuto",
+      "oursFails": "misses preloads",
+      "timing": {
+        "speed": 50
+      },
+      "picks": {
+        "Pickup": "GARDEN"
+      },
+      "partnerPicks": {
+        "Pickup": "WALL_FLOWER"
+      }
+    },
+    {
+      "name": "R takes the GARDEN: L preloads missed",
+      "partner": "LClockwisePollenOnlyAuto",
+      "fails": "misses preloads",
+      "timing": {
+        "speed": 50
+      },
+      "picks": {
+        "Pickup": "GARDEN"
+      },
+      "partnerPicks": {
+        "Pickup": "WALL_FLOWER"
+      }
+    },
+    {
+      "name": "contingency: nothing tips (both preloads miss, L misses every shot)",
+      "partner": "LClockwisePollenOnlyAuto",
+      "timing": {
+        "speed": 50
+      },
+      "picks": {
+        "Pickup": "WALL_FLOWER"
+      },
+      "partnerPicks": {
+        "Pickup": "GARDEN"
+      },
+      "oursFails": "misses preloads",
+      "fails": "misses"
+    },
+    {
+      "name": "contingency: GARDEN, nothing tips (both preloads miss, L misses every shot)",
+      "partner": "LClockwisePollenOnlyAuto",
+      "timing": {
+        "speed": 50
+      },
+      "picks": {
+        "Pickup": "GARDEN"
+      },
+      "partnerPicks": {
+        "Pickup": "WALL_FLOWER"
+      },
+      "oursFails": "misses preloads",
+      "fails": "misses"
+    },
+    {
+      "name": "contingency: L dead on its start (never seen)",
+      "partner": "PartnerLBrokenDownAuto",
+      "picks": {
+        "Pickup": "WALL_FLOWER"
+      }
+    }
+  ],
+  "metadata": {
+    "AutoSource": "r-clockwise-pollen-only.pp",
+    "SimNote": "POLLEN-only fallback of r-clockwise (no human NECTAR): both robots POLLEN only, Fruitport calibration, no NECTAR rolled"
+  },
+  "usual": true
+}

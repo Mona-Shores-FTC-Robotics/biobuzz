@@ -1,0 +1,84 @@
+{
+  "pp": "TeamCode/autos/drafts/l-right-under-hive-pollen-only.pp",
+  "spec": "LRightUnderHivePollenOnlyAuto",
+  "design": "real robot, POLLEN only",
+  "partnerDesign": "real robot, POLLEN only",
+  "calibration": "fruitport",
+  "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "partnerSeeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "alliance": "RED",
+  "partners": [
+    {
+      "name": "pair: every shot lands",
+      "partner": "RRightUnderHiveAuto"
+    },
+    {
+      "name": "R's preloads miss (L crosses and fixes TIP 1)",
+      "partner": "RRightUnderHiveAuto",
+      "fails": "misses preloads"
+    },
+    {
+      "name": "L's preloads miss (L takes its WALL FLOWER load to LEFT)",
+      "partner": "RRightUnderHiveAuto",
+      "oursFails": "misses preloads"
+    },
+    {
+      "name": "R's GARDEN volley misses",
+      "partner": "RRightUnderHiveAuto",
+      "fails": "misses volley 2"
+    },
+    {
+      "name": "L's WALL FLOWER volley misses",
+      "partner": "RRightUnderHiveAuto",
+      "oursFails": "misses volley 2"
+    },
+    {
+      "name": "R's SCORING FLOWER volley misses",
+      "partner": "RRightUnderHiveAuto",
+      "fails": "misses volley 3"
+    },
+    {
+      "name": "R 20% slow",
+      "partner": "RRightUnderHiveAuto",
+      "timing": {
+        "speed": 40
+      }
+    },
+    {
+      "name": "L 20% slow",
+      "partner": "RRightUnderHiveAuto",
+      "ourSpeed": 40
+    },
+    {
+      "name": "R dead on its start (never seen)",
+      "partner": "PartnerRBrokenDownAuto"
+    }
+  ],
+  "scenario": "best",
+  "metadata": {
+    "AutoSource": "l-right-under-hive-pollen-only.pp",
+    "SimNote": "POLLEN-only fallback of L-RightUnderHive beside master R-RightUnderHive: both POLLEN only, Fruitport, no NECTAR rolled"
+  }
+}

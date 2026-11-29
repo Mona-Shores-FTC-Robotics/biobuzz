@@ -1,0 +1,67 @@
+{
+  "pp": "TeamCode/autos/drafts/r-solo-pollen-only.pp",
+  "spec": "RSoloPollenOnlyAuto",
+  "design": "real robot, POLLEN only",
+  "partnerDesign": "real robot, POLLEN only",
+  "partnerSpeed": null,
+  "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "partnerSeeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "alliance": "RED",
+  "calibration": "fruitport",
+  "partners": [
+    {
+      "name": "LEAVE-PARK (seen 11 of 32)",
+      "partner": "PartnerLeaveParkAuto"
+    },
+    {
+      "name": "STILL in the corner (seen 4 of 32)",
+      "partner": "PartnerStillAuto"
+    },
+    {
+      "name": "dead on its start (never seen)",
+      "partner": "PartnerLBrokenDownAuto"
+    },
+    {
+      "name": "parks at 15 s (never seen)",
+      "partner": "PartnerPark1Auto"
+    },
+    {
+      "name": "contingency: our preloads miss, partner LEAVE-PARK",
+      "partner": "PartnerLeaveParkAuto",
+      "oursFails": "misses preloads"
+    },
+    {
+      "name": "contingency: our preloads miss, partner STILL in the corner",
+      "partner": "PartnerStillAuto",
+      "oursFails": "misses preloads"
+    },
+    {
+      "name": "contingency: our preloads miss, partner dead on its start (never seen)",
+      "partner": "PartnerLBrokenDownAuto",
+      "oursFails": "misses preloads"
+    }
+  ],
+  "metadata": {
+    "AutoSource": "r-solo-pollen-only.pp",
+    "SimNote": "POLLEN-only fallback of r-solo (no human NECTAR): both robots POLLEN only, Fruitport calibration, no NECTAR rolled"
+  },
+  "usual": true,
+  "scenario": "best"
+}

@@ -1,0 +1,83 @@
+{
+  "pp": "TeamCode/autos/drafts/l-no-cross-pollen-only.pp",
+  "spec": "LNoCrossPollenOnlyAuto",
+  "design": "real robot, POLLEN only",
+  "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "partnerSeeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "alliance": "RED",
+  "calibration": "fruitport",
+  "partners": [
+    {
+      "name": "R dead on RIGHT_START, L waits",
+      "partner": "PartnerRBrokenDownAuto",
+      "lastShotS": 8,
+      "picks": {
+        "if no TIP 1": "WAIT FOR PARTNER FIX"
+      }
+    },
+    {
+      "name": "R dead on RIGHT_START, L crosses",
+      "partner": "PartnerRBrokenDownAuto",
+      "lastShotS": 8
+    },
+    {
+      "name": "Hits, last shot 2 s",
+      "partner": "PartnerRLaunchParkAuto",
+      "lastShotS": 2
+    },
+    {
+      "name": "Hits, last shot 5 s",
+      "partner": "PartnerRLaunchParkAuto",
+      "lastShotS": 5
+    },
+    {
+      "name": "Misses (said 5 s), L crosses",
+      "partner": "PartnerRLaunchParkAuto",
+      "lastShotS": 5,
+      "fails": "misses"
+    },
+    {
+      "name": "Misses (said 5 s), L waits",
+      "partner": "PartnerRLaunchParkAuto",
+      "lastShotS": 5,
+      "fails": "misses",
+      "picks": {
+        "if no TIP 1": "WAIT FOR PARTNER FIX"
+      }
+    },
+    {
+      "name": "Misses, leaves its start at 10.3 s, L crosses",
+      "partner": "PartnerRLaunchParkAuto",
+      "fails": "misses",
+      "timing": {
+        "startDelayS": 7
+      }
+    },
+    {
+      "name": "Misses, leaves its start at 12.3 s, L crosses",
+      "partner": "PartnerRLaunchParkAuto",
+      "fails": "misses",
+      "timing": {
+        "startDelayS": 9
+      }
+    }
+  ],
+  "metadata": {
+    "AutoSource": "l-no-cross-pollen-only.pp",
+    "SimNote": "POLLEN-only fallback of l-no-cross (no human NECTAR): both robots POLLEN only, Fruitport calibration, no NECTAR rolled"
+  },
+  "usual": true,
+  "scenario": "best"
+}

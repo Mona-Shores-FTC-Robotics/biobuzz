@@ -1,0 +1,96 @@
+{
+  "pp": "TeamCode/autos/drafts/r-left-under-hive-pollen-only.pp",
+  "spec": "RLeftUnderHivePollenOnlyAuto",
+  "design": "real robot, POLLEN only",
+  "partnerDesign": "real robot, POLLEN only",
+  "calibration": "fruitport",
+  "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+  ],
+  "partnerSeeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+  ],
+  "alliance": "RED",
+  "partners": [
+    {
+      "name": "R's preloads miss (L crosses and fixes TIP 1)",
+      "partner": "LLeftUnderHiveAuto",
+      "oursFails": "misses preloads"
+    },
+    {
+      "name": "L's preloads miss",
+      "partner": "LLeftUnderHiveAuto",
+      "fails": "misses preloads"
+    },
+    {
+      "name": "R 20% slow",
+      "partner": "LLeftUnderHiveAuto",
+      "ourSpeed": 40
+    },
+    {
+      "name": "L 20% slow",
+      "partner": "LLeftUnderHiveAuto",
+      "timing": {
+        "speed": 40
+      }
+    },
+    {
+      "name": "L misses every shot",
+      "partner": "LLeftUnderHiveAuto",
+      "fails": "misses"
+    },
+    {
+      "name": "contingency: nothing tips (R's preloads miss, L misses every shot)",
+      "partner": "LLeftUnderHiveAuto",
+      "oursFails": "misses preloads",
+      "fails": "misses"
+    },
+    {
+      "name": "partner dead on its left start (never seen)",
+      "partner": "PartnerLBrokenDownAuto"
+    }
+  ],
+  "metadata": {
+    "AutoSource": "r-left-under-hive-pollen-only.pp",
+    "SimNote": "POLLEN-only fallback of r-left-under-hive (no human NECTAR): both robots POLLEN only, Fruitport calibration, no NECTAR rolled"
+  },
+  "usual": true
+}
