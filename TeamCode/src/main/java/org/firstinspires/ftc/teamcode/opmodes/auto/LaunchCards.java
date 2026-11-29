@@ -123,6 +123,15 @@ public final class LaunchCards {
     public static double launchAllFeedS = 2.4;
 
     /**
+     * The most a volley's set time is stretched by the lane's jam clear, seconds: the time
+     * {@code FeedJamClear} spends backing a stuck piece out ({@link Launcher#laneJamClearing}) is not
+     * counted against {@link #launchAllFeedS} / {@link #firstLaunchAllFeedS}, up to this much, so a jam
+     * does not eat the volley's time (mentor, 29 Nov 2026: 19429's R-Solo third volley jammed, fired 1
+     * after the clear and hit its 2.4 s timer with 2 in the lane). A volley with no jam is unchanged.
+     */
+    public static double jamClearGraceS = 1.0;
+
+    /**
      * {@link #launchAllFeedS} for the first {@code LaunchAll} these cards feed, an Auto's preloads:
      * 2.8 since 22 Nov 2026. That volley starts with the wheels coming up from rest and its balls
      * run about 0.3 to 0.5 s later than a later volley's; at 2.8 it leaves a ball behind about 4.5%
@@ -250,6 +259,12 @@ public final class LaunchCards {
          * also ends once this has been clear {@code gateClearEmptyS} with the lane empty.
          */
         default double gateClearS() { return -1.0; }
+        /**
+         * The lane's jam clear ({@code FeedJamClear}, {@code IntakeSubsystem.feedJamming}) is backing a
+         * stuck piece out this loop. A volley does not count that time against its set time, up to
+         * {@link #jamClearGraceS}. False by default.
+         */
+        default boolean laneJamClearing() { return false; }
     }
 
     /** What a launch card needs from the feeder. {@code FeederSubsystem} has both methods. */
@@ -443,6 +458,7 @@ public final class LaunchCards {
             }
             @Override public FeedWatch.Lane lane() { return robot.laneHolds(); }
             @Override public double gateClearS() { return robot.beams.gateClearS(); }
+            @Override public boolean laneJamClearing() { return robot.intake.feedJamming(); }
         };
         Feeder feeder = new Feeder() {
             @Override public void feed() { robot.feeder.feed(); }
@@ -766,6 +782,10 @@ public final class LaunchCards {
         private double phaseAt;
         private double pausedS;
         private int unjams;
+        /** Seconds the lane's jam clear has backed out during this feed, not counted, up to {@link #jamClearGraceS}. */
+        private double jamCreditS;
+        /** The last loop's time in {@link #done}, to measure the jam clear's time; NaN before the first. */
+        private double lastStepAt = Double.NaN;
         /** This feed's lane jam has been noted as the lane entry's to clear. */
         private boolean leftToLane;
 
@@ -790,6 +810,8 @@ public final class LaunchCards {
             phase = 0;
             pausedS = 0;
             unjams = 0;
+            jamCreditS = 0;
+            lastStepAt = Double.NaN;
             leftToLane = false;
             watch.stop();
         }
@@ -851,10 +873,16 @@ public final class LaunchCards {
                         name, watch.balls(), watch.balls() == 1 ? "" : "s"));
                 return false;
             }
-            if (now - fedAt - pausedS >= limitS()) {
+            // The lane's jam clear backing a piece out: that time is the volley's back, up to the grace.
+            if (!Double.isNaN(lastStepAt) && launcher.laneJamClearing()) {
+                jamCreditS = Math.min(nonNegative(jamClearGraceS), jamCreditS + Math.max(0.0, now - lastStepAt));
+            }
+            lastStepAt = now;
+            if (now - fedAt - pausedS - jamCreditS >= limitS()) {
+                String grace = jamCreditS > 0 ? String.format(Locale.US, " (+%.1f s for a jam clear)", jamCreditS) : "";
                 endWhy = balls >= 0
-                        ? String.format(Locale.US, ", ended at its %.1f s backstop", limitS())
-                        : volleyCard ? String.format(Locale.US, ", ended at its %.1f s timer", limitS()) : "";
+                        ? String.format(Locale.US, ", ended at its %.1f s backstop%s", limitS(), grace)
+                        : volleyCard ? String.format(Locale.US, ", ended at its %.1f s timer%s", limitS(), grace) : "";
                 return true;
             }
             if (balls < 0) {
