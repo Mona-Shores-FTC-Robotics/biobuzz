@@ -44,7 +44,10 @@ import java.util.Locale;
  *       a few times: each pass shows the band's width and its middle from the zero. The middle,
  *       both ways' average, negated, is {@code TurretSubsystem.homeSwitchOffsetDeg}; the width,
  *       with a few degrees spare, is {@code homeSwitchMaxBandDeg}. A pass at power (step 5) shows
- *       whether a fast pass lands on the same middle.</li>
+ *       whether a fast pass lands on the same middle. Once it has a pass each way it shows THE CODE'S
+ *       ZERO, where {@code TurretSubsystem} would zero the turret (the middle moved by
+ *       {@code homeSwitchOffsetDeg}), and after PLAY, in the hold (Square), Cross turns the turret
+ *       there, to check it by eye against straight.</li>
  *   <li><b>{@code servoStopPower}.</b> PLAY: the servo is sent power 0. If the turret creeps, step
  *       the power (D-pad, 0.005) until it stands still: that power is the value.</li>
  *   <li><b>{@code servoDirection}.</b> One bumper press to the right (+0.05 steps): {@code angle}
@@ -306,6 +309,17 @@ public class TurretBench extends OpMode {
         }
     }
 
+    /**
+     * Where the code would put the turret's zero, as an angle from the current (Cross) zero: the band's
+     * middle, both ways' average, moved by {@code homeSwitchOffsetDeg}, as {@code TurretSubsystem} does
+     * on a pass. NaN until a pass each way.
+     */
+    private double codeMarkDeg() {
+        double ccw = middleDeg(ccwMiddleCounts), cw = middleDeg(cwMiddleCounts);
+        if (Double.isNaN(ccw) || Double.isNaN(cw)) return Double.NaN;
+        return TurretEncoder.wrap180((ccw + cw) / 2.0 + TurretSubsystem.homeSwitchOffsetDeg);
+    }
+
     /** A pass's middle as an angle from the current zero, wrapped; NaN before one. */
     private double middleDeg(double middleCounts) {
         if (encoder == null || Double.isNaN(middleCounts)) return Double.NaN;
@@ -314,7 +328,11 @@ public class TurretBench extends OpMode {
 
     private void handleButtons() {
         boolean a = gamepad1.a;
-        if (a && !aWasDown && encoderHost != null) {
+        if (a && !aWasDown && holding) {
+            // In the hold, Cross turns the turret to the code's mark, so you can see where it is.
+            double mark = codeMarkDeg();
+            if (!Double.isNaN(mark)) targetDeg = mark;
+        } else if (a && !aWasDown && encoderHost != null) {
             zeroCounts = counts;
             zeroed = true;
         }
@@ -403,7 +421,8 @@ public class TurretBench extends OpMode {
         }
         telemetry.addLine("");
         telemetry.addLine(holding
-                ? "D-pad up/down target ±" + targetStepDeg + "° · Square leaves the hold · Triangle stop · Circle limp"
+                ? "D-pad up/down target ±" + targetStepDeg + "° · Cross to the code's zero · Square leaves the hold"
+                        + " · Triangle stop · Circle limp"
                 : "D-pad left/right ±" + fineStep + " · L1/R1 ±" + coarseStep
                         + " · Triangle stop · Square hold here · Circle limp on/off · Cross zero encoder");
         telemetry.addLine("");
@@ -428,6 +447,12 @@ public class TurretBench extends OpMode {
             telemetry.addLine(String.format(Locale.US,
                     "  middle both ways %+.1f°%s: homeSwitchOffsetDeg %+.1f if Cross zeroed on the mark (now %+.1f)",
                     middle, zeroed ? "" : " (not zeroed)", -middle, TurretSubsystem.homeSwitchOffsetDeg));
+            double mark = codeMarkDeg();
+            telemetry.addLine(String.format(Locale.US,
+                    "  THE CODE'S ZERO: %+.1f° from your Cross zero · the turret is %s from it%s",
+                    mark, Double.isNaN(angleDeg) ? "?" : String.format(Locale.US, "%+.1f°",
+                            TurretEncoder.wrap180(angleDeg - mark)),
+                    holding ? " · Cross: turn to it" : " · Square, then Cross: turn to it"));
         } else {
             telemetry.addLine("  Cross on the mark, then turn it slowly by hand right across the mark, both ways");
         }
