@@ -44,7 +44,6 @@
       {"pad": "OPERATOR", "action": "TRIM_LEFT", "input": "DPAD_LEFT", "description": "Trim aim left"},
       {"pad": "OPERATOR", "action": "TRIM_RIGHT", "input": "DPAD_RIGHT", "description": "Trim aim right"},
       {"pad": "OPERATOR", "action": "TRIM_RESET", "input": "DPAD_DOWN", "description": "Trim reset (aim and launcher)"},
-      {"pad": "OPERATOR", "action": "TURRET_ZERO", "input": "DPAD_UP", "description": "Zero Turret (hold 0.5\u00a0s)"},
       {"pad": "OPERATOR", "action": "TURRET_LOCK", "input": "TRIANGLE", "description": "Turret AIM / LOCKED (hold 0.5\u00a0s; sets what the driver's Circle does: 1 buzz AIM, 2 LOCKED)"}
     ],
     "turretLocked": [

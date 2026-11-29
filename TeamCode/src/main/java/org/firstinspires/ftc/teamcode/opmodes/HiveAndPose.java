@@ -211,9 +211,6 @@ public class HiveAndPose extends RobotOpMode {
                 .onPress(() -> relocalizeNote = robot.drive.resetToSpot(setup.alliance(), ResetPositions.Corner.LEFT));
         driver.when("D-pad right", "Stationary camera fixes on / off (this run only; starts off)", () -> gamepad1.dpad_right)
                 .onPress(() -> robot.drive.setStillFixes(!robot.drive.stillFixesOn()));
-        driver.when("D-pad up", "Turret: zero here, at its home mark (it zeroes itself at PLAY)", () -> gamepad1.dpad_up)
-                .duringInit()
-                .onPress(robot.turret::zeroHere);
         driver.when("Square (X)", "Turret: aim at our raised CELL / off", () -> gamepad1.x)
                 .onPress(this::toggleAim);
         driver.when("R1", "Camera calibration: apply what the still average says (this run; it logs it)",
@@ -345,7 +342,7 @@ public class HiveAndPose extends RobotOpMode {
         showEverything();
         display.line("<small>Cross (A) relocalize · D-pad left reset to the left corner · D-pad right fixes on/off · "
                 + "R1 calibrate camera · R2 next spot · Triangle (Y) reset forward · "
-                + "Circle (B) field/robot-centric · Square (X) aim · D-pad up zero turret · D-pad down turret home · "
+                + "Circle (B) field/robot-centric · Square (X) aim · D-pad down turret home · "
                 + "Share (Back): controls, robot pages</small>");
     }
 
@@ -580,7 +577,7 @@ public class HiveAndPose extends RobotOpMode {
         double angle = TurretEncoder.wrap180(robot.turret.angleDegrees());
         if (!robot.turret.zeroed()) {
             display.status("Turret", Display.Level.WARN, String.format(Locale.US,
-                    "%.1f° · not zeroed yet — it zeroes where it stands at PLAY, or press D-pad up", angle));
+                    "%.1f° · not zeroed yet — it zeroes where it stands at PLAY, or across its magnet", angle));
         } else if (robot.turret.holding()) {
             display.status("Turret", robot.turret.onTarget() ? Display.Level.OK : Display.Level.WARN,
                     String.format(Locale.US, "%.1f° → %.1f° (%+.1f)", angle,

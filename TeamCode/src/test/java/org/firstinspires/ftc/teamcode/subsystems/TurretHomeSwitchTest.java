@@ -216,16 +216,7 @@ public class TurretHomeSwitchTest {
     }
 
     @Test
-    public void aZeroSetByHandWinsAndAPassFarOffIsNotTaken() {
-        Rig rig = new Rig();
-        TurretSubsystem turret = rig.turret();
-        turret.initialize();
-        turret.zeroHere();
-        rig.offsetDeg = 4.0;
-        rig.sweep(turret, 20.0, -20.0);
-        assertEquals(TurretSubsystem.ZeroSource.HAND, turret.zeroSource());
-        assertTrue(turret.takeSwitchEvent().contains("by hand"));
-
+    public void aPassFarOffIsNotTaken() {
         Rig far = new Rig();
         TurretSubsystem other = far.turret();
         other.initialize();

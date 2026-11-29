@@ -39,7 +39,6 @@ public enum Action {
     TRIM_LEFT(Pad.OPERATOR, "Trim aim left"),
     TRIM_RIGHT(Pad.OPERATOR, "Trim aim right"),
     TRIM_RESET(Pad.OPERATOR, "Trim reset (aim and launcher)"),
-    TURRET_ZERO(Pad.OPERATOR, "Zero Turret (hold 0.5\u00a0s)"),
     TURRET_LOCK(Pad.OPERATOR, "Turret AIM / LOCKED (hold 0.5\u00a0s; sets what the driver's Circle does: 1 buzz AIM, 2 LOCKED)"),
     /** The bench's setup layer (Bench: Launch Test), held: never in the match layout. */
     BENCH_SETUP(Pad.OPERATOR, "Setup layer (hold)");

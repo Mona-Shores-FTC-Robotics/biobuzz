@@ -129,7 +129,7 @@ public class LaunchTrimLineTest {
         assertNull(BasicDriveTeleOp.aimTrimHint(0.0));
         assertNull(BasicDriveTeleOp.aimTrimHint(-5.0));
         assertNull(BasicDriveTeleOp.aimTrimHint(Double.NaN));
-        assertEquals(Display.statusLine(Display.Level.FAULT, "turret zero off? hold D-pad up at home to re-zero"),
+        assertEquals(Display.statusLine(Display.Level.FAULT, "turret zero off? swing it across its mark to re-zero"),
                 BasicDriveTeleOp.aimTrimHint(60.0));
         assertEquals(BasicDriveTeleOp.aimTrimHint(60.0), BasicDriveTeleOp.aimTrimHint(-5.5));
     }

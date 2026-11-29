@@ -536,10 +536,11 @@ and holds it at its home angle until PLAY (so a turret off its mark shows at
 INIT: re-seat it and INIT again), a TeleOp with no Auto before it zeroes at PLAY, and a TeleOp
 that follows an Autonomous (or a TeleOp restarted after a crash) takes the earlier zero instead, through `Handoff`
 (the count is still good, and the Auto may have turned the turret away from
-home; zeroing at PLAY there would call that spot home). A person pressing the
-zero button always wins, and the Robot page says which of the three set the
-zero (`TurretZeroPolicy`). The one case it gets wrong is someone re-homing the
-turret by hand between an Auto and the TeleOp without pressing the button.
+home; zeroing at PLAY there would call that spot home). The TeleOp's INIT
+says which set the zero (`TurretZeroPolicy`). The one case it gets wrong is
+someone re-homing the turret by hand between an Auto and the TeleOp; the home
+switch's next pass fixes that. There is no zero button: it was removed because
+nobody could say when a drive team should press it (mentor, 29 Nov 2026).
 Considered and not done: zeroing only by button (a forgotten press is silent:
 nothing can tell the turret was not at home), and a check that the count is
 still where the Auto left it (it cannot tell a bump from a re-home). Two
@@ -568,7 +569,7 @@ loop's travel. A pass is taken any time, INIT included, since reading a switch
 moves nothing: a turret turned by hand across its mark in a TeleOp's INIT zeroes
 itself, and one whose zero drifted is put right the next time it swings through
 straight ahead. The correction is wrapped, so a turret wound a turn round keeps
-its winding. A zero set by hand still wins, and a pass more than
+its winding. A pass more than
 `homeSwitchMaxCorrectionDeg` from the zero is logged and not taken. In INIT the
 switch is also a check: a TeleOp about to zero at PLAY with no magnet over the
 switch warns that the turret is off its mark (`InitWarnings.Kind.TURRET_MARK`).
