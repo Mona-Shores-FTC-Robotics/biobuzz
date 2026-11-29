@@ -20,6 +20,7 @@ import org.firstinspires.ftc.teamcode.subsystems.TurretHomeSwitch;
 import org.firstinspires.ftc.teamcode.subsystems.TurretServoControl;
 import org.firstinspires.ftc.teamcode.subsystems.TurretSubsystem;
 import org.firstinspires.ftc.teamcode.util.LoopTimer;
+import org.firstinspires.ftc.teamcode.util.WelfordVariance;
 
 import java.util.Locale;
 
@@ -46,8 +47,10 @@ import java.util.Locale;
  *       both ways' average, negated, is {@code TurretSubsystem.homeSwitchOffsetDeg}; the width,
  *       with a few degrees spare, is {@code homeSwitchMaxBandDeg}. A pass at power (step 5) shows
  *       whether a fast pass lands on the same middle. <b>Or, without turning it by hand:</b> after PLAY,
- *       Cross runs the Auto's own INIT sweep here ({@link TurretHomeSweep}) and holds the turret on the
- *       robot's zero (the band's middle moved by {@code homeSwitchOffsetDeg}), to see it point straight.
+ *       Cross runs the Auto's own INIT sweep here ({@link TurretHomeSweep}) {@link #sweepRepeats} times
+ *       back to back and shows the spread of the marks they found (how repeatable the zero is), then
+ *       holds the turret on the robot's zero at their mean (the band's middle moved by
+ *       {@code homeSwitchOffsetDeg}), to see it point straight.
  *       The switch is mounted straight (mentor, 29 Nov 2026): a shot that sits to one side is
  *       {@code aimOffsetDeg}'s, not the switch's.</li>
  *   <li><b>{@code servoStopPower}.</b> PLAY: the servo is sent power 0. If the turret creeps, step
@@ -85,6 +88,9 @@ public class TurretBench extends OpMode {
     /** D-pad up/down step of the hold's target, degrees. */
     public static double targetStepDeg = 45.0;
 
+    /** Sweeps in a Cross series: the spread of their marks is how repeatable the zero is. */
+    public static int sweepRepeats = 10;
+
 
     // ------------------------------------------------------------ hardware
 
@@ -115,8 +121,16 @@ public class TurretBench extends OpMode {
     /** Cross after PLAY: the Auto's own INIT sweep, run here, then a hold on the robot's zero to look at. */
     private final TurretHomeSweep sweep = new TurretHomeSweep();
     private final TurretHomeSweep.Limits sweepLimits = new TurretHomeSweep.Limits();
-    /** The sweep's mark (the band's middle, both ways), hub counts; NaN before a sweep found it. */
+    /** The first sweep's mark (the band's middle, both ways), hub counts; NaN before a series found one. */
     private double sweptMarkCounts = Double.NaN;
+    /** Each sweep's mark in the series, degrees from the first: their mean, spread and SD. */
+    private final WelfordVariance marks = new WelfordVariance();
+    private double marksMinDeg;
+    private double marksMaxDeg;
+    /** Sweeps run in this series; the series ends at {@link #sweepRepeats}. */
+    private int sweepsDone;
+    /** The series stopped early: why. */
+    private String seriesNote;
     private long counts;
     private long zeroCounts;
     private boolean zeroed;
@@ -265,22 +279,58 @@ public class TurretBench extends OpMode {
         return servoPower(holdPower, TurretSubsystem.servoDirection, TurretSubsystem.servoStopPower);
     }
 
-    /** One loop of the sweep; when it finds the mark, hold on the code's zero there. */
+    /**
+     * One loop of the sweep. Each sweep that finds the mark adds it to the series and starts the next;
+     * after {@link #sweepRepeats} (or a sweep that finds nothing) the turret holds the robot's zero,
+     * on the series' mean.
+     */
     private void stepSweep() {
         if (!sweep.sweeping() || encoder == null) return;
         if (!sweep.step(System.nanoTime(), angleDeg, magnet, lastPass, home.passDirection(), home.markCounts(),
-                TurretSubsystem.fillSweepLimits(sweepLimits))) {
+                sweepLimitsAfterPlay())) {
             return;
         }
         TurretHomeSweep.State state = sweep.state();
         if (state == TurretHomeSweep.State.FOUND || state == TurretHomeSweep.State.ROUGH) {
-            sweptMarkCounts = sweep.markCounts();
+            double mark = sweep.markCounts();
+            if (Double.isNaN(sweptMarkCounts)) sweptMarkCounts = mark;
+            double deg = TurretEncoder.wrap180(encoder.degrees(Math.round(mark), Math.round(sweptMarkCounts)));
+            marks.update(deg);
+            marksMinDeg = Math.min(marksMinDeg, deg);
+            marksMaxDeg = Math.max(marksMaxDeg, deg);
+            sweepsDone++;
+            if (state == TurretHomeSweep.State.ROUGH) seriesNote = "sweep " + sweepsDone + " found it on its fast pass only";
+            if (sweepsDone < Math.max(1, sweepRepeats)) {
+                sweep.start(System.nanoTime(), Double.isNaN(angleDeg) ? 0.0 : angleDeg, sweepLimitsAfterPlay());
+                return;
+            }
             holding = true;
             targetDeg = codeZeroDeg();
         } else if (!sweep.sweeping()) {
-            holding = true;   // not found: stay where it stopped
-            targetDeg = Double.isNaN(angleDeg) ? 0.0 : angleDeg;
+            seriesNote = "sweep " + (sweepsDone + 1) + ": " + state.text;
+            holding = true;
+            targetDeg = !Double.isNaN(sweptMarkCounts) ? codeZeroDeg() : Double.isNaN(angleDeg) ? 0.0 : angleDeg;
         }
+    }
+
+    /** Starts a series of sweeps from where the turret is. */
+    private void startSeries() {
+        sweptMarkCounts = Double.NaN;
+        marks.reset();
+        marksMinDeg = Double.POSITIVE_INFINITY;
+        marksMaxDeg = Double.NEGATIVE_INFINITY;
+        sweepsDone = 0;
+        seriesNote = null;
+        holding = false;
+        rawPower = 0.0;
+        sweep.start(System.nanoTime(), Double.isNaN(angleDeg) ? 0.0 : angleDeg, sweepLimitsAfterPlay());
+    }
+
+    /** The subsystem's sweep settings, with no wait to start: after PLAY the servo is already awake. */
+    private TurretHomeSweep.Limits sweepLimitsAfterPlay() {
+        TurretSubsystem.fillSweepLimits(sweepLimits);
+        sweepLimits.startDelayS = 0.0;
+        return sweepLimits;
     }
 
     /**
@@ -289,7 +339,7 @@ public class TurretBench extends OpMode {
      */
     private double codeZeroDeg() {
         return TurretEncoder.wrap180(encoder.degrees(Math.round(sweptMarkCounts), zeroCounts)
-                + finite(TurretSubsystem.homeSwitchOffsetDeg));
+                + (marks.n() > 0 ? marks.mean() : 0.0) + finite(TurretSubsystem.homeSwitchOffsetDeg));
     }
 
     /** A counter-clockwise power as the servo's: its sign, plus its stop trim (kept inside ±0.2), inside ±1. */
@@ -384,11 +434,7 @@ public class TurretBench extends OpMode {
                 holding = false;
                 rawPower = 0.0;
             } else {
-                sweep.start(System.nanoTime(), Double.isNaN(angleDeg) ? 0.0 : angleDeg,
-                        TurretSubsystem.fillSweepLimits(sweepLimits));
-                sweptMarkCounts = Double.NaN;
-                holding = false;
-                rawPower = 0.0;
+                startSeries();
             }
         } else if (a && !aWasDown && !started && encoderHost != null) {
             zeroCounts = counts;
@@ -525,16 +571,29 @@ public class TurretBench extends OpMode {
         reportCalibration();
     }
 
+    /** The series so far: where each sweep put the mark, from the first. */
+    private void reportSeries() {
+        if (marks.n() == 0) return;
+        telemetry.addLine(String.format(Locale.US,
+                "  marks over %d sweeps, from the first: mean %+.2f° · spread %.2f° (%+.2f to %+.2f) · SD %.2f°",
+                marks.n(), marks.mean(), marksMaxDeg - marksMinDeg, marksMinDeg, marksMaxDeg,
+                marks.n() > 1 ? marks.stdDev() : 0.0));
+        if (seriesNote != null) telemetry.addLine("  " + seriesNote);
+    }
+
     /** The sweep (Cross after PLAY): what it is doing, and where it stopped. */
     private void reportCalibration() {
         if (!started) {
             telemetry.addLine("SWEEP: PLAY, then Cross: it sweeps by itself and stops on the robot's zero");
         } else if (sweep.sweeping()) {
-            telemetry.addLine("SWEEP: " + sweep.state().text + " (Cross again stops it)");
-        } else if (!Double.isNaN(sweptMarkCounts)) {
+            telemetry.addLine(String.format(Locale.US, "SWEEP %d of %d: %s (Cross again stops it)",
+                    sweepsDone + 1, Math.max(1, sweepRepeats), sweep.state().text));
+            reportSeries();
+        } else if (!Double.isNaN(sweptMarkCounts) && holding) {
             telemetry.addLine(String.format(Locale.US,
-                    "SWEEP: %s. Holding the robot's zero: it should point straight (the switch is mounted"
-                            + " straight; aim errors are aimOffsetDeg's)", sweep.state().text));
+                    "SWEEP: %d done. Holding the robot's zero (their mean): it should point straight"
+                            + " (aim errors are aimOffsetDeg's)", sweepsDone));
+            reportSeries();
         } else if (sweep.state() == TurretHomeSweep.State.NOT_FOUND) {
             telemetry.addLine("SWEEP: did not find the magnet: check the switch reads MAGNET on the mark");
         } else {
