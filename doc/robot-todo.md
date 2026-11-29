@@ -28,6 +28,18 @@ says what it decides. Take a line off here when its item below is done.
    gate shut and loses the NECTAR shot.
 4. **`LaunchOneAimed` feeds and counts one ball** (same group). Every NECTAR shot is this card.
 
+## R-Solo's third volley: the gate waits for the aim, and NECTAR OFF faces the HIVE (29 Nov 2026, either robot, HIVE upright, LEFT CELL up)
+
+Branch `claude/aimed-gate-r-solo-nectar-off`. Logs 2026-11-29 17-10-54 and 17-32-25 (19429): `LaunchAllAimed` opened the gate
+0.03 s in with the turret still at home and its aim 77 deg away.
+
+- [ ] **R-Solo, NECTAR OFF (the default), three runs:** the robot stops at `SOLO_LEFT_AIMED` facing the HIVE (about 300 deg).
+      **Good:** `/Turret/TargetDeg` near 0 there, the `LaunchAllAimed opened the gate, the turret on target` line comes
+      after `/Turret/AngleDeg` is within 2 deg of the target, and the camera sees the LEFT CELL through the check.
+      **Stop:** the gate opens while TargetDeg and AngleDeg differ by more than 2 deg.
+- [ ] **R-Solo, NECTAR ON, one run:** as before, the intake to the LOADING ZONE at `NECTAR_LEFT_CATCH`; the gate opens
+      only once the turret has swung its ~77 deg and settled (no FeedJamClear during the swing).
+
 ## Heading lock, the driver's R1 (Saturday 28 Nov 2026, either robot, Basic Drive, a stopwatch)
 
 R1 held: the robot turns to the nearest field cardinal and holds it, and the left stick within 20°
