@@ -40,8 +40,8 @@ import org.firstinspires.ftc.teamcode.util.Throttle;
  *   <tr><td>After PLAY, the shot is behind the firing arc ({@code ArcLight})</td><td>orange</td>
  *       <td>turns the robot before pressing Circle (mentor, 20 Nov 2026)</td></tr>
  *   <tr><td>After PLAY, on a robot with the gate beam ({@code BeamBreakSubsystem.throatBehindGate}), the
- *       lane empty: the beam clear {@code BeamBreakSubsystem.gateClearEmptyS} and nothing counted in the
- *       lane ({@code Robot.laneEmptyByBeam})</td><td>white</td><td>goes to collect, or leaves the launch
+ *       lane empty: the beam clear {@code BeamBreakSubsystem.gateClearEmptyS} and no piece at the entrance
+ *       sensor for {@code entranceToGateS} ({@code Robot.laneEmptyByBeam})</td><td>white</td><td>goes to collect, or leaves the launch
  *       spot: the volley's last ball is out (mentor, 29 Nov 2026)</td></tr>
  *   <tr><td>After PLAY otherwise (some pieces in, or no gate beam)</td><td>off</td><td>keeps intaking, or
  *       shoots if it is time</td></tr>

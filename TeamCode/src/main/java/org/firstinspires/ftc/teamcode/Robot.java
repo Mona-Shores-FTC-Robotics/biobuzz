@@ -213,16 +213,30 @@ public class Robot {
         return FeedWatch.Lane.EMPTY;
     }
 
+    /** When the entrance colour sensor last saw a piece, System.nanoTime; never yet: Long.MIN_VALUE. */
+    private long entranceLastSeenNs = Long.MIN_VALUE;
+
     /**
      * The lane is empty, by the gate beam: the beam behind the gate clear for
-     * {@link BeamBreakSubsystem#gateClearEmptyS} and nothing else counted in the lane ({@link #laneHolds}),
-     * so a ball still rolling to the gate after intake does not read as empty. False on a robot without
-     * the gate beam ({@code BeamBreakSubsystem.throatBehindGate}). The indicator light shows it white.
+     * {@link BeamBreakSubsystem#gateClearEmptyS}, and the entrance colour sensor has seen no piece for
+     * {@link BeamBreakSubsystem#entranceToGateS}, so a ball still rolling to the gate after intake does not
+     * read as empty. The beam decides, not the lane count, which is slow and misses pieces (mentor,
+     * 29 Nov 2026). False on a robot without the gate beam ({@code BeamBreakSubsystem.throatBehindGate}).
+     * The indicator light shows it white. Called once a loop ({@code RobotOpMode}).
      */
     public boolean laneEmptyByBeam() {
+        return laneEmptyByBeam(System.nanoTime());
+    }
+
+    boolean laneEmptyByBeam(long nowNs) {
+        if (colorSensor.lane().present()) entranceLastSeenNs = nowNs;
         double clearS = beams.gateClearS();
+        if (clearS < 0.0) return false;
         double needS = Double.isNaN(BeamBreakSubsystem.gateClearEmptyS) ? 0.5 : BeamBreakSubsystem.gateClearEmptyS;
-        return clearS >= 0.0 && clearS >= needS && laneHolds() == FeedWatch.Lane.EMPTY;
+        double transitS = Double.isNaN(BeamBreakSubsystem.entranceToGateS) ? 1.0 : BeamBreakSubsystem.entranceToGateS;
+        boolean entranceQuiet = entranceLastSeenNs == Long.MIN_VALUE
+                || (nowNs - entranceLastSeenNs) / 1e9 >= transitS;
+        return clearS >= needS && entranceQuiet;
     }
 
     public void batteryVolts(double volts) {

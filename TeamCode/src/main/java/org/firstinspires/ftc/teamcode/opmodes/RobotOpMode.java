@@ -33,7 +33,6 @@ import org.firstinspires.ftc.teamcode.logging.MotionWatch;
 import org.firstinspires.ftc.teamcode.logging.Tunables;
 import org.firstinspires.ftc.teamcode.subsystems.IndicatorSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.BeamBreak;
-import org.firstinspires.ftc.teamcode.subsystems.BeamBreakSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.ColorSensorSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.FeedGateSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.FeederSubsystem;
@@ -284,8 +283,6 @@ public abstract class RobotOpMode extends OpMode {
     private final InitWarnings initWarnings = new InitWarnings();
     /** Whether the match log last said the lane sensor's INIT warning was on. */
     private boolean loggedLaneSensorWarning;
-    /** Whether the match log last said the gate beam and the lane count disagree. */
-    private boolean loggedBeamCountDisagree;
     private String loggedTurretMarkWarning;
     /** When INIT was pressed, System.nanoTime: the camera's first frame has a grace period from it. */
     private long initStartNs;
@@ -1915,22 +1912,6 @@ public abstract class RobotOpMode extends OpMode {
         if (robot.turret.homeSwitchFitted()) {
             log.put("/Turret/HomeMagnet", robot.turret.onMark() ? 1 : 0);
             log.put("/Turret/SwitchCorrectionDeg", robot.turret.lastSwitchCorrectionDeg());
-        }
-        // The gate beam clear while the lane count still holds a piece: a miscount, or a ball stuck
-        // partway down the lane. It holds the white "empty" light back, so say so (mentor, 29 Nov 2026).
-        double gateClearS = robot.beams.gateClearS();
-        if (gateClearS >= 0.0) {
-            int laneCount = robot.colorSensor.lane().count();
-            boolean disagree = gateClearS >= BeamBreakSubsystem.countDisagreeS && laneCount > 0
-                    && !robot.colorSensor.lane().present();
-            log.put("/Lane/BeamCountDisagree", disagree ? 1 : 0);
-            if (disagree != loggedBeamCountDisagree) {
-                log.event(disagree
-                        ? String.format(Locale.US, "Lane: gate beam clear %.1f s but the count holds %d"
-                                + " (a miscount, or a ball stuck partway down the lane): no white light", gateClearS, laneCount)
-                        : "Lane: gate beam and count agree again");
-                loggedBeamCountDisagree = disagree;
-            }
         }
         String turretSwitch = robot.turret.takeSwitchEvent();
         if (turretSwitch != null) {

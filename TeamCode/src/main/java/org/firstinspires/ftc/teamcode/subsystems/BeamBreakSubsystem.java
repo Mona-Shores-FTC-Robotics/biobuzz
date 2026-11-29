@@ -83,12 +83,13 @@ public class BeamBreakSubsystem implements Subsystem {
     public static double gateClearEmptyS = 0.5;
 
     /**
-     * The gate beam clear this long while the lane count still holds a piece is logged as a
-     * disagreement, seconds ({@code RobotOpMode}): a miscount, or a ball stuck partway down the lane.
-     * Either way the white "empty" light is held back, so the log says why (mentor, 29 Nov 2026). Long
-     * enough for an intaken ball to roll from the entrance sensor to the gate. A starting point.
+     * The white "empty" light ({@code Robot.laneEmptyByBeam}) also waits this long after the entrance
+     * colour sensor last saw a piece, seconds: how long an intaken ball takes to roll from that sensor to
+     * the gate beam, while the beam is still clear. The sensor's live reading, not the lane count, which
+     * is slow and misses pieces (mentor, 29 Nov 2026). <b>Not measured</b>: today's slow-motion 4-ball
+     * check gives it.
      */
-    public static double countDisagreeS = 2.0;
+    public static double entranceToGateS = 1.0;
 
     /**
      * The receiver reads LOW when its beam is broken: true for the Adafruit 2167/2168 (open
