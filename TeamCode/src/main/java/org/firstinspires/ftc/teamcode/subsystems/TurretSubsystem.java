@@ -26,9 +26,6 @@ import java.util.function.LongSupplier;
  * <h2>What the OpMode asks for</h2>
  *
  * <ul>
- *   <li>{@link #zeroHere()}: the turret is physically at home (its mark lined up, pointing along
- *       the robot's nose). The count is relative, so the turret sits on its mark before PLAY, and
- *       nothing here can tell if it did not: {@link #zeroed()} only says whether a zero was taken.</li>
  *   <li>{@link #aim(double, double)}: hold a chassis-frame angle, degrees counter-clockwise from
  *       the nose, that is moving at the given rate. The rate is how the turret cancels the robot's
  *       turning: a target fixed on the field moves across the chassis at minus the robot's turn
@@ -54,7 +51,7 @@ import java.util.function.LongSupplier;
  * turret is on its mark. Each pass of the turret across it puts the zero on the mark
  * ({@link TurretHomeSwitch}, {@link TurretZeroPolicy#atSwitchPass}), in INIT too, so a turret turned
  * by hand across its mark is zeroed, and a zero that drifted is put right the next time the turret
- * swings through straight ahead. Reading it moves nothing. A zero set by hand wins. An
+ * swings through straight ahead. Reading it moves nothing. An
  * Autonomous's INIT, and only that, also turns the turret up to a full turn to find the switch, then
  * past it and back across it slowly both ways, and zeroes on the average of the two slow passes
  * ({@link #homeSweep}, {@link TurretHomeSweep}, off on both robots until its bench check passes);
@@ -297,7 +294,6 @@ public class TurretSubsystem implements Subsystem {
     /** Where the zero came from, for the Robot page and the log. */
     public enum ZeroSource {
         NONE("not zeroed yet"),
-        HAND("zeroed by hand"),
         PLAY("zeroed at PLAY, assumed at home"),
         INIT("zeroed at the Auto's INIT, assumed at home"),
         AUTO("zero carried from the Auto"),
@@ -409,14 +405,6 @@ public class TurretSubsystem implements Subsystem {
 
     // ------------------------------------------------------------ requests
 
-    /** The turret is at home right now: angles are measured from here on. A person's request, and it wins. */
-    public void zeroHere() {
-        zeroCounts = counts;
-        zeroed = true;
-        zeroSource = ZeroSource.HAND;
-        markAverage.reset();
-    }
-
     /**
      * An Autonomous's INIT (R103.B, through {@code Robot.holdForAutoInit()} only): the turret is
      * assumed on its home mark, so it zeroes here ({@link TurretZeroPolicy#atInit}) and holds 0,
@@ -474,7 +462,7 @@ public class TurretSubsystem implements Subsystem {
 
     /**
      * The drive team discarded the handoff ("start fresh"): drop a zero carried from the last
-     * OpMode, so the turret zeroes at PLAY as on any fresh start. A zero set by hand stays.
+     * OpMode, so the turret zeroes at PLAY as on any fresh start.
      */
     public void forgetCarriedZero() {
         if (zeroSource == ZeroSource.AUTO) {
@@ -586,7 +574,7 @@ public class TurretSubsystem implements Subsystem {
         return askedDeg;
     }
 
-    /** Whether a zero has been taken (by hand, at an Auto's INIT, at PLAY or from the Auto) since this OpMode started. */
+    /** Whether a zero has been taken (at an Auto's INIT, at PLAY, from the Auto or by the switch) since this OpMode started. */
     public boolean zeroed() {
         return zeroed;
     }
@@ -684,7 +672,6 @@ public class TurretSubsystem implements Subsystem {
             switch (source) {
                 case AUTO: return "straight-ahead from the Auto \u2713";
                 case SWITCH: return "straight-ahead set by the magnet sensor \u2713";
-                case HAND: return "straight-ahead set by hand \u2713";
                 default: return "zeroed (" + source.text + ")";
             }
         }
@@ -869,7 +856,7 @@ public class TurretSubsystem implements Subsystem {
             note(pass + String.format(Locale.US, ", the mark %+.2f° from where it stood", disagree));
             return result;
         }
-        switch (TurretZeroPolicy.atSwitchPass(zeroSource == ZeroSource.HAND, zeroed, disagree,
+        switch (TurretZeroPolicy.atSwitchPass(zeroed, disagree,
                 homeSwitchMaxCorrectionDeg)) {
             case ZERO_AT_SWITCH:
                 if (zeroed) {
@@ -905,21 +892,14 @@ public class TurretSubsystem implements Subsystem {
                         homeSwitchMaxCorrectionDeg));
                 break;
             default:
-                note(pass + String.format(Locale.US, ": %+.1f° from the zero set by hand, which is kept",
-                        disagree));
                 break;
         }
         return result;
     }
 
-    /** One step of an Autonomous's INIT sweep: it ends on the switch's zero, a zero set by hand, or its range. */
+    /** One step of an Autonomous's INIT sweep: it ends on the switch's zero, or its range. */
     private void sweepStep(TurretHomeSwitch.Result pass) {
         if (!sweep.sweeping()) return;
-        if (zeroSource == ZeroSource.HAND) {
-            sweep.stop();
-            note("turret: sweep stopped, zeroed by hand");
-            return;
-        }
         double angle = encoder == null ? Double.NaN : encoder.degrees(counts, zeroCounts) - aimOffset();
         if (!sweep.step(clock.getAsLong(), angle, magnet, pass, home.passDirection(), home.markCounts(),
                 sweepLimits())) {

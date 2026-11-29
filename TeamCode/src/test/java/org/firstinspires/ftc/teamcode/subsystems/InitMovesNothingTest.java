@@ -206,10 +206,6 @@ public class InitMovesNothingTest {
                 assertEquals(TurretSubsystem.ZeroSource.INIT, turret.zeroSource());
                 assertEquals(zero, turret.zeroCounts());
 
-                // A person's zero still wins.
-                turret.zeroHere();
-                assertEquals(TurretSubsystem.ZeroSource.HAND, turret.zeroSource());
-
                 // The next OpMode's INIT (a TeleOp's) holds nothing: initialize() clears the hold.
                 devices.clear();
                 runInit(turret, devices);

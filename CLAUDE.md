@@ -124,10 +124,10 @@ the latest loop's state every loop, so a crashed Auto or a restarted TeleOp resu
 is. Triangle (Y) held 1 s in INIT discards a handoff ("start fresh"): pose, alliance and turret zero
 go, as if nothing ran before. The turret zeroes itself: an Autonomous zeroes it at INIT (assumed on its mark; INIT again zeroes
 again, PLAY keeps it, and the TeleOp after it takes it), a TeleOp takes a carried zero, and otherwise the
-turret is assumed at home and zeroes at PLAY; the zero button on a gamepad always wins (`TurretZeroPolicy`). A turret
+turret is assumed at home and zeroes at PLAY (`TurretZeroPolicy`); there is no zero button. A turret
 with a home switch (`TurretSubsystem.homeSwitch`, a magnetic switch; an optional device, `DeviceNames.TURRET_HOME_SWITCH`,
 declared in a robot's XML and turned on by its `RobotDifferences` line, as the beam breaks are) re-zeroes on every full pass of its magnet
-across the switch, INIT included (reading it moves nothing), unless the zero was set by hand: to a sliding average of the
+across the switch, INIT included (reading it moves nothing): to a sliding average of the
 last passes each way (`TurretMarkAverage`), which an Auto's sweep seeds, so one pass refines a measured zero and never
 replaces it, while a pass `homeSwitchSlipDeg` or more off is a slip and starts over from it; and INIT warns when the
 switch sees the turret off the mark it is counted from. Only an Autonomous's INIT sweeps the turret to find the magnet

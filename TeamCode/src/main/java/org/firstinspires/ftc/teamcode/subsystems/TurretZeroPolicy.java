@@ -8,7 +8,6 @@ package org.firstinspires.ftc.teamcode.subsystems;
  * Zero means "the count when the turret was at its home mark". The rules:
  *
  * <ul>
- *   <li><b>A person pressing the zero button always wins</b>, at any time.</li>
  *   <li><b>An Autonomous starts a match</b>, so the turret is assumed at home and zeroes where it
  *       stands at INIT (mentor, 19 Nov 2026), then holds its home angle until PLAY, so the drive
  *       team sees at INIT whether it sat on its mark. INIT again zeroes again; PLAY keeps it, and the
@@ -20,13 +19,14 @@ package org.firstinspires.ftc.teamcode.subsystems;
  *   <li><b>A robot with a home switch</b> ({@code TurretSubsystem.homeSwitch}, 19429) re-zeroes on
  *       every pass of the turret across it, at any time, in INIT too (a person turning the turret
  *       by hand across its mark zeroes it): the switch knows where the mark is, and every rule above
- *       only assumes it. A zero set by hand still wins, and a pass that disagrees with the zero by
- *       more than {@code TurretSubsystem.homeSwitchMaxCorrectionDeg} is logged, not taken.</li>
+ *       only assumes it. A pass that disagrees with the zero by more than
+ *       {@code TurretSubsystem.homeSwitchMaxCorrectionDeg} is logged, not taken. There is no zero
+ *       button (mentor, 29 Nov 2026: nobody could say when to press it).</li>
  * </ul>
  *
  * <p>Without a home switch, the one case this gets wrong is a person re-homing the turret by hand
- * between an Auto and the TeleOp after it without pressing the zero button; the Robot page says where
- * the zero came from, and the button fixes it. With one, the turret's next pass across the switch
+ * between an Auto and the TeleOp after it; the TeleOp's INIT says where the zero came from, and
+ * "start fresh" (Triangle held in INIT) drops it. With one, the turret's next pass across the switch
  * fixes it.
  */
 public final class TurretZeroPolicy {
@@ -53,7 +53,7 @@ public final class TurretZeroPolicy {
         return handoffCarriesZero ? Action.RESTORE_FROM_AUTO : Action.NOTHING;
     }
 
-    /** At PLAY: zero here unless something (a person, or the handoff) already did. */
+    /** At PLAY: zero here unless something (the Auto, the handoff or the switch) already did. */
     public static Action atPlay(boolean alreadyZeroed) {
         return alreadyZeroed ? Action.NOTHING : Action.ZERO_HERE;
     }
@@ -62,13 +62,11 @@ public final class TurretZeroPolicy {
      * A pass across the home switch ({@link TurretHomeSwitch}) put the mark {@code disagreeDeg} from
      * where the zero says it is (wrapped, so a turret wound a turn round still disagrees by little).
      *
-     * @param zeroedByHand     a person pressed the zero button this OpMode: theirs wins
      * @param zeroed           any zero has been taken; with none, the switch's is the first
      * @param maxCorrectionDeg a bigger disagreement is not taken; NaN takes any
      */
-    public static Action atSwitchPass(boolean zeroedByHand, boolean zeroed, double disagreeDeg,
-                                      double maxCorrectionDeg) {
-        if (zeroedByHand || Double.isNaN(disagreeDeg)) return Action.NOTHING;
+    public static Action atSwitchPass(boolean zeroed, double disagreeDeg, double maxCorrectionDeg) {
+        if (Double.isNaN(disagreeDeg)) return Action.NOTHING;
         if (!zeroed) return Action.ZERO_AT_SWITCH;
         if (!Double.isNaN(maxCorrectionDeg) && Math.abs(disagreeDeg) > maxCorrectionDeg) {
             return Action.SWITCH_DISAGREES;

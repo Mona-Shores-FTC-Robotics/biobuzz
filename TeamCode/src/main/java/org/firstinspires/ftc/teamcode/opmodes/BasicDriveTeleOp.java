@@ -93,8 +93,8 @@ import java.util.Map;
  * pose off, a gyro reset and Circle. The
  * operator's trim nudges either one and stays until reset. It zeroes itself, assuming it starts a
  * match at its home mark, or taking the Auto's zero when an Auto just ran
- * ({@link org.firstinspires.ftc.teamcode.subsystems.TurretZeroPolicy}); the zero button always
- * wins.
+ * ({@link org.firstinspires.ftc.teamcode.subsystems.TurretZeroPolicy}), and its home switch corrects it
+ * on every pass across its mark. There is no zero button.
  *
  * <h2>Heading lock</h2>
  *
@@ -211,7 +211,6 @@ public class BasicDriveTeleOp extends RobotOpMode {
     private final LongPress cameraReset = new LongPress(RESET_HOLD_MS);
     private final LongPress leftCornerReset = new LongPress(RESET_HOLD_MS);
     private final LongPress rightCornerReset = new LongPress(RESET_HOLD_MS);
-    private final LongPress turretZero = new LongPress(RESET_HOLD_MS);
     /** The operator's turret mode, a hold so a brushed Triangle never changes what Circle does. */
     private final LongPress turretModeHold = new LongPress(RESET_HOLD_MS);
     /** The driver's R1: hold the nearest cardinal, snap the left stick to an axis. */
@@ -438,7 +437,6 @@ public class BasicDriveTeleOp extends RobotOpMode {
             trim(0);
             resetLauncherTrim();
         });
-        controls.note(Action.TURRET_ZERO);
         controls.note(Action.TURRET_LOCK);
 
         operator.note("Launcher and Square", "spin up early when a shot is coming; while the driver "
@@ -688,7 +686,7 @@ public class BasicDriveTeleOp extends RobotOpMode {
      */
     static String aimTrimHint(double trimDeg) {
         if (Double.isNaN(trimDeg) || Math.abs(trimDeg) <= AIM_TRIM_LOUD_DEG) return null;
-        return Display.statusLine(Display.Level.FAULT, "turret zero off? hold D-pad up at home to re-zero");
+        return Display.statusLine(Display.Level.FAULT, "turret zero off? swing it across its mark to re-zero");
     }
 
     /** The Match page's loop time: the last loop, whole milliseconds, huge (mentor, 14 Nov 2026). */
@@ -794,14 +792,6 @@ public class BasicDriveTeleOp extends RobotOpMode {
         if (!init && rightCornerReset.update(controls.held(Action.RESET_RIGHT_CORNER), now)) {
             resetToSpot(ResetPositions.Corner.RIGHT);
             buzz(gamepad1, "gamepad1", "right corner reset");
-        }
-        if (turretZero.update(controls.held(Action.TURRET_ZERO), now)) {
-            robot.turret.zeroHere();
-            // A trim that corrected the old zero would now aim that far off: the new zero starts clean.
-            boolean hadTrim = aimer.trimDeg() != 0.0;
-            aimer.resetTrim();
-            log.event("turret zeroed here by the operator" + (hadTrim ? ", aim trim back to 0" : ""));
-            buzz(gamepad2, "gamepad2", "turret zero");
         }
         // The turret mode is set at PLAY (onStart), so the hold does nothing before it.
         if (!init && turretModeHold.update(controls.held(Action.TURRET_LOCK), now)) {
@@ -1042,7 +1032,7 @@ public class BasicDriveTeleOp extends RobotOpMode {
         }
         String alert = matchAlert();
         if (alert != null) display.line(matchAlertLine(alert));
-        if (headingReset.pending() || cameraReset.pending() || leftCornerReset.pending() || rightCornerReset.pending() || turretZero.pending()) {
+        if (headingReset.pending() || cameraReset.pending() || leftCornerReset.pending() || rightCornerReset.pending()) {
             display.line(KEEP_HOLDING);
         }
         recordShot();

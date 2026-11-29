@@ -78,7 +78,7 @@ public final class ControlScheme {
 
     /** The operator's turret controls: left out while the turret is locked forward. */
     public static final Set<Action> TURRET_ACTIONS = Collections.unmodifiableSet(EnumSet.of(
-            Action.TURRET_LOCK, Action.TRIM_LEFT, Action.TRIM_RIGHT, Action.TRIM_RESET, Action.TURRET_ZERO));
+            Action.TURRET_LOCK, Action.TRIM_LEFT, Action.TRIM_RIGHT, Action.TRIM_RESET));
 
     /**
      * {@link #layout(Input)} without the turret's controls when {@code turretLocked}: what the
@@ -153,7 +153,6 @@ public final class ControlScheme {
         map.put(Action.TRIM_LEFT, Input.DPAD_LEFT);
         map.put(Action.TRIM_RIGHT, Input.DPAD_RIGHT);
         map.put(Action.TRIM_RESET, Input.DPAD_DOWN);
-        map.put(Action.TURRET_ZERO, Input.DPAD_UP);
         if (flowerPick != null && flowerPick != DEFAULT_FLOWER_PICK && flowerPick.isFaceOrDpad()) {
             for (Map.Entry<Action, Input> entry : map.entrySet()) {
                 if (entry.getKey().pad == Action.Pad.DRIVER && entry.getValue() == flowerPick) {
