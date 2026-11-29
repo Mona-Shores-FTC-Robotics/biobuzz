@@ -179,6 +179,15 @@ public class ColorSensorSubsystem implements Subsystem {
     public static boolean rejectAllNectar = false;
 
     /**
+     * Whether an OpMode keeps our own NECTAR when nothing has decided it this run: a TeleOp with no Auto before
+     * it, a bench, or an Auto with no NECTAR row. Off (mentor, 29 Nov 2026: until the NECTAR transfer works on the
+     * robot): the reject spits out both NECTAR colours and the robot keeps only POLLEN. An Auto with the NECTAR row
+     * decides it there ({@code AutoOption.NECTAR}: ON keeps ours, OFF rejects both) and hands it to the TeleOp
+     * after it ({@code Handoff}). A robot that can shoot NECTAR flips this in {@code RobotDifferences}.
+     */
+    public static boolean keepOwnNectarByDefault = false;
+
+    /**
      * How long one reject burst runs, seconds. <b>Not yet measured:</b> 0.5 is a guess at long
      * enough for the roller at {@code IntakeSubsystem.outPower} to throw one piece clear of the
      * robot. Too short and the roller takes it straight back in (another burst follows); too long
@@ -296,6 +305,8 @@ public class ColorSensorSubsystem implements Subsystem {
     private LaneTracker.Piece lastPiece = LaneTracker.Piece.UNKNOWN;
     /** Whether the latest reading could be of a real piece ({@link #maxPlausibleChannel}). */
     private boolean plausible = true;
+    /** This run's NECTAR choice ({@link #keepOwnNectar}): false rejects both colours, as {@link #rejectAllNectar}. */
+    private boolean keepOwnNectar = keepOwnNectarByDefault;
     /** Readings dropped as implausible since init. */
     private long implausible;
 
@@ -389,7 +400,7 @@ public class ColorSensorSubsystem implements Subsystem {
         // Seen above leaveBelow, not presentAbove: a NECTAR at the edge of the spot still counts.
         double seenAbove = Double.isNaN(leaveBelow) ? presentAbove : Math.min(leaveBelow, presentAbove);
         NectarReject.Sighting sighting = usable
-                ? NectarReject.judge(hueDeg, saturation, alpha, alliance, rejectAllNectar, seenAbove,
+                ? NectarReject.judge(hueDeg, saturation, alpha, alliance, rejectAllNectar || !keepOwnNectar, seenAbove,
                         rejectFaintAbove, rejectFaintMinSaturation, rejectDoubtDeg, pollenHueMin, pollenHueMax,
                         redNectarHueMin, redNectarHueMax, blueNectarHueMin, blueNectarHueMax)
                 : NectarReject.Sighting.NOTHING;
@@ -647,6 +658,20 @@ public class ColorSensorSubsystem implements Subsystem {
         return atInit;
     }
 
+    /**
+     * This run's NECTAR choice: {@code true} keeps our own NECTAR (only the other alliance's is rejected), {@code false}
+     * spits out both colours so the robot keeps only POLLEN. Set by {@code RobotOpMode} from the Auto's NECTAR row or
+     * the handoff; {@link #keepOwnNectarByDefault} until then. {@link #rejectAllNectar} still rejects both either way.
+     */
+    public void keepOwnNectar(boolean keep) {
+        keepOwnNectar = keep;
+    }
+
+    /** Whether this run keeps our own NECTAR ({@link #keepOwnNectar}, and {@link #rejectAllNectar} off). */
+    public boolean keepsOwnNectar() {
+        return keepOwnNectar && !rejectAllNectar;
+    }
+
     @Override
     public void describe(Display display) {
         display.status("Color sensor", allZero() ? Display.Level.WARN : Display.Level.OK,
@@ -660,6 +685,8 @@ public class ColorSensorSubsystem implements Subsystem {
                         + String.format(Locale.US, " · read %.0f ms ago, every %d ms (%s)", readAgeMs(),
                         watching ? readEveryMs : readIdleEveryMs,
                         watching ? "a piece can move" : "nothing moving"));
+        display.status("NECTAR", Display.Level.OK, keepsOwnNectar()
+                ? "ours kept, the other alliance's spat out" : "POLLEN only: both NECTAR colours spat out");
         if (reject.rejecting() || reject.holdingOff()) {
             display.status("Reject", Display.Level.WARN, reject.rejecting()
                     ? "spitting out a wrong NECTAR" : "letting the rejected NECTAR roll clear");

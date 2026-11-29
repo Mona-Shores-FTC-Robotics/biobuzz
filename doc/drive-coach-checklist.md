@@ -42,7 +42,9 @@ Controls page and the printed cheat sheet are the only place for those.
       partner where it parks and when; one in that lane, or still there after 20 s, means stay safe.
 - [ ] **NECTAR: OFF or ON?** R-Solo, L-NoCross, R-LeftUnderHive, L-RightUnderHive and both Clockwise halves have
       a `NECTAR` row on the INIT menu, `OFF` by default (mentor, 29 Nov 2026): the Auto runs POLLEN only, with no
-      light for the human player and no wait for a roll. Turn it `ON` (D-pad down to the row, right once) only once
+      light for the human player and no wait for a roll, and the intake spits out **both** NECTAR colours for the
+      whole match (the TeleOp after the Auto takes the same choice; holding Triangle to start fresh, or a TeleOp with
+      no Auto before it, goes back to POLLEN only). Turn it `ON` (D-pad down to the row, right once) only once
       the NECTAR transfer has worked on this robot, and tell the human player to roll. On a pair, set each half for
       its own robot.
 - [ ] **R-Solo, L-NoCross, R-NoCross: Endgame, TIPS FIRST or PARK FIRST?** The paired three-TIP Autos

@@ -16,6 +16,8 @@ import org.firstinspires.ftc.teamcode.localization.StartPosition;
 import org.firstinspires.ftc.teamcode.localization.StartPositions;
 import org.firstinspires.ftc.teamcode.opmodes.LanePanels;
 import org.firstinspires.ftc.teamcode.opmodes.RobotOpMode;
+import org.firstinspires.ftc.teamcode.controls.Handoff;
+import org.firstinspires.ftc.teamcode.subsystems.ColorSensorSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.FeedGateSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.IntakeSubsystem;
 import org.firstinspires.ftc.teamcode.util.Alliance;
@@ -313,6 +315,16 @@ public abstract class BuiltAuto extends RobotOpMode {
     protected void onStart() {
         robot.drive.setStartCandidates();
         options.lock();
+        // The NECTAR row decides the intake too: ON keeps our own NECTAR, OFF spits out both colours (POLLEN only),
+        // in this Auto and the TeleOp after it. An Auto without the row keeps the robot's default.
+        if (AutoOption.usesNectar(commands)) {
+            boolean keep = options.choice(AutoOption.NECTAR) == AutoOption.NECTAR_ON_INDEX;
+            robot.colorSensor.keepOwnNectar(keep);
+            Handoff.recordNectar(keep);
+            log.event(keep ? "NECTAR ON: our own NECTAR is kept" : "NECTAR OFF: POLLEN only, both NECTAR colours rejected");
+        } else {
+            robot.colorSensor.keepOwnNectar(ColorSensorSubsystem.keepOwnNectarByDefault);
+        }
         if (!options.isEmpty()) {
             // An event too: PLAY writes every tunable as metadata in this same loop, and the
             // options were dropped from every Belding log, so nobody could tell what was set.
