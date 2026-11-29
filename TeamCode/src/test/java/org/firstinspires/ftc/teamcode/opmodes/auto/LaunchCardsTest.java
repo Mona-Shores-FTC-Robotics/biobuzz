@@ -38,6 +38,8 @@ public class LaunchCardsTest {
     private int shots;
     /** What the approach check ({@code PathEndSettle.readyOnApproach}) says. */
     private boolean readyOnApproach;
+    /** The lane's jam clear is backing a piece out ({@code Launcher.laneJamClearing}). */
+    private boolean jamClearing;
     private final List<String> notes = new ArrayList<>();
     private LaunchCards cards;
 
@@ -49,6 +51,8 @@ public class LaunchCardsTest {
         atSpeed = false;
         settled = true;
         readyOnApproach = false;
+        jamClearing = false;
+        LaunchCards.jamClearGraceS = 1.0;
         shots = -1;
         toSpeedS = Double.NaN;
         LaunchCards.gateLeadS = 0.0;
@@ -68,6 +72,7 @@ public class LaunchCardsTest {
                         if (atSpeed) return 0.0;
                         return Double.isNaN(toSpeedS) ? Double.POSITIVE_INFINITY : toSpeedS;
                     }
+                    @Override public boolean laneJamClearing() { return jamClearing; }
                 },
                 new LaunchCards.Feeder() {
                     @Override public void feed() { log.add(String.format(java.util.Locale.US, "feed@%.2f", now)); }
@@ -336,6 +341,41 @@ public class LaunchCardsTest {
         assertFalse(notes.toString(), notes.get(notes.size() - 1).contains("last counted shot"));
         assertTrue("a timer end says so, for the feeder sensor's case: " + notes,
                 notes.get(notes.size() - 1).contains("ended at its 3.5 s timer"));
+    }
+
+    /** 29 Nov 2026: the lane's jam clear does not eat the volley's set time, up to the grace. */
+    @Test
+    public void aJamClearGivesTheVolleyItsTimeBack() {
+        atSpeed = true;
+        LaunchCards.launchAllFeedS = 2.4;
+        LaunchCards.firstLaunchAllFeedS = 2.4;
+        shots = 0;
+        Command launch = cards.launchAll();
+        launch.schedule();
+        Scheduler.execute();
+        double fed = timeOf(first("feed"));
+        step(1.0);
+        jamClearing = true;                      // backing out for 0.5 s
+        step(0.5);
+        jamClearing = false;
+        finish(launch, 3.0);
+        assertEquals("the set time plus the clear's 0.5 s", 2.9, timeOf(first("idle")) - fed, 2 * LOOP_S + EPS);
+        assertTrue(notes.toString(), notes.get(notes.size() - 1).contains("(+0.5 s for a jam clear)"));
+    }
+
+    @Test
+    public void aLongJamClearIsCappedAtTheGrace() {
+        atSpeed = true;
+        LaunchCards.launchAllFeedS = 2.4;
+        LaunchCards.firstLaunchAllFeedS = 2.4;
+        shots = 0;
+        Command launch = cards.launchAll();
+        launch.schedule();
+        Scheduler.execute();
+        double fed = timeOf(first("feed"));
+        jamClearing = true;                      // clearing the whole time
+        finish(launch, 5.0);
+        assertEquals("at most the grace's 1.0 s more", 3.4, timeOf(first("idle")) - fed, 2 * LOOP_S + EPS);
     }
 
     /** 22 Nov 2026: the first volley (the preloads, wheels from rest) feeds longer than the ones after it. */
