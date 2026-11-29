@@ -39,7 +39,12 @@ import org.firstinspires.ftc.teamcode.util.Throttle;
  *       <td>stops intaking</td></tr>
  *   <tr><td>After PLAY, the shot is behind the firing arc ({@code ArcLight})</td><td>orange</td>
  *       <td>turns the robot before pressing Circle (mentor, 20 Nov 2026)</td></tr>
- *   <tr><td>After PLAY otherwise</td><td>off</td><td>nothing, until the team decides otherwise</td></tr>
+ *   <tr><td>After PLAY, on a robot with the gate beam ({@code BeamBreakSubsystem.throatBehindGate}), the
+ *       lane empty: the beam clear {@code BeamBreakSubsystem.gateClearEmptyS} and nothing counted in the
+ *       lane ({@code Robot.laneEmptyByBeam})</td><td>white</td><td>goes to collect, or leaves the launch
+ *       spot: the volley's last ball is out (mentor, 29 Nov 2026)</td></tr>
+ *   <tr><td>After PLAY otherwise (some pieces in, or no gate beam)</td><td>off</td><td>keeps intaking, or
+ *       shoots if it is time</td></tr>
  * </table>
  *
  * <p>{@code RobotOpMode} decides what to show each loop ({@link #choose}) and hands it over with
@@ -74,7 +79,9 @@ public class IndicatorSubsystem implements Subsystem {
         /** An Auto waits for the human player's NECTAR ({@code CatchNectar}): red, flashing, faster near the end. */
         NECTAR_CUE_RED,
         /** The same on blue. */
-        NECTAR_CUE_BLUE
+        NECTAR_CUE_BLUE,
+        /** The lane is empty, by the gate beam ({@code Robot.laneEmptyByBeam}): white, steady. */
+        EMPTY
     }
 
     /**
@@ -203,6 +210,19 @@ public class IndicatorSubsystem implements Subsystem {
         return choose(init, warnings, full, alliance, outsideArc, firingThere, arcTurnPulse);
     }
 
+    /**
+     * The same, with the lane empty by the gate beam after PLAY: the lowest signal, shown only where
+     * the light would otherwise be off (mentor, 29 Nov 2026: white for empty, off for some, green for full).
+     *
+     * @param empty the lane is empty ({@code Robot.laneEmptyByBeam}); false on a robot without the gate beam
+     */
+    public static Signal choose(boolean init, boolean warnings, boolean full, Alliance alliance,
+                                boolean outsideArc, boolean firingThere, boolean arcTurnPulse,
+                                boolean nectarCue, boolean empty) {
+        Signal signal = choose(init, warnings, full, alliance, outsideArc, firingThere, arcTurnPulse, nectarCue);
+        return !init && empty && signal == Signal.OFF ? Signal.EMPTY : signal;
+    }
+
     /** What the light shows from the next {@link #update()}. */
     public void show(Signal signal) {
         this.signal = signal == null ? Signal.OFF : signal;
@@ -231,6 +251,7 @@ public class IndicatorSubsystem implements Subsystem {
             }
             case CHECK_DRIVER_STATION: return flashOn(nowMs) ? WHITE : OFF;
             case FULL: return GREEN;
+            case EMPTY: return WHITE;
             case OUTSIDE_ARC: return ORANGE;
             case ARC_TURN: return ORANGE;
             case FIRING_OUTSIDE_ARC: return flashOn(nowMs) ? ORANGE : OFF;
