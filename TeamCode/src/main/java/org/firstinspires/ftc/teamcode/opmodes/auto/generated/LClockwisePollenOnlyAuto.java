@@ -21,7 +21,7 @@ public final class LClockwisePollenOnlyAuto {
     public static final String SOURCE = "l-clockwise-pollen-only.pp";
 
     /** When the .pp was saved, Michigan time (empty if unknown); the OpMode's name on the Driver Station ends with it. */
-    public static final String SAVED = "11-28|9:37PM";
+    public static final String SAVED = "11-28|10:29PM";
 
     /** Registered robot commands this Auto uses; checked when the OpMode initialises. */
     public static final String[] COMMANDS = {"GardenGather", "LaunchAll", "LaunchAllAimed", "PickFlower", "SpinUp"};
@@ -55,8 +55,8 @@ public final class LClockwisePollenOnlyAuto {
         Pose gardenStaging = p.of(11.5, 22.1, 270);
         Pose wallFlowerStaging = p.of(23.1, 47.2, 180);
         Pose laneEnd = p.of(60.5, 34, 270);
-        Pose rightAutoOffset = p.of(32.1, 16.4, 61);
         Pose leftAimedPark = p.of(13, 119, 345);
+        Pose nectarRightCatch = p.of(32.1, 17, 109);
 
         // Other poses the paths need (control points, unnamed endpoints).
         Pose catchParkToLeftAimedParkControl1 = p.of(55, 119, 0);
@@ -77,17 +77,19 @@ public final class LClockwisePollenOnlyAuto {
         Pose gardenParkToLeftAimedParkSegment1End = p.of(13, 119, 90);
         Pose gardenParkToLeftAimedParkSegment2Heading = p.of(13, 119, 90);
         Pose gardenParkToLeftAimedParkSegment3Start = p.of(13, 119, 90);
-        Pose gardenToRightAutoOffsetControl1 = p.of(22, 18, 0);
+        Pose gardenToNectarRightCatch = p.of(32.1, 16.4, 85);
+        Pose gardenToNectarRightCatchControl1 = p.of(22, 18, 0);
         Pose outsideLaneToLeftAimedParkControl1 = p.of(27, 34, 0);
         Pose outsideLaneToLeftAimedParkControl2 = p.of(33.5, 66, 0);
         Pose outsideLaneToLeftAimedParkControl3 = p.of(33.5, 94, 0);
         Pose outsideLaneToLeftAimedParkControl4 = p.of(33.5, 108, 0);
         Pose outsideLaneToLeftAimedParkControl5 = p.of(40, 124, 0);
         Pose outsideLaneToLeftAimedParkControl6 = p.of(34, 119, 0);
-        Pose outsideLaneToLeftAimedParkSegment1Start = p.of(13, 119, 61);
+        Pose outsideLaneToLeftAimedParkSegment1Start = p.of(13, 119, 109);
         Pose outsideLaneToLeftAimedParkSegment1End = p.of(13, 119, 90);
         Pose outsideLaneToLeftAimedParkSegment2Heading = p.of(13, 119, 90);
         Pose outsideLaneToLeftAimedParkSegment3Start = p.of(13, 119, 90);
+        Pose nectarRightCatchTurnToAimAtRightStart = p.of(32.1, 16.4, 85);
         Pose underTheHiveToLaneEndControl1 = p.of(58.7683, 101.5686, 0);
         Pose underTheHiveToLaneEndControl2 = p.of(65.2005, 71.9052, 0);
         Pose laneSEndParkToLeftAimedParkControl1 = p.of(38, 24, 0);
@@ -115,12 +117,14 @@ public final class LClockwisePollenOnlyAuto {
         Pose flowerParkToLeftAimedParkSegment1End = p.of(13, 119, 90);
         Pose flowerParkToLeftAimedParkSegment2Heading = p.of(13, 119, 90);
         Pose flowerParkToLeftAimedParkSegment3Start = p.of(13, 119, 90);
-        Pose flowerToRightAutoOffsetControl1 = p.of(28, 38, 0);
-        Pose flowerToRightAutoOffsetControl2 = p.of(30, 24, 0);
-        Pose flowerToRightAutoOffsetSegment1Start = p.of(32.1, 16.4, 180);
-        Pose flowerToRightAutoOffsetSegment1End = p.of(32.1, 16.4, 270);
-        Pose flowerToRightAutoOffsetSegment2Heading = p.of(32.1, 16.4, 270);
-        Pose flowerToRightAutoOffsetSegment3Start = p.of(32.1, 16.4, 270);
+        Pose flowerToNectarRightCatch = p.of(32.1, 16.4, 445);
+        Pose flowerToNectarRightCatchControl1 = p.of(28, 38, 0);
+        Pose flowerToNectarRightCatchControl2 = p.of(30, 24, 0);
+        Pose flowerToNectarRightCatchSegment1Start = p.of(32.1, 16.4, 180);
+        Pose flowerToNectarRightCatchSegment1End = p.of(32.1, 16.4, 270);
+        Pose flowerToNectarRightCatchSegment2Heading = p.of(32.1, 16.4, 270);
+        Pose flowerToNectarRightCatchSegment3Start = p.of(32.1, 16.4, 270);
+        Pose flowerToNectarRightCatchSegment3End = p.of(32.1, 16.4, 445);
         Pose underTheHiveToRightAutoFixTipControl1 = p.of(59, 101.6, 0);
         Pose underTheHiveToRightAutoFixTipControl2 = p.of(65, 72, 0);
         Pose underTheHiveToRightAutoFixTipControl3 = p.of(58.5, 38, 0);
@@ -141,13 +145,14 @@ public final class LClockwisePollenOnlyAuto {
         Path catchParkToLeftAimedPark = Paths.curve(leftAutoHive, catchParkToLeftAimedParkControl1, catchParkToLeftAimedParkControl2, leftAimedPark).heading(Interpolator.piecewise().until(0.7, Interpolator.linear(catchParkToLeftAimedParkSegment1Start, leftAimedPark)).until(1, Interpolator.constant(leftAimedPark)));
         Path underTheHiveToGardenStaging = Paths.curve(leftAutoHive, underTheHiveToGardenStagingControl1, underTheHiveToGardenStagingControl2, underTheHiveToGardenStagingControl3, underTheHiveToGardenStagingControl4, underTheHiveToGardenStagingControl5, gardenStaging).linear(leftAutoHive, gardenStaging);
         Path gardenParkToLeftAimedPark = Paths.curve(gardenStaging, gardenParkToLeftAimedParkControl1, gardenParkToLeftAimedParkControl2, gardenParkToLeftAimedParkControl3, gardenParkToLeftAimedParkControl4, gardenParkToLeftAimedParkControl5, gardenParkToLeftAimedParkControl6, leftAimedPark).heading(Interpolator.piecewise().until(0.35, Interpolator.linear(gardenParkToLeftAimedParkSegment1Start, gardenParkToLeftAimedParkSegment1End)).until(0.7, Interpolator.constant(gardenParkToLeftAimedParkSegment2Heading)).until(0.8, Interpolator.linear(gardenParkToLeftAimedParkSegment3Start, leftAimedPark)).until(1, Interpolator.constant(leftAimedPark)));
-        Path gardenToRightAutoOffset = Paths.curve(gardenStaging, gardenToRightAutoOffsetControl1, rightAutoOffset).linear(gardenStaging, rightAutoOffset);
-        Path outsideLaneToLeftAimedPark = Paths.curve(rightAutoOffset, outsideLaneToLeftAimedParkControl1, outsideLaneToLeftAimedParkControl2, outsideLaneToLeftAimedParkControl3, outsideLaneToLeftAimedParkControl4, outsideLaneToLeftAimedParkControl5, outsideLaneToLeftAimedParkControl6, leftAimedPark).heading(Interpolator.piecewise().until(0.15, Interpolator.linear(outsideLaneToLeftAimedParkSegment1Start, outsideLaneToLeftAimedParkSegment1End)).until(0.7, Interpolator.constant(outsideLaneToLeftAimedParkSegment2Heading)).until(0.8, Interpolator.linear(outsideLaneToLeftAimedParkSegment3Start, leftAimedPark)).until(1, Interpolator.constant(leftAimedPark)));
+        Path gardenToNectarRightCatchPath = Paths.curve(gardenStaging, gardenToNectarRightCatchControl1, gardenToNectarRightCatch).linear(gardenStaging, gardenToNectarRightCatch);
+        Path outsideLaneToLeftAimedPark = Paths.curve(gardenToNectarRightCatch, outsideLaneToLeftAimedParkControl1, outsideLaneToLeftAimedParkControl2, outsideLaneToLeftAimedParkControl3, outsideLaneToLeftAimedParkControl4, outsideLaneToLeftAimedParkControl5, outsideLaneToLeftAimedParkControl6, leftAimedPark).heading(Interpolator.piecewise().until(0.15, Interpolator.linear(outsideLaneToLeftAimedParkSegment1Start, outsideLaneToLeftAimedParkSegment1End)).until(0.7, Interpolator.constant(outsideLaneToLeftAimedParkSegment2Heading)).until(0.8, Interpolator.linear(outsideLaneToLeftAimedParkSegment3Start, leftAimedPark)).until(1, Interpolator.constant(leftAimedPark)));
+        Path nectarRightCatchTurnToAimAtRight = Paths.line(nectarRightCatchTurnToAimAtRightStart, nectarRightCatch).linear(nectarRightCatchTurnToAimAtRightStart, nectarRightCatch);
         Path underTheHiveToLaneEnd = Paths.curve(leftAutoHive, underTheHiveToLaneEndControl1, underTheHiveToLaneEndControl2, laneEnd).linear(leftAutoHive, laneEnd);
         Path laneSEndParkToLeftAimedPark = Paths.curve(laneEnd, laneSEndParkToLeftAimedParkControl1, laneSEndParkToLeftAimedParkControl2, laneSEndParkToLeftAimedParkControl3, laneSEndParkToLeftAimedParkControl4, laneSEndParkToLeftAimedParkControl5, laneSEndParkToLeftAimedParkControl6, laneSEndParkToLeftAimedParkControl7, leftAimedPark).heading(Interpolator.piecewise().until(0.3, Interpolator.linear(laneSEndParkToLeftAimedParkSegment1Start, laneSEndParkToLeftAimedParkSegment1End)).until(0.74, Interpolator.constant(laneSEndParkToLeftAimedParkSegment2Heading)).until(0.84, Interpolator.linear(laneSEndParkToLeftAimedParkSegment3Start, leftAimedPark)).until(1, Interpolator.constant(leftAimedPark)));
         Path toWallFlowerStaging = Paths.curve(laneEnd, toWallFlowerStagingControl1, toWallFlowerStagingControl2, toWallFlowerStagingControl3, wallFlowerStaging).heading(Interpolator.piecewise().until(0.5, Interpolator.linear(toWallFlowerStagingSegment1Start, wallFlowerStaging)).until(1, Interpolator.constant(wallFlowerStaging)));
         Path flowerParkToLeftAimedPark = Paths.curve(wallFlowerStaging, flowerParkToLeftAimedParkControl1, flowerParkToLeftAimedParkControl2, flowerParkToLeftAimedParkControl3, flowerParkToLeftAimedParkControl4, flowerParkToLeftAimedParkControl5, flowerParkToLeftAimedParkControl6, leftAimedPark).heading(Interpolator.piecewise().until(0.25, Interpolator.linear(flowerParkToLeftAimedParkSegment1Start, flowerParkToLeftAimedParkSegment1End)).until(0.7, Interpolator.constant(flowerParkToLeftAimedParkSegment2Heading)).until(0.8, Interpolator.linear(flowerParkToLeftAimedParkSegment3Start, leftAimedPark)).until(1, Interpolator.constant(leftAimedPark)));
-        Path flowerToRightAutoOffset = Paths.curve(wallFlowerStaging, flowerToRightAutoOffsetControl1, flowerToRightAutoOffsetControl2, rightAutoOffset).heading(Interpolator.piecewise().until(0.25, Interpolator.linear(flowerToRightAutoOffsetSegment1Start, flowerToRightAutoOffsetSegment1End)).until(0.6, Interpolator.constant(flowerToRightAutoOffsetSegment2Heading)).until(1, Interpolator.linear(flowerToRightAutoOffsetSegment3Start, rightAutoOffset)));
+        Path flowerToNectarRightCatchPath = Paths.curve(wallFlowerStaging, flowerToNectarRightCatchControl1, flowerToNectarRightCatchControl2, flowerToNectarRightCatch).heading(Interpolator.piecewise().until(0.25, Interpolator.linear(flowerToNectarRightCatchSegment1Start, flowerToNectarRightCatchSegment1End)).until(0.6, Interpolator.constant(flowerToNectarRightCatchSegment2Heading)).until(1, Interpolator.linear(flowerToNectarRightCatchSegment3Start, flowerToNectarRightCatchSegment3End)));
         Path underTheHiveToRightAutoFixTip = Paths.curve(leftAutoHive, underTheHiveToRightAutoFixTipControl1, underTheHiveToRightAutoFixTipControl2, underTheHiveToRightAutoFixTipControl3, rightAutoFixTip).heading(Interpolator.piecewise().until(0.79, Interpolator.constant(underTheHiveToRightAutoFixTipSegment1Heading)).until(0.885, Interpolator.linear(underTheHiveToRightAutoFixTipSegment2Start, rightAutoFixTip)).until(1, Interpolator.constant(rightAutoFixTip)));
         Path rightCatchParkToLeftAimedPark = Paths.curve(rightAutoFixTip, rightCatchParkToLeftAimedParkControl1, rightCatchParkToLeftAimedParkControl2, rightCatchParkToLeftAimedParkControl3, rightCatchParkToLeftAimedParkControl4, rightCatchParkToLeftAimedParkControl5, rightCatchParkToLeftAimedParkControl6, rightCatchParkToLeftAimedParkControl7, leftAimedPark).heading(Interpolator.piecewise().until(0.74, Interpolator.constant(rightCatchParkToLeftAimedParkSegment1Heading)).until(0.84, Interpolator.linear(rightCatchParkToLeftAimedParkSegment2Start, leftAimedPark)).until(1, Interpolator.constant(leftAimedPark)));
 
@@ -160,17 +165,19 @@ public final class LClockwisePollenOnlyAuto {
                                         kit.command("LaunchAll", 1),
                                         kit.route("Pickup", 0, () -> kit.path("under the HIVE to GARDEN_STAGING", underTheHiveToGardenStaging, 3.7, gardenParkToLeftAimedPark, 3.9)),
                                         kit.route("Pickup", 0, () -> kit.command("GardenGather", 5.5)),
-                                        kit.route("Pickup", 0, () -> kit.path("GARDEN to RIGHT_AUTO_OFFSET", gardenToRightAutoOffset, 1.4, outsideLaneToLeftAimedPark, 3.8)),
+                                        kit.route("Pickup", 0, () -> kit.path("GARDEN to NECTAR_RIGHT_CATCH", gardenToNectarRightCatchPath, 1.5, outsideLaneToLeftAimedPark, 3.8)),
+                                        kit.route("Pickup", 0, () -> kit.path("NECTAR_RIGHT_CATCH: turn to aim at RIGHT", nectarRightCatchTurnToAimAtRight, 0.3, outsideLaneToLeftAimedPark, 3.8)),
                                         kit.route("Pickup", 1, () -> kit.path("under the HIVE to LANE_END", underTheHiveToLaneEnd, 2.8, laneSEndParkToLeftAimedPark, 3.9)),
                                         kit.route("Pickup", 1, () -> kit.firstOf("R has passed the FLOWER: go at 14.0 s",
                                                 kit.atMatchSeconds(14))),
                                         kit.route("Pickup", 1, () -> kit.path("to WALL_FLOWER_STAGING", toWallFlowerStaging, 1.8, flowerParkToLeftAimedPark, 3.3)),
                                         kit.route("Pickup", 1, () -> kit.command("PickFlower", 4.5)),
-                                        kit.route("Pickup", 1, () -> kit.path("FLOWER to RIGHT_AUTO_OFFSET", flowerToRightAutoOffset, 2, outsideLaneToLeftAimedPark, 3.8)),
+                                        kit.route("Pickup", 1, () -> kit.path("FLOWER to NECTAR_RIGHT_CATCH", flowerToNectarRightCatchPath, 2.1, outsideLaneToLeftAimedPark, 3.8)),
+                                        kit.route("Pickup", 1, () -> kit.path("NECTAR_RIGHT_CATCH: turn to aim at RIGHT", nectarRightCatchTurnToAimAtRight, 0.3, outsideLaneToLeftAimedPark, 3.8)),
                                         kit.firstOf("L2: RIGHT up by 22 s, otherwise park, then fire at LEFT from the park if it is up",
                                                 kit.when("RightCellUp").then(
                                                         kit.guarded("If RightCellUp", outsideLaneToLeftAimedPark, 3.8,
-                                                                kit.command("LaunchAll", 1),
+                                                                kit.commandAwayFromPark("LaunchAllAimed", 2),
                                                                 kit.firstOf("R has left the scoring FLOWER: park at 22.7 s",
                                                                         kit.atMatchSeconds(22.7)),
                                                                 kit.path("outside lane to LEFT_AIMED_PARK", outsideLaneToLeftAimedPark, 3.8))),

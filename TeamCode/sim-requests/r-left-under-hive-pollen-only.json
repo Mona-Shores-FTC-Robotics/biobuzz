@@ -51,6 +51,10 @@
   "alliance": "RED",
   "partners": [
     {
+      "name": "pair: L-LeftUnderHive beside us",
+      "partner": "LLeftUnderHiveAuto"
+    },
+    {
       "name": "R's preloads miss (L crosses and fixes TIP 1)",
       "partner": "LLeftUnderHiveAuto",
       "oursFails": "misses preloads"
