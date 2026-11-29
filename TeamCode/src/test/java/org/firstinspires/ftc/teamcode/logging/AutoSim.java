@@ -2506,6 +2506,12 @@ public final class AutoSim {
                     // our CELL at the robot's end of the field, true for as long as it is up.
                     .trigger("CellUp", () -> !cameraDown && sim.rocker(alliance).state()
                             == (aimedLeft(alliance, pedro(drive.pose)[1]) ? HiveState.LEFT_CELL_UP : HiveState.RIGHT_CELL_UP))
+                    // Master's CellLastSeenUp: the same CELL, last seen up and not seen leaving since. The simulated
+                    // HIVE camera sees the HIVE from anywhere (no field of view: it never reads UNSEEN while it works),
+                    // so its latest sighting is the HIVE as it is, and this reads as CellUp does; a camera that is
+                    // down has seen nothing.
+                    .trigger("CellLastSeenUp", () -> !cameraDown && sim.rocker(alliance).state()
+                            == (aimedLeft(alliance, pedro(drive.pose)[1]) ? HiveState.LEFT_CELL_UP : HiveState.RIGHT_CELL_UP))
                     // A CELL up this long has not filled on its own (TIP 2 comes 3.6-5.8 s after TIP 1, 60 runs; one short,
                     // 14 s or more): the robot times it from the HIVE camera's state.
                     .trigger("TipOverdue", () -> !cameraDown && sim.rocker(alliance).raisedEnd() != 0 && now - raisedSince >= TIP_OVERDUE_S)

@@ -19,6 +19,7 @@
     "LeftCellUp",
     "RightCellUp",
     "CellUp",
+    "CellLastSeenUp",
     "Tip",
     "CameraBlind",
     "Always"

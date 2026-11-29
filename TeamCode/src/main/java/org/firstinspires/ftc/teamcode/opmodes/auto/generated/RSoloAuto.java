@@ -27,7 +27,7 @@ public final class RSoloAuto {
     public static final String[] COMMANDS = {"CallNectar", "CatchNectar", "LaunchAll", "LaunchAllAimed", "LaunchOneAimed", "PickFlower", "SpinUp"};
 
     /** Registered robot triggers this Auto uses; checked when the OpMode initialises. */
-    public static final String[] TRIGGERS = {"CellUp", "NectarIn"};
+    public static final String[] TRIGGERS = {"CellLastSeenUp", "CellUp", "NectarIn"};
 
     /** The alliance the Auto was drawn for ("RED" or "BLUE"); the other alliance runs it rotated half a turn about the field centre. */
     public static final String DRAWN_FOR = "RED";
@@ -145,14 +145,14 @@ public final class RSoloAuto {
                                                 kit.command("CallNectar"),
                                                 kit.path("to NECTAR_LEFT_CATCH", toNectarLeftCatch, 0.9),
                                                 kit.firstOf("LEFT CELL still up?",
-                                                        kit.when("CellUp").then(
-                                                                kit.guarded("If CellUp", nectarLeftCatchToRightParkWall, 2.5,
+                                                        kit.when("CellLastSeenUp").then(
+                                                                kit.guarded("If CellLastSeenUp", nectarLeftCatchToRightParkWall, 2.5,
                                                                         kit.commandAwayFromPark("LaunchAllAimed"),
                                                                         kit.firstOf("Hold for the human player's NECTAR, intake on: until it is in, at most 1.5 s", kit.command("CatchNectar"),
                                                                                 kit.afterMs(1500),
                                                                                 kit.when("NectarIn").then(
                                                                                         kit.firstOf("LEFT still up? (fire the NECTAR at LEFT)",
-                                                                                                kit.when("CellUp").then(
+                                                                                                kit.when("CellLastSeenUp").then(
                                                                                                         kit.command("LaunchOneAimed")),
                                                                                                 kit.afterMs(750)))),
                                                                         kit.path("NECTAR_LEFT_CATCH to RIGHT_PARK_WALL", nectarLeftCatchToRightParkWall, 2.5))),
