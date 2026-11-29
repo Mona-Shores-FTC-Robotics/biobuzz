@@ -574,11 +574,11 @@ public abstract class RobotOpMode extends OpMode {
             display.status("Start", handoffLevel, handoffNote);
         }
         // An Auto's INIT with a home switch says what the sweep is doing, in place of the offset note.
-        String turretHome = isAutonomous() ? robot.turret.initStatus() : null;
+        String turretHome = isAutonomous() ? robot.turret.initStatus() : robot.turret.teleOpInitStatus();
         String turretNote = turretHome != null ? turretHome : turretOffsetNote(TurretSubsystem.aimOffset());
         if (turretNote != null) {
-            display.status("Turret", robot.turret.initStatusFault() ? Display.Level.FAULT : Display.Level.OK,
-                    turretNote);
+            boolean fault = isAutonomous() ? robot.turret.initStatusFault() : robot.turret.teleOpInitFault();
+            display.status("Turret", fault ? Display.Level.FAULT : Display.Level.OK, turretNote);
         }
         if (batteryNote != null) {
             // An Auto lists it with the warnings at the top instead.

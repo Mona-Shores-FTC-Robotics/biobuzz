@@ -177,6 +177,29 @@ public class TurretHomeSwitchTest {
     }
 
     @Test
+    public void aSweptZeroIsRefinedByAPassNotReplacedButASlipStartsOver() {
+        Rig rig = new Rig();
+        rig.atDeg = 0.0;
+        TurretSubsystem turret = rig.turret();
+        turret.initialize();
+        // The Auto's zero, on a robot that sweeps: measured both ways, so it seeds the average.
+        turret.restoreZero(turret.zeroCounts());
+        // One clockwise pass that puts the mark 1° off: it joins the clockwise side, with the seed.
+        rig.offsetDeg = 1.0;
+        rig.sweep(turret, 20.0, -20.0);
+        assertEquals(TurretSubsystem.ZeroSource.SWITCH, turret.zeroSource());
+        assertEquals("a quarter of the pass's 1°: (0 + 1) / 2 clockwise, 0 counter-clockwise",
+                0.25, turret.lastSwitchCorrectionDeg(), 0.3);
+        // A pass 5° off is a slip: the history starts over from it.
+        rig.offsetDeg = 5.0;
+        rig.sweep(turret, -20.0, 20.0);
+        assertTrue(turret.takeSwitchEvent().contains("a slip"));
+        turret.update();
+        assertEquals("the zero is the slipped pass's mark", 20.0 - 5.0,
+                turret.angleDegrees() + TurretSubsystem.aimOffset(), 0.5);
+    }
+
+    @Test
     public void aTurretWoundATurnRoundKeepsItsWinding() {
         Rig rig = new Rig();
         rig.atDeg = 0.0;
@@ -316,6 +339,20 @@ public class TurretHomeSwitchTest {
         assertEquals("aiming straight at the mark, now +0.4\u00b0", TurretSubsystem.aimingText(0.0, 0.4));
         assertEquals("aiming straight at the mark, angle unknown",
                 TurretSubsystem.aimingText(0.0, Double.NaN));
+    }
+
+    @Test
+    public void aTeleOpsInitLineSaysWhereStraightAheadComesFrom() {
+        assertEquals("straight-ahead from the Auto \u2713",
+                TurretSubsystem.teleOpInitStatus(true, TurretSubsystem.ZeroSource.AUTO, true, false));
+        assertEquals("straight-ahead set by the magnet sensor \u2713",
+                TurretSubsystem.teleOpInitStatus(true, TurretSubsystem.ZeroSource.SWITCH, true, true));
+        assertTrue(TurretSubsystem.teleOpInitStatus(false, TurretSubsystem.ZeroSource.NONE, true, false)
+                .startsWith("NOT HOME"));
+        assertEquals("on its mark: takes straight-ahead at PLAY",
+                TurretSubsystem.teleOpInitStatus(false, TurretSubsystem.ZeroSource.NONE, true, true));
+        assertEquals("takes straight-ahead at PLAY: line it up on its mark",
+                TurretSubsystem.teleOpInitStatus(false, TurretSubsystem.ZeroSource.NONE, false, false));
     }
 
     @Test

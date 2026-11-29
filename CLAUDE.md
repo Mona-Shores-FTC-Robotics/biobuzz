@@ -127,7 +127,9 @@ again, PLAY keeps it, and the TeleOp after it takes it), a TeleOp takes a carrie
 turret is assumed at home and zeroes at PLAY; the zero button on a gamepad always wins (`TurretZeroPolicy`). A turret
 with a home switch (`TurretSubsystem.homeSwitch`, a magnetic switch; an optional device, `DeviceNames.TURRET_HOME_SWITCH`,
 declared in a robot's XML and turned on by its `RobotDifferences` line, as the beam breaks are) re-zeroes on every full pass of its magnet
-across the switch, INIT included (reading it moves nothing), unless the zero was set by hand, and INIT warns when the
+across the switch, INIT included (reading it moves nothing), unless the zero was set by hand: to a sliding average of the
+last passes each way (`TurretMarkAverage`), which an Auto's sweep seeds, so one pass refines a measured zero and never
+replaces it, while a pass `homeSwitchSlipDeg` or more off is a slip and starts over from it; and INIT warns when the
 switch sees the turret off the mark it is counted from. Only an Autonomous's INIT sweeps the turret to find the magnet
 (R103.B, mentor, 21 Nov 2026); a TeleOp's INIT never moves it.
 `RobotOpMode` logs an uncaught exception to the match log and rethrows it; it never swallows one.
