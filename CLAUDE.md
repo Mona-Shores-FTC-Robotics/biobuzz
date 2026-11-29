@@ -92,7 +92,10 @@ Three layers, each written in exactly one place:
   that on every robot. The robot's indicator light then stays out of normal driving: one solid orange
   pulse (`IndicatorSubsystem.ARC_TURN_PULSE_MS`) as the turn starts, over a full lane's green, and an
   orange flash, over everything, only while a fire is held outside the arc with nothing turning it in
-  (`ArcLight`, `IndicatorSubsystem.choose`); with it off the light is steady orange outside the arc as well. Nothing signals on the gamepad's
+  (`ArcLight`, `IndicatorSubsystem.choose`); with it off the light is steady orange outside the arc as well. On a robot with the
+  gate beam (`BeamBreakSubsystem.throatBehindGate`) the light is white while the lane is empty (`Robot.laneEmptyByBeam`: the
+  beam clear `gateClearEmptyS` and nothing counted in the lane), off with some pieces in, green when full; white is the
+  lowest signal, under every other. Nothing signals on the gamepad's
   light, which nobody watches. An Auto always enforces the arc.
   → README § "The turret: a servo on a servo port, an encoder on a motor's encoder socket"
 - XML: no `name` attribute on `<Robot>` (the filename is the identity). For I2C, `bus` is what

@@ -707,14 +707,16 @@ public abstract class RobotOpMode extends OpMode {
      * bright when empty), else the alliance;
      * after PLAY orange flashing for a fire held behind the turret's firing arc, the alliance's colour
      * flashing while an Auto waits for the human player's NECTAR, green when full,
-     * orange while the shot is behind the arc ({@link #arcLight()}), else off.
+     * orange while the shot is behind the arc ({@link #arcLight()}), white with the lane empty by the gate
+     * beam ({@code Robot.laneEmptyByBeam}), else off.
      */
     private void showIndicator(boolean init) {
         ArcLight.State arc = init ? ArcLight.State.NONE : arcLight();
         robot.indicator.show(IndicatorSubsystem.choose(init, init && initWarningFlash(),
                 robot.colorSensor.full(), setup.alliance(),
                 arc == ArcLight.State.ORANGE || arc == ArcLight.State.FLASH, arc == ArcLight.State.FLASH,
-                arc == ArcLight.State.PULSE, !init && robot.indicator.nectarCueOn()));
+                arc == ArcLight.State.PULSE, !init && robot.indicator.nectarCueOn(),
+                !init && robot.laneEmptyByBeam()));
     }
 
     /**

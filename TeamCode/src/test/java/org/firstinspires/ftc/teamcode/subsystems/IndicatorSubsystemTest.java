@@ -143,4 +143,19 @@ public class IndicatorSubsystemTest {
             IndicatorSubsystem.NECTAR_CUE_MAX_MS = max;
         }
     }
+
+    @Test
+    public void anEmptyLaneByTheGateBeamIsSteadyWhiteOnlyWhereTheLightWouldBeOff() {
+        Alliance red = Alliance.RED;
+        assertEquals(Signal.EMPTY, IndicatorSubsystem.choose(false, false, false, red, false, false, false, false, true));
+        assertEquals(Signal.OFF, IndicatorSubsystem.choose(false, false, false, red, false, false, false, false, false));
+        // Everything else outranks it, and INIT ignores it.
+        assertEquals(Signal.OUTSIDE_ARC, IndicatorSubsystem.choose(false, false, false, red, true, false, false, false, true));
+        assertEquals(Signal.ARC_TURN, IndicatorSubsystem.choose(false, false, false, red, false, false, true, false, true));
+        assertEquals(Signal.NECTAR_CUE_RED, IndicatorSubsystem.choose(false, false, false, red, false, false, false, true, true));
+        assertEquals(Signal.ALLIANCE_RED, IndicatorSubsystem.choose(true, false, false, red, false, false, false, false, true));
+        // Steady, not flashing.
+        assertEquals(IndicatorSubsystem.WHITE, IndicatorSubsystem.position(Signal.EMPTY, 0), EPS);
+        assertEquals(IndicatorSubsystem.WHITE, IndicatorSubsystem.position(Signal.EMPTY, 251), EPS);
+    }
 }

@@ -213,6 +213,18 @@ public class Robot {
         return FeedWatch.Lane.EMPTY;
     }
 
+    /**
+     * The lane is empty, by the gate beam: the beam behind the gate clear for
+     * {@link BeamBreakSubsystem#gateClearEmptyS} and nothing else counted in the lane ({@link #laneHolds}),
+     * so a ball still rolling to the gate after intake does not read as empty. False on a robot without
+     * the gate beam ({@code BeamBreakSubsystem.throatBehindGate}). The indicator light shows it white.
+     */
+    public boolean laneEmptyByBeam() {
+        double clearS = beams.gateClearS();
+        double needS = Double.isNaN(BeamBreakSubsystem.gateClearEmptyS) ? 0.5 : BeamBreakSubsystem.gateClearEmptyS;
+        return clearS >= 0.0 && clearS >= needS && laneHolds() == FeedWatch.Lane.EMPTY;
+    }
+
     public void batteryVolts(double volts) {
         launcher.batteryVolts(volts);
         feeder.batteryVolts(volts);
