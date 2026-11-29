@@ -15,6 +15,7 @@ import org.firstinspires.ftc.teamcode.hardware.ActiveConfig;
 import org.firstinspires.ftc.teamcode.hardware.DeviceNames;
 import org.firstinspires.ftc.teamcode.hardware.RobotIdentity;
 import org.firstinspires.ftc.teamcode.subsystems.TurretEncoder;
+import org.firstinspires.ftc.teamcode.subsystems.TurretHomeSweep;
 import org.firstinspires.ftc.teamcode.subsystems.TurretHomeSwitch;
 import org.firstinspires.ftc.teamcode.subsystems.TurretServoControl;
 import org.firstinspires.ftc.teamcode.subsystems.TurretSubsystem;
@@ -44,10 +45,12 @@ import java.util.Locale;
  *       a few times: each pass shows the band's width and its middle from the zero. The middle,
  *       both ways' average, negated, is {@code TurretSubsystem.homeSwitchOffsetDeg}; the width,
  *       with a few degrees spare, is {@code homeSwitchMaxBandDeg}. A pass at power (step 5) shows
- *       whether a fast pass lands on the same middle. Once it has a pass each way it shows THE CODE'S
- *       ZERO, where {@code TurretSubsystem} would zero the turret (the middle moved by
- *       {@code homeSwitchOffsetDeg}), and after PLAY, in the hold (Square), Cross turns the turret
- *       there, to check it by eye against straight.</li>
+ *       whether a fast pass lands on the same middle. <b>Or, without turning it by hand:</b> after PLAY,
+ *       Cross runs the Auto's own INIT sweep here ({@link TurretHomeSweep}) and holds the turret on the
+ *       robot's zero (the band's middle moved by {@code homeSwitchOffsetDeg}). If it does not point
+ *       straight, D-pad left/right nudge it {@link #nudgeStepDeg} at a time, and each nudge moves
+ *       {@code homeSwitchOffsetDeg} with it, live for the app run: the number shown is the one for that
+ *       robot's {@code RobotDifferences} line.</li>
  *   <li><b>{@code servoStopPower}.</b> PLAY: the servo is sent power 0. If the turret creeps, step
  *       the power (D-pad, 0.005) until it stands still: that power is the value.</li>
  *   <li><b>{@code servoDirection}.</b> One bumper press to the right (+0.05 steps): {@code angle}
@@ -83,6 +86,9 @@ public class TurretBench extends OpMode {
     /** D-pad up/down step of the hold's target, degrees. */
     public static double targetStepDeg = 45.0;
 
+    /** D-pad left/right nudge on the code's zero after a sweep, degrees. */
+    public static double nudgeStepDeg = 0.5;
+
     // ------------------------------------------------------------ hardware
 
     private DcMotorEx encoderHost;
@@ -107,6 +113,15 @@ public class TurretBench extends OpMode {
     private double ccwBandDeg = Double.NaN;
     private double cwBandDeg = Double.NaN;
     private String homeRejected;
+    /** This loop's pass result from {@link #home}, for the sweep. */
+    private TurretHomeSwitch.Result lastPass = TurretHomeSwitch.Result.NONE;
+    /** Cross after PLAY: the Auto's own INIT sweep, run here, then a hold on the code's zero to nudge straight. */
+    private final TurretHomeSweep sweep = new TurretHomeSweep();
+    private final TurretHomeSweep.Limits sweepLimits = new TurretHomeSweep.Limits();
+    /** The sweep's mark (the band's middle, both ways), hub counts; NaN before a sweep found it. */
+    private double sweptMarkCounts = Double.NaN;
+    /** homeSwitchOffsetDeg as it was when the sweep found the mark: the nudges add to it. */
+    private double offsetBeforeNudgeDeg;
     private long counts;
     private long zeroCounts;
     private boolean zeroed;
@@ -226,7 +241,8 @@ public class TurretBench extends OpMode {
                     servo.setPower(0.0);
                 }
             } else {
-                servo.setPower(holding ? holdOutput() : rawPower);
+                stepSweep();
+                servo.setPower(sweep.sweeping() ? sweepOutput() : holding ? holdOutput() : rawPower);
                 if (pwm != null) pwm.setPwmEnable();
             }
         }
@@ -236,12 +252,50 @@ public class TurretBench extends OpMode {
 
     /** The hold's servo power: {@code TurretSubsystem}'s law, sign and stop trim, with its live values. */
     private double holdOutput() {
+        if (!Double.isNaN(sweptMarkCounts) && encoder != null) targetDeg = codeZeroDeg();   // follows the nudges
+        return lawOutput(targetDeg, 0.0);
+    }
+
+    /** The sweep's moving target, held as the subsystem holds it, its rate fed forward. */
+    private double sweepOutput() {
+        return lawOutput(sweep.targetDeg(), sweep.rateDps());
+    }
+
+    private double lawOutput(double target, double targetRateDps) {
         gains.set(TurretSubsystem.kP, TurretSubsystem.kD, TurretSubsystem.minPower, TurretSubsystem.maxPower,
                 TurretSubsystem.topSpeedDps, TurretSubsystem.feedforward, TurretSubsystem.holdToleranceDeg,
                 TurretSubsystem.targetStillDps);
-        holdPower = TurretServoControl.power(TurretServoControl.shortestErrorDeg(targetDeg, angleDeg),
-                rateDps, 0.0, gains);
+        holdPower = TurretServoControl.power(TurretServoControl.shortestErrorDeg(target, angleDeg),
+                rateDps, targetRateDps, gains);
         return servoPower(holdPower, TurretSubsystem.servoDirection, TurretSubsystem.servoStopPower);
+    }
+
+    /** One loop of the sweep; when it finds the mark, hold on the code's zero there. */
+    private void stepSweep() {
+        if (!sweep.sweeping() || encoder == null) return;
+        if (!sweep.step(System.nanoTime(), angleDeg, magnet, lastPass, home.passDirection(), home.markCounts(),
+                TurretSubsystem.fillSweepLimits(sweepLimits))) {
+            return;
+        }
+        TurretHomeSweep.State state = sweep.state();
+        if (state == TurretHomeSweep.State.FOUND || state == TurretHomeSweep.State.ROUGH) {
+            sweptMarkCounts = sweep.markCounts();
+            offsetBeforeNudgeDeg = finite(TurretSubsystem.homeSwitchOffsetDeg);
+            holding = true;
+            targetDeg = codeZeroDeg();
+        } else if (!sweep.sweeping()) {
+            holding = true;   // not found: stay where it stopped
+            targetDeg = Double.isNaN(angleDeg) ? 0.0 : angleDeg;
+        }
+    }
+
+    /**
+     * Where the robot puts its zero, from the sweep, in this bench's angles: the band's middle moved by
+     * {@code homeSwitchOffsetDeg}, as {@code TurretHomeSwitch} does for the subsystem.
+     */
+    private double codeZeroDeg() {
+        return TurretEncoder.wrap180(encoder.degrees(Math.round(sweptMarkCounts), zeroCounts)
+                + finite(TurretSubsystem.homeSwitchOffsetDeg));
     }
 
     /** A counter-clockwise power as the servo's: its sign, plus its stop trim (kept inside ±0.2), inside ±1. */
@@ -295,6 +349,7 @@ public class TurretBench extends OpMode {
         }
         TurretHomeSwitch.Result result = home.step(magnet, counts, encoder, rateDps, Double.NaN,
                 TurretSubsystem.homeSwitchMinBandDeg, TurretSubsystem.homeSwitchMaxBandDeg, 0.0);
+        lastPass = result;
         if (result == TurretHomeSwitch.Result.PASS) {
             homeRejected = null;
             if (home.passDirection() > 0) {
@@ -328,11 +383,20 @@ public class TurretBench extends OpMode {
 
     private void handleButtons() {
         boolean a = gamepad1.a;
-        if (a && !aWasDown && holding) {
-            // In the hold, Cross turns the turret to the code's mark, so you can see where it is.
-            double mark = codeMarkDeg();
-            if (!Double.isNaN(mark)) targetDeg = mark;
-        } else if (a && !aWasDown && encoderHost != null) {
+        if (a && !aWasDown && started && !limp && homeInput != null && encoder != null) {
+            // After PLAY, Cross runs the Auto's sweep here; again, it stops it.
+            if (sweep.sweeping()) {
+                sweep.stop();
+                holding = false;
+                rawPower = 0.0;
+            } else {
+                sweep.start(System.nanoTime(), Double.isNaN(angleDeg) ? 0.0 : angleDeg,
+                        TurretSubsystem.fillSweepLimits(sweepLimits));
+                sweptMarkCounts = Double.NaN;
+                holding = false;
+                rawPower = 0.0;
+            }
+        } else if (a && !aWasDown && !started && encoderHost != null) {
             zeroCounts = counts;
             zeroed = true;
         }
@@ -340,6 +404,7 @@ public class TurretBench extends OpMode {
 
         boolean b = gamepad1.b;
         if (b && !bWasDown && started) {
+            sweep.stop();
             limp = !limp;
             holding = false;
             rawPower = 0.0;
@@ -348,6 +413,8 @@ public class TurretBench extends OpMode {
 
         boolean x = gamepad1.x;
         if (x && !xWasDown && started && !limp) {
+            sweep.stop();
+            sweptMarkCounts = Double.NaN;   // a hand hold: D-pad up/down moves it, no nudges
             holding = !holding;
             rawPower = 0.0;
             targetDeg = Double.isNaN(angleDeg) ? 0.0 : Math.round(TurretEncoder.wrap180(angleDeg));
@@ -356,6 +423,7 @@ public class TurretBench extends OpMode {
 
         boolean y = gamepad1.y;
         if (y && !yWasDown) {
+            sweep.stop();
             holding = false;
             rawPower = 0.0;
             fastestCcwDps = 0.0;
@@ -363,7 +431,15 @@ public class TurretBench extends OpMode {
         }
         yWasDown = y;
 
-        if (holding) {
+        if (holding && !Double.isNaN(sweptMarkCounts)) {
+            // On the code's zero: left/right nudge it to straight, which moves homeSwitchOffsetDeg (this app run).
+            double nudge = (gamepad1.dpad_left && !leftWasDown ? finite(nudgeStepDeg) : 0.0)
+                    - (gamepad1.dpad_right && !rightWasDown ? finite(nudgeStepDeg) : 0.0);
+            if (nudge != 0.0) {
+                TurretSubsystem.homeSwitchOffsetDeg =
+                        Math.round((finite(TurretSubsystem.homeSwitchOffsetDeg) + nudge) * 10.0) / 10.0;
+            }
+        } else if (holding) {
             if (gamepad1.dpad_up && !upWasDown) targetDeg = TurretEncoder.wrap180(targetDeg + finite(targetStepDeg));
             if (gamepad1.dpad_down && !downWasDown) targetDeg = TurretEncoder.wrap180(targetDeg - finite(targetStepDeg));
         } else {
@@ -421,10 +497,12 @@ public class TurretBench extends OpMode {
         }
         telemetry.addLine("");
         telemetry.addLine(holding
-                ? "D-pad up/down target ±" + targetStepDeg + "° · Cross to the code's zero · Square leaves the hold"
-                        + " · Triangle stop · Circle limp"
+                ? (!Double.isNaN(sweptMarkCounts) ? "D-pad left/right nudge ±" + nudgeStepDeg + "°"
+                        : "D-pad up/down target ±" + targetStepDeg + "°")
+                        + " · Cross sweep · Square leaves the hold · Triangle stop · Circle limp"
                 : "D-pad left/right ±" + fineStep + " · L1/R1 ±" + coarseStep
-                        + " · Triangle stop · Square hold here · Circle limp on/off · Cross zero encoder");
+                        + " · Triangle stop · Square hold here · Circle limp on/off"
+                        + (started ? " · Cross sweep (calibrate)" : " · Cross zero encoder"));
         telemetry.addLine("");
         telemetry.addLine(loopTimer.summary());
         if (panelsProblem != null) telemetry.addLine("Panels: " + panelsProblem);
@@ -449,14 +527,36 @@ public class TurretBench extends OpMode {
                     middle, zeroed ? "" : " (not zeroed)", -middle, TurretSubsystem.homeSwitchOffsetDeg));
             double mark = codeMarkDeg();
             telemetry.addLine(String.format(Locale.US,
-                    "  THE CODE'S ZERO: %+.1f° from your Cross zero · the turret is %s from it%s",
+                    "  the code's zero from these passes: %+.1f° from your Cross zero · the turret is %s from it",
                     mark, Double.isNaN(angleDeg) ? "?" : String.format(Locale.US, "%+.1f°",
-                            TurretEncoder.wrap180(angleDeg - mark)),
-                    holding ? " · Cross: turn to it" : " · Square, then Cross: turn to it"));
+                            TurretEncoder.wrap180(angleDeg - mark))));
         } else {
             telemetry.addLine("  Cross on the mark, then turn it slowly by hand right across the mark, both ways");
         }
         if (homeRejected != null) telemetry.addLine("  last pass not taken: " + homeRejected);
+        reportCalibration();
+    }
+
+    /** The automatic calibration (Cross after PLAY): what it is doing, and the offset it gives. */
+    private void reportCalibration() {
+        if (!started) {
+            telemetry.addLine("CALIBRATE: PLAY, then Cross: it sweeps by itself and stops on the robot's zero");
+        } else if (sweep.sweeping()) {
+            telemetry.addLine("CALIBRATE: " + sweep.state().text + " (Cross again stops it)");
+        } else if (!Double.isNaN(sweptMarkCounts)) {
+            double nudged = finite(TurretSubsystem.homeSwitchOffsetDeg) - offsetBeforeNudgeDeg;
+            telemetry.addLine(String.format(Locale.US,
+                    "CALIBRATE: on the robot's zero (%s). Does it point straight? D-pad left/right nudges %.1f°",
+                    sweep.state().text, finite(nudgeStepDeg)));
+            telemetry.addLine(String.format(Locale.US,
+                    "  homeSwitchOffsetDeg %+.1f (was %+.1f, nudged %+.1f): live for this app run;"
+                            + " keep it with a RobotDifferences line", TurretSubsystem.homeSwitchOffsetDeg,
+                    offsetBeforeNudgeDeg, nudged));
+        } else if (sweep.state() == TurretHomeSweep.State.NOT_FOUND) {
+            telemetry.addLine("CALIBRATE: the sweep did not find the magnet: check the switch reads MAGNET on the mark");
+        } else {
+            telemetry.addLine("CALIBRATE: Cross: it sweeps by itself and stops on the robot's zero");
+        }
     }
 
     private static String pass(double bandDeg, double middleDeg) {

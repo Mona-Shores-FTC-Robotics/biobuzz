@@ -876,14 +876,19 @@ public class TurretSubsystem implements Subsystem {
 
     /** The sweep's settings, from the {@code @Configurable} values. */
     private TurretHomeSweep.Limits sweepLimits() {
-        sweepLimits.searchDps = homeSweepSearchDps;
-        sweepLimits.fineDps = homeSweepFineDps;
-        sweepLimits.searchRangeDeg = homeSweepRangeDeg;
-        sweepLimits.overshootDeg = homeSweepOvershootDeg;
-        sweepLimits.maxBandDeg = homeSwitchMaxBandDeg;
-        sweepLimits.timeoutS = homeSweepTimeoutS;
-        sweepLimits.startDelayS = homeSweepStartDelayS;
-        return sweepLimits;
+        return fillSweepLimits(sweepLimits);
+    }
+
+    /** The sweep's settings from the {@code @Configurable} values, into {@code limits} (Bench: Turret runs it too). */
+    public static TurretHomeSweep.Limits fillSweepLimits(TurretHomeSweep.Limits limits) {
+        limits.searchDps = homeSweepSearchDps;
+        limits.fineDps = homeSweepFineDps;
+        limits.searchRangeDeg = homeSweepRangeDeg;
+        limits.overshootDeg = homeSweepOvershootDeg;
+        limits.maxBandDeg = homeSwitchMaxBandDeg;
+        limits.timeoutS = homeSweepTimeoutS;
+        limits.startDelayS = homeSweepStartDelayS;
+        return limits;
     }
 
     /** A line for the match log; two in one loop are joined. */
