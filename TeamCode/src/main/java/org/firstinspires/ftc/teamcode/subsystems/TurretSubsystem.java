@@ -600,6 +600,14 @@ public class TurretSubsystem implements Subsystem {
     }
 
     /**
+     * Whether an Autonomous's INIT sweep is still turning the turret to find its mark: the drive team
+     * waits for it before PLAY, so the light flashes white meanwhile ({@code RobotOpMode}).
+     */
+    public boolean sweeping() {
+        return sweep.sweeping();
+    }
+
+    /**
      * What is wrong with the mark an Autonomous's INIT zeroed the turret on, for the INIT warning, or
      * null: the sweep did not find the magnet, or with no sweep the switch saw none at the zero.
      */
@@ -619,7 +627,8 @@ public class TurretSubsystem implements Subsystem {
         if (homeInput == null) return null;
         if (faultNote != null) return faultNote;
         return String.format(Locale.US, "%s · switch: %s · %s · power %s",
-                sweep.state().text, magnet ? "MAGNET" : "no magnet",
+                sweep.sweeping() ? sweep.state().text + ": wait before PLAY" : sweep.state().text,
+                magnet ? "MAGNET" : "no magnet",
                 Double.isNaN(encoderAngleDeg) ? "angle unknown"
                         : String.format(Locale.US, "%.1f\u00b0", TurretEncoder.wrap180(encoderAngleDeg)),
                 Double.isNaN(power) ? "limp" : String.format(Locale.US, "%+.2f", power));

@@ -1266,11 +1266,12 @@ public abstract class RobotOpMode extends OpMode {
     }
 
     /**
-     * The light flashes white in INIT: an Auto for any warning, a TeleOp for an unassigned gamepad or a
-     * lane sensor too bright when empty ({@link InitWarnings#teleOpWarning}).
+     * The light flashes white in INIT: an Auto for any warning or while its turret sweep still turns
+     * (white flashing is "don't press PLAY yet", mentor, 29 Nov 2026), a TeleOp for an unassigned
+     * gamepad or a lane sensor too bright when empty ({@link InitWarnings#teleOpWarning}).
      */
     private boolean initWarningFlash() {
-        return isAutonomous() ? initWarnings.any() : initWarnings.teleOpWarning();
+        return isAutonomous() ? initWarnings.any() || robot.turret.sweeping() : initWarnings.teleOpWarning();
     }
 
     /** A gamepad assigned to its user on the Driver Station (Options + Cross or Circle). */

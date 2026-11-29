@@ -19,8 +19,10 @@ import org.firstinspires.ftc.teamcode.util.Throttle;
  * <table>
  *   <caption>What it shows, the first that holds</caption>
  *   <tr><th>When</th><th>Light</th><th>The drive team</th></tr>
- *   <tr><td>An Autonomous's INIT, with any warning ({@code InitWarnings})</td><td>white, flashing</td>
- *       <td>reads the Driver Station, which says what is wrong and what to do</td></tr>
+ *   <tr><td>An Autonomous's INIT, with any warning ({@code InitWarnings}) or while the turret's sweep
+ *       for its mark still turns</td><td>white, flashing</td>
+ *       <td>does not press PLAY yet: reads the Driver Station, which says what is wrong and what to do,
+ *       or waits for the sweep (mentor, 29 Nov 2026)</td></tr>
  *   <tr><td>INIT otherwise</td><td>the alliance's colour, steady; off with none</td>
  *       <td>checks it against the field</td></tr>
  *   <tr><td>After PLAY, a fire held with the shot behind the turret's firing arc</td><td>orange,

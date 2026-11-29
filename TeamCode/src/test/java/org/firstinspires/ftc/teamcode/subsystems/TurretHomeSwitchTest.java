@@ -244,8 +244,12 @@ public class TurretHomeSwitchTest {
             turret.initialize();
             turret.holdAtInit();
             assertEquals(TurretHomeSweep.State.SEARCH, turret.sweepState());
+            assertTrue("sweeping: the light flashes white", turret.sweeping());
+            assertTrue(turret.initStatus().contains("wait before PLAY"));
             rig.run(turret, 25.0);
             assertEquals("from " + startDeg, TurretHomeSweep.State.FOUND, turret.sweepState());
+            assertFalse("found: the light goes back to the alliance", turret.sweeping());
+            assertFalse(turret.initStatus().contains("wait"));
             assertEquals("from " + startDeg, TurretSubsystem.ZeroSource.SWITCH, turret.zeroSource());
             assertEquals("from " + startDeg + ": the zero is on the mark",
                     0.0, TurretEncoder.wrap180(rig.atDeg - turret.angleDegrees()), 0.2);
@@ -314,6 +318,7 @@ public class TurretHomeSwitchTest {
         rig.run(turret, 1.0);
         turret.start();
         assertEquals(TurretHomeSweep.State.STOPPED, turret.sweepState());
+        assertFalse(turret.sweeping());
 
         Rig teleOp = new Rig();
         teleOp.atDeg = 20.0;
