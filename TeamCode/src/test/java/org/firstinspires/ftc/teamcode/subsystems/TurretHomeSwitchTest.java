@@ -308,6 +308,17 @@ public class TurretHomeSwitchTest {
     }
 
     @Test
+    public void theInitLineSaysWhereTheTurretAimsFromItsMark() {
+        assertEquals("aiming 5.0\u00b0 left of the mark (aim offset), now +5.3\u00b0",
+                TurretSubsystem.aimingText(5.0, 0.3));
+        assertEquals("aiming 2.0\u00b0 right of the mark (aim offset), now -2.0\u00b0",
+                TurretSubsystem.aimingText(-2.0, 0.0));
+        assertEquals("aiming straight at the mark, now +0.4\u00b0", TurretSubsystem.aimingText(0.0, 0.4));
+        assertEquals("aiming straight at the mark, angle unknown",
+                TurretSubsystem.aimingText(0.0, Double.NaN));
+    }
+
+    @Test
     public void playStopsASweepStillLookingAndATeleOpNeverSweeps() {
         Rig rig = new Rig();
         rig.atDeg = 100.0;
