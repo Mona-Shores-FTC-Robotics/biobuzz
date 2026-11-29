@@ -38,6 +38,28 @@ public final class AutoOption {
     public static final int PARK_FIRST_INDEX = 1;
 
     /**
+     * Whether an Auto takes the human player's NECTAR: a row the kit adds to the INIT menu of every Auto
+     * that uses a {@link #NECTAR_COMMANDS NECTAR command} ({@link #withNectar}: never drawn). {@link #NECTAR_OFF},
+     * the default until the transfer works on the robot (mentor, 29 Nov 2026), runs the Auto POLLEN only:
+     * no CallNectar light, no hold for the roll, no NECTAR shot ({@code AutoKit}). {@link #NECTAR_ON} runs it
+     * as drawn.
+     */
+    public static final String NECTAR = "NECTAR";
+    /** {@link #NECTAR}'s choices, in order: the default first. */
+    public static final String NECTAR_OFF = "OFF";
+    public static final String NECTAR_ON = "ON";
+    /** {@link #NECTAR_ON}'s index among {@link #NECTAR}'s choices. */
+    public static final int NECTAR_ON_INDEX = 1;
+    /**
+     * The commands that exist only for the human player's NECTAR: the light that calls the roll, the
+     * intake run while a wait holds for it, and the one-piece shot that fires it. With {@link #NECTAR}
+     * OFF the kit drops each, and a wait run alongside CatchNectar is resolved at once as if the
+     * NECTAR never came.
+     */
+    public static final List<String> NECTAR_COMMANDS =
+            Collections.unmodifiableList(Arrays.asList("CallNectar", "CatchNectar", "LaunchOneAimed"));
+
+    /**
      * The reserved name of a drawn route choice between a third TIP and the park (R-Clockwise's), the
      * TIP's leg first. It is not a row of its own: {@code AutoKit.route} drives its TIP leg on
      * {@link #TIPS_FIRST} and its park leg on {@link #PARK_FIRST}, so {@link #ENDGAME} decides both
@@ -165,10 +187,33 @@ public final class AutoOption {
         return drawnRows(drawn).toArray(new AutoOption[0]);
     }
 
+    /** {@link #NECTAR}: OFF (the default) or ON. */
+    public static AutoOption nectar() {
+        return choice(NECTAR, NECTAR_OFF, NECTAR_ON);
+    }
+
+    /** Whether an Auto whose generated {@code COMMANDS} are {@code commands} uses one of {@link #NECTAR_COMMANDS}. */
+    public static boolean usesNectar(String... commands) {
+        for (String command : commands) if (NECTAR_COMMANDS.contains(command)) return true;
+        return false;
+    }
+
+    /**
+     * {@code menu}, with the {@link #NECTAR} row when the Auto uses a NECTAR command: after the drawn rows, before
+     * the {@link #ENDGAME} row, which stays last where there is one. Else the same rows.
+     */
+    public static AutoOption[] withNectar(AutoOption[] menu, String... commands) {
+        if (!usesNectar(commands)) return menu;
+        List<AutoOption> out = new java.util.ArrayList<>(Arrays.asList(menu));
+        int at = !out.isEmpty() && ENDGAME.equals(out.get(out.size() - 1).name) ? out.size() - 1 : out.size();
+        out.add(at, nectar());
+        return out.toArray(new AutoOption[0]);
+    }
+
     private static List<AutoOption> drawnRows(AutoOption... drawn) {
         List<AutoOption> out = new java.util.ArrayList<>();
         for (AutoOption option : drawn) {
-            if (PRIORITY.equals(option.name) || ENDGAME.equals(option.name)) continue;
+            if (PRIORITY.equals(option.name) || ENDGAME.equals(option.name) || NECTAR.equals(option.name)) continue;
             out.add(option);
         }
         return out;

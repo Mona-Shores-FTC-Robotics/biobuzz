@@ -40,6 +40,11 @@ Controls page and the printed cheat sheet are the only place for those.
       FIX IT`. At 20 s R then drives the wall side to the left end, puts its four in the LEFT CELL
       if it is still up, and parks on `RIGHT_PARK`, beside a partner on `LEFT_PARK`. Ask the
       partner where it parks and when; one in that lane, or still there after 20 s, means stay safe.
+- [ ] **NECTAR: OFF or ON?** R-Solo, L-NoCross, R-LeftUnderHive, L-RightUnderHive and both Clockwise halves have
+      a `NECTAR` row on the INIT menu, `OFF` by default (mentor, 29 Nov 2026): the Auto runs POLLEN only, with no
+      light for the human player and no wait for a roll. Turn it `ON` (D-pad down to the row, right once) only once
+      the NECTAR transfer has worked on this robot, and tell the human player to roll. On a pair, set each half for
+      its own robot.
 - [ ] **R-Solo, L-NoCross, R-NoCross: Endgame, TIPS FIRST or PARK FIRST?** The paired three-TIP Autos
       (R-/L-RightUnderHive, R-/L-LeftUnderHive, R-/L-Clockwise) have no Endgame row and always run TIPS FIRST
       (mentor, 28 Nov 2026): nothing to set there. On R-Solo and the NoCross pair the last row of the INIT menu reads

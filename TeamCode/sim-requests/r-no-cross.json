@@ -29,6 +29,15 @@
       }
     },
     {
+      "name": "NECTAR OFF (POLLEN only, the INIT default): Everything goes smoothly",
+      "partner": "LNoCrossAuto",
+      "partnerPicks": {
+        "if no TIP 1": "WAIT FOR PARTNER FIX",
+        "NECTAR": "OFF"
+      },
+      "humanAimRolls": "none"
+    },
+    {
       "name": "Everything goes smoothly, R on CROSS AND FIX IT",
       "partner": "LNoCrossAuto",
       "partnerPicks": {
@@ -106,5 +115,8 @@
     "SimNote": "27 Nov 2026: pared to one row per partner kind, best case (mentor); 28 Nov 2026: L-NoCross takes the human player's NECTAR 1 at NECTAR_LEFT_CATCH (rolled from the playbook mark), with NECTAR absent and late cases"
   },
   "usual": true,
-  "scenario": "best"
+  "scenario": "best",
+  "partnerPicks": {
+    "NECTAR": "ON"
+  }
 }
