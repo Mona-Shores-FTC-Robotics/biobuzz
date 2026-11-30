@@ -322,14 +322,15 @@ public class TurretHomeSwitchTest {
     }
 
     @Test
-    public void theInitLineSaysWhereTheTurretAimsFromItsMark() {
-        assertEquals("aiming 5.0\u00b0 left of the mark (aim offset), now +5.3\u00b0",
-                TurretSubsystem.aimingText(5.0, 0.3));
-        assertEquals("aiming 2.0\u00b0 right of the mark (aim offset), now -2.0\u00b0",
-                TurretSubsystem.aimingText(-2.0, 0.0));
-        assertEquals("aiming straight at the mark, now +0.4\u00b0", TurretSubsystem.aimingText(0.0, 0.4));
-        assertEquals("aiming straight at the mark, angle unknown",
-                TurretSubsystem.aimingText(0.0, Double.NaN));
+    public void theInitLineIsPlainWords() {
+        assertEquals("finding its zero: wait before PLAY",
+                TurretSubsystem.autoInitWords(TurretHomeSweep.State.SEARCH, 5.0, 40.0));
+        assertEquals("zeroed on the magnet \u2713 \u00b7 aims 5.0\u00b0 left, now +5.3\u00b0",
+                TurretSubsystem.autoInitWords(TurretHomeSweep.State.FOUND, 5.0, 0.3));
+        assertEquals("magnet not found: zeroed where it stands \u00b7 aims 2.0\u00b0 right, now -2.0\u00b0",
+                TurretSubsystem.autoInitWords(TurretHomeSweep.State.NOT_FOUND, -2.0, 0.0));
+        assertEquals("zeroed where it stands \u00b7 aims straight",
+                TurretSubsystem.autoInitWords(TurretHomeSweep.State.IDLE, 0.0, Double.NaN));
     }
 
     @Test
