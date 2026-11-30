@@ -308,15 +308,17 @@ public class ClockwiseAutoTest {
     }
 
     /**
-     * L2 "no": RIGHT is not up by T4 (22 s), so L parks on LEFT_AIMED_PARK at once and, LEFT being still up,
-     * fires its load at LEFT from there with the turret (LaunchAllAimed) to finish TIP 2.
+     * L2 "no": RIGHT is not up by T4 (22 s), so L parks on LEFT_AIMED_PARK and, LEFT being still up, fires its
+     * load at LEFT from there with the turret (LaunchAllAimed) to finish TIP 2. It waited facing the HIVE, so it
+     * first makes its turn to the catch heading (0.3 s on the robot, a path's 0.5 s here), where the park was drawn
+     * from, and then parks at once.
      */
     @Test public void leftParksAndFiresAtLeftFromItsParkWhenRightIsNotUpByT4() {
         secondTip = 25;
         run(LClockwiseAuto.build(kit(), false));
         assertEquals("the preloads only", 1, count("LaunchAll"));
         assertEquals("the park shot", 1, count("LaunchAllAimed"));
-        assertTrue(drive.parkAt >= 22.0 && drive.parkAt < 22.5);
+        assertTrue("after the turn, then at once: " + drive.parkAt, drive.parkAt >= 22.0 && drive.parkAt < 23.0);
         assertTrue("after the park: " + startedAt.get("LaunchAllAimed"), startedAt.get("LaunchAllAimed") > drive.parkAt);
         parkedLeft();
     }
