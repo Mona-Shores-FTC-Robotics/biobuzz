@@ -27,7 +27,7 @@ public final class LNoCrossAuto {
     public static final String[] COMMANDS = {"CallNectar", "CatchNectar", "LaunchAll", "LaunchAllAimed", "LaunchOneAimed", "PickFlower", "SpinUp"};
 
     /** Registered robot triggers this Auto uses; checked when the OpMode initialises. */
-    public static final String[] TRIGGERS = {"CellUp", "NectarIn", "RightCellUp"};
+    public static final String[] TRIGGERS = {"CellLastSeenUp", "CellUp", "NectarIn", "RightCellUp"};
 
     /** The alliance the Auto was drawn for ("RED" or "BLUE"); the other alliance runs it rotated half a turn about the field centre. */
     public static final String DRAWN_FOR = "RED";
@@ -124,7 +124,7 @@ public final class LNoCrossAuto {
                                                                                 kit.when("NectarIn").then(
                                                                                         kit.firstOf("LEFT still up, before 12 s? (one extra for TIP 2)",
                                                                                                 kit.atMatchSeconds(12),
-                                                                                                kit.when("CellUp").then(
+                                                                                                kit.when("CellLastSeenUp").then(
                                                                                                         kit.command("LaunchOneAimed"))))),
                                                                         kit.path("Turn to the SCORING FLOWER from NECTAR_LEFT_CATCH", turnToTheScoringFlowerFromNectarLeftCatch, 0.9, scoringFlowerStagingPark, 1.7),
                                                                         kit.command("PickFlower", 8),

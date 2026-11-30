@@ -19,6 +19,7 @@ import org.firstinspires.ftc.teamcode.localization.TeamSpot;
 import org.firstinspires.ftc.teamcode.localization.generated.TeamSpots;
 import org.firstinspires.ftc.teamcode.opmodes.auto.generated.LClockwiseAuto;
 import org.firstinspires.ftc.teamcode.opmodes.auto.generated.RClockwiseAuto;
+import org.firstinspires.ftc.teamcode.util.FieldFrame;
 import org.junit.Before;
 import org.junit.Test;
 
@@ -84,6 +85,9 @@ public class ClockwiseAutoTest {
                 .trigger("NectarIn", () -> now >= nectarAt)
                 .trigger("LeftCellUp", () -> now >= firstTip && now < secondTip)
                 .trigger("RightCellUp", () -> now >= secondTip + 0.7)
+                // The CELL at the robot's end, last seen up: this fake camera always sees, so it is that CELL's state.
+                .trigger("CellLastSeenUp", () -> drive.pose.y() >= FieldFrame.FIELD_CENTRE_INCHES
+                        ? now >= firstTip && now < secondTip : now >= secondTip + 0.7)
                 .trigger("Always", () -> true);
         return new AutoKit(drive, registry, () -> now).trace(trace::add).picks(new AutoKit.Picks() {
             // Nothing picked unless a test picks it. The pair has no Endgame row, so it always runs TIPS FIRST.
@@ -304,15 +308,17 @@ public class ClockwiseAutoTest {
     }
 
     /**
-     * L2 "no": RIGHT is not up by T4 (22 s), so L parks on LEFT_AIMED_PARK at once and, LEFT being still up,
-     * fires its load at LEFT from there with the turret (LaunchAllAimed) to finish TIP 2.
+     * L2 "no": RIGHT is not up by T4 (22 s), so L parks on LEFT_AIMED_PARK and, LEFT being still up, fires its
+     * load at LEFT from there with the turret (LaunchAllAimed) to finish TIP 2. It waited facing the HIVE, so it
+     * first makes its turn to the catch heading (0.3 s on the robot, a path's 0.5 s here), where the park was drawn
+     * from, and then parks at once.
      */
     @Test public void leftParksAndFiresAtLeftFromItsParkWhenRightIsNotUpByT4() {
         secondTip = 25;
         run(LClockwiseAuto.build(kit(), false));
         assertEquals("the preloads only", 1, count("LaunchAll"));
         assertEquals("the park shot", 1, count("LaunchAllAimed"));
-        assertTrue(drive.parkAt >= 22.0 && drive.parkAt < 22.5);
+        assertTrue("after the turn, then at once: " + drive.parkAt, drive.parkAt >= 22.0 && drive.parkAt < 23.0);
         assertTrue("after the park: " + startedAt.get("LaunchAllAimed"), startedAt.get("LaunchAllAimed") > drive.parkAt);
         parkedLeft();
     }
