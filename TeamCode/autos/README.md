@@ -176,16 +176,24 @@ L on WAIT FOR PARTNER FIX, the rolls in `sim-requests/r-no-cross.json`, placehol
 | NECTAR absent (dropped mid-zone) | 83 | 80 (one piece fewer from a worse spot) |
 
 Both robots parked in every other run, with no contact and nothing over the centre line; no run made a third TIP.
-**Beside a partner that shoots its preloads at RIGHT and parks** (`partner-r-launch-park`, `sim-requests/l-no-cross.json`,
-120 seeds) it is a little worse than before: that stand-in parks at (9.6, 95.7), beside the human player's release mark,
-by about 5 s, so no NECTAR is rolled (the human waits while a robot is on the mark). 2+ TIPs 78 against 82 (last shot
-2 s) and 66 against 70 (5 s), from the weaker final-volley spot; and with a late TIP 1 on CROSS AND FIX IT the drive
-back to `LEFT_AUTO_HIVE` first leaves L unparked in 19 of 120 (last shot 2 s; before, none), its late volley going first
-on TIPS FIRST. Ask such a partner to park clear of the LOADING ZONE's wall end, or run the Endgame row's PARK FIRST.
+**Beside a partner that shoots its preloads at RIGHT and parks** (`sim-requests/l-no-cross.json`, Fruitport calibration,
+120 seeds) the partner must keep off our human player's release mark (8, 98.3) until 12 s: the human waits while a robot
+is near it, and L holds for the roll only until 12 s (mentor, 30 Nov 2026; `tools/states-scout/build.py` asks it,
+`doc/drive-coach-checklist.md`). The stand-in that keeps the rule, `partner-r-launch-park-clear`, waits after its shot at
+(12, 72), along the wall beside the HIVE, and parks at 12 s: 2+ TIPs in 99 of 120 (last shot 2 s) and 76 (5 s), L parked
+in all. The old `partner-r-launch-park`, parked on the mark by about 5 s, is kept as the cost: no NECTAR is rolled, 78 and
+66, the same as NECTAR OFF. In the simulator a partner entering the zone at 10 s or later costs nothing; at 9 s the NECTAR
+is lost when its last shot leaves at 5 s, and at 6 s it is lost every time. **When no NECTAR came** (the hold's 12 s row,
+or NECTAR OFF, which takes that row at once) L fires the SCORING FLOWER's four locked from `LEFT_AUTO_HIVE`, as before the
+NECTAR; with the NECTAR in, turret-aimed from `L_NOCROSS_OBSERVE`. (In the simulator both spots are 39 in from the CELL and
+score alike; `LEFT_AUTO_HIVE` is the one the robot has fired from.)
 None of it has run on a robot (`doc/robot-todo.md`, "Human NECTAR in AUTO").
 **When TIP 1 does not come, the drive team picks what L-NoCross does** (INIT row `if no TIP 1`,
-17 Nov 2026, mentor): **CROSS AND FIX IT** (as drawn) crosses under the HIVE to
-`RIGHT_AUTO_FIX_TIP` and fixes TIP 1 itself, for a partner that will not shoot at its CELL
+17 Nov 2026, mentor): **CROSS AND FIX IT** (as drawn) crosses under the HIVE straight from `L_NOCROSS_OBSERVE` to
+`RIGHT_AUTO_FIX_TIP` (30 Nov 2026: no stop at `LEFT_AUTO_HIVE` first, about 1 s sooner; with the stop, a TIP 1 that
+came just after the wait left 19 of 120 runs unparked; the cost: beside a partner dead on its start, on TIPS FIRST, L now
+reaches its last LEFT volley in time and fires it instead of parking in 65 of 120, where PARK FIRST parks in all) and
+fixes TIP 1 itself, for a partner that will not shoot at its CELL
 again; **WAIT FOR PARTNER FIX** stays on `L_NOCROSS_OBSERVE` and waits for the LEFT CELL until 23 s, for a
 partner that fixes its own miss, then runs the same cycle from there with no NECTAR hold (a route through
 `LEFT_AUTO_HIVE` left about a second later and touched R's CROSS AND FIX IT in 8 of 120 simulated runs). Beside R-NoCross pick WAIT FOR PARTNER FIX: R-NoCross fixes a missed
@@ -328,7 +336,7 @@ they said" and "breaks down partway" are not modelled (mentor, 3 Nov 2026). The 
 
 | Auto | Alone | On time | Missing | Dead |
 |---|---|---|---|---|
-| L-NoCross | yes | `partner-r-launch-park`, last shot at 2, 5, 8 and 12 s: our partner wait runs to 6, 9, 12 and 16 s (seen: 1.0–5.3 s) | the same, said 5 and 8 s; and missed, staying on its start to 10.3 or 12.3 s (`startDelayS`) | `partner-r-broken-down`, said 8 s: we wait to 12 s, then take the Otherwise branch (never seen) |
+| L-NoCross | yes | `partner-r-launch-park-clear` (`partner-r-launch-park` parks on our release mark: the cost), last shot at 2, 5, 8 and 12 s: our partner wait runs to 6, 9, 12 and 16 s (seen: 1.0–5.3 s) | the same, said 5 and 8 s; and missed, staying on its start to 10.3 or 12.3 s (`startDelayS`) | `partner-r-broken-down`, said 8 s: we wait to 12 s, then take the Otherwise branch (never seen) |
 | R-NoCross | yes | `partner-l-tip-park` at 50 in/s; `partner-leave-park`; `partner-still` | the same | `partner-l-broken-down` (never seen) |
 | R-Solo | yes | `partner-leave-park`, `partner-still`; `partner-park-1` (never seen). Not `partner-l-tip-park`: a partner that shoots at LEFT is not who R-Solo runs beside (mentor, 28 Nov 2026) | | `partner-l-broken-down` (never seen) |
 | R-Solo-Nudge (draft, `drafts/`) | yes | `partner-push-start`, pushable: pushed off the wall into the LOADING ZONE | | |
@@ -498,7 +506,7 @@ A Wait step's **Otherwise** steps run only if the wait times out. Its **then** p
 after them:
 
 - **go on with the steps below**: the robot carries on with the steps under the wait, as if the
-  TIP had come (L-NoCross: back to `LEFT_AUTO_HIVE`, then the rest of the plan).
+  TIP had come (L-NoCross: back to `LEFT_AUTO_HIVE` from `RIGHT_AUTO_FIX_TIP`, then the rest of the plan).
 - **park**: the Otherwise ends with its own Park step, and the steps under the wait run only when
   the TIP comes. In the `.pp` and the Java the wait is then the Auto's last step, each of its two
   outcomes holding the rest of its own route.

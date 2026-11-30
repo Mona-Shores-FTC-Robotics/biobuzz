@@ -495,7 +495,7 @@ has run on a robot. Simulated at Fruitport rates with FLOWER picks 4 of 4 and no
 every one parked, one contact; the failures are NECTARs not caught (NECTAR 1 82 of 120, NECTAR 2 71 of 108) with a
 missed shot, so the checks below in this order decide it.
 **Clockwise takes NECTAR too** (draft #797, promoted 28 Nov 2026): R-Clockwise at `NECTAR_LEFT_CATCH` (receive until 16.2 s), L-Clockwise at `NECTAR_RIGHT_CATCH` (until 24 s); the checks below cover both, and the pair's first run together waits on them.
-**L-NoCross takes NECTAR 1 too** (drafts #800 and #805, promoted 28 Nov 2026): after TIP 1 it turns from `L_NOCROSS_OBSERVE` onto `NECTAR_LEFT_CATCH`, fires its preloads there turret-aimed, holds until 12 s and fires the NECTAR at LEFT, then picks the SCORING FLOWER and fires it turret-aimed from `L_NOCROSS_OBSERVE` (290°); the checks below cover it, and its first run beside R-NoCross waits on them. (The 342° turret swing the simulator logged before that last volley was the simulator's own turret model, fixed in #812; the robot's turret holds its arc's edge.)
+**L-NoCross takes NECTAR 1 too** (drafts #800 and #805, promoted 28 Nov 2026): after TIP 1 it turns from `L_NOCROSS_OBSERVE` onto `NECTAR_LEFT_CATCH`, fires its preloads there turret-aimed, holds until 12 s and fires the NECTAR at LEFT, then picks the SCORING FLOWER and fires it turret-aimed from `L_NOCROSS_OBSERVE` (290°), or, when no NECTAR came by 12 s or the NECTAR row is OFF, locked from `LEFT_AUTO_HIVE` (30 Nov 2026); the checks below cover it, and its first run beside R-NoCross waits on them. (The 342° turret swing the simulator logged before that last volley was the simulator's own turret model, fixed in #812; the robot's turret holds its arc's edge.)
 
 - [ ] **The LEFT offset volley against `LEFT_AUTO_HIVE`** (decides the shared LEFT NECTAR spot). HIVE
       upright with the LEFT CELL set up, 4 POLLEN a volley, phone filming the CELL. **A:** 5 volleys from
@@ -905,6 +905,9 @@ reference. Keep both turrets locked; do not spend this session tuning benched Au
    **Partner wait:** drawn to give up at 9 s (was 8.5), and the INIT line reads "waiting for
    TIP 1 until 9 s"; D-pad left and right move that second. In the run with a partner that
    never makes TIP 1, check the no-TIP route still parks in time, starting half a second later.
+   **CROSS AND FIX IT crosses straight from `L_NOCROSS_OBSERVE`** (no stop at `LEFT_AUTO_HIVE` first, 30 Nov 2026):
+   in the no-TIP run, film the crossing and check it clears the Red HIVE's end and feet (the drawn path passes the
+   HIVE's end about 0.7 in nearer than before, at x 58.4) and reaches `RIGHT_AUTO_FIX_TIP` about 1 s sooner.
 2. **R-NoCross** (formerly R-Partner-Tip). Qualify the right-side actions, then run it
    together with L-NoCross as the coordinated two-TIP baseline. Its CELL-up wait runs
    until 20 s on the match clock ("waiting for TIP 2 until 20 s" in INIT); then its

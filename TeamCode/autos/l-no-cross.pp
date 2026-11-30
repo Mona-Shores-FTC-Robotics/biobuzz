@@ -201,27 +201,6 @@
       }
     },
     {
-      "id": "lnc-restore-hive",
-      "color": "#59a14f",
-      "name": "No TIP 1: restore the existing LEFT_AUTO_HIVE repair entry",
-      "locked": false,
-      "waitBeforeMs": 0,
-      "waitAfterMs": 0,
-      "waitBeforeName": "",
-      "waitAfterName": "",
-      "kind": "atomic",
-      "endPoint": {
-        "x": 61.4,
-        "y": 120.45
-      },
-      "controlPoints": [],
-      "heading": {
-        "type": "linear",
-        "startDeg": 290,
-        "endDeg": 268.9
-      }
-    },
-    {
       "id": "line-mw0c4s32-8noomj",
       "color": "#9c755f",
       "name": "LEFT_AUTO_HIVE park",
@@ -260,7 +239,7 @@
     {
       "id": "line-mw0eq8bt-go9gl6",
       "color": "#b07aa1",
-      "name": "under the HIVE to RIGHT_AUTO_FIX_TIP",
+      "name": "No TIP 1: from L_NOCROSS_OBSERVE under the HIVE to RIGHT_AUTO_FIX_TIP",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
@@ -273,12 +252,12 @@
       },
       "controlPoints": [
         {
-          "x": 52,
-          "y": 100
+          "x": 58,
+          "y": 108
         },
         {
-          "x": 68.26574509695736,
-          "y": 72.987287864473
+          "x": 66.5,
+          "y": 74
         },
         {
           "x": 58.7,
@@ -287,7 +266,7 @@
       ],
       "heading": {
         "type": "piecewise",
-        "startDeg": 268.9,
+        "startDeg": 290,
         "endDeg": 90,
         "degrees": 0,
         "reverse": false,
@@ -300,8 +279,8 @@
               "reversed": false,
               "continueFromPrevious": false,
               "parameters": {
-                "startDeg": 268.9,
-                "endDeg": 268.9
+                "startDeg": 290,
+                "endDeg": 290
               }
             },
             {
@@ -311,7 +290,7 @@
               "reversed": false,
               "continueFromPrevious": false,
               "parameters": {
-                "startDeg": 268.9,
+                "startDeg": 290,
                 "endDeg": 90
               }
             },
@@ -949,11 +928,11 @@
     },
     {
       "kind": "path",
-      "lineId": "lnc-restore-hive"
+      "lineId": "line-mw0eq8bt-go9gl6"
     },
     {
       "kind": "path",
-      "lineId": "line-mw0c4s32-8noomj"
+      "lineId": "line-mw0rkae5-kh7tv8"
     },
     {
       "kind": "path",
@@ -961,11 +940,7 @@
     },
     {
       "kind": "path",
-      "lineId": "line-mw0eq8bt-go9gl6"
-    },
-    {
-      "kind": "path",
-      "lineId": "line-mw0rkae5-kh7tv8"
+      "lineId": "line-mw0c4s32-8noomj"
     },
     {
       "kind": "path",
@@ -1149,7 +1124,6 @@
       "lnc-shot-park": "LEFT_PARK",
       "lnc-shot-flower": "SCORING_FLOWER_STAGING",
       "lnc-flower-shot": "L_NOCROSS_OBSERVE",
-      "lnc-restore-hive": "LEFT_AUTO_HIVE",
       "lnc-observe-receive": "NECTAR_LEFT_CATCH",
       "lnc-observe-park": "LEFT_PARK"
     },
@@ -1204,12 +1178,68 @@
                       {
                         "id": "lnc-nectar-catch",
                         "kind": "firstOf",
-                        "label": "Earned NECTAR 1 by 12 s? (otherwise take the SCORING FLOWER)",
+                        "label": "Earned NECTAR 1 by 12 s? (otherwise take the SCORING FLOWER and fire it from LEFT_AUTO_HIVE)",
                         "rows": [
                           {
                             "afterMs": 12000,
                             "matchClock": true,
-                            "cards": []
+                            "cards": [
+                              {
+                                "id": "lnc-nonectar-turn-flower",
+                                "kind": "path",
+                                "lineId": "lnc-shot-flower",
+                                "park": false
+                              },
+                              {
+                                "id": "lnc-nonectar-pick",
+                                "kind": "action",
+                                "name": "PickFlower",
+                                "timeoutS": 8
+                              },
+                              {
+                                "id": "lnc-nonectar-to-hive",
+                                "kind": "path",
+                                "lineId": "line-mw0c4s2t-m8fs6x",
+                                "park": false
+                              },
+                              {
+                                "id": "lnc-nonectar-cell",
+                                "kind": "firstOf",
+                                "label": "No NECTAR: LEFT still up by 23 s? (the SCORING FLOWER's four from LEFT_AUTO_HIVE)",
+                                "rows": [
+                                  {
+                                    "when": [
+                                      "CellUp"
+                                    ],
+                                    "cards": [
+                                      {
+                                        "id": "lnc-nonectar-launch",
+                                        "kind": "action",
+                                        "name": "LaunchAll"
+                                      },
+                                      {
+                                        "id": "lnc-nonectar-park-shot",
+                                        "kind": "path",
+                                        "lineId": "line-lnc-park-1",
+                                        "park": true
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "afterMs": 23000,
+                                    "matchClock": true,
+                                    "cards": [
+                                      {
+                                        "id": "lnc-nonectar-park-timeout",
+                                        "kind": "path",
+                                        "lineId": "line-lnc-park-2",
+                                        "park": true
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
                           },
                           {
                             "when": [
@@ -1239,66 +1269,66 @@
                                     ]
                                   }
                                 ]
+                              },
+                              {
+                                "id": "lnc-turn-flower",
+                                "kind": "path",
+                                "lineId": "lnc-shot-flower",
+                                "park": false
+                              },
+                              {
+                                "id": "lnc-pick-flower",
+                                "kind": "action",
+                                "name": "PickFlower",
+                                "timeoutS": 8
+                              },
+                              {
+                                "id": "lnc-turn-shot",
+                                "kind": "path",
+                                "lineId": "lnc-flower-shot",
+                                "park": false
+                              },
+                              {
+                                "id": "lnc-final-cell",
+                                "kind": "firstOf",
+                                "label": "LEFT still up by 23 s? (the SCORING FLOWER's four)",
+                                "rows": [
+                                  {
+                                    "when": [
+                                      "CellUp"
+                                    ],
+                                    "cards": [
+                                      {
+                                        "id": "lnc-flower-aimed",
+                                        "kind": "action",
+                                        "name": "LaunchAllAimed"
+                                      },
+                                      {
+                                        "id": "lnc-park-shot",
+                                        "kind": "path",
+                                        "lineId": "lnc-observe-park",
+                                        "park": true
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "afterMs": 23000,
+                                    "matchClock": true,
+                                    "cards": [
+                                      {
+                                        "id": "lnc-park-timeout",
+                                        "kind": "path",
+                                        "lineId": "lnc-observe-park",
+                                        "park": true
+                                      }
+                                    ]
+                                  }
+                                ]
                               }
                             ]
                           }
                         ],
                         "alongside": "CatchNectar"
-                      },
-                      {
-                        "id": "lnc-turn-flower",
-                        "kind": "path",
-                        "lineId": "lnc-shot-flower",
-                        "park": false
-                      },
-                      {
-                        "id": "lnc-pick-flower",
-                        "kind": "action",
-                        "name": "PickFlower",
-                        "timeoutS": 8
-                      },
-                      {
-                        "id": "lnc-turn-shot",
-                        "kind": "path",
-                        "lineId": "lnc-flower-shot",
-                        "park": false
-                      },
-                      {
-                        "id": "lnc-final-cell",
-                        "kind": "firstOf",
-                        "label": "LEFT still up by 23 s? (the SCORING FLOWER's four)",
-                        "rows": [
-                          {
-                            "when": [
-                              "CellUp"
-                            ],
-                            "cards": [
-                              {
-                                "id": "lnc-flower-aimed",
-                                "kind": "action",
-                                "name": "LaunchAllAimed"
-                              },
-                              {
-                                "id": "lnc-park-shot",
-                                "kind": "path",
-                                "lineId": "lnc-observe-park",
-                                "park": true
-                              }
-                            ]
-                          },
-                          {
-                            "afterMs": 23000,
-                            "matchClock": true,
-                            "cards": [
-                              {
-                                "id": "lnc-park-timeout",
-                                "kind": "path",
-                                "lineId": "lnc-observe-park",
-                                "park": true
-                              }
-                            ]
-                          }
-                        ]
                       }
                     ]
                   },
@@ -1335,12 +1365,6 @@
                     ],
                     "label": "CROSS AND FIX IT",
                     "cards": [
-                      {
-                        "id": "lnc-restore-hive",
-                        "kind": "path",
-                        "lineId": "lnc-restore-hive",
-                        "park": false
-                      },
                       {
                         "id": "c-mw0eq8bt-2vuzy",
                         "kind": "path",
@@ -1659,11 +1683,12 @@
       "c-mw0c4s2t-lhsjw-keep": "line-mw0c4s32-8noomj",
       "lnc-turn-flower": "line-mw0c4s32-ave4gg",
       "lnc-turn-shot": "lnc-observe-park",
-      "lnc-restore-hive": "line-mw0c4s32-8noomj",
       "lnc-observe-receive": "lnc-shot-park",
       "lnw-turn-catch": "lnc-shot-park",
       "lnw-turn-flower": "line-mw0c4s32-ave4gg",
-      "lnw-turn-shot": "lnc-observe-park"
+      "lnw-turn-shot": "lnc-observe-park",
+      "lnc-nonectar-turn-flower": "line-mw0c4s32-ave4gg",
+      "lnc-nonectar-to-hive": "line-mw0c4s32-8noomj"
     },
     "teamSpots": [
       "LEFT_AUTO_HIVE",
