@@ -785,6 +785,7 @@
         "LeftCellUp",
         "RightCellUp",
         "CellUp",
+        "CellLastSeenUp",
         "Tip",
         "CameraBlind",
         "Always",
@@ -924,17 +925,6 @@
                 "kind": "path",
                 "lineId": "r-lane-north-flower",
                 "park": false
-              },
-              {
-                "id": "r-c-lane-flower-call",
-                "kind": "action",
-                "name": "CallNectar"
-              },
-              {
-                "id": "r-c-lane-flower-turn",
-                "kind": "path",
-                "lineId": "r-turn-catch",
-                "park": false
               }
             ]
           },
@@ -971,17 +961,6 @@
                 "kind": "path",
                 "lineId": "r-lane-north-garden",
                 "park": false
-              },
-              {
-                "id": "r-c-lane-garden-call",
-                "kind": "action",
-                "name": "CallNectar"
-              },
-              {
-                "id": "r-c-lane-garden-turn",
-                "kind": "path",
-                "lineId": "r-turn-catch",
-                "park": false
               }
             ]
           }
@@ -991,13 +970,24 @@
       {
         "id": "r-stop-2",
         "kind": "firstOf",
-        "label": "R2: LEFT up by 15.5 s, otherwise park",
+        "label": "R2: LEFT up by 15.5 s, watched facing the HIVE before the turn to the LOADING ZONE, otherwise park",
         "rows": [
           {
             "when": [
               "LeftCellUp"
             ],
             "cards": [
+              {
+                "id": "r-call",
+                "kind": "action",
+                "name": "CallNectar"
+              },
+              {
+                "id": "r-c-turn",
+                "kind": "path",
+                "lineId": "r-turn-catch",
+                "park": false
+              },
               {
                 "id": "r-launch-left",
                 "kind": "action",
@@ -1026,7 +1016,7 @@
                         "rows": [
                           {
                             "when": [
-                              "LeftCellUp"
+                              "CellLastSeenUp"
                             ],
                             "cards": [
                               {
@@ -1175,6 +1165,12 @@
             "matchClock": true,
             "cards": [
               {
+                "id": "r-c-turn-late",
+                "kind": "path",
+                "lineId": "r-turn-catch",
+                "park": false
+              },
+              {
                 "id": "r-c-to-hold-late",
                 "kind": "path",
                 "lineId": "r-catch-to-hold",
@@ -1246,8 +1242,8 @@
       "r-c-catch": "r-catch-park",
       "r-c-cross-back": "r-right-park",
       "r-c-to-hold-late": "r-hold-park",
-      "r-c-lane-flower-turn": "r-catch-park",
-      "r-c-lane-garden-turn": "r-catch-park"
+      "r-c-turn": "r-catch-park",
+      "r-c-turn-late": "r-catch-park"
     },
     "teamSpots": [
       "GARDEN_STAGING",

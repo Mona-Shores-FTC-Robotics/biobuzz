@@ -19,6 +19,7 @@ import org.firstinspires.ftc.teamcode.localization.TeamSpot;
 import org.firstinspires.ftc.teamcode.localization.generated.TeamSpots;
 import org.firstinspires.ftc.teamcode.opmodes.auto.generated.LClockwiseAuto;
 import org.firstinspires.ftc.teamcode.opmodes.auto.generated.RClockwiseAuto;
+import org.firstinspires.ftc.teamcode.util.FieldFrame;
 import org.junit.Before;
 import org.junit.Test;
 
@@ -84,6 +85,9 @@ public class ClockwiseAutoTest {
                 .trigger("NectarIn", () -> now >= nectarAt)
                 .trigger("LeftCellUp", () -> now >= firstTip && now < secondTip)
                 .trigger("RightCellUp", () -> now >= secondTip + 0.7)
+                // The CELL at the robot's end, last seen up: this fake camera always sees, so it is that CELL's state.
+                .trigger("CellLastSeenUp", () -> drive.pose.y() >= FieldFrame.FIELD_CENTRE_INCHES
+                        ? now >= firstTip && now < secondTip : now >= secondTip + 0.7)
                 .trigger("Always", () -> true);
         return new AutoKit(drive, registry, () -> now).trace(trace::add).picks(new AutoKit.Picks() {
             // Nothing picked unless a test picks it. The pair has no Endgame row, so it always runs TIPS FIRST.
