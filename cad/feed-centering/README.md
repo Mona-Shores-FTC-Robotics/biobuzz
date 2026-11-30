@@ -47,7 +47,6 @@ flywheel toward the other. Feeder axles at z 6, flywheel axles at z 150.
 |---|---|---|
 | `nectar_launch_guide_v3.stl` / `.3mf` | The guide, outer flat face down on the bed | 2 per robot (one each side) |
 | `nectar_launch_guide_v3.step` | The guide in the launcher assembly's coordinates: insert at the origin and it lands on v2 | |
-| `nectar_launch_guide_v3_column_frame.step` | The same, with the ball column on the Z axis | |
 | `nectar_launch_guide_v2_source.step` | v2, cut out of the export, that v3 is built on | |
 | `parts.py` | Makes them. Every size is a constant at the top | `pip install cadquery` |
 

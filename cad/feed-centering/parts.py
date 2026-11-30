@@ -147,6 +147,5 @@ if __name__ == "__main__":
     print("pilot depths", [round(pilot_depth(u, z), 1) for u, z in SCREW_SPOTS])
     cq.exporters.export(cq.Workplane().add(g), os.path.join(HERE, "nectar_launch_guide_v3.step"))
     g_col = to_column(g)
-    cq.exporters.export(cq.Workplane().add(g_col), os.path.join(HERE, "nectar_launch_guide_v3_column_frame.step"))
     for ext in ("stl", "3mf"):
         cq.exporters.export(cq.Workplane().add(column_to_print(g_col)), os.path.join(HERE, f"nectar_launch_guide_v3.{ext}"))
