@@ -90,10 +90,10 @@ public final class FlowerPicker extends GrabRoutine {
          * The same in an Auto's {@code PickFlower}, inches: the stick stays down this much further out
          * than the nearest the push got, on the back-out and into the Auto's next drive, so a piece
          * shaken loose late still reaches the intake. The button pick keeps {@link #retractAfterBackIn}.
-         * 12 since 30 Nov 2026 (mentor, 19429 practice: with MULTI_PUSH and the stick down to 12 the
-         * picks took 4 and 3, more than at 6). NaN or negative: {@link #retractAfterBackIn}.
+         * The shared value is the button's 6, as before; 19429 holds it down to 12 ({@code RobotDifferences}).
+         * NaN or negative: {@link #retractAfterBackIn}.
          */
-        public double autoRetractAfterBackIn = 12.0;
+        public double autoRetractAfterBackIn = 6.0;
     }
 
     /** See {@link Stick}. */
