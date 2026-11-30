@@ -322,6 +322,17 @@ hold dragged the robot 2 in after it, and the first ball left while it moved.
       pieces and dwells as before. **Stop:** a loaded FLOWER's pick ends at 1.3 s with pieces left in it →
       `FlowerPicker.dwell.dwellEmptyMs` 0 (off, as before) and bring the logs. [PR #724]
 
+## 19429's FLOWER pick: two pushes, the stick down longer in an Auto (30 Nov 2026, 19429)
+
+- [ ] **R-Solo on 19429, at least 5 runs (10 picks, both FLOWERs), filmed from the side through the back-out
+      and the volley after.** Panels should read `FlowerPicker.routine` MULTI_PUSH and
+      `stick.autoRetractAfterBackIn` 12 with nothing typed (19429's `RobotDifferences` line). **Good:** 4 in at
+      least 8 of 10, the stick clear of the HIVE frame and the wall on the drive away. **Stop:** the stick
+      catches anything on the drive away → `autoRetractAfterBackIn` 6 in Panels; picks no better than the
+      3s before → `routine` MASTER; either way push the logs. [branch `claude/flower-auto-stick-down`]
+- [ ] **The Cross button on 19429 still lifts the stick at 6 in** (`retractAfterBackIn`): hold Cross at the WALL
+      FLOWER, the stick comes up early in the back-out as before, with two pushes now.
+
 ## Corner wheels and the stick-up GARDEN gather (Saturday 28 Nov 2026, both robots)
 
 Both robots have the corner wheels on Expansion Hub servo ports 1 (left) and 2 (right), and

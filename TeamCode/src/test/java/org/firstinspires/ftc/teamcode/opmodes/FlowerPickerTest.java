@@ -207,6 +207,25 @@ public class FlowerPickerTest {
     }
 
     @Test
+    public void anAutoKeepsTheStickDownToItsOwnDistanceAndTheButtonKeepsItsOwn() {
+        double button = FlowerPicker.stick.retractAfterBackIn;
+        double auto = FlowerPicker.stick.autoRetractAfterBackIn;
+        try {
+            FlowerPicker.stick.retractAfterBackIn = 6.0;
+            FlowerPicker.stick.autoRetractAfterBackIn = 12.0;
+            assertEquals(12.0, FlowerPicker.retractAfterBackInFor(true), EPS);
+            assertEquals("the button pick is unchanged", 6.0, FlowerPicker.retractAfterBackInFor(false), EPS);
+            FlowerPicker.stick.autoRetractAfterBackIn = Double.NaN;
+            assertEquals("a cleared Panels field falls back to the button's", 6.0, FlowerPicker.retractAfterBackInFor(true), EPS);
+            FlowerPicker.stick.autoRetractAfterBackIn = -1.0;
+            assertEquals(6.0, FlowerPicker.retractAfterBackInFor(true), EPS);
+        } finally {
+            FlowerPicker.stick.retractAfterBackIn = button;
+            FlowerPicker.stick.autoRetractAfterBackIn = auto;
+        }
+    }
+
+    @Test
     public void multiPushStaysItsDwellsAndTheMovesBetweenAndIsNoLongerThanMaster() {
         FlowerPicker.Routine was = FlowerPicker.routine;
         int count = FlowerPicker.multiPush.multiPushCount;
