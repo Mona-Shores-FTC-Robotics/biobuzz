@@ -1049,6 +1049,7 @@
         "LeftCellUp",
         "RightCellUp",
         "CellUp",
+        "CellLastSeenUp",
         "Tip",
         "CameraBlind",
         "Always",
@@ -1258,7 +1259,7 @@
                                   },
                                   {
                                     "when": [
-                                      "CellUp"
+                                      "CellLastSeenUp"
                                     ],
                                     "cards": [
                                       {

@@ -27,7 +27,7 @@ public final class RLeftUnderHiveAuto {
     public static final String[] COMMANDS = {"CallNectar", "CatchNectar", "LaunchAll", "LaunchAllAimed", "LaunchOneAimed", "PickFlower", "SpinUp"};
 
     /** Registered robot triggers this Auto uses; checked when the OpMode initialises. */
-    public static final String[] TRIGGERS = {"CellUp", "LeftCellUp", "NectarIn", "RightCellUp"};
+    public static final String[] TRIGGERS = {"CellLastSeenUp", "LeftCellUp", "NectarIn", "RightCellUp"};
 
     /** The alliance the Auto was drawn for ("RED" or "BLUE"); the other alliance runs it rotated half a turn about the field centre. */
     public static final String DRAWN_FOR = "RED";
@@ -131,15 +131,15 @@ public final class RLeftUnderHiveAuto {
                                                         kit.when("NectarIn").then(
                                                                 kit.firstOf("LEFT still up, and before 14.5 s? (fire NECTAR 1 at LEFT: TIP 2's spare; later, it rides to RIGHT)",
                                                                         kit.atMatchSeconds(14.5),
-                                                                        kit.when("CellUp").then(
+                                                                        kit.when("CellLastSeenUp").then(
                                                                                 kit.command("LaunchOneAimed")))),
                                                         kit.atMatchSeconds(14.5)),
                                                 kit.firstOf("LEFT volley done before 16 s, otherwise park",
                                                         kit.atMatchSeconds(16).then(
                                                                 kit.guarded("Timed out", nectarLeftCatchParkToRightPark, 2,
                                                                         kit.path("NECTAR_LEFT_CATCH park to RIGHT_PARK", nectarLeftCatchParkToRightPark, 2))),
-                                                        kit.when("CellUp").then(
-                                                                kit.guarded("If CellUp", wallLaneParkToRightPark, 2.7,
+                                                        kit.when("CellLastSeenUp").then(
+                                                                kit.guarded("If CellLastSeenUp", wallLaneParkToRightPark, 2.7,
                                                                         kit.path("NECTAR_LEFT_CATCH to SCORING_FLOWER_STAGING", nectarLeftCatchToScoringFlowerStaging, 0.9, flowerAbortParkToRightPark, 1.9),
                                                                         kit.command("PickFlower", 4.5),
                                                                         kit.firstOf("L has left the GARDEN: go at 18.6 s",

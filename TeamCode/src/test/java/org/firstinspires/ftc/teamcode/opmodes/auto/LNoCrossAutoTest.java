@@ -74,6 +74,8 @@ public class LNoCrossAutoTest {
                 .command("PickFlower", 3, () -> lasting("PickFlower", 3))
                 // The CELL at the robot's end of the field (red: LEFT at the scoring end).
                 .trigger("CellUp", () -> drive.pose.y() >= FieldFrame.FIELD_CENTRE_INCHES ? leftUp() : !leftUp())
+                // Last seen up: this fake camera always sees, so it reads as CellUp.
+                .trigger("CellLastSeenUp", () -> drive.pose.y() >= FieldFrame.FIELD_CENTRE_INCHES ? leftUp() : !leftUp())
                 .trigger("RightCellUp", () -> !leftUp());
         return new AutoKit(drive, registry, () -> now).trace(trace::add).picks(new AutoKit.Picks() {
             @Override public int choice(String option) { return choices.getOrDefault(option, -1); }

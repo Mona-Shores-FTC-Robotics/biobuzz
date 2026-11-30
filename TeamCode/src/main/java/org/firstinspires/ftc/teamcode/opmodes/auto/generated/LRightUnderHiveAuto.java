@@ -27,7 +27,7 @@ public final class LRightUnderHiveAuto {
     public static final String[] COMMANDS = {"CallNectar", "CatchNectar", "LaunchAll", "LaunchAllAimed", "LaunchOneAimed", "PickFlower", "SpinUp"};
 
     /** Registered robot triggers this Auto uses; checked when the OpMode initialises. */
-    public static final String[] TRIGGERS = {"Always", "CellUp", "NectarIn"};
+    public static final String[] TRIGGERS = {"Always", "CellLastSeenUp", "CellUp", "NectarIn"};
 
     /** The alliance the Auto was drawn for ("RED" or "BLUE"); the other alliance runs it rotated half a turn about the field centre. */
     public static final String DRAWN_FOR = "RED";
@@ -218,7 +218,7 @@ public final class LRightUnderHiveAuto {
                                                                                         kit.when("NectarIn").then(
                                                                                                 kit.firstOf("LEFT up, and before 12 s? (fire the NECTAR at LEFT: R may then miss one)",
                                                                                                         kit.atMatchSeconds(12),
-                                                                                                        kit.when("CellUp").then(
+                                                                                                        kit.when("CellLastSeenUp").then(
                                                                                                                 kit.command("LaunchOneAimed")))))),
                                                                         kit.when("Always").then(
                                                                                 kit.firstOf("Hold for the human player's NECTAR, intake on: until it is in, at most 2.5 s", kit.command("CatchNectar"),
@@ -226,7 +226,7 @@ public final class LRightUnderHiveAuto {
                                                                                         kit.when("NectarIn").then(
                                                                                                 kit.firstOf("LEFT up, and before 12 s? (fire the NECTAR at LEFT: R may then miss one)",
                                                                                                         kit.atMatchSeconds(12),
-                                                                                                        kit.when("CellUp").then(
+                                                                                                        kit.when("CellLastSeenUp").then(
                                                                                                                 kit.command("LaunchOneAimed"))))))))),
                                                 kit.path("NECTAR_LEFT_CATCH down the outer lane to WALL_FLOWER_STAGING", nectarLeftCatchDownTheOuterLaneToWallFlowerStaging, 2.6, guardAfterTurnWfWallFlowerStagingToLeftPark, 2.6),
                                                 kit.command("PickFlower", 8),
@@ -252,8 +252,8 @@ public final class LRightUnderHiveAuto {
                                                                                 kit.when("NectarIn").then(
                                                                                         kit.guarded("If NectarIn", nectar2KeptRightDownNectarRightCatchUpTheOuterLaneToLWallPark, 2.6,
                                                                                                 kit.firstOf("RIGHT still up? (fire NECTAR 2 at RIGHT: TIP 3's spare)",
-                                                                                                        kit.when("CellUp").then(
-                                                                                                                kit.guarded("If CellUp", nectar2FiredNectarRightCatchUpTheOuterLaneToLWallPark, 2.6,
+                                                                                                        kit.when("CellLastSeenUp").then(
+                                                                                                                kit.guarded("If CellLastSeenUp", nectar2FiredNectarRightCatchUpTheOuterLaneToLWallPark, 2.6,
                                                                                                                         kit.command("LaunchOneAimed"),
                                                                                                                         kit.path("NECTAR 2 fired: NECTAR_RIGHT_CATCH up the outer lane to L_WALL_PARK", nectar2FiredNectarRightCatchUpTheOuterLaneToLWallPark, 2.6))),
                                                                                                         kit.afterMs(150).then(
