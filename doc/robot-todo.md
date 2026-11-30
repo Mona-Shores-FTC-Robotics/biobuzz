@@ -2528,6 +2528,11 @@ Small checks the PRs asked for. Several likely ran at the 31 Oct–2 Nov session
       Sensor at slot 4: confirm `presentAbove`/`leaveBelow`/`fullHoldS` there, and that no piece
       merely pausing leaves it stuck "full" (if one does, `PrefeedSubsystem.stopWhenFull` off).
       (intake toggle + prefeed stop)
+- [ ] **Bench: Lane Full, 19429, five loads of 4** (30 Nov 2026: in the 29 Nov Autos the full rule called
+      loads of 1–3 FULL and missed loads of 4, the sensor itself clean, empty 0.045, a ball 0.95+). Cross starts
+      the intake; D-pad up as each ball comes to rest; Triangle once emptied. **Good:** the Results read FULL 5 of
+      5 at 4 and 0 of 5 at 1–3. Then, with 4 in, drive and stop hard with the sticks: does it stay FULL? Push the
+      logs ("lane bench" events). [branch `claude/confident-gates-m1w6us`]
 - [ ] **Spit out the other alliance's NECTAR** (`NectarReject`; Panels `ColorSensorSubsystem`:
       `rejectEnemyNectar`, `rejectBurstS` 0.5 and `rejectHoldOffS` 0.3, both guesses, the roller at
       `rejectRollerPower` 1.0 during a burst (0.6 left one at the mouth, 5 Nov),
