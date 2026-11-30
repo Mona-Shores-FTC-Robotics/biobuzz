@@ -86,6 +86,14 @@ public final class FlowerPicker extends GrabRoutine {
          * swings up while still in the FLOWER, however deep the push aimed or how short it stopped.
          */
         public double retractAfterBackIn = 6.0;
+        /**
+         * The same in an Auto's {@code PickFlower}, inches: the stick stays down this much further out
+         * than the nearest the push got, on the back-out and into the Auto's next drive, so a piece
+         * shaken loose late still reaches the intake. The button pick keeps {@link #retractAfterBackIn}.
+         * 12 since 30 Nov 2026 (mentor, 19429 practice: with MULTI_PUSH and the stick down to 12 the
+         * picks took 4 and 3, more than at 6). NaN or negative: {@link #retractAfterBackIn}.
+         */
+        public double autoRetractAfterBackIn = 12.0;
     }
 
     /** See {@link Stick}. */
@@ -633,7 +641,7 @@ public final class FlowerPicker extends GrabRoutine {
     private void retractWhenClear() {
         double contact = nn(push.contactStandoffIn);
         double nearest = Math.max(contact, closestOnInIn(flower.x, flower.y, contact));
-        robot.flowerStick.retractWhenClear(flower.x, flower.y, nearest + nn(stick.retractAfterBackIn));
+        robot.flowerStick.retractWhenClear(flower.x, flower.y, nearest + retractAfterBackInUse());
     }
 
     @Override protected double prepMs() { return stick.stickDownMs; }
@@ -669,7 +677,18 @@ public final class FlowerPicker extends GrabRoutine {
     @Override protected double settledInPerSec() { return running == Routine.MASTER ? push.settledInPerSec : fast.fastSettledInPerSec; }
     @Override protected double dwellPushPower() { return dwell.dwellPushPower; }
     @Override protected double backSpeed() { return back.backSpeed; }
-    @Override protected double unprepAfterBackIn() { return stick.retractAfterBackIn; }
+    @Override protected double unprepAfterBackIn() { return retractAfterBackInUse(); }
+
+    /** How far past the nearest the push got the stick comes up: an Auto's own distance, else the button's. */
+    private double retractAfterBackInUse() {
+        return retractAfterBackInFor(inAuto());
+    }
+
+    /** {@link Stick#autoRetractAfterBackIn} in an Auto (NaN or negative falls back), else {@link Stick#retractAfterBackIn}. */
+    static double retractAfterBackInFor(boolean auto) {
+        double autoIn = stick.autoRetractAfterBackIn;
+        return nn(auto && !Double.isNaN(autoIn) && autoIn >= 0.0 ? autoIn : stick.retractAfterBackIn);
+    }
     @Override protected double backTimeoutMs() { return back.backTimeoutMs; }
     @Override protected double headingKp() { return steering.headingKp; }
     @Override protected double lateralKp() { return steering.lateralKp; }
