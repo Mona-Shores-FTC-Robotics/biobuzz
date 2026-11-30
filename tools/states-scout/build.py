@@ -15,21 +15,36 @@ ASK_RESHOOT = 'If your preloads miss, do you shoot at that CELL again?'
 ASK_PARK = 'Where do you park, and by when?'
 ASK_CROSS = 'If your preloads miss, do you drive off your start before 10 s, or stay on it until 16 s?'
 ASK_LEAVE = 'Does your Auto LEAVE and PARK every time?'
+# Our human player rolls L-NoCross's NECTAR from the release mark at the LOADING ZONE's HIVE end (8, 98.3), and
+# waits while a robot is near it; L holds for the roll until 12 s (simulator, 30 Nov 2026: a partner on the mark by
+# about 5 s means no roll at all; one that enters the zone at 10 s or later costs nothing).
+ASK_CLEAR_MARK = ("Our human player rolls a NECTAR from the LOADING ZONE's HIVE end until 12 s. After your shot, wait "
+                  "along the wall beside the HIVE, a tile short of the LOADING ZONE, and park in the zone only after 12 s.")
+INIT_CLEAR_MARK = ('Partner parks in the LOADING ZONE only after 12 s, waiting before that along the wall beside the HIVE, '
+                   'a tile short of the zone (partner-r-launch-park-clear). One that parks there sooner, on our release '
+                   'mark, gets no NECTAR rolled: L-NoCross still runs, POLLEN only. Matters only with the NECTAR row ON')
 
 # Our plan per archetype. Sim numbers: sim-results branch, latest run of each Auto's
 # sim-request (L-NoCross auto/l-no-cross 25 Nov, R-NoCross claude/fresh-sim-7 23 Nov), mean of 5 seeds.
 ARCHETYPES = {
     'RIGHT-SHOOT-PARK': {
-        'label': 'RIGHT-SHOOT-PARK', 'standIn': 'partner-r-launch-park (lastShotS 1-5; fails: misses)',
+        'label': 'RIGHT-SHOOT-PARK', 'standIn': 'partner-r-launch-park-clear (lastShotS 1-5; fails: misses); partner-r-launch-park parks on our release mark',
         'auto': 'L-NoCross', 'weStart': 'LEFT_START',
         'init': ['Wait: as drawn, "waiting for TIP 1 until 9 s"',
                  'if no TIP 1: CROSS AND FIX IT only if they promise to drive off their start before 10 s, or stay on it until 16 s, when their preloads miss; otherwise WAIT FOR PARTNER FIX',
+                 INIT_CLEAR_MARK,
                  'Endgame: PARK FIRST (quals); TIPS FIRST in playoffs only if our shots land'],
-        'ask': [ASK_SIDE, ASK_CROSS, ASK_RESHOOT, ASK_PARK],
+        'ask': [ASK_SIDE, ASK_CROSS, ASK_RESHOOT, ASK_CLEAR_MARK, ASK_PARK],
         'sim': '40 pts when they hit, 28 when they miss (reality-check sims, 26 Nov 2026).',
-        'watch': 'CROSS AND FIX IT puts us in the right lane from about 9 to 15.3 s: a partner leaving RIGHT_START between about 10.3 and 16 s hits us. Raising our partner wait moves that window later by the same amount.',
-        'crossWindow': {'oursInRightLaneS': [9.0, 15.3], 'partnerLeavesHitsS': [10.3, 16.0],
-                        'shiftsWithPartnerWait': True, 'source': 'partner reality-check sims, 26 Nov 2026'}},
+        'watch': ('CROSS AND FIX IT crosses straight from L_NOCROSS_OBSERVE at 9 s and leaves RIGHT_AUTO_FIX_TIP at about 14.2 s: '
+                  'a partner leaving RIGHT_START between about 11.8 and 14.8 s hits us. Raising our partner wait moves that window later '
+                  'by the same amount. A partner parked on our human player\'s release mark before 12 s means no NECTAR is rolled '
+                  '(simulator: 2+ TIPs 78 of 120 instead of 99 when its last shot leaves at 2 s).'),
+        'crossWindow': {'oursInRightLaneS': [9.0, 14.2], 'partnerLeavesHitsS': [11.8, 14.8],
+                        'shiftsWithPartnerWait': True, 'source': 'simulator, partner-r-launch-park-clear missing, leaving every 0.5 s, 30 Nov 2026'},
+        'clearOfReleaseMark': {'parkInLoadingZoneAfterS': 12, 'holdUntilThen': 'along the alliance wall beside the HIVE, a tile short of the LOADING ZONE (about 12, 72)',
+                               'releaseMark': [8, 98.3], 'standIn': 'partner-r-launch-park-clear',
+                               'source': 'simulator, 30 Nov 2026: entering at 6 s rolls no NECTAR; 9 s loses it when the last shot is at 5 s; 10 to 14 s all keep it'}},
     'LEFT-SHOOT-PARK': {
         'label': 'LEFT-SHOOT-PARK', 'standIn': 'partner-l-tip-park / partner-l-launch-park',
         'auto': 'R-NoCross', 'weStart': 'RIGHT_START',
@@ -85,9 +100,11 @@ PLANS = {
         'auto': 'L-NoCross', 'weStart': 'LEFT_START',
         'init': ['Wait: as drawn, "waiting for TIP 1 until 9 s"',
                  'if no TIP 1: CROSS AND FIX IT only if they promise to drive off their start before 10 s, or stay on it until 16 s, when their preloads miss; otherwise WAIT FOR PARTNER FIX',
+                 INIT_CLEAR_MARK,
                  'Endgame: PARK FIRST (quals); TIPS FIRST in playoffs only if our shots land'],
-        'ask': [ASK_CROSS, ASK_RESHOOT, ASK_PARK],
-        'sim': '40 pts when they hit, 28 when they miss. Our cross is in the right lane about 9-15.3 s; a partner leaving RIGHT_START at 10.3-16 s hits us.',
+        'ask': [ASK_CROSS, ASK_RESHOOT, ASK_CLEAR_MARK, ASK_PARK],
+        'sim': ('Fruitport calibration, 120 seeds, NECTAR ON: 2+ TIPs in 99 when their last shot leaves at 2 s and 76 at 5 s, L parked in 120 '
+                '(78 and 66 when they park on our release mark, or with NECTAR OFF). Our cross leaves L_NOCROSS_OBSERVE at 9 s; a partner leaving RIGHT_START at 11.8-14.8 s hits us.'),
         'why': 'Seen on video starting RIGHT and tipping.'},
     'L-NOCROSS-WAIT': {
         'auto': 'L-NoCross', 'weStart': 'LEFT_START',

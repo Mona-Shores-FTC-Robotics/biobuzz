@@ -59,12 +59,12 @@ public final class LNoCrossAuto {
 
         // Other poses the paths need (control points, unnamed endpoints).
         Pose leftAutoHiveParkStart = p.of(61.4, 120.45, 268.1);
-        Pose underTheHiveToRightAutoFixTipControl1 = p.of(52, 100, 0);
-        Pose underTheHiveToRightAutoFixTipControl2 = p.of(68.2657, 72.9873, 0);
-        Pose underTheHiveToRightAutoFixTipControl3 = p.of(58.7, 27, 0);
-        Pose underTheHiveToRightAutoFixTipSegment1Start = p.of(55.3, 25.7, 268.9);
-        Pose underTheHiveToRightAutoFixTipSegment1End = p.of(55.3, 25.7, 268.9);
-        Pose underTheHiveToRightAutoFixTipSegment2Start = p.of(55.3, 25.7, 268.9);
+        Pose noTip1FromLNocrossObserveUnderTheHiveToRightAutoFixTipControl1 = p.of(58, 108, 0);
+        Pose noTip1FromLNocrossObserveUnderTheHiveToRightAutoFixTipControl2 = p.of(66.5, 74, 0);
+        Pose noTip1FromLNocrossObserveUnderTheHiveToRightAutoFixTipControl3 = p.of(58.7, 27, 0);
+        Pose noTip1FromLNocrossObserveUnderTheHiveToRightAutoFixTipSegment1Start = p.of(55.3, 25.7, 290);
+        Pose noTip1FromLNocrossObserveUnderTheHiveToRightAutoFixTipSegment1End = p.of(55.3, 25.7, 290);
+        Pose noTip1FromLNocrossObserveUnderTheHiveToRightAutoFixTipSegment2Start = p.of(55.3, 25.7, 290);
         Pose rightAutoFixTipParkUnderTheHiveControl1 = p.of(60, 50, 0);
         Pose rightAutoFixTipParkUnderTheHiveControl2 = p.of(66, 80, 0);
         Pose rightAutoFixTipParkUnderTheHiveControl3 = p.of(65, 105, 0);
@@ -91,15 +91,14 @@ public final class LNoCrossAuto {
         Path nectarLeftCatchToLeftPark = Paths.line(nectarLeftCatch, leftPark).linear(nectarLeftCatch, leftPark);
         Path turnToTheScoringFlowerFromNectarLeftCatch = Paths.line(nectarLeftCatch, scoringFlowerStaging).linear(nectarLeftCatch, scoringFlowerStaging);
         Path scoringFlowerStagingPark = Paths.line(scoringFlowerStaging, leftPark).linear(scoringFlowerStaging, leftPark);
-        Path afterThePickTurnCameraTowardLeftAtLNocrossObserve = Paths.line(scoringFlowerStaging, lNocrossObserve).linear(scoringFlowerStaging, lNocrossObserve);
-        Path noTip1RestoreTheExistingLeftAutoHiveRepairEntry = Paths.line(lNocrossObserve, leftAutoHive).linear(lNocrossObserve, leftAutoHive);
-        Path leftAutoHivePark = Paths.line(leftAutoHiveParkStart, leftPark).linear(leftAutoHiveParkStart, leftPark);
-        Path underTheHiveToRightAutoFixTip = Paths.curve(leftAutoHive, underTheHiveToRightAutoFixTipControl1, underTheHiveToRightAutoFixTipControl2, underTheHiveToRightAutoFixTipControl3, rightAutoFixTip).heading(Interpolator.piecewise().until(0.05, Interpolator.linear(underTheHiveToRightAutoFixTipSegment1Start, underTheHiveToRightAutoFixTipSegment1End)).until(0.3, Interpolator.linear(underTheHiveToRightAutoFixTipSegment2Start, rightAutoFixTip)).until(1, Interpolator.linear(rightAutoFixTip, rightAutoFixTip)));
-        Path rightAutoFixTipParkUnderTheHive = Paths.curve(rightAutoFixTip, rightAutoFixTipParkUnderTheHiveControl1, rightAutoFixTipParkUnderTheHiveControl2, rightAutoFixTipParkUnderTheHiveControl3, rightAutoFixTipParkUnderTheHiveControl4, rightAutoFixTipParkUnderTheHiveControl5, leftPark).heading(Interpolator.piecewise().until(0.75, Interpolator.linear(rightAutoFixTipParkUnderTheHiveSegment1Start, rightAutoFixTipParkUnderTheHiveSegment1End)).until(1, Interpolator.linear(rightAutoFixTipParkUnderTheHiveSegment2Start, leftPark)));
-        Path underTheHiveToScoringFlowerStaging = Paths.curve(rightAutoFixTip, underTheHiveToScoringFlowerStagingControl1, underTheHiveToScoringFlowerStagingControl2, underTheHiveToScoringFlowerStagingControl3, scoringFlowerStaging).constant(scoringFlowerStaging);
         Path toLeftAutoHive = Paths.line(scoringFlowerStaging, leftAutoHive).linear(scoringFlowerStaging, leftAutoHive);
+        Path leftAutoHivePark = Paths.line(leftAutoHiveParkStart, leftPark).linear(leftAutoHiveParkStart, leftPark);
         Path toLeftPark = Paths.line(leftAutoHive, leftPark).linear(leftAutoHive, leftPark);
         Path toLeftParkPath = Paths.line(leftAutoHive, leftPark).linear(leftAutoHive, leftPark);
+        Path afterThePickTurnCameraTowardLeftAtLNocrossObserve = Paths.line(scoringFlowerStaging, lNocrossObserve).linear(scoringFlowerStaging, lNocrossObserve);
+        Path noTip1FromLNocrossObserveUnderTheHiveToRightAutoFixTip = Paths.curve(lNocrossObserve, noTip1FromLNocrossObserveUnderTheHiveToRightAutoFixTipControl1, noTip1FromLNocrossObserveUnderTheHiveToRightAutoFixTipControl2, noTip1FromLNocrossObserveUnderTheHiveToRightAutoFixTipControl3, rightAutoFixTip).heading(Interpolator.piecewise().until(0.05, Interpolator.linear(noTip1FromLNocrossObserveUnderTheHiveToRightAutoFixTipSegment1Start, noTip1FromLNocrossObserveUnderTheHiveToRightAutoFixTipSegment1End)).until(0.3, Interpolator.linear(noTip1FromLNocrossObserveUnderTheHiveToRightAutoFixTipSegment2Start, rightAutoFixTip)).until(1, Interpolator.linear(rightAutoFixTip, rightAutoFixTip)));
+        Path rightAutoFixTipParkUnderTheHive = Paths.curve(rightAutoFixTip, rightAutoFixTipParkUnderTheHiveControl1, rightAutoFixTipParkUnderTheHiveControl2, rightAutoFixTipParkUnderTheHiveControl3, rightAutoFixTipParkUnderTheHiveControl4, rightAutoFixTipParkUnderTheHiveControl5, leftPark).heading(Interpolator.piecewise().until(0.75, Interpolator.linear(rightAutoFixTipParkUnderTheHiveSegment1Start, rightAutoFixTipParkUnderTheHiveSegment1End)).until(1, Interpolator.linear(rightAutoFixTipParkUnderTheHiveSegment2Start, leftPark)));
+        Path underTheHiveToScoringFlowerStaging = Paths.curve(rightAutoFixTip, underTheHiveToScoringFlowerStagingControl1, underTheHiveToScoringFlowerStagingControl2, underTheHiveToScoringFlowerStagingControl3, scoringFlowerStaging).constant(scoringFlowerStaging);
         Path toLeftAutoHivePath = Paths.curve(rightAutoFixTip, toLeftAutoHive_2Control1, toLeftAutoHive_2Control2, toLeftAutoHive_2Control3, leftAutoHive).heading(Interpolator.piecewise().until(0.7, Interpolator.linear(toLeftAutoHive_2Segment1Start, toLeftAutoHive_2Segment1End)).until(0.92, Interpolator.linear(toLeftAutoHive_2Segment2Start, leftAutoHive)).until(1, Interpolator.linear(leftAutoHive, leftAutoHive)));
         Path toScoringFlowerStaging = Paths.line(leftAutoHive, scoringFlowerStaging).linear(leftAutoHive, scoringFlowerStaging);
         Path toLeftParkPath2 = Paths.line(leftAutoHive, leftPark).linear(leftAutoHive, leftPark);
@@ -115,35 +114,47 @@ public final class LNoCrossAuto {
                                         kit.guarded("If CellUp", lNocrossObserveToLeftPark, 1.7,
                                                 kit.firstOf("LEFT CELL up?",
                                                         kit.when("CellUp").then(
-                                                                kit.guarded("If CellUp", lNocrossObserveToLeftPark, 1.7,
+                                                                kit.guarded("If CellUp", nectarLeftCatchToLeftPark, 1.5,
                                                                         kit.command("CallNectar"),
                                                                         kit.path("TIP 1 seen: turn to NECTAR_LEFT_CATCH for the roll", tip1SeenTurnToNectarLeftCatchForTheRoll, 0.8, nectarLeftCatchToLeftPark, 1.5),
                                                                         kit.commandAwayFromPark("LaunchAllAimed"),
-                                                                        kit.firstOf("Earned NECTAR 1 by 12 s? (otherwise take the SCORING FLOWER)", kit.command("CatchNectar"),
-                                                                                kit.atMatchSeconds(12),
+                                                                        kit.firstOf("Earned NECTAR 1 by 12 s? (otherwise take the SCORING FLOWER and fire it from LEFT_AUTO_HIVE)", kit.command("CatchNectar"),
+                                                                                kit.atMatchSeconds(12).then(
+                                                                                        kit.guarded("Timed out", toLeftParkPath, 2,
+                                                                                                kit.path("Turn to the SCORING FLOWER from NECTAR_LEFT_CATCH", turnToTheScoringFlowerFromNectarLeftCatch, 0.9, scoringFlowerStagingPark, 1.7),
+                                                                                                kit.command("PickFlower", 8),
+                                                                                                kit.path("to LEFT_AUTO_HIVE", toLeftAutoHive, 1.3, leftAutoHivePark, 2),
+                                                                                                kit.firstOf("No NECTAR: LEFT still up by 23 s? (the SCORING FLOWER's four from LEFT_AUTO_HIVE)",
+                                                                                                        kit.when("CellUp").then(
+                                                                                                                kit.guarded("If CellUp", toLeftPark, 2,
+                                                                                                                        kit.command("LaunchAll"),
+                                                                                                                        kit.path("to LEFT_PARK", toLeftPark, 2))),
+                                                                                                        kit.atMatchSeconds(23).then(
+                                                                                                                kit.guarded("Timed out", toLeftParkPath, 2,
+                                                                                                                        kit.path("to LEFT_PARK", toLeftParkPath, 2)))))),
                                                                                 kit.when("NectarIn").then(
-                                                                                        kit.firstOf("LEFT still up, before 12 s? (one extra for TIP 2)",
-                                                                                                kit.atMatchSeconds(12),
-                                                                                                kit.when("CellLastSeenUp").then(
-                                                                                                        kit.command("LaunchOneAimed"))))),
-                                                                        kit.path("Turn to the SCORING FLOWER from NECTAR_LEFT_CATCH", turnToTheScoringFlowerFromNectarLeftCatch, 0.9, scoringFlowerStagingPark, 1.7),
-                                                                        kit.command("PickFlower", 8),
-                                                                        kit.path("After the pick: turn camera toward LEFT at L_NOCROSS_OBSERVE", afterThePickTurnCameraTowardLeftAtLNocrossObserve, 0.9, lNocrossObserveToLeftPark, 1.7),
-                                                                        kit.firstOf("LEFT still up by 23 s? (the SCORING FLOWER's four)",
-                                                                                kit.when("CellUp").then(
-                                                                                        kit.guarded("If CellUp", lNocrossObserveToLeftPark, 1.7,
-                                                                                                kit.commandAwayFromPark("LaunchAllAimed"),
-                                                                                                kit.path("L_NOCROSS_OBSERVE to LEFT_PARK", lNocrossObserveToLeftPark, 1.7))),
-                                                                                kit.atMatchSeconds(23).then(
-                                                                                        kit.guarded("Timed out", lNocrossObserveToLeftPark, 1.7,
-                                                                                                kit.path("L_NOCROSS_OBSERVE to LEFT_PARK", lNocrossObserveToLeftPark, 1.7)))))),
+                                                                                        kit.guarded("If NectarIn", lNocrossObserveToLeftPark, 1.7,
+                                                                                                kit.firstOf("LEFT still up, before 12 s? (one extra for TIP 2)",
+                                                                                                        kit.atMatchSeconds(12),
+                                                                                                        kit.when("CellLastSeenUp").then(
+                                                                                                                kit.command("LaunchOneAimed"))),
+                                                                                                kit.path("Turn to the SCORING FLOWER from NECTAR_LEFT_CATCH", turnToTheScoringFlowerFromNectarLeftCatch, 0.9, scoringFlowerStagingPark, 1.7),
+                                                                                                kit.command("PickFlower", 8),
+                                                                                                kit.path("After the pick: turn camera toward LEFT at L_NOCROSS_OBSERVE", afterThePickTurnCameraTowardLeftAtLNocrossObserve, 0.9, lNocrossObserveToLeftPark, 1.7),
+                                                                                                kit.firstOf("LEFT still up by 23 s? (the SCORING FLOWER's four)",
+                                                                                                        kit.when("CellUp").then(
+                                                                                                                kit.guarded("If CellUp", lNocrossObserveToLeftPark, 1.7,
+                                                                                                                        kit.commandAwayFromPark("LaunchAllAimed"),
+                                                                                                                        kit.path("L_NOCROSS_OBSERVE to LEFT_PARK", lNocrossObserveToLeftPark, 1.7))),
+                                                                                                        kit.atMatchSeconds(23).then(
+                                                                                                                kit.guarded("Timed out", lNocrossObserveToLeftPark, 1.7,
+                                                                                                                        kit.path("L_NOCROSS_OBSERVE to LEFT_PARK", lNocrossObserveToLeftPark, 1.7))))))))),
                                                         kit.atMatchSeconds(23).then(
                                                                 kit.guarded("Timed out", lNocrossObserveToLeftPark, 1.7,
                                                                         kit.path("L_NOCROSS_OBSERVE to LEFT_PARK", lNocrossObserveToLeftPark, 1.7)))))),
                                 kit.atMatchSeconds(kit.seconds("Wait for TIP or CELL up", 9)).then(
                                         kit.guarded("Timed out", rightAutoFixTipParkUnderTheHive, 3.7,
-                                                kit.route("if no TIP 1", 0, () -> kit.path("No TIP 1: restore the existing LEFT_AUTO_HIVE repair entry", noTip1RestoreTheExistingLeftAutoHiveRepairEntry, 1.1, leftAutoHivePark, 2)),
-                                                kit.route("if no TIP 1", 0, () -> kit.path("under the HIVE to RIGHT_AUTO_FIX_TIP", underTheHiveToRightAutoFixTip, 3.3, rightAutoFixTipParkUnderTheHive, 3.7)),
+                                                kit.route("if no TIP 1", 0, () -> kit.path("No TIP 1: from L_NOCROSS_OBSERVE under the HIVE to RIGHT_AUTO_FIX_TIP", noTip1FromLNocrossObserveUnderTheHiveToRightAutoFixTip, 3.2, rightAutoFixTipParkUnderTheHive, 3.7)),
                                                 kit.route("if no TIP 1", 0, () -> kit.firstOf("RIGHT CELL up?",
                                                         kit.when("RightCellUp").then(
                                                                 kit.guarded("If RightCellUp", toLeftParkPath, 2,

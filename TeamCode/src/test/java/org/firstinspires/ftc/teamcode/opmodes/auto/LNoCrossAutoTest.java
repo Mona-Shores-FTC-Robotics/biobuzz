@@ -31,7 +31,7 @@ import java.util.Map;
  * command three, so the times are not the field's; the human player's NECTAR never comes here.
  */
 public class LNoCrossAutoTest {
-    private static final String CROSSING = "path under the HIVE to RIGHT_AUTO_FIX_TIP";
+    private static final String CROSSING = "path No TIP 1: from L_NOCROSS_OBSERVE under the HIVE to RIGHT_AUTO_FIX_TIP";
 
     private double now;
     /** When the RIGHT CELL tips and the LEFT comes up (TIP 1). */
