@@ -25,7 +25,7 @@ flywheel toward the other. Feeder axles at z 6, flywheel axles at z 150.
 
 ## What v3 does
 
-- **A curved funnel**, 116 mm at its mouth (z 30), reaching **94 mm at z 140**, 10 mm below the midline. It is a
+- **A curved funnel**, 116 mm at its mouth (z 31.5), reaching **94 mm at z 140**, 10 mm below the midline. It is a
   trumpet, not a cone: it narrows fastest at the mouth (11°), where the ball has room, and eases into the 94 mm
   bore with no corner, so the last of the centring is the gentlest. Around the ball it is round, like the bore.
 - Straight at 94 mm through the midline to z 158, then a curved flare back out to v2's own bore by z 172, so a
@@ -38,8 +38,9 @@ flywheel toward the other. Feeder axles at z 6, flywheel axles at z 150.
 
 - `BORE_D_AT_MIDLINE` in `parts.py` is the one number to change to try 93 or 95; `Z_FUNNEL_END` moves where the funnel reaches it.
 - **Clearance:** everything new is 33.7 mm or more from the column across the lane, as v2 already is; the wheel
-  stacks reach 28.6. On the side v3's STEP is placed on, checked against every part in the export: nothing new
-  touches anything except the 3-hole channel below, which now bolts to it (next section).
+  stacks reach 28.6. Checked on both sides against every part in the export: nothing new runs into anything. The
+  outer face lies flat on the 3-hole channels that v2 already sits against, and the guide's bottom is 1.5 mm above
+  the two channels below it.
 
 ## Files
 

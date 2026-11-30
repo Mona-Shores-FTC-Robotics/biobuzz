@@ -22,7 +22,7 @@ NECTAR_D = 91.4              # the team's measurement (30 Nov 2026)
 # at z 6, the flywheels' at z 150 (the midline); v2 spans z 144.4..204.4
 BORE_D_AT_MIDLINE = 94.0     # the team's 93-95 mm: NECTAR +-1.3 mm. Change this one number to try 93 or 95
 R_MID = BORE_D_AT_MIDLINE / 2
-Z_BOTTOM = 30.0              # bottom of the extension (the CAD is clear below it to z 26)
+Z_BOTTOM = 31.5              # bottom of the extension: 1.5 mm above the two channels whose top edges are at z 30
 R_ENTRY = 58.0               # funnel mouth radius at Z_BOTTOM (2 mm of lip left at the outer face)
 Z_FUNNEL_END = 140.0         # funnel reaches R_MID here, 10 mm below the midline: 11 mm in over 110 mm
 Z_STRAIGHT_END = 158.0       # R_MID from Z_FUNNEL_END to here, 8 mm past the midline
