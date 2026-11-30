@@ -1,7 +1,7 @@
 # Nectar launch guide v3: centring the NECTAR from the feeder to the flywheels
 
-The v2 Nectar launch guide (the light-blue arc under the turret plate), extended down to the feeder wheels: a funnel
-into a **94 mm bore at the flywheels' midline**, then a flare. A NECTAR (91.4 mm) is held within ±1.3 mm across the
+The v2 Nectar launch guide (the light-blue arc under the turret plate), extended down to the feeder wheels: a curved
+funnel that reaches a **94 mm bore just below the flywheels' midline**, then a curved flare. A NECTAR (91.4 mm) is held within ±1.3 mm across the
 lane; a POLLEN (71.1 mm) passes through without touching it, as it does today. One rigid print, no moving parts.
 
 It is v2 with material added: v2's top 60 mm, its outer face and all of its mounting are unchanged, so it goes on
@@ -25,10 +25,18 @@ flywheel toward the other. Feeder axles at z 6, flywheel axles at z 150.
 
 ## What v3 does
 
-- A funnel from 116 mm at z 30 down to **94 mm at z 85** (about 11°), straight at 94 through the midline to z 158,
-  then a flare back out to v2's own bore by z 172, so a NECTAR the wheels are squeezing (it bulges across the lane)
-  isn't dragged once it is gripped.
-- `BORE_D_AT_MIDLINE` in `parts.py` is the one number to change to try 93 or 95.
+- **A curved funnel**, 116 mm at its mouth (z 30), reaching **94 mm at z 140**, 10 mm below the midline. It is a
+  trumpet, not a cone: it narrows fastest at the mouth (11°), where the ball has room, and eases into the 94 mm
+  bore with no corner, so the last of the centring is the gentlest. Around the ball it is round, like the bore.
+- Straight at 94 mm through the midline to z 158, then a curved flare back out to v2's own bore by z 172, so a
+  NECTAR the wheels are squeezing (it bulges across the lane) isn't dragged once it is gripped.
+
+| Centre of a NECTAR at | z 60 | z 103 (flywheels first grip it) | z 120 | z 140 to 158 | z 172 |
+|---|---|---|---|---|---|
+| Bore | 105.6 mm | 96.5 mm | 94.7 mm | 94.0 mm | 107 mm |
+| Room each side | 6.6 mm | 2.4 mm | 1.6 mm | 1.3 mm | 6 mm |
+
+- `BORE_D_AT_MIDLINE` in `parts.py` is the one number to change to try 93 or 95; `Z_FUNNEL_END` moves where the funnel reaches it.
 - **Clearance:** everything new is 33.7 mm or more from the column across the lane, as v2 already is; the wheel
   stacks reach 28.6. On the side v3's STEP is placed on, checked against every part in the export: nothing new
   touches anything except the 3-hole channel below, which now bolts to it (next section).
@@ -47,10 +55,11 @@ flywheel toward the other. Feeder axles at z 6, flywheel axles at z 150.
 
 ## Fitting
 
-1. Press two **M4 heat-set inserts** into the 5.6 mm holes low on the outer face. In the export, the 3-hole lowside
-   channel under the turret plate lies flat on this face (z 30 to 78), and its two M4 × 10 screws reach 7.5 mm past
-   it, into the space v3 now fills: they now also hold the guide's lower end.
-2. Fit the guide where v2 was, the same way, and the two M4 screws through the channel into the inserts.
+1. Fit the guide where v2 was, the same way.
+2. In the export, the 3-hole lowside channel under the turret plate lies flat on the guide's new lower outer face
+   (z 30 to 78). Its two **M4 × 10** screws would reach 7.5 mm in, through the funnel's wall: **swap them for M4 × 6**
+   and run them into the two 3.3 mm pilot holes there (they self-tap into the PETG; the holes stop 1.2 mm short of
+   the funnel). They only steady the bottom end; v2's own mounting holds the guide.
 
 ## Test on the bench (one robot first)
 

@@ -1,5 +1,5 @@
-"""Nectar launch guide v3: the v2 guide extended down to the feeder wheels, with a funnel into a 94 mm bore at the
-flywheels' midline, then a flare. Centres a NECTAR; a POLLEN passes through untouched. See README.md.
+"""Nectar launch guide v3: the v2 guide extended down to the feeder wheels, with a curved funnel into a 94 mm bore just
+below the flywheels' midline, then a curved flare. Centres a NECTAR; a POLLEN passes through untouched. See README.md.
 
     pip install cadquery
     python3 cad/feed-centering/parts.py     # writes the .step/.stl/.3mf files next to this file
@@ -24,10 +24,13 @@ BORE_D_AT_MIDLINE = 94.0     # the team's 93-95 mm: NECTAR +-1.3 mm. Change this
 R_MID = BORE_D_AT_MIDLINE / 2
 Z_BOTTOM = 30.0              # bottom of the extension (the CAD is clear below it to z 26)
 R_ENTRY = 58.0               # funnel mouth radius at Z_BOTTOM (2 mm of lip left at the outer face)
-Z_FUNNEL_END = 85.0          # funnel reaches R_MID here: 11 mm in over 55 mm, about 11 degrees
+Z_FUNNEL_END = 140.0         # funnel reaches R_MID here, 10 mm below the midline: 11 mm in over 110 mm
 Z_STRAIGHT_END = 158.0       # R_MID from Z_FUNNEL_END to here, 8 mm past the midline
 Z_FLARE_END = 172.0          # then flares back out to the v2 bore, so a ball squeezed by the wheels doesn't drag
 R_FLARE_END = 53.5           # v2's own bore is about 53.3 at z 172; above Z_FLARE_END v2's surface is untouched
+# The funnel and the flare are curves, not cones: each a parabola meeting the straight bore tangentially, so there is
+# no corner. The funnel narrows fastest at its mouth (11 degrees) and eases to 0 at Z_FUNNEL_END; the flare leaves
+# the bore the same way.
 
 # ---- the v2 guide's footprint (measured from the STEP): flat outer face at D 60, ends at U +-49.6, nothing inside
 # D 33.7 (the wheel stacks reach D 28.6 on the tighter side)
@@ -37,10 +40,11 @@ U_HALF = 49.6
 R_V2_BORE = 55.6             # a hair over v2's 55.4 so the fill meets its bore cleanly
 
 # ---- the 3-hole lowside channel bolted flat on the outer face (D 60, z 30..78 in the export): its two M4 x 10 screws
-# reach 7.5 mm into the guide. They hold its lower end, in heat-set inserts
-INSERT_SPOTS = ((-8.0, 46.4), (16.0, 46.4))     # (U, z), measured from the export
-INSERT_D = 5.6               # M4 heat-set insert hole (check the insert's own number)
-INSERT_DEPTH = 7.5
+# would reach 7.5 mm in, through the funnel's wall. Swap them for M4 x 6, self-tapping into pilot holes that stop
+# PILOT_SKIN short of the funnel. They only steady the bottom end; v2's mounting holds the guide
+SCREW_SPOTS = ((-8.0, 46.4), (16.0, 46.4))      # (U, z), measured from the export
+PILOT_D = 3.3                # M4 self-tapping into PETG
+PILOT_SKIN = 1.2
 
 # ---- placement: column frame -> launcher STEP coordinates (from the STEP: turret-bearing axis, wheel axles) --------
 COLUMN_ORIGIN_COLFRAME = (-21.3, -95.4)   # the column's axis in the intermediate frame used to measure
@@ -74,10 +78,32 @@ def box(u0, u1, d0, d1, z0, z1):
     return cq.Workplane().box(u1 - u0, d1 - d0, z1 - z0, centered=False).translate((u0, d0, z0))
 
 
+def bore_radius(z):
+    if z <= Z_BOTTOM:
+        return R_ENTRY
+    if z <= Z_FUNNEL_END:
+        t = (Z_FUNNEL_END - z) / (Z_FUNNEL_END - Z_BOTTOM)      # 1 at the mouth, 0 where it meets the bore
+        return R_MID + (R_ENTRY - R_MID) * t * t
+    if z <= Z_STRAIGHT_END:
+        return R_MID
+    if z <= Z_FLARE_END:
+        t = (z - Z_STRAIGHT_END) / (Z_FLARE_END - Z_STRAIGHT_END)
+        return R_MID + (R_FLARE_END - R_MID) * t * t
+    return R_FLARE_END
+
+
 def bore():
-    pts = [(0, Z_BOTTOM - 5), (R_ENTRY, Z_BOTTOM - 5), (R_ENTRY, Z_BOTTOM), (R_MID, Z_FUNNEL_END),
-           (R_MID, Z_STRAIGHT_END), (R_FLARE_END, Z_FLARE_END), (R_FLARE_END, Z_FLARE_END + 0.01), (0, Z_FLARE_END + 0.01)]
-    return cq.Workplane("XZ").polyline(pts).close().revolve(360, (0, 0, 0), (0, 1, 0))
+    """The bore as a solid of revolution about the column: the (radius, z) profile, its curves as splines."""
+    n = 24
+    def pts(z0, z1):
+        return [(bore_radius(z0 + i * (z1 - z0) / n), z0 + i * (z1 - z0) / n) for i in range(n + 1)]
+    funnel, flare = pts(Z_BOTTOM, Z_FUNNEL_END), pts(Z_STRAIGHT_END, Z_FLARE_END)
+    wp = (cq.Workplane("XZ").moveTo(0, Z_BOTTOM - 5).lineTo(R_ENTRY, Z_BOTTOM - 5).lineTo(*funnel[0])
+          .spline(funnel[1:], includeCurrent=True)
+          .lineTo(*flare[0])
+          .spline(flare[1:], includeCurrent=True)
+          .lineTo(R_FLARE_END, Z_FLARE_END + 0.01).lineTo(0, Z_FLARE_END + 0.01).close())
+    return wp.revolve(360, (0, 0, 0), (0, 1, 0))
 
 
 def shell():
@@ -88,18 +114,25 @@ def shell():
     return body.union(ring)
 
 
-def inserts():
+def pilot_depth(u, z):
+    """From the outer face to PILOT_SKIN short of the funnel, the pilot's own radius off to the side included."""
+    r = bore_radius(z)
+    return D_OUTER - (r * r - (abs(u) + PILOT_D / 2) ** 2) ** 0.5 - PILOT_SKIN
+
+
+def pilots():
     cut = None
-    for u, z in INSERT_SPOTS:
-        c = cq.Workplane("XZ").circle(INSERT_D / 2).extrude(-(INSERT_DEPTH + 1)).translate((u, D_OUTER - INSERT_DEPTH, z))
+    for u, z in SCREW_SPOTS:
+        depth = pilot_depth(u, z)
+        c = cq.Workplane("XZ").circle(PILOT_D / 2).extrude(-(depth + 1)).translate((u, D_OUTER - depth, z))
         cut = c if cut is None else cut.union(c)
     return cut
 
 
 def guide_v3(v2_world):
-    """v2 + the shell, with the new bore and the insert holes cut through both."""
+    """v2 + the shell, with the new bore and the screw pilots cut through both."""
     g = v2_world.fuse(to_world(shell().val()))
-    return g.cut(to_world(bore().val())).cut(to_world(inserts().val())).clean()
+    return g.cut(to_world(bore().val())).cut(to_world(pilots().val())).clean()
 
 
 def column_to_print(shape):
@@ -111,6 +144,7 @@ if __name__ == "__main__":
     src = cq.importers.importStep(os.path.join(HERE, "nectar_launch_guide_v2_source.step")).val()
     g = guide_v3(src)
     print("guide valid", g.isValid(), "solids", len(g.Solids()), "volume", round(g.Volume()))
+    print("pilot depths", [round(pilot_depth(u, z), 1) for u, z in SCREW_SPOTS])
     cq.exporters.export(cq.Workplane().add(g), os.path.join(HERE, "nectar_launch_guide_v3.step"))
     g_col = to_column(g)
     cq.exporters.export(cq.Workplane().add(g_col), os.path.join(HERE, "nectar_launch_guide_v3_column_frame.step"))
