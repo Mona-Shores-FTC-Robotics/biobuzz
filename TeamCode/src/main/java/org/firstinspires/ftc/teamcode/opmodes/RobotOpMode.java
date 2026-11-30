@@ -1150,6 +1150,9 @@ public abstract class RobotOpMode extends OpMode {
                         + " in the corner): then Square and the FLOWER pick work again");
             }
         }
+        if (initializing && display.page() == Display.Page.MATCH && isAutonomous() && robot.turret.sweeping()) {
+            display.alert("TURRET ZEROING", "wait until this goes away, then PLAY");
+        }
         if (initializing && display.page() == Display.Page.MATCH) {
             initWarnings.describeTop(display, setup.alliance(), isAutonomous());
         }
@@ -1333,7 +1336,10 @@ public abstract class RobotOpMode extends OpMode {
         telemetry.clear();
         display.header();
         // The light flashes white on every page, so every page says why, in one line.
-        if (initializing && initWarningFlash()) {
+        if (initializing && isAutonomous() && robot.turret.sweeping()) {
+            display.line("<b><font color=\"#FFB300\">TURRET ZEROING: wait before PLAY</font></b>");
+        }
+        if (initializing && initWarningFlash() && initWarnings.count() > 0) {
             display.line("<b><font color=\"#FFB300\">" + initWarnings.count()
                     + " TO FIX: see the Match page (Share)</font></b>");
         }
