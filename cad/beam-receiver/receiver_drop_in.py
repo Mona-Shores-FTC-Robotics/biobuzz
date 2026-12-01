@@ -1,19 +1,19 @@
-"""The gate beam's receiver on the top plate, with no screws: it drops into the plate's 14 mm hole over the emitter
-and is held down by VHB tape (mentor, 1 Dec 2026: two hours could not fit the screwed beam_mount; "way simpler").
+"""The gate beam's receiver on the top plate, with no screws: four fingers under it snap into the plate's 14 mm hole
+over the emitter, pushed from above (mentor, 1 Dec 2026: two hours could not fit the screwed beam_mount, the Control
+Hub and its wires in the way; "way simpler", and no tape). HOLD = "tape" gives a plain boss held by VHB instead.
 
     pip install cadquery
     python3 cad/beam-receiver/receiver_drop_in.py      # writes receiver_drop_in.step, .stl and .3mf next to this file
 
 A cradle holds the Adafruit 2168 receiver LED face down: crush ribs on both long walls at 0.35 mm (beam_fit_test's
 3-notch pocket, the mentor's pick), hooks over the body's back edges so it snaps in, and a lip over its LED end. Under
-the cradle a short round boss, centred on the LED, fits the plate's 14 mm hole: dropped in, the hole places the LED
-on the hole's centre, so nothing is measured or slid. The window runs through the boss, with a counterbore for the
-LED's ring, so the receiver looks straight down through the hole at the emitter in the floor sled below. VHB tape on
-the flat underside round the boss holds it; nothing reaches below the plate.
+the cradle, centred on the LED, the fingers fit the plate's 14 mm hole: pushed in, the hole places the LED on its
+centre, so nothing is measured or slid. The window runs through the boss, with a counterbore for the
+LED's ring, so the receiver looks straight down through the hole at the emitter in the floor sled below.
 
 Millimetres. Frame: origin on the plate's top face at the hole's centre, +Z up (away from the lane), +Y along the
-sensor from its LED toward its wire end. Prints as exported, the boss down on the bed: no supports (the hooks and the
-lip overhang 0.9 and 1.5 mm).
+sensor from its LED toward its wire end. Prints as exported, the fingers down on the bed: no supports (the hooks lean out
+at 20 degrees, the cradle's hooks and lip overhang 0.9 and 1.5 mm, the grooves bridge 1.2 mm).
 """
 import os
 
@@ -35,8 +35,20 @@ HOLE_D = 14.0                # goBILDA's big hole
 BOSS_D = 13.6                # drops in with 0.2 mm a side
 BOSS_H = 2.0                 # under the plate's 2.5 mm (goBILDA 1123 grid plate, measured in Onshape 1 Dec 2026),
                              # so the base sits flat on the plate and nothing reaches below it
+# ---- how it holds to the plate ----
+HOLD = "snap"                # "snap": four springy fingers through the 14 mm hole, hooks under the plate (mentor,
+                             # 1 Dec 2026: no tape); "tape": a plain 2 mm boss, held by VHB
+FINGER_T = 1.0               # each finger's wall: thin, so it bends in as it passes the hole
+FINGER_GAP = 1.2             # the gap inside the fingers (and a groove outside them in the base's underside), so
+                             # they bend from 2 mm up inside the base: 6 mm of finger, about 2 % strain in PETG
+HOOK_R = 7.5                 # the hooks reach 0.5 mm past the 14 mm hole's edge
+HOOK_TOP_DEG = 30            # the hook's top slopes 30 degrees: it pulls the base down on any plate near 2.5 mm,
+                             # and a firm pull lifts it back out
+SLOTS = 4
+SLOT_W = 1.5
+PLATE_T = 2.5                # goBILDA 1123 grid plate, measured in Onshape (1 Dec 2026)
 # ---- the print ----
-BASE_T = 2.0                 # under the sensor; its underside takes the tape
+BASE_T = 3.0                 # under the sensor; with "snap" the fingers' root sits 1 mm under its top
 WINDOW_D = 6.5               # the LED's dome looks through this
 RING_POCKET_D = RING_D + 0.6
 RING_POCKET_T = RING_H + 0.1
@@ -74,6 +86,31 @@ def hook(x_face, toward, y0, y1, zh):
     return cq.Workplane("XZ", origin=(0, y1, 0)).polyline(pts).close().extrude(y1 - y0)
 
 
+def snap_fingers(part):
+    """Four fingers round the window, through the 14 mm hole, each with a hook under the plate. A groove inside and
+    outside them, up into the base, lets them bend from 2 mm above the plate."""
+    import math
+    r_out = BOSS_D / 2                                   # 6.8: the hole is 7.0
+    r_in = r_out - FINGER_T
+    root = BASE_T - 1.0
+    z_catch = -PLATE_T                                   # the hole's bottom edge
+    z_tip = z_catch - 1.6
+    rise = (HOOK_R - r_out) * math.tan(math.radians(HOOK_TOP_DEG))
+    profile = [(r_in, z_tip), (r_out - 0.2, z_tip), (HOOK_R, z_catch - 0.15), (r_out, z_catch - 0.15 + rise),
+               (r_out, root), (r_in, root)]
+    ring = cq.Workplane("XZ").polyline(profile).close().revolve(360, (0, 0, 0), (0, 1, 0))
+    # Free the fingers: a groove inside them and one outside, from the base's underside up to their root.
+    part = part.cut(z_cyl(0, 0, -1, root, 2 * (r_out + FINGER_GAP)))
+    part = part.union(z_cyl(0, 0, -1, root + 0.01, 2 * (r_in - FINGER_GAP)))    # the core round the window
+    part = part.union(ring)
+    for i in range(SLOTS // 2):                          # each box cuts two slots, opposite each other
+        slot = cq.Workplane("XY").box(2 * HOOK_R + 2, SLOT_W, root - z_tip + 1, centered=(True, True, False)) \
+            .translate((0, 0, z_tip - 0.5)).rotate((0, 0, 0), (0, 0, 1), 360.0 / SLOTS * i)
+        part = part.cut(slot)
+    # The core is joined to the base above the groove; the fingers to the base at their root.
+    return part
+
+
 def receiver_drop_in():
     sx = BODY_W / 2 + FIT                       # the side walls' inner faces
     y0 = -LED_FROM_END - FIT                    # the body's LED end (the LED on the hole's axis)
@@ -81,7 +118,10 @@ def receiver_drop_in():
     z0 = BASE_T                                 # the body's LED face rests here
     zh = z0 + BODY_T + GAP                      # the hooks' and the lip's undersides
     part = box(-sx - WALL - MARGIN, sx + WALL + MARGIN, y0 - WALL - MARGIN, y1 + MARGIN, 0, BASE_T)
-    part = part.union(z_cyl(0, 0, -BOSS_H, 0, BOSS_D))
+    if HOLD == "tape":
+        part = part.union(z_cyl(0, 0, -BOSS_H, 0, BOSS_D))
+    else:
+        part = snap_fingers(part)
     for x0, x1, face, toward in ((-sx - WALL, -sx, -sx, 1), (sx, sx + WALL, sx, -1)):
         part = part.union(box(x0, x1, y0 + SLIT, y1, z0, zh + HOOK_H))       # cantilevers off the base
         part = part.union(hook(face, toward, y0 + SLIT, y1, zh))
@@ -89,7 +129,7 @@ def receiver_drop_in():
             part = part.union(rib(face, -toward, y0 + r, z0, zh))
     part = part.union(box(-sx - WALL, sx + WALL, y0 - WALL, y0, z0, zh + LIP_T))   # the LED end's wall
     part = part.union(box(-sx, sx, y0 - WALL, y0 + LIP, zh, zh + LIP_T))           # ...and its lip
-    part = part.cut(z_cyl(0, 0, -BOSS_H - 1, BASE_T + 1, WINDOW_D))
+    part = part.cut(z_cyl(0, 0, -PLATE_T - 3, BASE_T + 1, WINDOW_D))
     part = part.cut(z_cyl(0, 0, BASE_T - RING_POCKET_T, BASE_T + 1, RING_POCKET_D))
     return part
 

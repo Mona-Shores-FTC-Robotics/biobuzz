@@ -39,9 +39,9 @@ def main():
     cutter = cq.Workplane("XY").box(100, 100, 100, centered=(False, True, True)).translate((0, 0, 0))
     halves = [(plate.cut(cutter), GREY), (part.cut(cutter), BLUE), (body.cut(cutter), BLACK), (led.cut(cutter), RED)]
     fig = plt.figure(figsize=(12, 5.5))
-    show(fig.add_subplot(1, 2, 1), raster([(mesh(part), BLUE)], 35, -60), "receiver_drop_in: snap the receiver in,\nLED face down")
+    show(fig.add_subplot(1, 2, 1), raster([(mesh(part), BLUE)], -30, -60), "receiver_drop_in: snap the receiver in (LED face down),\nthen push the fingers into the plate hole")
     show(fig.add_subplot(1, 2, 2), raster([(mesh(p), c) for p, c in halves], 15, -20),
-         "Cut through: the 2 mm boss in the plate's 14 mm hole,\nthe LED looking down through it; VHB under the base")
+         "Cut through: four fingers snap through the 14 mm hole,\nhooks under the 2.5 mm plate; the LED looks down the middle")
     fig.tight_layout()
     fig.savefig(os.path.join(HERE, "receiver_drop_in.png"), dpi=90)
 
