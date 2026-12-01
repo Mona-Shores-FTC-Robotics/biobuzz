@@ -419,6 +419,11 @@ tripod over the GARDEN corner, filming from above. `doc/corner-wheels.md` has th
       at 10 in, and `DriveSubsystem.drivePriorityOnPaths` on. **Watch:** R-Solo × 3 per robot, the picks' pieces
       (`read_logs.py picks`) and the turning hops' times (`steps`); the stick clear of the HIVE frame and the wall
       on the drive away. **Stop:** any of the three back in Panels (MASTER / 6 / off) and push the logs.
+- [ ] **Colour sensors at 400 kHz (`ColorSensorSubsystem.fastI2c`, off), 19429.** Run R-Solo or 2 min of Basic Drive
+      with it off, then turn it on in Panels, INIT again (it is set at construction) and run the same. The match log's
+      health line says "I2C 400 kHz". **Good:** `read_logs.py loopcost` shows a read well under the 6.6 ms median it costs
+      now, and the Robot page's colours look the same. **Stop:** the health line says "unchanged" (the SDK would not set
+      it) or the sensor reads all zero at 400 kHz: leave it off. Then a `RobotDifferences` line, or the shared value.
 - [ ] **Open: R503's servo count on 19429.** With both corner wheels it has 9 servos (the indicator light not
       counted), one over R503's 8. The mentor has set it aside for now (26 Nov 2026); the options are in
       `doc/corner-wheels.md` §4. Settle it before inspection at the next event.

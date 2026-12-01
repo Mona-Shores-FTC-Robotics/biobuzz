@@ -1,7 +1,9 @@
 package org.firstinspires.ftc.teamcode.subsystems;
 
 import com.bylazar.configurables.annotations.Configurable;
+import com.qualcomm.hardware.lynx.LynxI2cDeviceSynch;
 import com.qualcomm.robotcore.hardware.HardwareMap;
+import com.qualcomm.robotcore.hardware.I2cDeviceSynchDevice;
 import com.qualcomm.robotcore.hardware.NormalizedColorSensor;
 import com.qualcomm.robotcore.hardware.NormalizedRGBA;
 
@@ -134,6 +136,16 @@ public class ColorSensorSubsystem implements Subsystem {
      * then looks the sensor up and fails loudly without it. Read once, at construction: a Panels flip takes the next INIT.
      */
     public static boolean spot3Full = false;
+
+    /**
+     * Run the colour sensors' I2C buses at 400 kHz instead of the SDK's default (mentor, 1 Dec 2026: a read costs about
+     * 6.6 ms of the loop at the default, {@code read_logs.py loopcost}; Brushland's docs for a compatible sensor say fast
+     * mode saves a few ms a read, and the Color Sensor V3 supports it). <b>Off</b> (the shared value): the SDK's speed, as
+     * before. A trial switch: compare {@code loopcost} with it off and on, then a {@code RobotDifferences} line or the
+     * shared value. Set once, at construction: a Panels flip takes the next INIT. Each sensor has a bus of its own, so it
+     * changes nothing else; {@link #health()} says whether the speed was set.
+     */
+    public static boolean fastI2c = false;
 
     /**
      * Spot 3's full: a piece held under it this long while the intake takes in, seconds ({@link LaneFull}, as
@@ -405,6 +417,23 @@ public class ColorSensorSubsystem implements Subsystem {
         } else {
             spot3Sensor = null;
         }
+        busSpeed = fastI2c ? fastBus(sensor) + (spot3Sensor != null ? ", spot 3 " + fastBus(spot3Sensor) : "") : null;
+    }
+
+    /** What {@link #fastI2c} did at construction, for {@link #health()}; null with it off. */
+    private final String busSpeed;
+
+    /**
+     * Sets a colour sensor's I2C bus to 400 kHz where the SDK allows it, and says what happened: "I2C 400 kHz", or why
+     * not (a sensor that is not an I2C device of the hub, or a client that cannot change its speed). Never throws: a
+     * sensor left at the SDK's speed still works.
+     */
+    static String fastBus(Object sensor) {
+        if (!(sensor instanceof I2cDeviceSynchDevice)) return "I2C speed unchanged (not an I2C device)";
+        Object client = ((I2cDeviceSynchDevice<?>) sensor).getDeviceClient();
+        if (!(client instanceof LynxI2cDeviceSynch)) return "I2C speed unchanged (its bus cannot be set)";
+        ((LynxI2cDeviceSynch) client).setBusSpeed(LynxI2cDeviceSynch.BusSpeed.FAST_400K);
+        return "I2C 400 kHz";
     }
 
     /** One read, so {@link #health()} can say what the sensor answered. Not in the loop. */
@@ -422,6 +451,7 @@ public class ColorSensorSubsystem implements Subsystem {
                     ? "; spot 3 (calls full) reads all zero: unplugged, or not on its bus"
                     : String.format(Locale.US, "; spot 3 (calls full) answering, brightness %.3f", spot3Alpha);
         }
+        if (busSpeed != null) atInit += "; " + busSpeed;
     }
 
     @Override
