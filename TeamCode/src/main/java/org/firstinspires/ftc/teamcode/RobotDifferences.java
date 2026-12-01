@@ -7,7 +7,6 @@ import org.firstinspires.ftc.teamcode.opmodes.GardenGather;
 import org.firstinspires.ftc.teamcode.opmodes.TeleOpConfig;
 import org.firstinspires.ftc.teamcode.opmodes.auto.LaunchCards;
 import org.firstinspires.ftc.teamcode.subsystems.ColorSensorSubsystem;
-import org.firstinspires.ftc.teamcode.subsystems.CornerWheelSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.FlowerStickSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.IntakeSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.PrefeedSubsystem;
@@ -146,14 +145,6 @@ public final class RobotDifferences {
                     CameraMount.mountLeftIn = 1.85;
                 });
 
-        differs(RobotIdentity.TEAM_19429,
-                "Corner wheels flat (take 2c printed mounts): both turn the other way from 20245's"
-                        + " upright SWYFT wheels; reversed on the bench and good in a GARDEN gather"
-                        + " (mentor, 28 Nov 2026)",
-                () -> {
-                    CornerWheelSubsystem.leftReversed = true;
-                    CornerWheelSubsystem.rightReversed = false;
-                });
 
         differs(RobotIdentity.TEAM_19429,
                 "Home switch calibrated on Bench: Turret: band 8.9 deg wide counter-clockwise, 8.6"
@@ -204,7 +195,8 @@ public final class RobotDifferences {
                         + " sensor to re-measure with the plate)",
                 () -> IntakeSubsystem.holdsLoadDrivingBackward = true);
         // Corner wheels: both robots have them (mentor, 26 Nov 2026), so CornerWheelSubsystem.fitted is on in
-        // the shared value and no robot has a line here.
+        // the shared value and no robot has a line here. 19429's, mounted sideways like 20245's since
+        // 1 Dec 2026, turn the shared way (left not reversed, right reversed; mentor, bench).
     }
 
     /**
