@@ -1742,6 +1742,17 @@ public abstract class RobotOpMode extends OpMode {
             log.put("/Beam/LaneBlocked", laneBeam.blocked() ? 1 : 0);
             log.put("/Beam/LaneFull", robot.colorSensor.full() ? 1 : 0);
         }
+        // The intake's two beams, logged only (BeamBreakSubsystem.intakeFrontFitted, intakeBackFitted).
+        BeamBreak intakeFrontBeam = robot.beams.intakeFront();
+        if (intakeFrontBeam != null) {
+            log.put("/Beam/IntakeFrontBlocked", intakeFrontBeam.blocked() ? 1 : 0);
+            log.put("/Beam/IntakeFrontPieces", intakeFrontBeam.passes());
+        }
+        BeamBreak intakeBackBeam = robot.beams.intakeBack();
+        if (intakeBackBeam != null) {
+            log.put("/Beam/IntakeBackBlocked", intakeBackBeam.blocked() ? 1 : 0);
+            log.put("/Beam/IntakeBackPieces", intakeBackBeam.passes());
+        }
         log.put("/Launcher/InDip", robot.launcher.inDip() ? 1 : 0);
         double lastDip = robot.launcher.lastShotDipTicksPerSecond();
         if (!Double.isNaN(lastDip)) {

@@ -1498,6 +1498,8 @@ FULL_SIGNALS = [  # (column, log key): what each full signal said; a key a log l
     ('spot 3', '/Lane/Spot3Full'),        # the spot-3 colour sensor's own (spot3Full)
     ('lane beam', '/Beam/LaneBlocked'),   # the lane beam broken (laneFitted)
     ('gate beam', '/Beam/ThroatBlocked'),  # a ball in the throat or gate beam: not empty
+    ('intake front', '/Beam/IntakeFrontBlocked'),  # the intake's front beam (intakeFrontFitted)
+    ('intake back', '/Beam/IntakeBackBlocked'),    # the intake's back beam (intakeBackFitted)
 ]
 _BENCH = re.compile(r'lane bench: (\d) in: (FULL|not full)')
 

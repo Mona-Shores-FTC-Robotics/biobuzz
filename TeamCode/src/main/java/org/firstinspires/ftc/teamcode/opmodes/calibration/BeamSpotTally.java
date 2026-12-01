@@ -1,7 +1,7 @@
 package org.firstinspires.ftc.teamcode.opmodes.calibration;
 
 /**
- * What {@link BeamSpotBench} measures at one candidate spot for a beam: for each number of balls the
+ * What {@link BeamBench} measures for one beam: for each number of balls the
  * person says are in the lane (0 to 4), the share of the time the beam was broken; every break, its
  * shortest and longest; flickers (breaks too short to be a ball); and breaks with the lane empty
  * (something other than a ball crossing it: a wheel, the stick, a wire).

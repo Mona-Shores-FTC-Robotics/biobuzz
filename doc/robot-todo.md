@@ -202,13 +202,17 @@ line; the `RobotDifferences` lines come with the switch item further down this g
 Which switch it gets (`laneFitted` for FULL, or another) depends on where along the lane it crosses: decide that
 with a session once it reads clean.
 
-- [ ] **First, find the spot by hand: Bench: Beam Spot** (mentor, 1 Dec 2026: a NECTAR may tear a clip off where
-      we drew it). Wire the receiver as `laneBeam` (its XML line uncommented with its digital channel; full
-      TeamCode install, Activate). Hold or tape the pair at a spot, D-pad left/right its number (write down what
-      each is), intake on empty, then balls one at a time, POLLEN and NECTAR, D-pad up as each comes to rest.
-      **Good:** "Lane empty: nothing broke it", no flickers, broken nearly all the time at 4 in and nearly never at
-      0 to 3, and no ball rubs the sensor or its wires. **Stop:** pull the log (`beam spot` events) and bring the
-      spots' numbers and a photo of each back to a session; the mount is drawn from the winner.
+- [ ] **19429's intake beams, after the PR that adds them (1 Dec 2026): full TeamCode install, Activate
+      `robot_19429`, Check: Hardware.** **Good:** both `intakeFrontBeam` (Expansion Hub digital 1) and `intakeBackBeam`
+      (Control Hub digital 5) found, both switches on. Then **Bench: Beams** in INIT: a hand through each beam turns
+      its line BROKEN, and back to clear. PLAY, intake on empty, then balls one at a time, D-pad up as each comes to
+      rest, up to 4, Triangle, five times. **Good:** "0 with lane empty", no flickers, every ball breaks each beam.
+      **Stop:** a beam that never changes → its XML port to the connector's other channel (`port="4"` / `"0"`); a
+      beam that reads broken with nothing in it → `brokenReadsLow` is wrong for it; either way pull the log
+      (`beam` events) and bring it to a session. Gate beam: shows "not installed" until it is wired.
+- [ ] **19429's new Pinpoint (1 Dec 2026): Check: Hardware's Pinpoint line healthy, then push the robot 24 in
+      forward and 24 in left by hand: the pose's x and y each grow by about 24, the right way.** **Stop:** a sign
+      the wrong way → that pod's direction in `pedro/robots/Robot19429.java`; bring the numbers to a session.
 - [ ] **Before printing:** the two goRAILs are fixed (they do not turn), the faces the clips go on look straight at
       each other, and the clip (14.3 mm off the face, down to 14 mm below the rail's bottom face, flush with the
       rail's end) catches no ball. **Stop:** any of these fails → a photo side-on with a ruler back to a session.
