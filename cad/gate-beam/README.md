@@ -17,10 +17,12 @@ the venue lights through the plate's and the ball's holes.
 | `receiver_drop_in.step` | The solid, for Onshape | |
 | `receiver_drop_in.py` | Makes it; every size is a constant at the top | `pip install cadquery` |
 | `emitter_sled.stl` / `.3mf` / `.step` | The snap sled: pins click into the channel's side-wall holes | 1 per robot |
-| `emitter_sled.py` | Makes it (from #768's `floor_sled.py`; its screwed option is still in the code, not exported); fitting as `cad/beam-mount/README.md` on #768 | |
+| `emitter_sled.py` | Makes it (from #768's `floor_sled.py`; its screwed option is still in the code, not exported) | |
 | `render.py` | Draws the receiver's picture | `+ trimesh manifold3d matplotlib` |
 
-PETG, 0.2 mm, 4 walls, 40 % gyroid, no supports.
+PETG, 0.2 mm, 4 walls, 40 % gyroid, no supports. Print two of each: the receiver's fingers and the sled's pin arms
+are thin, and one may crack the first time. The receiver prints as exported, fingers down; the sled upside down, its
+top face (the one with the boss) on the bed.
 
 ## Fitting (no tools, from above only)
 
@@ -28,7 +30,7 @@ PETG, 0.2 mm, 4 walls, 40 % gyroid, no supports.
    goes straight into the window, and crush ribs at 0.35 mm (`beam_fit_test`'s 3-notch pocket) grip its sides. No
    hooks and no lip (mentor, 1 Dec 2026: tilting it in under a lip drags the dome over the base); `HOOKS` and
    `END_LIP` in the script bring them back.
-   **Its own M2 screw, if you want it:** drop an **M2 nut** into the hex pocket in the cradle's floor (under the
+   **Its own M2 screw, optional and not needed** (the ribs hold it): drop an **M2 nut** into the hex pocket in the cradle's floor (under the
    body's screw hole, 10 mm from the LED) before the sensor, then an **M2 x 10** from above through the body into it.
    The hole under the nut is blind: no screw reaches the underside, so the part still sits flat on the plate.
    (M2 x 10 suits the 8.1 mm body; a 9 mm body still takes it, with 0.9 mm less thread in the nut.)
@@ -58,3 +60,18 @@ straight in from the top (LED face up, between crush ribs at 0.35); what stays, 
 the LED end, centres the sled on the hole, beside the pins. Everything else is #768's sled: its pins and its 3.1 mm
 hang below the channel's edges. Its backup screw (an M3 x 10 through the open side's wall hole) now self-taps into a
 2.5 mm pilot in the sled's side: no nut slot.
+
+## Fitting the emitter sled (from below)
+
+1. **Press the emitter into the sled's pocket**, LED face up, its LED end at the boss end; the wires run along the
+   slot to the far end.
+2. **Push the sled straight up into the floor channel** under the beam's 14 mm hole, its wire end away from the gate,
+   so the boss's arcs go up into the hole. On each side the sled has two **pins**, round bumps 1 mm proud on springy
+   arms, 7 mm and 39 mm from the LED end: the channel's edges bend them in, and at the side-wall holes they click out.
+3. **To take it out:** push the two pins on the side facing the purple wheels in through their holes (two small
+   screwdrivers) and pull the sled down; the other side's pins are ramped and let go.
+4. **Backup, only if it ever works loose:** on the side facing the wheels, halfway between the pins (23 mm from the
+   LED end), a 2.5 mm **pilot hole** goes into the sled behind a side-wall hole: an M3 x 10 button head through that
+   wall hole self-taps into it.
+
+It hangs 3.1 mm below the channel's bottom edges (the LED's dome must stay under the lane floor): check that room.
