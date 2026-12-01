@@ -171,12 +171,19 @@ public class FlowerPickerTest {
     }
 
     @Test
-    public void masterIsTheDefaultAndStaysOneDwellLong() {
-        assertEquals("the Belding pick until a robot has shown another is better",
-                FlowerPicker.Routine.MASTER, FlowerPicker.routine);
-        assertEquals(FlowerPicker.dwell.dwellMs, FlowerPicker.atFlowerCapMs(), EPS);
-        assertEquals("a full lane ends the one dwell at once", 0.0, FlowerPicker.fullEndsAfterMs(), EPS);
-        assertEquals(1, FlowerPicker.pushesInUse());
+    public void fastIsTheDefaultAndMasterStaysOneDwellLong() {
+        assertEquals("FAST on both robots (mentor, 1 Dec 2026)", FlowerPicker.Routine.FAST, FlowerPicker.routine);
+        assertEquals(10.0, FlowerPicker.stick.retractAfterBackIn, EPS);
+        assertEquals(10.0, FlowerPicker.retractAfterBackInFor(true), EPS);
+        FlowerPicker.Routine was = FlowerPicker.routine;
+        FlowerPicker.routine = FlowerPicker.Routine.MASTER;
+        try {
+            assertEquals(FlowerPicker.dwell.dwellMs, FlowerPicker.atFlowerCapMs(), EPS);
+            assertEquals("a full lane ends the one dwell at once", 0.0, FlowerPicker.fullEndsAfterMs(), EPS);
+            assertEquals(1, FlowerPicker.pushesInUse());
+        } finally {
+            FlowerPicker.routine = was;
+        }
     }
 
     @Test
