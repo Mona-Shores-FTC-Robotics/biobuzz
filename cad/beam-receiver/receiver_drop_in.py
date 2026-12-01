@@ -5,8 +5,9 @@ Hub and its wires in the way; "way simpler", and no tape). HOLD = "tape" gives a
     pip install cadquery
     python3 cad/beam-receiver/receiver_drop_in.py      # writes receiver_drop_in.step, .stl and .3mf next to this file
 
-A cradle holds the Adafruit 2168 receiver LED face down: crush ribs on both long walls at 0.35 mm (beam_fit_test's
-3-notch pocket, the mentor's pick), hooks over the body's back edges so it snaps in, and a lip over its LED end. Under
+A cradle holds the Adafruit 2168 receiver LED face down: pressed straight down between crush ribs on both long walls
+at 0.35 mm (beam_fit_test's 3-notch pocket, the mentor's pick), an end wall to stop it. No hooks and no lip by
+default (HOOKS, END_LIP): the ribs hold it, and nothing makes the dome go in at an angle. Under
 the cradle, centred on the LED, the fingers fit the plate's 14 mm hole: pushed in, the hole places the LED on its
 centre, so nothing is measured or slid. The window runs through the boss, with a counterbore for the
 LED's ring, so the receiver looks straight down through the hole at the emitter in the floor sled below.
@@ -57,8 +58,11 @@ WALL = 1.6
 RIB_CRUSH = 0.35             # beam_fit_test's 3-notch pocket
 RIB_BASE = 1.2
 RIB_FROM_LED_END = (3.0, 11.0)   # clear of the body's side grooves (14 to 16 mm from its LED end)
-HOOKS = True                 # hooks over the body's back edges; False: the crush ribs alone hold it (the mentor's
-                             # fit test found them snug), and the walls stop at the body's top
+HOOKS = False                # hooks over the body's back edges. Off (mentor, 1 Dec 2026: a hook and lip get in the
+                             # way of pressing the sensor in, and tilting it under a lip drags the LED's dome over the
+                             # base): the crush ribs alone hold it, the sensor pressed straight down, its dome straight
+                             # into the window; the fit test's 3-notch ribs were snug
+END_LIP = False              # the lip over the LED end of the body's back (needs the body tilted in under it)
 HOOK_OVER = 0.9              # over the body's back: no LED there, so a firmer catch than the rail clip's
 HOOK_LAND = 0.4
 HOOK_H = 1.8
@@ -125,31 +129,29 @@ def receiver_drop_in():
     else:
         part = snap_fingers(part)
     for x0, x1, face, toward in ((-sx - WALL, -sx, -sx, 1), (sx, sx + WALL, sx, -1)):
-        part = part.union(box(x0, x1, y0 + SLIT, y1, z0, zh + HOOK_H if HOOKS else zh))   # cantilevers off the base
+        part = part.union(box(x0, x1, y0 + SLIT, y1, z0, zh + HOOK_H if HOOKS else zh - 1.0))   # off the base
         if HOOKS:
             part = part.union(hook(face, toward, y0 + SLIT, y1, zh))
         for r in RIB_FROM_LED_END:
-            part = part.union(rib(face, -toward, y0 + r, z0, zh))
-    part = part.union(box(-sx - WALL, sx + WALL, y0 - WALL, y0, z0, zh + LIP_T))   # the LED end's wall
-    part = part.union(box(-sx, sx, y0 - WALL, y0 + LIP, zh, zh + LIP_T))           # ...and its lip
+            part = part.union(rib(face, -toward, y0 + r, z0, zh if HOOKS else zh - 1.0))
+    top = zh + LIP_T if END_LIP else zh - 1.0
+    part = part.union(box(-sx - WALL, sx + WALL, y0 - WALL, y0, z0, top))           # the LED end's wall: a stop
+    if END_LIP:
+        part = part.union(box(-sx, sx, y0 - WALL, y0 + LIP, zh, zh + LIP_T))       # ...and its lip
     part = part.cut(z_cyl(0, 0, -PLATE_T - 3, BASE_T + 1, WINDOW_D))
     part = part.cut(z_cyl(0, 0, BASE_T - RING_POCKET_T, BASE_T + 1, RING_POCKET_D))
     return part
 
 
 def main():
-    global HOOKS
-    for hooks, name in ((True, "receiver_drop_in"), (False, "receiver_drop_in_no_hooks")):
-        HOOKS = hooks
-        part = receiver_drop_in()
-        solid = part.val()
-        assert solid.isValid()
-        cq.exporters.export(part, os.path.join(HERE, f"{name}.step"))
-        for ext in ("stl", "3mf"):
-            cq.exporters.export(part, os.path.join(HERE, f"{name}.{ext}"), tolerance=0.01, angularTolerance=0.1)
-        bb = solid.BoundingBox()
-        print(f"{name}.step/.stl/.3mf  {bb.xlen:.1f} x {bb.ylen:.1f} x {bb.zlen:.1f} mm  {solid.Volume() / 1000:.1f} cm3")
-    HOOKS = True
+    part = receiver_drop_in()
+    solid = part.val()
+    assert solid.isValid()
+    cq.exporters.export(part, os.path.join(HERE, "receiver_drop_in.step"))
+    for ext in ("stl", "3mf"):
+        cq.exporters.export(part, os.path.join(HERE, f"receiver_drop_in.{ext}"), tolerance=0.01, angularTolerance=0.1)
+    bb = solid.BoundingBox()
+    print(f"receiver_drop_in.step/.stl/.3mf  {bb.xlen:.1f} x {bb.ylen:.1f} x {bb.zlen:.1f} mm  {solid.Volume() / 1000:.1f} cm3")
 
 
 if __name__ == "__main__":
