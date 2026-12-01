@@ -70,7 +70,8 @@ Three layers, each written in exactly one place:
   `ColorSensorSubsystem.spot3Full` on (a robot's `RobotDifferences` line, 19429's from 1 Dec 2026), the second
   colour sensor at spot 3 of 4 (`DeviceNames.LANE_COLOR_SENSOR`, an optional device) calls full in the entrance
   sensor's place; the entrance sensor keeps colours, the lane count and the reject, and its own full is logged beside
-  spot 3's (`/Lane/EntranceFull`, `/Lane/Spot3Full`).
+  spot 3's (`/Lane/EntranceFull`, `/Lane/Spot3Full`). Spot 3 also judges each piece's colour as the reject would, log
+  only (`/Lane/Spot3WouldReject`): nothing acts on it until a bench with NECTAR at spot 3 shows it separates them.
 - We launch only our own alliance's NECTAR. `NectarReject` treats an uncertain piece as wrong, and
   while `colorSensor.wrongNectarMayBeIn()` the feed gate stays shut to every feed (TeleOp and Auto)
   until the piece is seen leaving outward or an eject runs; never add a feed path around the gate.

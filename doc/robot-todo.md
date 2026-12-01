@@ -217,7 +217,7 @@ with a session once it reads clean.
       turned each time. **Stop:** clear with a ball there → the beam lines up with the ball's holes or misses its
       middle; note which and by how many mm (`DROP` moves the beam).
 
-## Spot-3 colour sensor calls full (19429, from 1 Dec 2026)
+## Spot-3 colour sensor calls full (19429, from 1 Dec 2026; PR: spot-3 colour sensor)
 
 A second REV Color Sensor V3 at spot 3 of 4, `laneColorSensor` on the Control Hub's I2C bus 3, calls the lane full
 (`ColorSensorSubsystem.spot3Full`, 19429's `RobotDifferences` line); the entrance sensor keeps colours, count and
@@ -232,6 +232,10 @@ reject. Full TeamCode install (an XML changed), Activate.
       note how often, and the spot-3 empty and parked brightness from the log (`/ColorSensor3/Alpha`), to set
       `spot3FullHoldS` or `spot3PresentAbove`.
 - [ ] **Feed gate at 0.75** (19429's line, mentor 1 Dec): Launch Test, gate shut holds a ball, opens cleanly.
+- [ ] **Spot 3's colour, NECTAR (log only so far):** Bench: Lane Full, a few red and a few blue NECTARs each parked at
+      spot 3 (the last ball of a load), POLLEN between; pull the log. **Good:** `/Lane/Spot3WouldReject` is 1 under
+      every wrong NECTAR and never under a POLLEN or our own NECTAR (`/ColorSensor3/HueDeg`: POLLEN read 84° to 90°
+      there on 1 Dec). Then a session lets spot 3 hold the feed gate shut on a wrong NECTAR.
 
 ## Turret encoder to a drive socket (both robots, before the State Championship from 10 Dec)
 

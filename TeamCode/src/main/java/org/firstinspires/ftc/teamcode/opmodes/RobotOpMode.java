@@ -293,6 +293,7 @@ public abstract class RobotOpMode extends OpMode {
     private String loggedWarnings;
     private boolean loggedLaneFull;
     private boolean loggedSpot3Full;
+    private boolean loggedSpot3Wrong;
     /** Last logged: the colour sensor read FULL and the lane beam refused it. */
     private boolean loggedBeamRefused;
     /** Whether the feed gate was last logged shut to a feed for a wrong NECTAR, for one event per change. */
@@ -1840,6 +1841,22 @@ public abstract class RobotOpMode extends OpMode {
                 log.put("/ColorSensor3/Green", robot.colorSensor.spot3Green());
                 log.put("/ColorSensor3/Blue", robot.colorSensor.spot3Blue());
                 log.put("/ColorSensor3/Alpha", robot.colorSensor.spot3Alpha());
+                double hue3 = robot.colorSensor.spot3HueDegrees();
+                if (!Double.isNaN(hue3)) log.put("/ColorSensor3/HueDeg", hue3);
+                log.put("/ColorSensor3/Saturation", robot.colorSensor.spot3Saturation());
+            }
+            // Spot 3's colour judgement, log only: would it reject the piece under it, and does the entrance agree.
+            boolean spot3Wrong = robot.colorSensor.spot3Sighting() == NectarReject.Sighting.WRONG;
+            log.put("/Lane/Spot3WouldReject", spot3Wrong ? 1 : 0);
+            if (spot3Wrong != loggedSpot3Wrong) {
+                loggedSpot3Wrong = spot3Wrong;
+                if (spot3Wrong) {
+                    log.event(String.format(Locale.US, "Lane: spot 3 would reject (log only): %s, hue %.0f°, sat %.2f,"
+                                    + " brightness %.3f; the entrance last judged %s",
+                            robot.colorSensor.spot3Piece(), robot.colorSensor.spot3HueDegrees(),
+                            robot.colorSensor.spot3Saturation(), robot.colorSensor.spot3Alpha(),
+                            robot.colorSensor.reject().lastSighting()));
+                }
             }
             log.put("/Lane/Spot3Full", robot.colorSensor.spot3LaneFull().full() ? 1 : 0);
             log.put("/Lane/EntranceFull", robot.colorSensor.entranceFull() ? 1 : 0);

@@ -336,6 +336,14 @@ public class ColorSensorSubsystem implements Subsystem {
     private boolean spot3Due;
     /** Whether the latest {@link #update()} read spot 3. */
     private boolean spot3Fresh;
+    private double spot3Hue = Double.NaN;
+    private double spot3Saturation = Double.NaN;
+    /**
+     * What spot 3 makes of the piece under it, judged as the entrance's reject would ({@link NectarReject#judge}, at
+     * spot 3's own presence level, no faint sightings). <b>Log only</b> (mentor, 1 Dec 2026): nothing acts on it until
+     * a bench with red and blue NECTAR at spot 3 shows it separates them.
+     */
+    private NectarReject.Sighting spot3Sighting = NectarReject.Sighting.NOTHING;
     /** The lane beam ({@code BeamBreakSubsystem.lane()}); null while none is fitted, and full is the colour sensor's alone. */
     private BeamBreak laneBeam;
     private final NectarReject reject = new NectarReject();
@@ -492,6 +500,13 @@ public class ColorSensorSubsystem implements Subsystem {
         if (spot3Sensor != null) {
             if (ejecting) spot3LaneFull.clear();
             // Read the loop after the entrance sensor, at its rate: a piece that can move under one can under the other.
+            if (spot3Fresh) {
+                spot3Sighting = spot3Plausible
+                        ? NectarReject.judge(spot3Hue, spot3Saturation, spot3Alpha, alliance, rejectAllNectar || !keepOwnNectar,
+                                spot3PresentAbove, Double.NaN, Double.NaN, rejectDoubtDeg, pollenHueMin, pollenHueMax,
+                                redNectarHueMin, redNectarHueMax, blueNectarHueMin, blueNectarHueMax)
+                        : NectarReject.Sighting.NOTHING;
+            }
             if (spot3Fresh && spot3Plausible) {
                 spot3LaneFull.step(now / 1_000_000L, spot3Alpha, intake.requested() == IntakeSubsystem.State.IN,
                         spot3PresentAbove, spot3LeaveBelow, spot3FullHoldS * 1000.0);
@@ -722,7 +737,29 @@ public class ColorSensorSubsystem implements Subsystem {
         spot3Green = s.green;
         spot3Blue = s.blue;
         spot3Alpha = s.alpha;
+        spot3Hue = hueDegrees(spot3Red, spot3Green, spot3Blue);
+        spot3Saturation = saturation(spot3Red, spot3Green, spot3Blue);
         spot3Plausible = NectarReject.plausible(spot3Red, spot3Green, spot3Blue, spot3Alpha, maxPlausibleChannel);
+    }
+
+    /** Spot 3's latest hue, degrees (NaN with no colour), and saturation: for the match log. */
+    public double spot3HueDegrees() {
+        return spot3Hue;
+    }
+
+    public double spot3Saturation() {
+        return spot3Saturation;
+    }
+
+    /** What spot 3 makes of its piece ({@link #spot3Sighting}): log only, nothing acts on it. */
+    public NectarReject.Sighting spot3Sighting() {
+        return spot3Sighting;
+    }
+
+    /** The colour spot 3's latest reading classifies as ({@link LaneTracker#classify}), for the match log. */
+    public LaneTracker.Piece spot3Piece() {
+        return LaneTracker.classify(spot3Hue, pollenHueMin, pollenHueMax, redNectarHueMin, redNectarHueMax,
+                blueNectarHueMin, blueNectarHueMax);
     }
 
     /** Whether the latest {@link #update()} read the spot-3 sensor; the log writes only fresh readings. */
