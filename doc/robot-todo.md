@@ -209,7 +209,9 @@ with a session once it reads clean.
       **Good:** "Lane empty: nothing broke it", no flickers, broken nearly all the time at 4 in and nearly never at
       0 to 3, and no ball rubs the sensor or its wires. **Stop:** pull the log (`beam spot` events) and bring the
       spots' numbers and a photo of each back to a session; the mount is drawn from the winner.
-- [ ] **Print the sleeve, not the clip** (`rail_sleeve_right` and `_left`, `cad/rail-beam-clip/README.md`, 1 Dec 2026):
+- [ ] **Print none of these yet:** the sleeve does not fit the upright rails; `rail_saddle` (a snap-on C-clip, two beams) is a
+      draft under discussion (`cad/rail-beam-clip/README.md`, 1 Dec 2026). The sleeve's entry, kept until the saddle replaces it:
+      (`rail_sleeve_right` and `_left`):
       the clip reaches 14.3 mm into the lane; the sleeve wraps the rail and keeps the sensor behind its lane face.
       A press fit, no screw. The rails do not turn (mentor, 1 Dec). **Before printing:** 2.3 mm free over each rail's
       top and behind its back, and 15 mm under it, for 34 mm from its end. **First print:** too stiff to push on or it

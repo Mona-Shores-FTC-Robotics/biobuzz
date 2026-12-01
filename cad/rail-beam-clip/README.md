@@ -1,5 +1,19 @@
 # Rail beam clip: an Adafruit 2168 at the end of a goRAIL, beam across the lane
 
+**Draft under discussion, print nothing yet (1 Dec 2026): `rail_saddle`.** The two goRAILs at the intake mouth stand
+upright and fixed (each is a star wheel's bearing housing: cross channel above, shaft out of the bottom), so nothing
+slides over an end. `rail_saddle` is a C-clip that pushes on from the outboard side, clicks into the front and rear
+T-slots, and holds a sensor in front of the rail and one behind it, both behind the rail's lane face: two beams across
+the lane, 39 mm apart. `rail_saddle_left` has its rear housing 10 mm further back. Open question: a NECTAR passes
+directly behind the left rail, where the left clip's rear sensor would sit (`render_saddle.py` prints the clearance).
+
+![The saddle, draft](rail_saddle.png)
+
+**The sleeve below does not fit these rails** (it was drawn for a rail lying along the lane, and slides over an end):
+on an upright rail its LED ends up above a NECTAR. Do not print it. The clip below it reaches 14.3 mm into the lane.
+
+## The sleeve (does not fit: superseded)
+
 **Print the sleeve, not the clip** (1 Dec 2026). The clip below bolts flat onto the rail's lane face and lays the
 sensor on it, so it reaches 14.3 mm into the lane, where a NECTAR riding the rail tears it off. `rail_sleeve`
 wraps the rail's end instead (top, back and bottom, never the lane face) and holds the sensor under the rail with its

@@ -1,0 +1,158 @@
+"""Draws rail_saddle.png: the pair of clips from above with the two beams and the balls, the clip on a rail, and how
+it goes on and the sensors go in.
+
+    pip install cadquery trimesh manifold3d matplotlib
+    python3 cad/rail-beam-clip/rail_saddle.py && python3 cad/rail-beam-clip/render_saddle.py
+"""
+import math
+import os
+import sys
+
+import cadquery as cq
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+import trimesh
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(HERE, "..", "beam-mount"))
+from render import raster, show   # noqa: E402
+sys.path.insert(0, HERE)
+import rail_saddle as rs          # noqa: E402
+
+HALF_GAP = 60.0                   # each rail's lane face from the lane's middle (31 Oct CAD: faces at Y +-60)
+POLLEN_R, NECTAR_R = 35.5, 46.0
+GREY, BLUE, BLACK, RED, GREEN, DARK = (0.72, 0.74, 0.78), (0.25, 0.45, 0.85), (0.15, 0.15, 0.15), \
+    (0.9, 0.15, 0.15), (0.15, 0.65, 0.3), (0.35, 0.35, 0.38)
+
+
+def mesh(wp):
+    path = os.path.join(HERE, "_tmp.stl")
+    cq.exporters.export(wp, path, tolerance=0.02, angularTolerance=0.2)
+    m = trimesh.load(path)
+    os.remove(path)
+    return m
+
+
+def gorail(z0=0.0, length=48.0):
+    """An upright goRAIL in the clip's frame: X -12..12, Y 0..24, from Z z0 up."""
+    r = cq.Workplane("XY").rect(24, 24).extrude(length)
+    for ang in (0, 90, 180, 270):
+        slot = (cq.Workplane("XY").center(0, 11).rect(8, 2.2).extrude(length)
+                .union(cq.Workplane("XY").center(0, 9).rect(11, 2).extrude(length)))
+        r = r.cut(slot.rotate((0, 0, 0), (0, 0, 1), ang))
+    r = r.cut(cq.Workplane("XY").circle(7).extrude(length))
+    return r.translate((0, 12, z0))
+
+
+def below():
+    """What hangs under the rail, roughly: the shaft, its spacer and the star wheel (sizes illustrative)."""
+    shaft = cq.Workplane("XY").circle(4).extrude(-34).translate((0, 12, 0))
+    spacer = cq.Workplane("XY").circle(5).extrude(-12).translate((0, 12, 0))
+    wheel = cq.Workplane("XY").circle(43).extrude(-13).translate((0, 12, -13))
+    return [(shaft, DARK), (spacer, GREY), (wheel, (0.92, 0.92, 0.9))]
+
+
+def sensor(side, setback, dz=0.0):
+    """One sensor in its pocket (side +1 front, -1 rear), lifted dz."""
+    L = rs.layout()
+    x0 = L["xp0"] + rs.FIT
+    body = cq.Workplane("XY").box(rs.BODY_W, rs.BODY_T, rs.BODY_L, centered=False).translate(
+        (x0, L["fy"] + setback, rs.FLOOR + rs.FIT + dz))
+    led = cq.Workplane("XZ", origin=(0, L["fy"] + setback, 0)).center(L["led"][0], L["led"][1] + dz).circle(2.5).extrude(
+        rs.LED_PROUD)
+    wires = cq.Workplane("XY").workplane(offset=rs.FLOOR + rs.BODY_L + dz).center(L["led"][0], L["fy"] + setback + 5).rect(
+        4, 1.4).extrude(24)
+    parts = [(body, BLACK), (led, RED), (wires, (0.8, 0.1, 0.1))]
+    return [(p.mirror("YZ") if side < 0 else p, c) for p, c in parts]
+
+
+def arrow(p0, p1, r=0.9):
+    v = cq.Vector(*p1) - cq.Vector(*p0)
+    n = v.normalized()
+    e = cq.Vector(*p1) - n * 5
+    return cq.Workplane("XY").add(cq.Solid.makeCylinder(r, (e - cq.Vector(*p0)).Length, cq.Vector(*p0), n)
+                                  .fuse(cq.Solid.makeCone(2.6 * r, 0, 5, e, n)))
+
+
+def outline(ax, wp, z, to_robot, **kw):
+    """The clip cut at height z, drawn in the robot's plan (to_robot maps the clip's (x, y) to the plot's)."""
+    cut = wp.val().intersect(cq.Solid.makeBox(120, 80, 0.01, cq.Vector(-60, -20, z - 0.005)))
+    for e in cut.Edges():
+        pts = [to_robot(*e.positionAt(t / 10).toTuple()[:2]) for t in range(11)]
+        ax.plot([p[0] for p in pts], [p[1] for p in pts], **kw)
+
+
+def plan(ax):
+    """From above, cut at the LEDs. Plot axes: robot Y across (left on the left), robot X up (front up), the
+    rails' axis at X 0."""
+    L = rs.layout()
+    lz, lx = L["led"][1], L["led"][0]
+    left = lambda x, y: (HALF_GAP + y, x)            # the left rail: lane face at Y +60, outboard is +Y  # noqa: E731
+    right = lambda x, y: (-HALF_GAP - y, -x)         # the right rail: the clip turned half a turn        # noqa: E731
+    for (to, clip, sb_front, sb_rear) in ((left, rs.rail_saddle(rs.SETBACK, rs.SETBACK_LEFT), rs.SETBACK, rs.SETBACK_LEFT),
+                                          (right, rs.rail_saddle(), rs.SETBACK, rs.SETBACK)):
+        c = to(0, 12)
+        ax.add_patch(plt.Rectangle((c[0] - 12, c[1] - 12), 24, 24, fc=GREY, ec="0.4", lw=0.8))
+        ax.add_patch(plt.Circle(c, 4, fc="0.35"))
+        outline(ax, clip, lz, to, color=BLUE, lw=1.6)
+        for side, sb in ((1, sb_front), (-1, sb_rear)):
+            a = to(side * (L["xp0"] + rs.FIT), L["fy"] + sb)
+            b = to(side * (L["xp0"] + rs.FIT + rs.BODY_W), L["fy"] + sb + rs.BODY_T)
+            ax.add_patch(plt.Rectangle((min(a[0], b[0]), min(a[1], b[1])), abs(a[0] - b[0]), abs(a[1] - b[1]), fc=BLACK))
+    # the two beams (robot X = +lx is the front beam on both rails)
+    for x, y_left, lab in ((lx, HALF_GAP + rs.SETBACK, "front beam"), (-lx, HALF_GAP + rs.SETBACK_LEFT, "rear beam")):
+        ax.plot([y_left, -HALF_GAP - rs.SETBACK], [x, x], color=RED, lw=1.4)
+        ax.text(-HALF_GAP + 3, x + 2, lab, color=RED, fontsize=8)
+    ax.add_patch(plt.Circle((0, 0), POLLEN_R, fill=False, ec="#c9a400", lw=1.8, label="POLLEN, mid-lane"))
+    ax.add_patch(plt.Circle((0, 0), NECTAR_R, fill=False, ec="#7b3fc4", lw=1.8, label="NECTAR, mid-lane"))
+    # a NECTAR hugging the left rail's rear corner: the case the left clip's rear housing is set back for
+    corner = (HALF_GAP, -12.0)
+    behind = 33.0                                    # its centre this far behind the rail's rear face (illustrative)
+    cx = -12.0 - behind
+    cy = corner[0] - math.sqrt(NECTAR_R ** 2 - (cx - corner[1]) ** 2)
+    ax.add_patch(plt.Circle((cy, cx), NECTAR_R, fill=False, ec="#7b3fc4", lw=1.4, ls="--",
+                            label=f"NECTAR against the left rail's rear corner,\ncentre {behind:.0f} mm behind the rail (illustrative)"))
+    ax.annotate(f"rear housing {rs.SETBACK_LEFT:.0f} mm back\non the left rail", (HALF_GAP + rs.SETBACK_LEFT, -20),
+                (HALF_GAP + 34, -52), fontsize=8, arrowprops=dict(arrowstyle="->", lw=0.8))
+    ax.annotate("flush here", (HALF_GAP + 0.5, 20), (HALF_GAP + 30, 44), fontsize=8, arrowprops=dict(arrowstyle="->", lw=0.8))
+    ax.text(0, 66, "FRONT of the robot", ha="center", fontsize=9, color="0.3")
+    ax.text(HALF_GAP + 12, 70, "LEFT rail", ha="center", fontsize=9)
+    ax.text(-HALF_GAP - 12, 70, "RIGHT rail", ha="center", fontsize=9)
+    ax.set_xlim(125, -125); ax.set_ylim(-100, 80); ax.set_aspect("equal"); ax.grid(True, lw=0.3)
+    ax.set_xlabel("robot Y, mm (left on the left)"); ax.set_ylabel("mm ahead of the rails' axis")
+    ax.legend(fontsize=7.5, loc="lower right")
+    ax.set_title("From above, cut at the LEDs: both sensors on each rail sit beside it,\nbehind its lane face", fontsize=10)
+
+
+def main():
+    L = rs.layout()
+    left_clip = rs.rail_saddle(rs.SETBACK, rs.SETBACK_LEFT)
+    fig = plt.figure(figsize=(17, 13))
+    plan(fig.add_subplot(2, 2, 1))
+    on = [(mesh(p), c) for p, c in [(gorail(), GREY), (left_clip, BLUE)] + below()
+          + sensor(1, rs.SETBACK) + sensor(-1, rs.SETBACK_LEFT)]
+    show(fig.add_subplot(2, 2, 2), raster(on, 14, -70, size=620),
+         "On the left rail, seen from the lane: flush with the rail's end,\nthe rear sensor (left) set back, the star wheel below")
+    push = [(mesh(p), c) for p, c in [(gorail(), GREY), (left_clip.translate((0, 26, 0)), BLUE),
+                                     (arrow((0, 70, 11), (0, 56, 11)), GREEN)] + below()]
+    show(fig.add_subplot(2, 2, 3), raster(push, 38, 40, size=620),
+         "1. Push it on from the outboard side: the tongues click into\nthe front and rear slots. Slide it up or down to set the height")
+    drop = [(mesh(p), c) for p, c in [(gorail(), GREY), (left_clip, BLUE)] + below()
+            + sensor(1, rs.SETBACK, 24) + sensor(-1, rs.SETBACK_LEFT)
+            + [(arrow((L["led"][0], -8, 60), (L["led"][0], -8, 40)), GREEN)]]
+    show(fig.add_subplot(2, 2, 4), raster(drop, 30, -55, size=620),
+         "2. Each sensor drops in from the top, LED end down,\nLED toward the lane. Wires go up to the cross channel")
+    fig.tight_layout()
+    fig.savefig(os.path.join(HERE, "rail_saddle.png"), dpi=80)
+    # how much a hugging NECTAR clears the rear housing's nearest corner, flush and set back
+    for sb in (0.0, rs.SETBACK_LEFT):
+        px, py = -L["x_out"], HALF_GAP + sb
+        best = min(math.hypot(px - cx, py - (HALF_GAP - math.sqrt(NECTAR_R ** 2 - (cx + 12) ** 2))) - NECTAR_R
+                   for cx in [-12 - b for b in range(0, 46)])
+        print(f"rear housing {sb:.0f} mm back: a NECTAR touching the rail's rear corner comes within {best:.1f} mm "
+              f"of it at worst (negative: it hits)")
+
+
+if __name__ == "__main__":
+    main()
