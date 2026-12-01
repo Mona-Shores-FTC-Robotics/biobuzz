@@ -11,7 +11,13 @@ housing of a star wheel's shaft: bolted to the cross channel above, the shaft ou
 an end, so the clip pushes on from the side away from the lane. Balls press against these rails, so nothing may reach
 past the rail's lane face: the old rail clip did, by 14.3 mm, and a NECTAR would tear it off.
 
-How it holds: it snaps on sideways; it does not slide along the rail to go on. The two arms pass either side of
+How it holds, bolted (FOOT, the default): a plate under the rail's end, between the arms, takes two M4 x 8 up into
+the two outboard tapped holes of the rail's end. A U open to the lane lets it past the shaft, which turns 1 mm clear
+of it; the arms are plain guides either side of the rail. Nothing springs, nothing can rattle loose, and the sensors
+sit at one fixed height (DROP sets it). The screws' heads are under the rail, above the star wheel: hex heads and a
+7 mm open spanner from the lane side, or a cut-down hex key.
+
+How it holds, snapped (FOOT off): it snaps on sideways; it does not slide along the rail to go on. The two arms pass either side of
 the rail and spring outward as their tongues ride over the rail's back corners, then click into the T-slots of the
 rail's front and rear faces. The back is one solid block joining the two sensor housings (so neither can be knocked
 off); the arms are the springs. The arms sit ARM_SQUEEZE closer than the rail is wide, so
@@ -59,6 +65,17 @@ LED_PROUD = 2.3              # the LED's dome past the body's face
 FIT = 0.15
 RIB_CRUSH = 0.35
 RIB_BASE = 1.2
+# ---- the foot: bolted up into the rail's end (mentor, 1 Dec 2026) ----
+FOOT = True                  # True: a plate under the rail's end, two M4 screws up into the end's two outboard
+                             # tapped holes (the end has four, on a 16 mm square, round the bearing). No snap, no
+                             # lock screw: the arms are plain guides. False: the snap-on clip with its lock screw
+FOOT_T = 3.0                 # the plate
+END_HOLES = 16.0             # the end's M4 holes: a 16 mm square about the rail's axis
+M4_CLEAR = 4.4
+SHAFT_NOTCH_R = 6.0          # the U round the turning shaft and its 10 mm spacer: 1 mm clear all round
+BEARING_R = 8.6              # a relief for the bearing, which stands 1 mm proud of the rail's end (8x14x5: r 7)
+BEARING_PROUD = 1.4
+ARM_CLEAR = 0.15             # arm to rail, each side, when it is bolted on
 # ---- the snap ----
 ARM_SQUEEZE = 0.15           # each arm's inner face this far inside the rail's face: the grip. Slides down on its
                              # own: 0.25. Too stiff to push on: 0.05
@@ -110,7 +127,7 @@ def box(x0, x1, y0, y1, z0, z1):
 
 def layout():
     """The +X (front) side's sizes; the rear is its mirror."""
-    xa = RAIL_W / 2 - ARM_SQUEEZE                   # the arm's inner face
+    xa = RAIL_W / 2 + ARM_CLEAR if FOOT else RAIL_W / 2 - ARM_SQUEEZE   # the arm's inner face
     xp0 = xa + ARM_T                                # the pocket, across the body's 10 mm width
     xp1 = xp0 + BODY_W + 2 * FIT
     fy = LED_PROUD + LED_SETBACK                    # the body's LED face
@@ -130,9 +147,10 @@ def side(L, setback):
     y0 = min(setback, ARM_FROM)
     arm = box(xa, xp0, y0, back + BACK_T, -DROP, HEIGHT)                         # the arm, to the back wall
     t0, t1 = TONGUE_Y
-    arm = arm.union(cq.Workplane("XY").polyline([(xa + 0.1, t0), (xa - TONGUE_D, t0 + TONGUE_RAMP),
-                                                 (xa - TONGUE_D, t1 - TONGUE_BACK), (xa + 0.1, t1)]).close()
-                    .extrude(HEIGHT))                                            # its tongue, on the rail only
+    if not FOOT:
+        arm = arm.union(cq.Workplane("XY").polyline([(xa + 0.1, t0), (xa - TONGUE_D, t0 + TONGUE_RAMP),
+                                                     (xa - TONGUE_D, t1 - TONGUE_BACK), (xa + 0.1, t1)]).close()
+                        .extrude(HEIGHT))                                        # its tongue, on the rail only
     # a lead-in on the arm's inner corner at the lane side, so the squeeze starts gently
     arm = arm.cut(cq.Workplane("XY").workplane(offset=-DROP - 0.1)
                   .polyline([(xa - 0.1, y0 - 0.1), (xa + 1.0, y0 - 0.1), (xa - 0.1, y0 + 2.5)])
@@ -187,17 +205,31 @@ def rail_saddle(setback=None, rear_setback=None):
     y_in = L["back"]
     y_out = max(setback + L["yp1"], rear_setback + L["yp1"], y_in + BACK_T + LOCK_BOSS)
     part = part.union(box(-L["xa"], L["xa"], y_in + BACK_T - 0.01, y_out, -DROP, HEIGHT - DROP))
-    # the lock: an M3 nut trapped in the back wall's inner face, an M3 x 10 button head from outside, its head down a
-    # counterbore in the bridge, onto the floor of the rail's back slot. Tightened, it pushes the rail against the
-    # two tongues
-    zl = (HEIGHT - DROP) / 2
-    y_seat = y_in + M3_NUT_T + LOCK_BOSS - 0.6                       # where the screw's head sits
-    part = part.cut(cq.Workplane("XZ", origin=(0, y_out + 0.1, 0)).center(0, zl).circle(M3_CLEAR / 2)
-                    .extrude(y_out - y_in + 0.2))
-    part = part.cut(cq.Workplane("XZ", origin=(0, y_out + 0.1, 0)).center(0, zl).circle(M3_HEAD_D / 2)
-                    .extrude(y_out - y_seat + 0.1))
-    part = part.cut(cq.Workplane("XZ", origin=(0, y_in + M3_NUT_T, 0)).center(0, zl).polygon(6, M3_NUT_AF / 0.866)
-                    .extrude(M3_NUT_T + 0.1))
+    if FOOT:
+        # the foot: a plate under the rail's end between the arms, a U open to the lane round the shaft, a relief
+        # for the proud bearing, and two M4 clearance holes under the end's two outboard tapped holes
+        c = RAIL_W / 2
+        foot = box(-L["xa"], L["xa"], c - SHAFT_NOTCH_R, y_in + BACK_T, -FOOT_T, 0)
+        foot = foot.cut(cq.Workplane("XY").workplane(offset=-FOOT_T - 0.1).center(0, c).circle(SHAFT_NOTCH_R)
+                        .extrude(FOOT_T + 0.2))
+        foot = foot.cut(cq.Workplane("XY").workplane(offset=-BEARING_PROUD).center(0, c).circle(BEARING_R)
+                        .extrude(BEARING_PROUD + 0.1))
+        for x in (-END_HOLES / 2, END_HOLES / 2):
+            foot = foot.cut(cq.Workplane("XY").workplane(offset=-FOOT_T - 0.1).center(x, c + END_HOLES / 2)
+                            .circle(M4_CLEAR / 2).extrude(FOOT_T + 0.2))
+        part = part.union(foot)
+    else:
+        # the lock: an M3 nut trapped in the back wall's inner face, an M3 x 10 button head from outside, its head down a
+        # counterbore in the bridge, onto the floor of the rail's back slot. Tightened, it pushes the rail against the
+        # two tongues
+        zl = (HEIGHT - DROP) / 2
+        y_seat = y_in + M3_NUT_T + LOCK_BOSS - 0.6                       # where the screw's head sits
+        part = part.cut(cq.Workplane("XZ", origin=(0, y_out + 0.1, 0)).center(0, zl).circle(M3_CLEAR / 2)
+                        .extrude(y_out - y_in + 0.2))
+        part = part.cut(cq.Workplane("XZ", origin=(0, y_out + 0.1, 0)).center(0, zl).circle(M3_HEAD_D / 2)
+                        .extrude(y_out - y_seat + 0.1))
+        part = part.cut(cq.Workplane("XZ", origin=(0, y_in + M3_NUT_T, 0)).center(0, zl).polygon(6, M3_NUT_AF / 0.866)
+                        .extrude(M3_NUT_T + 0.1))
     return part
 
 

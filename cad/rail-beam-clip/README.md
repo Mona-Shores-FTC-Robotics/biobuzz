@@ -9,9 +9,10 @@ lane, 39 mm apart, the LEDs 1.2 mm below the rail's end with the clip flush (`DR
 
 - **Sensors:** push each in from the open back until the hook clicks, then an **M2 x 12** through its mounting hole
   into an **M2 nut** pressed into the front plate. On the bench, before the clip goes on.
-- **Clip:** drop an **M3 nut** into the pocket inside the back wall, snap the clip onto the rail sideways (the arms
-  spring over the rail's back corners; it does not slide on along the rail), slide it to height, then an **M3 x 10**
-  button head down the counterbore in the back, through the nut, onto the rail's back slot. Nothing goes into the rail.
+- **Clip, bolted (`FOOT`, the default; the mentor's idea, 1 Dec 2026):** a plate under the rail's end takes two
+  **M4 x 8** up into the two outboard tapped holes of the rail's end. Slide the clip on from the outboard side, its U
+  past the shaft (which turns 1 mm clear), then the two screws: hex heads and a 7 mm open spanner from the lane side,
+  or a cut-down hex key (the star wheel is right below). `FOOT = False` is the snap-on clip with a lock screw.
 - **Built not to break:** the back is one solid block joining the two housings; a ramp runs from each housing's outer
   corner toward its arm (a slit keeps it off the arm, a tunnel lets the beam through), so a ball coming round the rail
   is turned aside.

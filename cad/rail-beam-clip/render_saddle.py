@@ -138,11 +138,15 @@ def main():
              + [(arrow((L["led"][0], 44, 11), (L["led"][0], 30, 11)), GREEN)]]
     show(fig.add_subplot(2, 2, 3), raster(bench, 40, 55, size=620),
          "1. On the bench: push each sensor in from the open back, LED end down,\nLED toward the lane, until the hook clicks over it")
-    push = [(mesh(p), c) for p, c in [(gorail(), GREY), (left_clip.translate((0, 26, 0)), BLUE),
-                                     (arrow((0, 72, 11), (0, 58, 11)), GREEN)] + below()
-            + [(q.translate((0, 26, 0)), c) for q, c in sensor(1, rs.SETBACK) + sensor(-1, rs.SETBACK)]]
-    show(fig.add_subplot(2, 2, 4), raster(push, 38, 40, size=620),
-         "2. Push the clip onto the rail from the outboard side: the tongues click\ninto the front and rear slots. Slide it up or down to set the height")
+    c = rs.RAIL_W / 2
+    screws = [(cq.Workplane("XY").workplane(offset=-rs.FOOT_T - 2.8).center(x, c + rs.END_HOLES / 2).polygon(6, 7 / 0.866)
+               .extrude(2.8), DARK) for x in (-rs.END_HOLES / 2, rs.END_HOLES / 2)]
+    shaft = [(cq.Workplane("XY").circle(4).extrude(-34).translate((0, 12, 0)), DARK),
+             (cq.Workplane("XY").circle(5).extrude(-12).translate((0, 12, 0)), GREY)]
+    under = [(mesh(p), c2) for p, c2 in [(gorail(), GREY), (left_clip, BLUE)] + shaft + screws
+             + sensor(1, rs.SETBACK) + sensor(-1, rs.SETBACK)]
+    show(fig.add_subplot(2, 2, 4), raster(under, -42, -75, size=620),
+         "2. From below, the star wheel left out: slide the clip on from the outboard side, the U\npast the shaft, then two M4 x 8 up into the rail end's two outboard holes")
     fig.tight_layout()
     fig.savefig(os.path.join(HERE, "rail_saddle.png"), dpi=80)
     # how close a NECTAR wrapped round the rail's rear corner comes to the rear housing, by how far inside the
