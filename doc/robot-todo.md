@@ -198,17 +198,17 @@ line; the `RobotDifferences` lines come with the switch item further down this g
       (0.5) above that time; a volley ended with balls still waiting in the lane (a gap between two) →
       note the gap's ms from the video.
 
-**The rail clips (`cad/rail-beam-clip/`, the beam across the lane between the two goRAILs, mentor 1 Dec 2026).**
+**The rail clips (`cad/rail-beam-clip/`, a sensor at the end of each goRAIL either side of the lane, the beam across the lane just under them, mentor 1 Dec 2026).**
 Which switch it gets (`laneFitted` for FULL, or another) depends on where along the lane it crosses: decide that
 with a session once it reads clean.
 
 - [ ] **Before printing:** the two goRAILs are fixed (they do not turn), the faces the clips go on look straight at
-      each other, and 13.3 mm standing off each face (plus 5 mm past the rail's edge on the lip side) catches no
-      ball. **Stop:** any of these fails → a photo side-on with a ruler back to a session.
-- [ ] **Fit two clips, lip ends the same way** (`cad/rail-beam-clip/README.md`), M3 x 6 into slide-in M3 T-nuts. **Good:**
+      each other, and the clip (14.3 mm off the face, down to 14 mm below the rail's bottom face, flush with the
+      rail's end) catches no ball. **Stop:** any of these fails → a photo side-on with a ruler back to a session.
+- [ ] **Fit the two clips, a `right` and a `left`** (`cad/rail-beam-clip/README.md`), M3 x 6 into slide-in M3 T-nuts. **Good:**
       Check: Hardware reads clear with the lane empty and broken with a ball in the beam, in 10 tries with the ball
       turned each time. **Stop:** clear with a ball there → the beam lines up with the ball's holes or misses its
-      middle; note which and by how many mm.
+      middle; note which and by how many mm (`DROP` moves the beam).
 
 ## Turret encoder to a drive socket (both robots, before the State Championship from 10 Dec)
 

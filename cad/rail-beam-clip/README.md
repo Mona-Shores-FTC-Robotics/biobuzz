@@ -1,58 +1,56 @@
-# Rail beam clip: an Adafruit 2168 on a goRAIL, beam across the lane
+# Rail beam clip: an Adafruit 2168 at the end of a goRAIL, beam across the lane
 
-One printed clip holds one half of the Adafruit 2168 IR break beam (emitter or receiver: the same print) on the face
-of a goBILDA goRAIL (1109 series), its LED looking straight out of the face. Two clips, on two goRAILs facing each
-other across the lane, put a beam across the lane between them, where the ball breaks it. Asked for by the mentor
-on 1 Dec 2026 from a photo of the lane: the two goRAILs either side of the lane, the beam between them through the
-NECTAR.
+One printed clip holds one half of the Adafruit 2168 IR break beam (emitter or receiver) at the end of a goBILDA
+goRAIL (1109 series): the sensor flush with the rail's end, hanging past the rail's bottom corner, its LED looking
+straight out of the rail's face across the lane. A pair, on the two rails either side of the lane, puts a beam
+across the lane through the ball, just under the rails. The layout is the mentor's photo of 1 Dec 2026: the
+sensor held at the end of rail B, an M3 T-nut in the rail's slot.
 
 ![The clip](rail_clip.png)
 
 | File | What it is | Print |
 |---|---|---|
-| `rail_clip.stl` / `.3mf` | 32.0 x 24.3 x 13.3 mm. Plate down, as exported | 2 per robot (emitter and receiver) |
-| `rail_clip.step` | The same part as a solid: import this into Onshape, not the STL | |
-| `rail_clip.py` | Makes it. Every size is a constant at the top | `pip install cadquery` |
+| `rail_clip_right.stl` / `.3mf` | 37.3 x 26.0 x 14.3 mm. Plate down, as exported | 1 per robot |
+| `rail_clip_left.stl` / `.3mf` | Its mirror image | 1 per robot |
+| `*.step` | The same parts as solids: import these into Onshape, not the STLs | |
+| `rail_clip.py` | Makes them. Every size is a constant at the top | `pip install cadquery` |
 | `render.py` | Draws `rail_clip.png` | `+ trimesh manifold3d matplotlib` |
+
+**Which hand:** stand in the lane and look at a rail's face. If the rail's end is on your right, it takes
+`right`. The rail across the lane, seen the same way, has its end on your left: `left`. Either hand holds the
+emitter or the receiver.
 
 **Print:** PETG, 0.2 mm layers, 4 walls, 40 % gyroid, no supports (as `cad/beam-mount`).
 
 ## What it fits
 
-- **goRAIL**, from goBILDA's own STEP (1109-0024-0048): 24 mm square, one T-slot down the middle of each face, 8 mm
-  wide at the face under a 2 mm lip, over a cavity 11 mm wide and 2 mm deep. A screw can reach at most 4 mm past the
-  face, so the ears are 2.5 mm thick and take an **M3 x 6** button head (3.5 mm past the face). Not an x 8: it
-  bottoms in the slot before it clamps. The nut's body must fit the cavity: 2 mm thick or less, under 11 mm wide,
-  wider than the 8 mm opening, and any raised key on it narrower than 8 mm and no taller than the 2 mm lip.
-  `RAIL_SCREW = "M4"` in the script makes the holes for goRAIL nuts and M4 x 6 instead.
+- **goRAIL**, from goBILDA's STEP (1109-0024-0048) and drawing: 24 mm square, one T-slot down the middle of each
+  face, 8 mm wide at the face under a 2 mm lip, over a cavity 11 mm wide and 2 mm deep. A screw can reach at most
+  4 mm past the face, so the ears are 2.5 mm thick and take **M3 x 6** button heads (3.5 mm past the face). Not an
+  x 8: it bottoms in the slot before it clamps. `RAIL_SCREW = "M4"` in the script makes the holes for goRAIL nuts
+  and M4 x 6 instead.
 - **The sensor**, from the mentor's model in PR #768: a 20 x 10 mm body, LED 5 mm from one end with a d8 ring round
-  it, the mounting hole 10 mm from the LED. The clip is built to the datasheet's 9 mm thickness, as #768 is: the
+  it, the mounting hole 10 mm from the LED. The pocket is built to the datasheet's 9 mm thickness, as #768 is: the
   model's 8.1 mm body has 0.9 mm under the lip, and 1 mm foam tape on its back takes that up.
+- **Where the LED sits:** 3 mm below the rail's bottom face (`DROP` 8, the body's end 8 mm below it), 5.2 mm in from
+  the rail's end, 12.1 mm off the face. `DROP` is from the photo, by eye: change it if the beam should cross the
+  ball higher or lower, and both hands move together.
 
 ## Fitting
 
-1. Slide two **M3 slide-in T-nuts**, key up toward the opening, into the T-slot of the face that looks across the lane at the
-   other rail. A nut goes in from the rail's open end, so do it before anything blocks that end.
-2. Sensor in: LED face up, LED end under the lip, then an **M2 x 12** through the body's hole into an **M2 nut** in
-   the hex pocket underneath. The M2 sits over the slot, so if its tip pokes out under the plate it goes into the
-   slot, not against the aluminium.
-3. Clip onto the face with the two **M3 x 6** button heads into the nuts, loose.
-4. The second clip the same on the other rail, facing the first. **Both clips' lip ends point the same way** (both
-   toward the lane floor, say): the LED sits 10 mm off the rail's centre line toward the lip end, so two clips the
-   same way round put their LEDs on one line. Turned the other way, they miss each other by 20 mm.
-5. Slide each clip along its rail until the LEDs face each other, the beam where it should cross the ball, and
-   Check: Hardware reads clear with nothing there and broken with a ball there. Tighten.
-6. Wires leave from the clip's open end (away from the lip), along the rail, zip-tied.
+1. Slide two **M3 slide-in T-nuts**, key toward the opening, into the slot of the face that looks across the lane,
+   from the rail's end. The screws go 17.3 and 33.3 mm from the end.
+2. Sensor in: LED face out, LED end down under the lip of the bottom wall, then an **M2 x 12** through the body's
+   hole into an **M2 nut** in the hex pocket underneath. Its long side is then flush with the clip's end.
+3. Clip on with the two **M3 x 6** button heads, the clip's end flush with the rail's end. Both screws: one alone
+   lets it turn.
+4. The other hand the same on the other rail. Check: Hardware reads clear with nothing there and broken with a
+   ball in the beam. Wires leave from the top, up the rail's face, zip-tied.
 
 ## Before printing, check on the robot
 
-- **The rails do not turn.** goRAIL also serves as a roller in 32 mm bearings; this clip is only for a rail fixed
-  to the frame.
-- **The face the clip goes on looks straight across at the other rail**, and the lane has room for 13.3 mm of clip
-  and sensor standing off each face, plus the clip's 5 mm past the rail's edge on the lip side, without a ball
-  catching it.
-- **The beam's line through the ball:** the LED is 10 mm off the rail's centre line, toward the lip end. If that
-  line misses the ball's middle, say by how much: the clip turns the other way round (LED 10 mm the other way), or
-  the script's offset changes.
+- **The rails do not turn** (goRAIL is also sold as a roller).
+- **The two faces look straight at each other**, and the clip (14.3 mm off the face, 14 mm below the rail's bottom
+  face) catches no ball and nothing past the rail's end (it stops flush with it).
 - **A wiffle ball has holes:** a beam that lines up with holes on both sides of a ball reads clear. If Check:
-  Hardware flickers with a ball held still, move the beam a few mm, where the ball has more wall.
+  Hardware flickers with a ball held still, change `DROP` a few mm, where the ball has more wall.
