@@ -1,6 +1,7 @@
 package org.firstinspires.ftc.teamcode.subsystems;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 import static org.junit.Assert.fail;
 
@@ -262,5 +263,14 @@ public class CornerWheelSubsystemTest {
             assertTrue(name + " was never written", p != null);
             return p;
         }
+    }
+
+    /** The trial switch lets the wheels rake with the stick down; off, the stick still stops them. */
+    @Test
+    public void spinWithStickDownKeepsThemRaking() {
+        assertTrue(CornerWheelSubsystem.stickStops(true, false));
+        assertFalse(CornerWheelSubsystem.stickStops(true, true));
+        assertFalse(CornerWheelSubsystem.stickStops(false, false));
+        assertFalse("off by default", CornerWheelSubsystem.spinWithStickDown);
     }
 }
