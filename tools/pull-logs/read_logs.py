@@ -49,6 +49,13 @@ with Python. Standard library only.
                                                                    that read the entrance sensor, spot 3's
                                                                    (spot3Full), or neither, and the whole loop on each;
                                                                    to decide whether the second sensor is worth it
+  python3 tools/pull-logs/read_logs.py fullcheck LOG.wpilog [...] is the lane's "full" right? Every volley (a feed gate
+                                                                   opening, Auto or TeleOp) is a check: the balls it
+                                                                   fired (the wheels' dips) against what each full
+                                                                   signal said just before the gate opened (the rule
+                                                                   in use, the entrance sensor's, spot 3's, the lane
+                                                                   beam), then a table per signal over every log; plus
+                                                                   any Bench: Lane Full counts
   python3 tools/pull-logs/read_logs.py dsbattery FILE [...]       each Driver Hub's own battery over the day,
                                                                    then every match log given beside it: the DS
                                                                    battery at its start, lowest, at its end
@@ -1484,6 +1491,101 @@ def loopcost(paths):
             if n:
                 print('  %-9s %6d  %6.2f %6.2f %8.2f          %6.1f %6.1f' % (kind, n, c50, c90, cmax, l50, l90))
 
+
+FULL_SIGNALS = [  # (column, log key): what each full signal said; a key a log lacks is left out
+    ('rule', '/Lane/Full'),               # the full the robot acted on (colorSensor.full())
+    ('entrance', '/Lane/EntranceFull'),   # the entrance colour sensor's own (with spot3Full on)
+    ('spot 3', '/Lane/Spot3Full'),        # the spot-3 colour sensor's own (spot3Full)
+    ('lane beam', '/Beam/LaneBlocked'),   # the lane beam broken (laneFitted)
+    ('gate beam', '/Beam/ThroatBlocked'),  # a ball in the throat or gate beam: not empty
+]
+_BENCH = re.compile(r'lane bench: (\d) in: (FULL|not full)')
+
+
+def fullcheck_rows(d, before_s=0.05):
+    """One dict per volley: when the feed gate opened (s), the balls it fired by the wheels' dips (None when the
+    wheels were not up to speed and level before it, as for preloads from a standstill), and what each signal in
+    FULL_SIGNALS said before_s before the gate opened (1, 0, or absent)."""
+    gate = d.get('/FeedGate/Feeding', [])
+    if not gate:
+        return []
+    left, right = d.get('/Launcher/LeftTicksPerSecond', []), d.get('/Launcher/RightTicksPerSecond', [])
+    target = d.get('/Launcher/TargetTicksPerSecond', [])
+    wins = []
+    for w in _windows(gate, gate[0][0], gate[-1][0]):
+        if wins and w[0] - wins[-1][1] < 1.0:
+            wins[-1] = (wins[-1][0], w[1])
+        else:
+            wins.append(w)
+    rows = []
+    for ga, gb in wins:
+        tgt = at(target, ga)
+        speeds = [(ta, (a + b) / 2) for (ta, a), (tb, b) in zip(left, right) if ga - 0.45 <= ta <= gb + 0.5]
+        fired = None
+        if tgt and speeds:
+            level = [x for tt, x in speeds if ga - 0.40 <= tt <= ga - 0.05]
+            if level and sorted(level)[len(level) // 2] >= tgt * 0.988:
+                fired = len([t for t in wheel_dips(speeds, tgt) if ga - 0.05 <= t <= gb + 0.5])
+        said = {}
+        for name, key in FULL_SIGNALS:
+            if d.get(key):
+                v = at(d[key], ga - before_s)
+                if v is not None:
+                    said[name] = 1 if v else 0
+        rows.append({'t': ga, 'fired': fired, 'said': said})
+    return rows
+
+
+def bench_counts(d):
+    """Bench: Lane Full's own records in a log: [(balls in, the rule said FULL)]."""
+    out = []
+    for _, e in d.get('/Events', []):
+        m = _BENCH.search(str(e))
+        if m:
+            out.append((int(m.group(1)), m.group(2) == 'FULL'))
+    return out
+
+
+def fullcheck(paths):
+    tally = {}   # signal -> [full said at 4, volleys at 4, full said at 1-3, volleys at 1-3]
+    bench = {}   # balls in -> [FULL said, samples]
+    for path in paths:
+        d = read(path)
+        rows = fullcheck_rows(d)
+        counts = bench_counts(d)
+        if not rows and not counts:
+            continue
+        print('=' * 96)
+        print(path.split('/')[-1])
+        for r in rows:
+            if r['fired'] is None or r['fired'] == 0:
+                continue
+            words = '  '.join('%s %s' % (k, 'FULL' if v else '-') for k, v in r['said'].items())
+            print('  %7.1f s  fired %d   %s' % (r['t'], r['fired'], words))
+            for k, v in r['said'].items():
+                t = tally.setdefault(k, [0, 0, 0, 0])
+                if r['fired'] >= 4:
+                    t[0] += v
+                    t[1] += 1
+                else:
+                    t[2] += v
+                    t[3] += 1
+        for n, full in counts:
+            b = bench.setdefault(n, [0, 0])
+            b[0] += full
+            b[1] += 1
+    print('=' * 96)
+    print('Volleys, every log: right means FULL before a volley of 4, and not FULL before one of 1 to 3.')
+    print('  %-10s %-22s %-22s %s' % ('signal', 'FULL before 4 fired', 'FULL before 1-3 fired', 'right'))
+    for k, (f4, n4, f13, n13) in tally.items():
+        right = f4 + (n13 - f13)
+        print('  %-10s %4d of %-15d %4d of %-15d %d of %d' % (k, f4, n4, f13, n13, right, n4 + n13))
+    if bench:
+        print('Bench: Lane Full (balls in, as the person said): the rule FULL at 4 and never under is right.')
+        for n in sorted(bench):
+            f, m = bench[n]
+            print('  %d in: FULL %d of %d' % (n, f, m))
+
 def main(argv):
     if len(argv) < 3:
         print(__doc__)
@@ -1525,6 +1627,8 @@ def main(argv):
         arrivals(argv[2:])
     elif cmd == 'loopcost':
         loopcost(argv[2:])
+    elif cmd == 'fullcheck':
+        fullcheck(argv[2:])
     elif cmd == 'series':
         d = read(path)
         for k in argv[3:]:
