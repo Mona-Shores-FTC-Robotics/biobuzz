@@ -90,12 +90,21 @@ public class CornerWheelSimTest {
                 sim.main.stored.size() < 4);
     }
 
-    /** Master's rule (CornerWheelSubsystem.stopFor): the wheels do not spin with the FLOWER stick down. */
+    /**
+     * Master's rule (CornerWheelSubsystem.stopFor) with {@code CornerWheelSubsystem.spinWithStickDown} off: the
+     * wheels do not spin with the FLOWER stick down. (It is on since 1 Dec 2026: the wheels rake through a pick.)
+     */
     @Test
-    public void theWheelsStopWithTheStickDown() throws Exception {
-        FieldSim sim = alongWall(true, true);
-        assertEquals(0, sim.main.rakedIn);
-        assertTrue(sim.main.stored.size() < 4);
+    public void withTheSwitchOffTheWheelsStopWithTheStickDown() throws Exception {
+        boolean was = org.firstinspires.ftc.teamcode.subsystems.CornerWheelSubsystem.spinWithStickDown;
+        org.firstinspires.ftc.teamcode.subsystems.CornerWheelSubsystem.spinWithStickDown = false;
+        try {
+            FieldSim sim = alongWall(true, true);
+            assertEquals(0, sim.main.rakedIn);
+            assertTrue(sim.main.stored.size() < 4);
+        } finally {
+            org.firstinspires.ftc.teamcode.subsystems.CornerWheelSubsystem.spinWithStickDown = was;
+        }
     }
 
     /** An Auto's GardenGather: from GARDEN_STAGING (11.5, 22.1, 270°) into the corner, facing the audience wall. */

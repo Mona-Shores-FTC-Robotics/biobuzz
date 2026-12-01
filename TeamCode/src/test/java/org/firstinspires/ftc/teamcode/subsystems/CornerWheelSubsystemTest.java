@@ -33,6 +33,7 @@ public class CornerWheelSubsystemTest {
     private double power;
     private boolean leftReversed;
     private boolean rightReversed;
+    private boolean spinWithStickDown;
 
     @Before
     public void remember() {
@@ -41,6 +42,7 @@ public class CornerWheelSubsystemTest {
         power = CornerWheelSubsystem.power;
         leftReversed = CornerWheelSubsystem.leftReversed;
         rightReversed = CornerWheelSubsystem.rightReversed;
+        spinWithStickDown = CornerWheelSubsystem.spinWithStickDown;
     }
 
     @After
@@ -50,6 +52,7 @@ public class CornerWheelSubsystemTest {
         CornerWheelSubsystem.power = power;
         CornerWheelSubsystem.leftReversed = leftReversed;
         CornerWheelSubsystem.rightReversed = rightReversed;
+        CornerWheelSubsystem.spinWithStickDown = spinWithStickDown;
     }
 
     // ------------------------------------------------------------ the rules, pure
@@ -156,6 +159,12 @@ public class CornerWheelSubsystemTest {
         assertStopped(wheels, fakes, Why.WRONG_NECTAR);
         wrong[0] = false;
         stick[0] = true;
+        // With the stick down the wheels rake (spinWithStickDown, on); off, the stick stops them.
+        CornerWheelSubsystem.spinWithStickDown = true;
+        wheels.update();
+        assertEquals(Why.RAKING, wheels.why());
+        assertTrue(fakes.last(DeviceNames.CORNER_WHEEL_LEFT) != 0.0);
+        CornerWheelSubsystem.spinWithStickDown = false;
         assertStopped(wheels, fakes, Why.STICK_DOWN);
         stick[0] = false;
         takingIn[0] = false;
