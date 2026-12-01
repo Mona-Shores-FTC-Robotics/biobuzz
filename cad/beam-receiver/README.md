@@ -21,6 +21,10 @@ PETG, 0.2 mm, 4 walls, 40 % gyroid, no supports.
    goes straight into the window, and crush ribs at 0.35 mm (`beam_fit_test`'s 3-notch pocket) grip its sides. No
    hooks and no lip (mentor, 1 Dec 2026: tilting it in under a lip drags the dome over the base); `HOOKS` and
    `END_LIP` in the script bring them back.
+   **Its own M2 screw, if you want it:** drop an **M2 nut** into the hex pocket in the cradle's floor (under the
+   body's screw hole, 10 mm from the LED) before the sensor, then an **M2 x 10** from above through the body into it.
+   The hole under the nut is blind: no screw reaches the underside, so the part still sits flat on the plate.
+   (M2 x 10 suits the 8.1 mm body; a 9 mm body still takes it, with 0.9 mm less thread in the nut.)
 2. **Push the four fingers down into the plate's 14 mm hole** over the emitter until they click under the plate. Only
    the top of the plate is touched: nothing to reach under it, nothing to hold behind the Control Hub's wires. Turn it
    in the hole to point the wires where they run; the LED is on the hole's centre whichever way it faces.

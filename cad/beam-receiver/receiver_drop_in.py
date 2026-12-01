@@ -7,7 +7,9 @@ Hub and its wires in the way; "way simpler", and no tape). HOLD = "tape" gives a
 
 A cradle holds the Adafruit 2168 receiver LED face down: pressed straight down between crush ribs on both long walls
 at 0.35 mm (beam_fit_test's 3-notch pocket, the mentor's pick), an end wall to stop it. No hooks and no lip by
-default (HOOKS, END_LIP): the ribs hold it, and nothing makes the dome go in at an angle. Under
+default (HOOKS, END_LIP): the ribs hold it, and nothing makes the dome go in at an angle. Its own M2 screw is
+optional: an M2 nut drops into a pocket in the base under the body's hole before the sensor goes in, and an M2 x 10
+from above, through the body, ends inside the base: nothing reaches the underside, so the part still sits flat. Under
 the cradle, centred on the LED, the fingers fit the plate's 14 mm hole: pushed in, the hole places the LED on its
 centre, so nothing is measured or slid. The window runs through the boss, with a counterbore for the
 LED's ring, so the receiver looks straight down through the hole at the emitter in the floor sled below.
@@ -40,8 +42,10 @@ BOSS_H = 2.0                 # under the plate's 2.5 mm (goBILDA 1123 grid plate
 HOLD = "snap"                # "snap": four springy fingers through the 14 mm hole, hooks under the plate (mentor,
                              # 1 Dec 2026: no tape); "tape": a plain 2 mm boss, held by VHB
 FINGER_T = 1.0               # each finger's wall: thin, so it bends in as it passes the hole
-FINGER_GAP = 1.2             # the gap inside the fingers (and a groove outside them in the base's underside), so
-                             # they bend from 2 mm up inside the base: 6 mm of finger, about 2 % strain in PETG
+FINGER_GAP = 1.2             # the gap inside the fingers, so they bend from 2 mm up inside the base: 6 mm of
+                             # finger, about 2 % strain in PETG
+OUTER_GAP = 0.8              # the groove outside them in the base's underside: room to bend 0.5 mm, and clear of
+                             # the M2 nut's pocket
 HOOK_R = 7.5                 # the hooks reach 0.5 mm past the 14 mm hole's edge
 HOOK_TOP_DEG = 30            # the hook's top slopes 30 degrees: it pulls the base down on any plate near 2.5 mm,
                              # and a firm pull lifts it back out
@@ -70,6 +74,12 @@ SLIT = 0.6
 LIP = 1.5                    # over the LED end of the body's back
 LIP_T = 1.2
 GAP = 0.1
+# ---- the sensor's own M2 screw, optional (mentor, 1 Dec 2026: nothing may stick out of the bottom) ----
+LED_TO_SCREW = 10.0          # the body's 2.4 mm hole, 10 mm from the LED
+S_NUT_AF = 4.1               # an M2 nut (4.0 across flats), dropped into its pocket in the base before the sensor
+S_NUT_T = 1.8                # the pocket's depth from the base's top (a 1.6 mm nut)
+S_HOLE_D = 2.2               # the screw's hole under the nut: blind, so no screw can poke out of the bottom
+S_HOLE_FLOOR = 0.6           # base left under the hole: an M2 x 10 through an 8.1 mm body ends 0.3 mm above it
 
 
 def box(x0, x1, y0, y1, z0, z1):
@@ -106,12 +116,12 @@ def snap_fingers(part):
                (r_out, root), (r_in, root)]
     ring = cq.Workplane("XZ").polyline(profile).close().revolve(360, (0, 0, 0), (0, 1, 0))
     # Free the fingers: a groove inside them and one outside, from the base's underside up to their root.
-    part = part.cut(z_cyl(0, 0, -1, root, 2 * (r_out + FINGER_GAP)))
+    part = part.cut(z_cyl(0, 0, -1, root, 2 * (r_out + OUTER_GAP)))
     part = part.union(z_cyl(0, 0, -1, root + 0.01, 2 * (r_in - FINGER_GAP)))    # the core round the window
     part = part.union(ring)
     for i in range(SLOTS // 2):                          # each box cuts two slots, opposite each other
-        slot = cq.Workplane("XY").box(2 * HOOK_R + 2, SLOT_W, root - z_tip + 1, centered=(True, True, False)) \
-            .translate((0, 0, z_tip - 0.5)).rotate((0, 0, 0), (0, 0, 1), 360.0 / SLOTS * i)
+        slot = cq.Workplane("XY").box(2 * (r_out + OUTER_GAP), SLOT_W, root - z_tip + 0.5, centered=(True, True, False)) \
+            .translate((0, 0, z_tip - 0.5)).rotate((0, 0, 0), (0, 0, 1), 360.0 / SLOTS * i)   # inside the outer groove
         part = part.cut(slot)
     # The core is joined to the base above the groove; the fingers to the base at their root.
     return part
@@ -139,6 +149,10 @@ def receiver_drop_in():
     if END_LIP:
         part = part.union(box(-sx, sx, y0 - WALL, y0 + LIP, zh, zh + LIP_T))       # ...and its lip
     part = part.cut(z_cyl(0, 0, -PLATE_T - 3, BASE_T + 1, WINDOW_D))
+    # The M2: nut pocket from the base's top, under the body's hole; the hole below it stops short of the underside.
+    part = part.cut(cq.Workplane("XY").workplane(offset=BASE_T - S_NUT_T).center(0, LED_TO_SCREW)
+                    .polygon(6, S_NUT_AF / 0.866).extrude(S_NUT_T + 1))   # flats toward the fingers
+    part = part.cut(z_cyl(0, LED_TO_SCREW, S_HOLE_FLOOR, BASE_T, S_HOLE_D))
     part = part.cut(z_cyl(0, 0, BASE_T - RING_POCKET_T, BASE_T + 1, RING_POCKET_D))
     return part
 
