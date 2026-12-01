@@ -12,7 +12,7 @@ LED looking out through a window flush with the lane face. A ball that clears th
 | `rail_sleeve_right.stl` / `.3mf` | 34.0 x 26.2 x 39.6 mm. Back wall down, as exported | 1 per robot |
 | `rail_sleeve_left.stl` / `.3mf` | Its mirror image (same hand rule as the clip, below) | 1 per robot |
 | `rail_sleeve_*.step` | In the rail's frame (end at X 0, lane face at Y 0, bottom face at Z 0), for placing in Onshape | |
-| `rail_sleeve.py`, `render_sleeve.py` | Make them and `rail_sleeve.png`. Every size is a constant at the top | as below |
+| `rail_sleeve.py`, `render_sleeve.py`, `render_sleeve_steps.py` | Make them and `rail_sleeve.png`. Every size is a constant at the top | as below |
 
 - **The rail must not turn.** In the 31 Oct CAD the two 48 mm goRAILs sit on the star wheels' axis, as their hubs.
   A sleeve on a turning rail turns with it.
@@ -20,6 +20,8 @@ LED looking out through a window flush with the lane face. A ball that clears th
   tongues ride in the top and bottom slots), and fix it with one **M3 x 6** button head through the back wall,
   17 mm from the rail's end. Then slide the sensor into the pocket under the rail from the rail's end, LED end first
   and LED face toward the lane, until it stops. Crush ribs above and below hold it; the wires leave at the rail's end.
+![Fitting it, step by step](rail_sleeve_steps.png)
+
 - **Where the beam crosses:** 6.7 mm under the rail's bottom face, 26.9 mm in from its end. `SENSOR_DROP` lowers it
   (the pocket moves down, still behind the lane face).
 - **Needs** the rail's back face reachable for the screw, 2 mm of room over its top and the 15 mm under it, for the
