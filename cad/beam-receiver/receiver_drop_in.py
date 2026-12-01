@@ -57,6 +57,8 @@ WALL = 1.6
 RIB_CRUSH = 0.35             # beam_fit_test's 3-notch pocket
 RIB_BASE = 1.2
 RIB_FROM_LED_END = (3.0, 11.0)   # clear of the body's side grooves (14 to 16 mm from its LED end)
+HOOKS = True                 # hooks over the body's back edges; False: the crush ribs alone hold it (the mentor's
+                             # fit test found them snug), and the walls stop at the body's top
 HOOK_OVER = 0.9              # over the body's back: no LED there, so a firmer catch than the rail clip's
 HOOK_LAND = 0.4
 HOOK_H = 1.8
@@ -123,8 +125,9 @@ def receiver_drop_in():
     else:
         part = snap_fingers(part)
     for x0, x1, face, toward in ((-sx - WALL, -sx, -sx, 1), (sx, sx + WALL, sx, -1)):
-        part = part.union(box(x0, x1, y0 + SLIT, y1, z0, zh + HOOK_H))       # cantilevers off the base
-        part = part.union(hook(face, toward, y0 + SLIT, y1, zh))
+        part = part.union(box(x0, x1, y0 + SLIT, y1, z0, zh + HOOK_H if HOOKS else zh))   # cantilevers off the base
+        if HOOKS:
+            part = part.union(hook(face, toward, y0 + SLIT, y1, zh))
         for r in RIB_FROM_LED_END:
             part = part.union(rib(face, -toward, y0 + r, z0, zh))
     part = part.union(box(-sx - WALL, sx + WALL, y0 - WALL, y0, z0, zh + LIP_T))   # the LED end's wall
@@ -135,14 +138,18 @@ def receiver_drop_in():
 
 
 def main():
-    part = receiver_drop_in()
-    solid = part.val()
-    assert solid.isValid()
-    cq.exporters.export(part, os.path.join(HERE, "receiver_drop_in.step"))
-    for ext in ("stl", "3mf"):
-        cq.exporters.export(part, os.path.join(HERE, f"receiver_drop_in.{ext}"), tolerance=0.01, angularTolerance=0.1)
-    bb = solid.BoundingBox()
-    print(f"receiver_drop_in.step/.stl/.3mf  {bb.xlen:.1f} x {bb.ylen:.1f} x {bb.zlen:.1f} mm  {solid.Volume() / 1000:.1f} cm3")
+    global HOOKS
+    for hooks, name in ((True, "receiver_drop_in"), (False, "receiver_drop_in_no_hooks")):
+        HOOKS = hooks
+        part = receiver_drop_in()
+        solid = part.val()
+        assert solid.isValid()
+        cq.exporters.export(part, os.path.join(HERE, f"{name}.step"))
+        for ext in ("stl", "3mf"):
+            cq.exporters.export(part, os.path.join(HERE, f"{name}.{ext}"), tolerance=0.01, angularTolerance=0.1)
+        bb = solid.BoundingBox()
+        print(f"{name}.step/.stl/.3mf  {bb.xlen:.1f} x {bb.ylen:.1f} x {bb.zlen:.1f} mm  {solid.Volume() / 1000:.1f} cm3")
+    HOOKS = True
 
 
 if __name__ == "__main__":

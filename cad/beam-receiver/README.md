@@ -10,6 +10,7 @@ plate, the plate's holes not quite over the floor channel's). This replaces it f
 |---|---|---|
 | `receiver_drop_in.stl` / `.3mf` | 19.5 x 27.9 x 18.0 mm, as exported (fingers down) | 1 per robot |
 | `receiver_drop_in.step` | The solid, for Onshape | |
+| `receiver_drop_in_no_hooks.stl` / `.3mf` / `.step` | The same without the hooks over the sensor's back: the crush ribs alone hold it (`HOOKS = False`) | if the hooks get in the way |
 | `receiver_drop_in.py` | Makes it; every size is a constant at the top | `pip install cadquery` |
 | `render.py` | Draws the picture | `+ trimesh manifold3d matplotlib` |
 
