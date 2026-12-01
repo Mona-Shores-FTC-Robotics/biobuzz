@@ -52,7 +52,7 @@ public class BeldingCalibrationTest {
         assertTrue("19429's WALL FLOWER loads come up short", shortSeen);
     }
 
-    /** The simulator's roller stick follows master's robot differences: 19429 has it, 20245 does not. */
+    /** The simulator's roller stick follows master's robot differences: neither robot has it since 1 Dec 2026. */
     @Test
     public void rollerStickIsTheRobotDifferencesOne() {
         for (RobotIdentity robot : new RobotIdentity[] {RobotIdentity.TEAM_19429, RobotIdentity.TEAM_20245}) {
@@ -62,7 +62,7 @@ public class BeldingCalibrationTest {
             assertEquals(team + ": the roller stick, in RobotDifferences and in the simulator", listed,
                     BeldingCalibration.rollerStick(team));
         }
-        assertTrue(BeldingCalibration.rollerStick("19429"));
+        assertFalse(BeldingCalibration.rollerStick("19429"));
         assertFalse(BeldingCalibration.rollerStick("20245"));
         assertFalse(BeldingCalibration.rollerStick("both"));
     }

@@ -134,6 +134,14 @@ public final class DeviceNames {
     public static final String INDICATOR = "indicator";
 
     /**
+     * A second set of indicator lights on a servo port of its own, shown the same colour as
+     * {@link #INDICATOR}: for a robot whose Y-cable to one port did not light them all (19429,
+     * 1 Dec 2026). <b>Optional</b> ({@link #SECOND_INDICATOR}): looked up only with
+     * {@code IndicatorSubsystem.secondLight} on, a robot's {@code RobotDifferences} line.
+     */
+    public static final String INDICATOR_2 = "indicator2";
+
+    /**
      * The turret's drive: a goBILDA 25-3 Speed servo in continuous mode, so a
      * {@code <ContinuousRotationServo>} element on a servo port, not a motor port (all eight are
      * taken). It is sent a speed and has no feedback of its own: the turret's angle comes from
@@ -336,11 +344,16 @@ public final class DeviceNames {
             new Device(CORNER_WHEEL_LEFT, Kind.CR_SERVO),
             new Device(CORNER_WHEEL_RIGHT, Kind.CR_SERVO)));
 
+    /** The second indicator lights ({@link #INDICATOR_2}), optional as the {@link #BEAM_BREAKS} are. */
+    public static final List<Device> SECOND_INDICATOR = Collections.singletonList(
+            new Device(INDICATOR_2, Kind.SERVO));
+
     /**
-     * Every optional device a competition robot may carry: {@link #BEAM_BREAKS}, {@link #TURRET_HOME_SWITCH}
-     * and {@link #CORNER_WHEELS}.
+     * Every optional device a competition robot may carry: {@link #BEAM_BREAKS}, {@link #TURRET_HOME_SWITCH},
+     * {@link #CORNER_WHEELS} and {@link #SECOND_INDICATOR}.
      */
-    public static final List<Device> COMPETITION_OPTIONAL = union(BEAM_BREAKS, TURRET_HOME_SWITCH, CORNER_WHEELS);
+    public static final List<Device> COMPETITION_OPTIONAL =
+            union(BEAM_BREAKS, TURRET_HOME_SWITCH, CORNER_WHEELS, SECOND_INDICATOR);
 
     public static final List<Device> ALL = union(ROBOT_19429, COMPETITION_ROBOT, LAUNCHER_BENCH, COMPETITION_OPTIONAL);
 

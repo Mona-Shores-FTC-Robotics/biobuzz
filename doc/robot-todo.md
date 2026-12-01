@@ -369,6 +369,12 @@ tripod over the GARDEN corner, filming from above. `doc/corner-wheels.md` has th
       PR; `RobotDesign.cornerWheelRakeInPerS` and the model's "never lost" get set from them.
 - [ ] **LoopTimeBaseline** on each robot, against the last number before the wheels, both in the PR (CLAUDE.md,
       Loop time).
+- [ ] **19429, 1 Dec 2026: passive FLOWER stick, second lights** [branch `claude/confident-gates-m1w6us`]. A **full
+      TeamCode install** (the XML changed), then restart the app. **Bench: FLOWER Stick:** the stick goes in at 0.37 and
+      out at 0.915, nothing spins on the Control Hub's servo port 0 (the roller is off). **The lights:** any TeleOp's
+      INIT shows the alliance colour on both sets, the one on the Expansion Hub's servo port 3 too. With the roller
+      servo gone, `flowerRoller` can leave the XML and 19429's device list, which also brings the servo count down
+      by one.
 - [ ] **Open: R503's servo count on 19429.** With both corner wheels it has 9 servos (the indicator light not
       counted), one over R503's 8. The mentor has set it aside for now (26 Nov 2026); the options are in
       `doc/corner-wheels.md` §4. Settle it before inspection at the next event.
