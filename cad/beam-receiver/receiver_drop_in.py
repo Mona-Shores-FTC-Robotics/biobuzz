@@ -1,0 +1,109 @@
+"""The gate beam's receiver on the top plate, with no screws: it drops into the plate's 14 mm hole over the emitter
+and is held down by VHB tape (mentor, 1 Dec 2026: two hours could not fit the screwed beam_mount; "way simpler").
+
+    pip install cadquery
+    python3 cad/beam-receiver/receiver_drop_in.py      # writes receiver_drop_in.step, .stl and .3mf next to this file
+
+A cradle holds the Adafruit 2168 receiver LED face down: crush ribs on both long walls at 0.35 mm (beam_fit_test's
+3-notch pocket, the mentor's pick), hooks over the body's back edges so it snaps in, and a lip over its LED end. Under
+the cradle a short round boss, centred on the LED, fits the plate's 14 mm hole: dropped in, the hole places the LED
+on the hole's centre, so nothing is measured or slid. The window runs through the boss, with a counterbore for the
+LED's ring, so the receiver looks straight down through the hole at the emitter in the floor sled below. VHB tape on
+the flat underside round the boss holds it; nothing reaches below the plate.
+
+Millimetres. Frame: origin on the plate's top face at the hole's centre, +Z up (away from the lane), +Y along the
+sensor from its LED toward its wire end. Prints as exported, the boss down on the bed: no supports (the hooks and the
+lip overhang 0.9 and 1.5 mm).
+"""
+import os
+
+import cadquery as cq
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+
+# ---- the sensor (Adafruit 2168; the mentor's model in PR #768) ----
+BODY_L = 20.0
+BODY_W = 10.0
+BODY_T = 9.0                 # the datasheet's 9 (the model measures 8.1): the hooks sit this high
+LED_FROM_END = 5.0
+RING_D = 8.0                 # the d8 ring round the LED, 0.5 mm proud of the LED face
+RING_H = 0.5
+DOME_D = 5.0
+FIT = 0.15
+# ---- the plate's hole ----
+HOLE_D = 14.0                # goBILDA's big hole
+BOSS_D = 13.6                # drops in with 0.2 mm a side
+BOSS_H = 2.0                 # under the plate's 2.5 mm (goBILDA 1123 grid plate, measured in Onshape 1 Dec 2026),
+                             # so the base sits flat on the plate and nothing reaches below it
+# ---- the print ----
+BASE_T = 2.0                 # under the sensor; its underside takes the tape
+WINDOW_D = 6.5               # the LED's dome looks through this
+RING_POCKET_D = RING_D + 0.6
+RING_POCKET_T = RING_H + 0.1
+MARGIN = 3.0                 # base past the cradle all round: tape area
+WALL = 1.6
+RIB_CRUSH = 0.35             # beam_fit_test's 3-notch pocket
+RIB_BASE = 1.2
+RIB_FROM_LED_END = (3.0, 11.0)   # clear of the body's side grooves (14 to 16 mm from its LED end)
+HOOK_OVER = 0.9              # over the body's back: no LED there, so a firmer catch than the rail clip's
+HOOK_LAND = 0.4
+HOOK_H = 1.8
+SLIT = 0.6
+LIP = 1.5                    # over the LED end of the body's back
+LIP_T = 1.2
+GAP = 0.1
+
+
+def box(x0, x1, y0, y1, z0, z1):
+    return cq.Workplane("XY").box(x1 - x0, y1 - y0, z1 - z0, centered=False).translate((x0, y0, z0))
+
+
+def z_cyl(x, y, z0, z1, d):
+    return cq.Workplane("XY").workplane(offset=z0).center(x, y).circle(d / 2).extrude(z1 - z0)
+
+
+def rib(x_face, side, y, z0, z1):
+    tip = x_face - side * (FIT + RIB_CRUSH)
+    pts = [(x_face + side * 0.1, y - RIB_BASE / 2), (tip, y), (x_face + side * 0.1, y + RIB_BASE / 2)]
+    return cq.Workplane("XY").workplane(offset=z0).polyline(pts).close().extrude(z1 - z0)
+
+
+def hook(x_face, toward, y0, y1, zh):
+    pts = [(x_face, zh), (x_face + toward * HOOK_OVER, zh), (x_face + toward * HOOK_OVER, zh + HOOK_LAND),
+           (x_face, zh + HOOK_H)]
+    return cq.Workplane("XZ", origin=(0, y1, 0)).polyline(pts).close().extrude(y1 - y0)
+
+
+def receiver_drop_in():
+    sx = BODY_W / 2 + FIT                       # the side walls' inner faces
+    y0 = -LED_FROM_END - FIT                    # the body's LED end (the LED on the hole's axis)
+    y1 = y0 + BODY_L + 2 * FIT                  # its wire end: open
+    z0 = BASE_T                                 # the body's LED face rests here
+    zh = z0 + BODY_T + GAP                      # the hooks' and the lip's undersides
+    part = box(-sx - WALL - MARGIN, sx + WALL + MARGIN, y0 - WALL - MARGIN, y1 + MARGIN, 0, BASE_T)
+    part = part.union(z_cyl(0, 0, -BOSS_H, 0, BOSS_D))
+    for x0, x1, face, toward in ((-sx - WALL, -sx, -sx, 1), (sx, sx + WALL, sx, -1)):
+        part = part.union(box(x0, x1, y0 + SLIT, y1, z0, zh + HOOK_H))       # cantilevers off the base
+        part = part.union(hook(face, toward, y0 + SLIT, y1, zh))
+        for r in RIB_FROM_LED_END:
+            part = part.union(rib(face, -toward, y0 + r, z0, zh))
+    part = part.union(box(-sx - WALL, sx + WALL, y0 - WALL, y0, z0, zh + LIP_T))   # the LED end's wall
+    part = part.union(box(-sx, sx, y0 - WALL, y0 + LIP, zh, zh + LIP_T))           # ...and its lip
+    part = part.cut(z_cyl(0, 0, -BOSS_H - 1, BASE_T + 1, WINDOW_D))
+    part = part.cut(z_cyl(0, 0, BASE_T - RING_POCKET_T, BASE_T + 1, RING_POCKET_D))
+    return part
+
+
+def main():
+    part = receiver_drop_in()
+    solid = part.val()
+    assert solid.isValid()
+    cq.exporters.export(part, os.path.join(HERE, "receiver_drop_in.step"))
+    for ext in ("stl", "3mf"):
+        cq.exporters.export(part, os.path.join(HERE, f"receiver_drop_in.{ext}"), tolerance=0.01, angularTolerance=0.1)
+    bb = solid.BoundingBox()
+    print(f"receiver_drop_in.step/.stl/.3mf  {bb.xlen:.1f} x {bb.ylen:.1f} x {bb.zlen:.1f} mm  {solid.Volume() / 1000:.1f} cm3")
+
+
+if __name__ == "__main__":
+    main()
