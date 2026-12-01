@@ -15,6 +15,13 @@ ASK_RESHOOT = 'If your preloads miss, do you shoot at that CELL again?'
 ASK_PARK = 'Where do you park, and by when?'
 ASK_CROSS = 'If your preloads miss, do you drive off your start before 10 s, or stay on it until 16 s?'
 ASK_LEAVE = 'Does your Auto LEAVE and PARK every time?'
+# Ask a right-side tipper first to start LEFT instead: R-Solo then runs (mentor, 1 Dec 2026). Simulator, Fruitport
+# calibration, 120 seeds, NECTAR ON (1 Dec 2026): R-Solo 2 TIPs in 120 of 120 beside a partner that leaves LEFT_START
+# at 1 s and parks at the top of the LOADING ZONE, or sits still in the corner, against L-NoCross's 99 / 76.
+ASK_SWITCH_LEFT = ("Would you start LEFT instead, skip your preloads, be off your start by 8 s and park at the scoring-table "
+                   "end of the LOADING ZONE? Then we run R-Solo, which tips both CELLs on its own.")
+INIT_SWITCH_LEFT = ('Ask first: will they start LEFT instead and park at the scoring-table end of the LOADING ZONE? '
+                    'Yes: run R-Solo (its asks and settings), not this')
 # Our human player rolls L-NoCross's NECTAR from the release mark at the LOADING ZONE's HIVE end (8, 98.3), and
 # waits while a robot is near it; L holds for the roll until 12 s (simulator, 30 Nov 2026: a partner on the mark by
 # about 5 s means no roll at all; one that enters the zone at 10 s or later costs nothing).
@@ -30,11 +37,12 @@ ARCHETYPES = {
     'RIGHT-SHOOT-PARK': {
         'label': 'RIGHT-SHOOT-PARK', 'standIn': 'partner-r-launch-park-clear (lastShotS 1-5; fails: misses); partner-r-launch-park parks on our release mark',
         'auto': 'L-NoCross', 'weStart': 'LEFT_START',
-        'init': ['Wait: as drawn, "waiting for TIP 1 until 9 s"',
+        'init': [INIT_SWITCH_LEFT,
+                 'Wait: as drawn, "waiting for TIP 1 until 9 s"',
                  'if no TIP 1: CROSS AND FIX IT only if they promise to drive off their start before 10 s, or stay on it until 16 s, when their preloads miss; otherwise WAIT FOR PARTNER FIX',
                  INIT_CLEAR_MARK,
                  'Endgame: PARK FIRST (quals); TIPS FIRST in playoffs only if our shots land'],
-        'ask': [ASK_SIDE, ASK_CROSS, ASK_RESHOOT, ASK_CLEAR_MARK, ASK_PARK],
+        'ask': [ASK_SIDE, ASK_SWITCH_LEFT, ASK_CROSS, ASK_RESHOOT, ASK_CLEAR_MARK, ASK_PARK],
         'sim': '40 pts when they hit, 28 when they miss (reality-check sims, 26 Nov 2026).',
         'watch': ('CROSS AND FIX IT crosses straight from L_NOCROSS_OBSERVE at 9 s and leaves RIGHT_AUTO_FIX_TIP at about 14.2 s: '
                   'a partner leaving RIGHT_START between about 11.8 and 14.8 s hits us. Raising our partner wait moves that window later '
@@ -90,19 +98,22 @@ PLANS = {
     'R-SOLO': {
         'auto': 'R-Solo', 'weStart': 'RIGHT_START',
         'init': ['Partner starts LEFT, is off its start by 8 s, does not stop along the scoring-table wall, and parks in the corner at the scoring-table end of the LOADING ZONE',
-                 'If they must park mid-zone: note it and tell the mentor (R-Solo-LowPark, #763, a draft, may run instead)',
+                 'They must not park at the HIVE end of the LOADING ZONE: R-Solo parks there (RIGHT_PARK_WALL, since #763) and our human player rolls the NECTAR from there. One that must: note it and tell the mentor',
                  'R-Solo: nothing else to set',
                  'Endgame: PARK FIRST (quals); TIPS FIRST in playoffs only if our shots land'],
         'ask': [ASK_LEFT, ASK_LEAVE, ASK_PARK],
-        'sim': 'Beside a LEAVE-PARK partner 36 pts, 0 contacts (needs #759 on the robot). Why the ask: a partner leaving at 9 s is hit at 10.5 s; one stopping a tile along the scoring-table wall is hit at 10.9 s.',
+        'sim': ('Fruitport calibration, 120 seeds, NECTAR ON: 2 TIPs in 120 of 120 beside a partner parked at the top of the LOADING ZONE by 3 s or still in the corner, '
+                '0 contacts, the NECTAR caught. Why the ask: a partner still on its start after 8 s is hit at about 11 s; one parked at the zone\'s HIVE end is hit at about 25.6 s, '
+                'as R-Solo parks, and no NECTAR is rolled. It need not park late.'),
         'why': 'Default: not seen on video starting RIGHT and tipping.'},
     'L-NOCROSS': {
         'auto': 'L-NoCross', 'weStart': 'LEFT_START',
-        'init': ['Wait: as drawn, "waiting for TIP 1 until 9 s"',
+        'init': [INIT_SWITCH_LEFT,
+                 'Wait: as drawn, "waiting for TIP 1 until 9 s"',
                  'if no TIP 1: CROSS AND FIX IT only if they promise to drive off their start before 10 s, or stay on it until 16 s, when their preloads miss; otherwise WAIT FOR PARTNER FIX',
                  INIT_CLEAR_MARK,
                  'Endgame: PARK FIRST (quals); TIPS FIRST in playoffs only if our shots land'],
-        'ask': [ASK_CROSS, ASK_RESHOOT, ASK_CLEAR_MARK, ASK_PARK],
+        'ask': [ASK_SWITCH_LEFT, ASK_CROSS, ASK_RESHOOT, ASK_CLEAR_MARK, ASK_PARK],
         'sim': ('Fruitport calibration, 120 seeds, NECTAR ON: 2+ TIPs in 99 when their last shot leaves at 2 s and 76 at 5 s, L parked in 120 '
                 '(78 and 66 when they park on our release mark, or with NECTAR OFF). Our cross leaves L_NOCROSS_OBSERVE at 9 s; a partner leaving RIGHT_START at 11.8-14.8 s hits us.'),
         'why': 'Seen on video starting RIGHT and tipping.'},
@@ -193,7 +204,7 @@ def main():
                 'likelySide/sideConfidence: seen on video = high; otherwise from the archetype (LEAVE-PARK: LEFT, medium; RIGHT-SHOOT-PARK: RIGHT, medium if tipRate 0.6+, else low). shoots: hits (own TIP rate 0.6+), misses (it tips, under 0.6) or none; lastShotS: its last preload, from video. Archetype names are the partner reality-check chat\'s. leave/park are its own, per robot, all season; *Recent are its last event. allianceAuto is its alliance\'s AUTO points (best/median/worst).',
         'event': an['event'], 'eventName': 'Michigan FiM Championship NW (Midland, 10-12 Dec 2026)',
         'built': time.strftime('%Y-%m-%d'), 'dataFetched': an['fetched'],
-        'rule': 'R-Solo beside every partner (it starts LEFT, is off its start by 8 s, never stops along the scoring-table wall, parks in the LOADING ZONE corner at the scoring-table end); L-NoCross only beside a partner seen on video starting RIGHT and tipping. Mentor, 26 Nov 2026.',
+        'rule': 'R-Solo beside every partner (it starts LEFT, is off its start by 8 s, never stops along the scoring-table wall, parks in the LOADING ZONE corner at the scoring-table end); L-NoCross only beside a partner seen on video starting RIGHT and tipping (mentor, 26 Nov 2026), and even then ask it first to start LEFT so R-Solo runs (mentor, 1 Dec 2026).',
         'plans': PLANS, 'archetypes': ARCHETYPES, 'teams': teams,
     }
     json.dump(doc, open(OUT, 'w'), indent=1)
