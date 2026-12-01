@@ -9,8 +9,12 @@ lane, 39 mm apart, the LEDs 1.2 mm below the rail's end with the clip flush (`DR
 
 - **Sensors:** push each in from the open back until the hook clicks, then an **M2 x 12** through its mounting hole
   into an **M2 nut** pressed into the front plate. On the bench, before the clip goes on.
-- **Clip:** drop an **M3 nut** into the pocket inside the back wall, push the clip onto the rail, slide it to height,
-  then an **M3 x 10** from outside through the nut onto the rail's back slot. Nothing goes into the rail.
+- **Clip:** drop an **M3 nut** into the pocket inside the back wall, snap the clip onto the rail sideways (the arms
+  spring over the rail's back corners; it does not slide on along the rail), slide it to height, then an **M3 x 10**
+  button head down the counterbore in the back, through the nut, onto the rail's back slot. Nothing goes into the rail.
+- **Built not to break:** the back is one solid block joining the two housings; a ramp runs from each housing's outer
+  corner toward its arm (a slit keeps it off the arm, a tunnel lets the beam through), so a ball coming round the rail
+  is turned aside.
 - **Open:** how far a NECTAR's centre gets toward the left rail as it passes behind it (`render_saddle.py` prints the
   clearance: it clears the rear housing while its centre stays 10 mm or more inside the rail's lane face), the room
   outboard of each rail (14 mm behind its back face), and over the star wheel (the housings hang 8 mm below the rail).

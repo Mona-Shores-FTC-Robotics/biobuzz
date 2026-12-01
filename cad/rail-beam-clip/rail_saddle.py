@@ -11,9 +11,10 @@ housing of a star wheel's shaft: bolted to the cross channel above, the shaft ou
 an end, so the clip pushes on from the side away from the lane. Balls press against these rails, so nothing may reach
 past the rail's lane face: the old rail clip did, by 14.3 mm, and a NECTAR would tear it off.
 
-How it holds: the two arms pass either side of the rail and a tongue on each clicks into the T-slot of the rail's
-front and rear face. The arms are stiff (the sensor housings are on them); the back wall bends to let the tongues
-over the rail's corners (about 0.7 % strain, 20 N a side). The arms sit ARM_SQUEEZE closer than the rail is wide, so
+How it holds: it snaps on sideways; it does not slide along the rail to go on. The two arms pass either side of
+the rail and spring outward as their tongues ride over the rail's back corners, then click into the T-slots of the
+rail's front and rear faces. The back is one solid block joining the two sensor housings (so neither can be knocked
+off); the arms are the springs. The arms sit ARM_SQUEEZE closer than the rail is wide, so
 the clip grips and stays where it is slid to: the beam's height is set by hand, on the robot. Then the lock: an M3 nut sits in a
 pocket in the back wall's inner face (dropped in before the clip goes on; the rail then keeps it there), and an
 M3 x 10 from outside runs through it onto the floor of the rail's back slot. Tightened, it pushes the rail against the
@@ -61,13 +62,15 @@ RIB_BASE = 1.2
 # ---- the snap ----
 ARM_SQUEEZE = 0.15           # each arm's inner face this far inside the rail's face: the grip. Slides down on its
                              # own: 0.25. Too stiff to push on: 0.05
-TONGUE_D = 1.0               # how far each tongue reaches into its slot. Pops off: 1.3. Will not go on: 0.8
+TONGUE_D = 0.8               # how far each tongue reaches into its slot. Pops off: 1.0. Will not go on: 0.6
 TONGUE_Y = (8.2, 15.7)       # the tongue along the arm: inside the slot's 8..16
 TONGUE_RAMP = 1.6            # its lead-in on the lane side (the side that meets the rail's corner first)
 TONGUE_BACK = 0.4            # its steep side, toward the back wall: what holds it on
 BACK_GAP = 0.2               # back wall to the rail's back face
 BACK_T = 2.0                 # the back wall: the part that bends as it snaps on
-ARM_T = 2.4
+ARM_T = 2.0                  # the arms are the springs of the snap: 1.7 % strain as the tongues pass the corners
+RAMP_GAP = 1.3               # the slit between each arm and the ramp in front of its housing: room for the arm to
+                             # spring outward as it snaps on
 # ---- the sensor housings ----
 SETBACK = RAIL_W + 0.2       # the housings' fronts this far behind the rail's lane face. The rail's depth plus the
                              # back gap (the mentor's sketch, 1 Dec 2026): both sensors sit outboard of the rail,
@@ -93,7 +96,8 @@ WINDOW = 6.0
 M3_CLEAR = 3.4
 M3_NUT_AF = 5.7              # an M3 nut (5.5 across flats) dropped in from the rail side before the clip goes on
 M3_NUT_T = 2.6
-LOCK_BOSS = 2.6              # the boss outside the back wall, so 2 mm of plastic is left behind the nut
+LOCK_BOSS = 2.6              # plastic behind the nut, with the back wall: 2 mm
+M3_HEAD_D = 6.6              # the counterbore for the lock screw's button head and its hex key
 
 HEIGHT = FLOOR + BODY_L + 0.4
 assert 0 <= DROP < HEIGHT - 8
@@ -139,6 +143,15 @@ def side(L, setback):
     lx, lz = L["led"]
     part = part.cut(cq.Workplane("XZ", origin=(0, fy, 0)).center(lx, lz).circle(WINDOW / 2)
                     .extrude(L["fy"] + 0.2))                                     # the window: a tunnel round the dome
+    # a ramp from the housing's outer corner down toward the arm, so a ball that comes round the rail is turned
+    # aside and never meets the housing's square front; a slit keeps it off the arm, a tunnel lets the beam through
+    xr = xp0 + RAMP_GAP
+    if setback - (L["x_out"] - xr) > y0:
+        ramp = (cq.Workplane("XY").polyline([(xr, setback + 0.01), (L["x_out"], setback + 0.01),
+                                             (xr, setback - (L["x_out"] - xr))]).close().extrude(HEIGHT))
+        ramp = ramp.cut(box(lx - WINDOW / 2 - 0.2, lx + WINDOW / 2 + 0.2, setback - (L["x_out"] - xr) - 0.1, setback + 0.1,
+                            lz - WINDOW / 2 - 0.2, lz + WINDOW / 2 + 0.2))
+        part = part.union(ramp)
     # the sensor's own screw: M2 x 12 from the open back through the body's hole into a nut in the front plate
     sz = lz + LED_TO_SCREW
     part = part.cut(cq.Workplane("XZ", origin=(0, fy, 0)).center(lx, sz).circle(S_CLEAR / 2).extrude(L["fy"] + 0.2))
@@ -169,13 +182,21 @@ def rail_saddle(setback=None, rear_setback=None):
     rear_setback = setback if rear_setback is None else rear_setback
     part = side(L, setback).union(side(L, rear_setback).mirror("YZ"))
     part = part.union(box(-L["xp0"], L["xp0"], L["back"], L["back"] + BACK_T, -DROP, HEIGHT))   # the back wall
-    # the lock: an M3 nut trapped in the back wall's inner face (a boss outside makes room), an M3 x 10 from outside
-    # through it onto the floor of the rail's back slot. Tightened, it pushes the rail against the two tongues
-    y_in, y_out = L["back"], L["back"] + BACK_T + LOCK_BOSS
-    part = part.union(box(-5.5, 5.5, L["back"] + BACK_T, y_out, HEIGHT / 2 - 5.5, HEIGHT / 2 + 5.5))
-    part = part.cut(cq.Workplane("XZ", origin=(0, y_out + 0.1, 0)).center(0, HEIGHT / 2).circle(M3_CLEAR / 2)
+    # the bridge: one solid block behind the back wall, joining the two housings so neither can be knocked off.
+    # The back is now stiff; the arms are the springs
+    y_in = L["back"]
+    y_out = max(setback + L["yp1"], rear_setback + L["yp1"], y_in + BACK_T + LOCK_BOSS)
+    part = part.union(box(-L["xa"], L["xa"], y_in + BACK_T - 0.01, y_out, -DROP, HEIGHT - DROP))
+    # the lock: an M3 nut trapped in the back wall's inner face, an M3 x 10 button head from outside, its head down a
+    # counterbore in the bridge, onto the floor of the rail's back slot. Tightened, it pushes the rail against the
+    # two tongues
+    zl = (HEIGHT - DROP) / 2
+    y_seat = y_in + M3_NUT_T + LOCK_BOSS - 0.6                       # where the screw's head sits
+    part = part.cut(cq.Workplane("XZ", origin=(0, y_out + 0.1, 0)).center(0, zl).circle(M3_CLEAR / 2)
                     .extrude(y_out - y_in + 0.2))
-    part = part.cut(cq.Workplane("XZ", origin=(0, y_in + M3_NUT_T, 0)).center(0, HEIGHT / 2).polygon(6, M3_NUT_AF / 0.866)
+    part = part.cut(cq.Workplane("XZ", origin=(0, y_out + 0.1, 0)).center(0, zl).circle(M3_HEAD_D / 2)
+                    .extrude(y_out - y_seat + 0.1))
+    part = part.cut(cq.Workplane("XZ", origin=(0, y_in + M3_NUT_T, 0)).center(0, zl).polygon(6, M3_NUT_AF / 0.866)
                     .extrude(M3_NUT_T + 0.1))
     return part
 
