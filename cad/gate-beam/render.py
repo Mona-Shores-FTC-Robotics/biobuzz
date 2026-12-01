@@ -1,7 +1,7 @@
 """Draws receiver_drop_in.png: the part alone, and on a patch of 2.5 mm plate with the receiver in it, cut through.
 
     pip install cadquery trimesh manifold3d matplotlib
-    python3 cad/beam-receiver/receiver_drop_in.py && python3 cad/beam-receiver/render.py
+    python3 cad/gate-beam/receiver_drop_in.py && python3 cad/gate-beam/render.py
 """
 import os
 import sys

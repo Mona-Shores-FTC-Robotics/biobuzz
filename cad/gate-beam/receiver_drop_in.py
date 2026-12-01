@@ -3,7 +3,7 @@ over the emitter, pushed from above (mentor, 1 Dec 2026: two hours could not fit
 Hub and its wires in the way; "way simpler", and no tape). HOLD = "tape" gives a plain boss held by VHB instead.
 
     pip install cadquery
-    python3 cad/beam-receiver/receiver_drop_in.py      # writes receiver_drop_in.step, .stl and .3mf next to this file
+    python3 cad/gate-beam/receiver_drop_in.py      # writes receiver_drop_in.step, .stl and .3mf next to this file
 
 A cradle holds the Adafruit 2168 receiver LED face down: pressed straight down between crush ribs on both long walls
 at 0.35 mm (beam_fit_test's 3-notch pocket, the mentor's pick), an end wall to stop it. No hooks and no lip by

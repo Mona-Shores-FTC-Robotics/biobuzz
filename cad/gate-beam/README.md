@@ -1,8 +1,13 @@
-# Receiver drop-in: the gate beam's receiver snaps into the top plate, no screws, no tape
+# The gate beam: receiver drop-in on the top plate, emitter sled in the floor channel
 
 The mentor spent two hours on 1 Dec 2026 trying to fit the screwed `cad/beam-mount/beam_mount` (an M4 nut under the
-plate, the plate's holes not quite over the floor channel's). This replaces it for the top half; the floor sled in
-`cad/beam-mount/` stays for the emitter.
+plate, the plate's holes not quite over the floor channel's). The **receiver drop-in** replaces it for the top half: no screws,
+no tape. The **emitter sled** is PR #768's floor sled with the crush ribs at 0.35 and a boss that locates it on the
+floor's 14 mm hole. In Onshape the plate's hole and the channel's hole are on one axis (parallel axes 0.000 mm, 94.5 mm
+apart, 1 Dec 2026): each part centres its LED on its own hole, so the two face each other.
+
+**Receiver (3 wires) on top, emitter (2 wires) in the floor**: looking down, the receiver sees the dark channel, not
+the venue lights through the plate's and the ball's holes.
 
 ![The part](receiver_drop_in.png)
 
@@ -11,7 +16,10 @@ plate, the plate's holes not quite over the floor channel's). This replaces it f
 | `receiver_drop_in.stl` / `.3mf` | 19.5 x 27.9 x 15.2 mm, as exported (fingers down) | 1 per robot |
 | `receiver_drop_in.step` | The solid, for Onshape | |
 | `receiver_drop_in.py` | Makes it; every size is a constant at the top | `pip install cadquery` |
-| `render.py` | Draws the picture | `+ trimesh manifold3d matplotlib` |
+| `emitter_sled.stl` / `.3mf` / `.step` | The snap sled: pins click into the channel's side-wall holes | 1 per robot |
+| `emitter_sled_screwed.stl` / `.3mf` / `.step` | The same pocket, held by M3 x 8 self-tapping through the floor's holes | to try |
+| `emitter_sled.py` | Makes both (from #768's `floor_sled.py`); fitting as `cad/beam-mount/README.md` on #768 | |
+| `render.py` | Draws the receiver's picture | `+ trimesh manifold3d matplotlib` |
 
 PETG, 0.2 mm, 4 walls, 40 % gyroid, no supports.
 
@@ -40,3 +48,13 @@ from below if a hand reaches. `HOLD = "tape"` in the script makes the plain-boss
   hole's edge and 1.6 mm below the plate.
 - The side walls stand 8.1 mm, the model's body thickness: the crush ribs grip a body of 8.1 or 9 mm alike.
 - It stands 11.6 mm above the plate: anything over that hole (the Control Hub?) needs that much room.
+
+## The emitter sled's boss
+
+![The sleds](emitter_sled.png)
+
+A ring 13.6 mm across stands up into the floor's 14 mm hole, its top 0.3 mm under the lane floor's top face where the
+ball rolls: nothing rises above the floor. It is cut away over the sensor's pocket, so the emitter still presses
+straight in from the top (LED face up, between crush ribs at 0.35); what stays, two arcs either side and a sliver at
+the LED end, centres the sled on the hole, beside the pins. Everything else is #768's sled: its pins, its backup
+screw, its 3.1 mm hang below the channel's edges.
