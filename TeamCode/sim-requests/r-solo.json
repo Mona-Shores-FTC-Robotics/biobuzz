@@ -43,11 +43,15 @@
       "partner": "PartnerStillAuto"
     },
     {
+      "name": "parks at the LOADING ZONE's HIVE end by 3 s (the cost: contact at our park, no NECTAR rolled)",
+      "partner": "PartnerLeaveParkHiveEndAuto"
+    },
+    {
       "name": "dead on its start (never seen)",
       "partner": "PartnerLBrokenDownAuto"
     },
     {
-      "name": "parks at 15 s (never seen)",
+      "name": "still on its start at 15 s, then parks (never seen; why the ask is off the start by 8 s)",
       "partner": "PartnerPark1Auto"
     },
     {

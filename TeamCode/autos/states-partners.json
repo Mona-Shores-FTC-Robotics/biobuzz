@@ -4,14 +4,14 @@
  "eventName": "Michigan FiM Championship NW (Midland, 10-12 Dec 2026)",
  "built": "2026-11-26",
  "dataFetched": "2026-11-26",
- "rule": "R-Solo beside every partner (it starts LEFT, is off its start by 8 s, never stops along the scoring-table wall, parks in the LOADING ZONE corner at the scoring-table end); L-NoCross only beside a partner seen on video starting RIGHT and tipping. Mentor, 26 Nov 2026.",
+ "rule": "R-Solo beside every partner (it starts LEFT, is off its start by 8 s, never stops along the scoring-table wall, parks in the LOADING ZONE corner at the scoring-table end); L-NoCross only beside a partner seen on video starting RIGHT and tipping (mentor, 26 Nov 2026), and even then ask it first to start LEFT so R-Solo runs (mentor, 1 Dec 2026).",
  "plans": {
   "R-SOLO": {
    "auto": "R-Solo",
    "weStart": "RIGHT_START",
    "init": [
     "Partner starts LEFT, is off its start by 8 s, does not stop along the scoring-table wall, and parks in the corner at the scoring-table end of the LOADING ZONE",
-    "If they must park mid-zone: note it and tell the mentor (R-Solo-LowPark, #763, a draft, may run instead)",
+    "They must not park at the HIVE end of the LOADING ZONE: R-Solo parks there (RIGHT_PARK_WALL, since #763) and our human player rolls the NECTAR from there. One that must: note it and tell the mentor",
     "R-Solo: nothing else to set",
     "Endgame: PARK FIRST (quals); TIPS FIRST in playoffs only if our shots land"
    ],
@@ -20,19 +20,21 @@
     "Does your Auto LEAVE and PARK every time?",
     "Where do you park, and by when?"
    ],
-   "sim": "Beside a LEAVE-PARK partner 36 pts, 0 contacts (needs #759 on the robot). Why the ask: a partner leaving at 9 s is hit at 10.5 s; one stopping a tile along the scoring-table wall is hit at 10.9 s.",
+   "sim": "Fruitport calibration, 120 seeds, NECTAR ON: 2 TIPs in 120 of 120 beside a partner parked at the top of the LOADING ZONE by 3 s or still in the corner, 0 contacts, the NECTAR caught. Why the ask: a partner still on its start after 8 s is hit at about 11 s; one parked at the zone's HIVE end is hit at about 25.6 s, as R-Solo parks, and no NECTAR is rolled. It need not park late.",
    "why": "Default: not seen on video starting RIGHT and tipping."
   },
   "L-NOCROSS": {
    "auto": "L-NoCross",
    "weStart": "LEFT_START",
    "init": [
+    "Ask first: will they start LEFT instead and park at the scoring-table end of the LOADING ZONE? Yes: run R-Solo (its asks and settings), not this",
     "Wait: as drawn, \"waiting for TIP 1 until 9 s\"",
     "if no TIP 1: CROSS AND FIX IT only if they promise to drive off their start before 10 s, or stay on it until 16 s, when their preloads miss; otherwise WAIT FOR PARTNER FIX",
     "Partner parks in the LOADING ZONE only after 12 s, waiting before that along the wall beside the HIVE, a tile short of the zone (partner-r-launch-park-clear). One that parks there sooner, on our release mark, gets no NECTAR rolled: L-NoCross still runs, POLLEN only. Matters only with the NECTAR row ON",
     "Endgame: PARK FIRST (quals); TIPS FIRST in playoffs only if our shots land"
    ],
    "ask": [
+    "Would you start LEFT instead, skip your preloads, be off your start by 8 s and park at the scoring-table end of the LOADING ZONE? Then we run R-Solo, which tips both CELLs on its own.",
     "If your preloads miss, do you drive off your start before 10 s, or stay on it until 16 s?",
     "If your preloads miss, do you shoot at that CELL again?",
     "Our human player rolls a NECTAR from the LOADING ZONE's HIVE end until 12 s. After your shot, wait along the wall beside the HIVE, a tile short of the LOADING ZONE, and park in the zone only after 12 s.",
@@ -79,6 +81,7 @@
    "auto": "L-NoCross",
    "weStart": "LEFT_START",
    "init": [
+    "Ask first: will they start LEFT instead and park at the scoring-table end of the LOADING ZONE? Yes: run R-Solo (its asks and settings), not this",
     "Wait: as drawn, \"waiting for TIP 1 until 9 s\"",
     "if no TIP 1: CROSS AND FIX IT only if they promise to drive off their start before 10 s, or stay on it until 16 s, when their preloads miss; otherwise WAIT FOR PARTNER FIX",
     "Partner parks in the LOADING ZONE only after 12 s, waiting before that along the wall beside the HIVE, a tile short of the zone (partner-r-launch-park-clear). One that parks there sooner, on our release mark, gets no NECTAR rolled: L-NoCross still runs, POLLEN only. Matters only with the NECTAR row ON",
@@ -86,6 +89,7 @@
    ],
    "ask": [
     "Which side do you start, and do you shoot your preloads right at the start?",
+    "Would you start LEFT instead, skip your preloads, be off your start by 8 s and park at the scoring-table end of the LOADING ZONE? Then we run R-Solo, which tips both CELLs on its own.",
     "If your preloads miss, do you drive off your start before 10 s, or stay on it until 16 s?",
     "If your preloads miss, do you shoot at that CELL again?",
     "Our human player rolls a NECTAR from the LOADING ZONE's HIVE end until 12 s. After your shot, wait along the wall beside the HIVE, a tile short of the LOADING ZONE, and park in the zone only after 12 s.",

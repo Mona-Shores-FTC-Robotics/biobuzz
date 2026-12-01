@@ -304,6 +304,7 @@ accepts a `SOURCE` here as it does in the folder itself.
 |---|---|
 | `partner-leave-park` | **LEAVE-PARK**, the commonest partner at Belding and Fruitport (11 of 32): leaves `LEFT_START` at 1 s, launches nothing, and is at `PARTNER_PARK` (9.8, 117.4), the top of the LOADING ZONE, by about 3 s. |
 | `partner-still` | **STILL** in the corner (4 of 32). A partner that is not going to move: it starts where we ask it to, out of the way, back on the side wall in the corner by our alliance wall at (15, 133.8), and sits there for the whole of AUTO. One spot, ours to pick, so there is no right-side twin (mentor, 3 Nov 2026). |
+| `partner-leave-park-hive-end` | **LEAVE-PARK at the LOADING ZONE's HIVE end**: `partner-leave-park` with its park at (9.6, 95.7), where R-Solo parks (`RIGHT_PARK_WALL`) and our human player rolls the NECTAR from. The cost of a partner that won't take the top of the zone: R-Solo still tips twice, but is hit at its park at about 25.6 s and gets no NECTAR (simulator, Fruitport calibration, 1 Dec 2026). |
 | `partner-r-broken-down`, `partner-l-broken-down` | A partner that meant to run an Auto and broke down: sits on the right or left start for the whole of AUTO. The "dead" runs use it. **Never seen** in 32 partner runs: their runs are labelled so, and do not drive decisions. |
 | `partner-park-1`, `partner-park-2` | Sits on the left start until 15 s, then parks (two different starts and park spots). Never seen: leavers left at 0.5–2 s; `partner-leave-park` replaces them. |
 | `partner-r-launch-park`, `partner-l-launch-park` | Spins up, waits for its own CELL to be up (at most 12 s), fires all four preloads at it, parks. The right CELL is up at the start, so the right one fires at once; the left one fires once our first TIP raises the left CELL. |
@@ -338,7 +339,7 @@ they said" and "breaks down partway" are not modelled (mentor, 3 Nov 2026). The 
 |---|---|---|---|---|
 | L-NoCross | yes | `partner-r-launch-park-clear` (`partner-r-launch-park` parks on our release mark: the cost), last shot at 2, 5, 8 and 12 s: our partner wait runs to 6, 9, 12 and 16 s (seen: 1.0–5.3 s) | the same, said 5 and 8 s; and missed, staying on its start to 10.3 or 12.3 s (`startDelayS`) | `partner-r-broken-down`, said 8 s: we wait to 12 s, then take the Otherwise branch (never seen) |
 | R-NoCross | yes | `partner-l-tip-park` at 50 in/s; `partner-leave-park`; `partner-still` | the same | `partner-l-broken-down` (never seen) |
-| R-Solo | yes | `partner-leave-park`, `partner-still`; `partner-park-1` (never seen). Not `partner-l-tip-park`: a partner that shoots at LEFT is not who R-Solo runs beside (mentor, 28 Nov 2026) | | `partner-l-broken-down` (never seen) |
+| R-Solo | yes | `partner-leave-park`, `partner-still`; `partner-leave-park-hive-end` (the cost of parking at the HIVE end); `partner-park-1` (never seen). Not `partner-l-tip-park`: a partner that shoots at LEFT is not who R-Solo runs beside (mentor, 28 Nov 2026) | | `partner-l-broken-down` (never seen) |
 | R-Solo-Nudge (draft, `drafts/`) | yes | `partner-push-start`, pushable: pushed off the wall into the LOADING ZONE | | |
 
 **The results table** in the workflow's job summary has a row per seed of each run: points, our
