@@ -4,7 +4,7 @@ inside the floor channel, under the ball's last spot. From PR #768's cad/beam-mo
 1 Dec 2026), so the emitter is centred by the hole itself as the receiver drop-in above it is.
 
     pip install cadquery
-    python3 cad/gate-beam/emitter_sled.py     # writes emitter_sled(_screwed).step, .stl and .3mf next to this file
+    python3 cad/gate-beam/emitter_sled.py     # writes emitter_sled.step, .stl and .3mf next to this file
 
 The boss: a ring up into the 14 mm hole, 13.6 mm across, its top BOSS_CLEAR under the lane floor's top face where the
 ball rolls (nothing above the floor), cut away over the sensor's pocket so the body still presses straight in; what
@@ -243,8 +243,7 @@ def export(part, name):
 
 
 def main():
-    export(floor_sled(), "emitter_sled")
-    export(floor_sled_screwed(), "emitter_sled_screwed")
+    export(floor_sled(), "emitter_sled")    # the screwed option stays in the code, not printed (mentor, 1 Dec 2026)
 
 
 if __name__ == "__main__":

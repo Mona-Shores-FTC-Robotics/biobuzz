@@ -17,8 +17,7 @@ the venue lights through the plate's and the ball's holes.
 | `receiver_drop_in.step` | The solid, for Onshape | |
 | `receiver_drop_in.py` | Makes it; every size is a constant at the top | `pip install cadquery` |
 | `emitter_sled.stl` / `.3mf` / `.step` | The snap sled: pins click into the channel's side-wall holes | 1 per robot |
-| `emitter_sled_screwed.stl` / `.3mf` / `.step` | The same pocket, held by M3 x 8 self-tapping through the floor's holes | to try |
-| `emitter_sled.py` | Makes both (from #768's `floor_sled.py`); fitting as `cad/beam-mount/README.md` on #768 | |
+| `emitter_sled.py` | Makes it (from #768's `floor_sled.py`; its screwed option is still in the code, not exported); fitting as `cad/beam-mount/README.md` on #768 | |
 | `render.py` | Draws the receiver's picture | `+ trimesh manifold3d matplotlib` |
 
 PETG, 0.2 mm, 4 walls, 40 % gyroid, no supports.
