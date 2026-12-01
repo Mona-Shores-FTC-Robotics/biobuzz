@@ -209,7 +209,8 @@ with a session once it reads clean.
       rest, up to 4, Triangle, five times. **Good:** "0 with lane empty", no flickers, every ball breaks each beam.
       **Stop:** a beam that never changes → its XML port to the connector's other channel (`port="4"` / `"0"`); a
       beam that reads broken with nothing in it → `brokenReadsLow` is wrong for it; either way pull the log
-      (`beam` events) and bring it to a session. Gate beam: shows "not installed" until it is wired.
+      (`beam` events) and bring it to a session. The gate beam (`gateBeam`, Expansion Hub digital 5, emitter on 6-7)
+      is in the same screen; the robot does not use it until `throatFitted` is turned on.
 - [ ] **19429's new Pinpoint (1 Dec 2026): Check: Hardware's Pinpoint line healthy, then push the robot 24 in
       forward and 24 in left by hand: the pose's x and y each grow by about 24, the right way.** **Stop:** a sign
       the wrong way → that pod's direction in `pedro/robots/Robot19429.java`; bring the numbers to a session.

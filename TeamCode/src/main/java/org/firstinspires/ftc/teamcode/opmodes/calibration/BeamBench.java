@@ -41,9 +41,9 @@ public class BeamBench extends RobotOpMode {
     /** A break shorter than this is a flicker, not a ball: a ball crossing at lane speed blocks a beam 120 ms or more (#505). */
     private static final long FLICKER_MS = 40;
 
-    /** The beams, in the order a ball meets them. The gate beam is today's {@code throatBeam} device. */
-    private static final String[] LABELS = {"Intake front", "Intake back", "Gate"};
-    private static final String[] NAMES = {DeviceNames.INTAKE_FRONT_BEAM, DeviceNames.INTAKE_BACK_BEAM, DeviceNames.THROAT_BEAM};
+    /** The beams, in the order a ball meets them. */
+    private static final String[] LABELS = {"FRONT", "BACK", "GATE"};
+    private static final String[] NAMES = {DeviceNames.INTAKE_FRONT_BEAM, DeviceNames.INTAKE_BACK_BEAM, DeviceNames.GATE_BEAM};
     private static final String[] KEYS = {"IntakeFront", "IntakeBack", "Gate"};
 
     private final DigitalChannel[] beams = new DigitalChannel[NAMES.length];
@@ -145,12 +145,14 @@ public class BeamBench extends RobotOpMode {
         display.section("Bench: Beams");
         for (int i = 0; i < NAMES.length; i++) {
             if (beams[i] == null) {
-                display.status(LABELS[i], Display.Level.OK, "not installed (no \"" + NAMES[i] + "\" in this config)");
+                display.line(Display.huge(LABELS[i] + ": none", Display.Level.WARN));
+                display.line("<small>not installed: no \"" + NAMES[i] + "\" in this config</small>");
                 continue;
             }
             BeamSpotTally t = tallies[i];
-            display.line(String.format(Locale.US, "<big><b>%s: %s</b></big>%s", LABELS[i],
-                    t.broken() ? "BROKEN" : "clear", t.broken() ? String.format(Locale.US, " %d ms", t.brokenForMs()) : ""));
+            // One word a person reads from across the pit: BLOCKED in green (a ball is there), clear in plain.
+            display.line(Display.huge(LABELS[i] + ": " + (t.broken() ? "BLOCKED" : "clear"),
+                    t.broken() ? Display.Level.OK : null));
             display.line(String.format(Locale.US, "<small>%d breaks · last %s · %d flickers · %d with lane empty</small>",
                     t.breaks(), ms(t.lastBreakMs()), t.flickers(), t.emptyBreaks()));
             display.line("<small>Broken by balls in: " + shares(t) + "</small>");

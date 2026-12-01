@@ -123,14 +123,6 @@
                  TurretSubsystem.homeSwitch on, 19429's RobotDifferences line. -->
             <DigitalDevice name="turretHome" port="1" />
 
-            <!-- Beam breaks (BeamBreakSubsystem): bought, not fitted yet (22 Nov 2026).
-                 When one is wired to a digital channel (0-7), uncomment its line with
-                 that channel, and add its RobotDifferences line
-                 (BeamBreakSubsystem.throatFitted or laneFitted = true). Full TeamCode
-                 install, then Activate. doc/robot-todo.md has the bench checks.
-            <DigitalDevice name="throatBeam" port="N" />
-            -->
-
             <!-- The intake's back beam (mentor, 1 Dec 2026), behind the go-rail channel:
                  the receiver in digital connector 4-5, read on its second channel, 5, as
                  the turret home switch's is on 1; its emitter powered from connector 2-3
@@ -169,6 +161,13 @@
                  Optional, read with BeamBreakSubsystem.intakeFrontFitted on, 19429's
                  RobotDifferences line; logged only. If it never changes, try port="0". -->
             <DigitalDevice name="intakeFrontBeam" port="1" />
+
+            <!-- The gate beam (mentor, 1 Dec 2026), at the feed gate: the receiver in this
+                 hub's digital connector 4-5, read on its second channel, 5; its emitter
+                 powered from connector 6-7 (power only). Optional: Bench: Beams shows it;
+                 the robot uses it only with BeamBreakSubsystem.throatFitted on (off for
+                 now). If it never changes, try port="4". -->
+            <DigitalDevice name="gateBeam" port="5" />
 
             <!-- Corner wheels (CornerWheelSubsystem, doc/corner-wheels.md): two continuous
                  servos on this hub's servo ports 1 (left, seen from behind the robot) and 2
