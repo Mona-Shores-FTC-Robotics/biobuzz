@@ -119,7 +119,7 @@
                  that channel, and add its RobotDifferences line
                  (BeamBreakSubsystem.throatFitted or laneFitted = true). Full TeamCode
                  install, then Activate. doc/robot-todo.md has the bench checks.
-            <DigitalDevice name="throatBeam" port="N" />
+            <DigitalDevice name="gateBeam" port="N" />
             <DigitalDevice name="laneBeam" port="N" />
             -->
 

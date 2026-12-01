@@ -181,25 +181,27 @@ public final class DeviceNames {
     public static final String LANE_COLOR_SENSOR = "laneColorSensor";
 
     /**
-     * An IR break-beam across the launcher's throat, between the feed gate and the flywheels' nip
-     * (#505): it sees each ball leave ({@code subsystems/BeamBreakSubsystem}). A Control Hub digital
-     * channel. <b>Optional</b> ({@link #BEAM_BREAKS}): not fitted on either robot yet (22 Nov 2026);
-     * a robot that has it declares it in its XML and turns it on with one {@code RobotDifferences}
-     * line ({@code BeamBreakSubsystem.throatFitted = true}).
+     * The gate beam: an IR break-beam at the feed gate (#505; it was the "throat beam" until the
+     * mentor named the beams, 1 Dec 2026). Past the gate it sees each ball leave; behind it, under the
+     * ball that waits there ({@code BeamBreakSubsystem.throatBehindGate}), it sees a ball waiting
+     * ({@code subsystems/BeamBreakSubsystem}). A digital channel on either hub. <b>Optional</b>
+     * ({@link #BEAM_BREAKS}): a robot that has it declares it in its XML; Bench: Beams shows it from then
+     * on, and one {@code RobotDifferences} line ({@code BeamBreakSubsystem.throatFitted = true}) lets the
+     * robot use it.
      */
-    public static final String THROAT_BEAM = "throatBeam";
+    public static final String GATE_BEAM = "gateBeam";
 
     /**
      * An IR break-beam across the transfer lane where the third piece sits when the lane is packed
      * behind the gate (#213): with the entrance colour sensor it decides "full"
      * ({@code ColorSensorSubsystem.full()}). A Control Hub digital channel. <b>Optional</b>, as
-     * {@link #THROAT_BEAM}: {@code BeamBreakSubsystem.laneFitted = true} turns it on.
+     * {@link #GATE_BEAM}: {@code BeamBreakSubsystem.laneFitted = true} turns it on.
      */
     public static final String LANE_BEAM = "laneBeam";
 
     /**
      * The intake's front IR break-beam, in front of the go-rail channel (mentor, 1 Dec 2026): an
-     * Expansion Hub digital channel. <b>Optional</b>, as {@link #THROAT_BEAM}:
+     * Expansion Hub digital channel. <b>Optional</b>, as {@link #GATE_BEAM}:
      * {@code BeamBreakSubsystem.intakeFrontFitted = true} turns it on. Logged only, until its logs show
      * what it can decide.
      */
@@ -207,7 +209,7 @@ public final class DeviceNames {
 
     /**
      * The intake's back IR break-beam, behind the go-rail channel (mentor, 1 Dec 2026): a Control Hub
-     * digital channel. <b>Optional</b>, as {@link #THROAT_BEAM}:
+     * digital channel. <b>Optional</b>, as {@link #GATE_BEAM}:
      * {@code BeamBreakSubsystem.intakeBackFitted = true} turns it on. Logged only, as the front's.
      */
     public static final String INTAKE_BACK_BEAM = "intakeBackBeam";
@@ -343,7 +345,7 @@ public final class DeviceNames {
      * one for good, move it into {@link #COMPETITION_ROBOT}.
      */
     public static final List<Device> BEAM_BREAKS = Collections.unmodifiableList(Arrays.asList(
-            new Device(THROAT_BEAM, Kind.DIGITAL),
+            new Device(GATE_BEAM, Kind.DIGITAL),
             new Device(LANE_BEAM, Kind.DIGITAL),
             new Device(INTAKE_FRONT_BEAM, Kind.DIGITAL),
             new Device(INTAKE_BACK_BEAM, Kind.DIGITAL)));

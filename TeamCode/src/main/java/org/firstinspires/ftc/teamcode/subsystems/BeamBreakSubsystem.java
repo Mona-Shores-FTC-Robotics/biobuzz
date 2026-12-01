@@ -22,7 +22,7 @@ import java.util.function.Supplier;
  * <ol>
  *   <li>Wire it to a Control Hub digital channel and add it to that robot's
  *       {@code res/xml/robot_<team>.xml}, inside the Control Hub's {@code <LynxModule>}:
- *       {@code <DigitalDevice name="throatBeam" port="N" />} ({@code laneBeam} for the lane's).</li>
+ *       {@code <DigitalDevice name="gateBeam" port="N" />} ({@code laneBeam} for the lane's).</li>
  *   <li>One {@code RobotDifferences} line under that robot, with the date:
  *       {@code () -> BeamBreakSubsystem.throatFitted = true} ({@code laneFitted} for the lane's).</li>
  *   <li>Full TeamCode install (an XML changed), Activate the config, run <b>Check: Hardware</b>,
@@ -158,7 +158,7 @@ public class BeamBreakSubsystem implements Subsystem {
      * the active configuration fails here with what to add, rather than running without it.
      */
     public BeamBreakSubsystem(HardwareMap hardwareMap) {
-        throatChannel = throatFitted ? lookUp(hardwareMap, DeviceNames.THROAT_BEAM, "throatFitted") : null;
+        throatChannel = throatFitted ? lookUp(hardwareMap, DeviceNames.GATE_BEAM, "throatFitted") : null;
         laneChannel = laneFitted ? lookUp(hardwareMap, DeviceNames.LANE_BEAM, "laneFitted") : null;
         intakeFrontChannel = intakeFrontFitted
                 ? lookUp(hardwareMap, DeviceNames.INTAKE_FRONT_BEAM, "intakeFrontFitted") : null;
@@ -182,9 +182,9 @@ public class BeamBreakSubsystem implements Subsystem {
         return channel;
     }
 
-    /** Whether the beam named {@code name} ({@link DeviceNames#THROAT_BEAM} or {@code LANE_BEAM}) has its switch on. */
+    /** Whether the beam named {@code name} ({@link DeviceNames#GATE_BEAM} or {@code LANE_BEAM}) has its switch on. */
     public static boolean fitted(String name) {
-        if (DeviceNames.THROAT_BEAM.equals(name)) return throatFitted;
+        if (DeviceNames.GATE_BEAM.equals(name)) return throatFitted;
         if (DeviceNames.LANE_BEAM.equals(name)) return laneFitted;
         if (DeviceNames.INTAKE_FRONT_BEAM.equals(name)) return intakeFrontFitted;
         if (DeviceNames.INTAKE_BACK_BEAM.equals(name)) return intakeBackFitted;
@@ -193,7 +193,7 @@ public class BeamBreakSubsystem implements Subsystem {
 
     /** The switch for the beam named {@code name}, for Check: Hardware. */
     public static String switchName(String name) {
-        if (DeviceNames.THROAT_BEAM.equals(name)) return "BeamBreakSubsystem.throatFitted";
+        if (DeviceNames.GATE_BEAM.equals(name)) return "BeamBreakSubsystem.throatFitted";
         if (DeviceNames.LANE_BEAM.equals(name)) return "BeamBreakSubsystem.laneFitted";
         if (DeviceNames.INTAKE_FRONT_BEAM.equals(name)) return "BeamBreakSubsystem.intakeFrontFitted";
         if (DeviceNames.INTAKE_BACK_BEAM.equals(name)) return "BeamBreakSubsystem.intakeBackFitted";
