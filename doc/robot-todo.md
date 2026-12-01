@@ -198,32 +198,36 @@ line; the `RobotDifferences` lines come with the switch item further down this g
       (0.5) above that time; a volley ended with balls still waiting in the lane (a gap between two) →
       note the gap's ms from the video.
 
-**The rail clips (`cad/rail-beam-clip/`, a sensor at the end of each goRAIL either side of the lane, the beam across the lane just under them, mentor 1 Dec 2026).**
-Which switch it gets (`laneFitted` for FULL, or another) depends on where along the lane it crosses: decide that
-with a session once it reads clean.
+**The rail saddles (`cad/rail-beam-clip/`, mentor 1 Dec 2026): two beams across the intake mouth, one in front of
+the two upright goRAILs and one behind, 39 mm apart.** One printed clip per rail, bolted up into the rail's end, its
+two sensors outboard of the rail. The code reads one beam today (`laneBeam`); the second beam and what the pair
+decides (FULL, a count, a direction) wait on a session once the first reads clean.
 
-- [ ] **First, find the spot by hand: Bench: Beam Spot** (mentor, 1 Dec 2026: a NECTAR may tear a clip off where
-      we drew it). Wire the receiver as `laneBeam` (its XML line uncommented with its digital channel; full
-      TeamCode install, Activate). Hold or tape the pair at a spot, D-pad left/right its number (write down what
-      each is), intake on empty, then balls one at a time, POLLEN and NECTAR, D-pad up as each comes to rest.
-      **Good:** "Lane empty: nothing broke it", no flickers, broken nearly all the time at 4 in and nearly never at
-      0 to 3, and no ball rubs the sensor or its wires. **Stop:** pull the log (`beam spot` events) and bring the
-      spots' numbers and a photo of each back to a session; the mount is drawn from the winner.
-- [ ] **Print none of these yet:** the sleeve does not fit the upright rails; `rail_saddle` (a snap-on C-clip, two beams) is a
-      draft under discussion (`cad/rail-beam-clip/README.md`, 1 Dec 2026). The sleeve's entry, kept until the saddle replaces it:
-      (`rail_sleeve_right` and `_left`):
-      the clip reaches 14.3 mm into the lane; the sleeve wraps the rail and keeps the sensor behind its lane face.
-      A press fit, no screw. The rails do not turn (mentor, 1 Dec). **Before printing:** 2.3 mm free over each rail's
-      top and behind its back, and 15 mm under it, for 34 mm from its end. **First print:** too stiff to push on or it
-      slides → `RAIL_CRUSH` (0.3) down or up 0.1. **Stop:** any fails →
-      a photo of that rail's end, side-on with a ruler, back to a session.
-- [ ] **Before printing (the clip, only if the sleeve is not used):** the two goRAILs are fixed (they do not turn), the faces the clips go on look straight at
-      each other, and the clip (14.3 mm off the face, down to 14 mm below the rail's bottom face, flush with the
-      rail's end) catches no ball. **Stop:** any of these fails → a photo side-on with a ruler back to a session.
-- [ ] **Fit the two clips, a `right` and a `left`** (`cad/rail-beam-clip/README.md`), M3 x 6 into slide-in M3 T-nuts. **Good:**
-      Check: Hardware reads clear with the lane empty and broken with a ball in the beam, in 10 tries with the ball
-      turned each time. **Stop:** clear with a ball there → the beam lines up with the ball's holes or misses its
-      middle; note which and by how many mm (`DROP` moves the beam).
+- [ ] **Print one clip first** (`rail_saddle.stl`, PETG, supports on, build plate only). On the bench: a sensor
+      pushes into each pocket from the open back, LED end down, LED toward the ramp, and the hook clicks over it; the
+      LED shows centred down the tunnel in the ramp; an M2 x 16 through its mounting hole bites and pulls it snug.
+      **Stop:** any of these fails → the table in `cad/rail-beam-clip/README.md` says which number to change; note
+      what happened and bring it to a session.
+- [ ] **Fit it to the left rail** (star wheel and spacer off the shaft, clip up over the shaft, M4 x 8 button heads
+      into the rail's end, spacer and wheel back). **Good:** the arms pass either side of the rail without forcing,
+      the plate sits flat on the rail's end, all four holes line up, the shaft turns by hand without rubbing, and
+      nothing is within reach of the clip's outboard side (it stands 14 mm off the rail's back face). **Stop:** the
+      plate rocks (the bearing stands prouder than 1.4 mm, or is flanged) or the shaft rubs → measure the bearing's
+      height and diameter past the rail's end.
+- [ ] **Room over the star wheel.** **Good:** 5 mm or more between the screw heads and the star wheel with the
+      intake running (the drawing leaves 7.3 of the 12.5 mm measured), and no flap reaches the clip. **Stop:** less →
+      note the gap; fewer screws (two diagonal) or countersunk ones are the first fix.
+- [ ] **Then the second clip, on the right rail,** turned half a turn (sensors outboard again). One beam first: an
+      emitter in one clip's FRONT pocket, a receiver in the other's. Wire the receiver as `laneBeam` (19429's XML has
+      it on digital channel 5; full TeamCode install, Activate).
+- [ ] **Balls past it, intake running (Bench: Beam Spot):** 10 POLLEN and 10 NECTAR, one at a time, then loads of 4.
+      **Good:** no ball touches a clip (watch the left rail's rear corner with a NECTAR), "Lane empty: nothing broke
+      it" with the intake running empty (no star flap in the beam), every ball breaks the beam as it passes, and a
+      POLLEN resting between the rails holds it broken in 10 tries with the ball turned each time. **Stop:** a
+      POLLEN at rest reads clear → the beam is too high: `DROP` 5 to 8 and print again. A flap breaks it → pull the
+      log (`beam spot` events) and bring the break lengths to a session.
+- [ ] **Bring back:** the log, and a side-on photo of a POLLEN resting between the rails with the clip on, for the
+      second beam's session.
 
 ## Spot-3 colour sensor calls full (19429, from 1 Dec 2026; PR: spot-3 colour sensor)
 
