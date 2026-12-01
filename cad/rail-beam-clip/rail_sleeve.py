@@ -9,9 +9,10 @@ and the clip 14.3 mm out into the lane, where a NECTAR riding the rail tears it 
 sleeve wraps the rail's top, back and bottom and leaves the lane face bare. The sensor lies under the rail, LED face
 toward the lane, set back so the LED's dome ends at the lane face's plane. A ball that clears the rail clears it.
 
-How it holds: it slides onto the rail's end. Two tongues ride in the T-slots of the rail's top and bottom faces, so
-it cannot turn, and one M3 x 6 button head through the back wall into a slide-in M3 T-nut in the back face's slot
-clamps it (the T-nuts the rail clip uses).
+How it holds: it is pressed onto the rail's end (the rail does not turn: mentor, 1 Dec 2026). Crush ribs along the
+inside of the top wall, the shelf under the rail and the back wall bite RAIL_CRUSH into the rail's faces, either side
+of each face's slot, and two tongues ride in the top and bottom slots so it cannot twist. The hole through the back
+wall is a backup only: if it ever slides, an M3 x 6 button head into a slide-in M3 T-nut in the back face's slot.
 
 The sensor slides into a pocket under the rail from the rail's end, LED end first, its LED face toward the lane,
 until it meets the stop. Crush ribs above and below grip it (RIB_CRUSH, the 0.35 mm of beam_fit_test's 3-notch
@@ -35,6 +36,11 @@ RAIL_W = 24.0
 SLOT_W = 8.0                 # each face's T-slot opening
 SLOT_LIP = 2.0               # the lip over the cavity: a tongue reaches this far into the slot
 RAIL_FIT = 0.25              # clearance, sleeve to rail, each side
+RAIL_CRUSH = 0.30            # each rail rib's tip reaches this far into the rail's face: the press fit. Too stiff to
+                             # push on: 0.2. Slides off: 0.4
+RAIL_RIB_BASE = 1.6          # a rail rib's width at the wall (a triangle in section, along the sleeve's length)
+RAIL_RIB_AT = (4.5, 19.5)    # across each face: clear of the 8 mm slot opening at 8..16
+RAIL_RIB_LEAD = 3.0          # each rib ramps up over this much from the sleeve's leading edge, so it starts on
 # ---- the sensor (Adafruit 2168; the mentor's model in PR #768, the datasheet's 9 mm thickness) ----
 BODY_L = 20.0
 BODY_W = 10.0
@@ -86,6 +92,36 @@ def rib_y(x, y_face, z_face, side):
     return cq.Workplane("XZ", origin=(0, y_face + BODY_T, 0)).polyline(pts).close().extrude(BODY_T - 1.0)
 
 
+def rail_rib(face, at):
+    """A crush rib along the sleeve's length on the inside of one wall: face 'top' (under the top wall), 'bottom'
+    (on the shelf) or 'back' (inside the back wall), at 'at' mm across that face. Its tip is RAIL_CRUSH past the
+    rail's face; it ramps up from the sleeve's leading edge (X -SLEEVE_L) over RAIL_RIB_LEAD."""
+    h = RAIL_FIT + RAIL_CRUSH
+    b = RAIL_RIB_BASE / 2
+    # the rib's section in (u across the face, v out of the wall toward the rail), then placed per face
+    def section(scale):
+        return [(-b * scale, 0.0), (b * scale, 0.0), (0.0, h * scale)]
+    pieces = []
+    for x0, x1, s0, s1 in ((-SLEEVE_L, -SLEEVE_L + RAIL_RIB_LEAD, 0.05, 1.0), (-SLEEVE_L + RAIL_RIB_LEAD, 0.0, 1.0, 1.0)):
+        a = [(x0, u, v) for u, v in section(s0)]
+        c = [(x1, u, v) for u, v in section(s1)]
+        faces = [cq.Face.makeFromWires(cq.Wire.makePolygon([cq.Vector(*p) for p in a], close=True)),
+                 cq.Face.makeFromWires(cq.Wire.makePolygon([cq.Vector(*p) for p in c], close=True))]
+        for i in range(3):
+            j = (i + 1) % 3
+            faces.append(cq.Face.makeFromWires(cq.Wire.makePolygon(
+                [cq.Vector(*a[i]), cq.Vector(*a[j]), cq.Vector(*c[j]), cq.Vector(*c[i])], close=True)))
+        pieces.append(cq.Solid.makeSolid(cq.Shell.makeShell(faces)).fix())
+    rib = cq.Workplane("XY").add(pieces[0].fuse(pieces[1]))   # in (x, u, v)
+    r0, r1 = -RAIL_FIT, RAIL_W + RAIL_FIT
+    if face == "top":        # wall face at Z r1, v toward -Z; u along Y
+        return rib.mirror("XY").translate((0, at, r1))
+    if face == "bottom":     # wall face at Z r0, v toward +Z
+        return rib.translate((0, at, r0))
+    # back: wall face at Y r1, v toward -Y; u along Z. (x,u,v) -> (x, r1 - v, u)
+    return rib.rotate((0, 0, 0), (1, 0, 0), 90).translate((0, r1, at))
+
+
 def rail_sleeve(hand="right"):
     L = layout()
     r0, r1 = -RAIL_FIT, RAIL_W + RAIL_FIT                  # the rail's envelope, with clearance
@@ -110,7 +146,10 @@ def rail_sleeve(hand="right"):
     part = part.cut(window)
     for x in (L["x_led_end"] + 4.0, -4.0):
         part = part.union(rib_y(x, fy, L["z1"], -1)).union(rib_y(x, fy, L["z0"], 1))
-    # the back-wall screw into a T-nut in the back face's slot (slot centre at Z 12)
+    for face in ("top", "bottom", "back"):
+        for at in RAIL_RIB_AT:
+            part = part.union(rail_rib(face, at))
+    # the backup screw's hole, into a T-nut in the back face's slot (slot centre at Z 12)
     screw = cq.Workplane("XZ", origin=(0, back + 0.1, 0)).center(SCREW_X, RAIL_W / 2).circle(M3_CLEAR / 2).extrude(
         -(WALL + 0.2 + RAIL_FIT))
     part = part.cut(screw)

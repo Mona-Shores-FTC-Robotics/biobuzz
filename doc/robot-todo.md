@@ -211,8 +211,9 @@ with a session once it reads clean.
       spots' numbers and a photo of each back to a session; the mount is drawn from the winner.
 - [ ] **Print the sleeve, not the clip** (`rail_sleeve_right` and `_left`, `cad/rail-beam-clip/README.md`, 1 Dec 2026):
       the clip reaches 14.3 mm into the lane; the sleeve wraps the rail and keeps the sensor behind its lane face.
-      **Before printing:** the rails do not turn (in the old CAD the 48 mm goRAILs are the star wheels' hubs), the back
-      face is reachable for the M3, and there is 15 mm free under each rail for 34 mm from its end. **Stop:** any fails →
+      A press fit, no screw. The rails do not turn (mentor, 1 Dec). **Before printing:** 2.3 mm free over each rail's
+      top and behind its back, and 15 mm under it, for 34 mm from its end. **First print:** too stiff to push on or it
+      slides → `RAIL_CRUSH` (0.3) down or up 0.1. **Stop:** any fails →
       a photo of that rail's end, side-on with a ruler, back to a session.
 - [ ] **Before printing (the clip, only if the sleeve is not used):** the two goRAILs are fixed (they do not turn), the faces the clips go on look straight at
       each other, and the clip (14.3 mm off the face, down to 14 mm below the rail's bottom face, flush with the

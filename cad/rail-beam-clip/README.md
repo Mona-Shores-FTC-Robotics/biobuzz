@@ -14,18 +14,19 @@ LED looking out through a window flush with the lane face. A ball that clears th
 | `rail_sleeve_*.step` | In the rail's frame (end at X 0, lane face at Y 0, bottom face at Z 0), for placing in Onshape | |
 | `rail_sleeve.py`, `render_sleeve.py`, `render_sleeve_steps.py` | Make them and `rail_sleeve.png`. Every size is a constant at the top | as below |
 
-- **The rail must not turn.** In the 31 Oct CAD the two 48 mm goRAILs sit on the star wheels' axis, as their hubs.
-  A sleeve on a turning rail turns with it.
-- **Fitting:** slide an M3 slide-in T-nut into the back face's slot from the rail's end, slide the sleeve on (its two
-  tongues ride in the top and bottom slots), and fix it with one **M3 x 6** button head through the back wall,
-  17 mm from the rail's end. Then slide the sensor into the pocket under the rail from the rail's end, LED end first
-  and LED face toward the lane, until it stops. Crush ribs above and below hold it; the wires leave at the rail's end.
-![Fitting it, step by step](rail_sleeve_steps.png)
-
+- **The rail does not turn** (mentor, 1 Dec 2026). (In the 31 Oct CAD the two 48 mm goRAILs are the star wheels'
+  hubs; the lane's rails are not those.)
+- **Fitting, a press fit:** line its two tongues up with the rail's top and bottom slots and press it onto the
+  rail's end until it is flush (hand pressure, or tap it on against a block). Crush ribs along the inside of the top,
+  bottom and back walls (`RAIL_CRUSH`, 0.3 mm) hold it; nothing else. Then slide the sensor into the pocket under the
+  rail from the rail's end, LED end first and LED face toward the lane, until it stops. Crush ribs above and below
+  hold it; the wires leave at the rail's end.
+- **Tuning the press fit:** too stiff to push on, `RAIL_CRUSH` 0.3 to 0.2; slides along the rail, 0.3 to 0.4. The
+  hole in the back wall is a backup only, for an **M3 x 6** button head into a slide-in M3 T-nut in the back slot.
 - **Where the beam crosses:** 6.7 mm under the rail's bottom face, 26.9 mm in from its end. `SENSOR_DROP` lowers it
   (the pocket moves down, still behind the lane face).
-- **Needs** the rail's back face reachable for the screw, 2 mm of room over its top and the 15 mm under it, for the
-  34 mm from its end. Check that before printing.
+- **Needs** 2.3 mm of room over the rail's top and behind its back face, and the 15 mm under it, for the 34 mm from
+  its end. Check that before printing.
 
 ## The clip (superseded)
 

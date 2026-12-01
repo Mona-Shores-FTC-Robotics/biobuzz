@@ -1,4 +1,4 @@
-"""Draws rail_sleeve_steps.png: fitting the sleeve to a goRAIL and the sensor into the sleeve, step by step.
+"""Draws rail_sleeve_steps.png: pressing the sleeve onto a goRAIL and sliding the sensor in, step by step.
 
     pip install cadquery trimesh manifold3d matplotlib
     python3 cad/rail-beam-clip/rail_sleeve.py && python3 cad/rail-beam-clip/render_sleeve_steps.py
@@ -75,21 +75,20 @@ def main():
     back = (25, 50)            # looking at the rail's back face and its end
     under = (-28, -150)        # from the lane, below: the pocket's mouth at the rail's end
 
-    panel(fig, 1, [rail, (tnut(-17 + 25), ORANGE), (arrow((14, 21, 12), (-9, 21, 12)), GREEN)], *back,
-          "1. Slide an M3 T-nut into the BACK face's slot\nfrom the rail's end, about 17 mm in")
-    panel(fig, 2, [rail, (tnut(-17), ORANGE), (sleeve(28), BLUE), (arrow((38, 12, 32), (14, 12, 32)), GREEN)], *back,
-          "2. Slide the sleeve onto the rail's end: its tongues\nride in the top and bottom slots, lane face left bare")
-    panel(fig, 3, [rail, (tnut(-17), ORANGE), (sleeve(), BLUE), (screw(rs.SCREW_X), DARK),
-                   (arrow((rs.SCREW_X, 46, 12), (rs.SCREW_X, 33, 12)), GREEN)], *back,
-          "3. Flush with the rail's end, M3 x 6 button head\nthrough the back wall into the T-nut. Snug, not crushed")
+    panel(fig, 1, [(sleeve(), BLUE)], 12, -55,
+          "The sleeve from the lane side: ribs on the top, bottom\nand back walls grip the rail; tongues key the slots")
+    panel(fig, 2, [rail, (sleeve(28), BLUE), (arrow((38, 12, 32), (14, 12, 32)), GREEN)], *back,
+          "1. Tongues lined up with the top and bottom slots,\npush the sleeve onto the rail's end. Lane face left bare")
+    panel(fig, 3, [rail, (sleeve(), BLUE), (arrow((30, 12, 34), (6, 12, 34)), GREEN)], *back,
+          "2. Press it on until flush with the rail's end: firm\nhand pressure, or tap it on with a block on the bench")
     panel(fig, 4, [rail, (sleeve(), BLUE)] + sensor(26) + [(arrow((40, L["face_y"] + 4.5, L["z0"] - 6),
                                                                 (8, L["face_y"] + 4.5, L["z0"] - 6)), GREEN)], *under,
-          "4. Sensor: LED end first, LED face toward the lane,\nwires trailing. Into the pocket under the rail, at its end")
+          "3. Sensor: LED end first, LED face toward the lane,\nwires trailing. Into the pocket under the rail, at its end")
     panel(fig, 5, [rail, (sleeve(), BLUE)] + sensor(9) + [(arrow((22, L["face_y"] + 4.5, L["z0"] - 6),
                                                                (2, L["face_y"] + 4.5, L["z0"] - 6)), GREEN)], *under,
-          "5. Push it straight in. The LED's dome runs in its groove;\nthe ribs top and bottom get stiff near the end: keep pushing")
+          "4. Push it straight in. The LED's dome runs in its groove;\nthe ribs top and bottom get stiff near the end: keep pushing")
     panel(fig, 6, [rail, (sleeve(), BLUE)] + sensor(0), 8, -100,
-          "6. Home: it stops against the far wall and the LED\nsits centred in the window. Zip-tie the wires to the rail")
+          "5. Home: it stops against the far wall and the LED\nsits centred in the window. Zip-tie the wires to the rail")
     fig.tight_layout()
     fig.savefig(os.path.join(HERE, "rail_sleeve_steps.png"), dpi=80)
 
