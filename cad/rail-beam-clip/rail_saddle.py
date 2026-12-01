@@ -11,11 +11,11 @@ housing of a star wheel's shaft: bolted to the cross channel above, the shaft ou
 an end, so the clip pushes on from the side away from the lane. Balls press against these rails, so nothing may reach
 past the rail's lane face: the old rail clip did, by 14.3 mm, and a NECTAR would tear it off.
 
-How it holds, bolted (FOOT, the default): a plate under the rail's end, between the arms, takes two M4 x 8 up into
-the two outboard tapped holes of the rail's end. A U open to the lane lets it past the shaft, which turns 1 mm clear
-of it; the arms are plain guides either side of the rail. Nothing springs, nothing can rattle loose, and the sensors
-sit at one fixed height (DROP sets it). The screws' heads are under the rail, above the star wheel: hex heads and a
-7 mm open spanner from the lane side, or a cut-down hex key.
+How it holds, bolted (FOOT, the default): a plate under the whole of the rail's end takes up to four M4 x 8 button
+heads into the end's four tapped holes; the shaft and its spacer pass through a hole in it, turning 1 mm clear. To
+fit it, take the star wheel and spacer off the shaft, slide the clip up over the shaft until the plate meets the
+rail's end (the arms either side of the rail), screw it up, and put the spacer and wheel back. Nothing springs,
+nothing can rattle loose, and the sensors sit at one fixed height (DROP sets it).
 
 How it holds, snapped (FOOT off): it snaps on sideways; it does not slide along the rail to go on. The two arms pass either side of
 the rail and spring outward as their tongues ride over the rail's back corners, then click into the T-slots of the
@@ -38,7 +38,7 @@ a receiver on each rail (emitter in front on one, behind on the other), so the t
 neither receiver looks at the other beam's emitter.
 
 Millimetres. Frame: the rail's axis is Z, up; Z 0 is the rail's end when the clip is pushed on flush (the housings, the back
-and the foot hang below it; the arms stop at it, so print it with supports under the two arms). The rail is X -12..12 (X is the robot's
+and the foot hang below it; the arms stop at it, so print it with supports under the plate). The rail is X -12..12 (X is the robot's
 front-to-back) and Y 0..24, its lane face at Y 0 and the lane at -Y. Prints as it sits on the robot, bottom down: the layers then run round the C, which is the strong way for the snap.
 """
 import os
@@ -65,14 +65,15 @@ FIT = 0.15
 RIB_CRUSH = 0.35
 RIB_BASE = 1.2
 # ---- the foot: bolted up into the rail's end (mentor, 1 Dec 2026) ----
-FOOT = True                  # True: a plate under the rail's end, two M4 screws up into the end's two outboard
-                             # tapped holes (the end has four, on a 16 mm square, round the bearing). No snap, no
+FOOT = True                  # True: a plate under the rail's end, M4 screws up into the end's four tapped holes
+                             # (a 16 mm square round the bearing; two are enough, four are there). No snap, no
                              # lock screw: the arms are plain guides. False: the snap-on clip with its lock screw
 FOOT_T = 3.0                 # the plate
 END_HOLES = 16.0             # the end's M4 holes: a 16 mm square about the rail's axis
 M4_CLEAR = 4.4
-SHAFT_NOTCH_R = 6.0          # the U round the turning shaft and its 10 mm spacer: 1 mm clear all round
-BEARING_R = 8.6              # a relief for the bearing, which stands 1 mm proud of the rail's end (8x14x5: r 7)
+SHAFT_HOLE_R = 6.0           # the hole round the turning shaft and its 10 mm spacer: 1 mm clear all round
+BEARING_R = 7.6              # a relief for the bearing, which stands 1 mm proud of the rail's end (8x14x5: r 7);
+                             # 1.5 mm of plate is left between it and each screw hole
 BEARING_PROUD = 1.4
 ARM_CLEAR = 0.15             # arm to rail, each side, when it is bolted on
 # ---- the snap ----
@@ -206,17 +207,18 @@ def rail_saddle(setback=None, rear_setback=None):
     y_out = max(setback + L["yp1"], rear_setback + L["yp1"], y_in + BACK_T + LOCK_BOSS)
     part = part.union(box(-L["xa"], L["xa"], y_in + BACK_T - 0.01, y_out, -DROP, HEIGHT - DROP))
     if FOOT:
-        # the foot: a plate under the rail's end between the arms, a U open to the lane round the shaft, a relief
-        # for the proud bearing, and two M4 clearance holes under the end's two outboard tapped holes
+        # the foot: a plate under the whole of the rail's end and the arms, a hole for the shaft and its spacer, a
+        # relief for the proud bearing, and four M4 clearance holes under the end's four tapped holes
         c = RAIL_W / 2
-        foot = box(-L["xa"], L["xa"], c - SHAFT_NOTCH_R, y_in + BACK_T, -FOOT_T, 0)
-        foot = foot.cut(cq.Workplane("XY").workplane(offset=-FOOT_T - 0.1).center(0, c).circle(SHAFT_NOTCH_R)
+        foot = box(-L["xp0"], L["xp0"], 0, y_in + BACK_T, -FOOT_T, 0)
+        foot = foot.cut(cq.Workplane("XY").workplane(offset=-FOOT_T - 0.1).center(0, c).circle(SHAFT_HOLE_R)
                         .extrude(FOOT_T + 0.2))
         foot = foot.cut(cq.Workplane("XY").workplane(offset=-BEARING_PROUD).center(0, c).circle(BEARING_R)
                         .extrude(BEARING_PROUD + 0.1))
         for x in (-END_HOLES / 2, END_HOLES / 2):
-            foot = foot.cut(cq.Workplane("XY").workplane(offset=-FOOT_T - 0.1).center(x, c + END_HOLES / 2)
-                            .circle(M4_CLEAR / 2).extrude(FOOT_T + 0.2))
+            for y in (c - END_HOLES / 2, c + END_HOLES / 2):
+                foot = foot.cut(cq.Workplane("XY").workplane(offset=-FOOT_T - 0.1).center(x, y)
+                                .circle(M4_CLEAR / 2).extrude(FOOT_T + 0.2))
         part = part.union(foot)
     else:
         # the lock: an M3 nut trapped in the back wall's inner face, an M3 x 10 button head from outside, its head down a

@@ -141,12 +141,13 @@ def main():
     c = rs.RAIL_W / 2
     screws = [(cq.Workplane("XY").workplane(offset=-rs.FOOT_T - 2.8).center(x, c + rs.END_HOLES / 2).polygon(6, 7 / 0.866)
                .extrude(2.8), DARK) for x in (-rs.END_HOLES / 2, rs.END_HOLES / 2)]
+    screws += [(q.translate((0, -rs.END_HOLES, 0)), col) for q, col in screws]
     shaft = [(cq.Workplane("XY").circle(4).extrude(-34).translate((0, 12, 0)), DARK),
              (cq.Workplane("XY").circle(5).extrude(-12).translate((0, 12, 0)), GREY)]
     under = [(mesh(p), c2) for p, c2 in [(gorail(), GREY), (left_clip, BLUE)] + shaft + screws
              + sensor(1, rs.SETBACK) + sensor(-1, rs.SETBACK)]
     show(fig.add_subplot(2, 2, 4), raster(under, -42, -75, size=620),
-         "2. From below, the star wheel left out: slide the clip on from the outboard side, the U\npast the shaft, then two M4 x 8 up into the rail end's two outboard holes")
+         "2. From below: star wheel and spacer off, slide the clip up over the shaft, up to\nfour M4 x 8 into the rail's end, then the spacer and wheel go back")
     fig.tight_layout()
     fig.savefig(os.path.join(HERE, "rail_saddle.png"), dpi=80)
     # how close a NECTAR wrapped round the rail's rear corner comes to the rear housing, by how far inside the
