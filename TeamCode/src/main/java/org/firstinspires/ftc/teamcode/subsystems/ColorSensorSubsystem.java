@@ -1,14 +1,13 @@
 package org.firstinspires.ftc.teamcode.subsystems;
 
 import com.bylazar.configurables.annotations.Configurable;
-import com.qualcomm.hardware.lynx.LynxI2cDeviceSynch;
 import com.qualcomm.robotcore.hardware.HardwareMap;
-import com.qualcomm.robotcore.hardware.I2cDeviceSynchDevice;
 import com.qualcomm.robotcore.hardware.NormalizedColorSensor;
 import com.qualcomm.robotcore.hardware.NormalizedRGBA;
 
 import org.firstinspires.ftc.teamcode.controls.Display;
 import org.firstinspires.ftc.teamcode.hardware.DeviceNames;
+import org.firstinspires.ftc.teamcode.hardware.I2cBusSpeed;
 import org.firstinspires.ftc.teamcode.util.Alliance;
 
 import java.util.Locale;
@@ -423,17 +422,9 @@ public class ColorSensorSubsystem implements Subsystem {
     /** What {@link #fastI2c} did at construction, for {@link #health()}; null with it off. */
     private final String busSpeed;
 
-    /**
-     * Sets a colour sensor's I2C bus to 400 kHz where the SDK allows it, and says what happened: "I2C 400 kHz", or why
-     * not (a sensor that is not an I2C device of the hub, or a client that cannot change its speed). Never throws: a
-     * sensor left at the SDK's speed still works.
-     */
+    /** Sets a colour sensor's bus to 400 kHz and says what happened ({@link I2cBusSpeed#fast}). */
     static String fastBus(Object sensor) {
-        if (!(sensor instanceof I2cDeviceSynchDevice)) return "I2C speed unchanged (not an I2C device)";
-        Object client = ((I2cDeviceSynchDevice<?>) sensor).getDeviceClient();
-        if (!(client instanceof LynxI2cDeviceSynch)) return "I2C speed unchanged (its bus cannot be set)";
-        ((LynxI2cDeviceSynch) client).setBusSpeed(LynxI2cDeviceSynch.BusSpeed.FAST_400K);
-        return "I2C 400 kHz";
+        return I2cBusSpeed.fast(sensor);
     }
 
     /** One read, so {@link #health()} can say what the sensor answered. Not in the loop. */
