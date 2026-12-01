@@ -7,8 +7,8 @@ from the outboard side and clicks into the front and rear T-slots; the same part
 sit outboard of the rail (the mentor's sketch), looking past the rail's front and rear faces: two beams across the
 lane, 39 mm apart, the LEDs 1.2 mm below the rail's end with the clip flush (`DROP`), as low as the star wheel allows.
 
-- **Sensors:** push each in from the open back until the hook clicks, then an **M2 x 12** through its mounting hole
-  into an **M2 nut** pressed into the front plate. On the bench, before the clip goes on.
+- **Sensors:** push each in from the open back until the hook clicks, then an **M2 x 16** from the back through its mounting hole,
+  cutting its own thread in a pilot hole in the print (no nut). On the bench, before the clip goes on.
 - **Clip, bolted (`FOOT`, the default; the mentor's idea, 1 Dec 2026):** a plate under the whole of the rail's end
   takes up to four **M4 x 8** button heads into the end's four tapped holes; the shaft passes through a hole in it.
   Star wheel and spacer off the shaft, slide the clip up over it, screws in, spacer and wheel back. Fixed height

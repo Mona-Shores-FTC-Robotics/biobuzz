@@ -30,8 +30,9 @@ The sensors: each pushes into its pocket from the outboard side (the pocket has 
 toward the lane, until its face meets the front plate and the outer wall's hook clicks over its back edge; the LED's
 dome sits in the window's tunnel, which also shades it. Two crush ribs on the arm's side take up the play (RIB_CRUSH,
 the 0.35 mm of beam_fit_test's 3-notch pocket, the mentor's pick). Fit them on the bench, before the clip goes on the
-rail; they also go in and out with the clip on, from the outboard side. Then the sensor's own screw: an M2 x 12 from
-the open back through the body's mounting hole into an M2 nut pressed into the front plate from the lane side. The
+rail; they also go in and out with the clip on, from the outboard side. Then the sensor's own screw: an M2 x 16 from
+the open back through the body's plain mounting hole, cutting its own thread in a 1.7 mm pilot hole in the front
+plate and the ramp behind it (7 mm of thread, no nut). The
 hook holds it while the screw goes in; the screw is what keeps it. To take one out, undo the screw and bend the
 outer wall away with a fingernail. The wires leave upward, toward the cross channel. An emitter and
 a receiver on each rail (emitter in front on one, behind on the other), so the two beams run opposite ways and
@@ -57,9 +58,8 @@ BODY_W = 10.0
 BODY_T = 9.0
 LED_FROM_END = 5.0
 LED_TO_SCREW = 10.0          # LED centre to the body's 2.4 mm mounting hole
-S_CLEAR = 2.4
-S_NUT_AF = 4.0               # an M2 nut, pressed into the front plate from the lane side
-S_NUT_T = 1.6
+S_PILOT = 1.7                # the pilot hole an M2 screw cuts its own thread in
+S_THREAD = 7.0               # how deep: an M2 x 16 through the 9 mm body leaves 7 mm in the print
 LED_PROUD = 2.3              # the LED's dome past the body's face
 FIT = 0.15
 RIB_CRUSH = 0.35
@@ -171,11 +171,12 @@ def side(L, setback):
         ramp = ramp.cut(box(lx - WINDOW / 2 - 0.2, lx + WINDOW / 2 + 0.2, setback - (L["x_out"] - xr) - 0.1, setback + 0.1,
                             lz - WINDOW / 2 - 0.2, lz + WINDOW / 2 + 0.2))
         part = part.union(ramp)
-    # the sensor's own screw: M2 x 12 from the open back through the body's hole into a nut in the front plate
+    # the sensor's own screw: an M2 x 16 from the open back through the body's (plain) mounting hole, cutting its
+    # own thread in a blind pilot hole in the front plate and on into the ramp. No nut: the ramp covers the front
     sz = lz + LED_TO_SCREW
-    part = part.cut(cq.Workplane("XZ", origin=(0, fy, 0)).center(lx, sz).circle(S_CLEAR / 2).extrude(L["fy"] + 0.2))
-    part = part.cut(cq.Workplane("XZ", origin=(0, setback + S_NUT_T, 0)).center(lx, sz).polygon(6, S_NUT_AF / 0.866)
-                    .extrude(S_NUT_T + 0.1))
+    ramp_here = max(0.0, (L["x_out"] - lx)) if setback - (L["x_out"] - xr) > y0 else 0.0
+    depth = min(S_THREAD, L["fy"] + ramp_here - 1.2)
+    part = part.cut(cq.Workplane("XZ", origin=(0, fy + 0.1, 0)).center(lx, sz).circle(S_PILOT / 2).extrude(depth + 0.1))
     # the outer wall is a spring: free of the floor behind SLIT_FROM, its hook over the body's back edge
     part = part.cut(box(xp1 - 0.01, L["x_out"] + 0.1, setback + SLIT_FROM, yp1 + HOOK_L + 0.1, -0.1, FLOOR + SLIT))
     part = part.cut(box(xp1 - SLIT, xp1 + 0.01, setback + SLIT_FROM, yp1 + 0.1, -0.1, FLOOR + SLIT))
