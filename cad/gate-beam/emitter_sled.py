@@ -34,9 +34,9 @@ them; the other side's are ramped both ways. To take it out: push the open side'
 (two small screwdrivers) and pull the sled down.
 
 Backup, if a printed sled ever comes loose: an M3 x 10 button head through the open side's wall hole halfway between
-the two pairs of pins (16 mm along), into an M3 nut dropped into the slot in the sled's top before it goes in. Its
-head is outside the channel's wall on the open side, nowhere near the ball, reached straight on; unused, the slot is
-just an empty pocket.
+the two pairs of pins (16 mm along), self-tapping into a blind 2.5 mm pilot in the sled's side (mentor, 1 Dec 2026: no
+nut slot). Its head is outside the channel's wall on the open side, nowhere near the ball, reached straight on;
+unused, the pilot is just a small hole.
 
 The sled reaches from the beam's 14 mm hole away from the gate and the purple wheel stack, and the wires leave at
 that end, inside the channel (mentor, 23 Nov 2026). WIRES_TOWARD_GATE True turns it the other way.
@@ -91,10 +91,10 @@ PIN_YS = (0.0, 32.0)         # the two pairs of pins: level with the beam's 14 m
 ARM_LEN = 12.0               # each pin sits this far from its arm's root (1.5 % strain in PETG as it bends 1 mm)
 ARM_TIP = 4.0                # and its arm runs this far past the pin to its free end
 BACKUP_Y = 16.0              # the backup screw: the open side's wall hole halfway between the pairs of pins
-M3_CLEAR = 3.4
-NUT_AF = 5.5
-NUT_T = 2.6
-NUT_X = 6.9                  # the nut slot's inner face from the beam axis: an M3 x 10 from outside the wall reaches
+BACKUP_PILOT_D = 2.5         # the backup screw self-taps into the sled (mentor, 1 Dec 2026: no nut slot): a 2.5 mm
+                             # pilot, blind, from the open side's face; open it with a 2.4 mm drill if it prints tight
+BACKUP_SCREW_L = 10.0        # an M3 x 10 button head from outside the channel's wall
+BACKUP_PILOT_DEPTH = 8.5     # into the sled: the screw bites 7.3 mm (10 less the 2.5 wall and 0.2 gap), 1.2 for chips
 OPEN_SIDE_MIRRORED = True    # the snap sled's square pins and backup screw go on +X, the side facing the wheels
 WIRES_TOWARD_GATE = False    # False: the sled and its wires run from the beam's hole away from the gate (+Y)
 SCREW_X = 9.4               # option B's screws: the floor's 4 mm holes 9.4 mm off the centre line, away from the wheels...
@@ -191,13 +191,12 @@ def floor_sled():
                 p = p.mirror("YZ")
             part = part.union(p.translate((0, pin_y, 0)))
     assert arms[0][2] < arms[1][1], "the two pairs of arms overlap"
-    # the backup screw on the open side (-X as drawn), between the arms' roots: a hole along X and a nut slot open at the top
+    # the backup screw on the open side (-X as drawn), between the arms' roots: a blind pilot along X it self-taps into
     part = part.cut(cq.Workplane("YZ").workplane(offset=-W / 2 - 0.1).center(BACKUP_Y, SIDE_HOLE_Z)
-                    .circle(M3_CLEAR / 2).extrude(W / 2 - NUT_X + 1.0))
-    part = part.cut(box(-NUT_X - NUT_T, -NUT_X, BACKUP_Y - NUT_AF / 2 - 0.15, BACKUP_Y + NUT_AF / 2 + 0.15,
-                        SIDE_HOLE_Z - NUT_AF / 0.866 / 2 - 0.2, 0.1))
-    assert arms[0][2] < BACKUP_Y - NUT_AF / 2 and BACKUP_Y + NUT_AF / 2 < arms[1][1], "the backup nut slot hits an arm"
-    assert NUT_X - 1.0 > WIRE_W / 2, "the backup screw runs into the wire slot"
+                    .circle(BACKUP_PILOT_D / 2).extrude(BACKUP_PILOT_DEPTH + 0.1))
+    assert arms[0][2] < BACKUP_Y - 2.5 and BACKUP_Y + 2.5 < arms[1][1], "the backup screw's pilot is too near an arm"
+    assert BACKUP_SCREW_L - WALL_T - SIDE_FIT + 0.5 <= BACKUP_PILOT_DEPTH, "the backup screw bottoms in its pilot"
+    assert W / 2 - BACKUP_PILOT_DEPTH - WIRE_W / 2 >= 1.5, "the backup screw's pilot comes near the wire slot"
     if WIRES_TOWARD_GATE:
         part = part.mirror("XZ")                  # Y to -Y: the X sides, and so the open side's pins, stay put
     if OPEN_SIDE_MIRRORED:
