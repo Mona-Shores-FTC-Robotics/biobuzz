@@ -162,20 +162,27 @@ def side(L, setback):
     lx, lz = L["led"]
     part = part.cut(cq.Workplane("XZ", origin=(0, fy, 0)).center(lx, lz).circle(WINDOW / 2)
                     .extrude(L["fy"] + 0.2))                                     # the window: a tunnel round the dome
-    # a ramp from the housing's outer corner down toward the arm, so a ball that comes round the rail is turned
-    # aside and never meets the housing's square front; a slit keeps it off the arm, a tunnel lets the beam through
-    xr = xp0 + RAMP_GAP
-    if setback - (L["x_out"] - xr) > y0:
-        ramp = (cq.Workplane("XY").polyline([(xr, setback + 0.01), (L["x_out"], setback + 0.01),
-                                             (xr, setback - (L["x_out"] - xr))]).close().extrude(HEIGHT))
-        ramp = ramp.cut(box(lx - WINDOW / 2 - 0.2, lx + WINDOW / 2 + 0.2, setback - (L["x_out"] - xr) - 0.1, setback + 0.1,
+    # a ramp in front of the housing, so a ball that comes round the rail is turned aside and never meets the
+    # housing's square front; a tunnel lets the beam through. Bolted on (FOOT), it is one straight slant from the
+    # housing's outer corner to the arm's tip at the rail's lane face, solid with the arm: no pocket to catch a
+    # ball (mentor, 1 Dec 2026). Snapped on, it is shorter and a slit keeps it off the arm, which must spring
+    if FOOT:
+        xr, y_tip = xp0 - 0.01, y0
+    else:
+        xr = xp0 + RAMP_GAP
+        y_tip = setback - (L["x_out"] - xr)
+    ramp_at = lambda x: 0.0                                                      # noqa: E731  its depth ahead of x
+    if y_tip >= y0 and setback - y_tip > 2.0:
+        ramp = (cq.Workplane("XY").polyline([(xr, setback + 0.01), (L["x_out"], setback + 0.01), (xr, y_tip)])
+                .close().extrude(HEIGHT))
+        ramp = ramp.cut(box(lx - WINDOW / 2 - 0.2, lx + WINDOW / 2 + 0.2, y_tip - 0.1, setback + 0.1,
                             lz - WINDOW / 2 - 0.2, lz + WINDOW / 2 + 0.2))
         part = part.union(ramp)
+        ramp_at = lambda x: (setback - y_tip) * (L["x_out"] - x) / (L["x_out"] - xr)   # noqa: E731
     # the sensor's own screw: an M2 x 16 from the open back through the body's (plain) mounting hole, cutting its
     # own thread in a blind pilot hole in the front plate and on into the ramp. No nut: the ramp covers the front
     sz = lz + LED_TO_SCREW
-    ramp_here = max(0.0, (L["x_out"] - lx)) if setback - (L["x_out"] - xr) > y0 else 0.0
-    depth = min(S_THREAD, L["fy"] + ramp_here - 1.2)
+    depth = min(S_THREAD, L["fy"] + ramp_at(lx) - 1.2)
     part = part.cut(cq.Workplane("XZ", origin=(0, fy + 0.1, 0)).center(lx, sz).circle(S_PILOT / 2).extrude(depth + 0.1))
     # the outer wall is a spring: free of the floor behind SLIT_FROM, its hook over the body's back edge
     part = part.cut(box(xp1 - 0.01, L["x_out"] + 0.1, setback + SLIT_FROM, yp1 + HOOK_L + 0.1, -0.1, FLOOR + SLIT))
