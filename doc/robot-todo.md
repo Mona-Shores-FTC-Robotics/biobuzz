@@ -414,6 +414,11 @@ tripod over the GARDEN corner, filming from above. `doc/corner-wheels.md` has th
       INIT shows the alliance colour on both sets, the one on the Expansion Hub's servo port 3 too. With the roller
       servo gone, `flowerRoller` can leave the XML and 19429's device list, which also brings the servo count down
       by one.
+- [ ] **New defaults, 1 Dec 2026, both robots** (a Sloth Load and an app restart): FLOWER pick `routine` FAST, the
+      stick lifting at 10 in (`retractAfterBackIn` and `autoRetractAfterBackIn`, button and Auto) with FAST's hand-over
+      at 10 in, and `DriveSubsystem.drivePriorityOnPaths` on. **Watch:** R-Solo × 3 per robot, the picks' pieces
+      (`read_logs.py picks`) and the turning hops' times (`steps`); the stick clear of the HIVE frame and the wall
+      on the drive away. **Stop:** any of the three back in Panels (MASTER / 6 / off) and push the logs.
 - [ ] **Open: R503's servo count on 19429.** With both corner wheels it has 9 servos (the indicator light not
       counted), one over R503's 8. The mentor has set it aside for now (26 Nov 2026); the options are in
       `doc/corner-wheels.md` §4. Settle it before inspection at the next event.

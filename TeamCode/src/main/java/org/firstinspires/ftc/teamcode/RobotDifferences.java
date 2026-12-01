@@ -2,7 +2,6 @@ package org.firstinspires.ftc.teamcode;
 
 import org.firstinspires.ftc.teamcode.hardware.ActiveConfig;
 import org.firstinspires.ftc.teamcode.hardware.RobotIdentity;
-import org.firstinspires.ftc.teamcode.opmodes.FlowerPicker;
 import org.firstinspires.ftc.teamcode.opmodes.GardenGather;
 import org.firstinspires.ftc.teamcode.opmodes.TeleOpConfig;
 import org.firstinspires.ftc.teamcode.opmodes.auto.LaunchCards;
@@ -161,15 +160,6 @@ public final class RobotDifferences {
                         + " 28 Nov 2026)",
                 () -> TurretSubsystem.homeSweep = true);
 
-        differs(RobotIdentity.TEAM_19429,
-                "FLOWER pick: two pushes (MULTI_PUSH), and in an Auto the stick held down until 12 in"
-                        + " past the push, not 6, so pieces shaken loose late still reach the intake; on"
-                        + " the 30 Nov practice its picks took 4 and 3 that way, against mostly 3 on one"
-                        + " push (mentor, 30 Nov 2026)",
-                () -> {
-                    FlowerPicker.routine = FlowerPicker.Routine.MULTI_PUSH;
-                    FlowerPicker.stick.autoRetractAfterBackIn = 12.0;
-                });
 
         differs(RobotIdentity.TEAM_19429,
                 "Feed gate blocks at 0.75, not the shared 0.82 (mentor, 1 Dec 2026)",

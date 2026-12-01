@@ -137,9 +137,10 @@ public class DriveSubsystem implements Subsystem, AutoDrive {
      * {@code headingDriveRatio} to 0 and {@code headingDeviationTolerance} to
      * {@link #drivePriorityHeadingToleranceDeg}, so heading feedback comes after the drive until the
      * robot falls that far behind its heading, when Pedro's heading-first order takes over again.
-     * Read before and after with {@code /Drive/Path/*} and {@code /Drive/WheelPower/*}.
+     * Read before and after with {@code /Drive/Path/*} and {@code /Drive/WheelPower/*}. On for both robots
+     * since 1 Dec 2026 (the mentor).
      */
-    public static boolean drivePriorityOnPaths = false;
+    public static boolean drivePriorityOnPaths = true;
 
     /**
      * How far behind Pedro's heading, degrees, before {@link #drivePriorityOnPaths} gives the heading
