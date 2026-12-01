@@ -34,6 +34,5 @@ from below if a hand reaches. `HOLD = "tape"` in the script makes the plain-boss
 - The plate is 2.5 mm thick (goBILDA 1123 grid plate, measured in Onshape), its hole 14 mm: the fingers are 13.6 mm
   across, 1 mm walls bending from 1 mm under the base's top (6 mm of finger), and their hooks reach 0.5 mm past the
   hole's edge and 1.6 mm below the plate.
-- The receiver is built to the datasheet's 9 mm body, as #768; an 8.1 mm body has 0.9 mm under the hooks: a strip of
-  1 mm foam tape on its back takes it up.
+- The side walls stand 8.1 mm, the model's body thickness: the crush ribs grip a body of 8.1 or 9 mm alike.
 - It stands 11.6 mm above the plate: anything over that hole (the Control Hub?) needs that much room.
