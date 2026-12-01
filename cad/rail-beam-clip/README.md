@@ -13,7 +13,7 @@ makes two beams across the intake mouth, 39 mm apart. First print not yet made (
 | `rail_saddle_snap.stl` / `.3mf` / `.step` | The same clip with no plate under the rail: it snaps on and a lock screw holds it (below). 13.5 cm3 | 2 per robot, instead |
 | `rail_saddle.step` | The same part as a solid, in the rail's frame: import this into Onshape, not the STL | |
 | `rail_saddle.py` | Makes them. Every size is a constant at the top | `pip install cadquery` |
-| `render_saddle.py` | Draws `rail_saddle.png` | `+ trimesh manifold3d matplotlib` |
+| `render_saddle.py`, `render_lock.py` | Draw `rail_saddle.png` and `rail_saddle_snap_lock.png` | `+ trimesh manifold3d matplotlib` |
 
 **Print:** PETG, 0.2 mm layers, 4 walls, 40 % gyroid (as `cad/beam-mount`). **Supports on, build plate only:** the
 plate under the rail and the two arms start 5 mm above the bed. Nothing else needs them.
@@ -95,6 +95,8 @@ T-slot of the rail's front and rear face. Slide it to height. Then the lock: an 
 back wall's inner face before it goes on, and an **M3 x 10** button head down the hole in the back, through the nut,
 onto the floor of the rail's back slot. Tightened, it pushes the rail against the two tongues, and the clip can
 neither slide nor come off.
+
+![Where the lock screw's nut sits](rail_saddle_snap_lock.png)
 
 Against the bolted one: it goes on in a minute and its height is set by hand, but it hangs on two 2 mm plastic arms
 and one screw's friction, and its ramps are shorter (a slit keeps each off its arm, which must spring), so there is a
