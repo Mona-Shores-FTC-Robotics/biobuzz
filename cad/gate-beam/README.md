@@ -62,7 +62,7 @@ A ring 13.6 mm across stands up into the floor's 14 mm hole, its top 0.3 mm unde
 ball rolls: nothing rises above the floor. It is cut away over the sensor's pocket, so the emitter still presses
 straight in from the top (LED face up, between crush ribs at 0.35); what stays, two arcs either side and a sliver at
 the LED end, centres the sled on the hole, beside the pins. Everything else is #768's sled: its pins, and it hangs below the channel's edges
-(4.1 mm here, the emitter 1 mm lower than #768's so a taller dome stays under the floor). Its backup screw (an M3 x 10 through the open side's wall hole) now self-taps into a
+(3.2 mm here). Its backup screw (an M3 x 10 through the open side's wall hole) now self-taps into a
 2.5 mm pilot in the sled's side: no nut slot.
 
 ## Fitting the emitter sled (from below)
@@ -78,5 +78,13 @@ the LED end, centres the sled on the hole, beside the pins. Everything else is #
    LED end), a 2.5 mm **pilot hole** goes into the sled behind a side-wall hole: an M3 x 10 button head through that
    wall hole self-taps into it.
 
-It hangs 4.1 mm below the channel's bottom edges: the emitter sits low enough that a dome up to 5.8 mm proud of
-the housing (Adafruit's photo: about 4 to 5; the model 4.8) stays under the lane floor. Check that room under the channel.
+It hangs 3.2 mm below the channel's bottom edges. Check that room under the channel.
+
+## Checked against the sensor's model
+
+`ref/ir_break_beam_5mm_v3.step` (the mentor's, 1 Dec 2026): body 20 x 10 x 8.1 mm with 1 mm rounded corners, a side
+groove 0.5 mm deep at the screw hole, the LED's ring 8 mm across and 0.5 mm tall, its dome 5 mm across standing 4.8 mm
+proud of the face, the 3 mm screw hole 10 mm from the LED. Placed in both parts, the model touches nothing but the
+crush ribs (0.35 mm, as meant): in the receiver its back is flush with the walls' tops and its ring sits in the
+recess clear of the bottom; in the sled its dome is 1.3 mm under the lane floor (a 9 mm body, the datasheet's, would
+stand it 0.9 mm higher, still 0.4 under).

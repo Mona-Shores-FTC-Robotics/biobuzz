@@ -67,7 +67,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 # ---- the sensor (Adafruit 2168; not yet measured with calipers, see README) ----
 BODY_L = 20.0
 BODY_W = 10.0
-BODY_T = 9.0                 # the QT50CM datasheet (mentor, 27 Nov 2026); the model measures 8.1, see the README
+BODY_T = 8.1                 # the mentor's model of 1 Dec 2026 (IR_Break_Beam_Sensor_-_5mm_LEDs_v3.step: 20 x 10 x 8.1,
+                             # ring 8 x 0.5, dome 4.8 proud, all as #768's reference). A 9 mm body (the datasheet) still
+                             # fits: it stands 0.9 higher, its dome 0.4 mm under the floor
 DOME_H = 4.8                 # the LED's dome top above the body's face (the model): it must stay under the lane floor
 DOME_CLEAR = 1.3             # ...this far under the floor's top face, where the waiting ball rests: 1 mm more than
                              # #768's 0.3 (mentor, 1 Dec 2026: no calipers, so one shot), for a dome up to 5.8 mm
