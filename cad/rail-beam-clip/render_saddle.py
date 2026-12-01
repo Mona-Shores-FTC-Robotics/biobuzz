@@ -53,8 +53,10 @@ def below():
     return [(shaft, DARK), (spacer, GREY), (wheel, (0.92, 0.92, 0.9))]
 
 
-def sensor(side, setback, dz=0.0):
-    """One sensor in its pocket (side +1 front, -1 rear), lifted dz."""
+def sensor(side, setback, dy=0.0):
+    """One sensor in its pocket (side +1 front, -1 rear), pulled dy out toward the outboard side."""
+    setback = setback + dy
+    dz = 0.0
     L = rs.layout()
     x0 = L["xp0"] + rs.FIT
     body = cq.Workplane("XY").box(rs.BODY_W, rs.BODY_T, rs.BODY_L, centered=False).translate(
@@ -134,15 +136,15 @@ def main():
           + sensor(1, rs.SETBACK) + sensor(-1, rs.SETBACK_LEFT)]
     show(fig.add_subplot(2, 2, 2), raster(on, 14, -70, size=620),
          "On the left rail, seen from the lane: flush with the rail's end,\nthe rear sensor (left) set back, the star wheel below")
+    bench = [(mesh(p), c) for p, c in [(left_clip, BLUE)] + sensor(1, rs.SETBACK, 16) + sensor(-1, rs.SETBACK_LEFT)
+             + [(arrow((L["led"][0], 44, 11), (L["led"][0], 30, 11)), GREEN)]]
+    show(fig.add_subplot(2, 2, 3), raster(bench, 40, 55, size=620),
+         "1. On the bench: push each sensor in from the open back, LED end down,\nLED toward the lane, until the hook clicks over it")
     push = [(mesh(p), c) for p, c in [(gorail(), GREY), (left_clip.translate((0, 26, 0)), BLUE),
-                                     (arrow((0, 70, 11), (0, 56, 11)), GREEN)] + below()]
-    show(fig.add_subplot(2, 2, 3), raster(push, 38, 40, size=620),
-         "1. Push it on from the outboard side: the tongues click into\nthe front and rear slots. Slide it up or down to set the height")
-    drop = [(mesh(p), c) for p, c in [(gorail(), GREY), (left_clip, BLUE)] + below()
-            + sensor(1, rs.SETBACK, 24) + sensor(-1, rs.SETBACK_LEFT)
-            + [(arrow((L["led"][0], -8, 60), (L["led"][0], -8, 40)), GREEN)]]
-    show(fig.add_subplot(2, 2, 4), raster(drop, 30, -55, size=620),
-         "2. Each sensor drops in from the top, LED end down,\nLED toward the lane. Wires go up to the cross channel")
+                                     (arrow((0, 72, 11), (0, 58, 11)), GREEN)] + below()
+            + [(q.translate((0, 26, 0)), c) for q, c in sensor(1, rs.SETBACK) + sensor(-1, rs.SETBACK_LEFT)]]
+    show(fig.add_subplot(2, 2, 4), raster(push, 38, 40, size=620),
+         "2. Push the clip onto the rail from the outboard side: the tongues click\ninto the front and rear slots. Slide it up or down to set the height")
     fig.tight_layout()
     fig.savefig(os.path.join(HERE, "rail_saddle.png"), dpi=80)
     # how much a hugging NECTAR clears the rear housing's nearest corner, flush and set back

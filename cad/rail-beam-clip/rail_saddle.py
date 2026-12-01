@@ -17,9 +17,12 @@ over the rail's corners (about 0.7 % strain, 20 N a side). The arms sit ARM_SQUE
 the clip grips and stays where it is slid to: the beam's height is set by hand, on the robot. The hole in the back
 wall is a backup (an M3 x 6 into a T-nut in the back slot, or a zip tie round rail and clip).
 
-The sensors: each drops into its pocket from the top, LED end down, LED face toward the lane. The LED's dome runs
-down a groove to a window in the front plate; two crush ribs grip the body's sides (RIB_CRUSH, the 0.35 mm of
-beam_fit_test's 3-notch pocket, the mentor's pick). The wires leave upward, toward the cross channel. An emitter and
+The sensors: each pushes into its pocket from the outboard side (the pocket has no back), LED end down, LED face
+toward the lane, until its face meets the front plate and the outer wall's hook clicks over its back edge; the LED's
+dome sits in the window's tunnel, which also shades it. Two crush ribs on the arm's side take up the play (RIB_CRUSH,
+the 0.35 mm of beam_fit_test's 3-notch pocket, the mentor's pick). Fit them on the bench, before the clip goes on the
+rail; they also go in and out with the clip on, from the outboard side. To take one out, bend the outer wall away
+with a fingernail. The wires leave upward, toward the cross channel. An emitter and
 a receiver on each rail (emitter in front on one, behind on the other), so the two beams run opposite ways and
 neither receiver looks at the other beam's emitter.
 
@@ -66,13 +69,17 @@ SETBACK_LEFT = 10.0          # the second export, rail_saddle_left: its REAR hou
 ARM_FROM = 5.0               # the arms start no further back than this, so the rail's face guides them on
 LED_SETBACK = 0.3            # the LED's dome tip this far behind the lane face's plane
 FLOOR = 1.6                  # under each sensor
-FRONT = 1.6                  # the front plate between the sensor and the lane
-OUT_WALL = 1.6               # outside each sensor, and behind it
+OUT_WALL = 1.6               # outside each sensor: the spring wall with the hook
+HOOK_OVER = 0.8              # the hook reaches this far over the body's back edge. Pops out: 1.0
+HOOK_GAP = 0.15              # the hook's flat face this far behind the body's back
+HOOK_LAND = 0.4
+HOOK_L = 1.8                 # hook and lead-in ramp, past the body's back
+SLIT = 0.6                   # the slit that frees the spring wall from the floor...
+SLIT_FROM = 4.0              # ...from this far behind the housing's front
 WINDOW = 6.0
 M3_CLEAR = 3.4
 
 HEIGHT = FLOOR + BODY_L + 0.4
-assert LED_PROUD + LED_SETBACK > FRONT
 assert TONGUE_D < SLOT_LIP and SLOT_W < TONGUE_Y[0] + 0.3 and TONGUE_Y[1] < RAIL_W - SLOT_W + 0.01
 
 
@@ -93,13 +100,16 @@ def layout():
 
 
 def side(L, setback):
-    """The front (+X) arm, tongue and sensor housing, the housing set back from the lane face by setback."""
+    """The front (+X) arm, tongue and sensor housing, the housing set back from the lane face by setback. The
+    pocket is open on the outboard side (+Y): the sensor pushes in toward the lane until its LED face meets the
+    front plate, and the outer wall's hook clicks over its back."""
     xa, xp0, xp1, back = L["xa"], L["xp0"], L["xp1"], L["back"]
     fy, yp1 = L["fy"] + setback, L["yp1"] + setback
-    assert 0 <= setback and yp1 + OUT_WALL <= back + BACK_T + 1e-6, "the housing must stay within the rail's depth"
+    assert 0 <= setback and yp1 + HOOK_L <= back + BACK_T + 1e-6, "the housing must stay within the rail's depth"
     y0 = min(setback, ARM_FROM)
     part = box(xa, xp0, y0, back + BACK_T, 0, HEIGHT)                            # the arm, to the back wall
-    part = part.union(box(xa, L["x_out"], setback, yp1 + OUT_WALL, 0, HEIGHT))   # the housing
+    part = part.union(box(xa, L["x_out"], setback, yp1, 0, HEIGHT))              # the housing: floor, front plate
+    part = part.union(box(xp1, L["x_out"], setback, yp1 + HOOK_L, 0, HEIGHT))    # ...and the outer wall, past the body
     t0, t1 = TONGUE_Y
     tongue = (cq.Workplane("XY").polyline([(xa + 0.1, t0), (xa - TONGUE_D, t0 + TONGUE_RAMP),
                                            (xa - TONGUE_D, t1 - TONGUE_BACK), (xa + 0.1, t1)]).close().extrude(HEIGHT))
@@ -107,17 +117,22 @@ def side(L, setback):
     # a lead-in on the arm's inner corner at the lane side, so the squeeze starts gently
     part = part.cut(cq.Workplane("XY").polyline([(xa - 0.1, y0 - 0.1), (xa + 1.0, y0 - 0.1), (xa - 0.1, y0 + 2.5)])
                     .close().extrude(HEIGHT))
-    part = part.cut(box(xp0, xp1, fy - FIT, yp1, FLOOR, HEIGHT + 0.1))                 # the pocket, open at the top
+    part = part.cut(box(xp0, xp1, fy - FIT, yp1 + 0.1, FLOOR, HEIGHT + 0.1))     # the pocket: open behind and on top
     lx, lz = L["led"]
-    part = part.cut(box(lx - 3.0, lx + 3.0, setback + FRONT, fy, lz - 3.0, HEIGHT + 0.1))   # the dome's groove
-    part = part.cut(cq.Workplane("XZ", origin=(0, setback + FRONT + 0.1, 0)).center(lx, lz).circle(WINDOW / 2)
-                    .extrude(FRONT + 0.2))                                            # the window
-    ry = fy + BODY_T / 2
-    for x_face, s in ((xp0, 1), (xp1, -1)):                                           # crush ribs on the body's sides
-        tip = x_face + s * (FIT + RIB_CRUSH)
-        rib = (cq.Workplane("XY").workplane(offset=FLOOR)
-               .polyline([(x_face - s * 0.1, ry - RIB_BASE / 2), (tip, ry), (x_face - s * 0.1, ry + RIB_BASE / 2)])
-               .close().extrude(HEIGHT - FLOOR - 1.5))
+    part = part.cut(cq.Workplane("XZ", origin=(0, fy, 0)).center(lx, lz).circle(WINDOW / 2)
+                    .extrude(L["fy"] + 0.2))                                     # the window: a tunnel round the dome
+    # the outer wall is a spring: free of the floor behind SLIT_FROM, its hook over the body's back edge
+    part = part.cut(box(xp1 - 0.01, L["x_out"] + 0.1, setback + SLIT_FROM, yp1 + HOOK_L + 0.1, -0.1, FLOOR + SLIT))
+    part = part.cut(box(xp1 - SLIT, xp1 + 0.01, setback + SLIT_FROM, yp1 + 0.1, -0.1, FLOOR + SLIT))
+    hook = (cq.Workplane("XY").workplane(offset=FLOOR + SLIT)
+            .polyline([(xp1 + 0.1, yp1 + HOOK_GAP), (xp1 - HOOK_OVER, yp1 + HOOK_GAP),
+                       (xp1 - HOOK_OVER, yp1 + HOOK_GAP + HOOK_LAND), (xp1 + 0.1, yp1 + HOOK_L)])
+            .close().extrude(HEIGHT - FLOOR - SLIT))
+    part = part.union(hook)
+    for z in (FLOOR + 5.0, FLOOR + 15.0):                                        # crush ribs on the arm's side
+        rib = (cq.Workplane("XZ", origin=(0, yp1, 0))
+               .polyline([(xp0 - 0.1, z - RIB_BASE / 2), (xp0 + FIT + RIB_CRUSH, z), (xp0 - 0.1, z + RIB_BASE / 2)])
+               .close().extrude(BODY_T - 1.5))
         part = part.union(rib)
     return part
 
