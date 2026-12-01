@@ -115,7 +115,7 @@ WIRE_W = 6.0                 # wire slot out of the wire end
 END_MARGIN = 2.0             # sled beyond the LED end of the body
 HOLE_D = 14.0                # the floor's hole over the LED
 BOSS_D = 13.6                # the locating boss: 0.2 mm a side in the hole
-BOSS_ID = 9.0                # its inside: the LED's dome (5 mm) and its light pass through
+BOSS_ID = 9.4                # its inside: clear of the LED's 8 mm ring (Adafruit's drawing) with room to spare
 BOSS_CLEAR = 0.3             # its top this far under the lane floor's top face
 
 FACE_DEPTH = DOME_H + DOME_CLEAR - FLOOR_T    # the body's LED face this far below the floor's underside (the sled's top)

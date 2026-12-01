@@ -42,8 +42,8 @@ BOSS_H = 2.0                 # under the plate's 2.5 mm (goBILDA 1123 grid plate
 HOLD = "snap"                # "snap": four springy fingers through the 14 mm hole, hooks under the plate (mentor,
                              # 1 Dec 2026: no tape); "tape": a plain 2 mm boss, held by VHB
 FINGER_T = 1.0               # each finger's wall: thin, so it bends in as it passes the hole
-FINGER_GAP = 1.2             # the gap inside the fingers, so they bend from 2 mm up inside the base: 6 mm of
-                             # finger, about 2 % strain in PETG
+FINGER_GAP = 0.8             # the gap inside the fingers, so they bend from inside the base: 6.5 mm of finger,
+                             # about 2 % strain in PETG; it leaves 0.5 mm of wall round the ring's recess
 OUTER_GAP = 0.8              # the groove outside them in the base's underside: room to bend 0.5 mm, and clear of
                              # the M2 nut's pocket
 HOOK_R = 7.5                 # the hooks reach 0.5 mm past the 14 mm hole's edge
@@ -53,10 +53,13 @@ SLOTS = 4
 SLOT_W = 1.5
 PLATE_T = 2.5                # goBILDA 1123 grid plate, measured in Onshape (1 Dec 2026)
 # ---- the print ----
-BASE_T = 3.0                 # under the sensor; with "snap" the fingers' root sits 1 mm under its top
+BASE_T = 3.5                 # under the sensor; with "snap" the fingers' root sits 1 mm under its top, below the
+                             # ring's recess
 WINDOW_D = 6.5               # the LED's dome looks through this
-RING_POCKET_D = RING_D + 0.6
-RING_POCKET_T = RING_H + 0.1
+RING_POCKET_D = 9.0          # the LED's ring: 8 mm across on Adafruit's drawing (product-files/2167/2167diagram.jpg),
+RING_POCKET_T = 1.8          # its height on no drawing (the model says 0.5; the photos look nearer 1): a recess this
+                             # deep takes any of them, so the body's flat face, never the ring, rests on the cradle
+                             # (Tim, 1 Dec 2026: the old 6 mm window kept the sensor off flush until drilled out)
 MARGIN = 3.0                 # base past the cradle all round: tape area
 WALL = 1.6
 RIB_CRUSH = 0.35             # beam_fit_test's 3-notch pocket
@@ -122,6 +125,7 @@ def snap_fingers(part):
     for i in range(SLOTS // 2):                          # each box cuts two slots, opposite each other
         slot = cq.Workplane("XY").box(2 * (r_out + OUTER_GAP), SLOT_W, root - z_tip + 0.5, centered=(True, True, False)) \
             .translate((0, 0, z_tip - 0.5)).rotate((0, 0, 0), (0, 0, 1), 360.0 / SLOTS * i)   # inside the outer groove
+        slot = slot.cut(z_cyl(0, 0, z_tip - 1, root + 1, 2 * (r_in - FINGER_GAP)))   # the fingers only, not the core
         part = part.cut(slot)
     # The core is joined to the base above the groove; the fingers to the base at their root.
     return part

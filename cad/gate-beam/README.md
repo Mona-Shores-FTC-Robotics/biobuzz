@@ -13,7 +13,7 @@ the venue lights through the plate's and the ball's holes.
 
 | File | What it is | Print |
 |---|---|---|
-| `receiver_drop_in.stl` / `.3mf` | 19.5 x 27.9 x 15.2 mm, as exported (fingers down) | 1 per robot |
+| `receiver_drop_in.stl` / `.3mf` | 19.5 x 27.9 x 15.7 mm, as exported (fingers down) | 1 per robot |
 | `receiver_drop_in.step` | The solid, for Onshape | |
 | `receiver_drop_in.py` | Makes it; every size is a constant at the top | `pip install cadquery` |
 | `emitter_sled.stl` / `.3mf` / `.step` | The snap sled: pins click into the channel's side-wall holes | 1 per robot |
@@ -48,7 +48,11 @@ from below if a hand reaches. `HOLD = "tape"` in the script makes the plain-boss
   across, 1 mm walls bending from 1 mm under the base's top (6 mm of finger), and their hooks reach 0.5 mm past the
   hole's edge and 1.6 mm below the plate.
 - The side walls stand 8.1 mm, the model's body thickness: the crush ribs grip a body of 8.1 or 9 mm alike.
-- It stands 11.6 mm above the plate: anything over that hole (the Control Hub?) needs that much room.
+- **The LED's ring** (Tim, 1 Dec 2026: the old mount's 6 mm window held the sensor off flush until he drilled it out):
+  8 mm across on Adafruit's drawing, its height on no drawing. The receiver has a recess 9 mm across and 1.8 mm deep
+  for it, deeper than any ring in the photos, so the body's flat face rests on the cradle; the emitter sled's boss is
+  9.4 mm inside, clear of it.
+- It stands 12.1 mm above the plate: anything over that hole (the Control Hub?) needs that much room.
 
 ## The emitter sled's boss
 
