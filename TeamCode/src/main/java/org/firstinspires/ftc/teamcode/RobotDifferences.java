@@ -5,6 +5,7 @@ import org.firstinspires.ftc.teamcode.hardware.RobotIdentity;
 import org.firstinspires.ftc.teamcode.opmodes.GardenGather;
 import org.firstinspires.ftc.teamcode.opmodes.TeleOpConfig;
 import org.firstinspires.ftc.teamcode.opmodes.auto.LaunchCards;
+import org.firstinspires.ftc.teamcode.subsystems.BeamBreakSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.ColorSensorSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.FeedGateSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.FlowerStickSubsystem;
@@ -79,6 +80,13 @@ public final class RobotDifferences {
                 "Second indicator lights on the Expansion Hub's servo port 3: the Y-cable from one port did"
                         + " not light them all (mentor, 1 Dec 2026; its port is in robot_19429.xml)",
                 () -> IndicatorSubsystem.secondLight = true);
+        differs(RobotIdentity.TEAM_19429,
+                "Intake beams fitted, front of the go-rail channel on the Expansion Hub, behind it on the"
+                        + " Control Hub (mentor, 1 Dec 2026; ports in robot_19429.xml); logged only",
+                () -> {
+                    BeamBreakSubsystem.intakeFrontFitted = true;
+                    BeamBreakSubsystem.intakeBackFitted = true;
+                });
         differs(RobotIdentity.TEAM_19429,
                 "Passive FLOWER stick, no roller (as 20245's), its pivot in at 0.37 and out at 0.915"
                         + " (mentor, 1 Dec 2026; the roller stick before it was in 1.00, out 0.44)",

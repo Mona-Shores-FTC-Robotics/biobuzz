@@ -198,6 +198,21 @@ public final class DeviceNames {
     public static final String LANE_BEAM = "laneBeam";
 
     /**
+     * The intake's front IR break-beam, in front of the go-rail channel (mentor, 1 Dec 2026): an
+     * Expansion Hub digital channel. <b>Optional</b>, as {@link #THROAT_BEAM}:
+     * {@code BeamBreakSubsystem.intakeFrontFitted = true} turns it on. Logged only, until its logs show
+     * what it can decide.
+     */
+    public static final String INTAKE_FRONT_BEAM = "intakeFrontBeam";
+
+    /**
+     * The intake's back IR break-beam, behind the go-rail channel (mentor, 1 Dec 2026): a Control Hub
+     * digital channel. <b>Optional</b>, as {@link #THROAT_BEAM}:
+     * {@code BeamBreakSubsystem.intakeBackFitted = true} turns it on. Logged only, as the front's.
+     */
+    public static final String INTAKE_BACK_BEAM = "intakeBackBeam";
+
+    /**
      * The left front corner wheel ({@code doc/corner-wheels.md}): an upright 3.5 in SWYFT Intake Wheel at
      * the left front corner, axle pointing forward, spun by this continuous-rotation servo so its bottom
      * edge sweeps a POLLEN at the corner into the intake ({@code subsystems/CornerWheelSubsystem}).
@@ -329,7 +344,9 @@ public final class DeviceNames {
      */
     public static final List<Device> BEAM_BREAKS = Collections.unmodifiableList(Arrays.asList(
             new Device(THROAT_BEAM, Kind.DIGITAL),
-            new Device(LANE_BEAM, Kind.DIGITAL)));
+            new Device(LANE_BEAM, Kind.DIGITAL),
+            new Device(INTAKE_FRONT_BEAM, Kind.DIGITAL),
+            new Device(INTAKE_BACK_BEAM, Kind.DIGITAL)));
 
     /**
      * The turret's home switch ({@link #TURRET_HOME}), optional as the {@link #BEAM_BREAKS} are: being

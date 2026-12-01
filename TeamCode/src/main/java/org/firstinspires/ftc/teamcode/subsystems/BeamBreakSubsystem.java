@@ -62,6 +62,16 @@ public class BeamBreakSubsystem implements Subsystem {
     public static boolean laneFitted = false;
 
     /**
+     * The intake's front beam ({@link DeviceNames#INTAKE_FRONT_BEAM}, in front of the go-rail channel) is
+     * fitted: a {@code RobotDifferences} line turns it on. <b>Logged only</b> ({@code /Beam/IntakeFrontBlocked}):
+     * nothing decides by it until its logs show what it can tell.
+     */
+    public static boolean intakeFrontFitted = false;
+
+    /** The intake's back beam ({@link DeviceNames#INTAKE_BACK_BEAM}, behind the go-rail channel), as the front's: logged only. */
+    public static boolean intakeBackFitted = false;
+
+    /**
      * The throat beam sits <b>behind the gate</b>, under the ball that waits there (the new transfer,
      * {@code cad/beam-mount/}), not past it: a {@code RobotDifferences} line beside
      * {@link #throatFitted} turns it on. Such a beam is broken whenever a ball waits, and stays broken
@@ -125,6 +135,10 @@ public class BeamBreakSubsystem implements Subsystem {
 
     private final DigitalChannel throatChannel;
     private final DigitalChannel laneChannel;
+    private final DigitalChannel intakeFrontChannel;
+    private final DigitalChannel intakeBackChannel;
+    private final BeamBreak intakeFront = new BeamBreak();
+    private final BeamBreak intakeBack = new BeamBreak();
     private final BeamBreak throat = new BeamBreak();
     private final BeamBreak lane = new BeamBreak();
     private final FeedWatch teleOpWatch = new FeedWatch();
@@ -146,9 +160,15 @@ public class BeamBreakSubsystem implements Subsystem {
     public BeamBreakSubsystem(HardwareMap hardwareMap) {
         throatChannel = throatFitted ? lookUp(hardwareMap, DeviceNames.THROAT_BEAM, "throatFitted") : null;
         laneChannel = laneFitted ? lookUp(hardwareMap, DeviceNames.LANE_BEAM, "laneFitted") : null;
+        intakeFrontChannel = intakeFrontFitted
+                ? lookUp(hardwareMap, DeviceNames.INTAKE_FRONT_BEAM, "intakeFrontFitted") : null;
+        intakeBackChannel = intakeBackFitted
+                ? lookUp(hardwareMap, DeviceNames.INTAKE_BACK_BEAM, "intakeBackFitted") : null;
         atInit = (throatChannel == null ? "throat beam not fitted"
                 : throatBehindGate ? "throat beam fitted, behind the gate" : "throat beam fitted")
-                + ", " + (laneChannel == null ? "lane beam not fitted" : "lane beam fitted");
+                + ", " + (laneChannel == null ? "lane beam not fitted" : "lane beam fitted")
+                + (intakeFrontChannel == null ? "" : ", intake front beam fitted (logged only)")
+                + (intakeBackChannel == null ? "" : ", intake back beam fitted (logged only)");
     }
 
     private static DigitalChannel lookUp(HardwareMap hardwareMap, String name, String switchName) {
@@ -166,6 +186,8 @@ public class BeamBreakSubsystem implements Subsystem {
     public static boolean fitted(String name) {
         if (DeviceNames.THROAT_BEAM.equals(name)) return throatFitted;
         if (DeviceNames.LANE_BEAM.equals(name)) return laneFitted;
+        if (DeviceNames.INTAKE_FRONT_BEAM.equals(name)) return intakeFrontFitted;
+        if (DeviceNames.INTAKE_BACK_BEAM.equals(name)) return intakeBackFitted;
         return false;
     }
 
@@ -173,6 +195,8 @@ public class BeamBreakSubsystem implements Subsystem {
     public static String switchName(String name) {
         if (DeviceNames.THROAT_BEAM.equals(name)) return "BeamBreakSubsystem.throatFitted";
         if (DeviceNames.LANE_BEAM.equals(name)) return "BeamBreakSubsystem.laneFitted";
+        if (DeviceNames.INTAKE_FRONT_BEAM.equals(name)) return "BeamBreakSubsystem.intakeFrontFitted";
+        if (DeviceNames.INTAKE_BACK_BEAM.equals(name)) return "BeamBreakSubsystem.intakeBackFitted";
         return "(no switch)";
     }
 
@@ -190,6 +214,8 @@ public class BeamBreakSubsystem implements Subsystem {
     public void initialize() {
         if (throatChannel != null) throatChannel.setMode(DigitalChannel.Mode.INPUT);
         if (laneChannel != null) laneChannel.setMode(DigitalChannel.Mode.INPUT);
+        if (intakeFrontChannel != null) intakeFrontChannel.setMode(DigitalChannel.Mode.INPUT);
+        if (intakeBackChannel != null) intakeBackChannel.setMode(DigitalChannel.Mode.INPUT);
     }
 
     @Override
@@ -202,6 +228,8 @@ public class BeamBreakSubsystem implements Subsystem {
         long nowMs = System.nanoTime() / 1_000_000L;
         if (throatChannel != null) throat.step(nowMs, broken(throatChannel.getState()), minBlockedReads);
         if (laneChannel != null) lane.step(nowMs, broken(laneChannel.getState()), minBlockedReads);
+        if (intakeFrontChannel != null) intakeFront.step(nowMs, broken(intakeFrontChannel.getState()), minBlockedReads);
+        if (intakeBackChannel != null) intakeBack.step(nowMs, broken(intakeBackChannel.getState()), minBlockedReads);
         watchFeed(nowMs / 1000.0);
     }
 
@@ -264,6 +292,16 @@ public class BeamBreakSubsystem implements Subsystem {
         return laneChannel == null ? null : lane;
     }
 
+    /** The intake's front beam, or null when it is not fitted. Logged only. */
+    public BeamBreak intakeFront() {
+        return intakeFrontChannel == null ? null : intakeFront;
+    }
+
+    /** The intake's back beam, or null when it is not fitted. Logged only. */
+    public BeamBreak intakeBack() {
+        return intakeBackChannel == null ? null : intakeBack;
+    }
+
     /** The throat beam is fitted (its switch on and the device found). */
     public boolean throatPresent() {
         return throatChannel != null;
@@ -299,8 +337,9 @@ public class BeamBreakSubsystem implements Subsystem {
 
     @Override
     public void describe(Display display) {
-        if (throatChannel == null && laneChannel == null) {
-            display.status("Beam breaks", Display.Level.OK, "not fitted (BeamBreakSubsystem.throatFitted, laneFitted)");
+        if (throatChannel == null && laneChannel == null && intakeFrontChannel == null && intakeBackChannel == null) {
+            display.status("Beam breaks", Display.Level.OK, "not fitted (BeamBreakSubsystem.throatFitted, laneFitted,"
+                    + " intakeFrontFitted, intakeBackFitted)");
             return;
         }
         if (throatChannel != null && throatBehindGate) {
@@ -315,6 +354,14 @@ public class BeamBreakSubsystem implements Subsystem {
         if (laneChannel != null) {
             display.status("Lane beam", Display.Level.OK, lane.blocked()
                     ? String.format(Locale.US, "BROKEN %.0f ms", lane.blockedForMs()) : "clear");
+        }
+        if (intakeFrontChannel != null) {
+            display.status("Intake front beam", Display.Level.OK, intakeFront.blocked()
+                    ? String.format(Locale.US, "BROKEN %.0f ms", intakeFront.blockedForMs()) : "clear");
+        }
+        if (intakeBackChannel != null) {
+            display.status("Intake back beam", Display.Level.OK, intakeBack.blocked()
+                    ? String.format(Locale.US, "BROKEN %.0f ms", intakeBack.blockedForMs()) : "clear");
         }
     }
 }
