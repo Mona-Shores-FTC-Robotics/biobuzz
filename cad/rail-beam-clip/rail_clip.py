@@ -15,10 +15,11 @@ It bolts into the T-slot down the middle of the rail's face with two x 6 button 
 M3 T-nuts, the mentor's pick, or M4 into goRAIL nuts). Both in the one slot keep it square; one alone lets it turn.
 The nuts slide: line the clip's end up with the rail's end, then tighten.
 
-The sensor lies on the plate, LED face out, long side flush with the rail's end, LED end down past the rail's bottom
-face by DROP. The LED end tucks under a lip on the bottom wall; an M2 x 12 through the body's hole pulls the top end
-down onto an M2 nut in the plate's underside. There is no wall on the end side, so the body is flush with the rail's
-end; one side wall and the bottom wall place it.
+The sensor lies on the plate, LED face out, along the rail's end (behind a 1.6 mm side wall flush with it), LED end
+down past the rail's bottom face by DROP. It snaps in (mentor, 1 Dec 2026): LED end first under the lip on the
+bottom wall, then pressed flat, the two side walls flexing out on their hooks' ramps and clicking back over the
+body's long edges. The side walls are cantilevers off the plate, slit from the bottom wall, so they flex. The M2 x 12
+through the body's hole into a nut in the plate's underside is a backup, not needed to hold it.
 
 goRAIL profile, from goBILDA's own STEP (1109-0024-0048) and drawing: 24 mm square; on each face one T-slot, 8 mm
 wide at the face, under a 2 mm lip, then a cavity 11 mm wide and 2 mm deep (4 mm below the face to its floor). So a
@@ -64,11 +65,16 @@ RAIL_CLEAR = {"M3": 3.4, "M4": 4.4}[RAIL_SCREW]
 EAR_R = {"M3": 4.0, "M4": 5.0}[RAIL_SCREW]      # button heads: M3 5.7, M4 7.6 across
 RAIL_SCREW_LEN = 6.0
 SCREW_PITCH = 16.0           # the two rail screws, this far apart along the slot
-WALL = 2.0
-WALL_H = 7.0                 # the side and bottom walls: most of the body, so a knock lands on plastic
+WALL = 2.0                   # the bottom wall (the LED end)
+SIDE_WALL = 1.6              # the two side walls: thin, so they flex out as the body snaps in
+SLIT = 0.6                   # the slit between each side wall and the bottom wall, so they flex freely
+HOOK_OVER = 0.7              # each side wall's hook reaches this far over the body's top edge: short of the
+                             # LED's d8 ring, which is 1 mm in from each side
+HOOK_LAND = 0.4              # the hook's flat face before its lead-in ramp
+HOOK_H = 1.6                 # the hook's height: the ramp the body's edge pushes the wall out on
 LIP = 0.8                    # the lip over the LED end: short of the LED's ring (1 mm in)
 LIP_T = 1.2
-LIP_GAP = 0.1
+LIP_GAP = 0.1                # the lip's and the hooks' undersides this far above the body's top (at BODY_T)
 
 assert RAIL_SCREW_LEN - EAR_T < SLOT_DEPTH      # the rail screw's tip stops short of the cavity's floor
 
@@ -87,29 +93,42 @@ def hex_pocket(x, y, z0, z1, af):
 
 def layout():
     """The sizes every other piece is placed from (right hand)."""
-    bx0, bx1 = -BODY_W - 2 * FIT, 0.0                 # the pocket: flush with the rail's end
+    bx1 = -SIDE_WALL - FIT                            # the body's side at the rail's end, behind the outer wall
+    bx0 = bx1 - BODY_W                                # ...and its inner side
     by0 = -RAIL_W / 2 - DROP                          # the body's LED end
     by1 = by0 + BODY_L + FIT
-    led = (bx0 / 2, by0 + LED_FROM_END)
-    m2 = (bx0 / 2, by0 + LED_FROM_END + LED_TO_SCREW)
-    wall_x = bx0 - WALL
+    cx = (bx0 + bx1) / 2
+    led = (cx, by0 + LED_FROM_END)
+    m2 = (cx, by0 + LED_FROM_END + LED_TO_SCREW)
+    wall_x = bx0 - FIT - SIDE_WALL                    # the clip's inner edge
     s1 = wall_x - 1.0 - EAR_R                         # the rail screws, on the slot's centre line
     return dict(bx0=bx0, bx1=bx1, by0=by0, by1=by1, led=led, m2=m2, wall_x=wall_x,
                 screws=(s1, s1 - SCREW_PITCH))
 
 
+def hook(x_face, toward, y0, y1, zh):
+    """A snap hook along a side wall's top: flat underside at zh reaching HOOK_OVER from the wall's inner face
+    x_face in direction toward (+1 or -1), then a ramp back up to the wall's top for the lead-in."""
+    pts = [(x_face, zh), (x_face + toward * HOOK_OVER, zh), (x_face + toward * HOOK_OVER, zh + HOOK_LAND),
+           (x_face, zh + HOOK_H)]
+    return cq.Workplane("XZ", origin=(0, y1, 0)).polyline(pts).close().extrude(y1 - y0)
+
+
 def rail_clip(hand="right"):
     L = layout()
-    bx0, by0, by1, wall_x = L["bx0"], L["by0"], L["by1"], L["wall_x"]
+    bx0, bx1, by0, by1, wall_x = L["bx0"], L["bx1"], L["by0"], L["by1"], L["wall_x"]
     s1, s2 = L["screws"]
     part = box(wall_x, 0, by0 - WALL, max(by1, EAR_R), 0, PLATE_T)          # under the sensor
     part = part.union(box(s2, wall_x, -EAR_R, EAR_R, 0, EAR_T))           # the arm along the slot
     for x in (s1, s2):
         part = part.union(z_hole(x, 0, 0, EAR_T, 2 * EAR_R))
-    part = part.union(box(wall_x, bx0, by0 - WALL, by1, PLATE_T, PLATE_T + WALL_H))      # the inner side wall
-    lip_z = PLATE_T + BODY_T + LIP_GAP
-    part = part.union(box(wall_x, 0, by0 - WALL, by0, PLATE_T, lip_z + LIP_T))           # the bottom wall
-    part = part.union(box(wall_x, 0, by0 - WALL, by0 + LIP, lip_z, lip_z + LIP_T))       # ...and its lip
+    zh = PLATE_T + BODY_T + LIP_GAP                                       # the hooks' and the lip's undersides
+    wy0 = by0 + SLIT                                                      # the side walls start past the slit
+    for x0, x1, face, toward in ((wall_x, bx0 - FIT, bx0 - FIT, 1), (bx1 + FIT, 0, bx1 + FIT, -1)):
+        part = part.union(box(x0, x1, wy0, by1, PLATE_T, zh + HOOK_H))   # the side walls, cantilevers off the plate
+        part = part.union(hook(face, toward, wy0, by1, zh))
+    part = part.union(box(wall_x, 0, by0 - WALL, by0, PLATE_T, zh + LIP_T))              # the bottom wall
+    part = part.union(box(bx0 - FIT, bx1 + FIT, by0 - WALL, by0 + LIP, zh, zh + LIP_T))  # ...and its lip
     for c in (z_hole(*L["m2"], -1, PLATE_T + 1, S_CLEAR),
               hex_pocket(*L["m2"], -1, S_NUT_T, S_NUT_AF),
               z_hole(s1, 0, -1, PLATE_T + 1, RAIL_CLEAR),

@@ -51,7 +51,7 @@ def gorail():
 
 def sensor():
     L = rc.layout()
-    x0, y0 = L["bx0"] + rc.FIT, L["by0"]
+    x0, y0 = L["bx0"], L["by0"]
     body = cq.Workplane("XY").box(rc.BODY_W, rc.BODY_L, 8.1, centered=False).translate((x0, y0, rc.PLATE_T))
     led = (cq.Workplane("XY").workplane(offset=rc.PLATE_T + 8.1).center(*L["led"]).circle(2.5).extrude(2.3))
     return body, led
@@ -75,15 +75,34 @@ def side(hand):
     return [(mesh(p), c) for p, c in parts]
 
 
+def section(ax):
+    """The clip cut across, through the sensor's middle: the two side walls' hooks over the body's long edges."""
+    L = rc.layout()
+    y = L["by0"] + rc.BODY_L / 2
+    cut = rc.rail_clip("right").val().intersect(cq.Solid.makeBox(80, 0.01, 40, cq.Vector(-60, y - 0.005, -5)))
+    for e in cut.Edges():
+        pts = [e.positionAt(t / 12).toTuple() for t in range(13)]
+        ax.plot([p[0] for p in pts], [p[2] for p in pts], color=BLUE, lw=1.6)
+    for t, col, lab in ((rc.BODY_T, "0.6", "a 9 mm body"), (8.1, BLACK, "8.1 mm (the model)")):
+        ax.add_patch(plt.Rectangle((L["bx0"], rc.PLATE_T), rc.BODY_W, t, fill=False, ec=col, lw=1.2, ls="--"
+                                   if t == rc.BODY_T else "-", label=lab))
+    ax.add_patch(plt.Rectangle((L["led"][0] - 4, rc.PLATE_T + 8.1), 8, 0.5, color=RED))      # the d8 ring, 0.5 proud
+    ax.add_patch(plt.Rectangle((L["led"][0] - 2.5, rc.PLATE_T + 8.6), 5, 1.8, color=RED, alpha=0.5))  # the dome
+    ax.text(L["led"][0], rc.PLATE_T + 11.2, "LED ring d8 and dome", ha="center", fontsize=8, color=RED)
+    ax.axvline(0, color="0.5", lw=0.8, ls=":")
+    ax.text(0.3, 0.5, "rail's end", fontsize=8, color="0.4", rotation=90)
+    ax.set_xlim(-16, 3); ax.set_ylim(-1, 19); ax.set_aspect("equal"); ax.legend(fontsize=8, loc="lower left")
+    ax.set_title(f"Cut across: the side walls' hooks ({rc.HOOK_OVER} mm over)\nsnap over the body's long edges", fontsize=10)
+
+
 def main():
     L = rc.layout()
     lx, ly = L["led"]
     beam = cq.Workplane("XY").workplane(offset=rc.PLATE_T + 10.4).center(lx, ly).circle(0.6).extrude(
         GAP - 2 * (rc.PLATE_T + 10.4))
     ball = cq.Workplane("XY").sphere(35).translate((lx - 20, ly, GAP / 2))   # a ball, size illustrative only
-    fig = plt.figure(figsize=(16, 6))
-    show(fig.add_subplot(1, 3, 1), raster([(mesh(rc.rail_clip("right"), upright=False), BLUE)], 35, -60),
-         "rail_clip_right (prints plate down)")
+    fig = plt.figure(figsize=(16, 6.4))
+    section(fig.add_subplot(1, 3, 1))
     show(fig.add_subplot(1, 3, 2), raster(side("right"), 12, -62),
          "At the end of rail B, seen from the lane: flush with its end,\nhanging past its bottom corner, LED 3 mm below it (DROP)")
     scene = side("right") + side("left") + [(mesh(beam), RED), (mesh(ball), YELLOW)]
