@@ -2,10 +2,18 @@
 
 **Draft under discussion, print nothing yet (1 Dec 2026): `rail_saddle`.** The two goRAILs at the intake mouth stand
 upright and fixed (each is a star wheel's bearing housing: cross channel above, shaft out of the bottom), so nothing
-slides over an end. `rail_saddle` is a C-clip that pushes on from the outboard side, clicks into the front and rear
-T-slots, and holds a sensor in front of the rail and one behind it, both behind the rail's lane face: two beams across
-the lane, 39 mm apart. `rail_saddle_left` has its rear housing 10 mm further back. Open question: a NECTAR passes
-directly behind the left rail, where the left clip's rear sensor would sit (`render_saddle.py` prints the clearance).
+slides over an end, and balls press against them and round their corners. `rail_saddle` is a C-clip that pushes on
+from the outboard side and clicks into the front and rear T-slots; the same part goes on both rails. Its two sensors
+sit outboard of the rail (the mentor's sketch), looking past the rail's front and rear faces: two beams across the
+lane, 39 mm apart, the LEDs 1.2 mm below the rail's end with the clip flush (`DROP`), as low as the star wheel allows.
+
+- **Sensors:** push each in from the open back until the hook clicks, then an **M2 x 12** through its mounting hole
+  into an **M2 nut** pressed into the front plate. On the bench, before the clip goes on.
+- **Clip:** drop an **M3 nut** into the pocket inside the back wall, push the clip onto the rail, slide it to height,
+  then an **M3 x 10** from outside through the nut onto the rail's back slot. Nothing goes into the rail.
+- **Open:** how far a NECTAR's centre gets toward the left rail as it passes behind it (`render_saddle.py` prints the
+  clearance: it clears the rear housing while its centre stays 10 mm or more inside the rail's lane face), the room
+  outboard of each rail (14 mm behind its back face), and over the star wheel (the housings hang 8 mm below the rail).
 
 ![The saddle, draft](rail_saddle.png)
 
