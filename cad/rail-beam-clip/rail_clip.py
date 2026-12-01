@@ -6,8 +6,8 @@ out of the rail's face. Two of them, on two rails facing each other across the l
 
 The same print holds the emitter or the receiver: print two.
 
-It bolts into the T-slot down the middle of any goRAIL face with two M4 x 6 button heads into goRAIL nuts (or M4
-Hurricane nuts) slid into the slot, so it slides anywhere along the rail before it is tightened: line the two LEDs
+It bolts into the T-slot down the middle of any goRAIL face with two x 6 button heads (RAIL_SCREW: M3 into slide-in
+M3 T-nuts, the mentor's pick, or M4 into goRAIL nuts) slid into the slot, so it slides anywhere along the rail before it is tightened: line the two LEDs
 up, then tighten. Both screws in the one slot keep it square to the rail.
 
 The sensor lies on the plate, LED face out. Its LED end tucks under a lip on the end wall, and an M2 x 12 through the
@@ -51,10 +51,11 @@ SLOT_OPEN = 8.0              # slot width at the face
 SLOT_DEPTH = 4.0             # face to the cavity's floor: an M4 must end short of it
 # ---- the print ----
 PLATE_T = 3.0                # under the sensor: the M2 nut pocket leaves 1.2 mm over it
-EAR_T = 2.5                  # under the M4 heads: an M4 x 6 ends 3.5 mm past the face, 0.5 short of the floor
-M4_CLEAR = 4.4
-M4_X = 12.0                  # the two M4s, this far along the rail either side of the sensor's centre
-EAR_R = 5.0                  # the ears round them (an M4 button head is 7.6 across)
+EAR_T = 2.5                  # under the screw heads: a x 6 screw ends 3.5 mm past the face, 0.5 short of the floor
+RAIL_SCREW = "M3"            # what goes into the slot: "M3" (the mentor's slide-in M3 T-nut, 1 Dec 2026) or "M4"
+M4_CLEAR = {"M3": 3.4, "M4": 4.4}[RAIL_SCREW]   # (the name kept: the clearance for RAIL_SCREW)
+M4_X = 12.0                  # the two rail screws, this far along the rail either side of the sensor's centre
+EAR_R = {"M3": 4.0, "M4": 5.0}[RAIL_SCREW]      # the ears round them (button heads: M3 5.7, M4 7.6 across)
 WALL = 2.0
 WALL_H = 7.0                 # side walls: most of the body, so a knock lands on plastic
 LIP = 0.8                    # the lip over the LED end: short of the LED's ring (1 mm in)
@@ -63,7 +64,7 @@ LIP_GAP = 0.1
 TAIL = 2.0                   # plate past the body's wire end
 
 M4_LEN = 6.0
-assert M4_LEN - EAR_T < SLOT_DEPTH              # the M4's tip stops short of the cavity's floor
+assert M4_LEN - EAR_T < SLOT_DEPTH              # the screw's tip stops short of the cavity's floor
 
 
 def box(x0, x1, y0, y1, z0, z1):

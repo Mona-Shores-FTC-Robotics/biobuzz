@@ -205,7 +205,7 @@ with a session once it reads clean.
 - [ ] **Before printing:** the two goRAILs are fixed (they do not turn), the faces the clips go on look straight at
       each other, and 13.3 mm standing off each face (plus 5 mm past the rail's edge on the lip side) catches no
       ball. **Stop:** any of these fails → a photo side-on with a ruler back to a session.
-- [ ] **Fit two clips, lip ends the same way** (`cad/rail-beam-clip/README.md`), M4 x 6 into goRAIL nuts. **Good:**
+- [ ] **Fit two clips, lip ends the same way** (`cad/rail-beam-clip/README.md`), M3 x 6 into slide-in M3 T-nuts. **Good:**
       Check: Hardware reads clear with the lane empty and broken with a ball in the beam, in 10 tries with the ball
       turned each time. **Stop:** clear with a ball there → the beam lines up with the ball's holes or misses its
       middle; note which and by how many mm.
