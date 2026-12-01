@@ -143,12 +143,13 @@ public class ColorSensorSubsystem implements Subsystem {
     public static double spot3FullHoldS = 1.0;
 
     /**
-     * Spot 3's presence and leave brightness ({@link #presentAbove}, {@link #leaveBelow} for the entrance). Not
-     * measured at spot 3 on 19429: the shared entrance numbers until a log of its empty lane and parked pieces
-     * ({@code /ColorSensor3/Alpha}) says otherwise. The thresholds were first set at slot 3 on 20245, 2 Nov 2026.
+     * Spot 3's presence and leave brightness ({@link #presentAbove}, {@link #leaveBelow} for the entrance). 19429's
+     * Basic Drive of 1 Dec 2026 00:34, four loads: the empty lane read 0.002 to 0.006, a ball rolling past 0.02 to
+     * 0.055, a ball resting there 0.10 to 0.25 with dips to 0.06 (the entrance reads a ball at 1.00: spot 3 sees it
+     * far dimmer). So present above 0.08, clear of a passing ball, and gone below 0.04, under the dips.
      */
-    public static double spot3PresentAbove = 0.10;
-    public static double spot3LeaveBelow = 0.05;
+    public static double spot3PresentAbove = 0.08;
+    public static double spot3LeaveBelow = 0.04;
 
     /**
      * With the lane beam fitted ({@code BeamBreakSubsystem.laneFitted}), {@link #fullHoldS}'s place:
