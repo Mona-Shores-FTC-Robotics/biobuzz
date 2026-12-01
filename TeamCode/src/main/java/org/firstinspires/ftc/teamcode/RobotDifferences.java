@@ -8,6 +8,7 @@ import org.firstinspires.ftc.teamcode.opmodes.TeleOpConfig;
 import org.firstinspires.ftc.teamcode.opmodes.auto.LaunchCards;
 import org.firstinspires.ftc.teamcode.subsystems.ColorSensorSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.FlowerStickSubsystem;
+import org.firstinspires.ftc.teamcode.subsystems.IndicatorSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.IntakeSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.PrefeedSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.TurretSubsystem;
@@ -75,17 +76,15 @@ public final class RobotDifferences {
                         + " team; their ports are in robot_19429.xml)",
                 () -> IntakeSubsystem.rightStarWheel = true);
         differs(RobotIdentity.TEAM_19429,
-                "New FLOWER stick with a roller on its end, a continuous-rotation servo (17 Nov 2026,"
-                        + " from the build team; its port is in robot_19429.xml)",
-                () -> FlowerStickSubsystem.roller = true);
+                "Second indicator lights on the Expansion Hub's servo port 3: the Y-cable from one port did"
+                        + " not light them all (mentor, 1 Dec 2026; its port is in robot_19429.xml)",
+                () -> IndicatorSubsystem.secondLight = true);
         differs(RobotIdentity.TEAM_19429,
-                "FLOWER stick's pivot measured in Bench: FLOWER Stick: in at 1.00, out at 0.44"
-                        + " (mentor, 20 Nov 2026; out was 0.49 from the Driver Station's recorded values"
-                        + " earlier that day, then set to 0.44 by the mentor; the swing now runs the"
-                        + " other way: was in 0.30, out 0.91 on 18 Nov)",
+                "Passive FLOWER stick, no roller (as 20245's), its pivot in at 0.37 and out at 0.915"
+                        + " (mentor, 1 Dec 2026; the roller stick before it was in 1.00, out 0.44)",
                 () -> {
-                    FlowerStickSubsystem.RETRACTED = 1.0;
-                    FlowerStickSubsystem.EXTENDED = 0.44;
+                    FlowerStickSubsystem.RETRACTED = 0.37;
+                    FlowerStickSubsystem.EXTENDED = 0.915;
                 });
         differs(RobotIdentity.TEAM_19429,
                 "Lane colour sensor's empty lane reads 0.064 (top 0.1% 0.088) since more ambient light"

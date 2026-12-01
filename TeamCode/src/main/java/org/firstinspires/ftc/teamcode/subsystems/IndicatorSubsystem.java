@@ -111,7 +111,16 @@ public class IndicatorSubsystem implements Subsystem {
      */
     public static double ARC_TURN_PULSE_MS = 400;
 
+    /**
+     * A second set of lights on its own port ({@link DeviceNames#INDICATOR_2}), written the same colour
+     * as the first: on for a robot whose Y-cable did not light them all (a {@code RobotDifferences} line).
+     * Off, it is never looked up; on, a robot whose XML lacks it fails at init.
+     */
+    public static boolean secondLight = false;
+
     private final Servo light;
+    /** The second lights, or null with {@link #secondLight} off. */
+    private final Servo light2;
     private Signal signal = Signal.OFF;
     private double written = Double.NaN;
     private final Throttle resend = new Throttle(1000, 0);
@@ -119,6 +128,7 @@ public class IndicatorSubsystem implements Subsystem {
     /** Looks the light up once. Configured on every competition robot, so a missing one fails init. */
     public IndicatorSubsystem(HardwareMap hardwareMap) {
         light = hardwareMap.get(Servo.class, DeviceNames.INDICATOR);
+        light2 = secondLight ? hardwareMap.get(Servo.class, DeviceNames.INDICATOR_2) : null;
     }
 
     /**
@@ -288,6 +298,7 @@ public class IndicatorSubsystem implements Subsystem {
         double position = Math.max(0.0, Math.min(1.0, position(signal, nowMs, cueMs)));
         if (position != written || resend.due(nowNs)) {
             light.setPosition(position);
+            if (light2 != null) light2.setPosition(position);
             written = position;
         }
     }
@@ -296,10 +307,12 @@ public class IndicatorSubsystem implements Subsystem {
     @Override
     public void stop() {
         light.setPosition(OFF);
+        if (light2 != null) light2.setPosition(OFF);
     }
 
     @Override
     public String health() {
-        return "lights configured (Y-cabled, one device); presence unknown (a servo port reports nothing back)";
+        return (light2 != null ? "lights configured on two ports" : "lights configured (Y-cabled, one device)")
+                + "; presence unknown (a servo port reports nothing back)";
     }
 }
