@@ -245,7 +245,10 @@ def rail_saddle(setback=None, rear_setback=None):
 
 def main():
     L = layout()
-    for name, setback in (("rail_saddle", SETBACK),):
+    global FOOT
+    for name, FOOT in (("rail_saddle", True), ("rail_saddle_snap", False)):
+        setback = SETBACK
+        L = layout()
         part = rail_saddle(setback)
         solid = part.val()
         assert solid.isValid()
@@ -255,7 +258,8 @@ def main():
         for ext in ("stl", "3mf"):
             cq.exporters.export(part, os.path.join(HERE, f"{name}.{ext}"), tolerance=0.01, angularTolerance=0.1)
         print(f"{name}.step/.stl/.3mf  {bb.xlen:.1f} x {bb.ylen:.1f} x {bb.zlen:.1f} mm  {solid.Volume() / 1000:.1f} cm3"
-              f"  housings {setback:.1f} mm behind the lane face")
+              f"  {'bolted' if FOOT else 'snap-on'}")
+    FOOT = True
     print(f"LEDs {L['led'][1] - DROP:+.1f} mm from the clip's bottom (the rail's end, flush; negative is below), the "
           f"housings' undersides {DROP:.1f} mm below it, {2 * L['led'][0]:.1f} mm apart front to back; each "
           f"housing reaches {L['x_out'] - RAIL_W / 2:.1f} mm past the rail's front or rear face; nothing past the "

@@ -10,6 +10,7 @@ makes two beams across the intake mouth, 39 mm apart. First print not yet made (
 | File | What it is | Print |
 |---|---|---|
 | `rail_saddle.stl` / `.3mf` | 52.1 x 37.8 x 27.0 mm, 18.5 cm3. As it sits on the robot, bottom down | 2 per robot |
+| `rail_saddle_snap.stl` / `.3mf` / `.step` | The same clip with no plate under the rail: it snaps on and a lock screw holds it (below). 13.5 cm3 | 2 per robot, instead |
 | `rail_saddle.step` | The same part as a solid, in the rail's frame: import this into Onshape, not the STL | |
 | `rail_saddle.py` | Makes them. Every size is a constant at the top | `pip install cadquery` |
 | `render_saddle.py` | Draws `rail_saddle.png` | `+ trimesh manifold3d matplotlib` |
@@ -84,8 +85,21 @@ Change the number in `rail_saddle.py`, run it, print again.
 | The plate rocks on the bearing | `BEARING_PROUD` 1.4 to 2.0, or `BEARING_R` 7.6 to 8.2 (a flanged bearing) |
 | The beam misses a POLLEN (too high) | `DROP` 5 to 8: 3 mm lower, and 4.3 mm left over the star wheel |
 
-`FOOT = False` makes the earlier snap-on clip (tongues in the rail's front and rear T-slots, a lock screw through a
-trapped nut): it slides along the rail to set the height, and is less solid.
+## The snap-on version (`rail_saddle_snap`)
+
+![The snap-on version](rail_saddle_snap.png)
+
+The same housings, back and sensors, with nothing under the rail's end: the star wheel stays on. Push it onto the
+rail from the outboard side; the two arms spring over the rail's back corners and a tongue on each clicks into the
+T-slot of the rail's front and rear face. Slide it to height. Then the lock: an M3 nut dropped into the pocket in the
+back wall's inner face before it goes on, and an **M3 x 10** button head down the hole in the back, through the nut,
+onto the floor of the rail's back slot. Tightened, it pushes the rail against the two tongues, and the clip can
+neither slide nor come off.
+
+Against the bolted one: it goes on in a minute and its height is set by hand, but it hangs on two 2 mm plastic arms
+and one screw's friction, and its ramps are shorter (a slit keeps each off its arm, which must spring), so there is a
+small pocket between ramp and arm. Try it first; if it creeps or a ball shifts it, the bolted one is the answer. Too
+stiff to snap on or it pops off: `TONGUE_D` 0.8 down or up 0.2.
 
 ## The sensor: Adafruit 2168
 
