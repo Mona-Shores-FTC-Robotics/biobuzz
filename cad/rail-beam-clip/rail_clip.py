@@ -73,8 +73,8 @@ HOOK_OVER = 0.7              # each side wall's hook reaches this far over the b
                              # LED's d8 ring, which is 1 mm in from each side
 HOOK_LAND = 0.4              # the hook's flat face before its lead-in ramp
 HOOK_H = 1.6                 # the hook's height: the ramp the body's edge pushes the wall out on
-RIB_CRUSH = 0.25             # each crush rib reaches this far into the body's side: beam_fit_test's grips (PR #768,
-                             # 0.15 / 0.25 / 0.35, one notch per 0.1 on its wall); the mentor's pick, 1 Dec 2026
+RIB_CRUSH = 0.35             # each crush rib reaches this far into the body's side: beam_fit_test's grips (PR #768,
+                             # 0.15 / 0.25 / 0.35, one notch per 0.1 on its wall); 0.35, the 3-notch pocket, the mentor's pick, 1 Dec 2026
 RIB_BASE = 1.2               # a rib's width where it meets the wall (a triangle in plan, the wall's full height)
 RIB_FROM_LED_END = (3.0, 11.0)   # the ribs along each side wall: clear of the body's side grooves (0.5 deep, 4 to 6 mm
                              # from its wire end, so 14 to 16 from its LED end)

@@ -30,9 +30,8 @@ emitter or the receiver.
   4 mm past the face, so the ears are 2.5 mm thick and take **M3 x 6** button heads (3.5 mm past the face). Not an
   x 8: it bottoms in the slot before it clamps. `RAIL_SCREW = "M4"` in the script makes the holes for goRAIL nuts
   and M4 x 6 instead.
-- **The grip:** two crush ribs on each side wall bite `RIB_CRUSH` (0.25 mm) into the body's sides, as the pockets
-  of `beam_fit_test` (PR #768) do: set it to the pocket that fit best (its wall has 1, 2 or 3 notches: 0.15, 0.25,
-  0.35). The ribs stay clear of the body's side grooves.
+- **The grip:** two crush ribs on each side wall bite `RIB_CRUSH` (0.35 mm) into the body's sides: the 3-notch pocket
+  of `beam_fit_test` (PR #768), the one the mentor found fit best (1 Dec 2026). The ribs stay clear of the body's side grooves.
 - **The snap:** the hooks and the lip sit at `BODY_T` + 0.1 over the plate. Too stiff to snap in: `SIDE_WALL` 1.6
   to 1.2. Pops out: `HOOK_OVER` 0.7 to 0.9 (it stays short of the LED ring up to 1.0).
 - **The sensor**, from the mentor's model in PR #768: a 20 x 10 mm body, LED 5 mm from one end with a d8 ring round
