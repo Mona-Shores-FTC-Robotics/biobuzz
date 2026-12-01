@@ -37,10 +37,9 @@ outer wall away with a fingernail. The wires leave upward, toward the cross chan
 a receiver on each rail (emitter in front on one, behind on the other), so the two beams run opposite ways and
 neither receiver looks at the other beam's emitter.
 
-Millimetres. Frame: the rail's axis is Z, up; Z 0 is the rail's end when the clip is pushed on flush (the arms and
-back wall go on DROP below it, round the shaft, so the part has a flat bottom to print on). The rail is X -12..12 (X is the robot's
-front-to-back) and Y 0..24, its lane face at Y 0 and the lane at -Y. Prints as it sits on the robot, bottom down, no
-supports: the layers then run round the C, which is the strong way for the snap.
+Millimetres. Frame: the rail's axis is Z, up; Z 0 is the rail's end when the clip is pushed on flush (the housings, the back
+and the foot hang below it; the arms stop at it, so print it with supports under the two arms). The rail is X -12..12 (X is the robot's
+front-to-back) and Y 0..24, its lane face at Y 0 and the lane at -Y. Prints as it sits on the robot, bottom down: the layers then run round the C, which is the strong way for the snap.
 """
 import os
 
@@ -99,7 +98,8 @@ DROP = 8.0                   # the housings hang this far below the clip's botto
                              # flush): the LEDs as low as they go (mentor, 1 Dec 2026: a POLLEN only just reaches the
                              # rail's end). The star wheel's top is about 13 mm under the rail's end in the 31 Oct CAD:
                              # check what is left over it on the robot
-ARM_FROM = 5.0               # the arms start no further back than this, so the rail's face guides them on
+ARM_FROM = 0.0               # the arms reach forward to here: 0, flush with the rail's lane face (mentor, 1 Dec 2026).
+                             # They end at the rail's end below: nothing hangs under it but the housings and the foot
 LED_SETBACK = 0.3            # the LED's dome tip this far behind the lane face's plane
 FLOOR = 1.6                  # under each sensor
 OUT_WALL = 1.6               # outside each sensor: the spring wall with the hook
@@ -145,16 +145,16 @@ def side(L, setback):
     fy, yp1 = L["fy"] + setback, L["yp1"] + setback
     assert 0 <= setback <= back + 1e-6, "the housing's front no further back than the back wall"
     y0 = min(setback, ARM_FROM)
-    arm = box(xa, xp0, y0, back + BACK_T, -DROP, HEIGHT)                         # the arm, to the back wall
+    arm = box(xa, xp0, y0, back + BACK_T, 0, HEIGHT)                             # the arm, to the back wall
     t0, t1 = TONGUE_Y
     if not FOOT:
         arm = arm.union(cq.Workplane("XY").polyline([(xa + 0.1, t0), (xa - TONGUE_D, t0 + TONGUE_RAMP),
                                                      (xa - TONGUE_D, t1 - TONGUE_BACK), (xa + 0.1, t1)]).close()
                         .extrude(HEIGHT))                                        # its tongue, on the rail only
     # a lead-in on the arm's inner corner at the lane side, so the squeeze starts gently
-    arm = arm.cut(cq.Workplane("XY").workplane(offset=-DROP - 0.1)
+    arm = arm.cut(cq.Workplane("XY").workplane(offset=-0.1)
                   .polyline([(xa - 0.1, y0 - 0.1), (xa + 1.0, y0 - 0.1), (xa - 0.1, y0 + 2.5)])
-                  .close().extrude(HEIGHT + DROP + 0.2))
+                  .close().extrude(HEIGHT + 0.2))
     part = box(xa, L["x_out"], setback, yp1, 0, HEIGHT)                          # the housing: floor, front plate
     part = part.union(box(xp1, L["x_out"], setback, yp1 + HOOK_L, 0, HEIGHT))    # ...and the outer wall, past the body
     part = part.cut(box(xp0, xp1, fy - FIT, yp1 + 0.1, FLOOR, HEIGHT + 0.1))     # the pocket: open behind and on top
