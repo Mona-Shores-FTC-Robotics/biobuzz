@@ -202,6 +202,13 @@ line; the `RobotDifferences` lines come with the switch item further down this g
 Which switch it gets (`laneFitted` for FULL, or another) depends on where along the lane it crosses: decide that
 with a session once it reads clean.
 
+- [ ] **First, find the spot by hand: Bench: Beam Spot** (mentor, 1 Dec 2026: a NECTAR may tear a clip off where
+      we drew it). Wire the receiver as `laneBeam` (its XML line uncommented with its digital channel; full
+      TeamCode install, Activate). Hold or tape the pair at a spot, D-pad left/right its number (write down what
+      each is), intake on empty, then balls one at a time, POLLEN and NECTAR, D-pad up as each comes to rest.
+      **Good:** "Lane empty: nothing broke it", no flickers, broken nearly all the time at 4 in and nearly never at
+      0 to 3, and no ball rubs the sensor or its wires. **Stop:** pull the log (`beam spot` events) and bring the
+      spots' numbers and a photo of each back to a session; the mount is drawn from the winner.
 - [ ] **Before printing:** the two goRAILs are fixed (they do not turn), the faces the clips go on look straight at
       each other, and the clip (14.3 mm off the face, down to 14 mm below the rail's bottom face, flush with the
       rail's end) catches no ball. **Stop:** any of these fails → a photo side-on with a ruler back to a session.
