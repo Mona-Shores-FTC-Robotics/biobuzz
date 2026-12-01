@@ -68,6 +68,13 @@
                  (ColorSensorSubsystem). Added 2 Nov 2026. -->
             <RevColorSensorV3 name="colorSensor" port="2" bus="2" />
 
+            <!-- Second colour sensor, a REV Color Sensor V3 at spot 3 of 4 (the one
+                 above is at spot 4, the entrance), on I2C bus 3: two V3s share an
+                 address, so each has its own bus. It calls the lane full with
+                 ColorSensorSubsystem.spot3Full on, 19429's RobotDifferences line
+                 (mentor, 1 Dec 2026). -->
+            <RevColorSensorV3 name="laneColorSensor" port="3" bus="3" />
+
             <!-- Intake star wheels: two continuous-rotation servos since
                  13 Nov 2026, the RIGHT star wheel on servo port 4 and the LEFT
                  on servo port 5 (port 5 drove all the stars from 24 Oct).

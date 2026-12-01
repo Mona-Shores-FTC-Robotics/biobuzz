@@ -217,6 +217,22 @@ with a session once it reads clean.
       turned each time. **Stop:** clear with a ball there → the beam lines up with the ball's holes or misses its
       middle; note which and by how many mm (`DROP` moves the beam).
 
+## Spot-3 colour sensor calls full (19429, from 1 Dec 2026)
+
+A second REV Color Sensor V3 at spot 3 of 4, `laneColorSensor` on the Control Hub's I2C bus 3, calls the lane full
+(`ColorSensorSubsystem.spot3Full`, 19429's `RobotDifferences` line); the entrance sensor keeps colours, count and
+reject. Full TeamCode install (an XML changed), Activate.
+
+- [ ] **Check: Hardware** lists `laneColorSensor` answering; INIT's Robot page shows "Spot 3 sensor" with a
+      brightness that rises with a ball held under it. **Stop:** all zero → the wrong bus or unplugged.
+- [ ] **Loop time:** `LoopTimeBaseline` before and after (a second I2C read when the sensors read). **Good:** within
+      3 ms.
+- [ ] **Bench: Lane Full, 6 loads, POLLEN and NECTAR:** each count's line reads `FULL n of n` at 4 and `0 of n` at
+      1 to 3, beside the entrance's own tally. **Stop:** FULL at 3 (a third piece resting at spot 3, the layering) →
+      note how often, and the spot-3 empty and parked brightness from the log (`/ColorSensor3/Alpha`), to set
+      `spot3FullHoldS` or `spot3PresentAbove`.
+- [ ] **Feed gate at 0.75** (19429's line, mentor 1 Dec): Launch Test, gate shut holds a ball, opens cleanly.
+
 ## Turret encoder to a drive socket (both robots, before the State Championship from 10 Dec)
 
 Code is ready and off on both robots (PR #712). Today the turret's

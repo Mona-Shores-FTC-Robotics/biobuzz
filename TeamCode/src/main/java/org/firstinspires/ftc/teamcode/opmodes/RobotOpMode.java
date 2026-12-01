@@ -292,6 +292,7 @@ public abstract class RobotOpMode extends OpMode {
     private PinpointTrust.State loggedPinpointTrust = PinpointTrust.State.TRUSTED;
     private String loggedWarnings;
     private boolean loggedLaneFull;
+    private boolean loggedSpot3Full;
     /** Last logged: the colour sensor read FULL and the lane beam refused it. */
     private boolean loggedBeamRefused;
     /** Whether the feed gate was last logged shut to a feed for a wrong NECTAR, for one event per change. */
@@ -1831,6 +1832,18 @@ public abstract class RobotOpMode extends OpMode {
                         robot.colorSensor.alpha(), robot.colorSensor.implausibleReadings()));
             }
         }
+        // The spot-3 sensor, when it calls full (ColorSensorSubsystem.spot3Full): its reading, its full and the
+        // entrance's, side by side, to see how often each is right.
+        if (robot.colorSensor.usesSpot3()) {
+            if (robot.colorSensor.fresh()) {
+                log.put("/ColorSensor3/Red", robot.colorSensor.spot3Red());
+                log.put("/ColorSensor3/Green", robot.colorSensor.spot3Green());
+                log.put("/ColorSensor3/Blue", robot.colorSensor.spot3Blue());
+                log.put("/ColorSensor3/Alpha", robot.colorSensor.spot3Alpha());
+            }
+            log.put("/Lane/Spot3Full", robot.colorSensor.spot3LaneFull().full() ? 1 : 0);
+            log.put("/Lane/EntranceFull", robot.colorSensor.entranceFull() ? 1 : 0);
+        }
         // Which read rate ran (1 fast: a piece can move; 0 slow), so a full held between slow reads
         // shows as one in the log (ColorSensorSubsystem, "When it reads").
         log.put("/ColorSensor/Watching", robot.colorSensor.watching() ? 1 : 0);
@@ -1879,7 +1892,16 @@ public abstract class RobotOpMode extends OpMode {
         // Full (LaneFull): the signal the light, the full hold and IntakeFull use. Every piece's
         // dwell under the sensor, so normal-play logs can tighten ColorSensorSubsystem.fullHoldS.
         LaneFull full = robot.colorSensor.laneFull();
-        log.put("/Lane/Full", full.full() ? 1 : 0);
+        // The full that decides (spot 3's with ColorSensorSubsystem.spot3Full on); the events below are the entrance's.
+        log.put("/Lane/Full", robot.colorSensor.colourFull() ? 1 : 0);
+        LaneFull spot3 = robot.colorSensor.spot3LaneFull();
+        if (spot3 != null && spot3.full() != loggedSpot3Full) {
+            loggedSpot3Full = spot3.full();
+            log.event(String.format(Locale.US, "Lane: spot 3 %s (it calls full; the entrance says %s), tracker counts %d",
+                    loggedSpot3Full ? String.format(Locale.US, "FULL, piece held %.1f s", spot3.heldWhileIntakingMs() / 1000)
+                            : "full cleared",
+                    robot.colorSensor.entranceFull() ? "FULL" : "not full", robot.colorSensor.lane().count()));
+        }
         log.put("/Lane/HeldWhileIntakingMs", full.heldWhileIntakingMs());
         // Full on and off as events, with the tracker's count: full then three or four shots means it was.
         // With the lane beam the robot's full needs the beam too: say when the two disagree.

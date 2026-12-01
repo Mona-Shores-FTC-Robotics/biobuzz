@@ -7,6 +7,7 @@ import org.firstinspires.ftc.teamcode.opmodes.GardenGather;
 import org.firstinspires.ftc.teamcode.opmodes.TeleOpConfig;
 import org.firstinspires.ftc.teamcode.opmodes.auto.LaunchCards;
 import org.firstinspires.ftc.teamcode.subsystems.ColorSensorSubsystem;
+import org.firstinspires.ftc.teamcode.subsystems.FeedGateSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.FlowerStickSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.IndicatorSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.IntakeSubsystem;
@@ -169,6 +170,15 @@ public final class RobotDifferences {
                     FlowerPicker.routine = FlowerPicker.Routine.MULTI_PUSH;
                     FlowerPicker.stick.autoRetractAfterBackIn = 12.0;
                 });
+
+        differs(RobotIdentity.TEAM_19429,
+                "Feed gate blocks at 0.75, not the shared 0.82 (mentor, 1 Dec 2026)",
+                () -> FeedGateSubsystem.blockingPosition = 0.75);
+        differs(RobotIdentity.TEAM_19429,
+                "A second colour sensor at spot 3 of 4 (I2C bus 3) calls the lane full, the entrance sensor keeping"
+                        + " colours, count and reject: its entrance full was wrong both ways in the 29 Nov Autos;"
+                        + " a trial, to see how often spot 3 is right (mentor, 1 Dec 2026)",
+                () -> ColorSensorSubsystem.spot3Full = true);
 
         // ---------------------------------------------------------------- 20245 (Ultraviolet)
         // The shared values were mostly measured on 20245.

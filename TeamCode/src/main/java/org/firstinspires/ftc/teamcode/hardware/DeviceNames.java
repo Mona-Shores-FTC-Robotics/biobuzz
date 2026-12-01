@@ -174,6 +174,13 @@ public final class DeviceNames {
     public static final String COLOR_SENSOR = "colorSensor";
 
     /**
+     * A second REV Color Sensor V3 in the transfer, at spot 3 of 4 (the entrance sensor, {@link #COLOR_SENSOR},
+     * is at spot 4): with {@code ColorSensorSubsystem.spot3Full} on, it calls the lane full. Its own I2C bus (two
+     * V3s share an address): Control Hub bus 3 on 19429. <b>Optional</b> ({@link #SPOT3_COLOR_SENSOR}).
+     */
+    public static final String LANE_COLOR_SENSOR = "laneColorSensor";
+
+    /**
      * An IR break-beam across the launcher's throat, between the feed gate and the flywheels' nip
      * (#505): it sees each ball leave ({@code subsystems/BeamBreakSubsystem}). A Control Hub digital
      * channel. <b>Optional</b> ({@link #BEAM_BREAKS}): not fitted on either robot yet (22 Nov 2026);
@@ -344,16 +351,25 @@ public final class DeviceNames {
             new Device(CORNER_WHEEL_LEFT, Kind.CR_SERVO),
             new Device(CORNER_WHEEL_RIGHT, Kind.CR_SERVO)));
 
+    /**
+     * The second colour sensor, at spot 3 ({@link #LANE_COLOR_SENSOR}), optional as the {@link #BEAM_BREAKS} are:
+     * fitted to 19429 for a trial (mentor, 1 Dec 2026). The code looks it up only with
+     * {@code ColorSensorSubsystem.spot3Full} on (a {@code RobotDifferences} line), and then fails loudly if the XML
+     * lacks it.
+     */
+    public static final List<Device> SPOT3_COLOR_SENSOR = Collections.singletonList(
+            new Device(LANE_COLOR_SENSOR, Kind.I2C));
+
     /** The second indicator lights ({@link #INDICATOR_2}), optional as the {@link #BEAM_BREAKS} are. */
     public static final List<Device> SECOND_INDICATOR = Collections.singletonList(
             new Device(INDICATOR_2, Kind.SERVO));
 
     /**
      * Every optional device a competition robot may carry: {@link #BEAM_BREAKS}, {@link #TURRET_HOME_SWITCH},
-     * {@link #CORNER_WHEELS} and {@link #SECOND_INDICATOR}.
+     * {@link #CORNER_WHEELS}, {@link #SECOND_INDICATOR} and {@link #SPOT3_COLOR_SENSOR}.
      */
     public static final List<Device> COMPETITION_OPTIONAL =
-            union(BEAM_BREAKS, TURRET_HOME_SWITCH, CORNER_WHEELS, SECOND_INDICATOR);
+            union(BEAM_BREAKS, TURRET_HOME_SWITCH, CORNER_WHEELS, SECOND_INDICATOR, SPOT3_COLOR_SENSOR);
 
     public static final List<Device> ALL = union(ROBOT_19429, COMPETITION_ROBOT, LAUNCHER_BENCH, COMPETITION_OPTIONAL);
 
