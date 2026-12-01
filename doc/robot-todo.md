@@ -424,6 +424,11 @@ tripod over the GARDEN corner, filming from above. `doc/corner-wheels.md` has th
       health line says "I2C 400 kHz". **Good:** `read_logs.py loopcost` shows a read well under the 6.6 ms median it costs
       now, and the Robot page's colours look the same. **Stop:** the health line says "unchanged" (the SDK would not set
       it) or the sensor reads all zero at 400 kHz: leave it off. Then a `RobotDifferences` line, or the shared value.
+- [ ] **Pinpoint at 400 kHz (`DriveSubsystem.pinpointFastI2c`, off), 19429, only after the colour sensors' 400 kHz
+      passes.** Basic Drive 2 min and one R-Solo with it off, then on (Panels, INIT again). The match log's health line
+      says "Pinpoint present (…, I2C 400 kHz)". **Good:** `loopcost`'s loop median drops, the drive subsystem's ms
+      (`/Loop/Subsystem/DriveSubsystemMs`) drops, the robot drives and holds paths as before, and no Pinpoint fault.
+      **Stop:** any Pinpoint fault, a jumpy pose or a path that wanders: off, and push the logs.
 - [ ] **Open: R503's servo count on 19429.** With both corner wheels it has 9 servos (the indicator light not
       counted), one over R503's 8. The mentor has set it aside for now (26 Nov 2026); the options are in
       `doc/corner-wheels.md` §4. Settle it before inspection at the next event.
