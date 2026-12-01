@@ -21,8 +21,8 @@ How it holds, snapped (FOOT off): it snaps on sideways; it does not slide along 
 the rail and spring outward as their tongues ride over the rail's back corners, then click into the T-slots of the
 rail's front and rear faces. The back is one solid block joining the two sensor housings (so neither can be knocked
 off); the arms are the springs. The arms sit ARM_SQUEEZE closer than the rail is wide, so
-the clip grips and stays where it is slid to: the beam's height is set by hand, on the robot. Then the lock: an M3 nut sits in a
-pocket in the back wall's inner face (dropped in before the clip goes on; the rail then keeps it there), and an
+the clip grips and stays where it is slid to: the beam's height is set by hand, on the robot. Then the lock: an M3 nut is pressed into a
+pocket in the back wall's inner face (pulled in with the screw before the clip goes on; the rail then backs it), and an
 M3 x 10 from outside runs through it onto the floor of the rail's back slot. Tightened, it pushes the rail against the
 two tongues: the clip can no longer slide or come off. Nothing goes into the rail (no T-nut).
 
@@ -112,7 +112,8 @@ SLIT = 0.6                   # the slit that frees the spring wall from the floo
 SLIT_FROM = 4.0              # ...from this far behind the housing's front
 WINDOW = 6.0
 M3_CLEAR = 3.4
-M3_NUT_AF = 5.7              # an M3 nut (5.5 across flats) dropped in from the rail side before the clip goes on
+M3_NUT_AF = 5.5              # an M3 nut is 5.5 across flats: the pocket is the same size, so the nut presses in
+                             # and stays (pull it in with the lock screw from outside). Loose: 5.4. Will not go in: 5.6
 M3_NUT_T = 2.6
 LOCK_BOSS = 2.6              # plastic behind the nut, with the back wall: 2 mm
 M3_HEAD_D = 6.6              # the counterbore for the lock screw's button head and its hex key

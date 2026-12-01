@@ -91,8 +91,9 @@ Change the number in `rail_saddle.py`, run it, print again.
 
 The same housings, back and sensors, with nothing under the rail's end: the star wheel stays on. Push it onto the
 rail from the outboard side; the two arms spring over the rail's back corners and a tongue on each clicks into the
-T-slot of the rail's front and rear face. Slide it to height. Then the lock: an M3 nut dropped into the pocket in the
-back wall's inner face before it goes on, and an **M3 x 10** button head down the hole in the back, through the nut,
+T-slot of the rail's front and rear face. Slide it to height. Then the lock: an M3 nut pressed into the pocket in the
+back wall's inner face before it goes on (start it by hand, then pull it home with the screw from outside, and back
+the screw out again; it stays put), and an **M3 x 10** button head down the hole in the back, through the nut,
 onto the floor of the rail's back slot. Tightened, it pushes the rail against the two tongues, and the clip can
 neither slide nor come off.
 
