@@ -16,7 +16,8 @@ M3 T-nuts, the mentor's pick, or M4 into goRAIL nuts). Both in the one slot keep
 The nuts slide: line the clip's end up with the rail's end, then tighten.
 
 The sensor lies on the plate, LED face out, along the rail's end (behind a 1.6 mm side wall flush with it), LED end
-down past the rail's bottom face by DROP. It snaps in (mentor, 1 Dec 2026): LED end first under the lip on the
+down past the rail's bottom face by DROP. Crush ribs on both side walls grip its sides, as beam_fit_test's pockets do (the mentor's
+pick of its grips, 1 Dec 2026), and it snaps in: LED end first under the lip on the
 bottom wall, then pressed flat, the two side walls flexing out on their hooks' ramps and clicking back over the
 body's long edges. The side walls are cantilevers off the plate, slit from the bottom wall, so they flex. The M2 x 12
 through the body's hole into a nut in the plate's underside is a backup, not needed to hold it.
@@ -72,11 +73,20 @@ HOOK_OVER = 0.7              # each side wall's hook reaches this far over the b
                              # LED's d8 ring, which is 1 mm in from each side
 HOOK_LAND = 0.4              # the hook's flat face before its lead-in ramp
 HOOK_H = 1.6                 # the hook's height: the ramp the body's edge pushes the wall out on
+RIB_CRUSH = 0.25             # each crush rib reaches this far into the body's side: beam_fit_test's grips (PR #768,
+                             # 0.15 / 0.25 / 0.35, one notch per 0.1 on its wall); the mentor's pick, 1 Dec 2026
+RIB_BASE = 1.2               # a rib's width where it meets the wall (a triangle in plan, the wall's full height)
+RIB_FROM_LED_END = (3.0, 11.0)   # the ribs along each side wall: clear of the body's side grooves (0.5 deep, 4 to 6 mm
+                             # from its wire end, so 14 to 16 from its LED end)
+GROOVES_FROM_LED_END = (14.0, 16.0)
 LIP = 0.8                    # the lip over the LED end: short of the LED's ring (1 mm in)
 LIP_T = 1.2
 LIP_GAP = 0.1                # the lip's and the hooks' undersides this far above the body's top (at BODY_T)
 
 assert RAIL_SCREW_LEN - EAR_T < SLOT_DEPTH      # the rail screw's tip stops short of the cavity's floor
+for _r in RIB_FROM_LED_END:                      # no rib in a side groove, none on the slit
+    assert not (GROOVES_FROM_LED_END[0] - RIB_BASE / 2 - 0.3 < _r < GROOVES_FROM_LED_END[1] + RIB_BASE / 2 + 0.3)
+    assert _r - RIB_BASE / 2 > SLIT
 
 
 def box(x0, x1, y0, y1, z0, z1):
@@ -114,6 +124,14 @@ def hook(x_face, toward, y0, y1, zh):
     return cq.Workplane("XZ", origin=(0, y1, 0)).polyline(pts).close().extrude(y1 - y0)
 
 
+def rib(x_face, side, y, z0, z1):
+    """A vertical crush rib on the side wall whose inner face is x_face (side +1: the wall is at +X), its tip
+    RIB_CRUSH into the body's side (FIT plus the crush past the wall's face)."""
+    tip = x_face - side * (FIT + RIB_CRUSH)
+    pts = [(x_face + side * 0.1, y - RIB_BASE / 2), (tip, y), (x_face + side * 0.1, y + RIB_BASE / 2)]
+    return cq.Workplane("XY").workplane(offset=z0).polyline(pts).close().extrude(z1 - z0)
+
+
 def rail_clip(hand="right"):
     L = layout()
     bx0, bx1, by0, by1, wall_x = L["bx0"], L["bx1"], L["by0"], L["by1"], L["wall_x"]
@@ -127,6 +145,8 @@ def rail_clip(hand="right"):
     for x0, x1, face, toward in ((wall_x, bx0 - FIT, bx0 - FIT, 1), (bx1 + FIT, 0, bx1 + FIT, -1)):
         part = part.union(box(x0, x1, wy0, by1, PLATE_T, zh + HOOK_H))   # the side walls, cantilevers off the plate
         part = part.union(hook(face, toward, wy0, by1, zh))
+        for r in RIB_FROM_LED_END:
+            part = part.union(rib(face, -toward, by0 + r, PLATE_T, zh))
     part = part.union(box(wall_x, 0, by0 - WALL, by0, PLATE_T, zh + LIP_T))              # the bottom wall
     part = part.union(box(bx0 - FIT, bx1 + FIT, by0 - WALL, by0 + LIP, zh, zh + LIP_T))  # ...and its lip
     for c in (z_hole(*L["m2"], -1, PLATE_T + 1, S_CLEAR),
