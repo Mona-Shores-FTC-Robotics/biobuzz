@@ -36,6 +36,11 @@ import java.util.Locale;
  * <p>Every break (its length, the count it came at) and each spot's summary go to the match log as "beam spot"
  * events, with {@code /BeamSpot/*} keys every loop, beside the colour sensor's own, so a session can read them.
  *
+ * <p>What moves: nothing in INIT, which already reads the beam (tape it in place there). After PLAY the turret
+ * holds where it is (Triangle 1 s in INIT first, to drop a carried zero), and only the buttons move anything: the
+ * sticks drive, Cross runs the intake roller, the star wheels, the prefeed and the corner wheels inward, Circle
+ * backs them out. The NECTAR reject is off here, so nothing runs backwards on its own.
+ *
  * <p>Like {@code LaneFullBench} it runs the whole robot. It looks up its beam itself, as {@code CornerWheelBench}
  * looks up its servos, so it runs before a robot has a beam's {@code RobotDifferences} line; a missing device
  * stops it with what to add.
@@ -70,6 +75,12 @@ public class BeamSpotBench extends RobotOpMode {
                     + " the robot's XML, full TeamCode install, Activate.");
         }
         beam.setMode(DigitalChannel.Mode.INPUT);
+        // The bench takes every piece in: no NECTAR reject. A bench run has no Auto's NECTAR choice, so the
+        // colour sensor would otherwise spit out every NECTAR (keepOwnNectarByDefault off), running the roller,
+        // stars and prefeed backwards on their own, and the NECTAR this bench is for would never reach the
+        // beam. Nothing here feeds (the gate stays shut), and nothing here is a match.
+        robot.intake.rejectWhile(() -> false);
+        robot.intake.holdOffWhile(() -> false);
         driver.note("D-pad left / right", "Spot number");
         driver.note("Cross (tap)", "Intake on / off");
         driver.note("Circle (hold)", "Eject");
