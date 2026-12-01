@@ -1835,7 +1835,7 @@ public abstract class RobotOpMode extends OpMode {
         // The spot-3 sensor, when it calls full (ColorSensorSubsystem.spot3Full): its reading, its full and the
         // entrance's, side by side, to see how often each is right.
         if (robot.colorSensor.usesSpot3()) {
-            if (robot.colorSensor.fresh()) {
+            if (robot.colorSensor.spot3Fresh()) {
                 log.put("/ColorSensor3/Red", robot.colorSensor.spot3Red());
                 log.put("/ColorSensor3/Green", robot.colorSensor.spot3Green());
                 log.put("/ColorSensor3/Blue", robot.colorSensor.spot3Blue());

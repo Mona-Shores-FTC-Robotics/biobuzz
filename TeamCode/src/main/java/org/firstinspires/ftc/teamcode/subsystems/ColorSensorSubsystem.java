@@ -331,6 +331,10 @@ public class ColorSensorSubsystem implements Subsystem {
     private float spot3Blue;
     private float spot3Alpha;
     private boolean spot3Plausible = true;
+    /** The entrance was read last loop: spot 3 reads this loop, so no loop pays for two I2C reads. */
+    private boolean spot3Due;
+    /** Whether the latest {@link #update()} read spot 3. */
+    private boolean spot3Fresh;
     /** The lane beam ({@code BeamBreakSubsystem.lane()}); null while none is fitted, and full is the colour sensor's alone. */
     private BeamBreak laneBeam;
     private final NectarReject reject = new NectarReject();
@@ -398,6 +402,7 @@ public class ColorSensorSubsystem implements Subsystem {
     @Override
     public void initialize() {
         read(System.nanoTime());
+        readSpot3();
         lastUpdateNs = lastReadNs;
         watching = false;
         atInit = allZero()
@@ -427,6 +432,18 @@ public class ColorSensorSubsystem implements Subsystem {
         fresh = readDue(everRead, (now - lastReadNs) / 1_000_000L, canMove, watching,
                 readEveryMs, readIdleEveryMs);
         watching = canMove;
+        // One I2C read a loop (1 Dec 2026: two in one loop slowed 19429's loop from 20 to 31 ms and the
+        // drive felt laggy): spot 3 reads the loop after the entrance, and the entrance waits a loop if
+        // both fall due together.
+        spot3Fresh = false;
+        if (spot3Due) {
+            readSpot3();
+            spot3Fresh = true;
+            spot3Due = false;
+            fresh = false;
+        } else if (fresh && spot3Sensor != null) {
+            spot3Due = true;
+        }
         if (fresh) {
             read(now);
             plausible = NectarReject.plausible(red, green, blue, alpha, maxPlausibleChannel);
@@ -473,8 +490,8 @@ public class ColorSensorSubsystem implements Subsystem {
         }
         if (spot3Sensor != null) {
             if (ejecting) spot3LaneFull.clear();
-            // Read with the entrance sensor, at its rate: a piece that can move under one can under the other.
-            if (fresh && spot3Plausible) {
+            // Read the loop after the entrance sensor, at its rate: a piece that can move under one can under the other.
+            if (spot3Fresh && spot3Plausible) {
                 spot3LaneFull.step(now / 1_000_000L, spot3Alpha, intake.requested() == IntakeSubsystem.State.IN,
                         spot3PresentAbove, spot3LeaveBelow, spot3FullHoldS * 1000.0);
             }
@@ -695,14 +712,21 @@ public class ColorSensorSubsystem implements Subsystem {
         saturation = saturation(red, green, blue);
         lastReadNs = now;
         everRead = true;
-        if (spot3Sensor != null) {
-            NormalizedRGBA s = spot3Sensor.getNormalizedColors();
-            spot3Red = s.red;
-            spot3Green = s.green;
-            spot3Blue = s.blue;
-            spot3Alpha = s.alpha;
-            spot3Plausible = NectarReject.plausible(spot3Red, spot3Green, spot3Blue, spot3Alpha, maxPlausibleChannel);
-        }
+    }
+
+    private void readSpot3() {
+        if (spot3Sensor == null) return;
+        NormalizedRGBA s = spot3Sensor.getNormalizedColors();
+        spot3Red = s.red;
+        spot3Green = s.green;
+        spot3Blue = s.blue;
+        spot3Alpha = s.alpha;
+        spot3Plausible = NectarReject.plausible(spot3Red, spot3Green, spot3Blue, spot3Alpha, maxPlausibleChannel);
+    }
+
+    /** Whether the latest {@link #update()} read the spot-3 sensor; the log writes only fresh readings. */
+    public boolean spot3Fresh() {
+        return spot3Fresh;
     }
 
     @Override
