@@ -198,6 +198,45 @@ line; the `RobotDifferences` lines come with the switch item further down this g
       (0.5) above that time; a volley ended with balls still waiting in the lane (a gap between two) →
       note the gap's ms from the video.
 
+**The rail clips (`cad/rail-beam-clip/`, a sensor at the end of each goRAIL either side of the lane, the beam across the lane just under them, mentor 1 Dec 2026).**
+Which switch it gets (`laneFitted` for FULL, or another) depends on where along the lane it crosses: decide that
+with a session once it reads clean.
+
+- [ ] **First, find the spot by hand: Bench: Beam Spot** (mentor, 1 Dec 2026: a NECTAR may tear a clip off where
+      we drew it). Wire the receiver as `laneBeam` (its XML line uncommented with its digital channel; full
+      TeamCode install, Activate). Hold or tape the pair at a spot, D-pad left/right its number (write down what
+      each is), intake on empty, then balls one at a time, POLLEN and NECTAR, D-pad up as each comes to rest.
+      **Good:** "Lane empty: nothing broke it", no flickers, broken nearly all the time at 4 in and nearly never at
+      0 to 3, and no ball rubs the sensor or its wires. **Stop:** pull the log (`beam spot` events) and bring the
+      spots' numbers and a photo of each back to a session; the mount is drawn from the winner.
+- [ ] **Before printing:** the two goRAILs are fixed (they do not turn), the faces the clips go on look straight at
+      each other, and the clip (14.3 mm off the face, down to 14 mm below the rail's bottom face, flush with the
+      rail's end) catches no ball. **Stop:** any of these fails → a photo side-on with a ruler back to a session.
+- [ ] **Fit the two clips, a `right` and a `left`** (`cad/rail-beam-clip/README.md`), M3 x 6 into slide-in M3 T-nuts. **Good:**
+      Check: Hardware reads clear with the lane empty and broken with a ball in the beam, in 10 tries with the ball
+      turned each time. **Stop:** clear with a ball there → the beam lines up with the ball's holes or misses its
+      middle; note which and by how many mm (`DROP` moves the beam).
+
+## Spot-3 colour sensor calls full (19429, from 1 Dec 2026; PR: spot-3 colour sensor)
+
+A second REV Color Sensor V3 at spot 3 of 4, `laneColorSensor` on the Control Hub's I2C bus 3, calls the lane full
+(`ColorSensorSubsystem.spot3Full`, 19429's `RobotDifferences` line); the entrance sensor keeps colours, count and
+reject. Full TeamCode install (an XML changed), Activate.
+
+- [ ] **Check: Hardware** lists `laneColorSensor` answering; INIT's Robot page shows "Spot 3 sensor" with a
+      brightness that rises with a ball held under it. **Stop:** all zero → the wrong bus or unplugged.
+- [ ] **Loop time:** `LoopTimeBaseline` before and after (a second I2C read when the sensors read). **Good:** within
+      3 ms.
+- [ ] **Bench: Lane Full, 6 loads, POLLEN and NECTAR:** each count's line reads `FULL n of n` at 4 and `0 of n` at
+      1 to 3, beside the entrance's own tally. **Stop:** FULL at 3 (a third piece resting at spot 3, the layering) →
+      note how often, and the spot-3 empty and parked brightness from the log (`/ColorSensor3/Alpha`), to set
+      `spot3FullHoldS` or `spot3PresentAbove`.
+- [ ] **Feed gate at 0.75** (19429's line, mentor 1 Dec): Launch Test, gate shut holds a ball, opens cleanly.
+- [ ] **Spot 3's colour, NECTAR (log only so far):** Bench: Lane Full, a few red and a few blue NECTARs each parked at
+      spot 3 (the last ball of a load), POLLEN between; pull the log. **Good:** `/Lane/Spot3WouldReject` is 1 under
+      every wrong NECTAR and never under a POLLEN or our own NECTAR (`/ColorSensor3/HueDeg`: POLLEN read 84° to 90°
+      there on 1 Dec). Then a session lets spot 3 hold the feed gate shut on a wrong NECTAR.
+
 ## Turret encoder to a drive socket (both robots, before the State Championship from 10 Dec)
 
 Code is ready and off on both robots (PR #712). Today the turret's
