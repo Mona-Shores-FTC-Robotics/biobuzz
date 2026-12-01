@@ -41,7 +41,7 @@ import java.util.function.IntSupplier;
  *       R2 past a full lane runs the intake, never these.</li>
  *   <li><b>No wrong NECTAR may be in the lane</b> ({@code ColorSensorSubsystem.wrongNectarMayBeIn()}) and none is
  *       being spat out: a wheel raking the opponent's NECTAR CONTROLs it (G408).</li>
- *   <li><b>The FLOWER stick is up</b>, unless {@link #spinWithStickDown} is on. A pick lowers it, and a spinning wheel on a FLOWER's side could pull
+ *   <li><b>The FLOWER stick is up</b>, only with {@link #spinWithStickDown} off (it is on). A pick lowers it, and a spinning wheel on a FLOWER's side could pull
  *       POLLEN out through it (G418). With the stick down, its arm lies between each wheel and the mouth
  *       anyway.</li>
  * </ul>
@@ -65,13 +65,11 @@ public class CornerWheelSubsystem implements Subsystem {
     public static boolean rightServo = true;
 
     /**
-     * Keep raking with the FLOWER stick down (in a FLOWER pick, TeleOp or Auto). <b>Off</b>: the stick-down
-     * rule below stops the wheels. A trial switch (mentor, 1 Dec 2026: with 19429's sideways wheels and passive
-     * stick the wheels stopped during the button pick, and should keep spinning); on, a wheel on a FLOWER's side
-     * risks G418 ("attempts to pull POLLEN through the side of the FLOWER", likely STRATEGIC), so it is the
-     * mentor's call after picks are filmed. Turned on in Panels for the test, or a {@code RobotDifferences} line.
+     * Keep raking with the FLOWER stick down (in a FLOWER pick, TeleOp or Auto). <b>On</b> (mentor, 1 Dec 2026:
+     * "wheels definitely must be spinning while the FLOWER stick is down"; the wheels do not pull POLLEN through a
+     * FLOWER's side, so G418 does not apply). Off brings back the stick-down rule below.
      */
-    public static boolean spinWithStickDown = false;
+    public static boolean spinWithStickDown = true;
 
     /** Servo power while raking, 0 to 1. Full: the TPU flaps should throw a ball, not nudge it. Not tuned. */
     public static double power = 1.0;

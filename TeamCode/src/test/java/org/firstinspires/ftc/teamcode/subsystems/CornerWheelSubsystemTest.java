@@ -265,12 +265,12 @@ public class CornerWheelSubsystemTest {
         }
     }
 
-    /** The trial switch lets the wheels rake with the stick down; off, the stick still stops them. */
+    /** The wheels rake with the stick down (mentor, 1 Dec 2026); with the switch off, the stick stops them. */
     @Test
     public void spinWithStickDownKeepsThemRaking() {
         assertTrue(CornerWheelSubsystem.stickStops(true, false));
         assertFalse(CornerWheelSubsystem.stickStops(true, true));
         assertFalse(CornerWheelSubsystem.stickStops(false, false));
-        assertFalse("off by default", CornerWheelSubsystem.spinWithStickDown);
+        assertTrue("on by default", CornerWheelSubsystem.spinWithStickDown);
     }
 }
