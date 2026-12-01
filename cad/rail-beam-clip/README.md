@@ -1,5 +1,32 @@
 # Rail beam clip: an Adafruit 2168 at the end of a goRAIL, beam across the lane
 
+**Print the sleeve, not the clip** (1 Dec 2026). The clip below bolts flat onto the rail's lane face and lays the
+sensor on it, so it reaches 14.3 mm into the lane, where a NECTAR riding the rail tears it off. `rail_sleeve`
+wraps the rail's end instead (top, back and bottom, never the lane face) and holds the sensor under the rail with its
+LED looking out through a window flush with the lane face. A ball that clears the rail clears it.
+
+![The sleeve](rail_sleeve.png)
+
+| File | What it is | Print |
+|---|---|---|
+| `rail_sleeve_right.stl` / `.3mf` | 34.0 x 26.2 x 39.6 mm. Back wall down, as exported | 1 per robot |
+| `rail_sleeve_left.stl` / `.3mf` | Its mirror image (same hand rule as the clip, below) | 1 per robot |
+| `rail_sleeve_*.step` | In the rail's frame (end at X 0, lane face at Y 0, bottom face at Z 0), for placing in Onshape | |
+| `rail_sleeve.py`, `render_sleeve.py` | Make them and `rail_sleeve.png`. Every size is a constant at the top | as below |
+
+- **The rail must not turn.** In the 31 Oct CAD the two 48 mm goRAILs sit on the star wheels' axis, as their hubs.
+  A sleeve on a turning rail turns with it.
+- **Fitting:** slide an M3 slide-in T-nut into the back face's slot from the rail's end, slide the sleeve on (its two
+  tongues ride in the top and bottom slots), and fix it with one **M3 x 6** button head through the back wall,
+  17 mm from the rail's end. Then slide the sensor into the pocket under the rail from the rail's end, LED end first
+  and LED face toward the lane, until it stops. Crush ribs above and below hold it; the wires leave at the rail's end.
+- **Where the beam crosses:** 6.7 mm under the rail's bottom face, 26.9 mm in from its end. `SENSOR_DROP` lowers it
+  (the pocket moves down, still behind the lane face).
+- **Needs** the rail's back face reachable for the screw, 2 mm of room over its top and the 15 mm under it, for the
+  34 mm from its end. Check that before printing.
+
+## The clip (superseded)
+
 One printed clip holds one half of the Adafruit 2168 IR break beam (emitter or receiver) at the end of a goBILDA
 goRAIL (1109 series), snapped in between two side walls with hooks: the sensor along the rail's end (behind a
 1.6 mm wall flush with it), hanging past the rail's bottom corner, its LED looking

@@ -209,7 +209,12 @@ with a session once it reads clean.
       **Good:** "Lane empty: nothing broke it", no flickers, broken nearly all the time at 4 in and nearly never at
       0 to 3, and no ball rubs the sensor or its wires. **Stop:** pull the log (`beam spot` events) and bring the
       spots' numbers and a photo of each back to a session; the mount is drawn from the winner.
-- [ ] **Before printing:** the two goRAILs are fixed (they do not turn), the faces the clips go on look straight at
+- [ ] **Print the sleeve, not the clip** (`rail_sleeve_right` and `_left`, `cad/rail-beam-clip/README.md`, 1 Dec 2026):
+      the clip reaches 14.3 mm into the lane; the sleeve wraps the rail and keeps the sensor behind its lane face.
+      **Before printing:** the rails do not turn (in the old CAD the 48 mm goRAILs are the star wheels' hubs), the back
+      face is reachable for the M3, and there is 15 mm free under each rail for 34 mm from its end. **Stop:** any fails →
+      a photo of that rail's end, side-on with a ruler, back to a session.
+- [ ] **Before printing (the clip, only if the sleeve is not used):** the two goRAILs are fixed (they do not turn), the faces the clips go on look straight at
       each other, and the clip (14.3 mm off the face, down to 14 mm below the rail's bottom face, flush with the
       rail's end) catches no ball. **Stop:** any of these fails → a photo side-on with a ruler back to a session.
 - [ ] **Fit the two clips, a `right` and a `left`** (`cad/rail-beam-clip/README.md`), M3 x 6 into slide-in M3 T-nuts. **Good:**
