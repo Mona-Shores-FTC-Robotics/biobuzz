@@ -69,7 +69,9 @@ BODY_L = 20.0
 BODY_W = 10.0
 BODY_T = 9.0                 # the QT50CM datasheet (mentor, 27 Nov 2026); the model measures 8.1, see the README
 DOME_H = 4.8                 # the LED's dome top above the body's face (the model): it must stay under the lane floor
-DOME_CLEAR = 0.3             # ...this far under the floor's top face, where the waiting ball rests
+DOME_CLEAR = 1.3             # ...this far under the floor's top face, where the waiting ball rests: 1 mm more than
+                             # #768's 0.3 (mentor, 1 Dec 2026: no calipers, so one shot), for a dome up to 5.8 mm
+                             # proud (Adafruit's photo: about 4 to 5); the sled hangs 1 mm lower for it
 LED_FROM_END = 5.0           # LED centre from the nearer end; the wires leave the other end
 FIT = 0.3                    # clearance per side around the body
 # ---- the channel (goBILDA 11-hole Mini U-Channel, measured off the CAD) ----

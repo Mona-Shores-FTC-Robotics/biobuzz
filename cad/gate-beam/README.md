@@ -61,8 +61,8 @@ from below if a hand reaches. `HOLD = "tape"` in the script makes the plain-boss
 A ring 13.6 mm across stands up into the floor's 14 mm hole, its top 0.3 mm under the lane floor's top face where the
 ball rolls: nothing rises above the floor. It is cut away over the sensor's pocket, so the emitter still presses
 straight in from the top (LED face up, between crush ribs at 0.35); what stays, two arcs either side and a sliver at
-the LED end, centres the sled on the hole, beside the pins. Everything else is #768's sled: its pins and its 3.1 mm
-hang below the channel's edges. Its backup screw (an M3 x 10 through the open side's wall hole) now self-taps into a
+the LED end, centres the sled on the hole, beside the pins. Everything else is #768's sled: its pins, and it hangs below the channel's edges
+(4.1 mm here, the emitter 1 mm lower than #768's so a taller dome stays under the floor). Its backup screw (an M3 x 10 through the open side's wall hole) now self-taps into a
 2.5 mm pilot in the sled's side: no nut slot.
 
 ## Fitting the emitter sled (from below)
@@ -78,4 +78,5 @@ hang below the channel's edges. Its backup screw (an M3 x 10 through the open si
    LED end), a 2.5 mm **pilot hole** goes into the sled behind a side-wall hole: an M3 x 10 button head through that
    wall hole self-taps into it.
 
-It hangs 3.1 mm below the channel's bottom edges (the LED's dome must stay under the lane floor): check that room.
+It hangs 4.1 mm below the channel's bottom edges: the emitter sits low enough that a dome up to 5.8 mm proud of
+the housing (Adafruit's photo: about 4 to 5; the model 4.8) stays under the lane floor. Check that room under the channel.
