@@ -5,7 +5,7 @@ upright and fixed (each is a star wheel's bearing housing: cross channel above, 
 slides over an end, and balls press against them and round their corners. `rail_saddle` is a C-clip that pushes on
 from the outboard side and clicks into the front and rear T-slots; the same part goes on both rails. Its two sensors
 sit outboard of the rail (the mentor's sketch), looking past the rail's front and rear faces: two beams across the
-lane, 39 mm apart, the LEDs 1.2 mm below the rail's end with the clip flush (`DROP`), as low as the star wheel allows.
+lane, 39 mm apart, the LEDs 1.8 mm above the rail's end (`DROP` 5: the housings hang no lower than the foot's screw heads, 7.3 mm over the star wheel).
 
 - **Sensors:** push each in from the open back until the hook clicks, then an **M2 x 16** from the back through its mounting hole,
   cutting its own thread in a pilot hole in the print (no nut). On the bench, before the clip goes on.

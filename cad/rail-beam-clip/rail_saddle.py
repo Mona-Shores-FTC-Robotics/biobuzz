@@ -95,10 +95,10 @@ SETBACK = RAIL_W + 0.2       # the housings' fronts this far behind the rail's l
                              # hugging the rail bulges round its corners into the space beside it (a NECTAR passes
                              # right behind the left rail), so nothing is beside the rail but the two thin arms.
                              # 0 puts the housings beside the rail, flush with its lane face
-DROP = 8.0                   # the housings hang this far below the clip's bottom (the rail's end, with the clip
-                             # flush): the LEDs as low as they go (mentor, 1 Dec 2026: a POLLEN only just reaches the
-                             # rail's end). The star wheel's top is about 13 mm under the rail's end in the 31 Oct CAD:
-                             # check what is left over it on the robot
+DROP = 5.0                   # the housings hang this far below the rail's end: level with the foot's screw heads
+                             # (3 mm of plate and a 2.2 mm button head), so they take no more of the 12.5 mm over the
+                             # star wheel (measured, 1 Dec 2026) than the bolts already do: 7.3 mm stays clear. The LEDs
+                             # are then 1.8 mm above the rail's end. 0: nothing but the foot below the rail, LEDs 6.8 up
 ARM_FROM = 0.0               # the arms reach forward to here: 0, flush with the rail's lane face (mentor, 1 Dec 2026).
                              # They end at the rail's end below: nothing hangs under it but the housings and the foot
 LED_SETBACK = 0.3            # the LED's dome tip this far behind the lane face's plane
