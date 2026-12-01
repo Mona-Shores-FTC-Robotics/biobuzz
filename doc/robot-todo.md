@@ -209,9 +209,9 @@ decides (FULL, a count, a direction) wait on a session once the first reads clea
       LED shows centred down the tunnel in the ramp; an M2 x 16 through its mounting hole bites and pulls it snug.
       **Stop:** any of these fails → the table in `cad/rail-beam-clip/README.md` says which number to change; note
       what happened and bring it to a session.
-- [ ] **Fit it to the left rail** (snap-on: M3 nut in its pocket, push on from the outboard side, slide so the
-      housings' undersides are 5 mm below the rail's end, M3 x 10 lock screw; **Good:** it cannot be slid or pulled
-      off by hand. Bolted: star wheel and spacer off the shaft, clip up over the shaft, M4 x 8 button heads
+- [ ] **Fit it to the left rail** (snap-on: push on from the outboard side, slide so the
+      housings' undersides are 5 mm below the rail's end; **Good:** it does not slide or pull off by hand. If it
+      does, an M3 x 16 into the hole in its back, snug. Bolted: star wheel and spacer off the shaft, clip up over the shaft, M4 x 8 button heads
       into the rail's end, spacer and wheel back). **Good:** the arms pass either side of the rail without forcing,
       the plate sits flat on the rail's end, all four holes line up, the shaft turns by hand without rubbing, and
       nothing is within reach of the clip's outboard side (it stands 14 mm off the rail's back face). **Stop:** the

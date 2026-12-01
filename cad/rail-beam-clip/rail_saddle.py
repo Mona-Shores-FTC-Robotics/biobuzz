@@ -21,9 +21,8 @@ How it holds, snapped (FOOT off): it snaps on sideways; it does not slide along 
 the rail and spring outward as their tongues ride over the rail's back corners, then click into the T-slots of the
 rail's front and rear faces. The back is one solid block joining the two sensor housings (so neither can be knocked
 off); the arms are the springs. The arms sit ARM_SQUEEZE closer than the rail is wide, so
-the clip grips and stays where it is slid to: the beam's height is set by hand, on the robot. Then the lock: an M3 nut is pressed into a
-pocket in the back wall's inner face (pulled in with the screw before the clip goes on; the rail then backs it), and an
-M3 x 10 from outside runs through it onto the floor of the rail's back slot. Tightened, it pushes the rail against the
+the clip grips and stays where it is slid to: the beam's height is set by hand, on the robot. Then the lock, if wanted: an M3 x 16 from outside,
+straight into the solid back (it cuts its own thread; no nut), onto the floor of the rail's back slot. Tightened, it pushes the rail against the
 two tongues: the clip can no longer slide or come off. Nothing goes into the rail (no T-nut).
 
 The sensors: each pushes into its pocket from the outboard side (the pocket has no back), LED end down, LED face
@@ -112,11 +111,9 @@ SLIT = 0.6                   # the slit that frees the spring wall from the floo
 SLIT_FROM = 4.0              # ...from this far behind the housing's front
 WINDOW = 6.0
 M3_CLEAR = 3.4
-M3_NUT_AF = 5.5              # an M3 nut is 5.5 across flats: the pocket is the same size, so the nut presses in
-                             # and stays (pull it in with the lock screw from outside). Loose: 5.4. Will not go in: 5.6
-M3_NUT_T = 2.6
-LOCK_BOSS = 2.6              # plastic behind the nut, with the back wall: 2 mm
-M3_HEAD_D = 6.6              # the counterbore for the lock screw's button head and its hex key
+M3_PILOT = 2.7               # the pilot hole an M3 screw cuts its own thread in
+LOCK_SINK = 3.0              # the lock screw's head sinks this far into the back
+M3_HEAD_D = 6.6              # the counterbore for the lock screw's head and its hex key
 
 HEIGHT = FLOOR + BODY_L + 0.4
 assert 0 <= DROP < HEIGHT - 8
@@ -213,7 +210,7 @@ def rail_saddle(setback=None, rear_setback=None):
     # the bridge: one solid block behind the back wall, joining the two housings so neither can be knocked off.
     # The back is now stiff; the arms are the springs
     y_in = L["back"]
-    y_out = max(setback + L["yp1"], rear_setback + L["yp1"], y_in + BACK_T + LOCK_BOSS)
+    y_out = max(setback + L["yp1"], rear_setback + L["yp1"], y_in + BACK_T + LOCK_SINK + 3.0)
     part = part.union(box(-L["xa"], L["xa"], y_in + BACK_T - 0.01, y_out, -DROP, HEIGHT - DROP))
     if FOOT:
         # the foot: a plate under the whole of the rail's end and the arms, a hole for the shaft and its spacer, a
@@ -230,17 +227,15 @@ def rail_saddle(setback=None, rear_setback=None):
                                 .circle(M4_CLEAR / 2).extrude(FOOT_T + 0.2))
         part = part.union(foot)
     else:
-        # the lock: an M3 nut trapped in the back wall's inner face, an M3 x 10 button head from outside, its head down a
-        # counterbore in the bridge, onto the floor of the rail's back slot. Tightened, it pushes the rail against the
-        # two tongues
+        # the lock, if it is wanted: an M3 x 16 from outside straight into the solid back, cutting its own thread
+        # in a pilot hole (no nut), its tip onto the floor of the rail's back slot. Tightened, it pushes the rail
+        # against the two tongues. The clip holds without it; fit it if the clip creeps
         zl = (HEIGHT - DROP) / 2
-        y_seat = y_in + M3_NUT_T + LOCK_BOSS - 0.6                       # where the screw's head sits
-        part = part.cut(cq.Workplane("XZ", origin=(0, y_out + 0.1, 0)).center(0, zl).circle(M3_CLEAR / 2)
+        y_seat = y_out - LOCK_SINK                                   # the head goes this far in, out of the way
+        part = part.cut(cq.Workplane("XZ", origin=(0, y_out + 0.1, 0)).center(0, zl).circle(M3_PILOT / 2)
                         .extrude(y_out - y_in + 0.2))
         part = part.cut(cq.Workplane("XZ", origin=(0, y_out + 0.1, 0)).center(0, zl).circle(M3_HEAD_D / 2)
                         .extrude(y_out - y_seat + 0.1))
-        part = part.cut(cq.Workplane("XZ", origin=(0, y_in + M3_NUT_T, 0)).center(0, zl).polygon(6, M3_NUT_AF / 0.866)
-                        .extrude(M3_NUT_T + 0.1))
     return part
 
 

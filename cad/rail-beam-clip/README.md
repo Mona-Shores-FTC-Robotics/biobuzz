@@ -91,16 +91,16 @@ Change the number in `rail_saddle.py`, run it, print again.
 
 The same housings, back and sensors, with nothing under the rail's end: the star wheel stays on. Push it onto the
 rail from the outboard side; the two arms spring over the rail's back corners and a tongue on each clicks into the
-T-slot of the rail's front and rear face. Slide it to height. Then the lock: an M3 nut pressed into the pocket in the
-back wall's inner face before it goes on (start it by hand, then pull it home with the screw from outside, and back
-the screw out again; it stays put), and an **M3 x 10** button head down the hole in the back, through the nut,
-onto the floor of the rail's back slot. Tightened, it pushes the rail against the two tongues, and the clip can
-neither slide nor come off.
+T-slot of the rail's front and rear face. Slide it to height. That is all it needs.
 
-![Where the lock screw's nut sits](rail_saddle_snap_lock.png)
+**The lock screw is optional**, for a clip that creeps: an **M3 x 16** into the hole in the back. It cuts its own
+thread in the clip's solid back (no nut), and its tip pushes on the floor of the rail's back slot, which pulls the
+two tongues hard against the rail's slots. Snug, not hard.
+
+![How the optional lock screw holds](rail_saddle_snap_lock.png)
 
 Against the bolted one: it goes on in a minute and its height is set by hand, but it hangs on two 2 mm plastic arms
-and one screw's friction, and its ramps are shorter (a slit keeps each off its arm, which must spring), so there is a
+(and one screw's push, if fitted), and its ramps are shorter (a slit keeps each off its arm, which must spring), so there is a
 small pocket between ramp and arm. Try it first; if it creeps or a ball shifts it, the bolted one is the answer. Too
 stiff to snap on or it pops off: `TONGUE_D` 0.8 down or up 0.2.
 
