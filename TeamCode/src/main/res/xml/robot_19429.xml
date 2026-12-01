@@ -122,8 +122,15 @@
                  (BeamBreakSubsystem.throatFitted or laneFitted = true). Full TeamCode
                  install, then Activate. doc/robot-todo.md has the bench checks.
             <DigitalDevice name="throatBeam" port="N" />
-            <DigitalDevice name="laneBeam" port="N" />
             -->
+
+            <!-- The lane beam, on trial for Bench: Beam Spot (mentor, 1 Dec 2026):
+                 the receiver in digital connector 4-5, its emitter powered from
+                 connector 2-3 (power only, no channel read). Its signal is read on
+                 the connector's second channel, 5, as the turret home switch's is
+                 on 1; if the bench never sees it change, try port="4". Nothing
+                 else reads it while BeamBreakSubsystem.laneFitted is off. -->
+            <DigitalDevice name="laneBeam" port="5" />
 
         </LynxModule>
 
