@@ -1,7 +1,7 @@
 # Turret hood: a flat deflector for centred POLLEN and NECTAR
 
-**Build hood A** (`hood_A.stl`): a flat face 15° off vertical, 100 mm long and 100 mm wide. It goes where Hood V59 was,
-with V59's two screws. Both pieces leave it at about **67°** (63–70° over the bounce's unknowns), close to the ~70° the
+**Build hood A** (`hood_A.stl`): a flat face 15° off vertical, 100 mm long and 100 mm wide. It goes on the turret where Hood V59 was, on the same channel:
+two screws at the bottom (V59's) and a cap that hooks over the channel's top, so no new holes are needed. Both pieces leave it at about **67°** (63–70° over the bounce's unknowns), close to the ~70° the
 current speed table implies. So the table should need only a small retune, not a new one.
 
 ![Hood A, the shot to the CELL, the three candidates](hood_design.png)
@@ -23,7 +23,7 @@ current speed table implies. So the table should need only a small retune, not a
 |---|---|---|---|---|---|---|
 | **A (build)** | **15°** | **442 mm (17.4 in)** | **67° (63–70)** | **77–90 %** | **8 mm** | e 0.30–0.55, μ 0.28–0.40 |
 | B | 17.5° | 445 mm (17.5 in) | 63° (58–67) | 74–88 % | 12 mm | e 0.35–0.50, μ 0.28–0.40 |
-| C | 12.5° | 438 mm (17.2 in) | 71° (68–73) | 81–92 % | 3 mm | e 0.35–0.68, μ 0.25–0.42 |
+| C | 12.5° | 444 mm (17.5 in) | 71° (68–73) | 81–92 % | 3 mm | e 0.35–0.68, μ 0.25–0.42 |
 
 - **A** is the balance. It's the steepest shot that still catches a POLLEN 8 mm off centre and fits the 18 in start size.
 - **B** catches a less well centred POLLEN (12 mm), but at a flatter angle that depends more on the bounce.
@@ -38,12 +38,14 @@ current speed table implies. So the table should need only a small retune, not a
 |---|---|
 | Face | Flat, 15.0° from vertical, leaning over the column toward the shot |
 | Face bottom edge | X −50.0 (50 mm behind the axis), Z 345.0, with a 2 mm chamfer below it to Z 342.8 |
-| Face top (lip) | X −24.1, Z 441.6 |
+| Face top (lip) | X −24.1, Z 441.6; the hood's flat top is Z 444.0 (17.5 in) |
 | Back face | X −56.0, flat on the 3-hole lowside channel's web (where V59's back was) |
 | Width | 100 mm, Y −49.5 to 50.5 (as V59) |
 | Bottom | Z 342.8, on the turret (as V59) |
 | Bottom screws | 2 × M4 × 10 at Y 16.5 and −15.5, Z 350.8, through the back into the Dual Block behind the web (V59's). Heads sit in Ø7.6 counterbores from the face side, with 3.4 mm of wall under them, below where any ball touches |
-| Top holes | 2 × Ø5.6 × 7 mm for M4 heat-set inserts, 72 mm above the bottom screws (Z 422.8), on the channel's 8 mm grid. Use them if the channel web has holes there. The Mini Quad Block V59 used on its top is not used |
+| Top | A cap over the channel's top end (Z 438.8, 0.5 mm clear) with a 2.5 mm lip 10 mm down behind its flanges' open ends (X −67.8). It holds the top with no screws. **Take off the Mini Quad Block** that sat on V59's top: the new hood fills that space |
+| Why this mount | The channel and its Dual Block are already on the turret's gear. The gear's own holes sit over the fixed bearing race, with 2.6 mm below them: no room for a nut, so nothing new can bolt to the gear. Ball hits push the face back and up, into the channel, which the cap and the two screws hold |
+| Sweep | Nothing fixed stands within 90 mm of the turret axis above the gear (31 Oct CAD). The hood's farthest point is 76 mm out, so it turns through its whole arc |
 
 ## Files
 
@@ -56,7 +58,7 @@ current speed table implies. So the table should need only a small retune, not a
 | `figure.py`, `why_pollen_misses.py`, `cad_model.py` | The figures. They read Hood V59 and the flywheels from `cad/advantagescope` |
 
 **Print:** PETG, 0.2 mm layers, 4 walls, 25 % gyroid, **on its side** (the STL's orientation), no supports. The face
-is then made of perimeters, smooth along the ball's travel. About 180 cm³ solid, roughly 80 g as printed.
+is then made of perimeters, smooth along the ball's travel. About 190 cm³ solid, roughly 85 g as printed.
 
 ## The model, and what it assumes
 

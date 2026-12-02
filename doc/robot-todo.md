@@ -30,12 +30,12 @@ says what it decides. Take a line off here when its item below is done.
 
 ## Turret hood A (2 Dec 2026, 20245 first, the new transfer fitted, HIVE upright, a phone at 240 fps) [cad/launcher-hood, branch claude/launcher-hood]
 
-- [ ] **Fit, before printing:** hold Hood V59 against the launcher with the turret at home and check against `cad/launcher-hood/README.md`:
-      its back on the channel web, its bottom on the turret, the two M4 × 10 into the Dual Block. Check that the channel
-      web has holes 72 mm above those screws (for the top pair). **Stop:** V59 is not on the robot as the 31 Oct CAD
-      has it → measure the face's distance from the column centre at its bottom and lip, and their heights, before printing.
+- [ ] **Fit, before printing:** with the turret at home, check the channel V59 hangs on against `cad/launcher-hood/README.md`:
+      V59's back on the channel's web, its bottom on the turret, the two M4 × 10 into the Dual Block, and the channel's top
+      end 96 mm above the turret (Z 438.8), with nothing on it but the Mini Quad Block, which comes off. **Stop:** the channel
+      is shorter or taller → `CHANNEL_TOP` in `parts.py`, print again.
 - [ ] **Clearance:** with A fitted, turn the turret through its whole arc by hand, and pass a NECTAR and a POLLEN up the
-      column by hand. **Good:** nothing rubs; the robot still fits the 18 in sizing box (A's top is 17.4 in). **Stop:**
+      column by hand. **Good:** nothing rubs; the robot still fits the 18 in sizing box (A's top is 17.5 in); the cap sits down over the channel with no rattle. **Stop:**
       a NECTAR touches the face's bottom edge on the way up → the bottom edge goes back 2 mm (`X_B` in `shot_model.py`).
 - [ ] **Both pieces hit the face:** film side-on at 240 fps, 10 POLLEN and 10 NECTAR from `RIGHT_AUTO_HIVE`, turret
       locked. **Good:** every piece touches the flat face, and the exit angles agree within about 3°. Write the angle

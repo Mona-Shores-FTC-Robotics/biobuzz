@@ -7,7 +7,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import Circle, Polygon, Rectangle
 from shot_model import *
-from parts import profile
+from parts import profile, cap_top, CHANNEL_TOP, CHANNEL_BACK, CAP_GAP, LIP_T, LIP_DEPTH, BACK_X
 
 GOLD, PURPLE, RED, BLUE, GREEN = "#d4a000", "#7b3fa0", "#c0392b", "#4a90c0", "#3a9a3a"
 
@@ -31,7 +31,10 @@ phi, off = CANDIDATES["A 15°"]
 pts, (xt, zt) = profile(phi, off)
 ax.add_patch(Polygon(pts, fc=RED, alpha=0.22, ec=RED, lw=1.5))
 ax.plot([p[0] for p in pts[2:4]], [p[1] for p in pts[2:4]], color=RED, lw=4)
-ax.add_patch(Rectangle((-68, 342.8), 12, 96, fc="#888", alpha=0.35, ec="none"))
+ax.add_patch(Rectangle((-67.8, 342.8), 12, 96, fc="#888", alpha=0.35, ec="none"))
+_ct = cap_top(*CANDIDATES["A 15°"]); _xl = CHANNEL_BACK - CAP_GAP - LIP_T
+ax.add_patch(Polygon([(_xl, CHANNEL_TOP - LIP_DEPTH), (_xl, _ct), (BACK_X, _ct), (BACK_X, CHANNEL_TOP + CAP_GAP),
+                      (_xl + LIP_T, CHANNEL_TOP + CAP_GAP), (_xl + LIP_T, CHANNEL_TOP - LIP_DEPTH)], fc=RED, alpha=0.4, ec=RED, lw=1))
 ax.text(-63.5, 395, "channel (existing)", fontsize=7.5, color="#444", rotation=90, ha="center", va="center")
 for x0 in (-75, 61): ax.add_patch(Rectangle((x0, 323), 14, 19.8, fc="#999", alpha=0.35, ec="none"))
 ax.text(64, 312, "turret\nbearing", fontsize=8, color="#666")
@@ -52,7 +55,7 @@ for piece, x0, r, col, ls in (("NECTAR", 0, 45.7, PURPLE, "-"), ("POLLEN", 0, 35
     ax.annotate("", xy=(c[0] + 45 * math.cos(math.radians(el)), c[1] + 45 * math.sin(math.radians(el))), xytext=c,
                 arrowprops=dict(arrowstyle="->", color=col, lw=1.6))
 ax.text(-123, 455, f"Hood A\nflat face {phi:g}° off vertical\nface {int(round(math.hypot(xt - X_B, zt - Z_B)))} mm long, 100 mm wide\n"
-        f"bottom edge {-X_B:g} mm behind the axis\ntop {zt:.0f} mm ({zt / 25.4:.1f} in) up", fontsize=9, color=RED, va="top")
+        f"bottom edge {-X_B:g} mm behind the axis\ntop {cap_top(phi, off):.0f} mm ({cap_top(phi, off) / 25.4:.1f} in) up\nhooks over the channel's top;\n2 screws at the bottom", fontsize=9, color=RED, va="top")
 ax.text(-123, 290, "NECTAR (purple) and POLLEN\ncentred (gold), 8 mm off\neither way (dashed, dotted):\nall land on the flat face,\nso all leave at one angle", fontsize=8.5)
 ax.set_xlim(-125, 125); ax.set_ylim(215, 470); ax.set_aspect("equal"); ax.grid(alpha=0.25)
 ax.set_xlabel("mm along the shot (turret axis at 0)"); ax.set_ylabel("mm above the floor")
@@ -85,7 +88,7 @@ for name, (ph_, off_) in CANDIDATES.items():
     _, (xt_, zt_) = profile(ph_, off_)
     els = [bounce(ph_, e, m)[0] for e in E_RANGE for m in MU_RANGE]; srs = [bounce(ph_, e, m)[1] for e in E_RANGE for m in MU_RANGE]
     te = nectar_tolerance(ph_, "e", np.arange(0.1, 0.81, 0.025)); tm = nectar_tolerance(ph_, "mu", np.arange(0.05, 0.81, 0.025))
-    rows.append([name.split()[0] + (" (build)" if name.startswith("A") else ""), f"{ph_:g}°", f"{zt_ / 25.4:.1f}",
+    rows.append([name.split()[0] + (" (build)" if name.startswith("A") else ""), f"{ph_:g}°", f"{cap_top(ph_, off_) / 25.4:.1f}",
                  f"{bounce(ph_, *POLLEN_NOMINAL)[0]:.0f}° ({min(els):.0f}–{max(els):.0f})", f"{min(srs):.0%}–{max(srs):.0%}",
                  f"±{off_:g} mm", f"e {te[0]:.2f}–{te[1]:.2f}, μ {tm[0]:.2f}–{tm[1]:.2f}"])
 t = tx.table(cellText=rows[1:], colLabels=rows[0], loc="center", cellLoc="center")
