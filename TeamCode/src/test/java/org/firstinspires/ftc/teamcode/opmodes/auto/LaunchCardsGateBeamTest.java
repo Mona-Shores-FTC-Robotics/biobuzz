@@ -38,7 +38,7 @@ public class LaunchCardsGateBeamTest {
     private FeedWatch.Lane lane;
     private LaunchCards cards;
 
-    private double gapBefore, emptyBefore, feedBefore, firstFeedBefore;
+    private double gapBefore, emptyBefore, feedBefore, firstFeedBefore, countedEndBefore;
     private boolean laneClearBefore;
 
     @Before
@@ -49,6 +49,8 @@ public class LaunchCardsGateBeamTest {
         lane = FeedWatch.Lane.EMPTY;
         gapBefore = BeamBreakSubsystem.stuckGapS;
         emptyBefore = BeamBreakSubsystem.gateClearEmptyS;
+        countedEndBefore = BeamBreakSubsystem.countedEndClearS;
+        BeamBreakSubsystem.countedEndClearS = 0.3;
         feedBefore = LaunchCards.launchAllFeedS;
         firstFeedBefore = LaunchCards.firstLaunchAllFeedS;
         laneClearBefore = IntakeSubsystem.clearFeedJam;
@@ -87,6 +89,7 @@ public class LaunchCardsGateBeamTest {
     public void restore() {
         BeamBreakSubsystem.stuckGapS = gapBefore;
         BeamBreakSubsystem.gateClearEmptyS = emptyBefore;
+        BeamBreakSubsystem.countedEndClearS = countedEndBefore;
         LaunchCards.launchAllFeedS = feedBefore;
         LaunchCards.firstLaunchAllFeedS = firstFeedBefore;
         IntakeSubsystem.clearFeedJam = laneClearBefore;
@@ -132,9 +135,21 @@ public class LaunchCardsGateBeamTest {
     @Test
     public void theFourthCountedShotStillEndsItFirst() {
         blockedUntil = 1.6;
-        fourShotsAt = 1.9;
+        fourShotsAt = 1.95;
         double ended = runToEnd(cards.launchAll(), 5);
-        assertEquals(1.9, ended, 0.03);
+        assertEquals("the gate clear 0.35 s by then: the count ends it", 1.95, ended, 0.03);
+        assertNotNull(notes.toString(), note("ended at the last counted shot"));
+    }
+
+    @Test
+    public void aCountedFourthShotWithABallStillAtTheGateFeedsOn() {
+        // 19429, 1 Dec 2026: the counter reached 4 with the 4th ball still waiting at the gate.
+        blockedUntil = 1.6;
+        fourShotsAt = 1.2;
+        double ended = runToEnd(cards.launchAll(), 5);
+        assertEquals("fed on until the gate had been clear countedEndClearS", 1.6 + BeamBreakSubsystem.countedEndClearS,
+                ended, 0.03);
+        assertNotNull(notes.toString(), note("counted its last shot with a ball at the gate"));
         assertNotNull(notes.toString(), note("ended at the last counted shot"));
     }
 

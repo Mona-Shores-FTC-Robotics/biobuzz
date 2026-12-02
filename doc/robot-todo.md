@@ -195,7 +195,9 @@ line; the `RobotDifferences` lines come with the switch item further down this g
       each `LaunchAll fed` line says `ended: nothing at the gate 0.50 s` or `ended at the last counted
       shot`, every volley's last ball reaches the wheels on the video, and no `reverse`. Note on the
       video, for 3 volleys, the last ball's time from leaving the gate spot to leaving the wheels.
-      **Stop:** a last ball left on the ramp when the feed ended → raise `BeamBreakSubsystem.gateClearEmptyS`
+      Also, from the log: no launcher dip after a feed that "ended at the last counted shot" (a dip then
+      means the last ball reached the wheels after the feed stopped → raise
+      `BeamBreakSubsystem.countedEndClearS`, 0.3). **Stop:** a last ball left on the ramp when the feed ended → raise `BeamBreakSubsystem.gateClearEmptyS`
       (0.5) above that time; a volley ended with balls still waiting in the lane (a gap between two) →
       note the gap's ms from the video.
 

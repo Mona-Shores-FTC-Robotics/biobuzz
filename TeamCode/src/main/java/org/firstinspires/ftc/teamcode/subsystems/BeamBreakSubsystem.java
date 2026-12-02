@@ -93,6 +93,17 @@ public class BeamBreakSubsystem implements Subsystem {
     public static double gateClearEmptyS = 0.5;
 
     /**
+     * With the beam behind the gate ({@link #throatBehindGate}): a volley's counted last shot
+     * ({@code LaunchCards.launchAllEndAfterShots}) ends it only once the beam has been clear this long, so a
+     * miscounted shot never stops a feed with a ball still waiting at the gate (19429, 1 Dec 2026: the counter
+     * reached 4 with 3 out and the robot drove off as the 4th left). Longer than the beam's clear flickers under a
+     * waiting ball (at most 0.07 s on the 1 Dec bench); short, because after a real 4th shot the gate is already
+     * clear. 0.3 s. <b>Not measured</b>: how long a ball takes from the gate to the wheels; an R-Solo log with a
+     * launcher dip after "ended at the last counted shot" means raise it.
+     */
+    public static double countedEndClearS = 0.3;
+
+    /**
      * The white "empty" light ({@code Robot.laneEmptyByBeam}) also waits this long after the entrance
      * colour sensor last saw a piece, seconds: how long an intaken ball takes to roll from that sensor to
      * the gate beam, while the beam is still clear. The sensor's live reading, not the lane count, which
