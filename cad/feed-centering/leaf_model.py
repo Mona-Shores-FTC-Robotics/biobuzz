@@ -92,42 +92,85 @@ class Leaf:
         self.C = np.array([[U[3 * i:3 * i + 2, j] @ self.n[i] for j in range(nn)] for i in range(nn)])  # normal compliance
         self.Kinv = Kinv
 
-    def contact(self, centre_dz, R, backstop=True):
+    def contact(self, centre_dz, R, backstop=True, tol=0.01, iters=40):
         """Forces at the leaf's nodes (along each node's normal, pushing the leaf back) that keep a rigid circle of
-        radius R, centred at (D, z) = centre_dz, outside the leaf's face; and the reaction of the pocket's floor if the
-        leaf's back would go past it. Returns (forces, displacements (n x 2), floor forces)."""
+        radius R, centred at (D, z) = centre_dz, outside the leaf's DEFORMED face, to within tol mm; and the pocket's
+        floor as a rigid stop behind the leaf (a node whose back would pass it gets a reaction that holds it there).
+        Returns (forces on the leaf from the ball, displacements (n x 2), floor reactions).
+
+        Solved by repeating: measure how far each node of the deformed face is still inside the circle, add that to
+        the displacement it needs along its normal, and re-solve the non-negative forces (NNLS on the compliance).
+        The first version solved once from the undeformed face and could leave up to 2 mm of penetration where the
+        leaf curls (reported by the independent review, 3 Dec 2026)."""
         c = np.asarray(centre_dz)
+        nn = len(self.face)
+        zero = (np.zeros(nn), np.zeros((nn, 2)), np.zeros(nn))
         rel = self.face - c
-        dist = np.hypot(rel[:, 0], rel[:, 1])
-        g = R - dist                                                 # >0: the face is inside the circle
-        if g.max() <= 0:
-            nn = len(self.face)
-            return np.zeros(nn), np.zeros((nn, 2)), np.zeros(nn)
-        # direction the face must move at each node: away from the centre; project on the normal
-        dirn = rel / dist[:, None]
-        need = g / np.maximum(np.einsum("ij,ij->i", dirn, self.n), 0.2)
-        need = np.where(g > 0, need, 0.0)
-        act = need > 0
-        f = np.zeros(len(need))
-        # nonnegative forces whose normal displacements meet or pass every requirement: NNLS on the contact set,
-        # then add any node still short, repeat
-        for _ in range(20):
-            idx = np.where(act)[0]
-            sol, _r = nnls(self.C[np.ix_(idx, idx)], need[idx])
-            f = np.zeros(len(need)); f[idx] = sol
-            disp_n = self.C @ f
-            short = (need - disp_n > 1e-4) & ~act & (need > 0)
-            if not short.any():
+        if (R - np.hypot(rel[:, 0], rel[:, 1])).max() <= 0:
+            return zero
+        need = np.zeros(nn)                  # displacement along each node's normal it must reach
+        f = np.zeros(nn); fl = np.zeros(nn)
+        floor_dirs = np.zeros((nn, 2)); floor_dirs[:, 0] = -1.0   # the floor pushes the leaf back toward the column
+        for _ in range(iters):
+            # combined system: ball forces along the normals, floor forces along -D at the nodes
+            disp = np.stack([self.U[3 * i:3 * i + 2] @ f for i in range(nn)])
+            if backstop and fl.any():
+                disp = disp + self._floor_disp(fl)
+            face = self.face + disp
+            rel = face - c
+            dist = np.hypot(rel[:, 0], rel[:, 1])
+            pen = R - dist
+            back_over = (self.back + disp)[:, 0] - self.pocket_d if backstop else np.full(nn, -1.0)
+            if pen.max() <= tol and back_over.max() <= tol:
                 break
-            act |= short
-        floor = np.zeros(len(need))
-        disp = np.stack([self.U[3 * i:3 * i + 2] @ f for i in range(len(need))])
-        if backstop:
-            back = self.back + disp
-            over = back[:, 0] - self.pocket_d
-            if over.max() > 0:
-                floor = np.where(over > 0, 1.0, 0.0)  # flag only: reported, not resolved (should not happen)
-        return f, disp, floor
+            dirn = rel / np.maximum(dist[:, None], 1e-9)
+            cosang = np.maximum(np.einsum("ij,ij->i", dirn, self.n), 0.2)
+            need = np.maximum(need + np.where(pen > 0, pen / cosang, 0.0), 0.0)
+            act = need > 0
+            idx = np.where(act)[0]
+            if backstop and (back_over > 0).any() or fl.any():
+                # solve ball and floor together: unknowns [f_idx, fl_jdx]; floor nodes held at the floor
+                jdx = np.where((back_over > -tol) | (fl > 0))[0]
+                A = np.zeros((len(idx) + len(jdx), len(idx) + len(jdx)))
+                rhs = np.zeros(len(idx) + len(jdx))
+                Ff = self._floor_matrix()                         # normal disp at i from unit floor force at j; D disp at i from floor force at j
+                A[:len(idx), :len(idx)] = self.C[np.ix_(idx, idx)]
+                A[:len(idx), len(idx):] = Ff[0][np.ix_(idx, jdx)]
+                A[len(idx):, :len(idx)] = -self.Cd[np.ix_(jdx, idx)]
+                A[len(idx):, len(idx):] = -Ff[1][np.ix_(jdx, jdx)]
+                rhs[:len(idx)] = need[idx]
+                rhs[len(idx):] = -(self.pocket_d - self.back[jdx, 0])
+                sol, _r = nnls(A, rhs)
+                f = np.zeros(nn); f[idx] = sol[:len(idx)]
+                fl = np.zeros(nn); fl[jdx] = sol[len(idx):]
+            else:
+                sol, _r = nnls(self.C[np.ix_(idx, idx)], need[idx])
+                f = np.zeros(nn); f[idx] = sol
+        disp = np.stack([self.U[3 * i:3 * i + 2] @ f for i in range(nn)])
+        if fl.any():
+            disp = disp + self._floor_disp(fl)
+        return f, disp, fl
+
+    def _floor_matrix(self):
+        """For floor forces (along -D) at nodes j: their effect on each node's normal displacement, and on its D
+        displacement. Cached."""
+        if not hasattr(self, "_ff"):
+            nn = len(self.face)
+            B = np.zeros((3 * nn, nn))
+            for j in range(nn):
+                B[3 * j, j] = -1.0
+            Uf = np.zeros((3 * nn, nn)); Uf[self.free] = self.Kinv @ B[self.free]
+            n_disp = np.array([[Uf[3 * i:3 * i + 2, j] @ self.n[i] for j in range(nn)] for i in range(nn)])
+            d_disp = np.array([[Uf[3 * i, j] for j in range(nn)] for i in range(nn)])
+            self._ff = (n_disp, d_disp)
+            self._Uf = Uf
+            self.Cd = np.array([[self.U[3 * i, j] for j in range(nn)] for i in range(nn)])  # D disp at i, unit ball force at j
+        return self._ff
+
+    def _floor_disp(self, fl):
+        self._floor_matrix()
+        nn = len(self.face)
+        return np.stack([self._Uf[3 * i:3 * i + 2] @ fl for i in range(nn)])
 
     def max_strain(self, f):
         """Peak bending strain in the leaf under node forces f (from element end moments)."""
