@@ -177,6 +177,14 @@ public final class RobotDifferences {
                         + " colours, count and reject: its entrance full was wrong both ways in the 29 Nov Autos;"
                         + " a trial, to see how often spot 3 is right (mentor, 1 Dec 2026)",
                 () -> ColorSensorSubsystem.spot3Full = true);
+        differs(RobotIdentity.TEAM_19429,
+                "Gate beam fitted behind the feed gate, under the ball that waits there (Expansion Hub digital 5):"
+                        + " an Auto volley also ends once it has stayed clear gateClearEmptyS with nothing at the"
+                        + " entrance sensor, instead of feeding an empty lane to its set time (mentor, 2 Dec 2026)",
+                () -> {
+                    BeamBreakSubsystem.throatFitted = true;
+                    BeamBreakSubsystem.throatBehindGate = true;
+                });
 
         // ---------------------------------------------------------------- 20245 (Ultraviolet)
         // The shared values were mostly measured on 20245.

@@ -185,11 +185,12 @@ line; the `RobotDifferences` lines come with the switch item further down this g
       last piece settles (`ColorSensorSubsystem.fullHoldWithBeamS`, `laneBeamHoldS`), against 1.0 s
       today. **Stop:** a full load not FULL → the beam is too far back; a not-full load FULL → too far
       forward. Move the beam, not the numbers.
-- [ ] **Gate beam (the new transfer: the throat beam behind the gate, [PR #729]), its switch:**
-      once the gate beam's fitting checks pass, two `RobotDifferences` lines with the date,
-      `BeamBreakSubsystem.throatFitted = true` and `BeamBreakSubsystem.throatBehindGate = true`. Never the
-      first without the second on that robot: a beam behind the gate read as one past it calls every
-      waiting ball a jam. Robot page: "Gate beam: a ball at the gate" with a ball waiting.
+- [ ] **19429's gate beam is on (2 Dec 2026, both `RobotDifferences` lines): before the next Auto, Sloth Load,
+      INIT Basic Drive, Robot page.** **Good:** "Gate beam: a ball at the gate" with a ball waiting there,
+      "nothing at the gate" with none, and the light white only with the lane empty after PLAY. **Stop:** it
+      never changes or reads a ball with none → turn both lines off in Panels for the session (a dead beam reads
+      clear and is ignored until it first sees a ball, so a volley then keeps its timer; one stuck broken also
+      just keeps the timer) and bring the log.
 - [ ] **Gate beam ends a volley (R-Solo, 3 runs, phone slow-motion side-on at the transfer):** **Good:**
       each `LaunchAll fed` line says `ended: nothing at the gate 0.50 s` or `ended at the last counted
       shot`, every volley's last ball reaches the wheels on the video, and no `reverse`. Note on the
@@ -210,7 +211,7 @@ with a session once it reads clean.
       **Stop:** a beam that never changes → its XML port to the connector's other channel (`port="4"` / `"0"`); a
       beam that reads broken with nothing in it → `brokenReadsLow` is wrong for it; either way pull the log
       (`beam` events) and bring it to a session. The gate beam (`gateBeam`, Expansion Hub digital 5, emitter on 6-7)
-      is in the same screen; the robot does not use it until `throatFitted` is turned on.
+      is in the same screen.
 - [ ] **19429's new Pinpoint (1 Dec 2026): Check: Hardware's Pinpoint line healthy, then push the robot 24 in
       forward and 24 in left by hand: the pose's x and y each grow by about 24, the right way.** **Stop:** a sign
       the wrong way → that pod's direction in `pedro/robots/Robot19429.java`; bring the numbers to a session.
