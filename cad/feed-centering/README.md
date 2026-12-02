@@ -1,15 +1,25 @@
-# Nectar launch guide v3: centring the NECTAR from the feeder to the flywheels
+# Nectar launch guide v4: centring NECTAR and POLLEN before the flywheels grab them
 
-The v2 Nectar launch guide (the light-blue arc under the turret plate), extended down to the feeder wheels: a curved
-funnel that reaches a **94 mm bore just below the flywheels' midline**, then a curved flare. A NECTAR (91.4 mm) is held within ±1.3 mm across the
-lane; a POLLEN (71.1 mm) passes through without touching it, as it does today. One rigid print, no moving parts.
+The v2 Nectar launch guide (the light-blue arc under the turret plate), extended down to the feeder wheels:
+
+- **For NECTAR, a curved funnel** that reaches a **94 mm bore by z 100**, just before the flywheels grab a NECTAR
+  (z ~103), and holds it through the midline. A NECTAR (91.4 mm) is within ±1.3 mm across the lane when it is grabbed.
+- **For POLLEN, a pair of sprung PETG leaves**, one each side, inside the funnel. They centre a POLLEN (71.1 mm) by
+  z 105 and hold it centred to where the flywheels grab it (z ~132). Equal springs both sides put it on the column's
+  centre line, not anywhere within a gap.
+
+**Why both, and why symmetric:** the hood. At turret home the shot runs across the lane, so a POLLEN off centre
+across the lane is off centre along the shot: past a few millimetres away from the hood, it misses a flat hood's face
+(the hood review session, 2 Dec 2026). The turret is to turn a full circle, so the hood faces either way along the
+lane: only the centre is safe at every angle, never a bias to one side.
 
 It is v2 with material added: v2's top 60 mm, its outer face and all of its mounting are unchanged, so it goes on
 where v2 went. **Both sides are the same print** (v2's two guides are one part turned half a turn about the column).
 
-Measured from the mentor's export `new fixed wheel launcher Copy 1 Copy 1.step` (30 Nov 2026). **Fitted on the robot
-by 2 Dec 2026, and working.** The team's Onshape still shows v2 until someone inserts `nectar_launch_guide_v3.step`
-in its place: do that before modelling anything near the column.
+Measured from the mentor's export `new fixed wheel launcher Copy 1 Copy 1.step` (30 Nov 2026). **v3, the
+NECTAR-only guide (its funnel reaching 94 mm at z 140, no leaves), is on the robot since 2 Dec 2026 and working;**
+its files are in git history (commit `8810d8a`). v4 replaces it once printed. The team's Onshape still shows v2 until
+someone inserts `nectar_launch_guide_v4.step` in its place: do that before modelling anything near the column.
 
 ![Section through the column](section.png)
 
@@ -25,24 +35,45 @@ flywheel toward the other. Feeder axles at z 6, flywheel axles at z 150.
 | **z 58 to 144** | **Nothing.** The Simba wheels let go at about z 60; the flywheels first grip a NECTAR at about z 103 |
 | v2 guide, z 144 to 204 | A 111 mm bore: ±10 mm. It starts after the flywheels already have the ball |
 
-## What v3 does
+## What v4 does
 
-- **A curved funnel**, 116 mm at its mouth (z 31.5), reaching **94 mm at z 140**, 10 mm below the midline. It is a
-  trumpet, not a cone: it narrows fastest at the mouth (11°), where the ball has room, and eases into the 94 mm
-  bore with no corner, so the last of the centring is the gentlest. Around the ball it is round, like the bore.
+**NECTAR: the funnel and bore.**
+
+- A curved funnel, 116 mm at its mouth (z 31.5), reaching **94 mm at z 100**. It is a trumpet, not a cone: it
+  narrows fastest at the mouth, where the ball has room, and eases into the 94 mm bore with no corner. Around the
+  ball it is round, like the bore.
 - Straight at 94 mm through the midline to z 158, then a curved flare back out to v2's own bore by z 172, so a
   NECTAR the wheels are squeezing (it bulges across the lane) isn't dragged once it is gripped.
+- **Not tighter than 94:** NECTAR already has ±1.3 mm, and a tighter bore would rub the bulge where the wheels
+  squeeze it. `BORE_D_AT_MIDLINE` in `parts.py` is the one number to change to try 93 or 95.
 
-| Centre of a NECTAR at | z 60 | z 103 (flywheels first grip it) | z 120 | z 140 to 158 | z 172 |
+| Centre of a NECTAR at | z 60 | z 80 | z 100 to 158 (grabbed at ~103) | z 172 |
+|---|---|---|---|---|
+| Bore | 101.5 mm | 95.9 mm | 94.0 mm | 107 mm |
+| Room each side | 4.3 mm | 2.1 mm | 1.3 mm | 6 mm |
+
+**POLLEN: the leaves.** Each leaf is 28 mm wide, held at its root in a slot in a block at the bottom of the guide.
+Its ball-side face, from the column's centre:
+
+| z | 52 (leaves the slot) | 70 | 90 | 105 to 126 | 132 (tip) |
 |---|---|---|---|---|---|
-| Bore | 105.6 mm | 96.5 mm | 94.7 mm | 94.0 mm | 107 mm |
-| Room each side | 6.6 mm | 2.4 mm | 1.6 mm | 1.3 mm | 6 mm |
+| Face | 47.2 mm | 42.6 | 38.0 | **33.5**: a centred POLLEN (radius 35.55) presses each leaf 2 mm | 37.0, curled out |
 
-- `BORE_D_AT_MIDLINE` in `parts.py` is the one number to change to try 93 or 95; `Z_FUNNEL_END` moves where the funnel reaches it.
-- **Clearance:** everything new is 33.7 mm or more from the column across the lane, as v2 already is; the wheel
-  stacks reach 28.6. Checked on both sides against every part in the export: nothing new runs into anything. The
-  outer face lies flat on the 3-hole channels that v2 already sits against, and the guide's bottom is 1.5 mm above
-  the two channels below it.
+- A POLLEN off centre meets the near leaf early (10 mm off: at about z 55) and is pushed back over the ramp; by z 105
+  both leaves have it, and they hold it to the grab.
+- A NECTAR pushes both leaves back into their pockets (face to about 45.7 mm) and rides the rigid bore beside them.
+- **Nothing faces a ball:** the leaf leaves its slot 2 mm outboard of the face below it, its tip curls the way the
+  ball goes, and the pocket's roof ramps at 45° into the rigid bore.
+
+| Leaf | Stiffness (at the hold) | POLLEN 10 mm off: push back | NECTAR: each leaf presses | Bending strain (PETG yields near 4 %) |
+|---|---|---|---|---|
+| 1.0 mm | 0.05 N/mm | 0.5 N | 0.6 N | 0.4 % |
+| **1.2 mm, the starting one** | 0.08 N/mm | 0.8 N | 1.0 N | 0.5 % |
+| 1.5 mm | 0.16 N/mm | 1.6 N | 2.0 N | 0.6 % |
+
+**Clearance:** everything new is inside the bore or 33.7 mm or more from the column across the lane, as v2 already
+is; the wheel stacks reach 28.6. The outside is v3's, checked on both sides against every part in the export: it
+only touches the 3-hole channels its outer face sits flat on, and its bottom is 1.5 mm above the two channels below.
 
 ## For the hood: what reaches it now
 
@@ -51,39 +82,54 @@ the flywheels, should start from these.
 
 | | |
 |---|---|
-| Across the lane (D), at the flywheels' nip | **A NECTAR is centred within ±1.3 mm** (it was ±10). A POLLEN is unchanged: anywhere within about ±11 mm, as before |
+| Across the lane (D), at the flywheels' grab | **A NECTAR is centred within ±1.3 mm** (it was ±10). **A POLLEN is held on the centre line by the leaves** (it floated ±11 mm without them); how centred it stays off the wheels is for the film to say |
 | Along U | Unchanged: the two flywheels set it, as before |
 | Top of the guide | z 204.4; its bore there is v2's, about 105 mm |
 | Turret bearing, inner race | z 207 to 220, 104.6 mm across, centred on the column: a NECTAR clears it by 6.6 mm a side |
 | Hood side plates (`Hood side right v2`, `Part 19`) | Their nearest points are about 54 mm from the column axis, so a NECTAR on the centre line clears them by about 8 mm. In this export the hood is turned about 39° from the column's U and D, so read hood positions as distances from the axis, not as U or D (the hood review session's measurement, 2 Dec 2026) |
-| POLLEN, for the hood | At turret home the shot runs along D, so POLLEN's ±11 mm across the lane is toward or away from the hood. Off toward the hood is harmless for a flat face; off away from it, past a few millimetres, misses the face. How far it really floats is not measured yet |
+| POLLEN, for the hood | At turret home the shot runs along D, so POLLEN off centre across the lane is toward or away from the hood: away, past a few millimetres, misses a flat face. The leaves hold it on the centre line at the grab; the wheels squeeze a POLLEN only about 4 mm, so it may still drift by the hood: measure it there |
 
-So: model the NECTAR as arriving on the column's centre line, and POLLEN as anywhere within ±11 mm along the shot
-at turret home until a slow-motion film measures it. A guide that also centres POLLEN, sprung leaves inside this
-funnel, was designed and set aside while only feeding mattered: it is in git history (commit `aacaee4`), if the hood
-needs POLLEN held closer.
+So: model both pieces as arriving on the column's centre line, and check POLLEN's drift at the hood on the film.
 
 ## Files
 
 | File | What it is | Print |
 |---|---|---|
-| `nectar_launch_guide_v3.stl` / `.3mf` | The guide, outer flat face down on the bed | 2 per robot (one each side) |
-| `nectar_launch_guide_v3.step` | The guide in the launcher assembly's coordinates: insert at the origin and it lands on v2 | |
-| `nectar_launch_guide_v2_source.step` | v2, cut out of the export, that v3 is built on | |
-| `parts.py` | Makes them. Every size is a constant at the top | `pip install cadquery` |
+| `nectar_launch_guide_v4.stl` / `.3mf` | The guide, outer flat face down on the bed | 2 per robot (one each side) |
+| `pollen_leaf_1p2mm.stl` / `.3mf` | The leaf, standing on edge | 2 per robot, the starting stiffness |
+| `pollen_leaf_1p0mm.*`, `pollen_leaf_1p5mm.*` | Softer and stiffer leaves | 2 of each, to try |
+| `nectar_launch_guide_v4.step` | The guide in the launcher assembly's coordinates: insert at the origin and it lands on v2 | |
+| `pollen_leaf_in_place.step` | The 1.2 mm leaf where it sits in that guide, same coordinates | |
+| `nectar_launch_guide_v2_source.step` | v2, cut out of the export, that v4 is built on | |
+| `parts.py` | Makes them. Every size is a constant at the top | `pip install cadquery scipy` |
 
-**Print:** PETG, 0.2 mm layers, 4 walls, 40% gyroid, outer face on the bed, no supports. 26 mm tall as it prints.
+**Print the guide:** PETG, 0.2 mm layers, 4 walls, 40% gyroid, outer face on the bed, no supports (the leaf slot's
+roof bridges 40 mm). 26 mm tall as it prints.
+
+**Print the leaves standing on edge, as exported** (100 × 20 mm footprint; 28 mm tall, 40 mm at the root's head): one
+straight edge on the bed, no supports. PETG, 100% infill, perimeters only if your slicer allows it. Standing up, every layer runs the leaf's whole length, so
+it bends along its lines; printed flat it could not hold its bends, and one bent across its layers snaps. A brim
+helps it stand. The face that touches the ball is the one with the 33.5 mm straight section: smooth it if it is
+rough.
 
 ## Fitting
 
-1. Fit the guide where v2 was, the same way.
-2. In the export, the 3-hole lowside channel under the turret plate lies flat on the guide's new lower outer face
-   (z 30 to 78). Its two **M4 × 10** screws would reach 7.5 mm in, through the funnel's wall: **swap them for M4 × 6**
-   and run them into the two 3.3 mm pilot holes there (they self-tap into the PETG; the holes stop 1.2 mm short of
-   the funnel). They only steady the bottom end; v2's own mounting holds the guide.
+On the bench, before the guide goes on (the 3-hole channel covers the set screw once fitted):
+
+1. Slide a leaf up into its slot from the bottom of the guide, tip first, curl toward the column, until the head's
+   shoulder stops it (the head is wider on one side only; the slot is shaped to match, so it goes in one way).
+2. An **M3 × 6 set screw** in the hole in the outer face at the bottom (tap the 2.5 mm hole, or self-tap it) presses
+   on the leaf's root, **below the face**. Snug, no more: it holds the leaf from dropping out, the head's shoulder
+   takes the upward drag. The slot fits the 1.5 mm leaf, so the screw is what holds a thinner one still.
+3. Check by hand: push each leaf back, it swings into its pocket and springs back, rubbing nothing.
+4. Fit the guide where v2 was, the same way. The 3-hole lowside channel lies flat on its new lower outer face; its two
+   **M4 × 10** screws would reach through it: **swap them for M4 × 6** into the two 3.3 mm pilot holes there (they
+   self-tap into the PETG). They only steady the bottom end; v2's own mounting holds the guide.
 
 ## Checks still on the robot
 
-In `doc/robot-todo.md` ("The NECTAR launch guide v3"): the feeder stacks' offset across the lane, and a slow-motion
-film of NECTAR and POLLEN through the column. If a NECTAR rubs or slows at the midline (it bulges when the wheels
-squeeze it 24 mm), open the bore to 95 mm; if one still wanders, 93 mm.
+In `doc/robot-todo.md` ("The NECTAR launch guide v4"): the feeder stacks' offset across the lane, and a slow-motion
+film of NECTAR and POLLEN through the column, measured at the flywheels and at hood height. If a NECTAR rubs or slows
+at the midline (it bulges when the wheels squeeze it 24 mm), open the bore to 95 mm; if a NECTAR slows in the leaves,
+the 1.0 mm leaf; if a POLLEN still wanders at the grab, the 1.5 mm leaf. If POLLEN is centred at the grab but off at
+the hood, the leaves can't fix that: it leaves the wheels drifting, and the fix is the wheel gap.

@@ -1,5 +1,6 @@
-"""Nectar launch guide v3: the v2 guide extended down to the feeder wheels, with a curved funnel into a 94 mm bore just
-below the flywheels' midline, then a curved flare. Centres a NECTAR; a POLLEN passes through untouched. See README.md.
+"""Nectar launch guide v4: the v2 guide extended down to the feeder wheels, with a curved funnel into a 94 mm bore that
+centres a NECTAR before the flywheels grab it, and a pair of sprung PETG leaves that centre a POLLEN before they grab
+it. Symmetric, so the centre stays the column's at every turret angle. See README.md.
 
     pip install cadquery
     python3 cad/feed-centering/parts.py     # writes the .step/.stl/.3mf files next to this file
@@ -7,8 +8,11 @@ below the flywheels' midline, then a curved flare. Centres a NECTAR; a POLLEN pa
 Built in the column frame: origin on the ball column's axis, +Z up the column (the turret's axis), +D outward toward
 this guide's side (along the wheel axles), U along the line from one flywheel to the other. Millimetres. The v2 guide
 (nectar_launch_guide_v2_source.step, cut out of "new fixed wheel launcher Copy 1 Copy 1.step", 30 Nov 2026) is in
-that assembly's coordinates; world_location() maps the column frame into them, so the v3 STEP lands where v2 was
-when inserted at the assembly's origin.
+that assembly's coordinates; world_location() maps the column frame into them, so the STEP lands where v2 was when
+inserted at the assembly's origin.
+
+Heights that matter (from the 30 Nov export): feeder axles z 6, Simba feeders let go z ~60, the flywheels first grab
+a NECTAR's centre at z ~103 and a POLLEN's at z ~132, flywheel midline z 150.
 """
 import os
 
@@ -17,20 +21,20 @@ import cadquery as cq
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 NECTAR_D = 91.4              # the team's measurement (30 Nov 2026)
+POLLEN_D = 71.1
 
-# ---- the bore (radius from the column axis, by height). Heights in the column frame: the feeder wheels' axles are
-# at z 6, the flywheels' at z 150 (the midline); v2 spans z 144.4..204.4
+# ---- the bore (radius from the column axis, by height)
 BORE_D_AT_MIDLINE = 94.0     # the team's 93-95 mm: NECTAR +-1.3 mm. Change this one number to try 93 or 95
 R_MID = BORE_D_AT_MIDLINE / 2
 Z_BOTTOM = 31.5              # bottom of the extension: 1.5 mm above the two channels whose top edges are at z 30
 R_ENTRY = 58.0               # funnel mouth radius at Z_BOTTOM (2 mm of lip left at the outer face)
-Z_FUNNEL_END = 140.0         # funnel reaches R_MID here, 10 mm below the midline: 11 mm in over 110 mm
-Z_STRAIGHT_END = 158.0       # R_MID from Z_FUNNEL_END to here, 8 mm past the midline
+Z_FUNNEL_END = 100.0         # funnel reaches R_MID here, just before the flywheels grab a NECTAR (z ~103)
+Z_STRAIGHT_END = 158.0       # R_MID to here, 8 mm past the midline
 Z_FLARE_END = 172.0          # then flares back out to the v2 bore, so a ball squeezed by the wheels doesn't drag
 R_FLARE_END = 53.5           # v2's own bore is about 53.3 at z 172; above Z_FLARE_END v2's surface is untouched
 # The funnel and the flare are curves, not cones: each a parabola meeting the straight bore tangentially, so there is
-# no corner. The funnel narrows fastest at its mouth (11 degrees) and eases to 0 at Z_FUNNEL_END; the flare leaves
-# the bore the same way.
+# no corner. The funnel narrows fastest at its mouth and eases to 0 at Z_FUNNEL_END; the flare leaves the bore the
+# same way.
 
 # ---- the v2 guide's footprint (measured from the STEP): flat outer face at D 60, ends at U +-49.6, nothing inside
 # D 33.7 (the wheel stacks reach D 28.6 on the tighter side)
@@ -39,12 +43,35 @@ D_INNER_LIMIT = 33.7
 U_HALF = 49.6
 R_V2_BORE = 55.6             # a hair over v2's 55.4 so the fill meets its bore cleanly
 
+# ---- the POLLEN leaf: its ball-side face, as (z, D) points. Straight in its slot and up its ramp, then straight up
+# the column at D_LEAF_HOLD (a centred POLLEN, r 35.55, presses each leaf 2 mm), then a short curl out at the tip.
+# Printed standing on edge, so this profile is the print's footprint and the layers run along the leaf.
+LEAF_T = 1.2                 # PETG. 1.0 / 1.2 / 1.5 printed as variants: about 0.05 / 0.08 / 0.16 N per mm
+LEAF_W = 28.0                # along U
+LEAF_HEAD_EXTRA = 12.0       # the head at the root: 12 mm wider on one side (+U) only, so standing on edge the leaf's
+LEAF_T_HEAD_LEN = 6.0        # other edge is one straight line on the bed. Its shoulder takes the ball's upward drag
+Z_LEAF_ROOT = Z_BOTTOM       # the leaf's bottom end, in its slot
+Z_LEAF_EXIT = 52.0           # where it leaves the slot into the pocket (above the two M4 screws below)
+D_LEAF_EXIT = 47.1
+Z_LEAF_HOLD = 105.0          # centring done here...
+D_LEAF_HOLD = 33.5
+Z_LEAF_HOLD_END = 126.0      # ...held to here...
+Z_LEAF_TIP = 132.0           # ...then the tip curls out, ending where the flywheels grab a POLLEN
+D_LEAF_TIP = 37.0
+POCKET_HALF_U = 15.5
+POCKET_D = 52.0              # the leaf swings back into this; a NECTAR presses its face to about 45.7
+Z_POCKET_TOP = 140.0
+SLOT_CLEAR = 0.15            # per side
+SET_SCREW_Z = 34.5           # M3 set screw from the outer face onto the leaf's root: tap a 2.5 mm hole. Under the
+                             # 3-hole channel once fitted, so it must sit below the face: fit the leaves on the bench
+SKIN = 2.0                   # plastic between the slot and the ball side, below Z_LEAF_EXIT
+BOSS_HALF_U = 30.0           # covers the head's slot, U -14 to +26
+
 # ---- the 3-hole lowside channel bolted flat on the outer face (D 60, z 30..78 in the export): its two M4 x 10 screws
-# would reach 7.5 mm in, through the funnel's wall. Swap them for M4 x 6, self-tapping into pilot holes that stop
-# PILOT_SKIN short of the funnel. They only steady the bottom end; v2's mounting holds the guide
+# would reach 7.5 mm in. Swap them for M4 x 6, self-tapping into pilot holes. They only steady the bottom end
 SCREW_SPOTS = ((-8.0, 46.4), (16.0, 46.4))      # (U, z), measured from the export
-PILOT_D = 3.3                # M4 self-tapping into PETG
-PILOT_SKIN = 1.2
+PILOT_D = 3.3
+PILOT_DEPTH = 6.0            # stops at D 54, 2 mm or more clear of the funnel and the leaf's slot
 
 # ---- placement: column frame -> launcher STEP coordinates (from the STEP: turret-bearing axis, wheel axles) --------
 COLUMN_ORIGIN_COLFRAME = (-21.3, -95.4)   # the column's axis in the intermediate frame used to measure
@@ -78,6 +105,14 @@ def box(u0, u1, d0, d1, z0, z1):
     return cq.Workplane().box(u1 - u0, d1 - d0, z1 - z0, centered=False).translate((u0, d0, z0))
 
 
+def dz_prism(pts_dz, half_u, u0=None, u1=None):
+    """A prism from a polygon in the (D, Z) plane, U from -half_u to +half_u (or from u0 to u1)."""
+    if u0 is None:
+        u0, u1 = -half_u, half_u
+    return cq.Workplane("YZ").polyline(pts_dz).close().extrude(u1 - u0).translate((u0, 0, 0))
+
+
+# ---- the bore ---------------------------------------------------------------------------------------------------------
 def bore_radius(z):
     if z <= Z_BOTTOM:
         return R_ENTRY
@@ -106,6 +141,56 @@ def bore():
     return wp.revolve(360, (0, 0, 0), (0, 1, 0))
 
 
+# ---- the leaf's line --------------------------------------------------------------------------------------------------
+RAMP_SLOPE = (D_LEAF_HOLD - D_LEAF_EXIT) / (Z_LEAF_HOLD - Z_LEAF_EXIT)    # D per z, negative: leans in going up
+
+
+def d_ramp(z):
+    """The leaf's ball-side face on its straight root-and-ramp part, extended down through the slot."""
+    return D_LEAF_EXIT + (z - Z_LEAF_EXIT) * RAMP_SLOPE
+
+
+def leaf_face_points(n=120):
+    """(z, D) along the leaf's ball-side face, root to tip, with the two bends rounded (a smooth spline through the
+    key points, sampled), so the flexure has no sharp corner to crack at."""
+    import numpy as np
+    from scipy.interpolate import PchipInterpolator
+    zs = [Z_LEAF_ROOT, Z_LEAF_EXIT, Z_LEAF_HOLD - 8, Z_LEAF_HOLD + 2, Z_LEAF_HOLD_END - 1, Z_LEAF_HOLD_END + 2, Z_LEAF_TIP]
+    ds = [d_ramp(Z_LEAF_ROOT), D_LEAF_EXIT, d_ramp(Z_LEAF_HOLD - 8) + 0.6, D_LEAF_HOLD, D_LEAF_HOLD,
+          D_LEAF_HOLD + 0.4, D_LEAF_TIP]
+    f = PchipInterpolator(zs, ds)
+    z = np.linspace(Z_LEAF_ROOT, Z_LEAF_TIP, n)
+    d = f(z)
+    d[z <= Z_LEAF_EXIT] = d_ramp(z[z <= Z_LEAF_EXIT])      # exactly straight in the slot
+    return list(zip(z, d))
+
+
+def leaf_profile(t):
+    """The leaf's outline in the (D, z) plane: the face, then the face offset t outward along its normal."""
+    import numpy as np
+    p = np.array([(d, z) for z, d in leaf_face_points()])
+    tang = np.gradient(p, axis=0)
+    tang /= np.linalg.norm(tang, axis=1)[:, None]
+    normal = np.stack([tang[:, 1], -tang[:, 0]], axis=1)           # points to +D for a leaf rising in z
+    normal *= np.sign(normal[:, 0])[:, None]
+    back = p + t * normal
+    return [tuple(x) for x in p] + [tuple(x) for x in back[::-1]]
+
+
+# ---- the guide --------------------------------------------------------------------------------------------------------
+def pocket():
+    """Room for the leaf to swing back. Its roof ramps at 45 degrees into the rigid ring, so nothing faces a ball."""
+    return dz_prism([(0, Z_LEAF_EXIT), (POCKET_D, Z_LEAF_EXIT), (POCKET_D, Z_POCKET_TOP - (POCKET_D - R_MID)),
+                     (R_MID, Z_POCKET_TOP), (0, Z_POCKET_TOP)], POCKET_HALF_U)
+
+
+def boss():
+    """The block that holds the leaf's root, below the pocket. Its ball-side face continues the leaf's line, SKIN
+    inboard of it, so the leaf leaves the slot with a step away from the ball, never toward it."""
+    return dz_prism([(d_ramp(Z_BOTTOM) - SKIN, Z_BOTTOM), (D_OUTER, Z_BOTTOM), (D_OUTER, Z_LEAF_EXIT),
+                     (d_ramp(Z_LEAF_EXIT) - SKIN, Z_LEAF_EXIT)], BOSS_HALF_U)
+
+
 def shell():
     """The extension's body below v2 and the fill inside v2's bore, before the bore is cut."""
     body = box(-U_HALF, U_HALF, D_INNER_LIMIT, D_OUTER, Z_BOTTOM, 144.4 + 0.2)
@@ -114,25 +199,52 @@ def shell():
     return body.union(ring)
 
 
-def pilot_depth(u, z):
-    """From the outer face to PILOT_SKIN short of the funnel, the pilot's own radius off to the side included."""
-    r = bore_radius(z)
-    return D_OUTER - (r * r - (abs(u) + PILOT_D / 2) ** 2) ** 0.5 - PILOT_SKIN
-
-
-def pilots():
-    cut = None
+def slot_screws_pilots():
+    lo, hi = Z_BOTTOM - 1, Z_LEAF_EXIT + 2
+    def face(z, off):
+        return d_ramp(z) + off
+    def slab(z0, z1, u0, u1):
+        return dz_prism([(face(z0, -SLOT_CLEAR), z0), (face(z0, LEAF_T_MAX + SLOT_CLEAR), z0),
+                         (face(z1, LEAF_T_MAX + SLOT_CLEAR), z1), (face(z1, -SLOT_CLEAR), z1)], None, u0, u1)
+    c = SLOT_CLEAR
+    cut = slab(lo, hi, -LEAF_W / 2 - c, LEAF_W / 2 + c).union(
+        slab(lo, Z_LEAF_ROOT + LEAF_T_HEAD_LEN + c, -LEAF_W / 2 - c, LEAF_W / 2 + LEAF_HEAD_EXTRA + c))
+    screw = (cq.Workplane("XZ").circle(1.25).extrude(-(D_OUTER + 1 - d_ramp(SET_SCREW_Z)))
+             .translate((0, d_ramp(SET_SCREW_Z), SET_SCREW_Z)))
+    cut = cut.union(screw)
     for u, z in SCREW_SPOTS:
-        depth = pilot_depth(u, z)
-        c = cq.Workplane("XZ").circle(PILOT_D / 2).extrude(-(depth + 1)).translate((u, D_OUTER - depth, z))
-        cut = c if cut is None else cut.union(c)
+        cut = cut.union(cq.Workplane("XZ").circle(PILOT_D / 2).extrude(-(PILOT_DEPTH + 1))
+                        .translate((u, D_OUTER - PILOT_DEPTH, z)))
     return cut
 
 
-def guide_v3(v2_world):
-    """v2 + the shell, with the new bore and the screw pilots cut through both."""
+LEAF_T_MAX = 1.5             # the slot takes the thickest leaf; a thinner one is clamped by the set screw
+
+
+def guide(v2_world):
+    """v2 + the shell, the bore and the pocket cut through both, then the leaf's boss, then its slot and screws."""
     g = v2_world.fuse(to_world(shell().val()))
-    return g.cut(to_world(bore().val())).cut(to_world(pilots().val())).clean()
+    g = g.cut(to_world(bore().val())).cut(to_world(pocket().val()))
+    g = g.fuse(to_world(boss().val())).cut(to_world(slot_screws_pilots().val()))
+    return g.clean()
+
+
+# ---- the leaf ---------------------------------------------------------------------------------------------------------
+def leaf_in_place(t=LEAF_T):
+    """The leaf where it sits in the guide, column frame: its profile extruded along U, the T head at its root."""
+    body = cq.Workplane("YZ").polyline(leaf_profile(t)).close().extrude(LEAF_W).translate((-LEAF_W / 2, 0, 0))
+    z1 = Z_LEAF_ROOT + LEAF_T_HEAD_LEN
+    head = dz_prism([(d_ramp(Z_LEAF_ROOT), Z_LEAF_ROOT), (d_ramp(Z_LEAF_ROOT) + t, Z_LEAF_ROOT),
+                     (d_ramp(z1) + t, z1), (d_ramp(z1), z1)], None, -LEAF_W / 2, LEAF_W / 2 + LEAF_HEAD_EXTRA)
+    return body.union(head)
+
+
+def leaf_to_print(shape):
+    """Standing on edge: U becomes the print's height (the straight -U edge on the bed), the (D, z) profile its
+    footprint."""
+    s = shape.moved(cq.Location(cq.Vector(0, 0, 0), cq.Vector(0, 1, 0), -90))
+    bb = s.BoundingBox()
+    return s.moved(cq.Location(cq.Vector(-bb.xmin, -bb.ymin, -bb.zmin)))
 
 
 def column_to_print(shape):
@@ -142,10 +254,16 @@ def column_to_print(shape):
 
 if __name__ == "__main__":
     src = cq.importers.importStep(os.path.join(HERE, "nectar_launch_guide_v2_source.step")).val()
-    g = guide_v3(src)
+    g = guide(src)
     print("guide valid", g.isValid(), "solids", len(g.Solids()), "volume", round(g.Volume()))
-    print("pilot depths", [round(pilot_depth(u, z), 1) for u, z in SCREW_SPOTS])
-    cq.exporters.export(cq.Workplane().add(g), os.path.join(HERE, "nectar_launch_guide_v3.step"))
+    cq.exporters.export(cq.Workplane().add(g), os.path.join(HERE, "nectar_launch_guide_v4.step"))
     g_col = to_column(g)
     for ext in ("stl", "3mf"):
-        cq.exporters.export(cq.Workplane().add(column_to_print(g_col)), os.path.join(HERE, f"nectar_launch_guide_v3.{ext}"))
+        cq.exporters.export(cq.Workplane().add(column_to_print(g_col)), os.path.join(HERE, f"nectar_launch_guide_v4.{ext}"))
+    for t in (1.0, 1.2, 1.5):
+        lf = leaf_in_place(t).val()
+        name = f"pollen_leaf_{str(t).replace('.', 'p')}mm"
+        if t == LEAF_T:
+            cq.exporters.export(cq.Workplane().add(to_world(lf)), os.path.join(HERE, "pollen_leaf_in_place.step"))
+        for ext in ("step", "stl", "3mf"):
+            cq.exporters.export(cq.Workplane().add(leaf_to_print(lf)), os.path.join(HERE, f"{name}.{ext}"))

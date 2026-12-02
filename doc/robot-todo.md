@@ -28,17 +28,21 @@ says what it decides. Take a line off here when its item below is done.
    gate shut and loses the NECTAR shot.
 4. **`LaunchOneAimed` feeds and counts one ball** (same group). Every NECTAR shot is this card.
 
-## The NECTAR launch guide v3 (2 Dec 2026, the robot it is fitted on, cover off, phone at 240 fps; `cad/feed-centering/`)
+## The NECTAR launch guide v4 (2 Dec 2026, the robot it is fitted on, cover off, phone at 240 fps; `cad/feed-centering/`)
 
 - [ ] **The feeder stacks line up across the lane.** In the 30 Nov launcher export the two feeder wheel stacks are
       6.25 mm apart across the lane (one 4.6 mm to one side of the flywheels' centre, the other 1.65 mm to the
       other), which twists the ball as it leaves them. Measure each stack's centre from the flywheels' centre.
       **Good:** within 1 mm of each other and of the flywheels. **Stop:** they differ → spacers to line them up,
       and say so on the PR.
-- [ ] **NECTAR centred at the flywheels.** Film the column side-on, 10 NECTAR and 10 POLLEN. **Good:** every NECTAR
-      crosses the wheels' midline centred (within about 1.5 mm), exit speed (launcher dip, shot height on video) no
-      lower than with v2, POLLEN no worse. **Stop:** a NECTAR rubs or slows at the midline → bore to 95 mm
-      (`BORE_D_AT_MIDLINE` in `parts.py`); one still wanders → 93 mm.
+- [ ] **Before v4 goes on, film v3 (on the robot now) as the baseline.** Turret at home, hood off, camera side-on
+      looking along the wheel axles, a ruler in the frame, 10 POLLEN and 10 NECTAR. Measure each piece's offset
+      across the lane at the flywheels' midline and at hood height.
+- [ ] **Fit v4 with the 1.2 mm leaves and film the same way.** **Good:** NECTAR within about 1.5 mm and POLLEN within
+      about 3 mm at the midline, both no slower off the wheels than with v3 (launcher dip, shot height on video).
+      **Stop:** a NECTAR slows in the leaves → 1.0 mm leaves; a POLLEN still wanders at the midline → 1.5 mm leaves;
+      a NECTAR rubs at the midline → bore to 95 mm (`BORE_D_AT_MIDLINE` in `parts.py`); a POLLEN centred at the
+      midline but off at hood height → the wheels throw it off line, which the leaves can't fix (the wheel gap).
 
 ## R-Solo's third volley: the gate waits for the aim, and NECTAR OFF faces the HIVE (29 Nov 2026, either robot, HIVE upright, LEFT CELL up)
 
