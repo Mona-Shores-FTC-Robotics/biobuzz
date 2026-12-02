@@ -187,6 +187,23 @@ public class FlowerPickerTest {
     }
 
     @Test
+    public void anAutoRunsItsOwnRoutineAndTheButtonKeepsTheShared() {
+        assertEquals("shared: Autos run the button's routine", FlowerPicker.AutoRoutine.SAME_AS_BUTTON,
+                FlowerPicker.autoRoutine);
+        assertEquals(FlowerPicker.routine, FlowerPicker.routineFor(true));
+        FlowerPicker.AutoRoutine was = FlowerPicker.autoRoutine;
+        FlowerPicker.autoRoutine = FlowerPicker.AutoRoutine.MASTER;
+        try {
+            assertEquals(FlowerPicker.Routine.MASTER, FlowerPicker.routineFor(true));
+            assertEquals("the button keeps the shared routine", FlowerPicker.routine, FlowerPicker.routineFor(false));
+            assertEquals("an Auto's plan reads the Auto's routine", FlowerPicker.dwell.dwellMs,
+                    FlowerPicker.atFlowerCapMs(), EPS);
+        } finally {
+            FlowerPicker.autoRoutine = was;
+        }
+    }
+
+    @Test
     public void aClearedPanelsFieldRunsMaster() {
         FlowerPicker.Routine was = FlowerPicker.routine;
         FlowerPicker.routine = null;
