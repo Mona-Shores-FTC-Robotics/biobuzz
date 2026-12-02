@@ -1,8 +1,8 @@
-"""Launcher hood: the Fruitport hood with a flat face carried up to 450 mm, in three leans (12.5, 14 and 15.5
-degrees; 14 is the one to fit first). See README.md for why.
+"""Launcher hoods A, B and C: the Fruitport hood with a flat face carried up to 450 mm, in three leans
+(A Balanced 14 degrees, the one to fit first; B Close Range 12.5; C Capture 15.5). See README.md for why.
 
     pip install cadquery-ocp numpy
-    python3 cad/launcher-hood/parts.py      # writes the .step and .stl next to this file
+    python3 cad/launcher-hood/parts.py      # writes cad/*.step and print/*.stl under this folder
 
 It is built FROM the Fruitport hood (fruitport_hood_source.step, "Hood 13 deg", exported from the Robot assembly on
 2 Dec 2026), so everything that touches the robot is that part's own: the flat back, the bottom, the four M4 pilot
@@ -37,10 +37,13 @@ from OCP.TopExp import TopExp_Explorer
 from OCP.TopoDS import TopoDS
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SOURCE = os.path.join(HERE, "fruitport_hood_source.step")
+SOURCE = os.path.join(HERE, "cad", "fruitport_hood_source.step")
 
 # ---- the face: one flat plane
-LEANS_DEG = (12.5, 14.0, 15.5)  # from vertical, leaning over the column toward the shot (the Fruitport hood: 13.06)
+# The three hoods, by the lean of the face from vertical, over the column toward the shot (the Fruitport hood: 13.06)
+LEANS_DEG = (14.0, 12.5, 15.5)
+NAMES = {14.0: "A_balanced_14deg", 12.5: "B_close_range_12p5deg", 15.5: "C_capture_15p5deg"}
+LABELS = {14.0: "A Balanced, 14°", 12.5: "B Close Range, 12.5°", 15.5: "C Capture, 15.5°"}
 # Each face passes through (this far behind the axis, 345 mm up). 49 mm for the two steeper faces (a NECTAR still
 # touches 15 mm above the lead-in), 50 mm for the 15.5 degree face, whose lean already brings it in fastest.
 FACE_S_AT_345 = {12.5: -49.0, 14.0: -49.0, 15.5: -50.0}
@@ -63,6 +66,9 @@ EXTENSION_FROM_H = 428.0     # the extension starts inside the old body, below i
 BOTTOM_H = 342.76
 BACK_S = -64.41
 SIDES_L = (-53.8, 54.2)
+# The extension stands 0.3 mm inside the side plates' inner faces (l -53.77 and +54.18), so the new material
+# beside the plates' top 4.6 mm never bears on them
+EXTENSION_L = (-53.45, 53.85)
 BACK_CORNER_R = 68.9
 # The holes that run through to the old face (the two 8 mm bores at h 350.8 and the two 3.8 mm screw holes at
 # h 358.8, all along the shot at l about +-16) are found in the source by through_holes() and kept open to the new face.
@@ -153,7 +159,7 @@ def mesh_points(shape):
 
 
 def name(lean):
-    return "launcher_hood_%sdeg" % ("%g" % lean).replace(".", "p")
+    return NAMES[lean]
 
 
 def face_s(lean, h):
@@ -229,7 +235,7 @@ def build(lean=14.0):
     if back_h < OLD_TOP_H + 1:
         raise SystemExit("the sloped top would uncover the old hood's top")
     ext = prism(fr, [(BACK_S, EXTENSION_FROM_H), (new_s(EXTENSION_FROM_H), EXTENSION_FROM_H),
-                     (new_s(TOP_H), TOP_H), (new_s(TOP_H) - TOP_FLAT, TOP_H), (BACK_S, back_h)], *SIDES_L)
+                     (new_s(TOP_H), TOP_H), (new_s(TOP_H) - TOP_FLAT, TOP_H), (BACK_S, back_h)], *EXTENSION_L)
     round_back = cylinder_along(fr, fr.to_file(0, 0, EXTENSION_FROM_H - 5), fr.up, BACK_CORNER_R,
                                 TOP_H - EXTENSION_FROM_H + 10)
     hood = op(BRepAlgoAPI_Fuse, hood, op(BRepAlgoAPI_Common, ext, round_back))
@@ -256,7 +262,7 @@ def build(lean=14.0):
                 and abs(ends[0][1] - ends[1][1]) > 1 and not any(e.IsSame(k) for k in lip_edges):
             lip_edges.append(e)
         ex.Next()
-    if not lip_edges or abs(sum(abs(a[1] - b[1]) for a, b in lip_spans(lip_edges, fr)) - (SIDES_L[1] - SIDES_L[0])) > 0.1:
+    if not lip_edges or abs(sum(abs(a[1] - b[1]) for a, b in lip_spans(lip_edges, fr)) - (EXTENSION_L[1] - EXTENSION_L[0])) > 0.1:
         raise SystemExit("the lip edge was not found whole (%d pieces)" % len(lip_edges))
     fillet = BRepFilletAPI_MakeFillet(hood)
     for e in lip_edges:
@@ -277,7 +283,7 @@ def build(lean=14.0):
 def write(hood, fr, lean):
     w = STEPControl_Writer()
     w.Transfer(hood, STEPControl_AsIs)
-    if w.Write(os.path.join(HERE, name(lean) + ".step")) != IFSelect_RetDone:
+    if w.Write(os.path.join(HERE, "cad", name(lean) + ".step")) != IFSelect_RetDone:
         raise SystemExit("STEP not written")
     # The print: on its side, so the layers run along the ball's path and the face is a wall, not a stair.
     # Print frame: X = height, Y = along the shot, Z = across the hood (a right-handed turn, not a mirror).
@@ -289,7 +295,7 @@ def write(hood, fr, lean):
     BRepMesh_IncrementalMesh(printed, 0.03, False, 0.15, True)
     stl = StlAPI_Writer()
     stl.ASCIIMode = False
-    if not stl.Write(printed, os.path.join(HERE, name(lean) + ".stl")):
+    if not stl.Write(printed, os.path.join(HERE, "print", name(lean) + ".stl")):
         raise SystemExit("STL not written")
 
 
@@ -309,11 +315,12 @@ def write_spare_side_plates():
         BRepMesh_IncrementalMesh(printed, 0.03, False, 0.15, True)
         stl = StlAPI_Writer()
         stl.ASCIIMode = False
-        if not stl.Write(printed, os.path.join(HERE, "side_plate_spare_%s.stl" % ("a" if side > 0 else "b"))):
+        if not stl.Write(printed, os.path.join(HERE, "print", "side_plate_spare_%s.stl" % ("left" if side > 0 else "right"))):
             raise SystemExit("side plate STL not written")
 
 
 if __name__ == "__main__":
+    os.makedirs(os.path.join(HERE, "print"), exist_ok=True)
     write_spare_side_plates()
     for lean in LEANS_DEG:
         old, hood, fr = build(lean)

@@ -40,14 +40,18 @@ says what it decides. Take a line off here when its item below is done.
       lower than with v2, POLLEN no worse. **Stop:** a NECTAR rubs or slows at the midline → bore to 95 mm
       (`BORE_D_AT_MIDLINE` in `parts.py`); one still wanders → 93 mm.
 
-## The launcher hood (2 Dec 2026, the robot it is fitted on, HIVE upright; `cad/launcher-hood/`, the 14° one first)
+## The launcher hood (2 Dec 2026, the robot it is fitted on, HIVE upright; `cad/launcher-hood/`, hood A first)
 
-- [ ] **It fits where the Fruitport hood was.** Same four screws, same side plates. **Good:** the back sits flat, the
-      side plates bolt on, and the top is under 18 in with the turret at every angle of its INIT sweep.
-      **Stop:** a hole or the back does not line up → say which on the PR; the part is built from the 2 Dec export.
-- [ ] **The speed table's rows on the hood that is fitted.** `LaunchSpeedTable`'s rows were measured on the Fruitport hood. With
-      the table off, re-measure each row as its Javadoc says (Square, trim until it scores, the middle of the speeds
-      that score). **Good:** new rows from 35 to 55 in, written into `LaunchSpeedTable` in their own PR.
+- [ ] **Hood A fits where the Fruitport hood was.** Same side plates, same screws. **Good:** the plates bolt to the
+      hood and their feet to the turret, the homing switch still finds its magnet at the same angle, and the top is
+      under 18 in with the turret at every angle of its INIT sweep (17.7 in by the CAD). **Stop:** a hole does not
+      line up, or the top is over 17.9 in → say which on the PR; the part is built from the 2 Dec export.
+- [ ] **The speed table's rows on the hood that is fitted.** `LaunchSpeedTable`'s rows were measured on the Fruitport
+      hood. With the table off, re-measure each row as its Javadoc says (Square, trim until it scores, the middle
+      of the speeds that score), POLLEN first, then a NECTAR at POLLEN's speed at 34.5, 39.2 and 52.5 in.
+      **Good:** new rows from 34 to 55 in, written into `LaunchSpeedTable` in their own PR, and a NECTAR in at each.
+      **Stop:** shots from 34 in arrive too flat → hood B; a POLLEN clears or clips the lip → hood C; a NECTAR is
+      short or long at POLLEN's speed → say by how many ticks/s on the PR.
 
 ## R-Solo's third volley: the gate waits for the aim, and NECTAR OFF faces the HIVE (29 Nov 2026, either robot, HIVE upright, LEFT CELL up)
 
