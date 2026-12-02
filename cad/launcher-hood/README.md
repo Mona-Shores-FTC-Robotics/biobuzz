@@ -36,16 +36,34 @@ them cuts the friction, which is what takes speed off in the bounce (the model k
 **Print:** PETG, on its side as the STL lies (107 × 38 to 44 mm on the bed, 108 mm tall), 0.2 mm layers, 4 walls,
 25% gyroid. On its side the layers run along the ball's path and the face is a wall, not a staircase; leave the face
 bare. The rounded back corner starts at about 50° from vertical for its first 9 mm: support that corner only if the
-printer needs it. 251, 264 and 278 cm³ solid.
+printer needs it. 231, 240 and 249 cm³ solid.
 
-## Fitting
+## How it goes on the turret
 
-1. Take the Fruitport hood off; keep its screws and its two side plates.
-2. Fit the new one the same way: the flat back, the bottom, the two M4 pilot holes at 358.8 mm and the two at
-   406.8 mm (32 mm apart), and the two 8 mm bores at 350.8 mm are where they were.
-3. Bolt the side plates back on with their own screws: their eight holes and the lands they sit against are unchanged.
-4. The top is 17.4 mm higher than the Fruitport hood's, 7.3 mm under the 18 in limit when the hood sits on the turret
-   gear as that one does.
+Read from `fruitport_hood_source.step`, which holds the Fruitport hood and its two side plates as they sit in the
+Robot assembly. The new hoods keep every one of these features where it was.
+
+| What | Where (s behind the axis, l across, h above the floor) | Holds |
+|---|---|---|
+| **Each side plate's foot**: 6 mm thick, h 342.8 to 348.8, three vertical 4.1 mm holes 8 mm apart | l ±64, s −8.4, −0.4 and +7.6 (64 mm either side of the turret axis, on the turret's 8 mm hole grid) | The whole hood to the turret: six M4 down into the turret's top |
+| **Each side plate to the hood**: two 4.2 mm holes across, counterbored 6 mm, into 3.8 mm holes 14 mm deep in the hood | s −39.9, h 393.8 and 423.8 | The hood between the plates: four M4 |
+| **The hood's back**: flat, four 3.8 mm holes | s −64.4; l ±16, h 358.8 (through) and 406.8 (9 mm deep) | Screws from behind, through whatever stands behind the hood |
+| **Two 8 mm bores through the hood** | l ±16, h 350.8 | Room for two M4 screw heads |
+
+1. Take the Fruitport hood off with its side plates; keep the plates and every screw.
+2. Bolt the plates to the new hood (two M4 each side), then the plates' feet to the turret (three M4 each), as before.
+3. Whatever was screwed into the old hood's back goes into the same holes.
+4. If the homing magnet is stuck to the old hood, move it to the same spot: the back, the bottom and the sides below
+   428 mm are unchanged. The CAD shows no magnet pocket in the hood, so it is probably on the turret itself.
+5. The lip is 17.4 mm higher than the Fruitport hood's top, 7.3 mm under the 18 in limit.
+
+**The 56 mm and the 64 mm.** The back holes and bores match a 3-hole lowside channel's own hole grid and the heads of
+its two M4 × 10 screws (h 350.8, l ±16), with the channel's web against the hood's back, 64.4 mm behind the axis.
+The repo's older CAD export (`cad/advantagescope/`, 31 Oct, with `Hood V59`, a hood that was never built) has that
+same channel with its web 56.4 mm behind the axis: exactly one 8 mm hole pitch further forward. So they are two
+states of the CAD, not two measurements of one thing. A hood drawn for the web at 56 mm does not fit where the
+Fruitport hood sits, and these do not fit a channel at 56 mm. Nothing in the files says whether a channel stands
+behind the Fruitport hood on the robot; the side plates' feet hold the hood either way.
 
 ## The 14° hood's shape, in the hood's own frame
 
@@ -57,7 +75,8 @@ Turret at home; **s** along the shot from the turret axis (negative is behind th
 | Lean from vertical | 13.06° | 14.0° |
 | Face passes through | s −50.6 at h 345 | s −50.0 at h 345 |
 | Lip | s −30.3 at h 432.5 | **s −23.85 at h 449.9** |
-| Under the face | A square bottom edge | A 6 mm lead-in ramp, so a NECTAR still ringing from the wheels meets a slope |
+| Under the face | A square bottom edge, 1.4 mm inside the turret's 52.5 mm bore | A 6 mm lead-in ramp that starts flush with the bore, so nothing overhangs the column and a NECTAR still ringing from the wheels meets a slope |
+| Top | Nearly level | A 1.5 mm flat at the lip, then 20° down to the back: a ball that lands on it rolls off behind the turret |
 | A POLLEN on the axis first touches | 18.6 mm below the lip | **42.7 mm below the lip** |
 | A POLLEN stays on the face up to | 4.3 mm forward of the axis | **10.6 mm forward** |
 | A NECTAR on the axis first touches | h 371 | h 368, 16 mm from the edge of the nearest screw hole |
@@ -87,6 +106,27 @@ Turret at home; **s** along the shot from the turret axis (negative is behind th
 
 At 68.7° the model's speed window for a POLLEN is 9.1% of the speed at 34.5 in, 10.2% at 39.2 in and 8.5% at
 54.5 in, the ball arriving level at 34.5 in and falling 16° and 45° at the other two.
+
+## Checked against the whole swept path (a sphere against the solid model, all three hoods)
+
+Each piece swept up the column as a sphere against the hood and both side plates, for the turret at 0, 45, 90, 135
+and 180°, the piece anywhere in its float across the lane, and leaving the wheels tilted 0, 3 or 5° either way.
+
+- **A NECTAR** (within 1.3 mm of centre) touches the flat face first in all 150 cases on each hood, between 348 and
+  428 mm up. It never touches a side plate, a side land or the lead-in. On the axis it passes 8.1 mm from each plate
+  (a POLLEN 18.2 mm). The 33 mm in `cad/feed-centering/README.md` is the plate's coordinate along one axis of a hood
+  drawn turned 39°, not its distance from the column: the plates' inner faces are 53.8 and 54.2 mm from the axis.
+- **A POLLEN going straight up** touches the flat face first wherever it is in its ±11.45 mm float, at every turret
+  angle, except the last of the float away from the hood: on the 12.5° beyond 8.0 mm, on the 14° beyond 10.6 mm, on
+  the 15.5° nowhere.
+- **A POLLEN tilted away from the hood** is what no hood here saves. Tilted 3°, a POLLEN on the axis touches the 14°
+  12 mm below the lip and one 6 mm forward clears it untouched; tilted 5°, one on the axis clears the 12.5° and the
+  14° and clips the 15.5°'s lip. Three degrees of tilt is worth 8 mm of offset by the time the ball is at the lip.
+- **Nothing overhangs the column**: the lead-in starts at the bore's radius and the side lands and plates stand
+  outside it. The exposed ring of turret gear either side of the face is as it was at Fruitport.
+- **Where a missed ball goes** is not something the solid model answers. A ball that clears the hood untouched
+  leaves nearly vertically: tilted 3° it lands about 0.4 m forward of the turret; with no tilt it comes back down on
+  the turret. Reach is therefore also what keeps a miss out of the launcher, which is the 15.5°'s case.
 
 ## What is assumed, not known
 

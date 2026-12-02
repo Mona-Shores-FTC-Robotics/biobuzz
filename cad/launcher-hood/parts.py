@@ -44,7 +44,11 @@ FACE_S_AT_H = (-50.0, 345.0)  # the plane passes through here: 50 mm behind the 
 TOP_H = 449.9                # the lip; the 18 in limit is 457.2
 # ---- the lead-in under the face, so a NECTAR still ringing from the wheels meets a ramp, not a corner
 LEADIN_TOP_H = 348.5
-LEADIN_BOTTOM_S = -52.0
+LEADIN_BOTTOM_S = -52.5       # the turret gear's bore is 52 to 52.5 mm in radius: the hood never overhangs it
+# ---- the top: no shelf. A 1.5 mm flat at the lip, then it falls away to the back, so a ball that comes down on
+# the hood rolls off behind the turret, not back into the column
+TOP_FLAT = 1.5
+TOP_SLOPE_DEG = 20.0
 # ---- where the flat face is, across the hood, below the old hood's top: the old flat centre and its two curved
 # flanks. Outside it the old side lands stay as they are (they hold the side plates' screws).
 BAND_L = (-38.5, 38.9)
@@ -208,8 +212,11 @@ def build(lean=14.0):
                        (new_s(OLD_TOP_H), OLD_TOP_H), (new_s(LEADIN_TOP_H), LEADIN_TOP_H)], *BAND_L)
     hood = op(BRepAlgoAPI_Cut, hood, shave)
     # 3. the extension: the old outline (flat back, rounded back corners, flat sides) carried up to the lip
+    back_h = TOP_H - (new_s(TOP_H) - TOP_FLAT - BACK_S) * math.tan(math.radians(TOP_SLOPE_DEG))
+    if back_h < OLD_TOP_H + 1:
+        raise SystemExit("the sloped top would uncover the old hood's top")
     ext = prism(fr, [(BACK_S, EXTENSION_FROM_H), (new_s(EXTENSION_FROM_H), EXTENSION_FROM_H),
-                     (new_s(TOP_H), TOP_H), (BACK_S, TOP_H)], *SIDES_L)
+                     (new_s(TOP_H), TOP_H), (new_s(TOP_H) - TOP_FLAT, TOP_H), (BACK_S, back_h)], *SIDES_L)
     round_back = cylinder_along(fr, fr.to_file(0, 0, EXTENSION_FROM_H - 5), fr.up, BACK_CORNER_R,
                                 TOP_H - EXTENSION_FROM_H + 10)
     hood = op(BRepAlgoAPI_Fuse, hood, op(BRepAlgoAPI_Common, ext, round_back))
