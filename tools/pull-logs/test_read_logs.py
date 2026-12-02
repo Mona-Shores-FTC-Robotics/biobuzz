@@ -463,5 +463,36 @@ class FullCheck(unittest.TestCase):
         self.assertEqual({'rule': 1, 'lane beam': 1}, rows[0]['said'])
         self.assertEqual([(3, False), (4, True)], read_logs.bench_counts(d))
 
+class TipsAfterAuto(unittest.TestCase):
+    AUTO = [(100.0, 'OpMode init: R-Solo'), (102.0, 'PLAY: RED alliance'), (110.0, 'HIVE (RED): RIGHT_CELL_UP'),
+            (112.0, 'HIVE (BLUE): RIGHT_CELL_UP'), (118.0, 'HIVE (RED): LEFT_CELL_UP'), (131.0, 'OpMode stopped: R-Solo')]
+
+    def test_no_teleop_on_the_log_leaves_the_second_tip_unknown(self):
+        r = read_logs.tips_after_auto({'/Events': self.AUTO})
+        self.assertEqual((16.0, 'LEFT_CELL_UP'), r['last_auto'])
+        self.assertIsNone(r['first_teleop'])
+        self.assertEqual('TIP 1 seen; no TeleOp look, TIP 2 unknown', r['verdict'])
+
+    def test_left_down_at_the_first_teleop_look_brackets_the_second_tip(self):
+        events = self.AUTO + [(140.0, 'OpMode init: Basic Drive \u00b7 continues match 7'), (141.0, 'PLAY: RED alliance'),
+                              (150.0, 'HIVE (RED): RIGHT_CELL_UP')]
+        r = read_logs.tips_after_auto({'/Events': events, '/FeedGate/Feeding': [(160.0, 1.0)]})
+        self.assertEqual((48.0, 'RIGHT_CELL_UP'), r['first_teleop'])
+        self.assertEqual('TIP 1 seen; LEFT down at the first TeleOp look: TIP 2 between 16.0 s and 48.0 s', r['verdict'])
+
+    def test_a_teleop_feed_before_the_look_could_be_its_own_tip(self):
+        events = self.AUTO + [(140.0, 'OpMode init: Basic Drive \u00b7 continues match 7'), (150.0, 'HIVE (RED): RIGHT_CELL_UP')]
+        r = read_logs.tips_after_auto({'/Events': events, '/FeedGate/Feeding': [(145.0, 1.0)]})
+        self.assertIn('TeleOp fed first: TIP 2 unknown', r['verdict'])
+
+    def test_left_still_up_after_the_auto_is_no_second_tip(self):
+        events = self.AUTO + [(140.0, 'OpMode init: Basic Drive \u00b7 continues match 7'), (150.0, 'HIVE (RED): LEFT_CELL_UP')]
+        self.assertIn('no TIP 2', read_logs.tips_after_auto({'/Events': events})['verdict'])
+
+    def test_a_right_cell_still_up_at_the_end_is_no_first_tip(self):
+        events = self.AUTO[:3] + [(131.0, 'OpMode stopped: R-Solo')]
+        self.assertEqual('no TIP seen in the Auto', read_logs.tips_after_auto({'/Events': events})['verdict'])
+
+
 if __name__ == '__main__':
     unittest.main()

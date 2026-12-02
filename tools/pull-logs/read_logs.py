@@ -56,6 +56,11 @@ with Python. Standard library only.
                                                                    in use, the entrance sensor's, spot 3's, the lane
                                                                    beam), then a table per signal over every log; plus
                                                                    any Bench: Lane Full counts
+  python3 tools/pull-logs/read_logs.py tips LOG.wpilog [...]      the HIVE's TIPs per Auto: the camera's last look in the
+                                                                   Auto and, when a TeleOp carried on the same match log,
+                                                                   its first look; a TIP that lands after the robot drives
+                                                                   off to park shows only there ("no TeleOp look, TIP
+                                                                   unknown" otherwise)
   python3 tools/pull-logs/read_logs.py dsbattery FILE [...]       each Driver Hub's own battery over the day,
                                                                    then every match log given beside it: the DS
                                                                    battery at its start, lowest, at its end
@@ -670,6 +675,68 @@ def _auto_steps(d):
         end = starts[i + 1][2] if i + 1 < len(starts) else min(max(last, t), t0 + 30)
         out.append((kind, name, t - t0, end - t0))
     return out, t0
+
+
+HIVE_EVENT_RE = re.compile(r'HIVE \((RED|BLUE)\): (\w+)')
+
+
+def tips_after_auto(d):
+    """What the camera saw of our HIVE around an Auto, from the "HIVE (RED|BLUE): <state>" events, seconds
+    from PLAY: (last settled look in the Auto, its state), (first settled look in a TeleOp that carried on
+    this match log, its state), whether the feed gate opened in that TeleOp before that look, and a verdict.
+
+    A TIP that lands after the Auto has driven off (R-Solo's second, which falls after the robot leaves for
+    its park, Dustin 2 Dec 2026) is never in the Auto's own looks; only a later look can show it. With no
+    later look the verdict says so rather than reading the Auto's last LEFT_CELL_UP as no TIP."""
+    events = [(t, str(v)) for t, v in d.get('/Events', [])]
+    play = [(t, m.group(1)) for t, v in events for m in [re.match(r'PLAY: (RED|BLUE) alliance', v)] if m]
+    if not play:
+        return None
+    t0, alliance = play[0]
+    stopped = [t for t, v in events if t > t0 and v.startswith('OpMode stopped')]
+    auto_end = stopped[0] if stopped else t0 + 30.0
+    looks = [(t, m.group(2)) for t, v in events for m in [HIVE_EVENT_RE.match(v)]
+             if m and m.group(1) == alliance and m.group(2) in ('RIGHT_CELL_UP', 'LEFT_CELL_UP')]
+    in_auto = [(t, s) for t, s in looks if t0 <= t <= auto_end]
+    teleop = [t for t, v in events if t > auto_end and v.startswith('OpMode init:') and 'continues match' in v]
+    after = [(t, s) for t, s in looks if teleop and t > teleop[0]]
+    last = (in_auto[-1][0] - t0, in_auto[-1][1]) if in_auto else None
+    first = (after[0][0] - t0, after[0][1]) if after else None
+    fed_first = False
+    if first:
+        fed_first = any(v and teleop[0] < t < after[0][0] for t, v in d.get('/FeedGate/Feeding', []))
+    if not last:
+        verdict = 'HIVE never seen settled in the Auto'
+    elif last[1] == 'RIGHT_CELL_UP':
+        verdict = 'no TIP seen in the Auto'
+    elif not teleop or not first:
+        verdict = 'TIP 1 seen; no TeleOp look, TIP 2 unknown'
+    elif first[1] == 'LEFT_CELL_UP':
+        verdict = 'TIP 1 seen; LEFT still up at the first TeleOp look: no TIP 2'
+    elif fed_first:
+        verdict = 'TIP 1 seen; LEFT down at the first TeleOp look, but the TeleOp fed first: TIP 2 unknown'
+    else:
+        verdict = 'TIP 1 seen; LEFT down at the first TeleOp look: TIP 2 between %.1f s and %.1f s' % (last[0], first[0])
+    return {'alliance': alliance, 'last_auto': last, 'first_teleop': first, 'teleop_fed_first': fed_first,
+            'verdict': verdict}
+
+
+def tips(paths):
+    """One line per log: the Auto's last look at our HIVE, the first TeleOp look, and the verdict."""
+    two = known = 0
+    for path in paths:
+        r = tips_after_auto(read(path))
+        name = path.split('/')[-1][:40]
+        if r is None:
+            print('%-40s no PLAY' % name)
+            continue
+        look = lambda x: '%5.1f s %-13s' % x if x else '%21s' % '-'
+        print('%-40s %-4s auto %s teleop %s %s' % (name, r['alliance'], look(r['last_auto']), look(r['first_teleop']),
+                                                   r['verdict']))
+        if 'TIP 2 between' in r['verdict'] or 'no TIP 2' in r['verdict']:
+            known += 1
+            two += 'TIP 2 between' in r['verdict']
+    print('TIP 2 seen in %d of the %d logs with a TeleOp look after the Auto' % (two, known))
 
 
 def steps(paths):
@@ -1631,6 +1698,8 @@ def main(argv):
         loopcost(argv[2:])
     elif cmd == 'fullcheck':
         fullcheck(argv[2:])
+    elif cmd == 'tips':
+        tips(argv[2:])
     elif cmd == 'series':
         d = read(path)
         for k in argv[3:]:
