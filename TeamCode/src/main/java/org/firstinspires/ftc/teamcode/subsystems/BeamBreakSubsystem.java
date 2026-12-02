@@ -282,10 +282,15 @@ public class BeamBreakSubsystem implements Subsystem {
 
     /**
      * How long the beam behind the gate has been clear, seconds (0 while a ball is in it), or -1 when
-     * there is none: no throat beam, or one past the gate ({@link #throatBehindGate}).
+     * there is none: no throat beam, or one past the gate ({@link #throatBehindGate}). Also -1 until the
+     * beam has seen a ball this OpMode (broken now, or one pass), so a dead or unplugged beam, which reads
+     * clear for ever, never ends a volley early or lights the lane empty: a volley then keeps its shot
+     * counter and set time, as on a robot without the beam.
      */
     public double gateClearS() {
-        return throatChannel == null || !throatBehindGate ? -1.0 : throat.clearForMs() / 1000.0;
+        if (throatChannel == null || !throatBehindGate) return -1.0;
+        if (!throat.blocked() && throat.passes() == 0) return -1.0;
+        return throat.clearForMs() / 1000.0;
     }
 
     /** The lane beam's state, or null when it is not fitted. */
