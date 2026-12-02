@@ -204,6 +204,11 @@ public final class RobotDifferences {
         differs(RobotIdentity.TEAM_20245,
                 "Prefeed servo turns the wrong way: reversed, as 19429's (mentor, 2 Dec 2026)",
                 () -> PrefeedSubsystem.reversed = true);
+        differs(RobotIdentity.TEAM_20245,
+                "Keeps our own NECTAR when nothing has decided it this run (a TeleOp with no Auto before it, a"
+                        + " bench); the other alliance's is still rejected, and an Auto's NECTAR row still decides"
+                        + " (mentor, 2 Dec 2026)",
+                () -> ColorSensorSubsystem.keepOwnNectarByDefault = true);
         // Corner wheels: both robots have them (mentor, 26 Nov 2026), so CornerWheelSubsystem.fitted is on in
         // the shared value and no robot has a line here. 19429's, mounted sideways like 20245's since
         // 1 Dec 2026, turn the shared way (left not reversed, right reversed; mentor, bench).
