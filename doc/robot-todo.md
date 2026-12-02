@@ -28,6 +28,18 @@ says what it decides. Take a line off here when its item below is done.
    gate shut and loses the NECTAR shot.
 4. **`LaunchOneAimed` feeds and counts one ball** (same group). Every NECTAR shot is this card.
 
+## The NECTAR launch guide v3 (2 Dec 2026, the robot it is fitted on, cover off, phone at 240 fps; `cad/feed-centering/`)
+
+- [ ] **The feeder stacks line up across the lane.** In the 30 Nov launcher export the two feeder wheel stacks are
+      6.25 mm apart across the lane (one 4.6 mm to one side of the flywheels' centre, the other 1.65 mm to the
+      other), which twists the ball as it leaves them. Measure each stack's centre from the flywheels' centre.
+      **Good:** within 1 mm of each other and of the flywheels. **Stop:** they differ → spacers to line them up,
+      and say so on the PR.
+- [ ] **NECTAR centred at the flywheels.** Film the column side-on, 10 NECTAR and 10 POLLEN. **Good:** every NECTAR
+      crosses the wheels' midline centred (within about 1.5 mm), exit speed (launcher dip, shot height on video) no
+      lower than with v2, POLLEN no worse. **Stop:** a NECTAR rubs or slows at the midline → bore to 95 mm
+      (`BORE_D_AT_MIDLINE` in `parts.py`); one still wanders → 93 mm.
+
 ## R-Solo's third volley: the gate waits for the aim, and NECTAR OFF faces the HIVE (29 Nov 2026, either robot, HIVE upright, LEFT CELL up)
 
 Branch `claude/aimed-gate-r-solo-nectar-off`. Logs 2026-11-29 17-10-54 and 17-32-25 (19429): `LaunchAllAimed` opened the gate
