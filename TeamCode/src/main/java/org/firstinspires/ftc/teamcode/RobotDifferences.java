@@ -2,6 +2,7 @@ package org.firstinspires.ftc.teamcode;
 
 import org.firstinspires.ftc.teamcode.hardware.ActiveConfig;
 import org.firstinspires.ftc.teamcode.hardware.RobotIdentity;
+import org.firstinspires.ftc.teamcode.opmodes.FlowerPicker;
 import org.firstinspires.ftc.teamcode.opmodes.GardenGather;
 import org.firstinspires.ftc.teamcode.opmodes.TeleOpConfig;
 import org.firstinspires.ftc.teamcode.opmodes.auto.LaunchCards;
@@ -194,6 +195,15 @@ public final class RobotDifferences {
                 () -> {
                     BeamBreakSubsystem.throatFitted = true;
                     BeamBreakSubsystem.throatBehindGate = true;
+                });
+
+        differs(RobotIdentity.TEAM_19429,
+                "Auto FLOWER picks: the MASTER pick (the full dwell, backing all the way out), and the stick"
+                        + " down until 16 in past the nearest the push got; the button pick keeps the shared"
+                        + " routine and 10 in (mentor, 2 Dec 2026)",
+                () -> {
+                    FlowerPicker.autoRoutine = FlowerPicker.AutoRoutine.MASTER;
+                    FlowerPicker.stick.autoRetractAfterBackIn = 16.0;
                 });
 
         // ---------------------------------------------------------------- 20245 (Ultraviolet)
