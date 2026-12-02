@@ -28,6 +28,25 @@ says what it decides. Take a line off here when its item below is done.
    gate shut and loses the NECTAR shot.
 4. **`LaunchOneAimed` feeds and counts one ball** (same group). Every NECTAR shot is this card.
 
+## Turret hood A (2 Dec 2026, 20245 first, the new transfer fitted, HIVE upright, a phone at 240 fps) [cad/launcher-hood, branch claude/launcher-hood]
+
+- [ ] **Fit, before printing:** hold Hood V59 against the launcher with the turret at home and check against `cad/launcher-hood/README.md`:
+      its back on the channel web, its bottom on the turret, the two M4 × 10 into the Dual Block. Check that the channel
+      web has holes 72 mm above those screws (for the top pair). **Stop:** V59 is not on the robot as the 31 Oct CAD
+      has it → measure the face's distance from the column centre at its bottom and lip, and their heights, before printing.
+- [ ] **Clearance:** with A fitted, turn the turret through its whole arc by hand, and pass a NECTAR and a POLLEN up the
+      column by hand. **Good:** nothing rubs; the robot still fits the 18 in sizing box (A's top is 17.4 in). **Stop:**
+      a NECTAR touches the face's bottom edge on the way up → the bottom edge goes back 2 mm (`X_B` in `shot_model.py`).
+- [ ] **Both pieces hit the face:** film side-on at 240 fps, 10 POLLEN and 10 NECTAR from `RIGHT_AUTO_HIVE`, turret
+      locked. **Good:** every piece touches the flat face, and the exit angles agree within about 3°. Write the angle
+      measured off the video in the PR; the model says 63–70°. **Stop:** a POLLEN leaves straight up → it is more than
+      8 mm off centre at the hood; check the transfer before changing the hood.
+- [ ] **Scoring:** 10 of each from 42, 50 and 58 in, at the table's speed. **Good:** POLLEN ≥ 8/10 at each range.
+      NECTAR scores like POLLEN at the same speed. Retune the table rows for POLLEN if it is short or long everywhere.
+      **Stop:** NECTAR is consistently short or long against POLLEN at every range → its bounce or its exit speed
+      differs. Say by how many ticks; it needs its own speed offset (software, after the code freeze, mentor's call).
+- [ ] **19429:** fit the same hood once 20245's check passes; then the scoring check, 10 of each from 50 in.
+
 ## R-Solo's third volley: the gate waits for the aim, and NECTAR OFF faces the HIVE (29 Nov 2026, either robot, HIVE upright, LEFT CELL up)
 
 Branch `claude/aimed-gate-r-solo-nectar-off`. Logs 2026-11-29 17-10-54 and 17-32-25 (19429): `LaunchAllAimed` opened the gate
