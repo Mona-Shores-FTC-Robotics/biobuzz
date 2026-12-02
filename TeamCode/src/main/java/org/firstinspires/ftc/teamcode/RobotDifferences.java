@@ -201,6 +201,9 @@ public final class RobotDifferences {
                         + " doc/robot-todo.md step 9 has the backward drive that must pass first, and the lane"
                         + " sensor to re-measure with the plate)",
                 () -> IntakeSubsystem.holdsLoadDrivingBackward = true);
+        differs(RobotIdentity.TEAM_20245,
+                "Prefeed servo turns the wrong way: reversed, as 19429's (mentor, 2 Dec 2026)",
+                () -> PrefeedSubsystem.reversed = true);
         // Corner wheels: both robots have them (mentor, 26 Nov 2026), so CornerWheelSubsystem.fitted is on in
         // the shared value and no robot has a line here. 19429's, mounted sideways like 20245's since
         // 1 Dec 2026, turn the shared way (left not reversed, right reversed; mentor, bench).
