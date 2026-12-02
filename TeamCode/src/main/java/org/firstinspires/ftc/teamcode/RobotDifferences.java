@@ -183,6 +183,11 @@ public final class RobotDifferences {
                         + " neither was ever full with fewer than 4 (mentor, 2 Dec 2026)",
                 () -> ColorSensorSubsystem.spot3OrEntranceFull = true);
         differs(RobotIdentity.TEAM_19429,
+                "Full holds until the feed gate opens or an eject: in the 1 Dec 22:10 R-Solo the 4th piece rolled off"
+                        + " the entrance sensor as the robot drove back, the light went out and the intake ran again"
+                        + " for 1.1 s until spot 3 called it (mentor, 2 Dec 2026)",
+                () -> ColorSensorSubsystem.fullHoldsUntilFeed = true);
+        differs(RobotIdentity.TEAM_19429,
                 "Gate beam fitted behind the feed gate, under the ball that waits there (Expansion Hub digital 5):"
                         + " an Auto volley also ends once it has stayed clear gateClearEmptyS with nothing at the"
                         + " entrance sensor, instead of feeding an empty lane to its set time (mentor, 2 Dec 2026)",

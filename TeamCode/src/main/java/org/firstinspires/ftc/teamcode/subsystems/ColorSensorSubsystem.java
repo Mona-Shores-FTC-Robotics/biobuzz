@@ -11,6 +11,7 @@ import org.firstinspires.ftc.teamcode.hardware.I2cBusSpeed;
 import org.firstinspires.ftc.teamcode.util.Alliance;
 
 import java.util.Locale;
+import java.util.function.BooleanSupplier;
 
 /**
  * The REV Color Sensor V3 in the transfer: what colour is in front of it, and how bright. Its
@@ -145,6 +146,16 @@ public class ColorSensorSubsystem implements Subsystem {
      * 6 of 8; none of the three ever FULL with fewer than 4, nor on the bench. Off (the shared value): spot 3 alone.
      */
     public static boolean spot3OrEntranceFull = false;
+
+    /**
+     * Once full, the lane stays full until the feed gate opens or an eject runs, whatever the sensors say after
+     * (mentor, 2 Dec 2026). A piece leaves the lane only through the gate or an eject, so a full lane cannot empty
+     * by itself; but a piece can roll off the sensor that called it. 19429's R-Solo of 1 Dec 22:10: the entrance
+     * called full at 8.67 s, the 4th piece rolled off it as the robot drove back at 8.92 s, full cleared (the light
+     * went out, the intake ran again) until spot 3 called it at 9.99 s. What first calls full is unchanged.
+     * Off (the shared value): full follows the sensors. Read every loop.
+     */
+    public static boolean fullHoldsUntilFeed = false;
 
     /**
      * Run the colour sensors' I2C buses at 400 kHz instead of the SDK's default (mentor, 1 Dec 2026: a read costs about
@@ -348,6 +359,10 @@ public class ColorSensorSubsystem implements Subsystem {
     /** The spot-3 sensor ({@link #spot3Full}); null while it is off. */
     private final NormalizedColorSensor spot3Sensor;
     private final LaneFull spot3LaneFull = new LaneFull();
+    /** The feed gate is open: it ends a held full ({@link #fullHoldsUntilFeed}). Never, until {@link #releaseFullWhile}. */
+    private BooleanSupplier feeding = () -> false;
+    /** The lane called full and has not fed or ejected since ({@link #fullHoldsUntilFeed}). */
+    private boolean fullHeld;
     private float spot3Red;
     private float spot3Green;
     private float spot3Blue;
@@ -543,6 +558,7 @@ public class ColorSensorSubsystem implements Subsystem {
                         spot3PresentAbove, spot3LeaveBelow, spot3FullHoldS * 1000.0);
             }
         }
+        fullHeld = holdFull(fullHeld, sensorsFull(), fullHoldsUntilFeed, ejecting || feeding.getAsBoolean());
     }
 
     /**
@@ -561,8 +577,31 @@ public class ColorSensorSubsystem implements Subsystem {
      * the beam.
      */
     public boolean colourFull() {
+        return sensorsFull() || fullHeld;
+    }
+
+    /** The sensors' full now, without {@link #fullHoldsUntilFeed}'s hold. */
+    private boolean sensorsFull() {
         if (spot3Sensor == null) return laneFull.full();
         return spot3LaneFull.full() || (spot3OrEntranceFull && laneFull.full());
+    }
+
+    /**
+     * {@link #fullHoldsUntilFeed}'s hold, one step: held from the first full until a feed or an eject.
+     *
+     * @param held        held as of the last step
+     * @param sensorsFull the sensors call full now
+     * @param on          the switch
+     * @param released    the feed gate is open, or an eject runs, this step
+     */
+    static boolean holdFull(boolean held, boolean sensorsFull, boolean on, boolean released) {
+        if (!on || released) return false;
+        return held || sensorsFull;
+    }
+
+    /** What opens the feed gate, which ends a held full ({@link #fullHoldsUntilFeed}). {@code Robot} wires it once. */
+    public void releaseFullWhile(BooleanSupplier feeding) {
+        this.feeding = feeding;
     }
 
     /** The entrance sensor's full, whichever sensor calls it: for the log and the bench, to compare with spot 3's. */
