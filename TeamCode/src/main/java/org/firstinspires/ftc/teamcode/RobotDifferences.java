@@ -237,6 +237,21 @@ public final class RobotDifferences {
                         + " bench); the other alliance's is still rejected, and an Auto's NECTAR row still decides"
                         + " (mentor, 2 Dec 2026)",
                 () -> ColorSensorSubsystem.keepOwnNectarByDefault = true);
+        differs(RobotIdentity.TEAM_20245,
+                "Intake beams fitted where 19429's are, front of the go-rail channel on the Expansion Hub,"
+                        + " behind it on the Control Hub (mentor, 2 Dec 2026; ports in robot_20245.xml); logged only",
+                () -> {
+                    BeamBreakSubsystem.intakeFrontFitted = true;
+                    BeamBreakSubsystem.intakeBackFitted = true;
+                });
+        differs(RobotIdentity.TEAM_20245,
+                "Gate beam fitted behind the feed gate, under the ball that waits there, as 19429's (Expansion"
+                        + " Hub digital 5): an Auto volley also ends once it has stayed clear gateClearEmptyS with"
+                        + " nothing at the entrance sensor (mentor, 2 Dec 2026)",
+                () -> {
+                    BeamBreakSubsystem.throatFitted = true;
+                    BeamBreakSubsystem.throatBehindGate = true;
+                });
         // Corner wheels: both robots have them (mentor, 26 Nov 2026), so CornerWheelSubsystem.fitted is on in
         // the shared value and no robot has a line here. 19429's, mounted sideways like 20245's since
         // 1 Dec 2026, turn the shared way (left not reversed, right reversed; mentor, bench).

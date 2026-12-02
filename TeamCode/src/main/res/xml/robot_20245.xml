@@ -114,14 +114,16 @@
                  (doc/robot-todo.md). -->
             <DigitalDevice name="turretHome" port="1" />
 
-            <!-- Beam breaks (BeamBreakSubsystem): bought, not fitted yet (22 Nov 2026).
-                 When one is wired to a digital channel (0-7), uncomment its line with
-                 that channel, and add its RobotDifferences line
-                 (BeamBreakSubsystem.throatFitted or laneFitted = true). Full TeamCode
-                 install, then Activate. doc/robot-todo.md has the bench checks.
-            <DigitalDevice name="gateBeam" port="N" />
-            <DigitalDevice name="laneBeam" port="N" />
-            -->
+            <!-- The intake's back beam (mentor, 2 Dec 2026: all three beams fitted where
+                 19429's are), behind the go-rail channel: the receiver in this hub's digital
+                 connector 4-5, read on its second channel, 5, as on 19429; its emitter
+                 powered from connector 2-3 (power only). Optional (DeviceNames.BEAM_BREAKS),
+                 read with BeamBreakSubsystem.intakeBackFitted on, 20245's RobotDifferences
+                 line; logged only. Ports as 19429's until Bench: Beams shows otherwise: if
+                 it never changes, try port="4". -->
+            <DigitalDevice name="intakeBackBeam" port="5" />
+            <!-- The same socket's other signal pin, for Bench: Beams only. -->
+            <DigitalDevice name="intakeBackBeamOtherPin" port="4" />
 
         </LynxModule>
 
@@ -182,6 +184,24 @@
                  here with this robot's RobotDifferences line turning
                  FeederSubsystem.encoderFitted on: its speed is then logged and
                  a feeder stopped while feeding is a stuck feed. -->
+
+            <!-- The intake's front beam (mentor, 2 Dec 2026, as 19429's), in front of the
+                 go-rail channel: the receiver in this hub's digital connector 0-1, read on
+                 its second channel, 1; its emitter powered from connector 2-3 (power only).
+                 Optional, read with BeamBreakSubsystem.intakeFrontFitted on, 20245's
+                 RobotDifferences line; logged only. If it never changes, try port="0". -->
+            <DigitalDevice name="intakeFrontBeam" port="1" />
+            <!-- The same socket's other signal pin, for Bench: Beams only. -->
+            <DigitalDevice name="intakeFrontBeamOtherPin" port="0" />
+
+            <!-- The gate beam (mentor, 2 Dec 2026, as 19429's), behind the feed gate under
+                 the ball that waits there: the receiver in this hub's digital connector 4-5,
+                 read on its second channel, 5; its emitter powered from connector 6-7 (power
+                 only). Used with BeamBreakSubsystem.throatFitted and throatBehindGate on
+                 (20245's RobotDifferences). If it never changes, try port="4". -->
+            <DigitalDevice name="gateBeam" port="5" />
+            <!-- The same socket's other signal pin, for Bench: Beams only. -->
+            <DigitalDevice name="gateBeamOtherPin" port="4" />
 
         </LynxModule>
     </LynxUsbDevice>
