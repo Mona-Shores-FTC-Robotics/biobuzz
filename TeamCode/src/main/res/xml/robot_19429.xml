@@ -130,6 +130,9 @@
                  with BeamBreakSubsystem.intakeBackFitted on, 19429's RobotDifferences
                  line; logged only. If it never changes, try port="4". -->
             <DigitalDevice name="intakeBackBeam" port="5" />
+            <!-- The same socket's other signal pin, read only by Bench: Beams in case the
+                 receiver's signal is wired there (mentor, 2 Dec 2026). -->
+            <DigitalDevice name="intakeBackBeamOtherPin" port="4" />
 
         </LynxModule>
 
@@ -161,6 +164,8 @@
                  Optional, read with BeamBreakSubsystem.intakeFrontFitted on, 19429's
                  RobotDifferences line; logged only. If it never changes, try port="0". -->
             <DigitalDevice name="intakeFrontBeam" port="1" />
+            <!-- The same socket's other signal pin, for Bench: Beams only (as intakeBackBeamOtherPin). -->
+            <DigitalDevice name="intakeFrontBeamOtherPin" port="0" />
 
             <!-- The gate beam (mentor, 1 Dec 2026), at the feed gate: the receiver in this
                  hub's digital connector 4-5, read on its second channel, 5; its emitter
@@ -168,6 +173,8 @@
                  the robot uses it only with BeamBreakSubsystem.throatFitted on (off for
                  now). If it never changes, try port="4". -->
             <DigitalDevice name="gateBeam" port="5" />
+            <!-- The same socket's other signal pin, for Bench: Beams only (as intakeBackBeamOtherPin). -->
+            <DigitalDevice name="gateBeamOtherPin" port="4" />
 
             <!-- Corner wheels (CornerWheelSubsystem, doc/corner-wheels.md): two continuous
                  servos on this hub's servo ports 1 (left, seen from behind the robot) and 2
