@@ -1,0 +1,258 @@
+"""Launcher hood, 14 degrees: the Fruitport hood with its face leaned 1 degree more and carried up to 450 mm.
+See README.md for why.
+
+    pip install cadquery-ocp numpy
+    python3 cad/launcher-hood/parts.py      # writes the .step and .stl next to this file
+
+It is built FROM the Fruitport hood (fruitport_hood_source.step, "Hood 13 deg", exported from the Robot assembly on
+2 Dec 2026), so everything that touches the robot is that part's own: the flat back, the bottom, the four M4 pilot
+holes, the two 8 mm bores, the side lands and the side plates' screw holes. Only the face changes, and the top.
+
+Hood frame (millimetres), turret at home: s along the shot from the turret axis (negative = behind the column),
+l across, h above the floor. The turret axis is the axis of the hood's own 68.9 mm curved back; h assumes the hood's
+bottom sits on the turret gear at 342.8 (cad/feed-centering/README.md has the same hood at column z 226 to 316).
+"""
+import math
+import os
+
+import numpy as np
+from OCP.BRep import BRep_Tool
+from OCP.BRepAdaptor import BRepAdaptor_Surface
+from OCP.BRepAlgoAPI import BRepAlgoAPI_Common, BRepAlgoAPI_Cut, BRepAlgoAPI_Fuse
+from OCP.BRepBuilderAPI import BRepBuilderAPI_MakeFace, BRepBuilderAPI_MakePolygon, BRepBuilderAPI_Transform
+from OCP.BRepCheck import BRepCheck_Analyzer
+from OCP.BRepGProp import BRepGProp
+from OCP.BRepMesh import BRepMesh_IncrementalMesh
+from OCP.BRepPrimAPI import BRepPrimAPI_MakeCylinder, BRepPrimAPI_MakePrism
+from OCP.GeomAbs import GeomAbs_Cylinder, GeomAbs_Plane
+from OCP.GProp import GProp_GProps
+from OCP.gp import gp_Ax2, gp_Dir, gp_Pnt, gp_Trsf, gp_Vec
+from OCP.IFSelect import IFSelect_RetDone
+from OCP.ShapeUpgrade import ShapeUpgrade_UnifySameDomain
+from OCP.STEPControl import STEPControl_AsIs, STEPControl_Reader, STEPControl_Writer
+from OCP.StlAPI import StlAPI_Writer
+from OCP.TopAbs import TopAbs_FACE, TopAbs_REVERSED, TopAbs_SOLID
+from OCP.TopExp import TopExp_Explorer
+from OCP.TopoDS import TopoDS
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+SOURCE = os.path.join(HERE, "fruitport_hood_source.step")
+NAME = "launcher_hood_14deg"
+
+# ---- the face: one flat plane
+LEAN_DEG = 14.0              # from vertical, leaning over the column toward the shot (the Fruitport hood: 13.06)
+FACE_S_AT_H = (-50.0, 345.0)  # the plane passes through here: 50 mm behind the axis, 345 mm up
+TOP_H = 449.9                # the lip; the 18 in limit is 457.2
+# ---- the lead-in under the face, so a NECTAR still ringing from the wheels meets a ramp, not a corner
+LEADIN_TOP_H = 348.5
+LEADIN_BOTTOM_S = -52.0
+# ---- where the flat face is, across the hood, below the old hood's top: the old flat centre and its two curved
+# flanks. Outside it the old side lands stay as they are (they hold the side plates' screws).
+BAND_L = (-38.5, 38.9)
+OLD_TOP_H = 432.6            # the Fruitport hood's top; above it the new face is the hood's full width
+EXTENSION_FROM_H = 428.0     # the extension starts inside the old body, below its sloped top
+# ---- from the Fruitport hood (measured from the STEP by measure())
+BOTTOM_H = 342.76
+BACK_S = -64.41
+SIDES_L = (-53.8, 54.2)
+BACK_CORNER_R = 68.9
+# The holes that run through to the old face (the two 8 mm bores at h 350.8 and the two 3.8 mm screw holes at
+# h 358.8, all along the shot at l about +-16) are found in the source by through_holes() and kept open to the new face.
+THROUGH_HOLES_BELOW_H = 365.0
+REOPEN_EXTRA_R = 0.2
+
+
+def load_solids(path):
+    reader = STEPControl_Reader()
+    if reader.ReadFile(path) != IFSelect_RetDone:
+        raise SystemExit("cannot read " + path)
+    reader.TransferRoots()
+    out, ex = [], TopExp_Explorer(reader.OneShape(), TopAbs_SOLID)
+    while ex.More():
+        out.append(ex.Current())
+        ex.Next()
+    return out
+
+
+def volume(shape):
+    g = GProp_GProps()
+    BRepGProp.VolumeProperties_s(shape, g)
+    return g.Mass()
+
+
+class Frame:
+    """The hood frame, found from the Fruitport hood itself: its leaning face gives up and the shot direction, the
+    axis of its curved back gives the turret axis."""
+
+    def __init__(self, hood):
+        best, axis = None, None
+        fx = TopExp_Explorer(hood, TopAbs_FACE)
+        while fx.More():
+            f = TopoDS.Face(fx.Current())
+            a = BRepAdaptor_Surface(f)
+            if a.GetType() == GeomAbs_Plane:
+                g = GProp_GProps()
+                BRepGProp.SurfaceProperties_s(f, g)
+                d = a.Plane().Axis().Direction()
+                n = np.array([d.X(), d.Y(), d.Z()])
+                if f.Orientation() == TopAbs_REVERSED:
+                    n = -n
+                if 0.15 < abs(n[1]) < 0.4 and (best is None or g.Mass() > best[0]):
+                    c = g.CentreOfMass()
+                    best = (g.Mass(), n, np.array([c.X(), c.Y(), c.Z()]))
+            elif a.GetType() == GeomAbs_Cylinder and abs(a.Cylinder().Radius() - BACK_CORNER_R) < 0.1:
+                lo = a.Cylinder().Axis().Location()
+                axis = np.array([lo.X(), lo.Y(), lo.Z()])
+            fx.Next()
+        _, n, centre = best
+        self.up = -np.sign(n[1]) * np.array([0.0, 1.0, 0.0])   # the face looks down
+        shot = n - np.dot(n, self.up) * self.up
+        self.shot = shot / np.linalg.norm(shot)
+        self.lat = np.cross(self.up, self.shot)
+        self.old_lean = math.asin(abs(np.dot(n, self.up)))
+        # the bottom plane's y in the file, from the lowest point of the solid
+        ys = mesh_points(hood)[:, 1] * self.up[1]
+        y_bottom = ys.min() * self.up[1]
+        self.origin = np.array([axis[0], y_bottom, axis[2]])    # on the axis, at the hood's bottom
+        c = self.to_hood(centre)
+        self.old_face = (c[0], c[2])                            # a point (s, h) on the old face's centre line
+
+    def to_hood(self, p):
+        d = np.asarray(p, float) - self.origin
+        return np.array([d @ self.shot, d @ self.lat, BOTTOM_H + d @ self.up])
+
+    def to_file(self, s, l, h):
+        return self.origin + s * self.shot + l * self.lat + (h - BOTTOM_H) * self.up
+
+    def old_s(self, h):
+        return self.old_face[0] + math.tan(self.old_lean) * (h - self.old_face[1])
+
+
+def mesh_points(shape):
+    BRepMesh_IncrementalMesh(shape, 0.05, False, 0.2, True)
+    from OCP.TopLoc import TopLoc_Location
+    pts, fx = [], TopExp_Explorer(shape, TopAbs_FACE)
+    while fx.More():
+        loc = TopLoc_Location()
+        tri = BRep_Tool.Triangulation_s(TopoDS.Face(fx.Current()), loc)
+        if tri is not None:
+            t = loc.Transformation()
+            for i in range(1, tri.NbNodes() + 1):
+                p = tri.Node(i).Transformed(t)
+                pts.append((p.X(), p.Y(), p.Z()))
+        fx.Next()
+    return np.array(pts)
+
+
+def new_s(h):
+    return FACE_S_AT_H[0] + math.tan(math.radians(LEAN_DEG)) * (h - FACE_S_AT_H[1])
+
+
+def prism(fr, profile, l0, l1):
+    """A profile of (s, h) points, extruded across the hood from l0 to l1."""
+    poly = BRepBuilderAPI_MakePolygon()
+    for s, h in profile:
+        poly.Add(gp_Pnt(*fr.to_file(s, l0, h)))
+    poly.Close()
+    face = BRepBuilderAPI_MakeFace(poly.Wire()).Face()
+    return BRepPrimAPI_MakePrism(face, gp_Vec(*((l1 - l0) * fr.lat))).Shape()
+
+
+def cylinder_along(fr, start, direction, radius, length):
+    return BRepPrimAPI_MakeCylinder(gp_Ax2(gp_Pnt(*start), gp_Dir(*direction)), radius, length).Shape()
+
+
+def through_holes(old, fr):
+    """The old hood's holes along the shot that open on its face: (radius, a point on the axis, in the file)."""
+    found, fx = {}, TopExp_Explorer(old, TopAbs_FACE)
+    while fx.More():
+        a = BRepAdaptor_Surface(TopoDS.Face(fx.Current()))
+        if a.GetType() == GeomAbs_Cylinder and a.Cylinder().Radius() < 5:
+            ax = a.Cylinder().Axis()
+            d = np.array([ax.Direction().X(), ax.Direction().Y(), ax.Direction().Z()])
+            lo = np.array([ax.Location().X(), ax.Location().Y(), ax.Location().Z()])
+            h = fr.to_hood(lo)
+            if abs(abs(d @ fr.shot) - 1) < 1e-6 and h[2] < THROUGH_HOLES_BELOW_H:
+                found[(round(a.Cylinder().Radius(), 3), round(h[1], 2), round(h[2], 2))] = (a.Cylinder().Radius(), lo)
+        fx.Next()
+    return list(found.values())
+
+
+def op(cls, a, b):
+    o = cls(a, b)
+    o.Build()
+    if not o.IsDone():
+        raise SystemExit(cls.__name__ + " failed")
+    return o.Shape()
+
+
+def build():
+    old = load_solids(SOURCE)[0]                 # "Hood 13 deg"; the other two solids are the side plates
+    fr = Frame(old)
+    lead_slope = (new_s(LEADIN_TOP_H) - LEADIN_BOTTOM_S) / (LEADIN_TOP_H - BOTTOM_H)
+
+    # 1. fill from just inside the old face out to the new plane, across the band
+    fill = prism(fr, [(fr.old_s(BOTTOM_H) - 4, BOTTOM_H), (LEADIN_BOTTOM_S, BOTTOM_H),
+                      (new_s(LEADIN_TOP_H), LEADIN_TOP_H), (new_s(OLD_TOP_H), OLD_TOP_H),
+                      (fr.old_s(OLD_TOP_H) - 4, OLD_TOP_H)], *BAND_L)
+    hood = op(BRepAlgoAPI_Fuse, old, fill)
+    # 2. shave whatever of the old flanks stands in front of the new plane and its lead-in, across the band
+    shave = prism(fr, [(LEADIN_BOTTOM_S - lead_slope, BOTTOM_H - 1), (40, BOTTOM_H - 1), (40, OLD_TOP_H),
+                       (new_s(OLD_TOP_H), OLD_TOP_H), (new_s(LEADIN_TOP_H), LEADIN_TOP_H)], *BAND_L)
+    hood = op(BRepAlgoAPI_Cut, hood, shave)
+    # 3. the extension: the old outline (flat back, rounded back corners, flat sides) carried up to the lip
+    ext = prism(fr, [(BACK_S, EXTENSION_FROM_H), (new_s(EXTENSION_FROM_H), EXTENSION_FROM_H),
+                     (new_s(TOP_H), TOP_H), (BACK_S, TOP_H)], *SIDES_L)
+    round_back = cylinder_along(fr, fr.to_file(0, 0, EXTENSION_FROM_H - 5), fr.up, BACK_CORNER_R,
+                                TOP_H - EXTENSION_FROM_H + 10)
+    hood = op(BRepAlgoAPI_Fuse, hood, op(BRepAlgoAPI_Common, ext, round_back))
+    # 4. reopen the holes the fill closed, on their own axes, through to the new face as they were to the old. The
+    # reopened front end is 0.4 mm wider than the old hole, so the tool never lies on the old wall; it starts
+    # 5.5 mm behind the old face, so the back of each screw hole, where the M4 threads in, keeps its 3.8 mm.
+    holes = through_holes(old, fr)
+    if len(holes) != 4:
+        raise SystemExit("expected the 2 bores and 2 screw holes on the face, found %d" % len(holes))
+    for r, on_axis in holes:
+        h = fr.to_hood(on_axis)[2]
+        start = on_axis + ((fr.to_file(fr.old_s(h) - 5.5, 0, BOTTOM_H) - on_axis) @ fr.shot) * fr.shot
+        hood = op(BRepAlgoAPI_Cut, hood, cylinder_along(fr, start, fr.shot, r + REOPEN_EXTRA_R, 40))
+    unify = ShapeUpgrade_UnifySameDomain(hood, True, True, True)
+    unify.Build()
+    hood = unify.Shape()
+    solids, ex = [], TopExp_Explorer(hood, TopAbs_SOLID)
+    while ex.More():
+        solids.append(ex.Current())
+        ex.Next()
+    if len(solids) != 1 or not BRepCheck_Analyzer(hood).IsValid():
+        raise SystemExit("the hood is not one valid solid (%d solids)" % len(solids))
+    return old, hood, fr
+
+
+def write(hood, fr):
+    w = STEPControl_Writer()
+    w.Transfer(hood, STEPControl_AsIs)
+    if w.Write(os.path.join(HERE, NAME + ".step")) != IFSelect_RetDone:
+        raise SystemExit("STEP not written")
+    # The print: on its side, so the layers run along the ball's path and the face is a wall, not a stair.
+    # Print frame: X = height, Y = along the shot, Z = across the hood (a right-handed turn, not a mirror).
+    t = gp_Trsf()
+    o = fr.to_file(BACK_S, SIDES_L[0], BOTTOM_H)
+    rows = [fr.up, fr.shot, fr.lat]
+    t.SetValues(*[v for row in rows for v in (*row, -float(row @ o))])
+    printed = BRepBuilderAPI_Transform(hood, t, True).Shape()
+    BRepMesh_IncrementalMesh(printed, 0.03, False, 0.15, True)
+    stl = StlAPI_Writer()
+    stl.ASCIIMode = False
+    if not stl.Write(printed, os.path.join(HERE, NAME + ".stl")):
+        raise SystemExit("STL not written")
+
+
+if __name__ == "__main__":
+    old, hood, fr = build()
+    write(hood, fr)
+    pts = np.array([fr.to_hood(p) for p in mesh_points(hood)])
+    print("old face lean %.2f deg; new %.1f deg" % (math.degrees(fr.old_lean), LEAN_DEG))
+    print("volume: old %.1f cm3, new %.1f cm3" % (volume(old) / 1000, volume(hood) / 1000))
+    print("new hood: s %.2f..%.2f  l %.2f..%.2f  h %.2f..%.2f" % (pts[:, 0].min(), pts[:, 0].max(),
+          pts[:, 1].min(), pts[:, 1].max(), pts[:, 2].min(), pts[:, 2].max()))
+    print("lip: s %.2f at h %.1f" % (new_s(TOP_H), TOP_H))
