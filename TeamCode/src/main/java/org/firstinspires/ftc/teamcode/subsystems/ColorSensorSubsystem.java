@@ -137,6 +137,16 @@ public class ColorSensorSubsystem implements Subsystem {
     public static boolean spot3Full = false;
 
     /**
+     * With {@link #spot3Full} on: the lane is also full when the entrance sensor holds a piece {@link #fullHoldS}
+     * while taking in, whatever spot 3 says (mentor, 2 Dec 2026). Where the 4th piece rests decides which sensor
+     * sees it: on 19429's bench of 1 Dec, 4 in by hand, spot 3 called it and the entrance never did; in its R-Solo
+     * runs after a FLOWER pick the 4th rested under the entrance, and spot 3 read nothing (one run never went
+     * green). Just before 11 volleys after a pick: spot 3 FULL at 3 of 8 real 4s, the entrance 5 of 8, either one
+     * 6 of 8; none of the three ever FULL with fewer than 4, nor on the bench. Off (the shared value): spot 3 alone.
+     */
+    public static boolean spot3OrEntranceFull = false;
+
+    /**
      * Run the colour sensors' I2C buses at 400 kHz instead of the SDK's default (mentor, 1 Dec 2026: a read costs about
      * 6.6 ms of the loop at the default, {@code read_logs.py loopcost}; Brushland's docs for a compatible sensor say fast
      * mode saves a few ms a read, and the Color Sensor V3 supports it). <b>Off</b> (the shared value): the SDK's speed, as
@@ -546,11 +556,13 @@ public class ColorSensorSubsystem implements Subsystem {
     }
 
     /**
-     * The colour sensors' own full, whatever the lane beam says: spot 3's with {@link #spot3Full} on, else the
-     * entrance's. For the match log, to compare with the beam.
+     * The colour sensors' own full, whatever the lane beam says: spot 3's with {@link #spot3Full} on (or the
+     * entrance's too, with {@link #spot3OrEntranceFull}), else the entrance's. For the match log, to compare with
+     * the beam.
      */
     public boolean colourFull() {
-        return spot3Sensor != null ? spot3LaneFull.full() : laneFull.full();
+        if (spot3Sensor == null) return laneFull.full();
+        return spot3LaneFull.full() || (spot3OrEntranceFull && laneFull.full());
     }
 
     /** The entrance sensor's full, whichever sensor calls it: for the log and the bench, to compare with spot 3's. */

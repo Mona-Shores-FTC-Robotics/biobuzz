@@ -178,6 +178,11 @@ public final class RobotDifferences {
                         + " a trial, to see how often spot 3 is right (mentor, 1 Dec 2026)",
                 () -> ColorSensorSubsystem.spot3Full = true);
         differs(RobotIdentity.TEAM_19429,
+                "Full when either colour sensor holds a piece, spot 3 or the entrance: spot 3 alone missed 5 of 8"
+                        + " real 4s after a FLOWER pick in the 1 Dec R-Solos (the 4th rests under the entrance), and"
+                        + " neither was ever full with fewer than 4 (mentor, 2 Dec 2026)",
+                () -> ColorSensorSubsystem.spot3OrEntranceFull = true);
+        differs(RobotIdentity.TEAM_19429,
                 "Gate beam fitted behind the feed gate, under the ball that waits there (Expansion Hub digital 5):"
                         + " an Auto volley also ends once it has stayed clear gateClearEmptyS with nothing at the"
                         + " entrance sensor, instead of feeding an empty lane to its set time (mentor, 2 Dec 2026)",

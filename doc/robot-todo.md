@@ -237,6 +237,10 @@ reject. Full TeamCode install (an XML changed), Activate.
       1 to 3, beside the entrance's own tally. **Stop:** FULL at 3 (a third piece resting at spot 3, the layering) →
       note how often, and the spot-3 empty and parked brightness from the log (`/ColorSensor3/Alpha`), to set
       `spot3FullHoldS` or `spot3PresentAbove`.
+- [ ] **Either sensor calls full (`spot3OrEntranceFull`, 19429's line, 2 Dec 2026): R-Solo ×3 and a TeleOp intake
+      practice, watching the light.** **Good:** green before every volley of 4 after a FLOWER pick, never green with
+      fewer (the drivers say so, or `read_logs.py fullcheck` on the logs). **Stop:** green with 3 in → note which
+      volley; the log says which sensor called it (`/Lane/EntranceFull`, `/Lane/Spot3Full`).
 - [ ] **Feed gate at 0.75** (19429's line, mentor 1 Dec): Launch Test, gate shut holds a ball, opens cleanly.
 - [ ] **Spot 3's colour, NECTAR (log only so far):** Bench: Lane Full, a few red and a few blue NECTARs each parked at
       spot 3 (the last ball of a load), POLLEN between; pull the log. **Good:** `/Lane/Spot3WouldReject` is 1 under
