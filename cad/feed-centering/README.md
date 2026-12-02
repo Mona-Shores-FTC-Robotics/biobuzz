@@ -55,11 +55,13 @@ the flywheels, should start from these.
 | Along U | Unchanged: the two flywheels set it, as before |
 | Top of the guide | z 204.4; its bore there is v2's, about 105 mm |
 | Turret bearing, inner race | z 207 to 220, 104.6 mm across, centred on the column: a NECTAR clears it by 6.6 mm a side |
-| `Hood 13 deg` | z 226 to 316, U −69 to +13, D −69 to +25 |
-| **`Hood side right v2`, inner face** | **33 mm from the column centre across the lane at z 230**, flaring to 41 at z 260, 49 at z 290 and 54 at z 310 (the plate spans U 0 to +52 at z 230). A NECTAR's radius is 45.7 mm: a NECTAR still near D 0 at z 230 to about 275 would overlap this plate by up to 12 mm. Whether it is still there depends on which way the hood sends it by then: check it in the hood's model |
+| Hood side plates (`Hood side right v2`, `Part 19`) | Their nearest points are about 54 mm from the column axis, so a NECTAR on the centre line clears them by about 8 mm. In this export the hood is turned about 39° from the column's U and D, so read hood positions as distances from the axis, not as U or D (the hood review session's measurement, 2 Dec 2026) |
+| POLLEN, for the hood | At turret home the shot runs along D, so POLLEN's ±11 mm across the lane is toward or away from the hood. Off toward the hood is harmless for a flat face; off away from it, past a few millimetres, misses the face. How far it really floats is not measured yet |
 
-So: model the NECTAR as arriving on the column's centre line across the lane, not off to one side, and check the
-right side plate against a 91.4 mm ball on that line.
+So: model the NECTAR as arriving on the column's centre line, and POLLEN as anywhere within ±11 mm along the shot
+at turret home until a slow-motion film measures it. A guide that also centres POLLEN, sprung leaves inside this
+funnel, was designed and set aside while only feeding mattered: it is in git history (commit `aacaee4`), if the hood
+needs POLLEN held closer.
 
 ## Files
 
