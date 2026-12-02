@@ -46,7 +46,7 @@ def check_meshes():
     import trimesh
     import numpy as np
     print("== Print files (STL and 3MF as written)")
-    for base in ("launch_guide_v5", "launch_guide_v5_no_leaves") + tuple(
+    for base in ("launch_guide_v5", "launch_guide_v5_leaf_test") + tuple(
             f"pollen_leaf_v5_{str(t).replace('.', 'p')}mm" for t in G.LEAF_TS):
         for ext in ("stl", "3mf"):
             m = trimesh.load(os.path.join(HERE, f"{base}.{ext}"), force="mesh", process=False)
@@ -104,7 +104,7 @@ def pollen_play(guides):
 
 
 def check_leaf_lock(g):
-    print("\n== The leaf and its drop-and-slide lock (1.2 mm leaf; every case: overlap with the guide, mm3)")
+    print(f"\n== The leaf and its drop-and-slide lock ({G.LEAF_T} mm leaf; every case: overlap with the guide, mm3)")
     lf = P.leaf(G.LEAF_T).val()
     def moved(du=0.0, lift=0.0):
         """Slid du along U, and lifted along its slot until its height has risen by lift (mm)."""
@@ -204,25 +204,30 @@ def main():
     ap.add_argument("--assembly", help="the launcher export, to check against every part")
     a = ap.parse_args()
     g5 = load("launch_guide_v5.step")
-    g5n = load("launch_guide_v5_no_leaves.step")
+    g5L = load("launch_guide_v5_leaf_test.step")
     print("== Solids")
-    for n, g in (("v5", g5), ("v5 no leaves", g5n)):
+    for n, g in (("v5", g5), ("v5 leaf test", g5L)):
         print(f"  {n}: valid {g.isValid()}, {len(g.Solids())} solid(s), volume {g.Volume():.0f} mm3")
     for t in G.LEAF_TS:
         lf = P.leaf(t).val()
         print(f"  leaf {t} mm: valid {lf.isValid()}, {len(lf.Solids())} solid(s)")
     check_meshes()
-    guides = {"v5": g5}
+    guides = {"v5": g5, "v5 leaf test": g5L}
     if a.refs:
         guides = {"v3": P.to_column(cq.importers.importStep(os.path.join(a.refs, "v3.step")).val()),
-                  "v4": P.to_column(cq.importers.importStep(os.path.join(a.refs, "v4.step")).val()), "v5": g5}
+                  "v4": P.to_column(cq.importers.importStep(os.path.join(a.refs, "v4.step")).val()),
+                  "v5": g5, "v5 leaf test": g5L}
     ball_table(guides, "NECTAR (rigid guide only; the leaves are flexible and are checked in leaf_model.py)")
     pollen_play(guides)
-    no_rigid_inside_funnel(g5)
-    check_leaf_lock(g5)
-    check_screws(g5)
+    for n, g in (("v5", g5), ("v5 leaf test", g5L)):
+        print(f"\n[{n}]", end="")
+        no_rigid_inside_funnel(g)
+    check_leaf_lock(g5L)
+    check_screws(g5L)
     if a.assembly:
-        assembly(a.assembly, g5)
+        for n, g in (("v5", g5), ("v5 leaf test", g5L)):
+            print(f"\n[{n}]", end="")
+            assembly(a.assembly, g)
 
 
 if __name__ == "__main__":

@@ -285,14 +285,57 @@ def strain_and_lift_scan(leaf, R, x_offsets=(0.0,), z_range=(60, 136, 1.0)):
     return np.array(rows)
 
 
+def no_leaf():
+    """The rigid guide alone: a 'leaf' far outside every ball."""
+    face = np.stack([np.linspace(G.Z_ROOT_BOTTOM, 135, 50), np.full(50, 75.0)], 1)
+    return Leaf(face, G.leaf_thickness, 1.0, G.LEAF_W, G.Z_MOUTH, 90.0)
+
+
+def report(name, lf, speeds=(1.5, 2.5, 3.5), offsets=(0.0, 3.0, 6.0, 9.0, 11.0)):
+    Rn, mn, Rp, mp = G.NECTAR_D / 2, G.NECTAR_MASS_KG, G.POLLEN_D / 2, G.POLLEN_MASS_KG
+    sc = strain_and_lift_scan(lf, Rn, x_offsets=(0.0, 1.8), z_range=(70, 150, 1.0))
+    vn = max(min_speed(lf, Rn, mn, x0) for x0 in (0.0, 1.8))
+    vp = max(min_speed(lf, Rp, mp, x0) for x0 in offsets)
+    line = (f"  {name}: NECTAR min feed speed {vn:.2f} m/s; POLLEN min feed speed {vp:.2f} m/s (worst offset)")
+    if len(sc):
+        line += (f"; NECTAR presses each leaf up to {sc[:, 2].max():.2f} N, lifts it up to {sc[:, 3].max():.2f} N;"
+                 f" strain {100 * sc[:, 4].max():.2f} %; leaf back to pocket floor {-sc[:, 5].max():+.2f} mm")
+    print(line)
+    for v in speeds:
+        cells = []
+        for x0 in offsets:
+            r = run(lf, Rp, mp, v, x0)
+            cells.append(f"{x0:>4.0f}->{abs(r['x']):4.1f}/{abs(r['vx']):.2f}" if r["reached"] else f"{x0:>4.0f}->STALLED")
+        print(f"     POLLEN at {v} m/s, offset at the feeders -> at the grab (mm) / sideways speed (m/s): " + "  ".join(cells))
+    return dict(nectar_vmin=vn, pollen_vmin=vp)
+
+
 def main():
-    out = os.path.join(os.getcwd(), "leaf_model_out")
-    os.makedirs(out, exist_ok=True)
-    print(f"Leaf model: E {E_MPA:.0f} MPa, friction {MU}, leaf {G.LEAF_W:.0f} mm wide, clamped at the slot's mouth z {G.Z_MOUTH}")
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--v4", help="path to v4's parts.py, to put v4's leaves through the same model")
+    a = ap.parse_args()
+    print(f"Leaf model: E {E_MPA:.0f} MPa, friction {MU}, leaves {G.LEAF_W:.0f} mm wide; balls rigid; feed speeds not measured")
+    print("\n== Stiffness along the v5 leaf (N/mm, a load square to its face at that height)")
     for t in G.LEAF_TS:
         lf = build(t)
-        ks = ", ".join(f"z {z}: {lf.stiffness_at(z):.3g}" for z in (70, 80, 90, 105, 115, 128))
-        print(f"  {t} mm leaf, stiffness along it (N/mm): {ks}")
+        print(f"  {t} mm: " + ", ".join(f"z {z}: {lf.stiffness_at(z):.3g}" for z in (70, 90, 100, 110, 120, 127)))
+    print("\n== Each design, a ball leaving the feeders (NECTAR at z 75, POLLEN at z 60) to the flywheels' grab"
+          " (NECTAR z 103, POLLEN z 132)")
+    report("v5, no leaves (rigid guide only; also v3)", no_leaf())
+    for t in G.LEAF_TS:
+        report(f"v5 leaf test, {t} mm leaves", build(t))
+    if a.v4:
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("parts_v4", a.v4)
+        V4 = importlib.util.module_from_spec(spec); spec.loader.exec_module(V4)
+        saved = (G.bore_radius, G.Z_MOUTH, G.POCKET_U, G.Z_POCKET_TOP)
+        G.bore_radius, G.Z_MOUTH = V4.bore_radius, V4.Z_LEAF_EXIT
+        G.POCKET_U, G.Z_POCKET_TOP = (-V4.POCKET_HALF_U, V4.POCKET_HALF_U), V4.Z_POCKET_TOP
+        for t in (1.0, 1.2, 1.5):
+            lf = Leaf(np.array(V4.leaf_face_points()), V4.leaf_thickness, t, V4.LEAF_W, V4.Z_LEAF_EXIT, V4.POCKET_D)
+            report(f"v4, {t} mm leaves (on v4's own 94 mm bore)", lf)
+        G.bore_radius, G.Z_MOUTH, G.POCKET_U, G.Z_POCKET_TOP = saved
 
 
 if __name__ == "__main__":

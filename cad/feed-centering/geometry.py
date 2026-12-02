@@ -31,22 +31,22 @@ D_OUTER_EXT = 60.0           # one flat outer face with v2 (the print's bed face
                              # the export: a genuine 0.05 mm overlap, as v2's and the robot's v3 have, below print tolerance
 D_INNER_LIMIT = 33.7
 U_HALF = 49.6
-R_V2_BORE = 55.6
+R_V2_BORE = 57.0              # the fill inside v2's bore reaches past it, so they fuse with no hairline (v2: 55.4)
 
 # ---- the leaf: its ball-side face as (z, D). A straight root in a slot buried behind the funnel's surface, a 1 mm lip
 # of the funnel in front of it at the slot's mouth, then a ramp in to the hold, the hold, and an outward curl.
 LEAF_W = 28.0                # along U
-LEAF_TS = (1.0, 1.2, 1.5)    # the three thicknesses printed
-LEAF_T = 1.2                 # the one to start with
+LEAF_TS = (1.0, 1.2)         # printed; 1.5 dropped: in leaf_model it about doubles a NECTAR's drag and stalls POLLEN
+LEAF_T = 1.0                 # the one to start with (the leaf model's best)
 Z_ROOT_BOTTOM = 49.5         # above the channel's M4 screws (their pilots reach up to z 48.05)
 Z_MOUTH = 60.0               # where the leaf leaves its slot through the funnel's surface
 LIP = 1.3                    # funnel wall left in front of the slot at the mouth
 ROOT_SLOPE = 0.207           # dD/dz of the root line (it leans in going up, 11.7 degrees from vertical)
 LEAF_ROOT_T = 3.0            # the root's thickness in the slot, every leaf
 Z_TAPER = (57.0, 60.5)       # where the root thins to the leaf's thickness (inside the slot's top)
-Z_HOLD, Z_HOLD_END = 105.0, 128.0
-D_HOLD = 34.75               # resting opening between the two leaves 69.5 mm: see leaf_model.py and DESIGN
-Z_TIP, D_TIP = 134.0, 39.5   # the curl's end
+Z_HOLD, Z_HOLD_END = 120.0, 127.0
+D_HOLD = 35.0                # resting opening between the two leaves 70.0 mm (POLLEN 71.1): see leaf_model.py and DESIGN
+Z_TIP, D_TIP = 130.0, 36.0   # the curl's end (short: a longer curl swings into the pocket floor under a NECTAR)
 SLOT_CLEAR = 0.15
 
 # ---- the drop-and-slide lock: the leaf goes down the slot offset +SLIDE in U, then slides -SLIDE so a tab on its -U
@@ -60,8 +60,8 @@ LEDGE_GAP = 1.2              # tab top to ledge, locked: room to lift STEP and s
 
 # ---- the pocket the leaf swings back into
 POCKET_U = (-15.5, 15.5 + SLIDE)   # widened on +U for the leaf's entry position
-POCKET_D = 56.0
-Z_POCKET_TOP = 141.0               # the pocket's roof ramps at 45 degrees from POCKET_D down to R_MID at this z
+POCKET_D = 57.5
+Z_POCKET_TOP = 143.0               # the pocket's roof ramps at 45 degrees from POCKET_D down to R_MID at this z
 
 # ---- the 3-hole channel's screws: M4 x 6 into 3.3 mm pilots
 SCREW_SPOTS = ((-8.0, 46.4), (16.0, 46.4))

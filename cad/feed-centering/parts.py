@@ -1,5 +1,8 @@
 """Launch guide v5: builds the guide, the leaves and their print files from geometry.py. See DESIGN.md.
 
+Two guides: launch_guide_v5 (the competition part: rigid, no leaves) and launch_guide_v5_leaf_test (the same with the
+leaves' pockets and slots, for a bench test only: see DESIGN, "The leaves").
+
     pip install cadquery scipy numpy trimesh networkx
     python3 cad/feed-centering/parts.py      # writes the .step/.stl/.3mf files next to this file
 
@@ -81,7 +84,7 @@ def bore():
 
 
 def shell():
-    body = box(-G.U_HALF, G.U_HALF, G.D_INNER_LIMIT, G.D_OUTER_EXT, G.Z_BOTTOM, 144.4 + 0.2)
+    body = box(-G.U_HALF, G.U_HALF, G.D_INNER_LIMIT, G.D_OUTER_EXT, G.Z_BOTTOM, 145.5)
     ring = (cq.Workplane().circle(G.R_V2_BORE).extrude(G.Z_FLARE_END - 144.0).translate((0, 0, 144.0))
             .intersect(box(-G.U_HALF, G.U_HALF, G.D_INNER_LIMIT, G.D_OUTER, 144.0, G.Z_FLARE_END)))
     return body.union(ring)
@@ -183,7 +186,7 @@ def write_mesh(shape, base):
 
 def main():
     src = cq.importers.importStep(os.path.join(HERE, "nectar_launch_guide_v2_source.step")).val()
-    for leaves, name in ((True, "launch_guide_v5"), (False, "launch_guide_v5_no_leaves")):
+    for leaves, name in ((False, "launch_guide_v5"), (True, "launch_guide_v5_leaf_test")):
         g = guide(src, leaves)
         if not (g.isValid() and len(g.Solids()) == 1):
             raise SystemExit(f"{name}: not one valid solid")

@@ -28,23 +28,23 @@ says what it decides. Take a line off here when its item below is done.
    gate shut and loses the NECTAR shot.
 4. **`LaunchOneAimed` feeds and counts one ball** (same group). Every NECTAR shot is this card.
 
-## The NECTAR launch guide v4 (2 Dec 2026, the robot it is fitted on, cover off, phone at 240 fps; `cad/feed-centering/`)
+## The launch guide: one film decides the rest (3 Dec 2026, either robot with v3 fitted, cover off, phone at 240 fps; `cad/feed-centering/DESIGN.md`)
 
-- [ ] **The feeder stacks line up across the lane.** In the 30 Nov launcher export the two feeder wheel stacks are
-      6.25 mm apart across the lane (one 4.6 mm to one side of the flywheels' centre, the other 1.65 mm to the
-      other), which twists the ball as it leaves them. Measure each stack's centre from the flywheels' centre.
-      **Good:** within 1 mm of each other and of the flywheels. **Stop:** they differ → spacers to line them up,
-      and say so on the PR.
-- [ ] **Before v4 goes on, film v3 (on the robot now) as the baseline.** Turret at home, hood off, camera side-on
-      looking along the wheel axles, a ruler in the frame, 10 POLLEN and 10 NECTAR. Measure each piece's offset
-      across the lane at the flywheels' midline and at hood height.
-- [ ] **Fit v4 (one last guide swap) and load the 1.2 mm leaves from the top** (hood off: lower each leaf down
-      the column, notched edge to the catch's side, push it down until it clicks). **Good:** each clicks in, pulls
-      out with long pliers, and springs back by hand without rubbing. Then **film the same way.** **Good:** NECTAR within about 1.5 mm and POLLEN within
-      about 3 mm at the midline, both no slower off the wheels than with v3 (launcher dip, shot height on video).
-      **Stop:** a NECTAR slows in the leaves → 1.0 mm leaves; a POLLEN still wanders at the midline → 1.5 mm leaves;
-      a NECTAR rubs at the midline → bore to 95 mm (`BORE_D_AT_MIDLINE` in `parts.py`); a POLLEN centred at the
-      midline but off at hood height → the wheels throw it off line, which the leaves can't fix (the wheel gap).
+- [ ] **Film v3 as it is.** Turret at home, hood off, phone side-on along the wheel axles, a ruler in frame, 10 POLLEN
+      and 10 NECTAR. From it: each ball's speed leaving the feeders (frames per 10 mm of travel just above them), and
+      its offset across the lane at the flywheels' midline and at hood height. **This decides** whether POLLEN leaves
+      are worth a bench test (feed speed above about 1.6 m/s and POLLEN really off by more than a few mm) and what
+      the hoods must tolerate.
+- [ ] **The feeder stacks line up across the lane.** In the launcher export the two feeder wheel stacks are 6.25 mm
+      apart across the lane. Measure each stack's centre from the flywheels' centre. **Good:** within 1 mm of each
+      other and of the flywheels. **Stop:** they differ → spacers to line them up, then film again.
+- [ ] **v5 rigid, only when the guide is off anyway** (a 2 to 4 hour job): fit `launch_guide_v5` as v3, the 3-hole
+      channel's two screws as M4 × 6. Pass a NECTAR and a POLLEN up and down the column by hand: both free. Film as
+      above. **Good:** NECTAR within about 2 mm at the flywheels, no slower off the wheels than with v3.
+- [ ] **Leaf test, bench only, after the film says it is worth it:** `launch_guide_v5_leaf_test` with the 1.0 mm leaves
+      loaded from the top (DESIGN, section 9; check each leaf will not lift more than about 1 mm). Film as above.
+      **Good:** POLLEN's offset at the flywheels smaller than with v3, NECTAR's feed no slower, no ball stopping in
+      the column. **Stop:** any ball stops between the feeders and the flywheels.
 
 ## R-Solo's third volley: the gate waits for the aim, and NECTAR OFF faces the HIVE (29 Nov 2026, either robot, HIVE upright, LEFT CELL up)
 
