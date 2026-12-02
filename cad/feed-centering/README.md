@@ -7,7 +7,9 @@ lane; a POLLEN (71.1 mm) passes through without touching it, as it does today. O
 It is v2 with material added: v2's top 60 mm, its outer face and all of its mounting are unchanged, so it goes on
 where v2 went. **Both sides are the same print** (v2's two guides are one part turned half a turn about the column).
 
-Measured from the mentor's export `new fixed wheel launcher Copy 1 Copy 1.step` (30 Nov 2026).
+Measured from the mentor's export `new fixed wheel launcher Copy 1 Copy 1.step` (30 Nov 2026). **Fitted on the robot
+by 2 Dec 2026, and working.** The team's Onshape still shows v2 until someone inserts `nectar_launch_guide_v3.step`
+in its place: do that before modelling anything near the column.
 
 ![Section through the column](section.png)
 
@@ -42,6 +44,23 @@ flywheel toward the other. Feeder axles at z 6, flywheel axles at z 150.
   outer face lies flat on the 3-hole channels that v2 already sits against, and the guide's bottom is 1.5 mm above
   the two channels below it.
 
+## For the hood: what reaches it now
+
+Measured in the same export and frame (column axis at D 0, U 0). Anyone modelling the hood, or anything else above
+the flywheels, should start from these.
+
+| | |
+|---|---|
+| Across the lane (D), at the flywheels' nip | **A NECTAR is centred within ±1.3 mm** (it was ±10). A POLLEN is unchanged: anywhere within about ±11 mm, as before |
+| Along U | Unchanged: the two flywheels set it, as before |
+| Top of the guide | z 204.4; its bore there is v2's, about 105 mm |
+| Turret bearing, inner race | z 207 to 220, 104.6 mm across, centred on the column: a NECTAR clears it by 6.6 mm a side |
+| `Hood 13 deg` | z 226 to 316, U −69 to +13, D −69 to +25 |
+| **`Hood side right v2`, inner face** | **33 mm from the column centre across the lane at z 230**, flaring to 41 at z 260, 49 at z 290 and 54 at z 310 (the plate spans U 0 to +52 at z 230). A NECTAR's radius is 45.7 mm: a NECTAR still near D 0 at z 230 to about 275 would overlap this plate by up to 12 mm. Whether it is still there depends on which way the hood sends it by then: check it in the hood's model |
+
+So: model the NECTAR as arriving on the column's centre line across the lane, not off to one side, and check the
+right side plate against a 91.4 mm ball on that line.
+
 ## Files
 
 | File | What it is | Print |
@@ -61,13 +80,8 @@ flywheel toward the other. Feeder axles at z 6, flywheel axles at z 150.
    and run them into the two 3.3 mm pilot holes there (they self-tap into the PETG; the holes stop 1.2 mm short of
    the funnel). They only steady the bottom end; v2's own mounting holds the guide.
 
-## Test on the bench (one robot first)
+## Checks still on the robot
 
-1. **Before printing:** check the feeder stacks' offset across the lane on the robot. If they really are 6.25 mm
-   apart, line them up with spacers first.
-2. Film the column side-on in slow motion (phone, 240 fps), 10 NECTAR and 10 POLLEN, before and after. Score each
-   by where it crosses the wheels' midline: centred, or touching only one wheel of a pair.
-3. **Good:** NECTAR within about 1.5 mm; exit speed (the launcher's dip and the shot's height on video) no lower than
-   before; POLLEN no worse than before.
-4. **Stop:** a NECTAR rubs or slows at the midline (it bulges when the wheels squeeze it 24 mm) → open the bore to
-   95 mm. A NECTAR still wanders → 93 mm.
+In `doc/robot-todo.md` ("The NECTAR launch guide v3"): the feeder stacks' offset across the lane, and a slow-motion
+film of NECTAR and POLLEN through the column. If a NECTAR rubs or slows at the midline (it bulges when the wheels
+squeeze it 24 mm), open the bore to 95 mm; if one still wanders, 93 mm.
