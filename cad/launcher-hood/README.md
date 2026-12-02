@@ -44,7 +44,7 @@ Turret at home; **s** along the shot from the turret axis (negative is behind th
 | Under the face | A square bottom edge | A 6 mm lead-in ramp, so a NECTAR still ringing from the wheels meets a slope |
 | A POLLEN on the axis first touches | 18.6 mm below the lip | **42.7 mm below the lip** |
 | A POLLEN stays on the face up to | 4.3 mm forward of the axis | **10.6 mm forward** |
-| A NECTAR on the axis first touches | h 371 | h 368, 18 mm from the nearest screw hole |
+| A NECTAR on the axis first touches | h 371 | h 368, 16 mm from the edge of the nearest screw hole |
 
 ## Why this shape
 
@@ -56,14 +56,14 @@ Turret at home; **s** along the shot from the turret axis (negative is behind th
   contact (2 to 3 ms at about 6 m/s), and a ball that runs off the lip mid-bounce is turned less and falls short. On
   the Fruitport hood a POLLEN exactly on the axis had 18.6 mm of face above its first touch; here it has 42.7 mm, and
   a POLLEN 6 mm forward of the axis has the 18.6 mm.
-- **14°, not more.** Each degree of lean is worth 1.9 mm more forward POLLEN and costs 1.6° of exit angle. The bounce
+- **14°, not more.** Each degree of lean is worth 1.8 mm more forward POLLEN and costs 1.6° of exit angle. The bounce
   model (a sliding impact, restitution 0.45, friction 0.35) puts the exit at **68.7°** for 14°, 66 to 71° across
   restitution 0.3 to 0.6; the same model gives 70.2° for the Fruitport face, and the speed table measured on that
-  hood fits 68 to 74°. Below about 67° a shot from 34.5 in reaches the CELL still rising.
+  hood fits 68 to 74°. At 68.7° a shot from 34.5 in reaches the CELL level; at 66° it is still rising 18°.
 - **14°, not less.** Hood A of the review (11.5°, lip s −28.7) left an on-axis POLLEN 30 mm of face and kept one on
   the face only to 6.1 mm forward.
 - **The face starts 50 mm behind the axis** so a NECTAR (45.7 mm radius, centred within 1.3 mm) touches the face
-  22 mm above its bottom edge, and would have to be 5.8 mm bigger in radius to touch the lead-in.
+  19 mm above the lead-in, and would have to be 4.9 mm bigger in radius to touch the lead-in instead.
 
 At 68.7° the model's speed window for a POLLEN is 9.1% of the speed at 34.5 in, 10.2% at 39.2 in and 8.5% at
 54.5 in, the ball arriving level at 34.5 in and falling 16° and 45° at the other two.
