@@ -38,7 +38,9 @@ says what it decides. Take a line off here when its item below is done.
 - [ ] **Before v4 goes on, film v3 (on the robot now) as the baseline.** Turret at home, hood off, camera side-on
       looking along the wheel axles, a ruler in the frame, 10 POLLEN and 10 NECTAR. Measure each piece's offset
       across the lane at the flywheels' midline and at hood height.
-- [ ] **Fit v4 with the 1.2 mm leaves and film the same way.** **Good:** NECTAR within about 1.5 mm and POLLEN within
+- [ ] **Fit v4 (one last guide swap) and load the 1.2 mm leaves from the top** (hood off: lower each leaf down
+      the column, notched edge to the catch's side, push it down until it clicks). **Good:** each clicks in, pulls
+      out with long pliers, and springs back by hand without rubbing. Then **film the same way.** **Good:** NECTAR within about 1.5 mm and POLLEN within
       about 3 mm at the midline, both no slower off the wheels than with v3 (launcher dip, shot height on video).
       **Stop:** a NECTAR slows in the leaves → 1.0 mm leaves; a POLLEN still wanders at the midline → 1.5 mm leaves;
       a NECTAR rubs at the midline → bore to 95 mm (`BORE_D_AT_MIDLINE` in `parts.py`); a POLLEN centred at the

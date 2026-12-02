@@ -76,15 +76,43 @@ def main():
     print(f"  a NECTAR pushes the leaf's face to {NECTAR_R:.1f} mm; the pocket behind it is {p.POCKET_D} mm deep")
 
     print("\n== Screws")
-    print(f"  M3 set screw (pin): outer face D 60 to the skin at D {p.d_ramp(p.SET_SCREW_Z) - p.SLOT_CLEAR:.2f},"
-          f" through the leaf's {p.PIN_HOLE_D} mm hole; tapped length in the guide behind the slot "
-          f"{60 - (p.d_ramp(p.SET_SCREW_Z) + p.LEAF_ROOT_T * (1 + p.RAMP_SLOPE ** 2) ** 0.5 + p.SLOT_CLEAR):.2f} mm")
+    print("  (the leaves have no screw: see the snap catch below)")
     for u, z in p.SCREW_SPOTS:
         back = p.d_ramp(z) + p.LEAF_ROOT_T * (1 + p.RAMP_SLOPE ** 2) ** 0.5 + p.SLOT_CLEAR
         print(f"  M4 pilot at U {u:+.0f}, z {z}: ends at D {p.D_OUTER - p.PILOT_DEPTH:.1f}; the leaf slot's back is at D {back:.2f}")
 
+    catch_check(g4)
     if len(sys.argv) > 1:
         assembly_check(sys.argv[1], g4)
+
+
+def catch_check(g4):
+    """The snap catch: a seated leaf is clear; a leaf partway in rides over the bump; the fin's forces and strain."""
+    print("\n== The snap catch (leaves load from the top and click in)")
+    lf = p.leaf_in_place(p.LEAF_T).val()
+    print(f"  seated: overlap {g4.intersect(lf).Volume():.3f} mm3 (resting on the slot's floor, the bump in its notch)")
+    for up in (1.5, 4.0, 10.0):
+        dz = up / math.sqrt(1 + p.RAMP_SLOPE ** 2)
+        moved = lf.moved(cq.Location(cq.Vector(0, p.RAMP_SLOPE * dz, dz)))
+        ov = g4.intersect(moved)
+        bb = ov.BoundingBox() if ov.Volume() > 0 else None
+        print(f"  lifted {up} mm along the slot: overlap {ov.Volume():.2f} mm3" +
+              (f" at U {bb.xmin:.2f} to {bb.xmax:.2f}, z {bb.zmin:.1f} to {bb.zmax:.1f} (the bump pressing the leaf's edge: the fin must"
+                 f" flex {bb.xmax - bb.xmin:.2f} mm)" if bb else ""))
+    mu = 0.3                                          # PETG on PETG, assumed
+    t, L = p.FIN_T, p.FIN_Z1 - p.FIN_Z0
+    h = (p.LEAF_ROOT_T * math.sqrt(1 + p.RAMP_SLOPE ** 2) + p.SLOT_CLEAR + p.FIN_ROOT) - (-p.SLOT_CLEAR + p.FIN_TOP_GAP)
+    k = 3 * E_PETG * (L * t ** 3 / 12) / h ** 3
+    defl = p.BUMP - p.SLOT_CLEAR
+    f = k * defl
+    def axial(deg):
+        a = math.tan(math.radians(deg))
+        return f * (a + mu) / (1 - mu * a)
+    strain = 3 * t * defl / (2 * h ** 2)
+    print(f"  fin {t} mm thick, {L:.0f} mm long, flexing from {h:.1f} mm away: {k:.1f} N/mm; it moves {defl:.2f} mm as a"
+          f" leaf passes: {f:.1f} N sideways, strain {100 * strain:.1f} % (PETG yields near 4 %)")
+    print(f"  push a leaf in (25 degree face): about {axial(25):.0f} N; pull it out (45 degree face): about {axial(45):.0f} N"
+          f" (friction {mu} assumed)")
 
 
 def assembly_check(path, g4_col):

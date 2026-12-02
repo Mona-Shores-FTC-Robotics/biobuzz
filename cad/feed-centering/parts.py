@@ -48,9 +48,7 @@ R_V2_BORE = 55.6             # a hair over v2's 55.4 so the fill meets its bore 
 # Printed standing on edge, so this profile is the print's footprint and the layers run along the leaf.
 LEAF_T = 1.2                 # PETG. 1.0 / 1.2 / 1.5 printed as variants: about 0.05 / 0.08 / 0.16 N per mm
 LEAF_W = 28.0                # along U
-LEAF_HEAD_EXTRA = 12.0       # the head at the root: 12 mm wider on one side (+U) only, so standing on edge the leaf's
-LEAF_T_HEAD_LEN = 6.0        # other edge is one straight line on the bed. Its shoulder takes the ball's upward drag
-Z_LEAF_ROOT = Z_BOTTOM       # the leaf's bottom end, in its slot
+Z_LEAF_ROOT = Z_BOTTOM + 2.0 # the leaf's bottom end, resting on the slot's 2 mm floor (an eject can't push it out)
 Z_LEAF_EXIT = 52.0           # where it leaves the slot into the pocket (above the two M4 screws below)
 D_LEAF_EXIT = 49.0           # the root block's face, SKIN inside this, then clears a centred NECTAR by 1.3 mm
 Z_LEAF_HOLD = 105.0          # centring done here...
@@ -62,14 +60,24 @@ POCKET_HALF_U = 15.5
 POCKET_D = 53.0              # the leaf swings back into this; a NECTAR presses its face to about 45.7
 Z_POCKET_TOP = 140.0
 SLOT_CLEAR = 0.15            # per side
-SET_SCREW_Z = 34.5           # an M3 x 5 set screw from the outer face, through a hole in the leaf's root, to the skin
-                             # beyond: a pin that locks the leaf both ways (tap the guide's 2.5 mm hole). Under the
-                             # 3-hole channel once fitted, so it sits below the face: fit the leaves on the bench
 LEAF_ROOT_T = 3.0            # every leaf's root, in the slot, is this thick whatever the leaf: one snug slot fits all
 LEAF_ROOT_TAPER = 5.0        # thinning from the root to the leaf over this much z, above the slot's mouth
-PIN_HOLE_D = 3.4             # the hole in the leaf's root the set screw passes through
+# ---- the snap catch: leaves load from the top of the column (hood off) and click in; pulled up with pliers to change.
+# A springy fin in the guide, beside the slot's -U wall, carries a bump that clicks into a notch in the leaf's -U edge.
+# The fin is a thin wall attached only along its outer (D) edge, so it flexes in U; it stands upright as the guide
+# prints (outer face down), so it needs no support, and the leaf's notch is cut from its top edge as the leaf prints.
+FIN_T = 0.8                  # the fin's thickness in U
+FIN_GAP = 1.2                # room behind it to flex into
+FIN_Z0, FIN_Z1 = 38.0, 50.0  # its extent along the slot
+FIN_END_GAP = 0.8            # the cuts freeing its two ends
+FIN_TOP_GAP = 0.4            # the cut freeing its ball-side edge (the slot's skin bridges over it)
+FIN_ROOT = 2.5               # it is attached this far beyond the slot's back face
+BUMP = 0.6                   # how far the bump stands into the slot
+BUMP_Z0, BUMP_Z1 = 42.0, 46.0  # its extent along z; its lower face 45 degrees (holds), upper 25 degrees (lets in)
+BUMP_D = 2.5                 # its extent in D from the fin's free edge
+NOTCH_CLEAR = 0.2
 SKIN = 2.0                   # plastic between the slot and the ball side, below Z_LEAF_EXIT
-BOSS_HALF_U = 30.0           # covers the head's slot, U -14 to +26
+BOSS_HALF_U = 22.0           # covers the slot and the catch's fin (to U -16.2)
 
 # ---- the 3-hole lowside channel bolted flat on the outer face (D 60, z 30..78 in the export): its two M4 x 10 screws
 # would reach 7.5 mm in. Swap them for M4 x 6, self-tapping into pilot holes. They only steady the bottom end
@@ -226,17 +234,50 @@ def slot_screws_pilots():
         return dz_prism([(face(z0, -SLOT_CLEAR), z0), (face(z0, root_d + SLOT_CLEAR), z0),
                          (face(z1, root_d + SLOT_CLEAR), z1), (face(z1, -SLOT_CLEAR), z1)], None, u0, u1)
     c = SLOT_CLEAR
-    cut = slab(lo, hi, -LEAF_W / 2 - c, LEAF_W / 2 + c).union(
-        slab(lo, Z_LEAF_ROOT + LEAF_T_HEAD_LEN + c, -LEAF_W / 2 - c, LEAF_W / 2 + LEAF_HEAD_EXTRA + c))
-    screw = (cq.Workplane("XZ").circle(1.25).extrude(-(D_OUTER + 1 - d_ramp(SET_SCREW_Z)))
-             .translate((0, d_ramp(SET_SCREW_Z), SET_SCREW_Z)))
-    cut = cut.union(screw)
+    cut = slab(Z_LEAF_ROOT, hi, -LEAF_W / 2 - c, LEAF_W / 2 + c)
+    cut = cut.union(fin_cuts())
     for u, z in SCREW_SPOTS:
         cut = cut.union(cq.Workplane("XZ").circle(PILOT_D / 2).extrude(-(PILOT_DEPTH + 1))
                         .translate((u, D_OUTER - PILOT_DEPTH, z)))
     return cut
 
 
+
+
+def _between(z0, z1, front_off, back_off, u0, u1):
+    """A prism between two lines parallel to the leaf's root line (offsets in D from d_ramp), z0..z1, U u0..u1."""
+    return dz_prism([(d_ramp(z0) + front_off, z0), (d_ramp(z0) + back_off, z0),
+                     (d_ramp(z1) + back_off, z1), (d_ramp(z1) + front_off, z1)], None, u0, u1)
+
+
+def _root_d():
+    return LEAF_ROOT_T * (1 + RAMP_SLOPE ** 2) ** 0.5
+
+
+def fin_cuts():
+    """The cuts that free the catch's fin: behind it, at its two ends, and along its ball-side edge."""
+    c = SLOT_CLEAR
+    w = LEAF_W / 2 + c                                  # the slot's -U wall is at -w
+    front, attach = -c, _root_d() + c + FIN_ROOT
+    behind = _between(FIN_Z0 - FIN_END_GAP, FIN_Z1 + FIN_END_GAP, front, attach, -w - FIN_T - FIN_GAP, -w - FIN_T)
+    ends = (_between(FIN_Z0 - FIN_END_GAP, FIN_Z0, front, attach, -w - FIN_T - FIN_GAP, -w)
+            .union(_between(FIN_Z1, FIN_Z1 + FIN_END_GAP, front, attach, -w - FIN_T - FIN_GAP, -w)))
+    top = _between(FIN_Z0, FIN_Z1, front, front + FIN_TOP_GAP, -w - FIN_T - FIN_GAP, -w)
+    return behind.union(ends).union(top)
+
+
+def bump():
+    """The catch's bump, on the fin's slot-side face near its free edge. Seen along D: its lower face at 45 degrees
+    (a leaf pulled up must push the fin aside: it holds), its upper face at 25 degrees (a leaf pushed down slides in)."""
+    import math
+    c = SLOT_CLEAR
+    w = LEAF_W / 2 + c
+    lo = BUMP_Z0 + BUMP / math.tan(math.radians(45))
+    hi = BUMP_Z1 - BUMP / math.tan(math.radians(25))
+    prof = cq.Workplane("XZ").polyline([(-w - 0.01, BUMP_Z0), (-w + BUMP, lo), (-w + BUMP, hi), (-w - 0.01, BUMP_Z1)]).close()
+    solid = prof.extrude(-80).translate((0, -10, 0))      # along +D, wide, then trimmed to the fin's band
+    band = _between(BUMP_Z0 - 1, BUMP_Z1 + 1, -c + FIN_TOP_GAP, -c + FIN_TOP_GAP + BUMP_D, -w - 1, -w + BUMP + 1)
+    return solid.intersect(band)
 
 
 def pilots():
@@ -255,26 +296,24 @@ def guide(v2_world, leaves=True):
         return g.cut(to_world(pilots().val())).clean()
     g = g.cut(to_world(pocket().val()))
     g = g.fuse(to_world(boss().val())).cut(to_world(slot_screws_pilots().val()))
+    g = g.fuse(to_world(bump().val()))
     return g.clean()
 
 
 # ---- the leaf ---------------------------------------------------------------------------------------------------------
 def leaf_in_place(t=LEAF_T):
-    """The leaf where it sits in the guide, column frame: its profile extruded along U, the T head at its root."""
+    """The leaf where it sits in the guide, column frame: its profile extruded along U, the catch's notch in its -U
+    edge."""
     body = cq.Workplane("YZ").polyline(leaf_profile(t)).close().extrude(LEAF_W).translate((-LEAF_W / 2, 0, 0))
-    z1 = Z_LEAF_ROOT + LEAF_T_HEAD_LEN
-    root_d = LEAF_ROOT_T * (1 + RAMP_SLOPE ** 2) ** 0.5
-    head = dz_prism([(d_ramp(Z_LEAF_ROOT), Z_LEAF_ROOT), (d_ramp(Z_LEAF_ROOT) + root_d, Z_LEAF_ROOT),
-                     (d_ramp(z1) + root_d, z1), (d_ramp(z1), z1)], None, -LEAF_W / 2, LEAF_W / 2 + LEAF_HEAD_EXTRA)
-    pin = (cq.Workplane("XZ").circle(PIN_HOLE_D / 2).extrude(-(LEAF_ROOT_T + 4))
-           .translate((0, d_ramp(SET_SCREW_Z) - 2, SET_SCREW_Z)))
-    return body.union(head).cut(pin)
+    notch = _between(BUMP_Z0 - NOTCH_CLEAR, BUMP_Z1 + NOTCH_CLEAR, -1, _root_d() + 1,
+                     -LEAF_W / 2 - 1, -LEAF_W / 2 + BUMP - SLOT_CLEAR + NOTCH_CLEAR)
+    return body.cut(notch)
 
 
 def leaf_to_print(shape):
-    """Standing on edge: U becomes the print's height (the straight -U edge on the bed), the (D, z) profile its
-    footprint."""
-    s = shape.moved(cq.Location(cq.Vector(0, 0, 0), cq.Vector(0, 1, 0), -90))
+    """Standing on edge: U becomes the print's height (the +U edge on the bed, the notched -U edge on top), the (D, z)
+    profile its footprint."""
+    s = shape.moved(cq.Location(cq.Vector(0, 0, 0), cq.Vector(0, 1, 0), 90))
     bb = s.BoundingBox()
     return s.moved(cq.Location(cq.Vector(-bb.xmin, -bb.ymin, -bb.zmin)))
 
