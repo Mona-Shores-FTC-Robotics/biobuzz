@@ -24,6 +24,8 @@ them cuts the friction, which is what takes speed off in the bounce (the model k
 
 ![Section on the centre line, and the part](section.png)
 
+![The 14° hood from the front and the back, and as it prints](views.png)
+
 ## Files
 
 | File | What it is | Print |
@@ -32,6 +34,7 @@ them cuts the friction, which is what takes speed off in the bounce (the model k
 | `launcher_hood_*.step` | Each hood in the Robot assembly's coordinates: insert at the origin and it lands on `Hood 13 deg` | |
 | `fruitport_hood_source.step` | `Hood 13 deg` and its two side plates, the mentor's export of 2 Dec 2026, that the hoods are built from | |
 | `parts.py` | Makes them. Every size is a constant at the top | `pip install cadquery-ocp numpy` |
+| `section.png`, `views.png`, `mounting.png` | The drawings on this page | |
 
 **Print:** PETG, on its side as the STL lies (107 × 38 to 44 mm on the bed, 108 mm tall), 0.2 mm layers, 4 walls,
 25% gyroid. On its side the layers run along the ball's path and the face is a wall, not a staircase; leave the face
@@ -49,6 +52,8 @@ Robot assembly. The new hoods keep every one of these features where it was.
 | **Each side plate to the hood**: two 4.2 mm holes across, counterbored 6 mm, into 3.8 mm holes 14 mm deep in the hood | s −39.9, h 393.8 and 423.8 | The hood between the plates: four M4 |
 | **The hood's back**: flat, four 3.8 mm holes | s −64.4; l ±16, h 358.8 (through) and 406.8 (9 mm deep) | Screws from behind, through whatever stands behind the hood |
 | **Two 8 mm bores through the hood** | l ±16, h 350.8 | Room for two M4 screw heads |
+
+![The back of the hood and the turret from above, with every mounting hole](mounting.png)
 
 1. Take the Fruitport hood off with its side plates; keep the plates and every screw.
 2. Bolt the plates to the new hood (two M4 each side), then the plates' feet to the turret (three M4 each), as before.
