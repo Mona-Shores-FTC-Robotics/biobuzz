@@ -244,6 +244,9 @@ reject. Full TeamCode install (an XML changed), Activate.
       practice, watching the light.** **Good:** green before every volley of 4 after a FLOWER pick, never green with
       fewer (the drivers say so, or `read_logs.py fullcheck` on the logs). **Stop:** green with 3 in → note which
       volley; the log says which sensor called it (`/Lane/EntranceFull`, `/Lane/Spot3Full`).
+- [ ] **A late ball gets out (`BeamBreakSubsystem.lateBallGraceS`, 2 Dec 2026):** when a volley's log has "a ball
+      reached the gate late", the next dip comes before the feed ends and the robot parks empty (the light white).
+      **Stop:** a ball still in after "(+0.6 s for a late ball)" → raise `lateBallGraceS`.
 - [ ] **Full holds until a feed (`fullHoldsUntilFeed`, 19429's line, 2 Dec 2026):** in the same runs, the light
       stays green from the first green to the volley, never dropping out on the drive back from a FLOWER. **Stop:**
       green that never clears after a volley or an eject → bring the log.
