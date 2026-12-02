@@ -17,10 +17,11 @@ import os
 
 import numpy as np
 from OCP.BRep import BRep_Tool
-from OCP.BRepAdaptor import BRepAdaptor_Surface
+from OCP.BRepAdaptor import BRepAdaptor_Curve, BRepAdaptor_Surface
 from OCP.BRepAlgoAPI import BRepAlgoAPI_Common, BRepAlgoAPI_Cut, BRepAlgoAPI_Fuse
 from OCP.BRepBuilderAPI import BRepBuilderAPI_MakeFace, BRepBuilderAPI_MakePolygon, BRepBuilderAPI_Transform
 from OCP.BRepCheck import BRepCheck_Analyzer
+from OCP.BRepFilletAPI import BRepFilletAPI_MakeFillet
 from OCP.BRepGProp import BRepGProp
 from OCP.BRepMesh import BRepMesh_IncrementalMesh
 from OCP.BRepPrimAPI import BRepPrimAPI_MakeCylinder, BRepPrimAPI_MakePrism
@@ -31,7 +32,7 @@ from OCP.IFSelect import IFSelect_RetDone
 from OCP.ShapeUpgrade import ShapeUpgrade_UnifySameDomain
 from OCP.STEPControl import STEPControl_AsIs, STEPControl_Reader, STEPControl_Writer
 from OCP.StlAPI import StlAPI_Writer
-from OCP.TopAbs import TopAbs_FACE, TopAbs_REVERSED, TopAbs_SOLID
+from OCP.TopAbs import TopAbs_EDGE, TopAbs_FACE, TopAbs_REVERSED, TopAbs_SOLID
 from OCP.TopExp import TopExp_Explorer
 from OCP.TopoDS import TopoDS
 
@@ -40,7 +41,10 @@ SOURCE = os.path.join(HERE, "fruitport_hood_source.step")
 
 # ---- the face: one flat plane
 LEANS_DEG = (12.5, 14.0, 15.5)  # from vertical, leaning over the column toward the shot (the Fruitport hood: 13.06)
-FACE_S_AT_H = (-50.0, 345.0)  # the plane passes through here: 50 mm behind the axis, 345 mm up
+# Each face passes through (this far behind the axis, 345 mm up). 49 mm for the two steeper faces (a NECTAR still
+# touches 15 mm above the lead-in), 50 mm for the 15.5 degree face, whose lean already brings it in fastest.
+FACE_S_AT_345 = {12.5: -49.0, 14.0: -49.0, 15.5: -50.0}
+FACE_H_REF = 345.0
 TOP_H = 449.9                # the lip; the 18 in limit is 457.2
 # ---- the lead-in under the face, so a NECTAR still ringing from the wheels meets a ramp, not a corner
 LEADIN_TOP_H = 348.5
@@ -49,6 +53,7 @@ LEADIN_BOTTOM_S = -52.5       # the turret gear's bore is 52 to 52.5 mm in radiu
 # the hood rolls off behind the turret, not back into the column
 TOP_FLAT = 1.5
 TOP_SLOPE_DEG = 20.0
+LIP_FILLET_R = 0.6           # the lip's front edge, rounded so it prints and wears as a bead, not a knife edge
 # ---- where the flat face is, across the hood, below the old hood's top: the old flat centre and its two curved
 # flanks. Outside it the old side lands stay as they are (they hold the side plates' screws).
 BAND_L = (-38.5, 38.9)
@@ -152,7 +157,7 @@ def name(lean):
 
 
 def face_s(lean, h):
-    return FACE_S_AT_H[0] + math.tan(math.radians(lean)) * (h - FACE_S_AT_H[1])
+    return FACE_S_AT_345[lean] + math.tan(math.radians(lean)) * (h - FACE_H_REF)
 
 
 def prism(fr, profile, l0, l1):
@@ -183,6 +188,14 @@ def through_holes(old, fr):
                 found[(round(a.Cylinder().Radius(), 3), round(h[1], 2), round(h[2], 2))] = (a.Cylinder().Radius(), lo)
         fx.Next()
     return list(found.values())
+
+
+def lip_spans(edges, fr):
+    out = []
+    for e in edges:
+        c = BRepAdaptor_Curve(e)
+        out.append([fr.to_hood([(q := c.Value(t)).X(), q.Y(), q.Z()]) for t in (c.FirstParameter(), c.LastParameter())])
+    return out
 
 
 def op(cls, a, b):
@@ -233,6 +246,25 @@ def build(lean=14.0):
     unify = ShapeUpgrade_UnifySameDomain(hood, True, True, True)
     unify.Build()
     hood = unify.Shape()
+    # 5. round the lip's front edge: the one straight edge at the top of the face
+    lip_edges, ex = [], TopExp_Explorer(hood, TopAbs_EDGE)
+    while ex.More():
+        e = TopoDS.Edge(ex.Current())
+        c = BRepAdaptor_Curve(e)
+        ends = [fr.to_hood([(q := c.Value(t)).X(), q.Y(), q.Z()]) for t in (c.FirstParameter(), c.LastParameter())]
+        if all(abs(q[2] - TOP_H) < 0.01 and abs(q[0] - new_s(TOP_H)) < 0.01 for q in ends) \
+                and abs(ends[0][1] - ends[1][1]) > 1 and not any(e.IsSame(k) for k in lip_edges):
+            lip_edges.append(e)
+        ex.Next()
+    if not lip_edges or abs(sum(abs(a[1] - b[1]) for a, b in lip_spans(lip_edges, fr)) - (SIDES_L[1] - SIDES_L[0])) > 0.1:
+        raise SystemExit("the lip edge was not found whole (%d pieces)" % len(lip_edges))
+    fillet = BRepFilletAPI_MakeFillet(hood)
+    for e in lip_edges:
+        fillet.Add(LIP_FILLET_R, e)
+    fillet.Build()
+    if not fillet.IsDone():
+        raise SystemExit("the lip fillet failed")
+    hood = fillet.Shape()
     solids, ex = [], TopExp_Explorer(hood, TopAbs_SOLID)
     while ex.More():
         solids.append(ex.Current())
@@ -261,7 +293,28 @@ def write(hood, fr, lean):
         raise SystemExit("STL not written")
 
 
+def write_spare_side_plates():
+    """The Fruitport hood's two side plates, unchanged, as spares: each lying on its inner face."""
+    solids = load_solids(SOURCE)
+    fr = Frame(solids[0])
+    for plate in solids[1:]:
+        pts = np.array([fr.to_hood(p) for p in mesh_points(plate)])
+        side = 1.0 if pts[:, 1].mean() > 0 else -1.0
+        rows = [fr.up, side * fr.shot, side * fr.lat]          # a half turn about "up" for the other plate: no mirror
+        low = np.array([min(pts @ np.array(axis)) for axis in ((0, 0, 1), (side, 0, 0), (0, side, 0))])
+        t = gp_Trsf()
+        o = fr.to_file(0, 0, BOTTOM_H)
+        t.SetValues(*[v for row, lo, ref in zip(rows, low, (BOTTOM_H, 0, 0)) for v in (*row, -float(row @ o) - (lo - ref))])
+        printed = BRepBuilderAPI_Transform(plate, t, True).Shape()
+        BRepMesh_IncrementalMesh(printed, 0.03, False, 0.15, True)
+        stl = StlAPI_Writer()
+        stl.ASCIIMode = False
+        if not stl.Write(printed, os.path.join(HERE, "side_plate_spare_%s.stl" % ("a" if side > 0 else "b"))):
+            raise SystemExit("side plate STL not written")
+
+
 if __name__ == "__main__":
+    write_spare_side_plates()
     for lean in LEANS_DEG:
         old, hood, fr = build(lean)
         write(hood, fr, lean)

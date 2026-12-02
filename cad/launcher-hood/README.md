@@ -11,8 +11,8 @@ same part with one constant changed (`LEANS_DEG` in `parts.py`). **Fit the 14° 
 
 | Hood | Lip (behind the axis, at 449.9 mm) | A POLLEN stays on the face up to | Exit angle the model gives (restitution 0.30 / 0.45 / 0.60) | It is the one to fit if |
 |---|---|---|---|---|
-| `launcher_hood_12p5deg` | 26.7 mm | 8.0 mm forward of the axis | 73° / 71° / 69° | shots from the close spots (34 in) arrive too flat on the 14°, or the pieces bounce livelier than assumed |
-| **`launcher_hood_14deg`** | **23.9 mm** | **10.6 mm forward** | **71° / 69° / 66°** | the first one on the robot |
+| `launcher_hood_12p5deg` | 25.7 mm | 9.0 mm forward of the axis | 73° / 71° / 69° | shots from the close spots (34 in) arrive too flat on the 14°, or the pieces bounce livelier than assumed |
+| **`launcher_hood_14deg`** | **22.9 mm** | **11.6 mm forward** | **71° / 69° / 66°** | the first one on the robot |
 | `launcher_hood_15p5deg` | 20.9 mm | 13.3 mm forward (the whole ±11 mm a POLLEN can float) | 69° / 66° / 63° | a POLLEN still clears or clips the 14°'s lip, or the pieces bounce deader than assumed |
 
 The Fruitport hood on the same scale: 13.06°, lip 30.3 mm behind the axis at 432.5 mm, a POLLEN on the face up to
@@ -34,12 +34,13 @@ them cuts the friction, which is what takes speed off in the bounce (the model k
 | `launcher_hood_*.step` | Each hood in the Robot assembly's coordinates: insert at the origin and it lands on `Hood 13 deg` | |
 | `fruitport_hood_source.step` | `Hood 13 deg` and its two side plates, the mentor's export of 2 Dec 2026, that the hoods are built from | |
 | `parts.py` | Makes them. Every size is a constant at the top | `pip install cadquery-ocp numpy` |
+| `side_plate_spare_a.stl`, `side_plate_spare_b.stl` | The Fruitport hood's two side plates, unchanged, each lying on its inner face | only if a plate on the robot is damaged |
 | `section.png`, `views.png`, `mounting.png` | The drawings on this page | |
 
-**Print:** PETG, on its side as the STL lies (107 × 38 to 44 mm on the bed, 108 mm tall), 0.2 mm layers, 4 walls,
-25% gyroid. On its side the layers run along the ball's path and the face is a wall, not a staircase; leave the face
+**Print:** PETG, on its side as the STL lies (107 × 38 to 44 mm on the bed, 108 mm tall), 0.2 mm layers, 5 walls,
+35% gyroid. On its side the layers run along the ball's path and the face is a wall, not a staircase; leave the face
 bare. The rounded back corner starts at about 50° from vertical for its first 9 mm: support that corner only if the
-printer needs it. 231, 240 and 249 cm³ solid.
+printer needs it. 238, 247 and 249 cm³ solid.
 
 ## How it goes on the turret
 
@@ -86,13 +87,13 @@ Turret at home; **s** along the shot from the turret axis (negative is behind th
 |---|---|---|
 | Face | Flat for 17 mm either side of centre, then curved flanks up to side lands 3.2 mm proud | Flat for 38 mm either side of centre below 432.6 mm (the same side lands beyond that, 1.0 to 2.7 mm proud), the full 108 mm width above |
 | Lean from vertical | 13.06° | 14.0° |
-| Face passes through | s −50.6 at h 345 | s −50.0 at h 345 |
-| Lip | s −30.3 at h 432.5 | **s −23.85 at h 449.9** |
+| Face passes through | s −50.6 at h 345 | s −49.0 at h 345 (the 15.5° hood: s −50.0) |
+| Lip | s −30.3 at h 432.5 | **s −22.85 at h 449.9**, its front edge rounded 0.6 mm |
 | Under the face | A square bottom edge, 1.4 mm inside the turret's 52.5 mm bore | A 6 mm lead-in ramp that starts flush with the bore, so nothing overhangs the column and a NECTAR still ringing from the wheels meets a slope |
 | Top | Nearly level | A 1.5 mm flat at the lip, then 20° down to the back: a ball that lands on it rolls off behind the turret |
-| A POLLEN on the axis first touches | 18.6 mm below the lip | **42.7 mm below the lip** |
-| A POLLEN stays on the face up to | 4.3 mm forward of the axis | **10.6 mm forward** |
-| A NECTAR on the axis first touches | h 371 | h 368, 16 mm from the edge of the nearest screw hole |
+| A POLLEN on the axis first touches | 18.6 mm below the lip | **46.7 mm below the lip** |
+| A POLLEN stays on the face up to | 4.3 mm forward of the axis | **11.6 mm forward** |
+| A NECTAR on the axis first touches | h 371 | h 364, 15 mm above the lead-in |
 
 ## Why this shape
 
@@ -102,8 +103,8 @@ Turret at home; **s** along the shot from the turret axis (negative is behind th
 - **Taller, because height buys the most.** The 17.4 mm of extra face is worth 4 mm of forward POLLEN at no cost in
   exit angle. It also gives the bounce room to finish: the ball slides roughly 10 to 20 mm up the face while it is in
   contact (2 to 3 ms at about 6 m/s), and a ball that runs off the lip mid-bounce is turned less and falls short. On
-  the Fruitport hood a POLLEN exactly on the axis had 18.6 mm of face above its first touch; here it has 42.7 mm, and
-  a POLLEN 6 mm forward of the axis has the 18.6 mm.
+  the Fruitport hood a POLLEN exactly on the axis had 18.6 mm of face above its first touch; here it has 46.7 mm, and
+  a POLLEN 7 mm forward of the axis has the 18.6 mm.
 - **14°, not more.** Each degree of lean is worth 1.8 mm more forward POLLEN and costs 1.6° of exit angle. The bounce
   model (a sliding impact, restitution 0.45, friction 0.35) puts the exit at **68.7°** for 14°, 66 to 71° across
   restitution 0.3 to 0.6; the same model gives 70.2° for the Fruitport face, and the speed table measured on that
@@ -114,8 +115,9 @@ Turret at home; **s** along the shot from the turret axis (negative is behind th
   not measured: whichever way the real bounce differs from the model, one of the three puts the exit near 69 to 71°.
   A two-angle face (one lean for NECTAR's band, another for POLLEN's) was considered and left out: a POLLEN floating
   toward the hood would land on NECTAR's band and leave at NECTAR's angle.
-- **The face starts 50 mm behind the axis** so a NECTAR (45.7 mm radius, centred within 1.3 mm) touches the face
-  19 mm above the lead-in, and would have to be 4.9 mm bigger in radius to touch the lead-in instead.
+- **The face starts 49 mm behind the axis** (50 mm on the 15.5° hood). A NECTAR (45.7 mm radius, centred within
+  1.3 mm) touches the face 15 mm above the lead-in, and would have to be 3.9 mm bigger in radius to touch the
+  lead-in instead. Each millimetre closer is a millimetre more forward POLLEN and a millimetre less of that margin.
 
 At 68.7° the model's speed window for a POLLEN is 9.1% of the speed at 34.5 in, 10.2% at 39.2 in and 8.5% at
 54.5 in, the ball arriving level at 34.5 in and falling 16° and 45° at the other two.
@@ -130,7 +132,7 @@ and 180°, the piece anywhere in its float across the lane, and leaving the whee
   (a POLLEN 18.2 mm). The 33 mm in `cad/feed-centering/README.md` is the plate's coordinate along one axis of a hood
   drawn turned 39°, not its distance from the column: the plates' inner faces are 53.8 and 54.2 mm from the axis.
 - **A POLLEN going straight up** touches the flat face first wherever it is in its ±11.45 mm float, at every turret
-  angle, except the last of the float away from the hood: on the 12.5° beyond 8.0 mm, on the 14° beyond 10.6 mm, on
+  angle, except the last of the float away from the hood: on the 12.5° beyond 9.0 mm, on the 14° beyond 11.6 mm, on
   the 15.5° nowhere.
 - **A POLLEN tilted away from the hood** is what no hood here saves. Tilted 3°, a POLLEN on the axis touches the 14°
   12 mm below the lip and one 6 mm forward clears it untouched; tilted 5°, one on the axis clears the 12.5° and the
@@ -164,6 +166,52 @@ lip's 43° from vertical goes out at about 47° above the floor, a long flat thr
 of 25° or less, and a curve that gentle comes in too slowly: one from the same starting point, over the whole
 105 mm of height and ending at 20°, first touches a centred POLLEN 16 mm below its lip, too late to steer it. So
 the curve cannot be copied; the flat face, where every ball meets the same lean, is what is left.
+
+## The second review (2 Dec 2026): what was taken from it, and what was not
+
+A second reviewer took this package, kept the mounting and the flat 14° and 15.5° faces, and proposed three hoods
+of its own (A: 14° from 49 mm, 454 mm tall; B: 12° below 375 mm blending to 14.5° above 385 mm, from 48.5 mm, 454 mm
+tall; C: 15.5°, identical to the one here). Its solids were checked here: all three are valid, watertight, keep every
+mounting hole and clear the side plates.
+
+**Taken:** the face 49 mm behind the axis instead of 50 (1 mm more forward POLLEN; a NECTAR still touches the face
+first in every swept case, down to the top of the lead-in at 5° of tilt); the 0.6 mm round on the lip; 5 walls and
+35% infill; spare side-plate files.
+
+**Not taken: 454 mm.** It buys 1.0 mm of forward POLLEN and leaves 3.2 mm under the 18 in limit, on a floor height
+that is the CAD's (the wheels are not in the CAD; `from_onshape.py` assumes 96 mm). A robot standing 3.3 mm taller
+than the CAD fails sizing. At 449.9 mm the margin is 7.3 mm. `TOP_H` in `parts.py` is the one number to change if
+the hood top on a robot is measured and shows the room.
+
+**Not taken: the two-angle face (B).** Its case was a wider shared window near 34.5 in. That came from a flight
+model with the CELL's opening drawn 2.5 in too deep (the aim point is 2.5 in inside the opening, not in its plane)
+and no loss of speed between the wheels and the hood, though a NECTAR meets the face 40 mm lower than a centred
+POLLEN and so about 2% faster. With both put right, the widths of the wheel-speed window that scores both pieces
+(POLLEN anywhere from 11.45 mm toward the hood to 6 mm away, NECTAR within 1.3 mm; restitution 0.45, friction 0.35)
+are:
+
+| Both pieces leave the wheels at one speed | 30 in | 34.5 in | 39.2 in | 47.7 in | 52.5 in | 55 in |
+|---|---|---|---|---|---|---|
+| Flat 12.5° | 7.0% | 8.5% | 8.3% | 7.3% | 6.6% | 6.5% |
+| **Flat 14°** | 2.1% | 6.6% | 8.0% | 7.8% | 7.1% | 6.8% |
+| Flat 15.5° | none | 3.4% | 6.4% | 7.8% | 7.6% | 7.4% |
+| Two-angle, 12° to 14.5° | 0.1% | 4.7% | 6.3% | 7.2% | 6.5% | 6.2% |
+
+| A NECTAR leaves the wheels 3% slower | 30 in | 34.5 in | 39.2 in | 47.7 in | 52.5 in | 55 in |
+|---|---|---|---|---|---|---|
+| Flat 12.5° | 4.8% | 6.8% | 6.7% | 5.6% | 5.3% | 5.0% |
+| **Flat 14°** | none | 4.5% | 6.2% | 6.0% | 5.5% | 5.2% |
+| Flat 15.5° | none | 0.6% | 4.0% | 5.8% | 5.6% | 5.3% |
+| Two-angle, 12° to 14.5° | 1.3% | 5.9% | 7.2% | 5.9% | 5.1% | 4.3% |
+
+The two-angle face is narrower than the flat 14° at every range when the pieces leave alike, and is ahead of it only
+near 34 to 39 in and only if a NECTAR leaves slower; the flat 12.5° matches or beats it in 20 of these 24 cells and in
+every cell where a NECTAR bounces differently from a POLLEN. It also puts its blend where a NECTAR is still sliding
+up the face (first touch at 363 mm, blend from 375 mm), and sends a POLLEN that floats toward the hood out 4° steeper
+than one that floats away. So the third hood stays the flat 12.5°: it is what the two-angle face was reaching for,
+without a blend. What it gives up is reach: 9.0 mm of forward POLLEN against the two-angle face's 12.5 mm.
+
+These widths are from a model whose "in" is generous (see below); they rank the faces, they do not promise a score.
 
 ## What is assumed, not known
 
