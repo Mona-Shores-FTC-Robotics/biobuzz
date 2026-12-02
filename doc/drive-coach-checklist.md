@@ -10,15 +10,30 @@ Controls page and the printed cheat sheet are the only place for those.
 - [ ] **At States: R-Solo, unless the partner is a verified right-side tipper** (mentor, 26 Nov 2026). Ask the
       partner: "Start LEFT. Be off your start by 8 seconds. Don't stop along the scoring-table wall. Park at the
       scoring-table end of the LOADING ZONE, in the corner." (In the simulator a partner leaving at 9 s is hit at
-      10.5 s, and one stopping a tile along that wall at 10.9 s.) If they must park mid-zone, note it and tell
-      the mentor: R-Solo-LowPark (#763, a draft) may run instead. Only a partner seen on
+      10.5 s, and one stopping a tile along that wall at 10.9 s.) They need not park late: parked at the top of
+      the LOADING ZONE by 3 s, or still in the corner, R-Solo tips twice in 120 of 120 (simulator, Fruitport
+      calibration, NECTAR ON, 1 Dec 2026). They must not park at the zone's HIVE end: R-Solo parks there
+      (`RIGHT_PARK_WALL`, #763) and our human player rolls the NECTAR from there (hit at about 25.6 s, no NECTAR).
+      If they must, note it and tell the mentor. Only a partner seen on
       video starting RIGHT and tipping (our videos, or marked at Midland on the States Partner Lookup page,
       `tools/states-scout/README.md`) gets L-NoCross; FTCScout scores and the partner's own word never count.
       Look the partner up: the page gives our Auto, its INIT settings and the questions to ask.
+- [ ] **A right-side tipper: ask first whether they will start LEFT instead** (mentor, 1 Dec 2026). "Would you
+      start LEFT instead, skip your preloads, be off your start by 8 s and park at the scoring-table end of the
+      LOADING ZONE? Then we run R-Solo, which tips both CELLs on its own." Yes: R-Solo, with the ask above.
+      Only if they insist on starting RIGHT and tipping: L-NoCross, with the 12 s ask below. R-Solo tips twice in
+      120 of 120; L-NoCross beside a tipper that keeps our release mark clear, 99 (their last shot at 2 s) or 76
+      (at 5 s), and 78 or 66 if it parks on the mark.
 - [ ] **Ask the partner when their last preload leaves**, in seconds after the start. Take their
       slowest honest answer. It is the one number we ask a partner.
 - [ ] **Agree who parks where**: R- Autos end on `RIGHT_PARK`, L-NoCross on `LEFT_PARK`. If the
       partner's Auto parks on ours, ask them to take the other.
+- [ ] **L-NoCross with the NECTAR row ON: keep the partner off our human player's release mark until 12 s.**
+      Ask: "Our human player rolls a NECTAR from the LOADING ZONE's HIVE end until 12 s. After your shot, wait
+      along the wall beside the HIVE, a tile short of the LOADING ZONE, and park in the zone only after 12 s."
+      (In the simulator a partner parked on the mark by 5 s means no roll: 2+ TIPs in 78 of 120 instead of 99
+      when its last shot leaves at 2 s. Entering at 10 s or later costs nothing.) If they won't, L-NoCross still
+      runs, POLLEN only, as it would with NECTAR OFF.
 - [ ] **Plan on 8 POLLEN weights to TIP a CELL, not 7.** Belding's Field 1 tipped at about 7 and
       Field 2 at about 8.
 

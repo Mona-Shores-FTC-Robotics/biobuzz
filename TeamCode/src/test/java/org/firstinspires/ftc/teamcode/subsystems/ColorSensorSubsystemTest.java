@@ -187,4 +187,24 @@ public class ColorSensorSubsystemTest {
         return ColorSensorSubsystem.emptyReadsAboveLeave(alpha, hue, presentAbove, leaveBelow,
                 ColorSensorSubsystem.emptyHueMin, ColorSensorSubsystem.emptyHueMax);
     }
+
+    /** The 400 kHz trial switch is off by default, and a sensor that is not a hub I2C device is left alone, never thrown on. */
+    @Test
+    public void fastI2cIsOffAndNeverThrows() {
+        assertEquals(false, ColorSensorSubsystem.fastI2c);
+        assertEquals("I2C speed unchanged (not an I2C device)", ColorSensorSubsystem.fastBus(new Object()));
+    }
+
+    @Test
+    public void aHeldFullLastsUntilTheGateOpensOrAnEject() {
+        boolean held = ColorSensorSubsystem.holdFull(false, true, true, false);
+        assertTrue("the sensors call it", held);
+        held = ColorSensorSubsystem.holdFull(held, false, true, false);
+        assertTrue("the piece rolled off the sensor: still full", held);
+        assertFalse("the gate opened", ColorSensorSubsystem.holdFull(held, false, true, true));
+        assertFalse("with the sensors still calling it, a feed still releases the hold",
+                ColorSensorSubsystem.holdFull(held, true, true, true));
+        assertFalse("switch off: no hold", ColorSensorSubsystem.holdFull(true, false, false, false));
+        assertFalse("never full: never held", ColorSensorSubsystem.holdFull(false, false, true, false));
+    }
 }

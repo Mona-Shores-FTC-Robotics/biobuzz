@@ -7,9 +7,11 @@ import com.qualcomm.robotcore.hardware.NormalizedRGBA;
 
 import org.firstinspires.ftc.teamcode.controls.Display;
 import org.firstinspires.ftc.teamcode.hardware.DeviceNames;
+import org.firstinspires.ftc.teamcode.hardware.I2cBusSpeed;
 import org.firstinspires.ftc.teamcode.util.Alliance;
 
 import java.util.Locale;
+import java.util.function.BooleanSupplier;
 
 /**
  * The REV Color Sensor V3 in the transfer: what colour is in front of it, and how bright. Its
@@ -123,6 +125,63 @@ public class ColorSensorSubsystem implements Subsystem {
      * at an event, turn {@code stopWhenFull} off first.
      */
     public static double fullHoldS = 1.0;
+
+    /**
+     * The second colour sensor, at spot 3 of 4 ({@code DeviceNames.LANE_COLOR_SENSOR}), calls the lane full instead of
+     * the entrance's (mentor, 1 Dec 2026: 19429's entrance full was wrong both ways in the 29 Nov Autos; try spot 3
+     * and see how often it is right). The entrance sensor keeps everything else: colours, the lane count, the NECTAR
+     * reject, the dwell log; its own full stays computed and logged ({@link #entranceFull()}, {@code /Lane/EntranceFull})
+     * beside spot 3's ({@code /Lane/Spot3Full}) so a log compares them. A lane beam, if fitted, must still agree.
+     * Off (the shared value): one sensor, as before. A {@code RobotDifferences} line turns it on; the constructor
+     * then looks the sensor up and fails loudly without it. Read once, at construction: a Panels flip takes the next INIT.
+     */
+    public static boolean spot3Full = false;
+
+    /**
+     * With {@link #spot3Full} on: the lane is also full when the entrance sensor holds a piece {@link #fullHoldS}
+     * while taking in, whatever spot 3 says (mentor, 2 Dec 2026). Where the 4th piece rests decides which sensor
+     * sees it: on 19429's bench of 1 Dec, 4 in by hand, spot 3 called it and the entrance never did; in its R-Solo
+     * runs after a FLOWER pick the 4th rested under the entrance, and spot 3 read nothing (one run never went
+     * green). Just before 11 volleys after a pick: spot 3 FULL at 3 of 8 real 4s, the entrance 5 of 8, either one
+     * 6 of 8; none of the three ever FULL with fewer than 4, nor on the bench. Off (the shared value): spot 3 alone.
+     */
+    public static boolean spot3OrEntranceFull = false;
+
+    /**
+     * Once full, the lane stays full until the feed gate opens or an eject runs, whatever the sensors say after
+     * (mentor, 2 Dec 2026). A piece leaves the lane only through the gate or an eject, so a full lane cannot empty
+     * by itself; but a piece can roll off the sensor that called it. 19429's R-Solo of 1 Dec 22:10: the entrance
+     * called full at 8.67 s, the 4th piece rolled off it as the robot drove back at 8.92 s, full cleared (the light
+     * went out, the intake ran again) until spot 3 called it at 9.99 s. What first calls full is unchanged.
+     * Off (the shared value): full follows the sensors. Read every loop.
+     */
+    public static boolean fullHoldsUntilFeed = false;
+
+    /**
+     * Run the colour sensors' I2C buses at 400 kHz instead of the SDK's default (mentor, 1 Dec 2026: a read costs about
+     * 6.6 ms of the loop at the default, {@code read_logs.py loopcost}; Brushland's docs for a compatible sensor say fast
+     * mode saves a few ms a read, and the Color Sensor V3 supports it). <b>Off</b> (the shared value): the SDK's speed, as
+     * before. A trial switch: compare {@code loopcost} with it off and on, then a {@code RobotDifferences} line or the
+     * shared value. Set once, at construction: a Panels flip takes the next INIT. Each sensor has a bus of its own, so it
+     * changes nothing else; {@link #health()} says whether the speed was set.
+     */
+    public static boolean fastI2c = false;
+
+    /**
+     * Spot 3's full: a piece held under it this long while the intake takes in, seconds ({@link LaneFull}, as
+     * {@link #fullHoldS}). Not measured at spot 3: a piece passing it, or a third piece resting there with room for a
+     * fourth, may hold it this long too (the layering the mentor saw). Bench: Lane Full scores it.
+     */
+    public static double spot3FullHoldS = 1.0;
+
+    /**
+     * Spot 3's presence and leave brightness ({@link #presentAbove}, {@link #leaveBelow} for the entrance). 19429's
+     * Basic Drive of 1 Dec 2026 00:34, four loads: the empty lane read 0.002 to 0.006, a ball rolling past 0.02 to
+     * 0.055, a ball resting there 0.10 to 0.25 with dips to 0.06 (the entrance reads a ball at 1.00: spot 3 sees it
+     * far dimmer). So present above 0.08, clear of a passing ball, and gone below 0.04, under the dips.
+     */
+    public static double spot3PresentAbove = 0.08;
+    public static double spot3LeaveBelow = 0.04;
 
     /**
      * With the lane beam fitted ({@code BeamBreakSubsystem.laneFitted}), {@link #fullHoldS}'s place:
@@ -297,6 +356,30 @@ public class ColorSensorSubsystem implements Subsystem {
     private final FeederSubsystem feeder;
     private final LaneTracker lane = new LaneTracker();
     private final LaneFull laneFull = new LaneFull();
+    /** The spot-3 sensor ({@link #spot3Full}); null while it is off. */
+    private final NormalizedColorSensor spot3Sensor;
+    private final LaneFull spot3LaneFull = new LaneFull();
+    /** The feed gate is open: it ends a held full ({@link #fullHoldsUntilFeed}). Never, until {@link #releaseFullWhile}. */
+    private BooleanSupplier feeding = () -> false;
+    /** The lane called full and has not fed or ejected since ({@link #fullHoldsUntilFeed}). */
+    private boolean fullHeld;
+    private float spot3Red;
+    private float spot3Green;
+    private float spot3Blue;
+    private float spot3Alpha;
+    private boolean spot3Plausible = true;
+    /** The entrance was read last loop: spot 3 reads this loop, so no loop pays for two I2C reads. */
+    private boolean spot3Due;
+    /** Whether the latest {@link #update()} read spot 3. */
+    private boolean spot3Fresh;
+    private double spot3Hue = Double.NaN;
+    private double spot3Saturation = Double.NaN;
+    /**
+     * What spot 3 makes of the piece under it, judged as the entrance's reject would ({@link NectarReject#judge}, at
+     * spot 3's own presence level, no faint sightings). <b>Log only</b> (mentor, 1 Dec 2026): nothing acts on it until
+     * a bench with red and blue NECTAR at spot 3 shows it separates them.
+     */
+    private NectarReject.Sighting spot3Sighting = NectarReject.Sighting.NOTHING;
     /** The lane beam ({@code BeamBreakSubsystem.lane()}); null while none is fitted, and full is the colour sensor's alone. */
     private BeamBreak laneBeam;
     private final NectarReject reject = new NectarReject();
@@ -347,17 +430,44 @@ public class ColorSensorSubsystem implements Subsystem {
         this.prefeed = prefeed;
         this.feeder = feeder;
         sensor = hardwareMap.get(NormalizedColorSensor.class, DeviceNames.COLOR_SENSOR);
+        if (spot3Full) {
+            spot3Sensor = hardwareMap.tryGet(NormalizedColorSensor.class, DeviceNames.LANE_COLOR_SENSOR);
+            if (spot3Sensor == null) {
+                throw new IllegalStateException("ColorSensorSubsystem.spot3Full is on, but the active configuration has"
+                        + " no colour sensor \"" + DeviceNames.LANE_COLOR_SENSOR + "\". Add <RevColorSensorV3 name=\""
+                        + DeviceNames.LANE_COLOR_SENSOR + "\" port=\"3\" bus=\"3\" /> to the robot's XML (full TeamCode"
+                        + " install, Activate), or turn the switch off in RobotDifferences.");
+            }
+        } else {
+            spot3Sensor = null;
+        }
+        busSpeed = fastI2c ? fastBus(sensor) + (spot3Sensor != null ? ", spot 3 " + fastBus(spot3Sensor) : "") : null;
+    }
+
+    /** What {@link #fastI2c} did at construction, for {@link #health()}; null with it off. */
+    private final String busSpeed;
+
+    /** Sets a colour sensor's bus to 400 kHz and says what happened ({@link I2cBusSpeed#fast}). */
+    static String fastBus(Object sensor) {
+        return I2cBusSpeed.fast(sensor);
     }
 
     /** One read, so {@link #health()} can say what the sensor answered. Not in the loop. */
     @Override
     public void initialize() {
         read(System.nanoTime());
+        readSpot3();
         lastUpdateNs = lastReadNs;
         watching = false;
         atInit = allZero()
                 ? "reads all zero: unplugged, or not on the bus robot_<name>.xml gives it"
                 : String.format(Locale.US, "answering: %s, gain %.1f", summary(), sensor.getGain());
+        if (spot3Sensor != null) {
+            atInit += spot3AllZero()
+                    ? "; spot 3 (calls full) reads all zero: unplugged, or not on its bus"
+                    : String.format(Locale.US, "; spot 3 (calls full) answering, brightness %.3f", spot3Alpha);
+        }
+        if (busSpeed != null) atInit += "; " + busSpeed;
     }
 
     @Override
@@ -377,6 +487,18 @@ public class ColorSensorSubsystem implements Subsystem {
         fresh = readDue(everRead, (now - lastReadNs) / 1_000_000L, canMove, watching,
                 readEveryMs, readIdleEveryMs);
         watching = canMove;
+        // One I2C read a loop (1 Dec 2026: two in one loop slowed 19429's loop from 20 to 31 ms and the
+        // drive felt laggy): spot 3 reads the loop after the entrance, and the entrance waits a loop if
+        // both fall due together.
+        spot3Fresh = false;
+        if (spot3Due) {
+            readSpot3();
+            spot3Fresh = true;
+            spot3Due = false;
+            fresh = false;
+        } else if (fresh && spot3Sensor != null) {
+            spot3Due = true;
+        }
         if (fresh) {
             read(now);
             plausible = NectarReject.plausible(red, green, blue, alpha, maxPlausibleChannel);
@@ -421,6 +543,22 @@ public class ColorSensorSubsystem implements Subsystem {
             laneFull.step(now / 1_000_000L, alpha, intake.requested() == IntakeSubsystem.State.IN,
                     presentAbove, leaveBelow, (laneBeam == null ? fullHoldS : fullHoldWithBeamS) * 1000.0);
         }
+        if (spot3Sensor != null) {
+            if (ejecting) spot3LaneFull.clear();
+            // Read the loop after the entrance sensor, at its rate: a piece that can move under one can under the other.
+            if (spot3Fresh) {
+                spot3Sighting = spot3Plausible
+                        ? NectarReject.judge(spot3Hue, spot3Saturation, spot3Alpha, alliance, rejectAllNectar || !keepOwnNectar,
+                                spot3PresentAbove, Double.NaN, Double.NaN, rejectDoubtDeg, pollenHueMin, pollenHueMax,
+                                redNectarHueMin, redNectarHueMax, blueNectarHueMin, blueNectarHueMax)
+                        : NectarReject.Sighting.NOTHING;
+            }
+            if (spot3Fresh && spot3Plausible) {
+                spot3LaneFull.step(now / 1_000_000L, spot3Alpha, intake.requested() == IntakeSubsystem.State.IN,
+                        spot3PresentAbove, spot3LeaveBelow, spot3FullHoldS * 1000.0);
+            }
+        }
+        fullHeld = holdFull(fullHeld, sensorsFull(), fullHoldsUntilFeed, ejecting || feeding.getAsBoolean());
     }
 
     /**
@@ -430,12 +568,73 @@ public class ColorSensorSubsystem implements Subsystem {
      * {@code IntakeFull} all read this.
      */
     public boolean full() {
-        return fullWithBeam(laneFull.full(), laneBeam, laneBeamHoldS);
+        return fullWithBeam(colourFull(), laneBeam, laneBeamHoldS);
     }
 
-    /** The colour sensor's own full, whatever the lane beam says: for the match log, to compare the two. */
+    /**
+     * The colour sensors' own full, whatever the lane beam says: spot 3's with {@link #spot3Full} on (or the
+     * entrance's too, with {@link #spot3OrEntranceFull}), else the entrance's. For the match log, to compare with
+     * the beam.
+     */
     public boolean colourFull() {
+        return sensorsFull() || fullHeld;
+    }
+
+    /** The sensors' full now, without {@link #fullHoldsUntilFeed}'s hold. */
+    private boolean sensorsFull() {
+        if (spot3Sensor == null) return laneFull.full();
+        return spot3LaneFull.full() || (spot3OrEntranceFull && laneFull.full());
+    }
+
+    /**
+     * {@link #fullHoldsUntilFeed}'s hold, one step: held from the first full until a feed or an eject.
+     *
+     * @param held        held as of the last step
+     * @param sensorsFull the sensors call full now
+     * @param on          the switch
+     * @param released    the feed gate is open, or an eject runs, this step
+     */
+    static boolean holdFull(boolean held, boolean sensorsFull, boolean on, boolean released) {
+        if (!on || released) return false;
+        return held || sensorsFull;
+    }
+
+    /** What opens the feed gate, which ends a held full ({@link #fullHoldsUntilFeed}). {@code Robot} wires it once. */
+    public void releaseFullWhile(BooleanSupplier feeding) {
+        this.feeding = feeding;
+    }
+
+    /** The entrance sensor's full, whichever sensor calls it: for the log and the bench, to compare with spot 3's. */
+    public boolean entranceFull() {
         return laneFull.full();
+    }
+
+    /** Whether the spot-3 sensor calls full ({@link #spot3Full}, and the sensor found at construction). */
+    public boolean usesSpot3() {
+        return spot3Sensor != null;
+    }
+
+    /** Spot 3's full detector, or null while it is off ({@link #spot3Full}). */
+    public LaneFull spot3LaneFull() {
+        return spot3Sensor == null ? null : spot3LaneFull;
+    }
+
+    /** Spot 3's latest brightness (its clear channel); NaN while it is off. */
+    public double spot3Alpha() {
+        return spot3Sensor == null ? Double.NaN : spot3Alpha;
+    }
+
+    /** Spot 3's latest reading, red, green, blue: for the match log. */
+    public float spot3Red() {
+        return spot3Red;
+    }
+
+    public float spot3Green() {
+        return spot3Green;
+    }
+
+    public float spot3Blue() {
+        return spot3Blue;
     }
 
     /**
@@ -603,6 +802,43 @@ public class ColorSensorSubsystem implements Subsystem {
         everRead = true;
     }
 
+    private void readSpot3() {
+        if (spot3Sensor == null) return;
+        NormalizedRGBA s = spot3Sensor.getNormalizedColors();
+        spot3Red = s.red;
+        spot3Green = s.green;
+        spot3Blue = s.blue;
+        spot3Alpha = s.alpha;
+        spot3Hue = hueDegrees(spot3Red, spot3Green, spot3Blue);
+        spot3Saturation = saturation(spot3Red, spot3Green, spot3Blue);
+        spot3Plausible = NectarReject.plausible(spot3Red, spot3Green, spot3Blue, spot3Alpha, maxPlausibleChannel);
+    }
+
+    /** Spot 3's latest hue, degrees (NaN with no colour), and saturation: for the match log. */
+    public double spot3HueDegrees() {
+        return spot3Hue;
+    }
+
+    public double spot3Saturation() {
+        return spot3Saturation;
+    }
+
+    /** What spot 3 makes of its piece ({@link #spot3Sighting}): log only, nothing acts on it. */
+    public NectarReject.Sighting spot3Sighting() {
+        return spot3Sighting;
+    }
+
+    /** The colour spot 3's latest reading classifies as ({@link LaneTracker#classify}), for the match log. */
+    public LaneTracker.Piece spot3Piece() {
+        return LaneTracker.classify(spot3Hue, pollenHueMin, pollenHueMax, redNectarHueMin, redNectarHueMax,
+                blueNectarHueMin, blueNectarHueMax);
+    }
+
+    /** Whether the latest {@link #update()} read the spot-3 sensor; the log writes only fresh readings. */
+    public boolean spot3Fresh() {
+        return spot3Fresh;
+    }
+
     @Override
     public void stop() {
     }
@@ -676,9 +912,18 @@ public class ColorSensorSubsystem implements Subsystem {
     public void describe(Display display) {
         display.status("Color sensor", allZero() ? Display.Level.WARN : Display.Level.OK,
                 allZero() ? "reads all zero: unplugged?" : summary());
+        if (spot3Sensor != null) {
+            display.status("Spot 3 sensor", spot3AllZero() ? Display.Level.WARN : Display.Level.OK, spot3AllZero()
+                    ? "reads all zero: unplugged?"
+                    : String.format(Locale.US, "calls full · brightness %.3f · %s · entrance alone would say %s",
+                    spot3Alpha, spot3LaneFull.full() ? "FULL" : spot3LaneFull.present()
+                            ? String.format(Locale.US, "piece held %.0f ms", spot3LaneFull.heldWhileIntakingMs()) : "nothing",
+                    laneFull.full() ? "FULL" : "not full"));
+        }
         display.status("Lane", Display.Level.OK,
-                (full() ? (laneBeam == null ? "FULL (a piece held under the sensor)" : "FULL (sensor and lane beam)")
-                        : laneFull.full() ? "room: a piece held at the entrance, lane beam clear"
+                (full() ? (spot3Sensor != null ? "FULL (the spot-3 sensor)"
+                        : laneBeam == null ? "FULL (a piece held under the sensor)" : "FULL (sensor and lane beam)")
+                        : colourFull() ? "room: a piece held at the entrance, lane beam clear"
                         : laneFull.present() ? String.format(Locale.US, "piece under the sensor, %.0f ms",
                                 laneFull.heldWhileIntakingMs())
                         : "room")
@@ -708,7 +953,11 @@ public class ColorSensorSubsystem implements Subsystem {
      * lane is never full, so an Auto's INIT warns ({@code InitWarnings}).
      */
     public boolean silent() {
-        return allZero();
+        return allZero() || (spot3Sensor != null && spot3AllZero());
+    }
+
+    private boolean spot3AllZero() {
+        return spot3Red == 0f && spot3Green == 0f && spot3Blue == 0f && spot3Alpha == 0f;
     }
 
     private boolean allZero() {

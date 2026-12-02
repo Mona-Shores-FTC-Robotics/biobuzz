@@ -60,13 +60,21 @@
                  on (DeviceNames.TURRET_ENCODER_DRIVE_HOST). Not backLeft's
                  socket beside port 3: 20245's read 0 at Belding and Fruitport. -->
 
-            <!-- Odometry: goBILDA Pinpoint on I2C bus 1. -->
+            <!-- Odometry: goBILDA Pinpoint on I2C bus 1. On the Expansion Hub's bus 3 for a
+                 night (2 Dec 2026) its reads took twice as long, so it is back here. -->
             <goBILDAPinpoint name="pinpoint" port="1" bus="1" />
 
             <!-- Transfer colour sensor: a REV Color Sensor V3 on I2C bus 2
                  (bus 0 is the hub's own IMU, 1 the Pinpoint). Data only for now
                  (ColorSensorSubsystem). Added 2 Nov 2026. -->
             <RevColorSensorV3 name="colorSensor" port="2" bus="2" />
+
+            <!-- Second colour sensor, a REV Color Sensor V3 at spot 3 of 4 (the one
+                 above is at spot 4, the entrance), on I2C bus 3: two V3s share an
+                 address, so each has its own bus. It calls the lane full with
+                 ColorSensorSubsystem.spot3Full on, 19429's RobotDifferences line
+                 (mentor, 1 Dec 2026). -->
+            <RevColorSensorV3 name="laneColorSensor" port="3" bus="3" />
 
             <!-- Intake star wheels: two continuous-rotation servos since
                  13 Nov 2026, the RIGHT star wheel on servo port 4 and the LEFT
@@ -82,12 +90,8 @@
                  31 Oct 2026: not yet confirmed with the build team. Rewire to
                  match this file or edit this file to match the robot. -->
 
-            <!-- FLOWER stick roller: a continuous-rotation servo on the end
-                 of the new FLOWER stick (17 Nov 2026), on servo port 0, where
-                 the stick's pivot servo was. The code spins it while the
-                 stick is down. 19429 only so far. The pivot moved to the
-                 Expansion Hub's servo port 5 (below). -->
-            <ContinuousRotationServo name="flowerRoller" port="0" />
+            <!-- Servo port 0: free. The FLOWER stick's roller was here until the passive
+                 stick replaced it (1 Dec 2026). -->
 
             <!-- The indicator lights: goBILDA RGB Indicator Lights, more than
                  one, Y-cabled to this one servo port 1, so software sees one
@@ -116,14 +120,16 @@
                  TurretSubsystem.homeSwitch on, 19429's RobotDifferences line. -->
             <DigitalDevice name="turretHome" port="1" />
 
-            <!-- Beam breaks (BeamBreakSubsystem): bought, not fitted yet (22 Nov 2026).
-                 When one is wired to a digital channel (0-7), uncomment its line with
-                 that channel, and add its RobotDifferences line
-                 (BeamBreakSubsystem.throatFitted or laneFitted = true). Full TeamCode
-                 install, then Activate. doc/robot-todo.md has the bench checks.
-            <DigitalDevice name="throatBeam" port="N" />
-            <DigitalDevice name="laneBeam" port="N" />
-            -->
+            <!-- The intake's back beam (mentor, 1 Dec 2026), behind the go-rail channel:
+                 the receiver in digital connector 4-5, read on its second channel, 5, as
+                 the turret home switch's is on 1; its emitter powered from connector 2-3
+                 (power only, no channel read). Optional (DeviceNames.BEAM_BREAKS), read
+                 with BeamBreakSubsystem.intakeBackFitted on, 19429's RobotDifferences
+                 line; logged only. If it never changes, try port="4". -->
+            <DigitalDevice name="intakeBackBeam" port="5" />
+            <!-- The same socket's other signal pin, read only by Bench: Beams in case the
+                 receiver's signal is wired there (mentor, 2 Dec 2026). -->
+            <DigitalDevice name="intakeBackBeamOtherPin" port="4" />
 
         </LynxModule>
 
@@ -149,6 +155,24 @@
                  and EXTENDED are not yet measured on it (doc/robot-todo.md). -->
             <Servo name="flowerStick" port="5" />
 
+            <!-- The intake's front beam (mentor, 1 Dec 2026), in front of the go-rail
+                 channel: the receiver in this hub's digital connector 0-1, read on its
+                 second channel, 1; its emitter powered from connector 2-3 (power only).
+                 Optional, read with BeamBreakSubsystem.intakeFrontFitted on, 19429's
+                 RobotDifferences line; logged only. If it never changes, try port="0". -->
+            <DigitalDevice name="intakeFrontBeam" port="1" />
+            <!-- The same socket's other signal pin, for Bench: Beams only (as intakeBackBeamOtherPin). -->
+            <DigitalDevice name="intakeFrontBeamOtherPin" port="0" />
+
+            <!-- The gate beam (mentor, 1 Dec 2026), at the feed gate: the receiver in this
+                 hub's digital connector 4-5, read on its second channel, 5; its emitter
+                 powered from connector 6-7 (power only). Optional: Bench: Beams shows it;
+                 the robot uses it with BeamBreakSubsystem.throatFitted and throatBehindGate
+                 on (19429's RobotDifferences, 2 Dec 2026). If it never changes, try port="4". -->
+            <DigitalDevice name="gateBeam" port="5" />
+            <!-- The same socket's other signal pin, for Bench: Beams only (as intakeBackBeamOtherPin). -->
+            <DigitalDevice name="gateBeamOtherPin" port="4" />
+
             <!-- Corner wheels (CornerWheelSubsystem, doc/corner-wheels.md): two continuous
                  servos on this hub's servo ports 1 (left, seen from behind the robot) and 2
                  (right), the same as 20245 (mentor, 26 Nov 2026: both robots have them;
@@ -156,6 +180,11 @@
                  allows 8, and 19429 has 9 with these: an open item in doc/robot-todo.md. -->
             <ContinuousRotationServo name="cornerWheelLeft"  port="1" />
             <ContinuousRotationServo name="cornerWheelRight" port="2" />
+
+            <!-- The second indicator lights (mentor, 1 Dec 2026): the Y-cable from the Control Hub's
+                 servo port 1 did not light them all, so these are on a port of their own and shown
+                 the same colour (IndicatorSubsystem.secondLight, RobotDifferences). -->
+            <Servo name="indicator2" port="3" />
 
             <!-- Intake roller: one goBILDA 5203 motor (#160, #181), on motor
                  port 0, where the build team plugged it in (23 Oct 2026). -->

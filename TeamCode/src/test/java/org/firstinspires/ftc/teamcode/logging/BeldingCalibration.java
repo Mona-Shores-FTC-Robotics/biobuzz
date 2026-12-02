@@ -209,9 +209,10 @@ final class BeldingCalibration {
     }
 
     /**
-     * Whether {@code robot} ("19429", "20245", ...) has the roller FLOWER stick: 19429 since 17 Nov 2026
-     * ({@code RobotDifferences}: {@code FlowerStickSubsystem.roller = true}; 20245 keeps the passive stick).
-     * {@code BeldingCalibrationTest} fails if master's table stops saying so.
+     * Whether {@code robot} ("19429", "20245", ...) has the roller FLOWER stick: no robot since 1 Dec 2026, when
+     * 19429 went back to a passive stick as 20245's (it had the roller from 17 Nov; {@code RobotDifferences}:
+     * {@code FlowerStickSubsystem.roller = true}). {@code BeldingCalibrationTest} fails if master's table and this
+     * disagree.
      *
      * <p>With it, the robot fills its lane, four or what it has room for, on every FLOWER pick and GARDEN gather that
      * reaches the pieces (the pick or the gather ran to its end, the stick down): the mentor's observation on
@@ -221,7 +222,7 @@ final class BeldingCalibration {
      * which predates the roller) and the gather's touch model for that robot.
      */
     static boolean rollerStick(String robot) {
-        return "19429".equals(robot);
+        return false;
     }
 
     /**

@@ -31,7 +31,7 @@ import java.util.Map;
  * command three, so the times are not the field's; the human player's NECTAR never comes here.
  */
 public class LNoCrossAutoTest {
-    private static final String CROSSING = "path under the HIVE to RIGHT_AUTO_FIX_TIP";
+    private static final String CROSSING = "path No TIP 1: from L_NOCROSS_OBSERVE under the HIVE to RIGHT_AUTO_FIX_TIP";
 
     private double now;
     /** When the RIGHT CELL tips and the LEFT comes up (TIP 1). */
@@ -74,6 +74,8 @@ public class LNoCrossAutoTest {
                 .command("PickFlower", 3, () -> lasting("PickFlower", 3))
                 // The CELL at the robot's end of the field (red: LEFT at the scoring end).
                 .trigger("CellUp", () -> drive.pose.y() >= FieldFrame.FIELD_CENTRE_INCHES ? leftUp() : !leftUp())
+                // Last seen up: this fake camera always sees, so it reads as CellUp.
+                .trigger("CellLastSeenUp", () -> drive.pose.y() >= FieldFrame.FIELD_CENTRE_INCHES ? leftUp() : !leftUp())
                 .trigger("RightCellUp", () -> !leftUp());
         return new AutoKit(drive, registry, () -> now).trace(trace::add).picks(new AutoKit.Picks() {
             @Override public int choice(String option) { return choices.getOrDefault(option, -1); }

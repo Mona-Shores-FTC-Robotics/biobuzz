@@ -185,18 +185,76 @@ line; the `RobotDifferences` lines come with the switch item further down this g
       last piece settles (`ColorSensorSubsystem.fullHoldWithBeamS`, `laneBeamHoldS`), against 1.0 s
       today. **Stop:** a full load not FULL → the beam is too far back; a not-full load FULL → too far
       forward. Move the beam, not the numbers.
-- [ ] **Gate beam (the new transfer: the throat beam behind the gate, [PR #729]), its switch:**
-      once the gate beam's fitting checks pass, two `RobotDifferences` lines with the date,
-      `BeamBreakSubsystem.throatFitted = true` and `BeamBreakSubsystem.throatBehindGate = true`. Never the
-      first without the second on that robot: a beam behind the gate read as one past it calls every
-      waiting ball a jam. Robot page: "Gate beam: a ball at the gate" with a ball waiting.
+- [ ] **19429's gate beam is on (2 Dec 2026, both `RobotDifferences` lines): before the next Auto, Sloth Load,
+      INIT Basic Drive, Robot page.** **Good:** "Gate beam: a ball at the gate" with a ball waiting there,
+      "nothing at the gate" with none, and the light white only with the lane empty after PLAY. **Stop:** it
+      never changes or reads a ball with none → turn both lines off in Panels for the session (a dead beam reads
+      clear and is ignored until it first sees a ball, so a volley then keeps its timer; one stuck broken also
+      just keeps the timer) and bring the log.
 - [ ] **Gate beam ends a volley (R-Solo, 3 runs, phone slow-motion side-on at the transfer):** **Good:**
       each `LaunchAll fed` line says `ended: nothing at the gate 0.50 s` or `ended at the last counted
       shot`, every volley's last ball reaches the wheels on the video, and no `reverse`. Note on the
       video, for 3 volleys, the last ball's time from leaving the gate spot to leaving the wheels.
-      **Stop:** a last ball left on the ramp when the feed ended → raise `BeamBreakSubsystem.gateClearEmptyS`
+      Also, from the log: no launcher dip after a feed that "ended at the last counted shot" (a dip then
+      means the last ball reached the wheels after the feed stopped → raise
+      `BeamBreakSubsystem.gateClearEmptyS`, 0.6; the last ball's trip from the beam to the wheels was 0.38 to 0.41 s
+      on 1 Dec). **Stop:** a last ball left on the ramp when the feed ended → raise `BeamBreakSubsystem.gateClearEmptyS`
       (0.5) above that time; a volley ended with balls still waiting in the lane (a gap between two) →
       note the gap's ms from the video.
+
+**The rail clips (`cad/rail-beam-clip/`, a sensor at the end of each goRAIL either side of the lane, the beam across the lane just under them, mentor 1 Dec 2026).**
+Which switch it gets (`laneFitted` for FULL, or another) depends on where along the lane it crosses: decide that
+with a session once it reads clean.
+
+- [ ] **19429's intake beams, after the PR that adds them (1 Dec 2026): full TeamCode install, Activate
+      `robot_19429`, Check: Hardware.** **Good:** both `intakeFrontBeam` (Expansion Hub digital 1) and `intakeBackBeam`
+      (Control Hub digital 5) found, both switches on. Then **Bench: Beams** in INIT: a hand through each beam turns
+      its line BROKEN, and back to clear. PLAY, intake on empty, then balls one at a time, D-pad up as each comes to
+      rest, up to 4, Triangle, five times. **Good:** "0 with lane empty", no flickers, every ball breaks each beam.
+      **Stop:** a beam that never changes → its XML port to the connector's other channel (`port="4"` / `"0"`); a
+      beam that reads broken with nothing in it → `brokenReadsLow` is wrong for it; either way pull the log
+      (`beam` events) and bring it to a session. The gate beam (`gateBeam`, Expansion Hub digital 5, emitter on 6-7)
+      is in the same screen.
+- [ ] **19429's new Pinpoint (1 Dec 2026): Check: Hardware's Pinpoint line healthy, then push the robot 24 in
+      forward and 24 in left by hand: the pose's x and y each grow by about 24, the right way.** **Stop:** a sign
+      the wrong way → that pod's direction in `pedro/robots/Robot19429.java`; bring the numbers to a session.
+- [ ] **Before printing:** the two goRAILs are fixed (they do not turn), the faces the clips go on look straight at
+      each other, and the clip (14.3 mm off the face, down to 14 mm below the rail's bottom face, flush with the
+      rail's end) catches no ball. **Stop:** any of these fails → a photo side-on with a ruler back to a session.
+- [ ] **Fit the two clips, a `right` and a `left`** (`cad/rail-beam-clip/README.md`), M3 x 6 into slide-in M3 T-nuts. **Good:**
+      Check: Hardware reads clear with the lane empty and broken with a ball in the beam, in 10 tries with the ball
+      turned each time. **Stop:** clear with a ball there → the beam lines up with the ball's holes or misses its
+      middle; note which and by how many mm (`DROP` moves the beam).
+
+## Spot-3 colour sensor calls full (19429, from 1 Dec 2026; PR: spot-3 colour sensor)
+
+A second REV Color Sensor V3 at spot 3 of 4, `laneColorSensor` on the Control Hub's I2C bus 3, calls the lane full
+(`ColorSensorSubsystem.spot3Full`, 19429's `RobotDifferences` line); the entrance sensor keeps colours, count and
+reject. Full TeamCode install (an XML changed), Activate.
+
+- [ ] **Check: Hardware** lists `laneColorSensor` answering; INIT's Robot page shows "Spot 3 sensor" with a
+      brightness that rises with a ball held under it. **Stop:** all zero → the wrong bus or unplugged.
+- [ ] **Loop time:** `LoopTimeBaseline` before and after (a second I2C read when the sensors read). **Good:** within
+      3 ms.
+- [ ] **Bench: Lane Full, 6 loads, POLLEN and NECTAR:** each count's line reads `FULL n of n` at 4 and `0 of n` at
+      1 to 3, beside the entrance's own tally. **Stop:** FULL at 3 (a third piece resting at spot 3, the layering) →
+      note how often, and the spot-3 empty and parked brightness from the log (`/ColorSensor3/Alpha`), to set
+      `spot3FullHoldS` or `spot3PresentAbove`.
+- [ ] **Either sensor calls full (`spot3OrEntranceFull`, 19429's line, 2 Dec 2026): R-Solo ×3 and a TeleOp intake
+      practice, watching the light.** **Good:** green before every volley of 4 after a FLOWER pick, never green with
+      fewer (the drivers say so, or `read_logs.py fullcheck` on the logs). **Stop:** green with 3 in → note which
+      volley; the log says which sensor called it (`/Lane/EntranceFull`, `/Lane/Spot3Full`).
+- [ ] **A late ball gets out (`BeamBreakSubsystem.lateBallGraceS`, 2 Dec 2026):** when a volley's log has "a ball
+      reached the gate late", the next dip comes before the feed ends and the robot parks empty (the light white).
+      **Stop:** a ball still in after "(+0.6 s for a late ball)" → raise `lateBallGraceS`.
+- [ ] **Full holds until a feed (`fullHoldsUntilFeed`, 19429's line, 2 Dec 2026):** in the same runs, the light
+      stays green from the first green to the volley, never dropping out on the drive back from a FLOWER. **Stop:**
+      green that never clears after a volley or an eject → bring the log.
+- [ ] **Feed gate at 0.75** (19429's line, mentor 1 Dec): Launch Test, gate shut holds a ball, opens cleanly.
+- [ ] **Spot 3's colour, NECTAR (log only so far):** Bench: Lane Full, a few red and a few blue NECTARs each parked at
+      spot 3 (the last ball of a load), POLLEN between; pull the log. **Good:** `/Lane/Spot3WouldReject` is 1 under
+      every wrong NECTAR and never under a POLLEN or our own NECTAR (`/ColorSensor3/HueDeg`: POLLEN read 84° to 90°
+      there on 1 Dec). Then a session lets spot 3 hold the feed gate shut on a wrong NECTAR.
 
 ## Turret encoder to a drive socket (both robots, before the State Championship from 10 Dec)
 
@@ -322,6 +380,17 @@ hold dragged the robot 2 in after it, and the first ball left while it moved.
       pieces and dwells as before. **Stop:** a loaded FLOWER's pick ends at 1.3 s with pieces left in it →
       `FlowerPicker.dwell.dwellEmptyMs` 0 (off, as before) and bring the logs. [PR #724]
 
+## 19429's FLOWER pick: two pushes, the stick down longer in an Auto (30 Nov 2026, 19429)
+
+- [ ] **R-Solo on 19429, at least 5 runs (10 picks, both FLOWERs), filmed from the side through the back-out
+      and the volley after.** Panels should read `FlowerPicker.routine` MULTI_PUSH and
+      `stick.autoRetractAfterBackIn` 12 with nothing typed (19429's `RobotDifferences` line). **Good:** 4 in at
+      least 8 of 10, the stick clear of the HIVE frame and the wall on the drive away. **Stop:** the stick
+      catches anything on the drive away → `autoRetractAfterBackIn` 6 in Panels; picks no better than the
+      3s before → `routine` MASTER; either way push the logs. [branch `claude/flower-auto-stick-down`]
+- [ ] **The Cross button on 19429 still lifts the stick at 6 in** (`retractAfterBackIn`): hold Cross at the WALL
+      FLOWER, the stick comes up early in the back-out as before, with two pushes now.
+
 ## Corner wheels and the stick-up GARDEN gather (Saturday 28 Nov 2026, both robots)
 
 Both robots have the corner wheels on Expansion Hub servo ports 1 (left) and 2 (right), and
@@ -358,6 +427,27 @@ tripod over the GARDEN corner, filming from above. `doc/corner-wheels.md` has th
       PR; `RobotDesign.cornerWheelRakeInPerS` and the model's "never lost" get set from them.
 - [ ] **LoopTimeBaseline** on each robot, against the last number before the wheels, both in the PR (CLAUDE.md,
       Loop time).
+- [ ] **19429, 1 Dec 2026: passive FLOWER stick, second lights** [branch `claude/confident-gates-m1w6us`]. A **full
+      TeamCode install** (the XML changed), then restart the app. **Bench: FLOWER Stick:** the stick goes in at 0.37 and
+      out at 0.915, nothing spins on the Control Hub's servo port 0 (the roller is off). **The lights:** any TeleOp's
+      INIT shows the alliance colour on both sets, the one on the Expansion Hub's servo port 3 too. With the roller
+      servo gone, `flowerRoller` can leave the XML and 19429's device list, which also brings the servo count down
+      by one.
+- [ ] **New defaults, 1 Dec 2026, both robots** (a Sloth Load and an app restart): FLOWER pick `routine` FAST, the
+      stick lifting at 10 in (`retractAfterBackIn` and `autoRetractAfterBackIn`, button and Auto) with FAST's hand-over
+      at 10 in, and `DriveSubsystem.drivePriorityOnPaths` on. **Watch:** R-Solo × 3 per robot, the picks' pieces
+      (`read_logs.py picks`) and the turning hops' times (`steps`); the stick clear of the HIVE frame and the wall
+      on the drive away. **Stop:** any of the three back in Panels (MASTER / 6 / off) and push the logs.
+- [ ] **Colour sensors at 400 kHz (`ColorSensorSubsystem.fastI2c`, off), 19429.** Run R-Solo or 2 min of Basic Drive
+      with it off, then turn it on in Panels, INIT again (it is set at construction) and run the same. The match log's
+      health line says "I2C 400 kHz". **Good:** `read_logs.py loopcost` shows a read well under the 6.6 ms median it costs
+      now, and the Robot page's colours look the same. **Stop:** the health line says "unchanged" (the SDK would not set
+      it) or the sensor reads all zero at 400 kHz: leave it off. Then a `RobotDifferences` line, or the shared value.
+- [ ] **Pinpoint at 400 kHz (`DriveSubsystem.pinpointFastI2c`, off), 19429, only after the colour sensors' 400 kHz
+      passes.** Basic Drive 2 min and one R-Solo with it off, then on (Panels, INIT again). The match log's health line
+      says "Pinpoint present (…, I2C 400 kHz)". **Good:** `loopcost`'s loop median drops, the drive subsystem's ms
+      (`/Loop/Subsystem/DriveSubsystemMs`) drops, the robot drives and holds paths as before, and no Pinpoint fault.
+      **Stop:** any Pinpoint fault, a jumpy pose or a path that wanders: off, and push the logs.
 - [ ] **Open: R503's servo count on 19429.** With both corner wheels it has 9 servos (the indicator light not
       counted), one over R503's 8. The mentor has set it aside for now (26 Nov 2026); the options are in
       `doc/corner-wheels.md` §4. Settle it before inspection at the next event.
@@ -484,7 +574,7 @@ has run on a robot. Simulated at Fruitport rates with FLOWER picks 4 of 4 and no
 every one parked, one contact; the failures are NECTARs not caught (NECTAR 1 82 of 120, NECTAR 2 71 of 108) with a
 missed shot, so the checks below in this order decide it.
 **Clockwise takes NECTAR too** (draft #797, promoted 28 Nov 2026): R-Clockwise at `NECTAR_LEFT_CATCH` (receive until 16.2 s), L-Clockwise at `NECTAR_RIGHT_CATCH` (until 24 s); the checks below cover both, and the pair's first run together waits on them.
-**L-NoCross takes NECTAR 1 too** (drafts #800 and #805, promoted 28 Nov 2026): after TIP 1 it turns from `L_NOCROSS_OBSERVE` onto `NECTAR_LEFT_CATCH`, fires its preloads there turret-aimed, holds until 12 s and fires the NECTAR at LEFT, then picks the SCORING FLOWER and fires it turret-aimed from `L_NOCROSS_OBSERVE` (290°); the checks below cover it, and its first run beside R-NoCross waits on them. (The 342° turret swing the simulator logged before that last volley was the simulator's own turret model, fixed in #812; the robot's turret holds its arc's edge.)
+**L-NoCross takes NECTAR 1 too** (drafts #800 and #805, promoted 28 Nov 2026): after TIP 1 it turns from `L_NOCROSS_OBSERVE` onto `NECTAR_LEFT_CATCH`, fires its preloads there turret-aimed, holds until 12 s and fires the NECTAR at LEFT, then picks the SCORING FLOWER and fires it turret-aimed from `L_NOCROSS_OBSERVE` (290°), or, when no NECTAR came by 12 s or the NECTAR row is OFF, locked from `LEFT_AUTO_HIVE` (30 Nov 2026); the checks below cover it, and its first run beside R-NoCross waits on them. (The 342° turret swing the simulator logged before that last volley was the simulator's own turret model, fixed in #812; the robot's turret holds its arc's edge.)
 
 - [ ] **The LEFT offset volley against `LEFT_AUTO_HIVE`** (decides the shared LEFT NECTAR spot). HIVE
       upright with the LEFT CELL set up, 4 POLLEN a volley, phone filming the CELL. **A:** 5 volleys from
@@ -894,6 +984,9 @@ reference. Keep both turrets locked; do not spend this session tuning benched Au
    **Partner wait:** drawn to give up at 9 s (was 8.5), and the INIT line reads "waiting for
    TIP 1 until 9 s"; D-pad left and right move that second. In the run with a partner that
    never makes TIP 1, check the no-TIP route still parks in time, starting half a second later.
+   **CROSS AND FIX IT crosses straight from `L_NOCROSS_OBSERVE`** (no stop at `LEFT_AUTO_HIVE` first, 30 Nov 2026):
+   in the no-TIP run, film the crossing and check it clears the Red HIVE's end and feet (the drawn path passes the
+   HIVE's end about 0.7 in nearer than before, at x 58.4) and reaches `RIGHT_AUTO_FIX_TIP` about 1 s sooner.
 2. **R-NoCross** (formerly R-Partner-Tip). Qualify the right-side actions, then run it
    together with L-NoCross as the coordinated two-TIP baseline. Its CELL-up wait runs
    until 20 s on the match clock ("waiting for TIP 2 until 20 s" in INIT); then its
@@ -2517,6 +2610,11 @@ Small checks the PRs asked for. Several likely ran at the 31 Oct–2 Nov session
       Sensor at slot 4: confirm `presentAbove`/`leaveBelow`/`fullHoldS` there, and that no piece
       merely pausing leaves it stuck "full" (if one does, `PrefeedSubsystem.stopWhenFull` off).
       (intake toggle + prefeed stop)
+- [ ] **Bench: Lane Full, 19429, five loads of 4** (30 Nov 2026: in the 29 Nov Autos the full rule called
+      loads of 1–3 FULL and missed loads of 4, the sensor itself clean, empty 0.045, a ball 0.95+). Cross starts
+      the intake; D-pad up as each ball comes to rest; Triangle once emptied. **Good:** the Results read FULL 5 of
+      5 at 4 and 0 of 5 at 1–3. Then, with 4 in, drive and stop hard with the sticks: does it stay FULL? Push the
+      logs ("lane bench" events). [branch `claude/confident-gates-m1w6us`]
 - [ ] **Spit out the other alliance's NECTAR** (`NectarReject`; Panels `ColorSensorSubsystem`:
       `rejectEnemyNectar`, `rejectBurstS` 0.5 and `rejectHoldOffS` 0.3, both guesses, the roller at
       `rejectRollerPower` 1.0 during a burst (0.6 left one at the mouth, 5 Nov),

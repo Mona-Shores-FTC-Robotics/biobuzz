@@ -168,7 +168,9 @@ From the 2026-27 BIOBUZZ Competition Manual, TU10 (current), page numbers from i
 ### Other rules
 
 - **G418 (p.111):** POLLEN comes out of a FLOWER only from its bottom; "attempts to pull POLLEN through the side of
-  the FLOWER" are likely STRATEGIC. **So the wheels stay off during FLOWER picks.**
+  the FLOWER" are likely STRATEGIC. The wheels first stayed off during FLOWER picks for this; since 1 Dec 2026 they
+  keep raking with the stick down (`CornerWheelSubsystem.spinWithStickDown`, the mentor's call: on the robot they do
+  not pull POLLEN through a FLOWER's side).
 - **G406 (p.106) and R201.C (p.124):** no gouging or tearing game pieces, and no "abrasive surfaces that scratch
   objects that rub across them". TPU flaps with rounded tips are fine; a hard plastic star with sharp points is not.
 - **G417 (p.110):** the HIVE moves only by launching. Its examples list "A ROBOT accidentally bumping into a HIVE
@@ -272,7 +274,7 @@ configurations." Its note adds that servos fitted for different events' configur
 - the lane doesn't read full and the lane tracker counts fewer than 4 (G407; the driver's R2 past a full lane
   never runs them);
 - no wrong NECTAR may be in and none is being spat out (G408);
-- the FLOWER stick is up (G418).
+- the FLOWER stick is up (G418), only with `spinWithStickDown` off; it is on since 1 Dec 2026.
 
 Otherwise each servo gets 0, one write per loop.
 

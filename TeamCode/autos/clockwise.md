@@ -16,6 +16,15 @@ mentor, 16 Nov 2026), as every Auto's is. Until then the pair launched from the 
 spots; the tables of simulator results further down were made on those and have not been redone.
 `ClockwiseAutoTest` fails if a volley of the pair is from anywhere else.
 
+**R2 and L2 wait facing the HIVE, then turn to the LOADING ZONE** (mentor, 29 Nov 2026). R arrives at the left end
+at 270° and L at the right end at 85°, the HIVE in the camera's view (seen in 79% and 93% of the match logs' frames
+there, against 15% and 52% at the catch headings, 215° and 109°). Each waits for its TIP there; with the CELL seen up
+it calls the human player (`CallNectar`), turns to its catch heading and fires, and its NECTAR check after the turn
+is `CellLastSeenUp`. A wait that times out makes the same turn first, so the paths after it start where they were
+drawn. Until then each turned first and waited facing the LOADING ZONE, where the camera rarely sees the HIVE: R-Solo
+lost its third volley that way on 29 Nov 2026 (PR #829). Still facing away: R's late wait at LEFT_CLOCKWISE_HOLD
+(205°; 27% seen there), left for the mentor.
+
 **The robot's guard plans a volley at 2.5 s** (`AutoRegistration.LAUNCH_ALL_TYPICAL_S` and
 `LAUNCH_ALL_LAST_PIECE_S`, 4.0 until 12 Nov 2026; the mentor's call, for every Auto). The times
 below are set for that.

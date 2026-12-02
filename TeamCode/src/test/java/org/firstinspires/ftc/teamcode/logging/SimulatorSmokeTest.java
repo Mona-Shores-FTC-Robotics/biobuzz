@@ -4,6 +4,7 @@ import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 
+import org.firstinspires.ftc.teamcode.opmodes.FlowerPicker;
 import org.firstinspires.ftc.teamcode.opmodes.auto.generated.RClockwiseAuto;
 import org.firstinspires.ftc.teamcode.opmodes.auto.generated.RSoloAuto;
 import org.firstinspires.ftc.teamcode.util.Alliance;
@@ -36,15 +37,26 @@ public class SimulatorSmokeTest {
         assertEquals(1, reader.entry(HiveComponents.STRUCTURE_KEY).records.size());
         assertTrue("the HIVE never moved", reader.entry(HiveComponents.KEY).records.size() > 1);
     }
+    /**
+     * A feed that has started runs past its readiness timeout. It needs two full loads, so it pins the FLOWER pick
+     * to MASTER's one long dwell: the simulator's pick takes what arrives within the routine's dwell, and FAST's
+     * shorter one (the default since 1 Dec 2026) can bring back fewer than four, which says nothing about feeds.
+     */
     @Test
     public void activeFeedOutlivesItsReadinessTimeout() throws Exception {
-        File log = new File(TeamCodeDir.simLogs(), "smoke-feed.wpilog");
-        AutoSim.Result result = new AutoSim(RClockwiseAuto.class, Alliance.RED, 1)
-                .design(AutoStudyTest.designs().get(RobotDesign.REAL_LOCKED)).write(log);
-        assertTrue("Both preload and wallflower feeds must finish: " + result,
-                result.robots.get(0).launched >= 8);
-        assertFalse(result.robots.get(0).timeline.toString(), result.robots.get(0).timeline.stream()
-                .anyMatch(line -> line.contains("LaunchAll timed out after 1.0 s")));
+        FlowerPicker.Routine was = FlowerPicker.routine;
+        FlowerPicker.routine = FlowerPicker.Routine.MASTER;
+        try {
+            File log = new File(TeamCodeDir.simLogs(), "smoke-feed.wpilog");
+            AutoSim.Result result = new AutoSim(RClockwiseAuto.class, Alliance.RED, 1)
+                    .design(AutoStudyTest.designs().get(RobotDesign.REAL_LOCKED)).write(log);
+            assertTrue("Both preload and wallflower feeds must finish: " + result,
+                    result.robots.get(0).launched >= 8);
+            assertFalse(result.robots.get(0).timeline.toString(), result.robots.get(0).timeline.stream()
+                    .anyMatch(line -> line.contains("LaunchAll timed out after 1.0 s")));
+        } finally {
+            FlowerPicker.routine = was;
+        }
     }
 
 }

@@ -631,27 +631,29 @@ public class TurretSubsystem implements Subsystem {
     public String initStatus() {
         if (homeInput == null) return null;
         if (faultNote != null) return faultNote;
-        return String.format(Locale.US, "%s · %s · switch: %s · power %s",
-                sweep.sweeping() ? sweep.state().text + ": wait before PLAY" : sweep.state().text,
-                aimingText(aimOffset(), encoderAngleDeg),
-                magnet ? "MAGNET" : "no magnet",
-                Double.isNaN(power) ? "limp" : String.format(Locale.US, "%+.2f", power));
+        return autoInitWords(sweep.state(), aimOffset(), encoderAngleDeg);
     }
 
     /**
-     * Where the turret aims and where it is, both from its mark, for the INIT line: "aiming 5.0° left
-     * of the mark (aim offset), now 5.3°", or "aiming straight at the mark, now 0.4°" with no offset.
-     *
-     * @param offsetDeg the aim offset, CCW positive (left)
-     * @param angleDeg  the turret's angle in the aim frame ({@code encoderAngleDeg}), NaN if unknown
+     * {@link #initStatus()}'s words, plain enough to read at a glance in INIT (mentor, 30 Nov 2026:
+     * "it's hard to read all that jargon during init"). The switch and the servo power are in the log.
      */
-    static String aimingText(double offsetDeg, double angleDeg) {
-        String aiming = offsetDeg == 0.0 ? "aiming straight at the mark"
-                : String.format(Locale.US, "aiming %.1f\u00b0 %s of the mark (aim offset)",
-                        Math.abs(offsetDeg), offsetDeg > 0.0 ? "left" : "right");
-        String now = Double.isNaN(angleDeg) ? "angle unknown"
-                : String.format(Locale.US, "now %+.1f\u00b0", TurretEncoder.wrap180(angleDeg + offsetDeg));
-        return aiming + ", " + now;
+    static String autoInitWords(TurretHomeSweep.State state, double offsetDeg, double angleDeg) {
+        String aims = (offsetDeg == 0.0 ? " \u00b7 aims straight" : String.format(Locale.US, " \u00b7 aims %.1f\u00b0 %s",
+                Math.abs(offsetDeg), offsetDeg > 0.0 ? "left" : "right"))
+                + (Double.isNaN(angleDeg) ? "" : String.format(Locale.US, ", now %+.1f\u00b0",
+                        TurretEncoder.wrap180(angleDeg + offsetDeg)));
+        switch (state) {
+            case SEARCH:
+            case PAST:
+            case FINE_BACK:
+            case FINE_ON:
+                return "finding its zero: wait before PLAY";
+            case FOUND: return "zeroed on the magnet \u2713" + aims;
+            case ROUGH: return "zeroed on the magnet (rough) \u2713" + aims;
+            case NOT_FOUND: return "magnet not found: zeroed where it stands" + aims;
+            default: return "zeroed where it stands" + aims;
+        }
     }
 
     /**

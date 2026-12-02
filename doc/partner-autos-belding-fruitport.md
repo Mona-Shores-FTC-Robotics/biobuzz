@@ -126,6 +126,7 @@ partner is **the park**, not `LEFT_AUTO_HIVE`.
 | `partner-zone-still` (new) | STILL, in the LOADING ZONE | added, then **retired**: not allowed at States (mentor, 28 Nov 2026) |
 | `partner-still` | STILL, in the corner | keep |
 | `partner-r-launch-park` | RIGHT-SHOOT-PARK | keep; vary with `lastShotS` (1–5 s seen) and `"fails": "misses"` |
+| `partner-r-launch-park-clear` (new, 30 Nov 2026) | RIGHT-SHOOT-PARK, keeping our L-NoCross rule | waits at (12, 72) by the wall beside the HIVE and parks in the LOADING ZONE at 12 s, off our human player's release mark; `l-no-cross.json` runs it, `partner-r-launch-park` (on the mark by about 5 s) kept as the cost |
 | `partner-l-tip-park` | LEFT-SHOOT-PARK | keep |
 | `partner-l-launch-park` | LEFT-SHOOT-PARK, one volley | keep (10255 in M-3) |
 | `partner-l-broken-down`, `partner-r-broken-down` | dead on a start | keep, labelled "never seen" |

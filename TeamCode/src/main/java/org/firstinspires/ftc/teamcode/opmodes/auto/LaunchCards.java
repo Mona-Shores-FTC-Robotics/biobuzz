@@ -776,6 +776,8 @@ public final class LaunchCards {
         private boolean first;
         private int shotsAtFeed;
         private boolean allShotsOut;
+        /** The counted last shot came with the gate beam still broken, and the feed went on (noted once). */
+        private boolean countHeldByGate;
         private String endWhy = "";
         /** 0 feeding, 1 backing out an unjam, 2 waiting for speed after it. */
         private int phase;
@@ -786,6 +788,10 @@ public final class LaunchCards {
         private double jamCreditS;
         /** The last loop's time in {@link #done}, to measure the jam clear's time; NaN before the first. */
         private double lastStepAt = Double.NaN;
+        /** The beam behind the gate's clear time at the last step, for a late ball's arrival; 0 while blocked. */
+        private double prevGateClearS;
+        /** When a late ball last reached the gate during this feed (BeamBreakSubsystem.lateBallGapS); NaN: none. */
+        private double lateBallAt = Double.NaN;
         /** This feed's lane jam has been noted as the lane entry's to clear. */
         private boolean leftToLane;
 
@@ -806,6 +812,7 @@ public final class LaunchCards {
             fedAt = Double.NaN;
             first = false;
             allShotsOut = false;
+            countHeldByGate = false;
             endWhy = "";
             phase = 0;
             pausedS = 0;
@@ -813,6 +820,8 @@ public final class LaunchCards {
             jamCreditS = 0;
             lastStepAt = Double.NaN;
             leftToLane = false;
+            prevGateClearS = 0;
+            lateBallAt = Double.NaN;
             watch.stop();
         }
 
@@ -878,8 +887,30 @@ public final class LaunchCards {
                 jamCreditS = Math.min(nonNegative(jamClearGraceS), jamCreditS + Math.max(0.0, now - lastStepAt));
             }
             lastStepAt = now;
-            if (now - fedAt - pausedS - jamCreditS >= limitS()) {
-                String grace = jamCreditS > 0 ? String.format(Locale.US, " (+%.1f s for a jam clear)", jamCreditS) : "";
+            // A beam behind the gate: a ball that reaches the gate late in a volley (the beam blocked again after
+            // a clear stretch, a shot already out) gets lateBallGraceS to leave before the set time ends the feed,
+            // up to lateBallMaxS past it (19429's R-Solo, 1 Dec 2026 22:28: the 4th ball reached the gate 2.16 s into
+            // the third volley, the 2.4 s timer closed the gate on it and the robot parked holding it). A jam
+            // never clears first, so it keeps its set time.
+            double gateClear = volleyCard ? launcher.gateClearS() : -1;
+            if (gateClear >= 0) {
+                int shotsNow = launcher.shots();
+                if (gateClear <= 0 && prevGateClearS >= BeamBreakSubsystem.lateBallGapS
+                        && shotsNow >= 0 && shotsNow - shotsAtFeed >= 1) {
+                    if (Double.isNaN(lateBallAt)) {
+                        note.accept(String.format(Locale.US, "%s: a ball reached the gate late, %.2f s into the feed:"
+                                + " %.1f s more for it", name, now - fedAt, BeamBreakSubsystem.lateBallGraceS));
+                    }
+                    lateBallAt = now;
+                }
+                prevGateClearS = gateClear;
+            }
+            double lateExtraS = Double.isNaN(lateBallAt) ? 0.0 : Math.min(nonNegative(BeamBreakSubsystem.lateBallMaxS),
+                    Math.max(0.0, lateBallAt + nonNegative(BeamBreakSubsystem.lateBallGraceS)
+                            - (fedAt + pausedS + jamCreditS + limitS())));
+            if (now - fedAt - pausedS - jamCreditS >= limitS() + lateExtraS) {
+                String grace = (jamCreditS > 0 ? String.format(Locale.US, " (+%.1f s for a jam clear)", jamCreditS) : "")
+                        + (lateExtraS > 0 ? String.format(Locale.US, " (+%.1f s for a late ball)", lateExtraS) : "");
                 endWhy = balls >= 0
                         ? String.format(Locale.US, ", ended at its %.1f s backstop%s", limitS(), grace)
                         : volleyCard ? String.format(Locale.US, ", ended at its %.1f s timer%s", limitS(), grace) : "";
@@ -889,11 +920,26 @@ public final class LaunchCards {
                 double enough = endAfter();
                 int shots = launcher.shots();
                 allShotsOut = (volleyCard || oneCounted) && enough >= 1 && shots >= 0 && shots - shotsAtFeed >= enough;
+                // A beam behind the gate: a volley's counted last shot that comes while a ball is still at the
+                // gate, or too soon after it cleared for that ball to have reached the wheels
+                // (BeamBreakSubsystem.countedEndClearS), is early: the feed goes on until the gate has been clear
+                // gateClearEmptyS (19429's R-Solo, 1 Dec 2026: a dip at the gate's opening counted as a shot, the
+                // 4th count came with 3 out, and the 4th ball left as the robot drove off). A count that comes
+                // later ends it at once, as without the beam.
+                double clearS = launcher.gateClearS();
+                if (allShotsOut && volleyCard && clearS >= 0) {
+                    if (!countHeldByGate && clearS < BeamBreakSubsystem.countedEndClearS) {
+                        countHeldByGate = true;
+                        note.accept(String.format(Locale.US, "%s counted its last shot with a ball at the gate:"
+                                + " feeding on until the gate has been clear %.1f s", name,
+                                BeamBreakSubsystem.gateClearEmptyS));
+                    }
+                    if (countHeldByGate && clearS < BeamBreakSubsystem.gateClearEmptyS) allShotsOut = false;
+                }
                 if (allShotsOut) endWhy = ", ended at the last counted shot";
                 if (allShotsOut || !volleyCard) return allShotsOut;
                 // A beam behind the gate: the volley's last ball has passed the gate once it stays clear
                 // with the lane empty. It sees no jam at the wheels; a lane jam is the lane entry's.
-                double clearS = launcher.gateClearS();
                 if (clearS < 0) return false;
                 FeedWatch.Verdict verdict = watch.stepBehindGate(now, clearS, launcher.lane(),
                         BeamBreakSubsystem.gateClearEmptyS, BeamBreakSubsystem.stuckGapS);

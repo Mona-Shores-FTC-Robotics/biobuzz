@@ -17,6 +17,7 @@ import org.firstinspires.ftc.teamcode.hardware.DeviceNames;
 import org.firstinspires.ftc.teamcode.hardware.RobotIdentity;
 import org.firstinspires.ftc.teamcode.subsystems.BeamBreakSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.CornerWheelSubsystem;
+import org.firstinspires.ftc.teamcode.subsystems.FlowerStickSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.TurretSubsystem;
 
 import java.util.ArrayList;
@@ -257,6 +258,7 @@ public class ValidateHardware extends LinearOpMode {
     private static boolean fitted(String name) {
         if (DeviceNames.TURRET_HOME.equals(name)) return TurretSubsystem.homeSwitch;
         if (CornerWheelSubsystem.isCornerWheel(name)) return CornerWheelSubsystem.fitted(name);
+        if (DeviceNames.FLOWER_ROLLER.equals(name)) return FlowerStickSubsystem.roller;
         return BeamBreakSubsystem.fitted(name);
     }
 
@@ -264,6 +266,7 @@ public class ValidateHardware extends LinearOpMode {
     private static String switchName(String name) {
         if (DeviceNames.TURRET_HOME.equals(name)) return "TurretSubsystem.homeSwitch";
         if (CornerWheelSubsystem.isCornerWheel(name)) return CornerWheelSubsystem.switchName(name);
+        if (DeviceNames.FLOWER_ROLLER.equals(name)) return "FlowerStickSubsystem.roller";
         return BeamBreakSubsystem.switchName(name);
     }
 

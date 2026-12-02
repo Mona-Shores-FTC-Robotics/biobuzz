@@ -17,6 +17,7 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 import org.firstinspires.ftc.teamcode.autokit.AutoDrive;
 import org.firstinspires.ftc.teamcode.controls.Display;
 import org.firstinspires.ftc.teamcode.hardware.DeviceNames;
+import org.firstinspires.ftc.teamcode.hardware.I2cBusSpeed;
 import com.pedropathing.localization.FusionLocalizer;
 
 import org.firstinspires.ftc.teamcode.localization.CellFix;
@@ -137,9 +138,19 @@ public class DriveSubsystem implements Subsystem, AutoDrive {
      * {@code headingDriveRatio} to 0 and {@code headingDeviationTolerance} to
      * {@link #drivePriorityHeadingToleranceDeg}, so heading feedback comes after the drive until the
      * robot falls that far behind its heading, when Pedro's heading-first order takes over again.
-     * Read before and after with {@code /Drive/Path/*} and {@code /Drive/WheelPower/*}.
+     * Read before and after with {@code /Drive/Path/*} and {@code /Drive/WheelPower/*}. On for both robots
+     * since 1 Dec 2026 (the mentor).
      */
-    public static boolean drivePriorityOnPaths = false;
+    public static boolean drivePriorityOnPaths = true;
+
+    /**
+     * Run the Pinpoint's I2C bus at 400 kHz instead of the SDK's default ({@link I2cBusSpeed}). <b>Off</b>: the SDK's
+     * speed. A trial switch (mentor, 1 Dec 2026), tried only after the colour sensors' ({@code
+     * ColorSensorSubsystem.fastI2c}) passes: the Pinpoint is read every loop, so any time a read saves, every loop
+     * saves, but goBILDA's pages do not state the Pinpoint's top I2C speed and the pose depends on it. Set once, at
+     * construction: a Panels flip takes the next INIT. {@link #health()} says whether it was set.
+     */
+    public static boolean pinpointFastI2c = false;
 
     /**
      * How far behind Pedro's heading, degrees, before {@link #drivePriorityOnPaths} gives the heading
@@ -321,7 +332,11 @@ public class DriveSubsystem implements Subsystem, AutoDrive {
         turretSocketWheel = wheelIndex(TurretSubsystem.encoderHostName());
         // The same device the localizer reads; its status comes with the localizer's own read.
         pinpoint = found != null ? hardwareMap.get(GoBildaPinpointDriver.class, DeviceNames.PINPOINT) : null;
+        pinpointBus = pinpointFastI2c && pinpoint != null ? I2cBusSpeed.fast(pinpoint) : null;
     }
+
+    /** What {@link #pinpointFastI2c} did at construction, for {@link #health()}; null with it off. */
+    private final String pinpointBus;
 
     // ------------------------------------------------------------- commands
 
@@ -1459,6 +1474,7 @@ public class DriveSubsystem implements Subsystem, AutoDrive {
     @Override
     public String health() {
         return localizer != null ? "Pinpoint present (" + pinpointIdentity()
+                + (pinpointBus != null ? ", " + pinpointBus : "")
                 + "); drive motors configured, presence unknown until they move"
                 : "Pinpoint missing (" + localizerFault + "): driving robot-centric, no paths";
     }

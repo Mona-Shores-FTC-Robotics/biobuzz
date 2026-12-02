@@ -1017,6 +1017,7 @@
         "LeftCellUp",
         "RightCellUp",
         "CellUp",
+        "CellLastSeenUp",
         "Tip",
         "CameraBlind",
         "Always",
@@ -1149,17 +1150,6 @@
                         "kind": "path",
                         "lineId": "l-to-offset-garden",
                         "park": false
-                      },
-                      {
-                        "id": "l-c-offset-garden-call",
-                        "kind": "action",
-                        "name": "CallNectar"
-                      },
-                      {
-                        "id": "l-c-offset-garden-turn",
-                        "kind": "path",
-                        "lineId": "l-turn-catch",
-                        "park": false
                       }
                     ]
                   },
@@ -1202,17 +1192,6 @@
                         "kind": "path",
                         "lineId": "l-to-offset-flower",
                         "park": false
-                      },
-                      {
-                        "id": "l-c-offset-flower-call",
-                        "kind": "action",
-                        "name": "CallNectar"
-                      },
-                      {
-                        "id": "l-c-offset-flower-turn",
-                        "kind": "path",
-                        "lineId": "l-turn-catch",
-                        "park": false
                       }
                     ]
                   }
@@ -1222,13 +1201,24 @@
               {
                 "id": "l-stop-2",
                 "kind": "firstOf",
-                "label": "L2: RIGHT up by 22 s, otherwise park, then fire at LEFT from the park if it is up",
+                "label": "L2: RIGHT up by 22 s, watched facing the HIVE before the turn to the LOADING ZONE, otherwise park, then fire at LEFT from the park if it is up",
                 "rows": [
                   {
                     "when": [
                       "RightCellUp"
                     ],
                     "cards": [
+                      {
+                        "id": "l-call",
+                        "kind": "action",
+                        "name": "CallNectar"
+                      },
+                      {
+                        "id": "l-c-turn",
+                        "kind": "path",
+                        "lineId": "l-turn-catch",
+                        "park": false
+                      },
                       {
                         "id": "l-launch-right",
                         "kind": "action",
@@ -1257,7 +1247,7 @@
                                 "rows": [
                                   {
                                     "when": [
-                                      "RightCellUp"
+                                      "CellLastSeenUp"
                                     ],
                                     "cards": [
                                       {
@@ -1303,6 +1293,12 @@
                     "afterMs": 22000,
                     "matchClock": true,
                     "cards": [
+                      {
+                        "id": "l-c-turn-late",
+                        "kind": "path",
+                        "lineId": "l-turn-catch",
+                        "park": false
+                      },
                       {
                         "id": "l-hold-no",
                         "kind": "firstOf",
@@ -1410,8 +1406,8 @@
       "l-c-offset-flower": "l-park",
       "l-c-pickup-flower": "l-pickup-park-flower",
       "l-c-open": "l-catch-park",
-      "l-c-offset-garden-turn": "l-park",
-      "l-c-offset-flower-turn": "l-park"
+      "l-c-turn": "l-park",
+      "l-c-turn-late": "l-park"
     },
     "teamSpots": [
       "GARDEN_STAGING",

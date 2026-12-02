@@ -134,6 +134,14 @@ public final class DeviceNames {
     public static final String INDICATOR = "indicator";
 
     /**
+     * A second set of indicator lights on a servo port of its own, shown the same colour as
+     * {@link #INDICATOR}: for a robot whose Y-cable to one port did not light them all (19429,
+     * 1 Dec 2026). <b>Optional</b> ({@link #SECOND_INDICATOR}): looked up only with
+     * {@code IndicatorSubsystem.secondLight} on, a robot's {@code RobotDifferences} line.
+     */
+    public static final String INDICATOR_2 = "indicator2";
+
+    /**
      * The turret's drive: a goBILDA 25-3 Speed servo in continuous mode, so a
      * {@code <ContinuousRotationServo>} element on a servo port, not a motor port (all eight are
      * taken). It is sent a speed and has no feedback of its own: the turret's angle comes from
@@ -166,21 +174,56 @@ public final class DeviceNames {
     public static final String COLOR_SENSOR = "colorSensor";
 
     /**
-     * An IR break-beam across the launcher's throat, between the feed gate and the flywheels' nip
-     * (#505): it sees each ball leave ({@code subsystems/BeamBreakSubsystem}). A Control Hub digital
-     * channel. <b>Optional</b> ({@link #BEAM_BREAKS}): not fitted on either robot yet (22 Nov 2026);
-     * a robot that has it declares it in its XML and turns it on with one {@code RobotDifferences}
-     * line ({@code BeamBreakSubsystem.throatFitted = true}).
+     * A second REV Color Sensor V3 in the transfer, at spot 3 of 4 (the entrance sensor, {@link #COLOR_SENSOR},
+     * is at spot 4): with {@code ColorSensorSubsystem.spot3Full} on, it calls the lane full. Its own I2C bus (two
+     * V3s share an address): Control Hub bus 3 on 19429. <b>Optional</b> ({@link #SPOT3_COLOR_SENSOR}).
      */
-    public static final String THROAT_BEAM = "throatBeam";
+    public static final String LANE_COLOR_SENSOR = "laneColorSensor";
+
+    /**
+     * The gate beam: an IR break-beam at the feed gate (#505; it was the "throat beam" until the
+     * mentor named the beams, 1 Dec 2026). Past the gate it sees each ball leave; behind it, under the
+     * ball that waits there ({@code BeamBreakSubsystem.throatBehindGate}), it sees a ball waiting
+     * ({@code subsystems/BeamBreakSubsystem}). A digital channel on either hub. <b>Optional</b>
+     * ({@link #BEAM_BREAKS}): a robot that has it declares it in its XML; Bench: Beams shows it from then
+     * on, and one {@code RobotDifferences} line ({@code BeamBreakSubsystem.throatFitted = true}) lets the
+     * robot use it.
+     */
+    public static final String GATE_BEAM = "gateBeam";
 
     /**
      * An IR break-beam across the transfer lane where the third piece sits when the lane is packed
      * behind the gate (#213): with the entrance colour sensor it decides "full"
      * ({@code ColorSensorSubsystem.full()}). A Control Hub digital channel. <b>Optional</b>, as
-     * {@link #THROAT_BEAM}: {@code BeamBreakSubsystem.laneFitted = true} turns it on.
+     * {@link #GATE_BEAM}: {@code BeamBreakSubsystem.laneFitted = true} turns it on.
      */
     public static final String LANE_BEAM = "laneBeam";
+
+    /**
+     * The intake's front IR break-beam, in front of the go-rail channel (mentor, 1 Dec 2026): an
+     * Expansion Hub digital channel. <b>Optional</b>, as {@link #GATE_BEAM}:
+     * {@code BeamBreakSubsystem.intakeFrontFitted = true} turns it on. Logged only, until its logs show
+     * what it can decide.
+     */
+    public static final String INTAKE_FRONT_BEAM = "intakeFrontBeam";
+
+    /**
+     * The intake's back IR break-beam, behind the go-rail channel (mentor, 1 Dec 2026): a Control Hub
+     * digital channel. <b>Optional</b>, as {@link #GATE_BEAM}:
+     * {@code BeamBreakSubsystem.intakeBackFitted = true} turns it on. Logged only, as the front's.
+     */
+    public static final String INTAKE_BACK_BEAM = "intakeBackBeam";
+
+    /**
+     * Each beam's receiver socket's other signal pin: the first channel of the pair, where the code reads
+     * the second (mentor, 2 Dec 2026: all three beams read broken and never changed, so the signal may be on
+     * the other pin). Read only by Bench: Beams, to show which pin carries the beam; nothing else uses them.
+     */
+    public static final String INTAKE_FRONT_BEAM_OTHER_PIN = "intakeFrontBeamOtherPin";
+    /** {@link #INTAKE_BACK_BEAM}'s socket's other pin, as {@link #INTAKE_FRONT_BEAM_OTHER_PIN}. */
+    public static final String INTAKE_BACK_BEAM_OTHER_PIN = "intakeBackBeamOtherPin";
+    /** {@link #GATE_BEAM}'s socket's other pin, as {@link #INTAKE_FRONT_BEAM_OTHER_PIN}. */
+    public static final String GATE_BEAM_OTHER_PIN = "gateBeamOtherPin";
 
     /**
      * The left front corner wheel ({@code doc/corner-wheels.md}): an upright 3.5 in SWYFT Intake Wheel at
@@ -286,8 +329,7 @@ public final class DeviceNames {
      * old stick. The turret's home switch is optional on both ({@link #TURRET_HOME_SWITCH}).
      */
     public static final List<Device> ROBOT_19429 = with(COMPETITION_ROBOT,
-            new Device(INTAKE_STARS_RIGHT, Kind.CR_SERVO),
-            new Device(FLOWER_ROLLER, Kind.CR_SERVO));
+            new Device(INTAKE_STARS_RIGHT, Kind.CR_SERVO));
 
     /**
      * Every device name the code knows about, on any robot — the union of the
@@ -313,8 +355,13 @@ public final class DeviceNames {
      * one for good, move it into {@link #COMPETITION_ROBOT}.
      */
     public static final List<Device> BEAM_BREAKS = Collections.unmodifiableList(Arrays.asList(
-            new Device(THROAT_BEAM, Kind.DIGITAL),
-            new Device(LANE_BEAM, Kind.DIGITAL)));
+            new Device(GATE_BEAM, Kind.DIGITAL),
+            new Device(LANE_BEAM, Kind.DIGITAL),
+            new Device(INTAKE_FRONT_BEAM, Kind.DIGITAL),
+            new Device(INTAKE_BACK_BEAM, Kind.DIGITAL),
+            new Device(INTAKE_FRONT_BEAM_OTHER_PIN, Kind.DIGITAL),
+            new Device(INTAKE_BACK_BEAM_OTHER_PIN, Kind.DIGITAL),
+            new Device(GATE_BEAM_OTHER_PIN, Kind.DIGITAL)));
 
     /**
      * The turret's home switch ({@link #TURRET_HOME}), optional as the {@link #BEAM_BREAKS} are: being
@@ -337,10 +384,33 @@ public final class DeviceNames {
             new Device(CORNER_WHEEL_RIGHT, Kind.CR_SERVO)));
 
     /**
-     * Every optional device a competition robot may carry: {@link #BEAM_BREAKS}, {@link #TURRET_HOME_SWITCH}
-     * and {@link #CORNER_WHEELS}.
+     * The second colour sensor, at spot 3 ({@link #LANE_COLOR_SENSOR}), optional as the {@link #BEAM_BREAKS} are:
+     * fitted to 19429 for a trial (mentor, 1 Dec 2026). The code looks it up only with
+     * {@code ColorSensorSubsystem.spot3Full} on (a {@code RobotDifferences} line), and then fails loudly if the XML
+     * lacks it.
      */
-    public static final List<Device> COMPETITION_OPTIONAL = union(BEAM_BREAKS, TURRET_HOME_SWITCH, CORNER_WHEELS);
+    public static final List<Device> SPOT3_COLOR_SENSOR = Collections.singletonList(
+            new Device(LANE_COLOR_SENSOR, Kind.I2C));
+
+    /**
+     * The FLOWER stick's roller ({@link #FLOWER_ROLLER}), optional: 19429's roller stick gave way to a passive
+     * stick (1 Dec 2026) and its servo port went to the right corner wheel (2 Dec 2026). Asked for only with
+     * {@code FlowerStickSubsystem.roller} on.
+     */
+    public static final List<Device> FLOWER_ROLLER_STICK = Collections.singletonList(
+            new Device(FLOWER_ROLLER, Kind.CR_SERVO));
+
+    /** The second indicator lights ({@link #INDICATOR_2}), optional as the {@link #BEAM_BREAKS} are. */
+    public static final List<Device> SECOND_INDICATOR = Collections.singletonList(
+            new Device(INDICATOR_2, Kind.SERVO));
+
+    /**
+     * Every optional device a competition robot may carry: {@link #BEAM_BREAKS}, {@link #TURRET_HOME_SWITCH},
+     * {@link #CORNER_WHEELS}, {@link #SECOND_INDICATOR} and {@link #SPOT3_COLOR_SENSOR}.
+     */
+    public static final List<Device> COMPETITION_OPTIONAL =
+            union(BEAM_BREAKS, TURRET_HOME_SWITCH, CORNER_WHEELS, SECOND_INDICATOR, SPOT3_COLOR_SENSOR,
+                    FLOWER_ROLLER_STICK);
 
     public static final List<Device> ALL = union(ROBOT_19429, COMPETITION_ROBOT, LAUNCHER_BENCH, COMPETITION_OPTIONAL);
 

@@ -420,5 +420,48 @@ class GateArrivalsTest(unittest.TestCase):
         self.assertEqual([], flick)
 
 
+
+class LoopCost(unittest.TestCase):
+    """loopcost: a loop's costs are stamped in the next frame, and a read loop is told by its sensor's reading."""
+
+    def test_costs_count_against_the_loop_that_read(self):
+        frames = [0.00, 0.02, 0.04, 0.06]
+        d = {
+            '/ColorSensor/Watching': [(t, True) for t in frames],
+            '/ColorSensor/Alpha': [(0.00, 0.05)],     # the entrance read at frame 0
+            '/ColorSensor3/Alpha': [(0.04, 0.05)],    # spot 3 read at frame 2
+            # Each loop's costs land in the next frame: frame 0's 6 ms at 0.02, frame 2's 7 ms at 0.06.
+            '/Loop/Subsystem/ColorSensorSubsystemMs': [(0.02, 6.0), (0.04, 0.01), (0.06, 7.0)],
+            '/Robot/LoopMs': [(0.02, 30.0), (0.04, 20.0), (0.06, 31.0)],
+        }
+        rows = read_logs.loopcost_rows(d)
+        self.assertEqual(1, rows['entrance'][0])
+        self.assertEqual(6.0, rows['entrance'][1])
+        self.assertEqual(30.0, rows['entrance'][4])
+        self.assertEqual(1, rows['spot 3'][0])
+        self.assertEqual(7.0, rows['spot 3'][1])
+        self.assertEqual(1, rows['neither'][0])
+        self.assertEqual(20.0, rows['neither'][4])
+        self.assertEqual(3, rows['all'][0])
+
+
+class FullCheck(unittest.TestCase):
+    """fullcheck: each full signal as it read just before a feed gate opened, and Bench: Lane Full's own counts."""
+
+    def test_signals_before_the_gate_and_bench_counts(self):
+        d = {
+            '/FeedGate/Feeding': [(0.0, 0), (10.0, 1), (11.5, 0), (20.0, 0)],
+            '/Lane/Full': [(0.0, 0), (9.0, 1)],
+            '/Beam/LaneBlocked': [(0.0, 0), (9.5, 1), (10.5, 0)],
+            '/Events': [(1.0, 'lane bench: 3 in: not full, longest hold 400 ms'),
+                        (2.0, 'lane bench: 4 in: FULL, longest hold 1300 ms')],
+        }
+        rows = read_logs.fullcheck_rows(d)
+        self.assertEqual(1, len(rows))
+        self.assertEqual(10.0, rows[0]['t'])
+        self.assertIsNone(rows[0]['fired'], 'no launcher speeds: balls unknown')
+        self.assertEqual({'rule': 1, 'lane beam': 1}, rows[0]['said'])
+        self.assertEqual([(3, False), (4, True)], read_logs.bench_counts(d))
+
 if __name__ == '__main__':
     unittest.main()

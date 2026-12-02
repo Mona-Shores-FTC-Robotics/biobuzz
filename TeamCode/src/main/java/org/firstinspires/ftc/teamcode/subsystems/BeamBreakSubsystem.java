@@ -22,7 +22,7 @@ import java.util.function.Supplier;
  * <ol>
  *   <li>Wire it to a Control Hub digital channel and add it to that robot's
  *       {@code res/xml/robot_<team>.xml}, inside the Control Hub's {@code <LynxModule>}:
- *       {@code <DigitalDevice name="throatBeam" port="N" />} ({@code laneBeam} for the lane's).</li>
+ *       {@code <DigitalDevice name="gateBeam" port="N" />} ({@code laneBeam} for the lane's).</li>
  *   <li>One {@code RobotDifferences} line under that robot, with the date:
  *       {@code () -> BeamBreakSubsystem.throatFitted = true} ({@code laneFitted} for the lane's).</li>
  *   <li>Full TeamCode install (an XML changed), Activate the config, run <b>Check: Hardware</b>,
@@ -62,6 +62,16 @@ public class BeamBreakSubsystem implements Subsystem {
     public static boolean laneFitted = false;
 
     /**
+     * The intake's front beam ({@link DeviceNames#INTAKE_FRONT_BEAM}, in front of the go-rail channel) is
+     * fitted: a {@code RobotDifferences} line turns it on. <b>Logged only</b> ({@code /Beam/IntakeFrontBlocked}):
+     * nothing decides by it until its logs show what it can tell.
+     */
+    public static boolean intakeFrontFitted = false;
+
+    /** The intake's back beam ({@link DeviceNames#INTAKE_BACK_BEAM}, behind the go-rail channel), as the front's: logged only. */
+    public static boolean intakeBackFitted = false;
+
+    /**
      * The throat beam sits <b>behind the gate</b>, under the ball that waits there (the new transfer,
      * {@code cad/beam-mount/}), not past it: a {@code RobotDifferences} line beside
      * {@link #throatFitted} turns it on. Such a beam is broken whenever a ball waits, and stays broken
@@ -76,11 +86,40 @@ public class BeamBreakSubsystem implements Subsystem {
     /**
      * With the beam behind the gate ({@link #throatBehindGate}): clear this long with the gate open and
      * the lane empty is the volley's last ball gone, and the feed ends. Longer than the gap between two
-     * balls of one volley, and long enough for the last ball to reach the wheels after it clears the
-     * beam (the feed's end idles the feeder). 0.5 s. <b>Not measured</b>: the bench check in
-     * {@code doc/robot-todo.md} films both.
+     * balls of one volley (20 to 60 ms), and than the last ball's trip from the beam to the wheels after it
+     * clears (the feed's end idles the feeder): 0.38 to 0.41 s, from the beam clearing to that ball's wheel dip,
+     * in 19429's 9 R-Solo volleys of 1 Dec 2026 (21:50 to 22:10). 0.6 s (0.5 before, which left 0.1 s).
      */
-    public static double gateClearEmptyS = 0.5;
+    public static double gateClearEmptyS = 0.6;
+
+    /**
+     * With the beam behind the gate ({@link #throatBehindGate}): a volley's counted last shot
+     * ({@code LaunchCards.launchAllEndAfterShots}) that comes with the beam clear less than this is early, a
+     * miscounted shot with the last ball still at the gate or on its way to the wheels, and the feed goes on until
+     * the beam has been clear {@link #gateClearEmptyS} (19429, 1 Dec 2026: the counter reached 4 with 3 out and the
+     * robot drove off as the 4th left). A true last shot comes 0.38 to 0.41 s after the beam clears (see
+     * {@link #gateClearEmptyS}), so it ends the feed at once. Longer than the beam's clear flickers under a waiting
+     * ball (at most 0.07 s on the 1 Dec bench). 0.3 s.
+     */
+    public static double countedEndClearS = 0.3;
+
+    /**
+     * With the beam behind the gate ({@link #throatBehindGate}): the beam blocked again after being clear this long,
+     * with a shot already out, is a late ball reaching the gate (19429, 1 Dec 2026 22:28: the 4th ball of the third
+     * volley arrived 2.16 s into the feed and the 2.4 s timer closed the gate on it). Longer than the gaps between
+     * the touching balls of one volley (20 to 60 ms) and the beam's flicker under a waiting ball (at most 0.07 s).
+     * 0.15 s.
+     */
+    public static double lateBallGapS = 0.15;
+
+    /**
+     * A late ball ({@link #lateBallGapS}) has this long from reaching the gate before a volley's set time may end
+     * the feed: its trip from the beam to the wheels (0.38 to 0.41 s, 1 Dec) and some. 0.6 s.
+     */
+    public static double lateBallGraceS = 0.6;
+
+    /** The most late balls may stretch a volley past its set time, seconds. 1.2 s (two late balls). */
+    public static double lateBallMaxS = 1.2;
 
     /**
      * The white "empty" light ({@code Robot.laneEmptyByBeam}) also waits this long after the entrance
@@ -125,6 +164,10 @@ public class BeamBreakSubsystem implements Subsystem {
 
     private final DigitalChannel throatChannel;
     private final DigitalChannel laneChannel;
+    private final DigitalChannel intakeFrontChannel;
+    private final DigitalChannel intakeBackChannel;
+    private final BeamBreak intakeFront = new BeamBreak();
+    private final BeamBreak intakeBack = new BeamBreak();
     private final BeamBreak throat = new BeamBreak();
     private final BeamBreak lane = new BeamBreak();
     private final FeedWatch teleOpWatch = new FeedWatch();
@@ -144,11 +187,17 @@ public class BeamBreakSubsystem implements Subsystem {
      * the active configuration fails here with what to add, rather than running without it.
      */
     public BeamBreakSubsystem(HardwareMap hardwareMap) {
-        throatChannel = throatFitted ? lookUp(hardwareMap, DeviceNames.THROAT_BEAM, "throatFitted") : null;
+        throatChannel = throatFitted ? lookUp(hardwareMap, DeviceNames.GATE_BEAM, "throatFitted") : null;
         laneChannel = laneFitted ? lookUp(hardwareMap, DeviceNames.LANE_BEAM, "laneFitted") : null;
+        intakeFrontChannel = intakeFrontFitted
+                ? lookUp(hardwareMap, DeviceNames.INTAKE_FRONT_BEAM, "intakeFrontFitted") : null;
+        intakeBackChannel = intakeBackFitted
+                ? lookUp(hardwareMap, DeviceNames.INTAKE_BACK_BEAM, "intakeBackFitted") : null;
         atInit = (throatChannel == null ? "throat beam not fitted"
                 : throatBehindGate ? "throat beam fitted, behind the gate" : "throat beam fitted")
-                + ", " + (laneChannel == null ? "lane beam not fitted" : "lane beam fitted");
+                + ", " + (laneChannel == null ? "lane beam not fitted" : "lane beam fitted")
+                + (intakeFrontChannel == null ? "" : ", intake front beam fitted (logged only)")
+                + (intakeBackChannel == null ? "" : ", intake back beam fitted (logged only)");
     }
 
     private static DigitalChannel lookUp(HardwareMap hardwareMap, String name, String switchName) {
@@ -162,17 +211,22 @@ public class BeamBreakSubsystem implements Subsystem {
         return channel;
     }
 
-    /** Whether the beam named {@code name} ({@link DeviceNames#THROAT_BEAM} or {@code LANE_BEAM}) has its switch on. */
+    /** Whether the beam named {@code name} ({@link DeviceNames#GATE_BEAM} or {@code LANE_BEAM}) has its switch on. */
     public static boolean fitted(String name) {
-        if (DeviceNames.THROAT_BEAM.equals(name)) return throatFitted;
+        if (DeviceNames.GATE_BEAM.equals(name)) return throatFitted;
         if (DeviceNames.LANE_BEAM.equals(name)) return laneFitted;
+        if (DeviceNames.INTAKE_FRONT_BEAM.equals(name)) return intakeFrontFitted;
+        if (DeviceNames.INTAKE_BACK_BEAM.equals(name)) return intakeBackFitted;
         return false;
     }
 
     /** The switch for the beam named {@code name}, for Check: Hardware. */
     public static String switchName(String name) {
-        if (DeviceNames.THROAT_BEAM.equals(name)) return "BeamBreakSubsystem.throatFitted";
+        if (DeviceNames.GATE_BEAM.equals(name)) return "BeamBreakSubsystem.throatFitted";
         if (DeviceNames.LANE_BEAM.equals(name)) return "BeamBreakSubsystem.laneFitted";
+        if (DeviceNames.INTAKE_FRONT_BEAM.equals(name)) return "BeamBreakSubsystem.intakeFrontFitted";
+        if (DeviceNames.INTAKE_BACK_BEAM.equals(name)) return "BeamBreakSubsystem.intakeBackFitted";
+        if (name.endsWith("OtherPin")) return "(none: Bench: Beams reads it)";
         return "(no switch)";
     }
 
@@ -190,6 +244,8 @@ public class BeamBreakSubsystem implements Subsystem {
     public void initialize() {
         if (throatChannel != null) throatChannel.setMode(DigitalChannel.Mode.INPUT);
         if (laneChannel != null) laneChannel.setMode(DigitalChannel.Mode.INPUT);
+        if (intakeFrontChannel != null) intakeFrontChannel.setMode(DigitalChannel.Mode.INPUT);
+        if (intakeBackChannel != null) intakeBackChannel.setMode(DigitalChannel.Mode.INPUT);
     }
 
     @Override
@@ -202,6 +258,8 @@ public class BeamBreakSubsystem implements Subsystem {
         long nowMs = System.nanoTime() / 1_000_000L;
         if (throatChannel != null) throat.step(nowMs, broken(throatChannel.getState()), minBlockedReads);
         if (laneChannel != null) lane.step(nowMs, broken(laneChannel.getState()), minBlockedReads);
+        if (intakeFrontChannel != null) intakeFront.step(nowMs, broken(intakeFrontChannel.getState()), minBlockedReads);
+        if (intakeBackChannel != null) intakeBack.step(nowMs, broken(intakeBackChannel.getState()), minBlockedReads);
         watchFeed(nowMs / 1000.0);
     }
 
@@ -253,15 +311,30 @@ public class BeamBreakSubsystem implements Subsystem {
 
     /**
      * How long the beam behind the gate has been clear, seconds (0 while a ball is in it), or -1 when
-     * there is none: no throat beam, or one past the gate ({@link #throatBehindGate}).
+     * there is none: no throat beam, or one past the gate ({@link #throatBehindGate}). Also -1 until the
+     * beam has seen a ball this OpMode (broken now, or one pass), so a dead or unplugged beam, which reads
+     * clear for ever, never ends a volley early or lights the lane empty: a volley then keeps its shot
+     * counter and set time, as on a robot without the beam.
      */
     public double gateClearS() {
-        return throatChannel == null || !throatBehindGate ? -1.0 : throat.clearForMs() / 1000.0;
+        if (throatChannel == null || !throatBehindGate) return -1.0;
+        if (!throat.blocked() && throat.passes() == 0) return -1.0;
+        return throat.clearForMs() / 1000.0;
     }
 
     /** The lane beam's state, or null when it is not fitted. */
     public BeamBreak lane() {
         return laneChannel == null ? null : lane;
+    }
+
+    /** The intake's front beam, or null when it is not fitted. Logged only. */
+    public BeamBreak intakeFront() {
+        return intakeFrontChannel == null ? null : intakeFront;
+    }
+
+    /** The intake's back beam, or null when it is not fitted. Logged only. */
+    public BeamBreak intakeBack() {
+        return intakeBackChannel == null ? null : intakeBack;
     }
 
     /** The throat beam is fitted (its switch on and the device found). */
@@ -299,8 +372,9 @@ public class BeamBreakSubsystem implements Subsystem {
 
     @Override
     public void describe(Display display) {
-        if (throatChannel == null && laneChannel == null) {
-            display.status("Beam breaks", Display.Level.OK, "not fitted (BeamBreakSubsystem.throatFitted, laneFitted)");
+        if (throatChannel == null && laneChannel == null && intakeFrontChannel == null && intakeBackChannel == null) {
+            display.status("Beam breaks", Display.Level.OK, "not fitted (BeamBreakSubsystem.throatFitted, laneFitted,"
+                    + " intakeFrontFitted, intakeBackFitted)");
             return;
         }
         if (throatChannel != null && throatBehindGate) {
@@ -315,6 +389,14 @@ public class BeamBreakSubsystem implements Subsystem {
         if (laneChannel != null) {
             display.status("Lane beam", Display.Level.OK, lane.blocked()
                     ? String.format(Locale.US, "BROKEN %.0f ms", lane.blockedForMs()) : "clear");
+        }
+        if (intakeFrontChannel != null) {
+            display.status("Intake front beam", Display.Level.OK, intakeFront.blocked()
+                    ? String.format(Locale.US, "BROKEN %.0f ms", intakeFront.blockedForMs()) : "clear");
+        }
+        if (intakeBackChannel != null) {
+            display.status("Intake back beam", Display.Level.OK, intakeBack.blocked()
+                    ? String.format(Locale.US, "BROKEN %.0f ms", intakeBack.blockedForMs()) : "clear");
         }
     }
 }

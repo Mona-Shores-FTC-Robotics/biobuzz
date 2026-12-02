@@ -171,12 +171,36 @@ public class FlowerPickerTest {
     }
 
     @Test
-    public void masterIsTheDefaultAndStaysOneDwellLong() {
-        assertEquals("the Belding pick until a robot has shown another is better",
-                FlowerPicker.Routine.MASTER, FlowerPicker.routine);
-        assertEquals(FlowerPicker.dwell.dwellMs, FlowerPicker.atFlowerCapMs(), EPS);
-        assertEquals("a full lane ends the one dwell at once", 0.0, FlowerPicker.fullEndsAfterMs(), EPS);
-        assertEquals(1, FlowerPicker.pushesInUse());
+    public void fastIsTheDefaultAndMasterStaysOneDwellLong() {
+        assertEquals("FAST on both robots (mentor, 1 Dec 2026)", FlowerPicker.Routine.FAST, FlowerPicker.routine);
+        assertEquals(10.0, FlowerPicker.stick.retractAfterBackIn, EPS);
+        assertEquals(10.0, FlowerPicker.retractAfterBackInFor(true), EPS);
+        FlowerPicker.Routine was = FlowerPicker.routine;
+        FlowerPicker.routine = FlowerPicker.Routine.MASTER;
+        try {
+            assertEquals(FlowerPicker.dwell.dwellMs, FlowerPicker.atFlowerCapMs(), EPS);
+            assertEquals("a full lane ends the one dwell at once", 0.0, FlowerPicker.fullEndsAfterMs(), EPS);
+            assertEquals(1, FlowerPicker.pushesInUse());
+        } finally {
+            FlowerPicker.routine = was;
+        }
+    }
+
+    @Test
+    public void anAutoRunsItsOwnRoutineAndTheButtonKeepsTheShared() {
+        assertEquals("shared: Autos run the button's routine", FlowerPicker.AutoRoutine.SAME_AS_BUTTON,
+                FlowerPicker.autoRoutine);
+        assertEquals(FlowerPicker.routine, FlowerPicker.routineFor(true));
+        FlowerPicker.AutoRoutine was = FlowerPicker.autoRoutine;
+        FlowerPicker.autoRoutine = FlowerPicker.AutoRoutine.MASTER;
+        try {
+            assertEquals(FlowerPicker.Routine.MASTER, FlowerPicker.routineFor(true));
+            assertEquals("the button keeps the shared routine", FlowerPicker.routine, FlowerPicker.routineFor(false));
+            assertEquals("an Auto's plan reads the Auto's routine", FlowerPicker.dwell.dwellMs,
+                    FlowerPicker.atFlowerCapMs(), EPS);
+        } finally {
+            FlowerPicker.autoRoutine = was;
+        }
     }
 
     @Test
@@ -203,6 +227,25 @@ public class FlowerPickerTest {
                     FlowerPicker.fast.handOverBackIn >= FlowerPicker.stick.retractAfterBackIn);
         } finally {
             FlowerPicker.routine = was;
+        }
+    }
+
+    @Test
+    public void anAutoKeepsTheStickDownToItsOwnDistanceAndTheButtonKeepsItsOwn() {
+        double button = FlowerPicker.stick.retractAfterBackIn;
+        double auto = FlowerPicker.stick.autoRetractAfterBackIn;
+        try {
+            FlowerPicker.stick.retractAfterBackIn = 6.0;
+            FlowerPicker.stick.autoRetractAfterBackIn = 12.0;
+            assertEquals(12.0, FlowerPicker.retractAfterBackInFor(true), EPS);
+            assertEquals("the button pick is unchanged", 6.0, FlowerPicker.retractAfterBackInFor(false), EPS);
+            FlowerPicker.stick.autoRetractAfterBackIn = Double.NaN;
+            assertEquals("a cleared Panels field falls back to the button's", 6.0, FlowerPicker.retractAfterBackInFor(true), EPS);
+            FlowerPicker.stick.autoRetractAfterBackIn = -1.0;
+            assertEquals(6.0, FlowerPicker.retractAfterBackInFor(true), EPS);
+        } finally {
+            FlowerPicker.stick.retractAfterBackIn = button;
+            FlowerPicker.stick.autoRetractAfterBackIn = auto;
         }
     }
 

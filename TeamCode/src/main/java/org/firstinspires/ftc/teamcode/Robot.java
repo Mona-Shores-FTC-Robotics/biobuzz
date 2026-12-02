@@ -174,6 +174,7 @@ public class Robot {
         intake.holdOffWhile(colorSensor::holdingOffAfterReject);
         // And no feed opens the gate while a wrong NECTAR may still be in the lane (NectarReject.suspect).
         feedGate.shutWhile(colorSensor::wrongNectarMayBeIn);
+        colorSensor.releaseFullWhile(() -> feedGate.state() == FeedGateSubsystem.State.FEEDING);
         // A fitted throat beam past the gate counts the launches (behind the gate it cannot: the dip
         // count stays); a fitted lane beam must agree before the lane is full.
         launcher.countLaunchesBy(beams.countingThroat());
@@ -205,11 +206,25 @@ public class Robot {
      * What the lane holds apart from the throat, for judging a feed ({@link FeedWatch}): a piece
      * if the lane beam is broken, one is under the entrance sensor, or the lane tracker counts one
      * (it loses one per ball the throat beam sees); none otherwise.
+     *
+     * <p>With the beam behind the gate ({@code BeamBreakSubsystem.throatBehindGate}) the lane count is left
+     * out: a piece under the entrance sensor now, or seen there within {@link BeamBreakSubsystem#entranceToGateS}
+     * (still rolling to the gate), is the lane holding, as for {@link #laneEmptyByBeam}. The count is slow and
+     * misses pieces (mentor, 29 Nov 2026): in 19429's Autos of 29 Nov and 1 Dec it still counted pieces after a
+     * third of the volleys (4->4, 4->1), which would have kept every such volley feeding to its set time.
      */
     public FeedWatch.Lane laneHolds() {
+        return laneHolds(System.nanoTime());
+    }
+
+    FeedWatch.Lane laneHolds(long nowNs) {
         BeamBreak lane = beams.lane();
         if (lane != null && lane.blocked()) return FeedWatch.Lane.HOLDS;
-        if (colorSensor.lane().present() || colorSensor.lane().count() > 0) return FeedWatch.Lane.HOLDS;
+        if (colorSensor.lane().present()) return FeedWatch.Lane.HOLDS;
+        if (BeamBreakSubsystem.throatBehindGate && beams.throatPresent()) {
+            return entranceQuiet(nowNs) ? FeedWatch.Lane.EMPTY : FeedWatch.Lane.HOLDS;
+        }
+        if (colorSensor.lane().count() > 0) return FeedWatch.Lane.HOLDS;
         return FeedWatch.Lane.EMPTY;
     }
 
@@ -229,14 +244,22 @@ public class Robot {
     }
 
     boolean laneEmptyByBeam(long nowNs) {
-        if (colorSensor.lane().present()) entranceLastSeenNs = nowNs;
         double clearS = beams.gateClearS();
+        boolean quiet = entranceQuiet(nowNs);
         if (clearS < 0.0) return false;
         double needS = Double.isNaN(BeamBreakSubsystem.gateClearEmptyS) ? 0.5 : BeamBreakSubsystem.gateClearEmptyS;
+        return clearS >= needS && quiet;
+    }
+
+    /**
+     * No piece under the entrance colour sensor for {@link BeamBreakSubsystem#entranceToGateS}: the last one
+     * seen has had time to roll to the gate beam. Notes a piece seen now, so whichever of {@link #laneHolds}
+     * and {@link #laneEmptyByBeam} asks first each loop keeps the time.
+     */
+    private boolean entranceQuiet(long nowNs) {
+        if (colorSensor.lane().present()) entranceLastSeenNs = nowNs;
         double transitS = Double.isNaN(BeamBreakSubsystem.entranceToGateS) ? 1.0 : BeamBreakSubsystem.entranceToGateS;
-        boolean entranceQuiet = entranceLastSeenNs == Long.MIN_VALUE
-                || (nowNs - entranceLastSeenNs) / 1e9 >= transitS;
-        return clearS >= needS && entranceQuiet;
+        return entranceLastSeenNs == Long.MIN_VALUE || (nowNs - entranceLastSeenNs) / 1e9 >= transitS;
     }
 
     public void batteryVolts(double volts) {

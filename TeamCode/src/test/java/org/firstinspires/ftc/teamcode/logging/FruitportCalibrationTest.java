@@ -107,11 +107,10 @@ public class FruitportCalibrationTest {
         assertEquals("19429's logged volleys: four in 4 of 10", 4, logged);
     }
 
-    /** 19429's roller stick does not fill the lane here: its measured volleys are drawn instead. */
+    /** A roller stick does not fill the lane here: 19429's measured volleys (roller fitted then) are drawn instead. */
     @Test
     public void theRollerStickDrawsItsMeasuredLoads() {
         assumeNotSelectedByEnvironment();
-        assertTrue(BeldingCalibration.rollerStick("19429"));
         FruitportCalibration.use();
         assertFalse(BeldingCalibration.rollerFillsLane);
     }

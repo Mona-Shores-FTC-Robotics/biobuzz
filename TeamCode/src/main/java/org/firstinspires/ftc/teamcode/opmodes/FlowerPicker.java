@@ -85,7 +85,15 @@ public final class FlowerPicker extends GrabRoutine {
          * than the nearest the push got (never nearer than {@link Push#contactStandoffIn}), so it never
          * swings up while still in the FLOWER, however deep the push aimed or how short it stopped.
          */
-        public double retractAfterBackIn = 6.0;
+        public double retractAfterBackIn = 10.0;
+        /**
+         * The same in an Auto's {@code PickFlower}, inches: the stick stays down this much further out
+         * than the nearest the push got, on the back-out and into the Auto's next drive, so a piece
+         * shaken loose late still reaches the intake. The button pick keeps {@link #retractAfterBackIn}.
+         * 10, as the button's (mentor, 1 Dec 2026: 10 in on both robots, button and Auto alike).
+         * NaN or negative: {@link #retractAfterBackIn}.
+         */
+        public double autoRetractAfterBackIn = 10.0;
     }
 
     /** See {@link Stick}. */
@@ -266,12 +274,13 @@ public final class FlowerPicker extends GrabRoutine {
         public double fastDwellMs = 1000;
         /**
          * FAST and MULTI_PUSH: the pick ends once the robot has backed this far from where the push
-         * ended, inches, still rolling; the Auto's next drive or the driver has it from there. 6.0 is
+         * ended, inches, still rolling; the Auto's next drive or the driver has it from there. 10 is
          * {@link Stick#retractAfterBackIn}, where the stick is clear to lift, so the robot is never handed
-         * over with the stick still in the FLOWER; go lower only once the stick's reach is measured.
+         * over with the stick still in the FLOWER (it was 6 with the stick lifting at 6, until 1 Dec 2026);
+         * go lower only once the stick's reach is measured.
          * 0 backs all the way, as MASTER does.
          */
-        public double handOverBackIn = 6.0;
+        public double handOverBackIn = 10.0;
     }
 
     /** See {@link Fast}. */
@@ -337,9 +346,29 @@ public final class FlowerPicker extends GrabRoutine {
      * (20245: 0.1 to 0.4 s into the back-out in 6 of its 10 match Auto picks; 19429: nothing arrived
      * in the dwell in 7 of 13, a piece 0.6 to 0.7 s into the back-out in 11), and on 12 Nov both picks'
      * dwells ended on "full" with 2 and 1 counted. None of the expected times or loads has been run
-     * on a robot: doc/robot-todo.md, "FLOWER pick: three routines".
+     * on a robot: doc/robot-todo.md, "FLOWER pick: three routines". FAST on both robots since 1 Dec
+     * 2026 (the mentor).
      */
-    public static Routine routine = Routine.MASTER;
+    public static Routine routine = Routine.FAST;
+
+    /**
+     * The routine an Auto's {@code PickFlower} runs: {@link AutoRoutine#SAME_AS_BUTTON} (the shared value)
+     * runs {@link #routine} in Autos too. A robot that picks better another way in Autos sets it in
+     * {@code RobotDifferences} (19429: MASTER, mentor, 2 Dec 2026). Read when a pick starts. Not null, so
+     * Panels always has a value to show.
+     */
+    public static AutoRoutine autoRoutine = AutoRoutine.SAME_AS_BUTTON;
+
+    /** {@link #autoRoutine}'s choices: the button's routine, or one of {@link Routine}'s. */
+    public enum AutoRoutine {
+        SAME_AS_BUTTON(null), MASTER(Routine.MASTER), FAST(Routine.FAST), MULTI_PUSH(Routine.MULTI_PUSH);
+
+        final Routine routine;
+
+        AutoRoutine(Routine routine) {
+            this.routine = routine;
+        }
+    }
     /**
      * MULTI_PUSH: one back-off and the push after it, ms, for anything that plans a pick's length
      * without running it (the simulator). An estimate, not measured: 3 in out (0.29 s at Belding) and
@@ -352,18 +381,28 @@ public final class FlowerPicker extends GrabRoutine {
         return routine == null ? Routine.MASTER : routine;
     }
 
+    /** The routine a pick runs: in an Auto {@link #autoRoutine} when set, else {@link #routine}; cleared, MASTER. */
+    static Routine routineFor(boolean auto) {
+        Routine r = auto && autoRoutine != null && autoRoutine.routine != null ? autoRoutine.routine : routine;
+        return r == null ? Routine.MASTER : r;
+    }
+
     /** MULTI_PUSH's pushes, held to 2 or 3; 1 for the other routines. */
     static int pushesInUse() {
-        return routineInUse() == Routine.MULTI_PUSH ? Math.max(2, Math.min(3, multiPush.multiPushCount)) : 1;
+        return pushesFor(routineFor(true));
+    }
+
+    private static int pushesFor(Routine r) {
+        return r == Routine.MULTI_PUSH ? Math.max(2, Math.min(3, multiPush.multiPushCount)) : 1;
     }
 
     /**
      * The longest the robot stays at the FLOWER, from first contact to the start of the back-out, ms:
      * MASTER's {@link Dwell#dwellMs}, FAST's {@link Fast#fastDwellMs}, or MULTI_PUSH's dwells and the moves
-     * between them.
+     * between them. An Auto's routine ({@link #routineFor}): what plans an Auto's pick reads it.
      */
     public static double atFlowerCapMs() {
-        switch (routineInUse()) {
+        switch (routineFor(true)) {
             case FAST: return nn(fast.fastDwellMs);
             case MULTI_PUSH: return fullEndsAfterMs() + nn(multiPush.multiLastDwellMs);
             default: return nn(dwell.dwellMs);
@@ -375,7 +414,7 @@ public final class FlowerPicker extends GrabRoutine {
      * with MULTI_PUSH not until the last dwell.
      */
     public static double fullEndsAfterMs() {
-        return routineInUse() == Routine.MULTI_PUSH
+        return routineFor(true) == Routine.MULTI_PUSH
                 ? (pushesInUse() - 1) * (nn(multiPush.multiFirstDwellMs) + MULTI_PUSH_MOVE_MS) : 0.0;
     }
 
@@ -529,8 +568,8 @@ public final class FlowerPicker extends GrabRoutine {
 
     @Override
     protected String findTarget(Pose pose) {
-        running = routineInUse();
-        runningPushes = pushesInUse();
+        running = routineFor(inAuto());
+        runningPushes = pushesFor(running);
         // The nearest in range; in an Auto, only one on the robot's own half (GrabRoutine).
         flower = nearest(pose.x(), pose.y(), inAuto());
         return flower == null ? null : flower.toString();
@@ -633,7 +672,7 @@ public final class FlowerPicker extends GrabRoutine {
     private void retractWhenClear() {
         double contact = nn(push.contactStandoffIn);
         double nearest = Math.max(contact, closestOnInIn(flower.x, flower.y, contact));
-        robot.flowerStick.retractWhenClear(flower.x, flower.y, nearest + nn(stick.retractAfterBackIn));
+        robot.flowerStick.retractWhenClear(flower.x, flower.y, nearest + retractAfterBackInUse());
     }
 
     @Override protected double prepMs() { return stick.stickDownMs; }
@@ -669,7 +708,18 @@ public final class FlowerPicker extends GrabRoutine {
     @Override protected double settledInPerSec() { return running == Routine.MASTER ? push.settledInPerSec : fast.fastSettledInPerSec; }
     @Override protected double dwellPushPower() { return dwell.dwellPushPower; }
     @Override protected double backSpeed() { return back.backSpeed; }
-    @Override protected double unprepAfterBackIn() { return stick.retractAfterBackIn; }
+    @Override protected double unprepAfterBackIn() { return retractAfterBackInUse(); }
+
+    /** How far past the nearest the push got the stick comes up: an Auto's own distance, else the button's. */
+    private double retractAfterBackInUse() {
+        return retractAfterBackInFor(inAuto());
+    }
+
+    /** {@link Stick#autoRetractAfterBackIn} in an Auto (NaN or negative falls back), else {@link Stick#retractAfterBackIn}. */
+    static double retractAfterBackInFor(boolean auto) {
+        double autoIn = stick.autoRetractAfterBackIn;
+        return nn(auto && !Double.isNaN(autoIn) && autoIn >= 0.0 ? autoIn : stick.retractAfterBackIn);
+    }
     @Override protected double backTimeoutMs() { return back.backTimeoutMs; }
     @Override protected double headingKp() { return steering.headingKp; }
     @Override protected double lateralKp() { return steering.lateralKp; }

@@ -2,12 +2,15 @@ package org.firstinspires.ftc.teamcode;
 
 import org.firstinspires.ftc.teamcode.hardware.ActiveConfig;
 import org.firstinspires.ftc.teamcode.hardware.RobotIdentity;
+import org.firstinspires.ftc.teamcode.opmodes.FlowerPicker;
 import org.firstinspires.ftc.teamcode.opmodes.GardenGather;
 import org.firstinspires.ftc.teamcode.opmodes.TeleOpConfig;
 import org.firstinspires.ftc.teamcode.opmodes.auto.LaunchCards;
+import org.firstinspires.ftc.teamcode.subsystems.BeamBreakSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.ColorSensorSubsystem;
-import org.firstinspires.ftc.teamcode.subsystems.CornerWheelSubsystem;
+import org.firstinspires.ftc.teamcode.subsystems.FeedGateSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.FlowerStickSubsystem;
+import org.firstinspires.ftc.teamcode.subsystems.IndicatorSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.IntakeSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.PrefeedSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.TurretSubsystem;
@@ -75,17 +78,22 @@ public final class RobotDifferences {
                         + " team; their ports are in robot_19429.xml)",
                 () -> IntakeSubsystem.rightStarWheel = true);
         differs(RobotIdentity.TEAM_19429,
-                "New FLOWER stick with a roller on its end, a continuous-rotation servo (17 Nov 2026,"
-                        + " from the build team; its port is in robot_19429.xml)",
-                () -> FlowerStickSubsystem.roller = true);
+                "Second indicator lights on the Expansion Hub's servo port 3: the Y-cable from one port did"
+                        + " not light them all (mentor, 1 Dec 2026; its port is in robot_19429.xml)",
+                () -> IndicatorSubsystem.secondLight = true);
         differs(RobotIdentity.TEAM_19429,
-                "FLOWER stick's pivot measured in Bench: FLOWER Stick: in at 1.00, out at 0.44"
-                        + " (mentor, 20 Nov 2026; out was 0.49 from the Driver Station's recorded values"
-                        + " earlier that day, then set to 0.44 by the mentor; the swing now runs the"
-                        + " other way: was in 0.30, out 0.91 on 18 Nov)",
+                "Intake beams fitted, front of the go-rail channel on the Expansion Hub, behind it on the"
+                        + " Control Hub (mentor, 1 Dec 2026; ports in robot_19429.xml); logged only",
                 () -> {
-                    FlowerStickSubsystem.RETRACTED = 1.0;
-                    FlowerStickSubsystem.EXTENDED = 0.44;
+                    BeamBreakSubsystem.intakeFrontFitted = true;
+                    BeamBreakSubsystem.intakeBackFitted = true;
+                });
+        differs(RobotIdentity.TEAM_19429,
+                "Passive FLOWER stick, no roller (as 20245's), its pivot in at 0.37 and out at 0.915"
+                        + " (mentor, 1 Dec 2026; the roller stick before it was in 1.00, out 0.44)",
+                () -> {
+                    FlowerStickSubsystem.RETRACTED = 0.37;
+                    FlowerStickSubsystem.EXTENDED = 0.915;
                 });
         differs(RobotIdentity.TEAM_19429,
                 "Lane colour sensor's empty lane reads 0.064 (top 0.1% 0.088) since more ambient light"
@@ -145,14 +153,6 @@ public final class RobotDifferences {
                     CameraMount.mountLeftIn = 1.85;
                 });
 
-        differs(RobotIdentity.TEAM_19429,
-                "Corner wheels flat (take 2c printed mounts): both turn the other way from 20245's"
-                        + " upright SWYFT wheels; reversed on the bench and good in a GARDEN gather"
-                        + " (mentor, 28 Nov 2026)",
-                () -> {
-                    CornerWheelSubsystem.leftReversed = true;
-                    CornerWheelSubsystem.rightReversed = false;
-                });
 
         differs(RobotIdentity.TEAM_19429,
                 "Home switch calibrated on Bench: Turret: band 8.9 deg wide counter-clockwise, 8.6"
@@ -168,6 +168,43 @@ public final class RobotDifferences {
                         + " from its starts, zero on the mark, holding at the 5 deg aim offset (mentor,"
                         + " 28 Nov 2026)",
                 () -> TurretSubsystem.homeSweep = true);
+
+
+        differs(RobotIdentity.TEAM_19429,
+                "Feed gate blocks at 0.75, not the shared 0.82 (mentor, 1 Dec 2026)",
+                () -> FeedGateSubsystem.blockingPosition = 0.75);
+        differs(RobotIdentity.TEAM_19429,
+                "A second colour sensor at spot 3 of 4 (I2C bus 3) calls the lane full, the entrance sensor keeping"
+                        + " colours, count and reject: its entrance full was wrong both ways in the 29 Nov Autos;"
+                        + " a trial, to see how often spot 3 is right (mentor, 1 Dec 2026)",
+                () -> ColorSensorSubsystem.spot3Full = true);
+        differs(RobotIdentity.TEAM_19429,
+                "Full when either colour sensor holds a piece, spot 3 or the entrance: spot 3 alone missed 5 of 8"
+                        + " real 4s after a FLOWER pick in the 1 Dec R-Solos (the 4th rests under the entrance), and"
+                        + " neither was ever full with fewer than 4 (mentor, 2 Dec 2026)",
+                () -> ColorSensorSubsystem.spot3OrEntranceFull = true);
+        differs(RobotIdentity.TEAM_19429,
+                "Full holds until the feed gate opens or an eject: in the 1 Dec 22:10 R-Solo the 4th piece rolled off"
+                        + " the entrance sensor as the robot drove back, the light went out and the intake ran again"
+                        + " for 1.1 s until spot 3 called it (mentor, 2 Dec 2026)",
+                () -> ColorSensorSubsystem.fullHoldsUntilFeed = true);
+        differs(RobotIdentity.TEAM_19429,
+                "Gate beam fitted behind the feed gate, under the ball that waits there (Expansion Hub digital 5):"
+                        + " an Auto volley also ends once it has stayed clear gateClearEmptyS with nothing at the"
+                        + " entrance sensor, instead of feeding an empty lane to its set time (mentor, 2 Dec 2026)",
+                () -> {
+                    BeamBreakSubsystem.throatFitted = true;
+                    BeamBreakSubsystem.throatBehindGate = true;
+                });
+
+        differs(RobotIdentity.TEAM_19429,
+                "Auto FLOWER picks: the MASTER pick (the full dwell, backing all the way out), and the stick"
+                        + " down until 16 in past the nearest the push got; the button pick keeps the shared"
+                        + " routine and 10 in (mentor, 2 Dec 2026)",
+                () -> {
+                    FlowerPicker.autoRoutine = FlowerPicker.AutoRoutine.MASTER;
+                    FlowerPicker.stick.autoRetractAfterBackIn = 16.0;
+                });
 
         // ---------------------------------------------------------------- 20245 (Ultraviolet)
         // The shared values were mostly measured on 20245.
@@ -192,8 +229,23 @@ public final class RobotDifferences {
                         + " doc/robot-todo.md step 9 has the backward drive that must pass first, and the lane"
                         + " sensor to re-measure with the plate)",
                 () -> IntakeSubsystem.holdsLoadDrivingBackward = true);
+        differs(RobotIdentity.TEAM_20245,
+                "Prefeed servo turns the wrong way: reversed, as 19429's (mentor, 2 Dec 2026)",
+                () -> PrefeedSubsystem.reversed = true);
+        differs(RobotIdentity.TEAM_20245,
+                "Keeps our own NECTAR when nothing has decided it this run (a TeleOp with no Auto before it, a"
+                        + " bench); the other alliance's is still rejected, and an Auto's NECTAR row still decides"
+                        + " (mentor, 2 Dec 2026)",
+                () -> ColorSensorSubsystem.keepOwnNectarByDefault = true);
+        differs(RobotIdentity.TEAM_20245,
+                "New transfer's feed gate: blocks at 0, open to feed at 0.4 (mentor, 2 Dec 2026; 0.2 blocked at first)",
+                () -> {
+                    FeedGateSubsystem.blockingPosition = 0.0;
+                    FeedGateSubsystem.feedingPosition = 0.4;
+                });
         // Corner wheels: both robots have them (mentor, 26 Nov 2026), so CornerWheelSubsystem.fitted is on in
-        // the shared value and no robot has a line here.
+        // the shared value and no robot has a line here. 19429's, mounted sideways like 20245's since
+        // 1 Dec 2026, turn the shared way (left not reversed, right reversed; mentor, bench).
     }
 
     /**
