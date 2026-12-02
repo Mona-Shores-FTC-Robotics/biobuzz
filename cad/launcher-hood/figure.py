@@ -15,12 +15,15 @@ def path(piece, R, z0, speed, el, dt=0.002):
     p = PIECES[piece]; k = drag_k(p)
     X, Z = AIM_X + R, z0; vx, vz = -speed * math.cos(math.radians(el)), speed * math.sin(math.radians(el))
     xs, zs = [X], [Z]
+    scores = fly(piece, R, z0, speed, el)
     for _ in range(2000):
         s = math.hypot(vx, vz); vx += -k * s * vx * dt; vz += (-G - k * s * vz) * dt; X += vx * dt; Z += vz * dt
         xs.append(X); zs.append(Z)
         v, w = world_to_rocker(X, Z)
-        if v < OPEN - 1.5 or Z < 0: break
-    return np.array(xs), np.array(zs)
+        r = p["d"] / 2
+        if not scores and v < OPEN + r: break                 # a miss: stop where it meets the CELL's mouth
+        if Z < 0 or (v < OPEN and (w < FLOOR + r or v < BACK + r)): break   # lands on the CELL's floor or back
+    return np.array(xs), np.array(zs), scores
 
 fig = plt.figure(figsize=(17, 10.5))
 gs = fig.add_gridspec(2, 3, width_ratios=[1.05, 1.6, 0.0001], height_ratios=[1, 0.55])
@@ -62,22 +65,34 @@ ax.set_xlabel("mm along the shot (turret axis at 0)"); ax.set_ylabel("mm above t
 ax.set_title("Hood A, side view (turret at home)", fontsize=12)
 
 # ---- right top: paths to the CELL ----
-cell = [rocker_to_world(*q) for q in ((OPEN, FLOOR), (BACK, FLOOR), (BACK, ROOF), (OPEN, ROOF))]
-bx.add_patch(Polygon(cell, closed=False, fill=False, ec="k", lw=2.5))
-bx.text(cell[1][0] - 4, cell[1][1] - 5, "raised CELL", fontsize=9)
+def hive_pt(v, w):
+    X, Z = rocker_to_world(v, w)
+    return X - AIM_X, Z        # plotted, like the paths, from the CELL's aim point
+for end, lw, label in ((1, 2.5, "raised CELL (ours)"), (-1, 1.5, "lowered CELL")):
+    cell = [hive_pt(end * a, b) for a, b in ((OPEN, FLOOR), (BACK, FLOOR), (BACK, ROOF), (OPEN, ROOF))]
+    bx.add_patch(Polygon(cell, closed=False, fill=False, ec="k", lw=lw))
+    top = max(cell, key=lambda q: q[1])
+    bx.text(top[0] + (4 if end > 0 else -2), top[1] + 2, label, fontsize=8.5)
+ax_x, ax_z = hive_pt(0, 0)
+bx.plot([ax_x], [ax_z], "ko", ms=5); bx.text(ax_x + 1.5, ax_z - 3.5, "axle", fontsize=8)
+bx.plot(*zip(hive_pt(-BACK, (FLOOR + ROOF) / 2), hive_pt(BACK, (FLOOR + ROOF) / 2)), color="k", lw=1, ls=":")
+bx.axhline(0, color="#999", lw=1)
+bx.text(-10, 1, "tiles", fontsize=8, color="#777")
 el_p, sr_p = bounce(phi, *POLLEN_NOMINAL)
 wheels = tuned_wheel_speeds(phi, (34.5, 39, 52.5, 74))
 for R in (34.5, 39, 52.5, 74):
     zp = exit_height_in(phi, 35.55); zn = exit_height_in(phi, 45.7)
-    xs, zs = path("POLLEN", R, zp, wheels[R] * sr_p, el_p); bx.plot(xs - AIM_X, zs, color=GOLD, lw=2)
+    xs, zs, ok = path("POLLEN", R, zp, wheels[R] * sr_p, el_p); bx.plot(xs - AIM_X, zs, color=GOLD, lw=2)
+    if not ok: bx.plot(xs[-1] - AIM_X, zs[-1], "x", color=GOLD, ms=9, mew=2)
     for e in (0.3, 0.55):
         el, sr = bounce(phi, e, POLLEN_NOMINAL[1])
-        xs, zs = path("NECTAR", R, zn, wheels[R] * sr, el); bx.plot(xs - AIM_X, zs, color=PURPLE, lw=1, ls="--")
+        xs, zs, ok = path("NECTAR", R, zn, wheels[R] * sr, el); bx.plot(xs - AIM_X, zs, color=PURPLE, lw=1, ls="--")
+        if not ok: bx.plot(xs[-1] - AIM_X, zs[-1], "x", color=PURPLE, ms=9, mew=2)
     bx.plot([R], [zp], "o", color="k", ms=4); bx.text(R + 1, zp - 4, f"{R:g} in", fontsize=8)
-bx.set_xlim(-12, 80); bx.set_ylim(10, 92)
+bx.set_xlim(-42, 80); bx.set_ylim(0, 92)
 bx.set_aspect("equal"); bx.grid(alpha=0.25)
 bx.set_xlabel("inches from the CELL's aim point (the robot's launch range)"); bx.set_ylabel("inches above the floor")
-bx.set_title(f"Hood A from 34.5 (FIX_TIP, CLOSE Square), 39 (AUTO_HIVE), 52.5 (START, WALL Square), 74 in:\nPOLLEN (gold) at {el_p:.0f}°; NECTAR (dashed) bouncing e 0.30 and 0.55 at the same wheel speed",
+bx.set_title(f"Hood A from 34.5 (FIX_TIP, CLOSE Square), 39 (AUTO_HIVE), 52.5 (START, WALL Square), 74 in:\nPOLLEN (gold) at {el_p:.0f}°; NECTAR (dashed) bouncing e 0.30 and 0.55 at the same wheel speed (x: misses)",
              fontsize=10)
 bx.invert_xaxis()
 
