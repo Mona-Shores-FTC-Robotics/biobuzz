@@ -45,9 +45,21 @@ public class BeamBench extends RobotOpMode {
     private static final String[] LABELS = {"FRONT", "BACK", "GATE"};
     private static final String[] NAMES = {DeviceNames.INTAKE_FRONT_BEAM, DeviceNames.INTAKE_BACK_BEAM, DeviceNames.GATE_BEAM};
     private static final String[] KEYS = {"IntakeFront", "IntakeBack", "Gate"};
+    /**
+     * Each receiver socket's other signal pin (mentor, 2 Dec 2026: all three read broken and never changed):
+     * shown under its beam, so a beam wired to the other pin shows there.
+     */
+    private static final String[] OTHER_NAMES = {DeviceNames.INTAKE_FRONT_BEAM_OTHER_PIN,
+            DeviceNames.INTAKE_BACK_BEAM_OTHER_PIN, DeviceNames.GATE_BEAM_OTHER_PIN};
+    /** The channel each name above is read on, for the screen: the code's beam, then the other pin. */
+    private static final String[] CHANNELS = {"ch 1", "ch 5", "ch 5"};
+    private static final String[] OTHER_CHANNELS = {"ch 0", "ch 4", "ch 4"};
 
     private final DigitalChannel[] beams = new DigitalChannel[NAMES.length];
     private final BeamSpotTally[] tallies = new BeamSpotTally[NAMES.length];
+    private final DigitalChannel[] others = new DigitalChannel[NAMES.length];
+    private final boolean[] otherBroken = new boolean[NAMES.length];
+    private final int[] otherChanges = new int[NAMES.length];
     private int truth;
     private boolean intakeOn;
     private boolean crossWas, upWas, downWas, triangleWas;
@@ -58,6 +70,8 @@ public class BeamBench extends RobotOpMode {
             beams[i] = hardwareMap.tryGet(DigitalChannel.class, NAMES[i]);
             if (beams[i] != null) beams[i].setMode(DigitalChannel.Mode.INPUT);
             tallies[i] = new BeamSpotTally();
+            others[i] = hardwareMap.tryGet(DigitalChannel.class, OTHER_NAMES[i]);
+            if (others[i] != null) others[i].setMode(DigitalChannel.Mode.INPUT);
             log.event("beam bench: " + LABELS[i] + " " + (beams[i] == null ? "not installed" : "found"));
         }
         // The bench takes every piece in: no NECTAR reject, which would otherwise run the intake backwards on
@@ -113,6 +127,7 @@ public class BeamBench extends RobotOpMode {
                         t.lastBreakMs() < FLICKER_MS ? " (flicker)" : ""));
             }
             log.put("/BeamBench/" + KEYS[i] + "Broken", t.broken() ? 1 : 0);
+            if (others[i] != null) log.put("/BeamBench/" + KEYS[i] + "OtherPinBroken", otherBroken[i] ? 1 : 0);
         }
         log.put("/BeamBench/Truth", truth);
         show();
@@ -124,6 +139,14 @@ public class BeamBench extends RobotOpMode {
         for (int i = 0; i < NAMES.length; i++) {
             if (beams[i] != null) {
                 tallies[i].step(nowMs, BeamBreakSubsystem.brokenReadsLow != beams[i].getState(), truth, FLICKER_MS);
+            }
+            if (others[i] != null) {
+                boolean broken = BeamBreakSubsystem.brokenReadsLow != others[i].getState();
+                if (broken != otherBroken[i]) {
+                    otherChanges[i]++;
+                    log.event("beam bench: " + LABELS[i] + " other pin " + (broken ? "blocked" : "clear"));
+                }
+                otherBroken[i] = broken;
             }
         }
     }
@@ -153,6 +176,12 @@ public class BeamBench extends RobotOpMode {
             // One word a person reads from across the pit: BLOCKED in green (a ball is there), clear in plain.
             display.line(Display.huge(LABELS[i] + ": " + (t.broken() ? "BLOCKED" : "clear"),
                     t.broken() ? Display.Level.OK : null));
+            if (others[i] != null) {
+                // The socket's other pin: if this one follows your hand and the line above does not, the
+                // signal wire is on this pin.
+                display.line(String.format(Locale.US, "<big><b>other pin (%s): %s</b></big> · %d changes · main pin (%s) %d breaks",
+                        OTHER_CHANNELS[i], otherBroken[i] ? "BLOCKED" : "clear", otherChanges[i], CHANNELS[i], t.breaks()));
+            }
             display.line(String.format(Locale.US, "<small>%d breaks · last %s · %d flickers · %d with lane empty</small>",
                     t.breaks(), ms(t.lastBreakMs()), t.flickers(), t.emptyBreaks()));
             display.line("<small>Broken by balls in: " + shares(t) + "</small>");

@@ -197,6 +197,7 @@ public class BeamBreakSubsystem implements Subsystem {
         if (DeviceNames.LANE_BEAM.equals(name)) return "BeamBreakSubsystem.laneFitted";
         if (DeviceNames.INTAKE_FRONT_BEAM.equals(name)) return "BeamBreakSubsystem.intakeFrontFitted";
         if (DeviceNames.INTAKE_BACK_BEAM.equals(name)) return "BeamBreakSubsystem.intakeBackFitted";
+        if (name.endsWith("OtherPin")) return "(none: Bench: Beams reads it)";
         return "(no switch)";
     }
 

@@ -215,6 +215,17 @@ public final class DeviceNames {
     public static final String INTAKE_BACK_BEAM = "intakeBackBeam";
 
     /**
+     * Each beam's receiver socket's other signal pin: the first channel of the pair, where the code reads
+     * the second (mentor, 2 Dec 2026: all three beams read broken and never changed, so the signal may be on
+     * the other pin). Read only by Bench: Beams, to show which pin carries the beam; nothing else uses them.
+     */
+    public static final String INTAKE_FRONT_BEAM_OTHER_PIN = "intakeFrontBeamOtherPin";
+    /** {@link #INTAKE_BACK_BEAM}'s socket's other pin, as {@link #INTAKE_FRONT_BEAM_OTHER_PIN}. */
+    public static final String INTAKE_BACK_BEAM_OTHER_PIN = "intakeBackBeamOtherPin";
+    /** {@link #GATE_BEAM}'s socket's other pin, as {@link #INTAKE_FRONT_BEAM_OTHER_PIN}. */
+    public static final String GATE_BEAM_OTHER_PIN = "gateBeamOtherPin";
+
+    /**
      * The left front corner wheel ({@code doc/corner-wheels.md}): an upright 3.5 in SWYFT Intake Wheel at
      * the left front corner, axle pointing forward, spun by this continuous-rotation servo so its bottom
      * edge sweeps a POLLEN at the corner into the intake ({@code subsystems/CornerWheelSubsystem}).
@@ -348,7 +359,10 @@ public final class DeviceNames {
             new Device(GATE_BEAM, Kind.DIGITAL),
             new Device(LANE_BEAM, Kind.DIGITAL),
             new Device(INTAKE_FRONT_BEAM, Kind.DIGITAL),
-            new Device(INTAKE_BACK_BEAM, Kind.DIGITAL)));
+            new Device(INTAKE_BACK_BEAM, Kind.DIGITAL),
+            new Device(INTAKE_FRONT_BEAM_OTHER_PIN, Kind.DIGITAL),
+            new Device(INTAKE_BACK_BEAM_OTHER_PIN, Kind.DIGITAL),
+            new Device(GATE_BEAM_OTHER_PIN, Kind.DIGITAL)));
 
     /**
      * The turret's home switch ({@link #TURRET_HOME}), optional as the {@link #BEAM_BREAKS} are: being
