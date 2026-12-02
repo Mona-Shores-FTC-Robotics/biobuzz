@@ -329,8 +329,7 @@ public final class DeviceNames {
      * old stick. The turret's home switch is optional on both ({@link #TURRET_HOME_SWITCH}).
      */
     public static final List<Device> ROBOT_19429 = with(COMPETITION_ROBOT,
-            new Device(INTAKE_STARS_RIGHT, Kind.CR_SERVO),
-            new Device(FLOWER_ROLLER, Kind.CR_SERVO));
+            new Device(INTAKE_STARS_RIGHT, Kind.CR_SERVO));
 
     /**
      * Every device name the code knows about, on any robot — the union of the
@@ -393,6 +392,14 @@ public final class DeviceNames {
     public static final List<Device> SPOT3_COLOR_SENSOR = Collections.singletonList(
             new Device(LANE_COLOR_SENSOR, Kind.I2C));
 
+    /**
+     * The FLOWER stick's roller ({@link #FLOWER_ROLLER}), optional: 19429's roller stick gave way to a passive
+     * stick (1 Dec 2026) and its servo port went to the right corner wheel (2 Dec 2026). Asked for only with
+     * {@code FlowerStickSubsystem.roller} on.
+     */
+    public static final List<Device> FLOWER_ROLLER_STICK = Collections.singletonList(
+            new Device(FLOWER_ROLLER, Kind.CR_SERVO));
+
     /** The second indicator lights ({@link #INDICATOR_2}), optional as the {@link #BEAM_BREAKS} are. */
     public static final List<Device> SECOND_INDICATOR = Collections.singletonList(
             new Device(INDICATOR_2, Kind.SERVO));
@@ -402,7 +409,8 @@ public final class DeviceNames {
      * {@link #CORNER_WHEELS}, {@link #SECOND_INDICATOR} and {@link #SPOT3_COLOR_SENSOR}.
      */
     public static final List<Device> COMPETITION_OPTIONAL =
-            union(BEAM_BREAKS, TURRET_HOME_SWITCH, CORNER_WHEELS, SECOND_INDICATOR, SPOT3_COLOR_SENSOR);
+            union(BEAM_BREAKS, TURRET_HOME_SWITCH, CORNER_WHEELS, SECOND_INDICATOR, SPOT3_COLOR_SENSOR,
+                    FLOWER_ROLLER_STICK);
 
     public static final List<Device> ALL = union(ROBOT_19429, COMPETITION_ROBOT, LAUNCHER_BENCH, COMPETITION_OPTIONAL);
 

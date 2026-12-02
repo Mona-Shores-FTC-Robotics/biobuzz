@@ -90,12 +90,10 @@
                  31 Oct 2026: not yet confirmed with the build team. Rewire to
                  match this file or edit this file to match the robot. -->
 
-            <!-- FLOWER stick roller: a continuous-rotation servo on the end
-                 of the new FLOWER stick (17 Nov 2026), on servo port 0, where
-                 the stick's pivot servo was. The code spins it while the
-                 stick is down. 19429 only so far. The pivot moved to the
-                 Expansion Hub's servo port 5 (below). -->
-            <ContinuousRotationServo name="flowerRoller" port="0" />
+            <!-- Right corner wheel (CornerWheelSubsystem) on this hub's servo port 0
+                 (mentor, 2 Dec 2026), where the FLOWER stick's roller was until the
+                 passive stick replaced it (1 Dec 2026). -->
+            <ContinuousRotationServo name="cornerWheelRight" port="0" />
 
             <!-- The indicator lights: goBILDA RGB Indicator Lights, more than
                  one, Y-cabled to this one servo port 1, so software sees one
@@ -183,7 +181,8 @@
                  CornerWheelSubsystem.fitted is on in the shared value). Servo count: R503
                  allows 8, and 19429 has 9 with these: an open item in doc/robot-todo.md. -->
             <ContinuousRotationServo name="cornerWheelLeft"  port="1" />
-            <ContinuousRotationServo name="cornerWheelRight" port="2" />
+            <!-- The right corner wheel moved to the Control Hub's servo port 0 (2 Dec 2026);
+                 this hub's port 2 is free. -->
 
             <!-- The second indicator lights (mentor, 1 Dec 2026): the Y-cable from the Control Hub's
                  servo port 1 did not light them all, so these are on a port of their own and shown
