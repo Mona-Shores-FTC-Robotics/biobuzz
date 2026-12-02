@@ -30,22 +30,30 @@ says what it decides. Take a line off here when its item below is done.
 
 ## Turret hood A (2 Dec 2026, 20245 first, the new transfer fitted, HIVE upright, a phone at 240 fps) [cad/launcher-hood, branch claude/launcher-hood]
 
-- [ ] **Fit, before printing:** with the turret at home, check the channel V59 hangs on against `cad/launcher-hood/README.md`:
+- [ ] **POLLEN's centring, before printing** (the one number hood A depends on): hood off, turret at home, film the
+      top of the column side-on at 240 fps with a ruler in frame, 10 POLLEN at the launch speed. **Good:** every POLLEN
+      rises within 4.5 mm of the column centre along the shot (fore and aft). **Stop:** some are further out, away from
+      where the hood sits (the back) → print hood B instead of A (8 mm), and shoot from 40 in or more: B's shots from
+      34–39 in reach the CELL rising.
+- [ ] **Fit:** with the turret at home, check the channel V59 hangs on against `cad/launcher-hood/README.md`:
       V59's back on the channel's web, its bottom on the turret, the two M4 × 10 into the Dual Block, and the channel's top
       end 96 mm above the turret (Z 438.8), with nothing on it but the Mini Quad Block, which comes off. **Stop:** the channel
       is shorter or taller → `CHANNEL_TOP` in `parts.py`, print again.
 - [ ] **Clearance:** with A fitted, turn the turret through its whole arc by hand, and pass a NECTAR and a POLLEN up the
-      column by hand. **Good:** nothing rubs; the robot still fits the 18 in sizing box (A's top is 17.5 in); the cap sits down over the channel with no rattle. **Stop:**
-      a NECTAR touches the face's bottom edge on the way up → the bottom edge goes back 2 mm (`X_B` in `shot_model.py`).
-- [ ] **Both pieces hit the face:** film side-on at 240 fps, 10 POLLEN and 10 NECTAR from `RIGHT_AUTO_HIVE`, turret
-      locked. **Good:** every piece touches the flat face, and the exit angles agree within about 3°. Write the angle
-      measured off the video in the PR; the model says 63–70°. **Stop:** a POLLEN leaves straight up → it is more than
-      8 mm off centre at the hood; check the transfer before changing the hood.
-- [ ] **Scoring:** 10 of each from 42, 50 and 58 in, at the table's speed. **Good:** POLLEN ≥ 8/10 at each range.
-      NECTAR scores like POLLEN at the same speed. Retune the table rows for POLLEN if it is short or long everywhere.
-      **Stop:** NECTAR is consistently short or long against POLLEN at every range → its bounce or its exit speed
-      differs. Say by how many ticks; it needs its own speed offset (software, after the code freeze, mentor's call).
-- [ ] **19429:** fit the same hood once 20245's check passes; then the scoring check, 10 of each from 50 in.
+      column by hand. **Good:** nothing rubs; the robot still fits the 18 in sizing box (A's top is 17.7 in); the cap sits
+      down over the channel with no rattle. **Stop:** a NECTAR touches the face's bottom edge on the way up → the bottom
+      edge goes back 2 mm (`X_B` in `shot_model.py`).
+- [ ] **Both pieces hit the face:** film side-on at 240 fps, 10 POLLEN and 10 NECTAR from `RIGHT_AUTO_HIVE` (39 in),
+      turret locked. **Good:** every piece touches the flat face, and the exit angles agree within about 2°. Write the
+      angle measured off the video in the PR; the model says 70–75°. **Stop:** a POLLEN leaves straight up → it was more
+      than 4.5 mm off centre; see the first check.
+- [ ] **Scoring, then retune the table:** 10 of each from 34.5, 39, 43.5 and 52.5 in (`RIGHT_AUTO_FIX_TIP`,
+      `RIGHT_AUTO_HIVE`, `LEFT_AUTO_OFFSET`, `RIGHT_START`), trimming each range until POLLEN scores; write the rows.
+      Expect the long rows to rise about 8 % against the short ones. **Good:** POLLEN ≥ 8/10 at each range, and NECTAR
+      scores like POLLEN at the same speed. **Stop:** NECTAR is consistently short or long against POLLEN at every range
+      → its bounce or its exit speed differs. Say by how many ticks; it needs its own speed offset (software, after the
+      code freeze, mentor's call).
+- [ ] **19429:** fit the same hood once 20245's checks pass; then the scoring check, 10 of each from 39 in.
 
 ## R-Solo's third volley: the gate waits for the aim, and NECTAR OFF faces the HIVE (29 Nov 2026, either robot, HIVE upright, LEFT CELL up)
 

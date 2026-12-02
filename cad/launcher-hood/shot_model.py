@@ -84,7 +84,9 @@ if __name__ == "__main__":
 X_B, Z_B, BACK_X = -50.0, 345.0, -55.8
 POLLEN_OFF_MM = 8.0
 # name: (face angle from vertical, deg; how far off centre, mm away from the hood, a POLLEN may be and still land on the flat)
-CANDIDATES = {"A 15°": (15.0, 8.0), "B 17.5°": (17.5, 12.0), "C 12.5°": (12.5, 3.0)}
+# A is the steepest face whose top stays under 450 mm (17.7 in) while catching a POLLEN 4.5 mm off centre: steep enough
+# that the shot is falling at the CELL from 34.5 in (RIGHT_AUTO_FIX_TIP, the CLOSE Square spots) across the bounce band.
+CANDIDATES = {"A 11.5°": (11.5, 4.5), "B 15°": (15.0, 8.0), "C 10.5°": (10.5, 2.5)}
 TABLE = [(35, 1495), (37, 1495), (39, 1495), (42, 1495), (45, 1500), (48, 1505), (51, 1520), (55, 1550), (58, 1590),
          (63, 1635), (67, 1755), (74, 1795)]
 
@@ -95,7 +97,7 @@ def contact_s(phi, r_mm, x0_mm):
 
 def face_length(phi, pollen_off_mm=POLLEN_OFF_MM):
     """long enough for a POLLEN pollen_off_mm off centre (away from the hood) to touch 8 mm or more below the top"""
-    return math.ceil((contact_s(phi, 71.1 / 2, pollen_off_mm) + 8) / 5) * 5
+    return math.ceil(contact_s(phi, 71.1 / 2, pollen_off_mm) + 8)
 
 def exit_height_in(phi, r_mm, x0_mm=0.0):
     ph = math.radians(phi); s = contact_s(phi, r_mm, x0_mm)
@@ -128,12 +130,12 @@ def evaluate(phi, ranges=(35, 42, 50, 58, 66, 74)):
 
 RANGES = (35, 42, 50, 58, 66, 74)
 
-def tuned_wheel_speeds(phi):
+def tuned_wheel_speeds(phi, ranges=RANGES):
     """Per range: the speed off the wheels the table would hold, tuned on POLLEN at its nominal bounce."""
     elp, srp = bounce(phi, *POLLEN_NOMINAL)
     zp = exit_height_in(phi, 71.1 / 2)
     out = {}
-    for R in RANGES:
+    for R in ranges:
         w = speed_window("POLLEN", R, zp, elp, step=0.5)
         out[R] = (w[0] + w[1]) / 2 / srp
     return out

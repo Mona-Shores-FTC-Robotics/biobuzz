@@ -27,12 +27,12 @@ gs = fig.add_gridspec(2, 3, width_ratios=[1.05, 1.6, 0.0001], height_ratios=[1, 
 ax = fig.add_subplot(gs[:, 0]); bx = fig.add_subplot(gs[0, 1]); tx = fig.add_subplot(gs[1, 1]); tx.axis("off")
 
 # ---- left: hood A, side view ----
-phi, off = CANDIDATES["A 15°"]
+phi, off = CANDIDATES["A 11.5°"]
 pts, (xt, zt) = profile(phi, off)
 ax.add_patch(Polygon(pts, fc=RED, alpha=0.22, ec=RED, lw=1.5))
 ax.plot([p[0] for p in pts[2:4]], [p[1] for p in pts[2:4]], color=RED, lw=4)
 ax.add_patch(Rectangle((-67.8, 342.8), 12, 96, fc="#888", alpha=0.35, ec="none"))
-_ct = cap_top(*CANDIDATES["A 15°"]); _xl = CHANNEL_BACK - CAP_GAP - LIP_T
+_ct = cap_top(*CANDIDATES["A 11.5°"]); _xl = CHANNEL_BACK - CAP_GAP - LIP_T
 ax.add_patch(Polygon([(_xl, CHANNEL_TOP - LIP_DEPTH), (_xl, _ct), (BACK_X, _ct), (BACK_X, CHANNEL_TOP + CAP_GAP),
                       (_xl + LIP_T, CHANNEL_TOP + CAP_GAP), (_xl + LIP_T, CHANNEL_TOP - LIP_DEPTH)], fc=RED, alpha=0.4, ec=RED, lw=1))
 ax.text(-63.5, 395, "channel (existing)", fontsize=7.5, color="#444", rotation=90, ha="center", va="center")
@@ -46,7 +46,7 @@ ax.axvline(0, color="k", lw=0.6, ls="-.")
 ax.axhline(457.2, color="k", lw=1, ls="--"); ax.text(10, 459, "18 in start limit", fontsize=8)
 ph = math.radians(phi); n = np.array([math.cos(ph), -math.sin(ph)])
 for piece, x0, r, col, ls in (("NECTAR", 0, 45.7, PURPLE, "-"), ("POLLEN", 0, 35.55, GOLD, "-"),
-                               ("POLLEN", 8, 35.55, GOLD, "--"), ("POLLEN", -8, 35.55, GOLD, ":")):
+                               ("POLLEN", 4.5, 35.55, GOLD, "--"), ("POLLEN", -4.5, 35.55, GOLD, ":")):
     s = contact_s(phi, r, x0)
     c = np.array([X_B + s * math.sin(ph), Z_B + s * math.cos(ph)]) + r * n
     ax.add_patch(Circle(c, r, fill=False, ec=col, ls=ls, lw=2))
@@ -56,7 +56,7 @@ for piece, x0, r, col, ls in (("NECTAR", 0, 45.7, PURPLE, "-"), ("POLLEN", 0, 35
                 arrowprops=dict(arrowstyle="->", color=col, lw=1.6))
 ax.text(-123, 455, f"Hood A\nflat face {phi:g}° off vertical\nface {int(round(math.hypot(xt - X_B, zt - Z_B)))} mm long, 100 mm wide\n"
         f"bottom edge {-X_B:g} mm behind the axis\ntop {cap_top(phi, off):.0f} mm ({cap_top(phi, off) / 25.4:.1f} in) up\nhooks over the channel's top;\n2 screws at the bottom", fontsize=9, color=RED, va="top")
-ax.text(-123, 290, "NECTAR (purple) and POLLEN\ncentred (gold), 8 mm off\neither way (dashed, dotted):\nall land on the flat face,\nso all leave at one angle", fontsize=8.5)
+ax.text(-123, 290, "NECTAR (purple) and POLLEN\ncentred (gold), 4.5 mm off\neither way (dashed, dotted):\nall land on the flat face,\nso all leave at one angle", fontsize=8.5)
 ax.set_xlim(-125, 125); ax.set_ylim(215, 470); ax.set_aspect("equal"); ax.grid(alpha=0.25)
 ax.set_xlabel("mm along the shot (turret axis at 0)"); ax.set_ylabel("mm above the floor")
 ax.set_title("Hood A, side view (turret at home)", fontsize=12)
@@ -66,18 +66,18 @@ cell = [rocker_to_world(*q) for q in ((OPEN, FLOOR), (BACK, FLOOR), (BACK, ROOF)
 bx.add_patch(Polygon(cell, closed=False, fill=False, ec="k", lw=2.5))
 bx.text(cell[1][0] - 4, cell[1][1] - 5, "raised CELL", fontsize=9)
 el_p, sr_p = bounce(phi, *POLLEN_NOMINAL)
-wheels = tuned_wheel_speeds(phi)
-for R in (35, 50, 74):
+wheels = tuned_wheel_speeds(phi, (34.5, 39, 52.5, 74))
+for R in (34.5, 39, 52.5, 74):
     zp = exit_height_in(phi, 35.55); zn = exit_height_in(phi, 45.7)
     xs, zs = path("POLLEN", R, zp, wheels[R] * sr_p, el_p); bx.plot(xs - AIM_X, zs, color=GOLD, lw=2)
     for e in (0.3, 0.55):
         el, sr = bounce(phi, e, POLLEN_NOMINAL[1])
         xs, zs = path("NECTAR", R, zn, wheels[R] * sr, el); bx.plot(xs - AIM_X, zs, color=PURPLE, lw=1, ls="--")
-    bx.plot([R], [zp], "o", color="k", ms=4); bx.text(R - 1, zp - 4, f"{R} in", fontsize=8)
-bx.set_xlim(-12, 80); bx.set_ylim(10, 80)
+    bx.plot([R], [zp], "o", color="k", ms=4); bx.text(R + 1, zp - 4, f"{R:g} in", fontsize=8)
+bx.set_xlim(-12, 80); bx.set_ylim(10, 92)
 bx.set_aspect("equal"); bx.grid(alpha=0.25)
 bx.set_xlabel("inches from the CELL's aim point (the robot's launch range)"); bx.set_ylabel("inches above the floor")
-bx.set_title(f"Hood A from 35, 50, 74 in: POLLEN (gold) at {el_p:.0f}°; NECTAR (dashed) bouncing e 0.30 and 0.55, same wheel speed",
+bx.set_title(f"Hood A from 34.5 (FIX_TIP, CLOSE Square), 39 (AUTO_HIVE), 52.5 (START, WALL Square), 74 in:\nPOLLEN (gold) at {el_p:.0f}°; NECTAR (dashed) bouncing e 0.30 and 0.55 at the same wheel speed",
              fontsize=10)
 bx.invert_xaxis()
 
