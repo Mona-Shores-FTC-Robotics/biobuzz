@@ -237,6 +237,12 @@ public final class RobotDifferences {
                         + " bench); the other alliance's is still rejected, and an Auto's NECTAR row still decides"
                         + " (mentor, 2 Dec 2026)",
                 () -> ColorSensorSubsystem.keepOwnNectarByDefault = true);
+        differs(RobotIdentity.TEAM_20245,
+                "New transfer's feed gate: blocks at 0.2, open to feed at 0.4 (mentor, 2 Dec 2026)",
+                () -> {
+                    FeedGateSubsystem.blockingPosition = 0.2;
+                    FeedGateSubsystem.feedingPosition = 0.4;
+                });
         // Corner wheels: both robots have them (mentor, 26 Nov 2026), so CornerWheelSubsystem.fitted is on in
         // the shared value and no robot has a line here. 19429's, mounted sideways like 20245's since
         // 1 Dec 2026, turn the shared way (left not reversed, right reversed; mentor, bench).
