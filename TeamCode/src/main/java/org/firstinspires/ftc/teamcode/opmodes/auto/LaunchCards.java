@@ -776,6 +776,8 @@ public final class LaunchCards {
         private boolean first;
         private int shotsAtFeed;
         private boolean allShotsOut;
+        /** The counted last shot came with the gate beam still broken, and the feed went on (noted once). */
+        private boolean countHeldByGate;
         private String endWhy = "";
         /** 0 feeding, 1 backing out an unjam, 2 waiting for speed after it. */
         private int phase;
@@ -806,6 +808,7 @@ public final class LaunchCards {
             fedAt = Double.NaN;
             first = false;
             allShotsOut = false;
+            countHeldByGate = false;
             endWhy = "";
             phase = 0;
             pausedS = 0;
@@ -889,11 +892,23 @@ public final class LaunchCards {
                 double enough = endAfter();
                 int shots = launcher.shots();
                 allShotsOut = (volleyCard || oneCounted) && enough >= 1 && shots >= 0 && shots - shotsAtFeed >= enough;
+                // A beam behind the gate: a volley's counted last shot ends it only once the gate has been
+                // clear BeamBreakSubsystem.countedEndClearS, so a miscounted shot never stops the feed with a
+                // ball still waiting there (19429's R-Solo, 1 Dec 2026: a dip at the gate's opening counted
+                // as a shot, the 4th count came with 3 out, and the 4th ball left as the robot drove off).
+                double clearS = launcher.gateClearS();
+                if (allShotsOut && volleyCard && clearS >= 0 && clearS < BeamBreakSubsystem.countedEndClearS) {
+                    allShotsOut = false;
+                    if (!countHeldByGate) {
+                        countHeldByGate = true;
+                        note.accept(String.format(Locale.US, "%s counted its last shot with a ball at the gate:"
+                                + " feeding on until the gate clears", name));
+                    }
+                }
                 if (allShotsOut) endWhy = ", ended at the last counted shot";
                 if (allShotsOut || !volleyCard) return allShotsOut;
                 // A beam behind the gate: the volley's last ball has passed the gate once it stays clear
                 // with the lane empty. It sees no jam at the wheels; a lane jam is the lane entry's.
-                double clearS = launcher.gateClearS();
                 if (clearS < 0) return false;
                 FeedWatch.Verdict verdict = watch.stepBehindGate(now, clearS, launcher.lane(),
                         BeamBreakSubsystem.gateClearEmptyS, BeamBreakSubsystem.stuckGapS);
