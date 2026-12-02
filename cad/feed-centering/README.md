@@ -52,14 +52,16 @@ flywheel toward the other. Feeder axles at z 6, flywheel axles at z 150.
 | Bore | 101.5 mm | 95.9 mm | 94.0 mm | 107 mm |
 | Room each side | 4.3 mm | 2.1 mm | 1.3 mm | 6 mm |
 
-**POLLEN: the leaves.** Each leaf is 28 mm wide, held at its root in a slot in a block at the bottom of the guide.
-Its ball-side face, from the column's centre:
+**POLLEN: the leaves.** Each leaf is 28 mm wide. Its root is 3 mm thick whatever the leaf's thickness, so every leaf
+fits one snug slot (0.15 mm clearance) in a block at the bottom of the guide, and is pinned there by a set screw
+through a hole in the root: it cannot rattle, slide down or pull up. Above the slot it thins to the leaf's own
+thickness. Its ball-side face, from the column's centre:
 
 | z | 52 (leaves the slot) | 72 | 92 | 105 to 126 | 132 (tip) |
 |---|---|---|---|---|---|
 | Face | 49.1 mm | 43.4 | 37.8 | **33.5**: a centred POLLEN (radius 35.55) presses each leaf 2 mm | 37.0, curled out |
 
-- A POLLEN off centre meets the near leaf early (10 mm off: at about z 60) and is pushed back over the ramp; by z 105
+- A POLLEN off centre meets the near leaf early (10 mm off: at about z 64; 5 mm off: about z 83) and is pushed back over the ramp; by z 105
   both leaves have it, and they hold it to the grab.
 - A NECTAR pushes both leaves back into their pockets (face to about 45.7 mm) and rides the rigid bore beside them.
 - **Nothing faces a ball:** the leaf leaves its slot 2 mm outboard of the face below it, its tip curls the way the
@@ -68,8 +70,10 @@ Its ball-side face, from the column's centre:
 | Leaf | Stiffness (at the hold) | POLLEN 10 mm off: push back | NECTAR: each leaf presses | Bending strain (PETG yields near 4 %) |
 |---|---|---|---|---|
 | 1.0 mm | 0.05 N/mm | 0.5 N | 0.6 N | 0.4 % |
-| **1.2 mm, the starting one** | 0.08 N/mm | 0.8 N | 1.0 N | 0.5 % |
-| 1.5 mm | 0.16 N/mm | 1.6 N | 2.0 N | 0.6 % |
+| **1.2 mm, the starting one** | 0.09 N/mm | 0.9 N | 1.1 N | 0.5 % |
+| 1.5 mm | 0.17 N/mm | 1.7 N | 2.1 N | 0.65 % |
+
+A simple beam estimate (E = 2000 MPa assumed for printed PETG, not measured); `verify.py` prints how.
 
 **The block at the leaves' roots** sticks into the funnel's mouth; its face clears a centred NECTAR by 1.3 mm, like
 the bore (checked on the solid at every height from z 35 up).
@@ -106,11 +110,12 @@ So: model both pieces as arriving on the column's centre line, and check POLLEN'
 | `pollen_leaf_in_place.step` | The 1.2 mm leaf where it sits in that guide, same coordinates | |
 | `nectar_launch_guide_v2_source.step` | v2, cut out of the export, that v4 is built on | |
 | `parts.py` | Makes them. Every size is a constant at the top | `pip install cadquery scipy` |
+| `verify.py` | Re-derives every number in this file from the STEPs; given the launcher export, also checks both sides' clearance against every part | |
 
 **Print the guide:** PETG, 0.2 mm layers, 4 walls, 40% gyroid, outer face on the bed, no supports (the leaf slot's
 roof bridges 40 mm). 26 mm tall as it prints.
 
-**Print the leaves standing on edge, as exported** (100 × 20 mm footprint; 28 mm tall, 40 mm at the root's head): one
+**Print the leaves standing on edge, as exported** (100 × 25 mm footprint; 28 mm tall, 40 mm at the root's head): one
 straight edge on the bed, no supports. PETG, 100% infill, perimeters only if your slicer allows it. Standing up, every layer runs the leaf's whole length, so
 it bends along its lines; printed flat it could not hold its bends, and one bent across its layers snaps. A brim
 helps it stand. The face that touches the ball is the one with the 33.5 mm straight section: smooth it if it is
@@ -122,13 +127,14 @@ On the bench, before the guide goes on (the 3-hole channel covers the set screw 
 
 1. Slide a leaf up into its slot from the bottom of the guide, tip first, curl toward the column, until the head's
    shoulder stops it (the head is wider on one side only; the slot is shaped to match, so it goes in one way).
-2. An **M3 × 6 set screw** in the hole in the outer face at the bottom (tap the 2.5 mm hole, or self-tap it) presses
-   on the leaf's root, **below the face**. Snug, no more: it holds the leaf from dropping out, the head's shoulder
-   takes the upward drag. The slot fits the 1.5 mm leaf, so the screw is what holds a thinner one still.
+2. An **M3 × 5 set screw** in the hole in the outer face at the bottom (tap the 2.5 mm hole, or self-tap it): it
+   passes through the hole in the leaf's root and stops on the plastic beyond, flush with the face. It is a pin, so
+   snug is enough: it locks the leaf against sliding down (an eject runs balls down the column) and up (the head's
+   shoulder takes that too).
 3. Check by hand: push each leaf back, it swings into its pocket and springs back, rubbing nothing.
 4. Fit the guide where v2 was, the same way. The 3-hole lowside channel lies flat on its new lower outer face; its two
-   **M4 × 10** screws would reach through it: **swap them for M4 × 6** into the two 3.3 mm pilot holes there (they
-   self-tap into the PETG). They only steady the bottom end; v2's own mounting holds the guide.
+   **M4 × 10** screws would reach through it: **swap them for M4 × 6** into the two 3.3 mm pilot holes there (5 mm deep;
+   they self-tap into the PETG). They only steady the bottom end; v2's own mounting holds the guide.
 
 ## Checks still on the robot
 

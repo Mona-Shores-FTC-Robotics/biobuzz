@@ -59,11 +59,15 @@ Z_LEAF_HOLD_END = 126.0      # ...held to here...
 Z_LEAF_TIP = 132.0           # ...then the tip curls out, ending where the flywheels grab a POLLEN
 D_LEAF_TIP = 37.0
 POCKET_HALF_U = 15.5
-POCKET_D = 52.0              # the leaf swings back into this; a NECTAR presses its face to about 45.7
+POCKET_D = 53.0              # the leaf swings back into this; a NECTAR presses its face to about 45.7
 Z_POCKET_TOP = 140.0
 SLOT_CLEAR = 0.15            # per side
-SET_SCREW_Z = 34.5           # M3 set screw from the outer face onto the leaf's root: tap a 2.5 mm hole. Under the
-                             # 3-hole channel once fitted, so it must sit below the face: fit the leaves on the bench
+SET_SCREW_Z = 34.5           # an M3 x 5 set screw from the outer face, through a hole in the leaf's root, to the skin
+                             # beyond: a pin that locks the leaf both ways (tap the guide's 2.5 mm hole). Under the
+                             # 3-hole channel once fitted, so it sits below the face: fit the leaves on the bench
+LEAF_ROOT_T = 3.0            # every leaf's root, in the slot, is this thick whatever the leaf: one snug slot fits all
+LEAF_ROOT_TAPER = 5.0        # thinning from the root to the leaf over this much z, above the slot's mouth
+PIN_HOLE_D = 3.4             # the hole in the leaf's root the set screw passes through
 SKIN = 2.0                   # plastic between the slot and the ball side, below Z_LEAF_EXIT
 BOSS_HALF_U = 30.0           # covers the head's slot, U -14 to +26
 
@@ -71,7 +75,7 @@ BOSS_HALF_U = 30.0           # covers the head's slot, U -14 to +26
 # would reach 7.5 mm in. Swap them for M4 x 6, self-tapping into pilot holes. They only steady the bottom end
 SCREW_SPOTS = ((-8.0, 46.4), (16.0, 46.4))      # (U, z), measured from the export
 PILOT_D = 3.3
-PILOT_DEPTH = 6.0            # stops at D 54, 2 mm or more clear of the funnel and the leaf's slot
+PILOT_DEPTH = 5.0            # stops at D 55, clear of the funnel and the leaf's slot
 
 # ---- placement: column frame -> launcher STEP coordinates (from the STEP: turret-bearing axis, wheel axles) --------
 COLUMN_ORIGIN_COLFRAME = (-21.3, -95.4)   # the column's axis in the intermediate frame used to measure
@@ -165,15 +169,28 @@ def leaf_face_points(n=120):
     return list(zip(z, d))
 
 
+def leaf_thickness(z, t):
+    """LEAF_ROOT_T in the slot, easing to t just above the slot's mouth."""
+    if z <= Z_LEAF_EXIT:
+        return LEAF_ROOT_T
+    if z >= Z_LEAF_EXIT + LEAF_ROOT_TAPER:
+        return t
+    f = (z - Z_LEAF_EXIT) / LEAF_ROOT_TAPER
+    return LEAF_ROOT_T + (t - LEAF_ROOT_T) * (3 * f * f - 2 * f ** 3)
+
+
 def leaf_profile(t):
-    """The leaf's outline in the (D, z) plane: the face, then the face offset t outward along its normal."""
+    """The leaf's outline in the (D, z) plane: the face, then the face offset outward along its normal by the leaf's
+    thickness there (thick root, thin flexure)."""
     import numpy as np
-    p = np.array([(d, z) for z, d in leaf_face_points()])
+    pts = leaf_face_points()
+    p = np.array([(d, z) for z, d in pts])
+    tt = np.array([leaf_thickness(z, t) for z, d in pts])
     tang = np.gradient(p, axis=0)
     tang /= np.linalg.norm(tang, axis=1)[:, None]
     normal = np.stack([tang[:, 1], -tang[:, 0]], axis=1)           # points to +D for a leaf rising in z
     normal *= np.sign(normal[:, 0])[:, None]
-    back = p + t * normal
+    back = p + tt[:, None] * normal
     return [tuple(x) for x in p] + [tuple(x) for x in back[::-1]]
 
 
@@ -200,12 +217,14 @@ def shell():
 
 
 def slot_screws_pilots():
-    lo, hi = Z_BOTTOM - 1, Z_LEAF_EXIT + 2
+    lo, hi = Z_BOTTOM - 1, Z_LEAF_EXIT + 0.5
     def face(z, off):
         return d_ramp(z) + off
+    # the root's thickness is square to its slanted line; across D it is wider by 1 / cos(slant)
+    root_d = LEAF_ROOT_T * (1 + RAMP_SLOPE ** 2) ** 0.5
     def slab(z0, z1, u0, u1):
-        return dz_prism([(face(z0, -SLOT_CLEAR), z0), (face(z0, LEAF_T_MAX + SLOT_CLEAR), z0),
-                         (face(z1, LEAF_T_MAX + SLOT_CLEAR), z1), (face(z1, -SLOT_CLEAR), z1)], None, u0, u1)
+        return dz_prism([(face(z0, -SLOT_CLEAR), z0), (face(z0, root_d + SLOT_CLEAR), z0),
+                         (face(z1, root_d + SLOT_CLEAR), z1), (face(z1, -SLOT_CLEAR), z1)], None, u0, u1)
     c = SLOT_CLEAR
     cut = slab(lo, hi, -LEAF_W / 2 - c, LEAF_W / 2 + c).union(
         slab(lo, Z_LEAF_ROOT + LEAF_T_HEAD_LEN + c, -LEAF_W / 2 - c, LEAF_W / 2 + LEAF_HEAD_EXTRA + c))
@@ -218,7 +237,6 @@ def slot_screws_pilots():
     return cut
 
 
-LEAF_T_MAX = 1.5             # the slot takes the thickest leaf; a thinner one is clamped by the set screw
 
 
 def pilots():
@@ -245,9 +263,12 @@ def leaf_in_place(t=LEAF_T):
     """The leaf where it sits in the guide, column frame: its profile extruded along U, the T head at its root."""
     body = cq.Workplane("YZ").polyline(leaf_profile(t)).close().extrude(LEAF_W).translate((-LEAF_W / 2, 0, 0))
     z1 = Z_LEAF_ROOT + LEAF_T_HEAD_LEN
-    head = dz_prism([(d_ramp(Z_LEAF_ROOT), Z_LEAF_ROOT), (d_ramp(Z_LEAF_ROOT) + t, Z_LEAF_ROOT),
-                     (d_ramp(z1) + t, z1), (d_ramp(z1), z1)], None, -LEAF_W / 2, LEAF_W / 2 + LEAF_HEAD_EXTRA)
-    return body.union(head)
+    root_d = LEAF_ROOT_T * (1 + RAMP_SLOPE ** 2) ** 0.5
+    head = dz_prism([(d_ramp(Z_LEAF_ROOT), Z_LEAF_ROOT), (d_ramp(Z_LEAF_ROOT) + root_d, Z_LEAF_ROOT),
+                     (d_ramp(z1) + root_d, z1), (d_ramp(z1), z1)], None, -LEAF_W / 2, LEAF_W / 2 + LEAF_HEAD_EXTRA)
+    pin = (cq.Workplane("XZ").circle(PIN_HOLE_D / 2).extrude(-(LEAF_ROOT_T + 4))
+           .translate((0, d_ramp(SET_SCREW_Z) - 2, SET_SCREW_Z)))
+    return body.union(head).cut(pin)
 
 
 def leaf_to_print(shape):
