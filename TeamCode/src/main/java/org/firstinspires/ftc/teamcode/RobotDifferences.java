@@ -238,9 +238,9 @@ public final class RobotDifferences {
                         + " (mentor, 2 Dec 2026)",
                 () -> ColorSensorSubsystem.keepOwnNectarByDefault = true);
         differs(RobotIdentity.TEAM_20245,
-                "New transfer's feed gate: blocks at 0.2, open to feed at 0.4 (mentor, 2 Dec 2026)",
+                "New transfer's feed gate: blocks at 0, open to feed at 0.4 (mentor, 2 Dec 2026; 0.2 blocked at first)",
                 () -> {
-                    FeedGateSubsystem.blockingPosition = 0.2;
+                    FeedGateSubsystem.blockingPosition = 0.0;
                     FeedGateSubsystem.feedingPosition = 0.4;
                 });
         // Corner wheels: both robots have them (mentor, 26 Nov 2026), so CornerWheelSubsystem.fitted is on in
