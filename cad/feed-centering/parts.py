@@ -52,7 +52,7 @@ LEAF_HEAD_EXTRA = 12.0       # the head at the root: 12 mm wider on one side (+U
 LEAF_T_HEAD_LEN = 6.0        # other edge is one straight line on the bed. Its shoulder takes the ball's upward drag
 Z_LEAF_ROOT = Z_BOTTOM       # the leaf's bottom end, in its slot
 Z_LEAF_EXIT = 52.0           # where it leaves the slot into the pocket (above the two M4 screws below)
-D_LEAF_EXIT = 47.1
+D_LEAF_EXIT = 49.0           # the root block's face, SKIN inside this, then clears a centred NECTAR by 1.3 mm
 Z_LEAF_HOLD = 105.0          # centring done here...
 D_LEAF_HOLD = 33.5
 Z_LEAF_HOLD_END = 126.0      # ...held to here...
@@ -221,10 +221,21 @@ def slot_screws_pilots():
 LEAF_T_MAX = 1.5             # the slot takes the thickest leaf; a thinner one is clamped by the set screw
 
 
-def guide(v2_world):
-    """v2 + the shell, the bore and the pocket cut through both, then the leaf's boss, then its slot and screws."""
-    g = v2_world.fuse(to_world(shell().val()))
-    g = g.cut(to_world(bore().val())).cut(to_world(pocket().val()))
+def pilots():
+    cut = None
+    for u, z in SCREW_SPOTS:
+        c = cq.Workplane("XZ").circle(PILOT_D / 2).extrude(-(PILOT_DEPTH + 1)).translate((u, D_OUTER - PILOT_DEPTH, z))
+        cut = c if cut is None else cut.union(c)
+    return cut
+
+
+def guide(v2_world, leaves=True):
+    """v2 + the shell, the bore and the pocket cut through both, then the leaf's boss, then its slot and screws.
+    Without leaves: no pocket, boss or slot, just the bore and the channel screws' pilots (the fallback)."""
+    g = v2_world.fuse(to_world(shell().val())).cut(to_world(bore().val()))
+    if not leaves:
+        return g.cut(to_world(pilots().val())).clean()
+    g = g.cut(to_world(pocket().val()))
     g = g.fuse(to_world(boss().val())).cut(to_world(slot_screws_pilots().val()))
     return g.clean()
 
@@ -254,6 +265,12 @@ def column_to_print(shape):
 
 if __name__ == "__main__":
     src = cq.importers.importStep(os.path.join(HERE, "nectar_launch_guide_v2_source.step")).val()
+    for leaves, name in ((False, "nectar_launch_guide_v4_no_leaves"),):
+        g = guide(src, leaves)
+        print(name, "valid", g.isValid(), "solids", len(g.Solids()))
+        cq.exporters.export(cq.Workplane().add(g), os.path.join(HERE, f"{name}.step"))
+        for ext in ("stl", "3mf"):
+            cq.exporters.export(cq.Workplane().add(column_to_print(to_column(g))), os.path.join(HERE, f"{name}.{ext}"))
     g = guide(src)
     print("guide valid", g.isValid(), "solids", len(g.Solids()), "volume", round(g.Volume()))
     cq.exporters.export(cq.Workplane().add(g), os.path.join(HERE, "nectar_launch_guide_v4.step"))

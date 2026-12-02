@@ -55,11 +55,11 @@ flywheel toward the other. Feeder axles at z 6, flywheel axles at z 150.
 **POLLEN: the leaves.** Each leaf is 28 mm wide, held at its root in a slot in a block at the bottom of the guide.
 Its ball-side face, from the column's centre:
 
-| z | 52 (leaves the slot) | 70 | 90 | 105 to 126 | 132 (tip) |
+| z | 52 (leaves the slot) | 72 | 92 | 105 to 126 | 132 (tip) |
 |---|---|---|---|---|---|
-| Face | 47.2 mm | 42.6 | 38.0 | **33.5**: a centred POLLEN (radius 35.55) presses each leaf 2 mm | 37.0, curled out |
+| Face | 49.1 mm | 43.4 | 37.8 | **33.5**: a centred POLLEN (radius 35.55) presses each leaf 2 mm | 37.0, curled out |
 
-- A POLLEN off centre meets the near leaf early (10 mm off: at about z 55) and is pushed back over the ramp; by z 105
+- A POLLEN off centre meets the near leaf early (10 mm off: at about z 60) and is pushed back over the ramp; by z 105
   both leaves have it, and they hold it to the grab.
 - A NECTAR pushes both leaves back into their pockets (face to about 45.7 mm) and rides the rigid bore beside them.
 - **Nothing faces a ball:** the leaf leaves its slot 2 mm outboard of the face below it, its tip curls the way the
@@ -70,6 +70,9 @@ Its ball-side face, from the column's centre:
 | 1.0 mm | 0.05 N/mm | 0.5 N | 0.6 N | 0.4 % |
 | **1.2 mm, the starting one** | 0.08 N/mm | 0.8 N | 1.0 N | 0.5 % |
 | 1.5 mm | 0.16 N/mm | 1.6 N | 2.0 N | 0.6 % |
+
+**The block at the leaves' roots** sticks into the funnel's mouth; its face clears a centred NECTAR by 1.3 mm, like
+the bore (checked on the solid at every height from z 35 up).
 
 **Clearance:** everything new is inside the bore or 33.7 mm or more from the column across the lane, as v2 already
 is; the wheel stacks reach 28.6. The outside is v3's, checked on both sides against every part in the export: it
@@ -98,6 +101,7 @@ So: model both pieces as arriving on the column's centre line, and check POLLEN'
 | `nectar_launch_guide_v4.stl` / `.3mf` | The guide, outer flat face down on the bed | 2 per robot (one each side) |
 | `pollen_leaf_1p2mm.stl` / `.3mf` | The leaf, standing on edge | 2 per robot, the starting stiffness |
 | `pollen_leaf_1p0mm.*`, `pollen_leaf_1p5mm.*` | Softer and stiffer leaves | 2 of each, to try |
+| `nectar_launch_guide_v4_no_leaves.stl` / `.3mf` / `.step` | **The fallback:** the same guide with no leaves, pockets or root block. NECTAR as in v4 (94 mm by z 100), POLLEN untouched as in v3 | 2 per robot, if the leaves are dropped |
 | `nectar_launch_guide_v4.step` | The guide in the launcher assembly's coordinates: insert at the origin and it lands on v2 | |
 | `pollen_leaf_in_place.step` | The 1.2 mm leaf where it sits in that guide, same coordinates | |
 | `nectar_launch_guide_v2_source.step` | v2, cut out of the export, that v4 is built on | |
