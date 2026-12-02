@@ -86,20 +86,20 @@ public class BeamBreakSubsystem implements Subsystem {
     /**
      * With the beam behind the gate ({@link #throatBehindGate}): clear this long with the gate open and
      * the lane empty is the volley's last ball gone, and the feed ends. Longer than the gap between two
-     * balls of one volley, and long enough for the last ball to reach the wheels after it clears the
-     * beam (the feed's end idles the feeder). 0.5 s. <b>Not measured</b>: the bench check in
-     * {@code doc/robot-todo.md} films both.
+     * balls of one volley (20 to 60 ms), and than the last ball's trip from the beam to the wheels after it
+     * clears (the feed's end idles the feeder): 0.38 to 0.41 s, from the beam clearing to that ball's wheel dip,
+     * in 19429's 9 R-Solo volleys of 1 Dec 2026 (21:50 to 22:10). 0.6 s (0.5 before, which left 0.1 s).
      */
-    public static double gateClearEmptyS = 0.5;
+    public static double gateClearEmptyS = 0.6;
 
     /**
      * With the beam behind the gate ({@link #throatBehindGate}): a volley's counted last shot
-     * ({@code LaunchCards.launchAllEndAfterShots}) ends it only once the beam has been clear this long, so a
-     * miscounted shot never stops a feed with a ball still waiting at the gate (19429, 1 Dec 2026: the counter
-     * reached 4 with 3 out and the robot drove off as the 4th left). Longer than the beam's clear flickers under a
-     * waiting ball (at most 0.07 s on the 1 Dec bench); short, because after a real 4th shot the gate is already
-     * clear. 0.3 s. <b>Not measured</b>: how long a ball takes from the gate to the wheels; an R-Solo log with a
-     * launcher dip after "ended at the last counted shot" means raise it.
+     * ({@code LaunchCards.launchAllEndAfterShots}) that comes with the beam clear less than this is early, a
+     * miscounted shot with the last ball still at the gate or on its way to the wheels, and the feed goes on until
+     * the beam has been clear {@link #gateClearEmptyS} (19429, 1 Dec 2026: the counter reached 4 with 3 out and the
+     * robot drove off as the 4th left). A true last shot comes 0.38 to 0.41 s after the beam clears (see
+     * {@link #gateClearEmptyS}), so it ends the feed at once. Longer than the beam's clear flickers under a waiting
+     * ball (at most 0.07 s on the 1 Dec bench). 0.3 s.
      */
     public static double countedEndClearS = 0.3;
 

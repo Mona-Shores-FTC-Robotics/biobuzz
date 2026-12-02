@@ -892,18 +892,21 @@ public final class LaunchCards {
                 double enough = endAfter();
                 int shots = launcher.shots();
                 allShotsOut = (volleyCard || oneCounted) && enough >= 1 && shots >= 0 && shots - shotsAtFeed >= enough;
-                // A beam behind the gate: a volley's counted last shot ends it only once the gate has been
-                // clear BeamBreakSubsystem.countedEndClearS, so a miscounted shot never stops the feed with a
-                // ball still waiting there (19429's R-Solo, 1 Dec 2026: a dip at the gate's opening counted
-                // as a shot, the 4th count came with 3 out, and the 4th ball left as the robot drove off).
+                // A beam behind the gate: a volley's counted last shot that comes while a ball is still at the
+                // gate, or too soon after it cleared for that ball to have reached the wheels
+                // (BeamBreakSubsystem.countedEndClearS), is early: the feed goes on until the gate has been clear
+                // gateClearEmptyS (19429's R-Solo, 1 Dec 2026: a dip at the gate's opening counted as a shot, the
+                // 4th count came with 3 out, and the 4th ball left as the robot drove off). A count that comes
+                // later ends it at once, as without the beam.
                 double clearS = launcher.gateClearS();
-                if (allShotsOut && volleyCard && clearS >= 0 && clearS < BeamBreakSubsystem.countedEndClearS) {
-                    allShotsOut = false;
-                    if (!countHeldByGate) {
+                if (allShotsOut && volleyCard && clearS >= 0) {
+                    if (!countHeldByGate && clearS < BeamBreakSubsystem.countedEndClearS) {
                         countHeldByGate = true;
                         note.accept(String.format(Locale.US, "%s counted its last shot with a ball at the gate:"
-                                + " feeding on until the gate clears", name));
+                                + " feeding on until the gate has been clear %.1f s", name,
+                                BeamBreakSubsystem.gateClearEmptyS));
                     }
+                    if (countHeldByGate && clearS < BeamBreakSubsystem.gateClearEmptyS) allShotsOut = false;
                 }
                 if (allShotsOut) endWhy = ", ended at the last counted shot";
                 if (allShotsOut || !volleyCard) return allShotsOut;

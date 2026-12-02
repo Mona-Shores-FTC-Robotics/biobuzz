@@ -197,7 +197,8 @@ line; the `RobotDifferences` lines come with the switch item further down this g
       video, for 3 volleys, the last ball's time from leaving the gate spot to leaving the wheels.
       Also, from the log: no launcher dip after a feed that "ended at the last counted shot" (a dip then
       means the last ball reached the wheels after the feed stopped → raise
-      `BeamBreakSubsystem.countedEndClearS`, 0.3). **Stop:** a last ball left on the ramp when the feed ended → raise `BeamBreakSubsystem.gateClearEmptyS`
+      `BeamBreakSubsystem.gateClearEmptyS`, 0.6; the last ball's trip from the beam to the wheels was 0.38 to 0.41 s
+      on 1 Dec). **Stop:** a last ball left on the ramp when the feed ended → raise `BeamBreakSubsystem.gateClearEmptyS`
       (0.5) above that time; a volley ended with balls still waiting in the lane (a gap between two) →
       note the gap's ms from the video.
 
@@ -243,6 +244,9 @@ reject. Full TeamCode install (an XML changed), Activate.
       practice, watching the light.** **Good:** green before every volley of 4 after a FLOWER pick, never green with
       fewer (the drivers say so, or `read_logs.py fullcheck` on the logs). **Stop:** green with 3 in → note which
       volley; the log says which sensor called it (`/Lane/EntranceFull`, `/Lane/Spot3Full`).
+- [ ] **Full holds until a feed (`fullHoldsUntilFeed`, 19429's line, 2 Dec 2026):** in the same runs, the light
+      stays green from the first green to the volley, never dropping out on the drive back from a FLOWER. **Stop:**
+      green that never clears after a volley or an eject → bring the log.
 - [ ] **Feed gate at 0.75** (19429's line, mentor 1 Dec): Launch Test, gate shut holds a ball, opens cleanly.
 - [ ] **Spot 3's colour, NECTAR (log only so far):** Bench: Lane Full, a few red and a few blue NECTARs each parked at
       spot 3 (the last ball of a load), POLLEN between; pull the log. **Good:** `/Lane/Spot3WouldReject` is 1 under

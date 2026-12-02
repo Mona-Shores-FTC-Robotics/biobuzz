@@ -174,6 +174,7 @@ public class Robot {
         intake.holdOffWhile(colorSensor::holdingOffAfterReject);
         // And no feed opens the gate while a wrong NECTAR may still be in the lane (NectarReject.suspect).
         feedGate.shutWhile(colorSensor::wrongNectarMayBeIn);
+        colorSensor.releaseFullWhile(() -> feedGate.state() == FeedGateSubsystem.State.FEEDING);
         // A fitted throat beam past the gate counts the launches (behind the gate it cannot: the dip
         // count stays); a fitted lane beam must agree before the lane is full.
         launcher.countLaunchesBy(beams.countingThroat());

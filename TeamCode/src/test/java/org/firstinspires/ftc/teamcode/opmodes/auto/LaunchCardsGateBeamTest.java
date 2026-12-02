@@ -147,9 +147,19 @@ public class LaunchCardsGateBeamTest {
         blockedUntil = 1.6;
         fourShotsAt = 1.2;
         double ended = runToEnd(cards.launchAll(), 5);
-        assertEquals("fed on until the gate had been clear countedEndClearS", 1.6 + BeamBreakSubsystem.countedEndClearS,
+        assertEquals("fed on until the gate had been clear gateClearEmptyS", 1.6 + BeamBreakSubsystem.gateClearEmptyS,
                 ended, 0.03);
         assertNotNull(notes.toString(), note("counted its last shot with a ball at the gate"));
+        assertNotNull(notes.toString(), note("ended at the last counted shot"));
+    }
+
+    @Test
+    public void aCountedFourthShotJustAfterTheGateClearsWaitsForThatBallToReachTheWheels() {
+        blockedUntil = 1.6;
+        fourShotsAt = 1.7;             // 0.1 s after the gate cleared: the last ball is still on its way
+        lane = FeedWatch.Lane.HOLDS;   // so only the held count ends it, not the empty lane
+        double ended = runToEnd(cards.launchAll(), 5);
+        assertEquals(1.6 + BeamBreakSubsystem.gateClearEmptyS, ended, 0.03);
         assertNotNull(notes.toString(), note("ended at the last counted shot"));
     }
 
