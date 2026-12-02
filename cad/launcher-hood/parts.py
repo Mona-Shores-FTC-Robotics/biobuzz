@@ -1,5 +1,5 @@
-"""Launcher hood, 14 degrees: the Fruitport hood with its face leaned 1 degree more and carried up to 450 mm.
-See README.md for why.
+"""Launcher hood: the Fruitport hood with a flat face carried up to 450 mm, in three leans (12.5, 14 and 15.5
+degrees; 14 is the one to fit first). See README.md for why.
 
     pip install cadquery-ocp numpy
     python3 cad/launcher-hood/parts.py      # writes the .step and .stl next to this file
@@ -37,10 +37,9 @@ from OCP.TopoDS import TopoDS
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SOURCE = os.path.join(HERE, "fruitport_hood_source.step")
-NAME = "launcher_hood_14deg"
 
 # ---- the face: one flat plane
-LEAN_DEG = 14.0              # from vertical, leaning over the column toward the shot (the Fruitport hood: 13.06)
+LEANS_DEG = (12.5, 14.0, 15.5)  # from vertical, leaning over the column toward the shot (the Fruitport hood: 13.06)
 FACE_S_AT_H = (-50.0, 345.0)  # the plane passes through here: 50 mm behind the axis, 345 mm up
 TOP_H = 449.9                # the lip; the 18 in limit is 457.2
 # ---- the lead-in under the face, so a NECTAR still ringing from the wheels meets a ramp, not a corner
@@ -144,8 +143,12 @@ def mesh_points(shape):
     return np.array(pts)
 
 
-def new_s(h):
-    return FACE_S_AT_H[0] + math.tan(math.radians(LEAN_DEG)) * (h - FACE_S_AT_H[1])
+def name(lean):
+    return "launcher_hood_%sdeg" % ("%g" % lean).replace(".", "p")
+
+
+def face_s(lean, h):
+    return FACE_S_AT_H[0] + math.tan(math.radians(lean)) * (h - FACE_S_AT_H[1])
 
 
 def prism(fr, profile, l0, l1):
@@ -186,9 +189,13 @@ def op(cls, a, b):
     return o.Shape()
 
 
-def build():
+def build(lean=14.0):
     old = load_solids(SOURCE)[0]                 # "Hood 13 deg"; the other two solids are the side plates
     fr = Frame(old)
+
+    def new_s(h):
+        return face_s(lean, h)
+
     lead_slope = (new_s(LEADIN_TOP_H) - LEADIN_BOTTOM_S) / (LEADIN_TOP_H - BOTTOM_H)
 
     # 1. fill from just inside the old face out to the new plane, across the band
@@ -228,10 +235,10 @@ def build():
     return old, hood, fr
 
 
-def write(hood, fr):
+def write(hood, fr, lean):
     w = STEPControl_Writer()
     w.Transfer(hood, STEPControl_AsIs)
-    if w.Write(os.path.join(HERE, NAME + ".step")) != IFSelect_RetDone:
+    if w.Write(os.path.join(HERE, name(lean) + ".step")) != IFSelect_RetDone:
         raise SystemExit("STEP not written")
     # The print: on its side, so the layers run along the ball's path and the face is a wall, not a stair.
     # Print frame: X = height, Y = along the shot, Z = across the hood (a right-handed turn, not a mirror).
@@ -243,16 +250,17 @@ def write(hood, fr):
     BRepMesh_IncrementalMesh(printed, 0.03, False, 0.15, True)
     stl = StlAPI_Writer()
     stl.ASCIIMode = False
-    if not stl.Write(printed, os.path.join(HERE, NAME + ".stl")):
+    if not stl.Write(printed, os.path.join(HERE, name(lean) + ".stl")):
         raise SystemExit("STL not written")
 
 
 if __name__ == "__main__":
-    old, hood, fr = build()
-    write(hood, fr)
-    pts = np.array([fr.to_hood(p) for p in mesh_points(hood)])
-    print("old face lean %.2f deg; new %.1f deg" % (math.degrees(fr.old_lean), LEAN_DEG))
-    print("volume: old %.1f cm3, new %.1f cm3" % (volume(old) / 1000, volume(hood) / 1000))
-    print("new hood: s %.2f..%.2f  l %.2f..%.2f  h %.2f..%.2f" % (pts[:, 0].min(), pts[:, 0].max(),
-          pts[:, 1].min(), pts[:, 1].max(), pts[:, 2].min(), pts[:, 2].max()))
-    print("lip: s %.2f at h %.1f" % (new_s(TOP_H), TOP_H))
+    for lean in LEANS_DEG:
+        old, hood, fr = build(lean)
+        write(hood, fr, lean)
+        pts = np.array([fr.to_hood(p) for p in mesh_points(hood)])
+        print("%s: old face lean %.2f deg; volume old %.1f cm3, new %.1f cm3" % (
+            name(lean), math.degrees(fr.old_lean), volume(old) / 1000, volume(hood) / 1000))
+        print("   s %.2f..%.2f  l %.2f..%.2f  h %.2f..%.2f; lip s %.2f at h %.1f" % (
+            pts[:, 0].min(), pts[:, 0].max(), pts[:, 1].min(), pts[:, 1].max(), pts[:, 2].min(), pts[:, 2].max(),
+            face_s(lean, TOP_H), TOP_H))

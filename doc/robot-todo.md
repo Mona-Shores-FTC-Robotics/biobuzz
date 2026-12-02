@@ -40,12 +40,12 @@ says what it decides. Take a line off here when its item below is done.
       lower than with v2, POLLEN no worse. **Stop:** a NECTAR rubs or slows at the midline → bore to 95 mm
       (`BORE_D_AT_MIDLINE` in `parts.py`); one still wanders → 93 mm.
 
-## The launcher hood, 14° (2 Dec 2026, the robot it is fitted on, HIVE upright; `cad/launcher-hood/`)
+## The launcher hood (2 Dec 2026, the robot it is fitted on, HIVE upright; `cad/launcher-hood/`, the 14° one first)
 
 - [ ] **It fits where the Fruitport hood was.** Same four screws, same side plates. **Good:** the back sits flat, the
       side plates bolt on, and the top is under 18 in with the turret at every angle of its INIT sweep.
       **Stop:** a hole or the back does not line up → say which on the PR; the part is built from the 2 Dec export.
-- [ ] **The speed table's rows on this hood.** `LaunchSpeedTable`'s rows were measured on the Fruitport hood. With
+- [ ] **The speed table's rows on the hood that is fitted.** `LaunchSpeedTable`'s rows were measured on the Fruitport hood. With
       the table off, re-measure each row as its Javadoc says (Square, trim until it scores, the middle of the speeds
       that score). **Good:** new rows from 35 to 55 in, written into `LaunchSpeedTable` in their own PR.
 
