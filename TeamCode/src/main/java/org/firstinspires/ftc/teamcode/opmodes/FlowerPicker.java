@@ -350,6 +350,25 @@ public final class FlowerPicker extends GrabRoutine {
      * 2026 (the mentor).
      */
     public static Routine routine = Routine.FAST;
+
+    /**
+     * The routine an Auto's {@code PickFlower} runs: {@link AutoRoutine#SAME_AS_BUTTON} (the shared value)
+     * runs {@link #routine} in Autos too. A robot that picks better another way in Autos sets it in
+     * {@code RobotDifferences} (19429: MASTER, mentor, 2 Dec 2026). Read when a pick starts. Not null, so
+     * Panels always has a value to show.
+     */
+    public static AutoRoutine autoRoutine = AutoRoutine.SAME_AS_BUTTON;
+
+    /** {@link #autoRoutine}'s choices: the button's routine, or one of {@link Routine}'s. */
+    public enum AutoRoutine {
+        SAME_AS_BUTTON(null), MASTER(Routine.MASTER), FAST(Routine.FAST), MULTI_PUSH(Routine.MULTI_PUSH);
+
+        final Routine routine;
+
+        AutoRoutine(Routine routine) {
+            this.routine = routine;
+        }
+    }
     /**
      * MULTI_PUSH: one back-off and the push after it, ms, for anything that plans a pick's length
      * without running it (the simulator). An estimate, not measured: 3 in out (0.29 s at Belding) and
@@ -362,18 +381,28 @@ public final class FlowerPicker extends GrabRoutine {
         return routine == null ? Routine.MASTER : routine;
     }
 
+    /** The routine a pick runs: in an Auto {@link #autoRoutine} when set, else {@link #routine}; cleared, MASTER. */
+    static Routine routineFor(boolean auto) {
+        Routine r = auto && autoRoutine != null && autoRoutine.routine != null ? autoRoutine.routine : routine;
+        return r == null ? Routine.MASTER : r;
+    }
+
     /** MULTI_PUSH's pushes, held to 2 or 3; 1 for the other routines. */
     static int pushesInUse() {
-        return routineInUse() == Routine.MULTI_PUSH ? Math.max(2, Math.min(3, multiPush.multiPushCount)) : 1;
+        return pushesFor(routineFor(true));
+    }
+
+    private static int pushesFor(Routine r) {
+        return r == Routine.MULTI_PUSH ? Math.max(2, Math.min(3, multiPush.multiPushCount)) : 1;
     }
 
     /**
      * The longest the robot stays at the FLOWER, from first contact to the start of the back-out, ms:
      * MASTER's {@link Dwell#dwellMs}, FAST's {@link Fast#fastDwellMs}, or MULTI_PUSH's dwells and the moves
-     * between them.
+     * between them. An Auto's routine ({@link #routineFor}): what plans an Auto's pick reads it.
      */
     public static double atFlowerCapMs() {
-        switch (routineInUse()) {
+        switch (routineFor(true)) {
             case FAST: return nn(fast.fastDwellMs);
             case MULTI_PUSH: return fullEndsAfterMs() + nn(multiPush.multiLastDwellMs);
             default: return nn(dwell.dwellMs);
@@ -385,7 +414,7 @@ public final class FlowerPicker extends GrabRoutine {
      * with MULTI_PUSH not until the last dwell.
      */
     public static double fullEndsAfterMs() {
-        return routineInUse() == Routine.MULTI_PUSH
+        return routineFor(true) == Routine.MULTI_PUSH
                 ? (pushesInUse() - 1) * (nn(multiPush.multiFirstDwellMs) + MULTI_PUSH_MOVE_MS) : 0.0;
     }
 
@@ -539,8 +568,8 @@ public final class FlowerPicker extends GrabRoutine {
 
     @Override
     protected String findTarget(Pose pose) {
-        running = routineInUse();
-        runningPushes = pushesInUse();
+        running = routineFor(inAuto());
+        runningPushes = pushesFor(running);
         // The nearest in range; in an Auto, only one on the robot's own half (GrabRoutine).
         flower = nearest(pose.x(), pose.y(), inAuto());
         return flower == null ? null : flower.toString();
