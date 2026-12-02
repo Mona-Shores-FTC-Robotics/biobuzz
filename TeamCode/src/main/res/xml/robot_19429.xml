@@ -60,11 +60,8 @@
                  on (DeviceNames.TURRET_ENCODER_DRIVE_HOST). Not backLeft's
                  socket beside port 3: 20245's read 0 at Belding and Fruitport. -->
 
-            <!-- Odometry: goBILDA Pinpoint on I2C bus 1. -->
-            <goBILDAPinpoint name="pinpoint" port="1" bus="1" />
-
             <!-- Transfer colour sensor: a REV Color Sensor V3 on I2C bus 2
-                 (bus 0 is the hub's own IMU, 1 the Pinpoint). Data only for now
+                 (bus 0 is the hub's own IMU; bus 1 is empty since the Pinpoint moved to the Expansion Hub, 2 Dec 2026). Data only for now
                  (ColorSensorSubsystem). Added 2 Nov 2026. -->
             <RevColorSensorV3 name="colorSensor" port="2" bus="2" />
 
@@ -216,6 +213,11 @@
                  here with this robot's RobotDifferences line turning
                  FeederSubsystem.encoderFitted on: its speed is then logged and
                  a feeder stopped while feeding is a stuck feed. -->
+
+            <!-- Odometry: goBILDA Pinpoint on this hub's I2C bus 3 (mentor, 2 Dec 2026): on the
+                 Control Hub's bus 1 it logged FAULT_BAD_READ and its heading froze in two Autos
+                 (1 Dec 2026, after the Pinpoint was replaced), so it is tried here. -->
+            <goBILDAPinpoint name="pinpoint" port="3" bus="3" />
 
         </LynxModule>
     </LynxUsbDevice>
