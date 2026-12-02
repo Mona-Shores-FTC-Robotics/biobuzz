@@ -104,6 +104,24 @@ public class BeamBreakSubsystem implements Subsystem {
     public static double countedEndClearS = 0.3;
 
     /**
+     * With the beam behind the gate ({@link #throatBehindGate}): the beam blocked again after being clear this long,
+     * with a shot already out, is a late ball reaching the gate (19429, 1 Dec 2026 22:28: the 4th ball of the third
+     * volley arrived 2.16 s into the feed and the 2.4 s timer closed the gate on it). Longer than the gaps between
+     * the touching balls of one volley (20 to 60 ms) and the beam's flicker under a waiting ball (at most 0.07 s).
+     * 0.15 s.
+     */
+    public static double lateBallGapS = 0.15;
+
+    /**
+     * A late ball ({@link #lateBallGapS}) has this long from reaching the gate before a volley's set time may end
+     * the feed: its trip from the beam to the wheels (0.38 to 0.41 s, 1 Dec) and some. 0.6 s.
+     */
+    public static double lateBallGraceS = 0.6;
+
+    /** The most late balls may stretch a volley past its set time, seconds. 1.2 s (two late balls). */
+    public static double lateBallMaxS = 1.2;
+
+    /**
      * The white "empty" light ({@code Robot.laneEmptyByBeam}) also waits this long after the entrance
      * colour sensor last saw a piece, seconds: how long an intaken ball takes to roll from that sensor to
      * the gate beam, while the beam is still clear. The sensor's live reading, not the lane count, which

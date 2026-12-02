@@ -35,6 +35,10 @@ public class LaunchCardsGateBeamTest {
     private double blockedUntil;
     /** Shots the dip detector has counted, from this time on: 4 (NaN: never). */
     private double fourShotsAt = Double.NaN;
+    /** One shot counted from this time on (NaN: never), for a volley that has fired but not all. */
+    private double oneShotAt = Double.NaN;
+    /** A late ball in the beam over [lateFrom, lateUntil) (NaN: none). */
+    private double lateFrom = Double.NaN, lateUntil = Double.NaN;
     private FeedWatch.Lane lane;
     private LaunchCards cards;
 
@@ -47,6 +51,13 @@ public class LaunchCardsGateBeamTest {
         now = 0;
         blockedUntil = 0;
         lane = FeedWatch.Lane.EMPTY;
+        fourShotsAt = Double.NaN;
+        oneShotAt = Double.NaN;
+        lateFrom = Double.NaN;
+        lateUntil = Double.NaN;
+        BeamBreakSubsystem.lateBallGapS = 0.15;
+        BeamBreakSubsystem.lateBallGraceS = 0.6;
+        BeamBreakSubsystem.lateBallMaxS = 1.2;
         gapBefore = BeamBreakSubsystem.stuckGapS;
         emptyBefore = BeamBreakSubsystem.gateClearEmptyS;
         countedEndBefore = BeamBreakSubsystem.countedEndClearS;
@@ -69,10 +80,19 @@ public class LaunchCardsGateBeamTest {
                 new LaunchCards.Launcher() {
                     @Override public void spinUp() { }
                     @Override public boolean atSpeed() { return true; }
-                    @Override public int shots() { return !Double.isNaN(fourShotsAt) && now >= fourShotsAt - 1e-9 ? 4 : 0; }
+                    @Override public int shots() {
+                        if (!Double.isNaN(fourShotsAt) && now >= fourShotsAt - 1e-9) return 4;
+                        return !Double.isNaN(oneShotAt) && now >= oneShotAt - 1e-9 ? 1 : 0;
+                    }
                     // No throatBalls(): a beam behind the gate counts nothing (-1, the default).
                     @Override public FeedWatch.Lane lane() { return lane; }
-                    @Override public double gateClearS() { return now < blockedUntil ? 0.0 : now - blockedUntil; }
+                    @Override public double gateClearS() {
+                        if (now < blockedUntil) return 0.0;
+                        if (!Double.isNaN(lateFrom) && now >= lateFrom - 1e-9) {
+                            return now < lateUntil ? 0.0 : now - lateUntil;
+                        }
+                        return now - blockedUntil;
+                    }
                 },
                 new LaunchCards.Feeder() {
                     @Override public void feed() { log.add(at("feed")); }
@@ -161,6 +181,30 @@ public class LaunchCardsGateBeamTest {
         double ended = runToEnd(cards.launchAll(), 5);
         assertEquals(1.6 + BeamBreakSubsystem.gateClearEmptyS, ended, 0.03);
         assertNotNull(notes.toString(), note("ended at the last counted shot"));
+    }
+
+    @Test
+    public void aLateBallAtTheGateGetsItsTimeBeforeTheTimerEndsTheFeed() {
+        // 19429, 1 Dec 22:28: 3 out, then a 4th ball reached the gate just before the set time.
+        blockedUntil = 1.2;
+        oneShotAt = 0.5;
+        lane = FeedWatch.Lane.HOLDS;   // the late ball was seen at the entrance: no empty-lane end
+        lateFrom = 2.8;
+        lateUntil = 2.9;
+        double ended = runToEnd(cards.launchAll(), 6);
+        assertEquals("the 3.0 s timer waited until 0.6 s after the late ball reached the gate", 3.4, ended, 0.03);
+        assertNotNull(notes.toString(), note("a ball reached the gate late"));
+        assertNotNull(notes.toString(), note("for a late ball"));
+    }
+
+    @Test
+    public void aStuckBallWithNothingFiredKeepsItsTimer() {
+        blockedUntil = 1.0;            // clear, then blocked again, but no shot out: not a late ball
+        lane = FeedWatch.Lane.HOLDS;
+        lateFrom = 2.8;
+        lateUntil = 99;
+        double ended = runToEnd(cards.launchAll(), 6);
+        assertEquals(3.0, ended, 0.03);
     }
 
     @Test
