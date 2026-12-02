@@ -62,13 +62,21 @@ Robot assembly. The new hoods keep every one of these features where it was.
    428 mm are unchanged. The CAD shows no magnet pocket in the hood, so it is probably on the turret itself.
 5. The lip is 17.4 mm higher than the Fruitport hood's top, 7.3 mm under the 18 in limit.
 
+**Checked against the 30 Nov launcher assembly and goBILDA's own turret.** The turret is goBILDA's Gear-Driven Turret
+(3208-0004-0001: 105 mm bore, and "the top follows the goBILDA 8mm grid"). In the mentor's 30 Nov export
+(`new fixed wheel launcher Copy 1 Copy 1.step`) the turning gear (2325-0105-0176) has its top at 342.8 mm and a
+52.5 mm bore, with 4 mm holes in four clusters on that grid: rows 64 and 56 mm either side of the axis. **The side
+plates' six holes sit on the gear's own holes** in the 64 mm rows, at −8, 0 and +8 mm along the shot, within 0.4 mm.
+Above the gear, within 110 mm of the axis, that assembly holds the hood and its two side plates and nothing else:
+no channel and no Dual Block behind the hood. So the plates' feet are the whole mount, and the holes and bores in
+the hood's back are unused there. They are kept anyway.
+
 **The 56 mm and the 64 mm.** The back holes and bores match a 3-hole lowside channel's own hole grid and the heads of
 its two M4 × 10 screws (h 350.8, l ±16), with the channel's web against the hood's back, 64.4 mm behind the axis.
 The repo's older CAD export (`cad/advantagescope/`, 31 Oct, with `Hood V59`, a hood that was never built) has that
-same channel with its web 56.4 mm behind the axis: exactly one 8 mm hole pitch further forward. So they are two
-states of the CAD, not two measurements of one thing. A hood drawn for the web at 56 mm does not fit where the
-Fruitport hood sits, and these do not fit a channel at 56 mm. Nothing in the files says whether a channel stands
-behind the Fruitport hood on the robot; the side plates' feet hold the hood either way.
+channel with its web 56.4 mm behind the axis, on a Dual Block on the gear's rear holes: one 8 mm hole pitch further
+forward. They are two states of the CAD, not two measurements of one thing. A hood drawn for a web at 56 mm does
+not fit where the Fruitport hood sits, and these hoods do not fit a channel at 56 mm.
 
 ## The 14° hood's shape, in the hood's own frame
 
@@ -132,6 +140,30 @@ and 180°, the piece anywhere in its float across the lane, and leaving the whee
 - **Where a missed ball goes** is not something the solid model answers. A ball that clears the hood untouched
   leaves nearly vertically: tilted 3° it lands about 0.4 m forward of the turret; with no tilt it comes back down on
   the turret. Reach is therefore also what keeps a miss out of the launcher, which is the 15.5°'s case.
+
+## What the first prototype shows (`Launcher Test Assembly.step`, the fixed launcher that shot both pieces)
+
+Read from the mentor's export of 2 Dec 2026. It explains why that launcher threw both pieces alike, and why its hood
+does not carry over to this one.
+
+| | First prototype | The robot now |
+|---|---|---|
+| Wheels | 96 mm Gecko 15A, two on each side, axles 160 mm apart (a 64 mm gap) | The same wheels, axles 163 mm apart (a 67 mm gap) |
+| Across the lane | Two flat plates 92.9 mm apart: a NECTAR within 0.75 mm, a POLLEN within 10.9 mm | The 94 mm bore of the launch guide: 1.3 mm and 11 mm |
+| Hood | `Hood 1`: a curve of 137.2 mm radius that starts in line with one plate, 48.6 mm from the column's centre, and bends over the column | A flat face |
+| Where the hood starts and ends, above the wheel axles | 76 mm to 160 mm | 76 mm to 183 mm |
+| Lean where a centred NECTAR first touches | 14° | 14° (the 14° hood) |
+| Lean where a centred POLLEN first touches | 29° | 14° |
+| Lean at the lip | **43°**, 12 mm from the column's centre | 14°, 24 mm from it |
+
+The prototype's hood turns the ball through 43°. Over that much turn the curve reaches in far enough to catch the
+smaller POLLEN part-way up and still has 26 mm of curve above it, so both pieces finish close to the lip's own
+direction whatever their first bounce was like: that is how one wheel speed served both. But a ball leaving at the
+lip's 43° from vertical goes out at about 47° above the floor, a long flat throw. From the launch spots used now
+(34 to 55 in from the CELL, which is about 40 in higher than the hood) the throw has to leave at 65° or steeper, a turn
+of 25° or less, and a curve that gentle comes in too slowly: one from the same starting point, over the whole
+105 mm of height and ending at 20°, first touches a centred POLLEN 16 mm below its lip, too late to steer it. So
+the curve cannot be copied; the flat face, where every ball meets the same lean, is what is left.
 
 ## What is assumed, not known
 
