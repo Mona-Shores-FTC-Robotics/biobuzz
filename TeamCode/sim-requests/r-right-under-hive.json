@@ -103,5 +103,8 @@
   "humanAimRolls": "40.2,120.8,215|8,98.3|24|facing;32.1,17.0,109|8,98.3|24|facing|0.5",
   "partnerPicks": {
     "NECTAR": "ON"
+  },
+  "metadata": {
+    "SimNote": "L-RightUnderHive fires NECTAR 1 when it is already in after L's preload volley (rolled during the volley), before the 11 s gate and the hold; else it holds as before (3 Dec 2026)"
   }
 }

@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "timestamp": "2026-11-28T11:26:51.489Z",
+  "timestamp": "2026-12-03T19:18:19.289Z",
   "startPoint": {
     "x": 62.3,
     "y": 133.8,
@@ -2183,74 +2183,52 @@
                 "name": "LaunchAllAimed"
               },
               {
-                "id": "c43-check",
+                "id": "c60-in",
                 "kind": "firstOf",
-                "label": "Time for the human player's NECTAR? (a late TIP 1 skips the hold)",
+                "label": "NECTAR 1 already in, from the roll during the volley? (fire it at LEFT; else hold for it)",
                 "rows": [
                   {
-                    "afterMs": 11000,
-                    "matchClock": true,
-                    "cards": []
-                  },
-                  {
                     "when": [
-                      "Always"
+                      "NectarIn"
                     ],
                     "cards": [
                       {
-                        "id": "c44-check",
+                        "id": "c60-in-cell",
                         "kind": "firstOf",
-                        "label": "TIP 1 early? (then hold at most 2.5 s; else only to 12 s)",
+                        "label": "LEFT still up? (fire the NECTAR that came in during the volley)",
                         "rows": [
                           {
-                            "afterMs": 9500,
-                            "matchClock": true,
+                            "when": [
+                              "CellLastSeenUp"
+                            ],
                             "cards": [
                               {
-                                "id": "c31-hold",
-                                "kind": "firstOf",
-                                "label": "Hold for the human player's NECTAR, intake on: until it is in, or 12 s",
-                                "rows": [
-                                  {
-                                    "afterMs": 12000,
-                                    "matchClock": true,
-                                    "cards": []
-                                  },
-                                  {
-                                    "when": [
-                                      "NectarIn"
-                                    ],
-                                    "cards": [
-                                      {
-                                        "id": "c45-check",
-                                        "kind": "firstOf",
-                                        "label": "LEFT up, and before 12 s? (fire the NECTAR at LEFT: R may then miss one)",
-                                        "rows": [
-                                          {
-                                            "afterMs": 12000,
-                                            "matchClock": true,
-                                            "cards": []
-                                          },
-                                          {
-                                            "when": [
-                                              "CellLastSeenUp"
-                                            ],
-                                            "cards": [
-                                              {
-                                                "id": "c46-launchoneaimed",
-                                                "kind": "action",
-                                                "name": "LaunchOneAimed"
-                                              }
-                                            ]
-                                          }
-                                        ]
-                                      }
-                                    ]
-                                  }
-                                ],
-                                "alongside": "CatchNectar"
+                                "id": "c60-in-shot",
+                                "kind": "action",
+                                "name": "LaunchOneAimed"
                               }
                             ]
+                          },
+                          {
+                            "afterMs": 150,
+                            "cards": []
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "afterMs": 0,
+                    "cards": [
+                      {
+                        "id": "c43-check",
+                        "kind": "firstOf",
+                        "label": "Time for the human player's NECTAR? (a late TIP 1 skips the hold)",
+                        "rows": [
+                          {
+                            "afterMs": 11000,
+                            "matchClock": true,
+                            "cards": []
                           },
                           {
                             "when": [
@@ -2258,23 +2236,18 @@
                             ],
                             "cards": [
                               {
-                                "id": "c47-hold",
+                                "id": "c44-check",
                                 "kind": "firstOf",
-                                "label": "Hold for the human player's NECTAR, intake on: until it is in, at most 2.5 s",
+                                "label": "TIP 1 early? (then hold at most 2.5 s; else only to 12 s)",
                                 "rows": [
                                   {
-                                    "afterMs": 2500,
-                                    "cards": []
-                                  },
-                                  {
-                                    "when": [
-                                      "NectarIn"
-                                    ],
+                                    "afterMs": 9500,
+                                    "matchClock": true,
                                     "cards": [
                                       {
-                                        "id": "c48-check",
+                                        "id": "c31-hold",
                                         "kind": "firstOf",
-                                        "label": "LEFT up, and before 12 s? (fire the NECTAR at LEFT: R may then miss one)",
+                                        "label": "Hold for the human player's NECTAR, intake on: until it is in, or 12 s",
                                         "rows": [
                                           {
                                             "afterMs": 12000,
@@ -2283,22 +2256,91 @@
                                           },
                                           {
                                             "when": [
-                                              "CellLastSeenUp"
+                                              "NectarIn"
                                             ],
                                             "cards": [
                                               {
-                                                "id": "c49-launchoneaimed",
-                                                "kind": "action",
-                                                "name": "LaunchOneAimed"
+                                                "id": "c45-check",
+                                                "kind": "firstOf",
+                                                "label": "LEFT up, and before 12 s? (fire the NECTAR at LEFT: R may then miss one)",
+                                                "rows": [
+                                                  {
+                                                    "afterMs": 12000,
+                                                    "matchClock": true,
+                                                    "cards": []
+                                                  },
+                                                  {
+                                                    "when": [
+                                                      "CellLastSeenUp"
+                                                    ],
+                                                    "cards": [
+                                                      {
+                                                        "id": "c46-launchoneaimed",
+                                                        "kind": "action",
+                                                        "name": "LaunchOneAimed"
+                                                      }
+                                                    ]
+                                                  }
+                                                ]
                                               }
                                             ]
                                           }
-                                        ]
+                                        ],
+                                        "alongside": "CatchNectar"
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "when": [
+                                      "Always"
+                                    ],
+                                    "cards": [
+                                      {
+                                        "id": "c47-hold",
+                                        "kind": "firstOf",
+                                        "label": "Hold for the human player's NECTAR, intake on: until it is in, at most 2.5 s",
+                                        "rows": [
+                                          {
+                                            "afterMs": 2500,
+                                            "cards": []
+                                          },
+                                          {
+                                            "when": [
+                                              "NectarIn"
+                                            ],
+                                            "cards": [
+                                              {
+                                                "id": "c48-check",
+                                                "kind": "firstOf",
+                                                "label": "LEFT up, and before 12 s? (fire the NECTAR at LEFT: R may then miss one)",
+                                                "rows": [
+                                                  {
+                                                    "afterMs": 12000,
+                                                    "matchClock": true,
+                                                    "cards": []
+                                                  },
+                                                  {
+                                                    "when": [
+                                                      "CellLastSeenUp"
+                                                    ],
+                                                    "cards": [
+                                                      {
+                                                        "id": "c49-launchoneaimed",
+                                                        "kind": "action",
+                                                        "name": "LaunchOneAimed"
+                                                      }
+                                                    ]
+                                                  }
+                                                ]
+                                              }
+                                            ]
+                                          }
+                                        ],
+                                        "alongside": "CatchNectar"
                                       }
                                     ]
                                   }
-                                ],
-                                "alongside": "CatchNectar"
+                                ]
                               }
                             ]
                           }

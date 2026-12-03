@@ -273,7 +273,7 @@
     "AutoSource": "r-clockwise.pp",
     "SavedBy": "Clockwise pair: both pickup choices, normal, either robot 20% slow, either robot's preloads missed, the NECTAR rolls late or withheld (always TIPS FIRST: the pair has no Endgame row)",
     "SavedAt": "2026-11-28T21:00:00+00:00",
-    "SimNote": "R2/L2 wait for their TIP facing the HIVE (arrival heading), then turn to the LOADING ZONE; NECTAR checks after the turn on CellLastSeenUp (30 Nov 2026)"
+    "SimNote": "R fires NECTAR 1 when it is already in after R's LEFT volley (rolled during the volley), before the 16.2 s hold; else it holds as before (3 Dec 2026)"
   },
   "usual": true,
   "picks": {
