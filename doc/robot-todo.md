@@ -397,9 +397,10 @@ hold dragged the robot 2 in after it, and the first ball left while it moved.
 Off by default. In the 1 Dec logs the back-out braked into the hand-over (24 in/s down to 3–15) and the next drive
 started from 0.2–5 in/s; the switch keeps the back-out at speed through the hand-over.
 
-- [ ] **R-Solo on 19429, 3 runs as it is, then 3 with `FlowerPicker.back.rollingHandOver` on in Panels.** The log
-      line reads "rolling hand-over, the back out aims 12 in past". **Good:** each pick 0.3 s or more shorter
-      from the dwell's end to the next drive at 20 in/s, the balls in no fewer, the drive to the HIVE on its line.
+- [ ] **R-Solo on 19429 with `FlowerPicker.back.rollingHandOver` on in Panels, 3 runs.** No runs without it first:
+      the logs already hold the comparison (1 Dec FAST, 29 Nov MULTI_PUSH). The log line reads "rolling hand-over,
+      the back out aims 12 in past". **Good:** each pick 0.3 s or more shorter from the dwell's end to the next
+      drive at 20 in/s, the balls in no fewer, the drive to the HIVE on its line.
       **Stop:** the robot overshoots the staging spot and swings wide on the next drive → `back.rollingExtraIn`
       12 → 6; still wide → switch off. Push the logs either way.
 - [ ] **GARDEN, after the FLOWER is settled: R-NoCross, `GardenGather.back.rollingHandOver` on.** It hands over
