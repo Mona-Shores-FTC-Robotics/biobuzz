@@ -196,15 +196,17 @@ public class ColorSensorSubsystemTest {
     }
 
     @Test
-    public void aHeldFullLastsUntilTheGateOpensOrAnEject() {
-        boolean held = ColorSensorSubsystem.holdFull(false, true, true, false);
+    public void aHeldFullLastsUntilTheGateOpensAnEjectOrBothSensorsEmpty() {
+        boolean held = ColorSensorSubsystem.holdFull(false, true, true, false, true);
         assertTrue("the sensors call it", held);
-        held = ColorSensorSubsystem.holdFull(held, false, true, false);
-        assertTrue("the piece rolled off the sensor: still full", held);
-        assertFalse("the gate opened", ColorSensorSubsystem.holdFull(held, false, true, true));
+        held = ColorSensorSubsystem.holdFull(held, false, true, false, true);
+        assertTrue("the piece rolled off the sensor that called it, another still seen: still full", held);
+        assertFalse("the gate opened", ColorSensorSubsystem.holdFull(held, false, true, true, true));
         assertFalse("with the sensors still calling it, a feed still releases the hold",
-                ColorSensorSubsystem.holdFull(held, true, true, true));
-        assertFalse("switch off: no hold", ColorSensorSubsystem.holdFull(true, false, false, false));
-        assertFalse("never full: never held", ColorSensorSubsystem.holdFull(false, false, true, false));
+                ColorSensorSubsystem.holdFull(held, true, true, true, true));
+        assertFalse("both sensors empty (3 Dec 17:59): the hold lets go",
+                ColorSensorSubsystem.holdFull(held, false, true, false, false));
+        assertFalse("switch off: no hold", ColorSensorSubsystem.holdFull(true, false, false, false, true));
+        assertFalse("never full: never held", ColorSensorSubsystem.holdFull(false, false, true, false, true));
     }
 }

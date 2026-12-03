@@ -204,6 +204,8 @@ public final class RobotDifferences {
                         + " routine and 10 in",
                 () -> {
                     FlowerPicker.autoRoutine = FlowerPicker.AutoRoutine.MULTI_PUSH;
+                    // Mentor, 3 Dec 2026: a false full stopped the intake for a whole Auto pick.
+                    FlowerPicker.autoIgnoresFull = true;
                     FlowerPicker.stick.autoRetractAfterBackIn = 16.0;
                 });
 
