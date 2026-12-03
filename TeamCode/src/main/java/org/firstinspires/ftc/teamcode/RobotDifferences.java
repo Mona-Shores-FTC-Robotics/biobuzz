@@ -238,6 +238,14 @@ public final class RobotDifferences {
                         + " (mentor, 2 Dec 2026)",
                 () -> ColorSensorSubsystem.keepOwnNectarByDefault = true);
         differs(RobotIdentity.TEAM_20245,
+                "Intake beams fitted as 19429's, front on the Expansion Hub, back on the Control Hub (mentor,"
+                        + " 3 Dec 2026; ports in robot_20245.xml); logged only. Its gate beam is in the XML for"
+                        + " Bench: Beams, not used until its bench check",
+                () -> {
+                    BeamBreakSubsystem.intakeFrontFitted = true;
+                    BeamBreakSubsystem.intakeBackFitted = true;
+                });
+        differs(RobotIdentity.TEAM_20245,
                 "New transfer's feed gate: blocks at 0, open to feed at 0.4 (mentor, 2 Dec 2026; 0.2 blocked at first)",
                 () -> {
                     FeedGateSubsystem.blockingPosition = 0.0;
