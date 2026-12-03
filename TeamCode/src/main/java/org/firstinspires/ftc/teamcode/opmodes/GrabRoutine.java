@@ -150,7 +150,9 @@ public abstract class GrabRoutine {
     private boolean pushing;
     /** When the push started, System.nanoTime. */
     private long pushStartNs;
-    /** The Back's own progress watch: the nearest the robot has been to where the In started, and when it last got nearer. */
+    /** Where the Back's path ends: where the In started, or past it on a rolling hand-over ({@link #rollingBackExtraIn}). */
+    private Pose backTarget;
+    /** The Back's own progress watch: the nearest the robot has been to {@link #backTarget}, and when it last got nearer. */
     private double backBestIn;
     private long backProgressNs;
     private Pose inEnd;
@@ -364,6 +366,37 @@ public abstract class GrabRoutine {
      */
     protected double handOverBackIn() {
         return 0.0;
+    }
+
+    /**
+     * An Auto's rolling hand-over: how much further than where the In started the Back's path aims, inches,
+     * along the way it arrives there. Only in an Auto, and only with {@link #handOverBackIn} on: the grab still
+     * hands over at that distance, but Pedro, aiming past it, is not yet braking there, so the next drive takes
+     * the robot at speed. Why (1 Dec 2026, 19429's 21 FAST picks): the Back peaked at about 24 in/s, was down to
+     * 3 to 15 in/s at the hand-over, as Pedro braked into the end of a path the hand-over sat on, and then
+     * fell to 0.2 to 5 in/s before the next drive picked up. 0 (the default) aims at where the In started.
+     */
+    protected double rollingBackExtraIn() {
+        return 0.0;
+    }
+
+    /** This grab's Back aims {@link #rollingBackExtraIn} past where the In started: an Auto's, with a hand-over. */
+    private double rollingExtraInNow() {
+        double extra = nn(rollingBackExtraIn());
+        return inAuto() && nn(handOverBackIn()) > 0.0 && extra > 0.0 ? extra : 0.0;
+    }
+
+    /**
+     * {@code to} moved {@code extraIn} further along the way a path from {@code from} (through {@code control},
+     * when not null) arrives there, keeping {@code to}'s heading; {@code to} itself when {@code extraIn} is not
+     * over 0 or there is no direction to go on in.
+     */
+    static Pose extendPast(Pose from, Pose to, Pose control, double extraIn) {
+        if (!(extraIn > 0.0)) return to;
+        Pose before = control != null ? control : from;
+        double dx = to.x() - before.x(), dy = to.y() - before.y(), n = Math.hypot(dx, dy);
+        if (n < 1e-6) return to;
+        return new Pose(to.x() + dx / n * extraIn, to.y() + dy / n * extraIn, to.heading());
     }
 
     /**
@@ -701,7 +734,7 @@ public abstract class GrabRoutine {
                     unprepped = true;
                     unprep();
                 }
-                double toHome = Math.hypot(pose.x() - home.x(), pose.y() - home.y());
+                double toHome = Math.hypot(pose.x() - backTarget.x(), pose.y() - backTarget.y());
                 if (toHome < backBestIn - nn(stallProgressIn())) {
                     backBestIn = toHome;
                     backProgressNs = now;
@@ -924,9 +957,16 @@ public abstract class GrabRoutine {
     /** The dwell is over (its time, or the button let go): back out to where the In started. */
     private void startBack(long now, Pose pose) {
         next(now, Phase.BACK);
-        backBestIn = Math.hypot(pose.x() - home.x(), pose.y() - home.y());
+        Pose control = backControl(pose, home);
+        double extra = rollingExtraInNow();
+        backTarget = extendPast(pose, home, control, extra);
+        if (extra > 0.0) {
+            event.accept(String.format(Locale.US, "%s: rolling hand-over, the back out aims %.0f in past where the In started, hand-over at %.1f in",
+                    what(), extra, nn(handOverBackIn())));
+        }
+        backBestIn = Math.hypot(pose.x() - backTarget.x(), pose.y() - backTarget.y());
         backProgressNs = now;
-        driveCurve(pose, home, backSpeed(), backControl(pose, home));
+        driveCurve(pose, backTarget, backSpeed(), control);
     }
 
     private void finish(long now) {

@@ -257,6 +257,16 @@ public final class FlowerPicker extends GrabRoutine {
         public double backSpeed = 0.5;
         /** The back-out gives up after this long, ms. */
         public double backTimeoutMs = 2000;
+        /**
+         * An Auto's rolling hand-over (FAST and MULTI_PUSH, which hand over at {@link Fast#handOverBackIn}):
+         * the back-out aims {@link #rollingExtraIn} past the pick's start, so it is still at speed when the
+         * next drive takes the robot rather than braking into the hand-over. The pick still hands over at the
+         * same distance and the stick still comes up where it did. Off until a robot runs it
+         * (GrabRoutine's rollingBackExtraIn says why); a robot that does gets a RobotDifferences line.
+         */
+        public boolean rollingHandOver = false;
+        /** With {@link #rollingHandOver}: how far past the pick's start the back-out aims, inches. */
+        public double rollingExtraIn = 12.0;
     }
 
     /** See {@link Back}. */
@@ -690,6 +700,7 @@ public final class FlowerPicker extends GrabRoutine {
     // The routine is read once, as the pick starts (findTarget): a Panels change mid-pick waits for the next.
     @Override protected boolean dwellFromContact() { return running != Routine.MASTER; }
     @Override protected double handOverBackIn() { return running == Routine.MASTER ? 0.0 : fast.handOverBackIn; }
+    @Override protected double rollingBackExtraIn() { return back.rollingHandOver ? back.rollingExtraIn : 0.0; }
     @Override protected int pushCount() { return runningPushes; }
     @Override protected double firstDwellMs() { return multiPush.multiFirstDwellMs; }
     @Override protected double backOffIn() { return multiPush.multiBackOffIn; }

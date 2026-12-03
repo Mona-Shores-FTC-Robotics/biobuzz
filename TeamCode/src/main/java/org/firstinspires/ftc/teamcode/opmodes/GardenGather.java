@@ -457,6 +457,20 @@ public final class GardenGather extends GrabRoutine {
          * seconds lost standing. 400 is a plan.
          */
         public double backStallMs = 400;
+        /**
+         * An Auto's {@code GardenGather} card hands over on the way out, still rolling: once the robot has
+         * backed {@link #rollingHandOverBackIn} out of the corner, the next drive has it, with the back out
+         * aiming {@link #rollingExtraIn} past the card's start so it is not braking there. Off: it backs all
+         * the way to where the card started and stops, as before. The next drive then starts short of its own
+         * drawn start, and the Visualizer and simulator still draw the gather ending at the card's start. Off
+         * until a robot runs it; a robot that does gets a RobotDifferences line. Not the along-the-wall
+         * gather's, which has its own ({@link AlongWall#handOverBackIn}).
+         */
+        public boolean rollingHandOver = false;
+        /** With {@link #rollingHandOver}: how far out of the corner the gather hands over, inches. */
+        public double rollingHandOverBackIn = 6.0;
+        /** With {@link #rollingHandOver}: how far past the card's start the back out aims, inches. */
+        public double rollingExtraIn = 12.0;
     }
 
     /** See {@link Back}. */
@@ -679,7 +693,13 @@ public final class GardenGather extends GrabRoutine {
 
     @Override
     protected double handOverBackIn() {
-        return alongTheWall ? nn(alongWall.handOverBackIn) : 0.0;
+        return alongTheWall ? nn(alongWall.handOverBackIn)
+                : inAuto() && back.rollingHandOver ? nn(back.rollingHandOverBackIn) : 0.0;
+    }
+
+    @Override
+    protected double rollingBackExtraIn() {
+        return !alongTheWall && back.rollingHandOver ? back.rollingExtraIn : 0.0;
     }
 
     @Override

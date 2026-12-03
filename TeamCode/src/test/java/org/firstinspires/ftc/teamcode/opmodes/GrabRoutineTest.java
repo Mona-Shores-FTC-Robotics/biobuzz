@@ -103,4 +103,25 @@ public class GrabRoutineTest {
         assertEquals("an Auto's card only lets go when cut short", false,
                 GrabRoutine.releaseFinishes(GrabRoutine.Phase.BACK_OFF, false));
     }
+
+    @Test
+    public void aRollingBackAimsPastTheStartAlongTheWayItArrives() {
+        // Straight back from a WALL FLOWER push: from x 12 out to x 21, 12 in further is x 33, heading kept.
+        Pose end = GrabRoutine.extendPast(new Pose(12, 47, Math.PI), new Pose(21, 47, Math.PI), null, 12.0);
+        assertEquals(33.0, end.x(), 1e-9);
+        assertEquals(47.0, end.y(), 1e-9);
+        assertEquals(Math.PI, end.heading(), 1e-9);
+        // A curve goes on the way it arrives: from its control point, not from where it started.
+        Pose curved = GrabRoutine.extendPast(new Pose(0, 0, 0), new Pose(10, 10, 0), new Pose(10, 0, 0), 5.0);
+        assertEquals(10.0, curved.x(), 1e-9);
+        assertEquals(15.0, curved.y(), 1e-9);
+    }
+
+    @Test
+    public void noExtraMeansTheBackEndsWhereTheInStarted() {
+        Pose home = new Pose(21, 47, Math.PI);
+        assertEquals(home, GrabRoutine.extendPast(new Pose(12, 47, Math.PI), home, null, 0.0));
+        assertEquals(home, GrabRoutine.extendPast(new Pose(12, 47, Math.PI), home, null, Double.NaN));
+        assertEquals("no direction to go on in", home, GrabRoutine.extendPast(home, home, null, 12.0));
+    }
 }

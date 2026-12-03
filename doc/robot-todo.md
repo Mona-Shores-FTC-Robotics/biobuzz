@@ -392,6 +392,21 @@ hold dragged the robot 2 in after it, and the first ball left while it moved.
       pieces and dwells as before. **Stop:** a loaded FLOWER's pick ends at 1.3 s with pieces left in it →
       `FlowerPicker.dwell.dwellEmptyMs` 0 (off, as before) and bring the logs. [PR #724]
 
+## Rolling hand-over out of a FLOWER pick or GARDEN gather (3 Dec 2026, 19429 first, R-Solo; PR: rolling hand-over)
+
+Off by default. In the 1 Dec logs the back-out braked into the hand-over (24 in/s down to 3–15) and the next drive
+started from 0.2–5 in/s; the switch keeps the back-out at speed through the hand-over.
+
+- [ ] **R-Solo on 19429, 3 runs as it is, then 3 with `FlowerPicker.back.rollingHandOver` on in Panels.** The log
+      line reads "rolling hand-over, the back out aims 12 in past". **Good:** each pick 0.3 s or more shorter
+      from the dwell's end to the next drive at 20 in/s, the balls in no fewer, the drive to the HIVE on its line.
+      **Stop:** the robot overshoots the staging spot and swings wide on the next drive → `back.rollingExtraIn`
+      12 → 6; still wide → switch off. Push the logs either way.
+- [ ] **GARDEN, after the FLOWER is settled: R-NoCross, `GardenGather.back.rollingHandOver` on.** It hands over
+      6 in out of the corner (`rollingHandOverBackIn`) and the next drive starts short of `GARDEN_STAGING`.
+      **Good:** the next drive leaves the corner without touching the wall, no pieces dropped. **Stop:** it
+      scrapes the side wall → `rollingHandOverBackIn` 6 → 10.
+
 ## 19429's FLOWER pick: two pushes, the stick down longer in an Auto (30 Nov 2026, 19429)
 
 - [ ] **R-Solo on 19429, at least 5 runs (10 picks, both FLOWERs), filmed from the side through the back-out
