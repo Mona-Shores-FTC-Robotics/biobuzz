@@ -189,7 +189,8 @@ public abstract class BuiltAuto extends RobotOpMode {
         this.build = build;
         // With the Endgame row the menu ends with it (TIPS FIRST / PARK FIRST), which also drives a drawn
         // Priority route; that one is never a row of its own. Without it the Auto runs TIPS FIRST.
-        // An Auto that takes the human player's NECTAR also has the NECTAR row (OFF by default: POLLEN only).
+        // An Auto that takes the human player's NECTAR also has the NECTAR row (OFF by default: POLLEN only;
+        // ON on a robot with ColorSensorSubsystem.keepOwnNectarByDefault, set in onInit).
         this.menu = AutoOption.withNectar(endgame.menu(options), commands);
         this.options = new InitOptions(menu);
         Alliance drawn = Alliance.valueOf(drawnFor);
@@ -238,6 +239,11 @@ public abstract class BuiltAuto extends RobotOpMode {
         registry = AutoRegistration.forRobot(robot, setup, settle, line -> log.event(line),
                 () -> startNs == 0L ? Double.NaN : (System.nanoTime() - startNs) / 1e9);
         registry.requireAll(commands, triggers);
+        // A robot that keeps its own NECTAR by default (20245, RobotDifferences) starts the NECTAR row on ON;
+        // the drive team can still turn it OFF in INIT. Others start OFF (POLLEN only).
+        if (ColorSensorSubsystem.keepOwnNectarByDefault) {
+            options.preset(AutoOption.NECTAR, AutoOption.NECTAR_ON_INDEX);
+        }
         for (String name : AutoRegistration.PLACEHOLDERS) {
             if (Arrays.asList(commands).contains(name) || Arrays.asList(triggers).contains(name)) {
                 placeholders.add(name);

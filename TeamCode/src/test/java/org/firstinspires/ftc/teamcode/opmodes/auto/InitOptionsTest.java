@@ -237,4 +237,18 @@ public class InitOptionsTest {
     public void twoOptionsOfOneNameAreRefused() {
         new InitOptions(AutoOption.time("a", 5), AutoOption.time("a", 6));
     }
+
+    @Test
+    public void aRobotsDefaultStartsTheNectarRowOnAndTheDPadStillChangesIt() {
+        InitOptions nectar = new InitOptions(AutoOption.nectar());
+        assertEquals("unpicked: OFF", -1, nectar.choice(AutoOption.NECTAR));
+        nectar.preset(AutoOption.NECTAR, AutoOption.NECTAR_ON_INDEX);
+        assertEquals(AutoOption.NECTAR_ON_INDEX, nectar.choice(AutoOption.NECTAR));
+        nectar.update(true, false, false, false);
+        assertEquals("left: back to OFF", -1, nectar.choice(AutoOption.NECTAR));
+        nectar.preset("no such row", 1);
+        nectar.lock();
+        nectar.preset(AutoOption.NECTAR, AutoOption.NECTAR_ON_INDEX);
+        assertEquals("after PLAY nothing changes", -1, nectar.choice(AutoOption.NECTAR));
+    }
 }
