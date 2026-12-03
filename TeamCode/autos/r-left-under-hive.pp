@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "timestamp": "2026-11-28T20:00:00.000Z",
+  "timestamp": "2026-12-03T19:12:29.559Z",
   "startPoint": {
     "x": 55.6,
     "y": 7.7,
@@ -222,6 +222,95 @@
       }
     },
     {
+      "id": "r-loff-turn",
+      "color": "#59a14f",
+      "name": "LEFT_AUTO_OFFSET: turn the intake to the LOADING ZONE",
+      "locked": false,
+      "waitBeforeMs": 0,
+      "waitAfterMs": 0,
+      "waitBeforeName": "",
+      "waitAfterName": "",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 40.2,
+        "y": 120.8
+      },
+      "controlPoints": [],
+      "heading": {
+        "type": "linear",
+        "startDeg": 298.7,
+        "endDeg": 215
+      }
+    },
+    {
+      "id": "r-catch-park",
+      "color": "#e15759",
+      "name": "NECTAR_LEFT_CATCH park to RIGHT_PARK",
+      "locked": false,
+      "waitBeforeMs": 0,
+      "waitAfterMs": 0,
+      "waitBeforeName": "",
+      "waitAfterName": "",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 14.5,
+        "y": 98.7
+      },
+      "controlPoints": [
+        {
+          "x": 44,
+          "y": 104
+        },
+        {
+          "x": 34,
+          "y": 96
+        },
+        {
+          "x": 26,
+          "y": 98.7
+        }
+      ],
+      "heading": {
+        "type": "piecewise",
+        "piecewiseHeading": {
+          "segments": [
+            {
+              "startProgress": 0,
+              "endProgress": 0.5,
+              "interpolationType": "linear",
+              "parameters": {
+                "startDeg": 215,
+                "endDeg": 360
+              }
+            },
+            {
+              "startProgress": 0.5,
+              "endProgress": 1,
+              "interpolationType": "constant",
+              "parameters": {
+                "degrees": 360
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "link-3",
+      "name": "Link (never driven)",
+      "color": "#6b7280",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 40.2,
+        "y": 120.8
+      },
+      "controlPoints": [],
+      "heading": {
+        "type": "constant",
+        "degrees": 214.99999999999994
+      }
+    },
+    {
       "id": "r-scoring-flower",
       "color": "#e15759",
       "name": "NECTAR_LEFT_CATCH to SCORING_FLOWER_STAGING",
@@ -273,7 +362,7 @@
       }
     },
     {
-      "id": "link-3",
+      "id": "link-4",
       "name": "Link (never driven)",
       "color": "#6b7280",
       "kind": "atomic",
@@ -284,7 +373,7 @@
       "controlPoints": [],
       "heading": {
         "type": "constant",
-        "degrees": 450
+        "degrees": 90
       }
     },
     {
@@ -403,7 +492,7 @@
       }
     },
     {
-      "id": "link-4",
+      "id": "link-5",
       "name": "Link (never driven)",
       "color": "#6b7280",
       "kind": "atomic",
@@ -414,7 +503,7 @@
       "controlPoints": [],
       "heading": {
         "type": "constant",
-        "degrees": 421
+        "degrees": 63.80000000000001
       }
     },
     {
@@ -473,95 +562,6 @@
             }
           ]
         }
-      }
-    },
-    {
-      "id": "r-loff-turn",
-      "color": "#59a14f",
-      "name": "LEFT_AUTO_OFFSET: turn the intake to the LOADING ZONE",
-      "locked": false,
-      "waitBeforeMs": 0,
-      "waitAfterMs": 0,
-      "waitBeforeName": "",
-      "waitAfterName": "",
-      "kind": "atomic",
-      "endPoint": {
-        "x": 40.2,
-        "y": 120.8
-      },
-      "controlPoints": [],
-      "heading": {
-        "type": "linear",
-        "startDeg": 298.7,
-        "endDeg": 215
-      }
-    },
-    {
-      "id": "r-catch-park",
-      "color": "#e15759",
-      "name": "NECTAR_LEFT_CATCH park to RIGHT_PARK",
-      "locked": false,
-      "waitBeforeMs": 0,
-      "waitAfterMs": 0,
-      "waitBeforeName": "",
-      "waitAfterName": "",
-      "kind": "atomic",
-      "endPoint": {
-        "x": 14.5,
-        "y": 98.7
-      },
-      "controlPoints": [
-        {
-          "x": 44,
-          "y": 104
-        },
-        {
-          "x": 34,
-          "y": 96
-        },
-        {
-          "x": 26,
-          "y": 98.7
-        }
-      ],
-      "heading": {
-        "type": "piecewise",
-        "piecewiseHeading": {
-          "segments": [
-            {
-              "startProgress": 0,
-              "endProgress": 0.5,
-              "interpolationType": "linear",
-              "parameters": {
-                "startDeg": 215,
-                "endDeg": 360
-              }
-            },
-            {
-              "startProgress": 0.5,
-              "endProgress": 1,
-              "interpolationType": "constant",
-              "parameters": {
-                "degrees": 360
-              }
-            }
-          ]
-        }
-      }
-    },
-    {
-      "id": "link-5",
-      "name": "Link (never driven)",
-      "color": "#6b7280",
-      "kind": "atomic",
-      "endPoint": {
-        "x": 40.2,
-        "y": 120.8
-      },
-      "controlPoints": [],
-      "heading": {
-        "type": "constant",
-        "degrees": 215
       }
     }
   ],
@@ -766,7 +766,7 @@
     },
     {
       "kind": "path",
-      "lineId": "link-5"
+      "lineId": "link-3"
     },
     {
       "kind": "path",
@@ -778,7 +778,7 @@
     },
     {
       "kind": "path",
-      "lineId": "link-3"
+      "lineId": "link-4"
     },
     {
       "kind": "path",
@@ -790,7 +790,7 @@
     },
     {
       "kind": "path",
-      "lineId": "link-4"
+      "lineId": "link-5"
     },
     {
       "kind": "path",
@@ -997,8 +997,7 @@
               {
                 "id": "R-hold1",
                 "kind": "firstOf",
-                "alongside": "CatchNectar",
-                "label": "Hold for NECTAR 1 (TIP 1 earned it), intake on: until it is in, or 14.5 s",
+                "label": "Hold for NECTAR 1 (TIP 1 earned it), intake on: until it is in, or 14.8 s",
                 "rows": [
                   {
                     "when": [
@@ -1008,10 +1007,10 @@
                       {
                         "id": "R-check-n1",
                         "kind": "firstOf",
-                        "label": "LEFT still up, and before 14.5 s? (fire NECTAR 1 at LEFT: TIP 2's spare; later, it rides to RIGHT)",
+                        "label": "LEFT still up, and before 14.8 s? (fire NECTAR 1 at LEFT: TIP 2's spare; later, it rides to RIGHT)",
                         "rows": [
                           {
-                            "afterMs": 14500,
+                            "afterMs": 14800,
                             "matchClock": true,
                             "cards": []
                           },
@@ -1032,11 +1031,12 @@
                     ]
                   },
                   {
-                    "afterMs": 14500,
+                    "afterMs": 14800,
                     "matchClock": true,
                     "cards": []
                   }
-                ]
+                ],
+                "alongside": "CatchNectar"
               },
               {
                 "id": "R-time-for-third",
