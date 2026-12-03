@@ -198,11 +198,12 @@ public final class RobotDifferences {
                 });
 
         differs(RobotIdentity.TEAM_19429,
-                "Auto FLOWER picks: the MASTER pick (the full dwell, backing all the way out), and the stick"
-                        + " down until 16 in past the nearest the push got; the button pick keeps the shared"
-                        + " routine and 10 in (mentor, 2 Dec 2026)",
+                "Auto FLOWER picks: MULTI_PUSH (two pushes; 19429's logs since 29 Nov: 3.5 balls a pick and 8 of"
+                        + " 13 full, against MASTER's 3.0 and 6 of 13; mentor, 3 Dec 2026, was MASTER from 2 Dec), and the"
+                        + " stick down until 16 in past the nearest the push got; the button pick keeps the shared"
+                        + " routine and 10 in",
                 () -> {
-                    FlowerPicker.autoRoutine = FlowerPicker.AutoRoutine.MASTER;
+                    FlowerPicker.autoRoutine = FlowerPicker.AutoRoutine.MULTI_PUSH;
                     FlowerPicker.stick.autoRetractAfterBackIn = 16.0;
                 });
 
