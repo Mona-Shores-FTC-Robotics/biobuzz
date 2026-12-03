@@ -218,6 +218,13 @@ line; the `RobotDifferences` lines come with the switch item further down this g
 Which switch it gets (`laneFitted` for FULL, or another) depends on where along the lane it crosses: decide that
 with a session once it reads clean.
 
+- [ ] **20245's beams as a FULL signal (mentor, 3 Dec 2026: 20245's lane may be steadier than 19429's): Bench: Beams,
+      intake on, balls in one at a time with D-pad up at each, 0 to 4, three loads, then Triangle; pull the log.**
+      Then a session scores the intake back beam, the gate beam and the entrance colour sensor against the counts, as
+      19429's 1 Dec bench was scored (`read_logs.py`, `/BeamBench/*Broken` against `/BeamBench/Truth`). **Good:** the
+      back beam blocked at 4 and never held blocked at 1 to 3 → a session makes it a FULL signal for 20245 (19429's back
+      beam read blocked 16 to 36 % at 3 in, so it stayed log-only there). Also run 20245's Autos with logs: every one
+      is a check.
 - [ ] **19429's intake beams, after the PR that adds them (1 Dec 2026): full TeamCode install, Activate
       `robot_19429`, Check: Hardware.** **Good:** both `intakeFrontBeam` (Expansion Hub digital 1) and `intakeBackBeam`
       (Control Hub digital 5) found, both switches on. Then **Bench: Beams** in INIT: a hand through each beam turns
