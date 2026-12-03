@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "timestamp": "2026-11-28T11:26:51.489Z",
+  "timestamp": "2026-12-03T18:53:02.906Z",
   "startPoint": {
     "x": 62.3,
     "y": 133.8,
@@ -2188,7 +2188,7 @@
                 "label": "Time for the human player's NECTAR? (a late TIP 1 skips the hold)",
                 "rows": [
                   {
-                    "afterMs": 11000,
+                    "afterMs": 11500,
                     "matchClock": true,
                     "cards": []
                   },

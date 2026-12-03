@@ -103,5 +103,8 @@
   "humanAimRolls": "40.2,120.8,215|8,98.3|24|facing;32.1,17.0,109|8,98.3|24|facing|0.5",
   "partnerPicks": {
     "NECTAR": "ON"
+  },
+  "metadata": {
+    "SimNote": "L-RightUnderHive's NECTAR 1 gate (\"Time for the human player's NECTAR?\") at 11.5 s on the match clock, was 11 s: the Visualizer's preview has L back from its preloads at 11.06 s and skipping NECTAR 1 (3 Dec 2026)"
   }
 }

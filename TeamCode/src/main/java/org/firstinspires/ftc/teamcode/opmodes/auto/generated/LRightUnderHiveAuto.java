@@ -21,7 +21,7 @@ public final class LRightUnderHiveAuto {
     public static final String SOURCE = "l-right-under-hive.pp";
 
     /** When the .pp was saved, Michigan time (empty if unknown); the OpMode's name on the Driver Station ends with it. */
-    public static final String SAVED = "11-28|6:26AM";
+    public static final String SAVED = "12-03|1:53PM";
 
     /** Registered robot commands this Auto uses; checked when the OpMode initialises. */
     public static final String[] COMMANDS = {"CallNectar", "CatchNectar", "LaunchAll", "LaunchAllAimed", "LaunchOneAimed", "PickFlower", "SpinUp"};
@@ -209,7 +209,7 @@ public final class LRightUnderHiveAuto {
                                                 kit.path("LEFT_AUTO_OFFSET: turn the intake to the LOADING ZONE", leftAutoOffsetTurnTheIntakeToTheLoadingZone, 0.5, guardAfterLoffTurnNectarLeftCatchToLeftPark, 1.5),
                                                 kit.commandAwayFromPark("LaunchAllAimed"),
                                                 kit.firstOf("Time for the human player's NECTAR? (a late TIP 1 skips the hold)",
-                                                        kit.atMatchSeconds(11),
+                                                        kit.atMatchSeconds(11.5),
                                                         kit.when("Always").then(
                                                                 kit.firstOf("TIP 1 early? (then hold at most 2.5 s; else only to 12 s)",
                                                                         kit.atMatchSeconds(9.5).then(
