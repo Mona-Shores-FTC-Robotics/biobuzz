@@ -208,6 +208,11 @@ public final class RobotDifferences {
                     FlowerPicker.autoIgnoresFull = true;
                     FlowerPicker.stick.autoRetractAfterBackIn = 16.0;
                 });
+        differs(RobotIdentity.TEAM_19429,
+                "Keeps our own NECTAR, as 20245 (mentor, 3 Dec 2026: NECTAR is on for 19429; its R-Solo of 18:28"
+                        + " rejected our own red NECTAR with NECTAR OFF and shut the gate on the third volley): TeleOps"
+                        + " and benches keep it, Autos start the NECTAR row ON; the other alliance's is still rejected",
+                () -> ColorSensorSubsystem.keepOwnNectarByDefault = true);
 
         // ---------------------------------------------------------------- 20245 (Ultraviolet)
         // The shared values were mostly measured on 20245.
