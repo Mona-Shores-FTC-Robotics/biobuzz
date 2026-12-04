@@ -1,4 +1,4 @@
-"""section_D_E.png: hoods C, D and E in section, with each piece drawn where hood C's wear marks put it.
+"""section_D_E.png: hoods C, D, E and F in section, with each piece drawn where hood C's wear marks put it.
 
     python3 cad/launcher-hood/render_two_zone.py
 """
@@ -31,8 +31,8 @@ def first_touch(hood, radius, offset):
 
 
 if __name__ == "__main__":
-    fig, axs = plt.subplots(1, 3, figsize=(13.5, 5.6), sharey=True)
-    for ax, hood in zip(axs, (15.5, "D", "E")):
+    fig, axs = plt.subplots(1, 4, figsize=(17.5, 5.6), sharey=True)
+    for ax, hood in zip(axs, (15.5, "D", "E", "F")):
         corners = P.face_corners(hood, P.LEADIN_TOP_H, P.TOP_H)
         face = [(P.LEADIN_BOTTOM_S, P.BOTTOM_H), (P.face_s(hood, P.LEADIN_TOP_H), P.LEADIN_TOP_H), *corners,
                 (P.face_s(hood, P.TOP_H), P.TOP_H)]
@@ -57,7 +57,7 @@ if __name__ == "__main__":
         ax.set_ylim(336, 456)
         ax.set_xlabel("mm from the turret axis, along the shot")
     axs[0].set_ylabel("mm above the floor")
-    fig.suptitle("Section through the turret. Pieces drawn %.0f mm further from the hood than the column's centre, "
-                 "where hood C's wear marks put them" % P.WEAR_OFFSET, fontsize=10.5)
+    fig.suptitle("Section through the turret, hood by the drawing. Pieces drawn %.0f mm forward of the column's centre "
+                 "line, where hood C's wear marks put them" % P.WEAR_OFFSET, fontsize=10.5)
     fig.tight_layout()
     fig.savefig(os.path.join(P.HERE, "section_D_E.png"), dpi=140)

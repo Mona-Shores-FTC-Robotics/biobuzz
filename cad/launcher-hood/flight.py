@@ -22,7 +22,7 @@ IN = 0.0254
 
 # ---- the hoods (parts.py): the face's lean, and where it is at 345 mm up
 HOODS = {"A Balanced, 14°": (14.0, -49.0), "B Close Range, 12.5°": (12.5, -49.0), "C Capture, 15.5°": (15.5, -50.0)}
-TOP_H, LEADIN_TOP_H = 449.9, 348.5
+TOP_H, LEADIN_TOP_H = 445.9, 348.5
 # ---- the pieces: radius mm, mass kg, the centre's height where the wheels let go (axles at 267 mm), and how far
 # each can sit off the column's centre toward (-) or away from (+) the hood at turret home
 PIECES = {"POLLEN": (35.55, 0.0249, 285.4), "NECTAR": (45.7, 0.0413, 313.2)}

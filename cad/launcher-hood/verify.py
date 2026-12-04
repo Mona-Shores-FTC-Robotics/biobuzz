@@ -192,7 +192,7 @@ def check_geometry(lean, fr, source_hood, plates, plate_pts):
          "extents": {k: [round(float(pts[:, i].min()), 2), round(float(pts[:, i].max()), 2)]
                      for i, k in enumerate(("s", "l", "h"))}}
     # the face: on its plane across the band, and the full width above the old hood's top
-    grid = [(l, h) for h in list(np.arange(349.5, 428, 6.5)) + [436.0, 442.0, 447.5] for l in (-36, -25, -8, 0, 8, 25, 36)]
+    grid = [(l, h) for h in list(np.arange(349.5, 428, 6.5)) + [436.0, 440.0, P.TOP_H - 2.4] for l in (-36, -25, -8, 0, 8, 25, 36)]
     r["face_worst_off_plane_mm"] = round(max(abs(front(tris, l, h) - P.face_s(lean, h)) for l, h in grid), 3)
     r["face_full_width_above_old_top_mm"] = round(max(abs(front(tris, l, 440.0) - P.face_s(lean, 440.0))
                                                       for l in (-52, -45, 45, 52)), 3)
@@ -204,6 +204,15 @@ def check_geometry(lean, fr, source_hood, plates, plate_pts):
     # the mounting: every hole of the source is still there, and the four on the face are open
     r["source_holes_kept"] = small_cylinders(source_hood, fr) <= small_cylinders(hood, fr)
     r["face_holes_open"] = all(front(tris, l, h) is None for l in (16.2, -15.8) for h in (350.8, 358.8))
+    # the home switch's two screw holes: open at the back, blind (the face in front of each is whole)
+    switch = [(l_, h_) for r_, way, l_, h_ in small_cylinders(hood, fr)
+              if way == "along the shot" and abs(r_ - P.SWITCH_HOLE_D / 2) < 0.02]
+    r["switch_holes"] = sorted(switch)
+    r["switch_holes_ok"] = (
+        len(switch) == 2
+        and all(abs(abs(l_) - P.SWITCH_HOLE_SPACING / 2) < 0.06 and abs(h_ - P.SWITCH_HOLE_H) < 0.06 for l_, h_ in switch)
+        and all(abs(front(tris, side * P.SWITCH_HOLE_SPACING / 2, P.SWITCH_HOLE_H) - P.face_s(lean, P.SWITCH_HOLE_H)) < 0.3
+                for side in (-1, 1)))
     r["side_plate_overlap_mm3"] = [round(abs(P.volume(BRepAlgoAPI_Common(hood, pl).Shape())), 3) for pl in plates]
     # the extension's own side faces, beside the plates' top 4.6 mm (the original hood's sides bear on the plates)
     new_beside_plates = pts[(pts[:, 2] > P.EXTENSION_FROM_H + 0.2) & (pts[:, 2] < 433.5)
@@ -290,9 +299,9 @@ if __name__ == "__main__":
         if lean in P.TWO_ZONE:
             report[P.name(lean)]["at_the_wear_marks"] = check_wear_position(scene)
         good = (geometry["one_valid_solid"] and geometry["face_worst_off_plane_mm"] < 0.05 and geometry["source_holes_kept"]
-                and geometry["face_holes_open"] and max(geometry["side_plate_overlap_mm3"]) < 0.001
+                and geometry["face_holes_open"] and geometry["switch_holes_ok"] and max(geometry["side_plate_overlap_mm3"]) < 0.001
                 and geometry["extension_gap_to_plates_mm"] >= 0.25 and geometry["stl"]["watertight"]
-                and geometry["stl"]["bodies"] == 1 and geometry["extents"]["h"][1] <= 449.91)
+                and geometry["stl"]["bodies"] == 1 and geometry["extents"]["h"][1] <= P.TOP_H + 0.01)
         ok = ok and good
         print("\n%s  %s" % (P.LABELS[lean], "geometry OK" if good else "GEOMETRY CHECK FAILED"))
         print("  ", json.dumps(geometry))

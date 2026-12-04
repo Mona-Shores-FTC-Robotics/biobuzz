@@ -20,7 +20,7 @@ code { font: 9.3pt Menlo, Consolas, monospace; background: #f3f4f6; padding: 0 2
 <h1>Launcher hoods A, B and C</h1>
 <p class="sub">BIOBUZZ, teams 19429 and 20245 · released 2 December 2026 · for the mentors printing and fitting them</p>
 
-<p>These replace the hood both robots ran at Fruitport. Each is that hood with a <b>flat face carried 17 mm
+<p>These replace the hood both robots ran at Fruitport. Each is that hood with a <b>flat face carried 13 mm
 higher</b>, in one of three leans, so both POLLEN and NECTAR meet the same face wherever they come up the column.
 They go on between the same two side plates with the same screws. The design was agreed by two independent
 engineering reviews. <b>None has been on a robot yet.</b></p>
@@ -33,24 +33,25 @@ engineering reviews. <b>None has been on a robot yet.</b></p>
 <tr><td>C Capture, 15.5°</td><td><code>C_capture_15p5deg.stl</code></td><td>1</td><td>If a POLLEN still goes straight up past A, or clips its lip.</td></tr>
 </table>
 <p>More copies, for the second robot, come after the robot shows which performs best.</p>
+<p><b>4 Dec 2026:</b> print the two-zone hoods <code>E_two_zone_13p5_under_17deg.stl</code> and <code>F_two_zone_15p5_under_18p5deg.stl</code> now (fit F first). Every hood has a lip 4 mm lower and two holes for the home switch.</p>
 
 <h2>Printing</h2>
 <ul>
-<li><b>PETG, lying on its side, exactly as the STL loads.</b> About 107 × 41 mm on the bed and 108 mm tall. On its side the layers run along the ball's path and the face prints as a smooth wall.</li>
+<li><b>PETG, lying on its side, exactly as the STL loads.</b> About 103 × 41 mm on the bed and 108 mm tall. On its side the layers run along the ball's path and the face prints as a smooth wall.</li>
 <li>0.2 mm layers, 5 walls, 35% gyroid infill. Leave the face bare: no sanding, no coating.</li>
 <li>The rounded back corner starts about 50° from vertical for its first 9 mm. Add support there only if the printer needs it, and nowhere else.</li>
-<li>238 to 249 cm³ each. Reuse the two side plates from the robot; spare plate files are in <code>print/</code> in case one is damaged.</li>
+<li>230 to 248 cm³ each. Reuse the two side plates from the robot; spare plate files are in <code>print/</code> in case one is damaged.</li>
 </ul>
-<img src="views.png" style="width:66%">
-<img src="section.png" style="width:66%">
+<img src="views.png" style="width:54%">
+<img src="section.png" style="width:54%">
 
 <h2 class="page">The three hoods</h2>
 <table>
 <tr><th></th><th>A Balanced</th><th>B Close Range</th><th>C Capture</th><th class="small">Fruitport hood</th></tr>
 <tr><td>Face, from vertical</td><td><b>14°</b></td><td>12.5°</td><td>15.5°</td><td class="small">13°, flat only in the middle</td></tr>
-<tr><td>Top, above the floor</td><td colspan="3">449.9 mm (the 18 in limit is 457.2 mm)</td><td class="small">432.5 mm</td></tr>
-<tr><td>Lip, behind the turret axis</td><td><b>22.8 mm</b></td><td>25.7 mm</td><td>20.9 mm</td><td class="small">30.3 mm</td></tr>
-<tr><td>A POLLEN stays on the face up to</td><td><b>11.6 mm forward of the axis</b></td><td>9.0 mm</td><td>13.3 mm</td><td class="small">4.3 mm</td></tr>
+<tr><td>Top, above the floor</td><td colspan="3">445.9 mm by the CAD; measure the robot, which has stood 7 to 10 mm taller than the CAD (the 18 in limit is 457.2 mm)</td><td class="small">432.5 mm</td></tr>
+<tr><td>Lip, behind the turret axis</td><td><b>23.8 mm</b></td><td>26.6 mm</td><td>22.0 mm</td><td class="small">30.3 mm</td></tr>
+<tr><td>A POLLEN stays on the face up to</td><td><b>10.7 mm forward of the axis</b></td><td>8.1 mm</td><td>12.2 mm</td><td class="small">4.3 mm</td></tr>
 <tr><td>Estimated exit angle</td><td><b>69°</b> (66 to 71°)</td><td>71° (69 to 73°)</td><td>66° (63 to 69°)</td><td class="small">70°</td></tr>
 </table>
 <p class="small">A POLLEN can sit up to 11.45 mm off the column's centre. The exit-angle range is for a livelier to a deader bounce off printed PETG, which has not been measured.</p>

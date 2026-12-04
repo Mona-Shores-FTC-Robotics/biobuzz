@@ -1,19 +1,20 @@
-# Launcher hoods A, B and C, and the two-zone hoods D and E
+# Launcher hoods A, B and C, and the two-zone hoods D, E and F
 
 The competition hoods for the launcher as it is since the NECTAR launch guide v3 (`cad/feed-centering/`). Each is the
-hood both robots ran at Fruitport (`Hood 13 deg`) with a **flat face carried up to 449.9 mm**, in one of three
+hood both robots ran at Fruitport (`Hood 13 deg`) with a **flat face carried up to 445.9 mm**, in one of three
 leans. Everything that touches the robot is the Fruitport hood's own, so each goes on where that one comes off,
 between the same two side plates. Designed from the CAD and the arithmetic below, and agreed by two independent
 engineering reviews, with no robot time. Since then C has run on 20245 (3 Dec 2026) and is the one fitted there;
-D and E below came out of that.
+D, E and F below came out of that, and so did two changes to every hood on 4 Dec 2026: the lip is 4 mm lower
+(the robot measured 18.0 to 18.1 in with C fitted) and the back has two holes for the turret's home switch.
 
 **Print one of each. Fit A first.**
 
-| Hood | Face | Lip, behind the turret axis at 449.9 mm | A POLLEN stays on the face up to | Exit angle the model gives (restitution 0.30 / 0.45 / 0.60) | Fit it |
+| Hood | Face | Lip, behind the turret axis at 445.9 mm | A POLLEN stays on the face up to | Exit angle the model gives (restitution 0.30 / 0.45 / 0.60) | Fit it |
 |---|---|---|---|---|---|
-| **A Balanced** | **14°** | **22.8 mm** | **11.6 mm forward of the axis** | **71° / 69° / 66°** | **first** |
-| B Close Range | 12.5° | 25.7 mm | 9.0 mm forward | 73° / 71° / 69° | if shots from the close spots (about 34 in) arrive too flat on A |
-| C Capture | 15.5° | 20.9 mm | 13.3 mm forward (more than the 11.45 mm a POLLEN can float) | 69° / 66° / 63° | if a POLLEN still clears or clips A's lip |
+| **A Balanced** | **14°** | **23.8 mm** | **10.7 mm forward of the axis** | **71° / 69° / 66°** | **first** |
+| B Close Range | 12.5° | 26.6 mm | 8.1 mm forward | 73° / 71° / 69° | if shots from the close spots (about 34 in) arrive too flat on A |
+| C Capture | 15.5° | 22.0 mm | 12.2 mm forward (more than the 11.45 mm a POLLEN can float) | 69° / 66° / 63° | if a POLLEN still clears or clips A's lip |
 
 The Fruitport hood on the same scale: 13°, lip 30.3 mm behind the axis at 432.5 mm, a POLLEN on the face up to
 4.3 mm forward, exit 72° / 70° / 68°.
@@ -22,39 +23,70 @@ The Fruitport hood on the same scale: 13°, lip 30.3 mm behind the axis at 432.5
 
 ![The three hoods, and how each lies on the printer](views.png)
 
-## Hoods D and E: one lean under NECTAR, another under POLLEN (4 Dec 2026)
+## Hoods D, E and F: one lean under NECTAR, another under POLLEN (4 Dec 2026)
 
-**Print both. Fit D first.** Neither has been on a robot, and both are placed from a description of wear marks, not a
-measurement.
+**Print E and F. Fit F first.** None has been on a robot, and all three are placed from a description of wear marks,
+not a measurement.
 
 On hood C, 20245 could not find one wheel speed that scores both pieces: its logs show a NECTAR pulls the wheels
 down 215 ticks/s and a POLLEN 89, so at one setting the NECTAR leaves slower and flies a lower arc. The team also
 found two separate wear marks on C's face, one at its centre and one near the lip. The larger piece meets a leaning
-face lower down, so the centre mark is NECTAR's and the upper one POLLEN's. D and E give each mark its own lean, with
-a crease between them 34 mm below the lip (h 416):
+face lower down, so the centre mark is NECTAR's and the upper one POLLEN's. D, E and F give each mark its own lean,
+with a crease between them 30 mm below the lip (h 416):
 
 | Hood | Under NECTAR (below the crease) | Under POLLEN (above it) | What it is for |
 |---|---|---|---|
-| **D Two-zone** | 13.5° | 15.5°, hood C's face exactly | POLLEN flies as it does on C; NECTAR leaves about 3.5° steeper, so it needs less wheel speed |
-| E Two-zone | 13.5° | 17°, placed to touch a POLLEN at the height C does | The same for NECTAR, and POLLEN leaves about 3° flatter, so it needs more: the two meet in the middle |
+| D Two-zone | 13.5° | 15.5°, hood C's face exactly | POLLEN flies as it does on C; NECTAR leaves about 3.5° steeper |
+| **E Two-zone** | 13.5° | 17°, placed to touch a POLLEN at the height C does | The same for NECTAR, and POLLEN leaves about 2.5° flatter: the two meet in the middle |
+| **F Two-zone** | 15.5°, hood C's face exactly | 18.5°, from the point of C's face at the crease | NECTAR flies as it does on C; POLLEN leaves about 5° flatter, so it needs more wheel speed and comes up to NECTAR's |
 
-![Hoods C, D and E in section, with both pieces where the wear marks put them](section_D_E.png)
+![Hoods C, D, E and F in section, with both pieces where the wear marks put them](section_D_E.png)
 
-- **Where the crease is.** Both marks sit about 30 mm higher on C than the drawing puts them, as if each piece ran
-  8 mm further from the hood than the column's centre (`WEAR_OFFSET` in `parts.py`; one hole of the turret gear, or
-  the lane not on the turret's axis: not known which). Placed there, a NECTAR first touches 59 mm below the lip and
-  a POLLEN 19 mm below it, and the crease is between them. `verify.py` sweeps both pieces at that position and 3 mm
-  either side: each stays in its own zone, and a NECTAR leaving the lower zone clears the upper one.
-- **If the pieces run on the column's centre after all** (the drawing's position), a POLLEN within 3 mm of centre
-  lands below the crease too, and either hood then behaves as a flat 13.5° hood for it, between A and B.
-- **What the model expects**, at 45 in, as the band of wheel settings that scores both pieces at once: 40 ticks/s
-  wide on C, about 75 on D, about 105 on E; about 95 covers both pieces' shot-to-shot spread. The model's ranking
-  between leans has been wrong before, so read these as a direction, not a promise.
-- **On the robot.** With either, fire NECTAR **without** the Cross boost first: it should now score at or near
-  POLLEN's setting, and the boost (`LauncherSubsystem.nectarBoostTicksPerSecond`, 55) may overshoot. On D, POLLEN's
-  speeds stay as they are on C. On E, POLLEN's best setting is expected to stay near where 20245 runs it now
-  (the table plus 35) but with room on both sides, and poor closer than about 38 in.
-- They fit, print and bolt on exactly as A, B and C do: same side plates, same screws. 256 and 253 cm³ solid.
+- **Where the crease is.** The hood is fitted where the drawing puts it (mentor, 4 Dec 2026), and the turret was
+  within 8° of straight ahead for all 701 shots in 20245's 3 Dec logs. Both marks sit about 30 mm higher on C than a
+  piece rising up the column's centre line would leave them, so both pieces reach the face about 8 mm forward of
+  that line (`WEAR_OFFSET` in `parts.py`: the piece's offset along the shot, never a move of the hood). There a
+  NECTAR first touches 50 to 55 mm below the lip and a POLLEN about 15 mm below it, and the crease is between them.
+  `verify.py` sweeps both pieces at that offset and 3 mm either side: each stays in its own zone, and a NECTAR
+  leaving the lower zone clears the upper one.
+- **Why F, and why not D.** A POLLEN has 11.45 mm of float, so it can simply be riding forward. A NECTAR is held
+  within 1.3 mm, so it is 8 mm forward at the hood only if it rises at a lean (about 4° to 7° from the wheels) or
+  the lane sits forward of where the CAD has it: not known which. A lean changes the angle a piece meets the face at
+  and makes every exit steeper than `flight.py` has it. D and E make NECTAR's zone more upright so that it needs
+  less speed, which holds only while a piece leaves below the angle that needs the least speed to reach the CELL
+  (about 70°); with a lean hood C is there already, and a more upright zone then costs speed. F does not touch
+  NECTAR's face, so its case does not rest on that.
+- **What the model expects**: the band of wheel settings that scores both pieces at once, in ticks/s, at
+  40 / 45 / 51 / 55 in, both pieces 8 mm forward, the ticks-to-speed fit redone for each lean. About 95 covers both
+  pieces' shot-to-shot spread.
+
+  | Hood | Rising straight | Leaning 3° | Leaning 6° |
+  |---|---|---|---|
+  | C | 30 / 45 / 45 / 40 | 50 / 55 / 40 / 35 | 55 / 55 / 40 / 35 |
+  | D | 80 / 75 / 65 / 50 | 75 / 65 / 40 / 25 | 65 / 45 / 20 / 5 |
+  | E | 95 / 95 / 80 / 65 | 90 / 80 / 55 / 35 | 80 / 55 / 25 / 10 |
+  | F | 65 / 100 / 105 / 100 | 95 / 105 / 90 / 80 | 95 / 95 / 70 / 60 |
+
+  F is ahead of C from 40 in out in all three cases; E is the best of the four if the pieces rise straight and
+  falls behind C beyond 45 in at 6°. The speed table's slope and the 3 Dec results at 51 in fit 0° to 3° better
+  than 6°. The model's ranking between leans has been wrong before, so read these as a direction, not a promise.
+- **The lower lip costs POLLEN its margin at the top.** A POLLEN 8 mm forward now touches about 15 mm below the lip
+  and needs about 15 mm of face to finish its bounce (an estimate, 10 to 20). One 9 mm or more forward runs off the
+  lip mid-bounce and leaves steeper. If the top of POLLEN's mark on the old hood C reaches within 4 mm of its lip,
+  the lower lip is taking face that POLLEN uses; that is why the lip came down 4 mm and no further, and why a lip
+  still too tall after printing is sanded, not redrawn.
+- **If a POLLEN meets the hood less than about 4 mm forward** it lands below the crease: on F that is hood C's own
+  face, so it flies as it does on C today; on D and E it is a flat 13.5° face, between A and B.
+- **On the robot.** With any of them, fire NECTAR **without** the Cross boost first: it should now score at or near
+  POLLEN's setting, and the boost (`LauncherSubsystem.nectarBoostTicksPerSecond`, 55) may overshoot. On F, NECTAR's
+  speeds stay as they are on C and POLLEN needs more: the model puts the setting that scores both at 45 in about
+  20 to 45 ticks/s above where 20245 runs now (the table plus 35), so raise
+  `LaunchSpeedTable.robotOffsetTicksPerSecond` on Panels until POLLEN stops falling short. On E, the shared setting
+  is expected near where 20245 runs now, and poor closer than about 38 in.
+- They fit, print and bolt on exactly as A, B and C do: same side plates, same screws. 248, 245 and 242 cm³ solid.
+- **Tilted pieces.** In `verify.py`'s sweep E is the least forgiving of a piece that leaves the wheels 5° off
+  vertical: a NECTAR tilted toward the hood leaves low enough to reach the fixed screw head's radius (4 shots of
+  160), which no flat hood and not F does.
 
 ## Files
 
@@ -62,26 +94,26 @@ a crease between them 34 mm below the lip (h 416):
 |---|---|
 | `Launcher hoods - print sheet.pdf` | The sheet for whoever prints and fits them (its source is `print_sheet.html`) |
 | `print/A_balanced_14deg.stl`, `print/B_close_range_12p5deg.stl`, `print/C_capture_15p5deg.stl` | The hoods, lying on their side as they print |
-| `print/D_two_zone_13p5_under_15p5deg.stl`, `print/E_two_zone_13p5_under_17deg.stl` | The two-zone hoods, lying the same way |
+| `print/D_two_zone_13p5_under_15p5deg.stl`, `print/E_two_zone_13p5_under_17deg.stl`, `print/F_two_zone_15p5_under_18p5deg.stl` | The two-zone hoods, lying the same way |
 | `print/side_plate_spare_left.stl`, `print/side_plate_spare_right.stl` | The Fruitport hood's two side plates, unchanged, each lying on its inner face: only if a plate on the robot is damaged |
 | `cad/A_balanced_14deg.step`, `cad/B_close_range_12p5deg.step`, `cad/C_capture_15p5deg.step` | Each hood in the Robot assembly's coordinates: insert at the origin and it lands on `Hood 13 deg` |
-| `cad/D_two_zone_13p5_under_15p5deg.step`, `cad/E_two_zone_13p5_under_17deg.step` | The two-zone hoods, in the same coordinates |
+| `cad/D_two_zone_13p5_under_15p5deg.step`, `cad/E_two_zone_13p5_under_17deg.step`, `cad/F_two_zone_15p5_under_18p5deg.step` | The two-zone hoods, in the same coordinates |
 | `cad/fruitport_hood_source.step` | `Hood 13 deg` and its two side plates, the mentor's export of 2 Dec 2026, that the hoods are built from |
 | `parts.py` | Builds the hoods from that source. Every size is a constant at the top |
 | `verify.py`, `analysis/verification.json` | Checks the released files: the solids, the mounting, and both pieces swept through as spheres |
 | `flight.py`, `analysis/flight.json` | The bounce and the flight into the CELL: exit angles and the band of wheel speed that scores both pieces |
 | `render.py`, `section.png`, `views.png`, `mounting.png` | The drawings, made from the released solids |
-| `render_two_zone.py`, `section_D_E.png` | The section of C, D and E above |
+| `render_two_zone.py`, `section_D_E.png` | The section of C, D, E and F above |
 
 To rebuild everything: `pip install cadquery-ocp numpy scipy trimesh matplotlib`, then `parts.py`, `verify.py`,
 `flight.py`, `render.py`, in that order. The PDF is `print_sheet.html` printed to PDF from a browser.
 
 ## Printing
 
-PETG, **lying on its side exactly as the STL loads** (107 mm by 39 to 43 mm on the bed, 108 mm tall), 0.2 mm
+PETG, **lying on its side exactly as the STL loads** (103 mm by 38 to 44 mm on the bed, 108 mm tall), 0.2 mm
 layers, 5 walls, 35% gyroid. On its side the layers run along the ball's path and the face prints as a wall, not a
 staircase. Leave the face bare: no sanding, no coating. The rounded back corner starts about 50° from vertical for
-its first 9 mm: support that corner only if the printer needs it, and nowhere else. 247, 238 and 249 cm³ solid.
+its first 9 mm: support that corner only if the printer needs it, and nowhere else. 239, 230 and 241 cm³ solid.
 
 ## How it goes on the turret
 
@@ -105,9 +137,14 @@ axis: no channel and no Dual Block stands behind the hood, and the plates' feet 
 3. If anything on the robot is screwed into the old hood's back, it goes into the same holes.
 4. The hood's CAD has no homing magnet in it (the code has it "on the back of the turret"). If it is stuck to the
    old hood, move it to the same spot: the back, the bottom and the sides below 428 mm are unchanged, so the zero
-   does not move.
-5. The lip is 17.4 mm higher than the Fruitport hood's top and, by the CAD, 7.3 mm under the 18 in limit. The CAD's
-   floor is 48 mm below the drive axles (a 96 mm wheel; the wheels are not in the CAD).
+   does not move. The turret's magnetic home switch screws to the hood's back with two M3 screws that cut their own
+   thread: two 2.7 mm holes 10 mm deep, 16 mm apart about the centre line, at h 358.8, between the two 3.8 mm
+   holes (mentor, 4 Dec 2026: screws, not tape).
+5. The lip is 13.4 mm higher than the Fruitport hood's top. By the CAD that is 11.3 mm under the 18 in limit, but
+   the CAD is not to be trusted on height: with hood C at the old lip (449.9 mm, 17.7 in by the CAD) the robot
+   measured 18.0 to 18.1 in (mentor, 4 Dec 2026). The 7 to 10 mm between the two has not been found; the CAD's
+   floor is 48 mm below the drive axles (a 96 mm wheel; the wheels are not in the CAD). With the lip 4 mm lower
+   the robot should measure about 17.85 to 17.95 in: measure it, and sand the top flat if it is not clearly under.
 
 ## The shape, in the hood's own frame
 
@@ -119,13 +156,13 @@ the floor.
 | Face | Flat for 17 mm either side of centre, curved flanks beyond | One flat plane, 77 mm wide below 432.6 mm, 107 mm wide above | the same | the same |
 | Lean from vertical | 13.06° | 14° | 12.5° | 15.5° |
 | Face passes through, at h 345 | s −50.6 | s −49.0 | s −49.0 | s −50.0 |
-| Lip, at h 449.9 (Fruitport: 432.5) | s −30.3 | s −22.8 | s −25.7 | s −20.9 |
-| A POLLEN on the axis first touches | 18.6 mm below the lip | 46.7 mm below | 40.4 mm below | 48.1 mm below |
+| Lip, at h 445.9 (Fruitport: 432.5) | s −30.3 | s −23.8 | s −26.6 | s −22.0 |
+| A POLLEN on the axis first touches | 18.6 mm below the lip | 42.7 mm below | 36.4 mm below | 44.1 mm below |
 | A NECTAR on the axis first touches at | h 371 | h 364 | h 365 | h 367 |
 
-On all three: the lip's front edge is rounded 0.6 mm; the top is a 1.5 mm flat at the lip and then falls 20° to the
+On all three: the lip's front edge is rounded 0.6 mm; the top is a 1.5 mm flat at the lip and then falls 15° to the
 back, so a ball that lands on it rolls off behind the turret, not back into the column; under the face a 6 mm
-lead-in ramp starts at the turret gear's 52.5 mm bore, so nothing overhangs the column; the upper 17 mm stands
+lead-in ramp starts at the turret gear's 52.5 mm bore, so nothing overhangs the column; the upper 13 mm stands
 0.3 mm inside the side plates' inner faces. Below 432.6 mm the Fruitport hood's side lands remain either side of
 the flat face, standing up to 3.5 mm proud of it; no ball reaches them.
 
@@ -134,11 +171,11 @@ the flat face, standing up to 3.5 mm proud of it; no ball reaches them.
 - **Flat, and one plane for both pieces.** A POLLEN floats ±11.45 mm across the lane, which at turret home is toward
   or away from the hood (`cad/feed-centering/README.md`). On a flat face every ball meets the same lean wherever it
   touches. A curve or a two-angle face makes the angle depend on where the POLLEN happened to be.
-- **Taller, because height buys the most.** The 17.4 mm of extra face is worth 4 mm of forward POLLEN at no cost in
+- **Taller, because height buys the most.** The 13.4 mm of extra face is worth 3 mm of forward POLLEN at no cost in
   exit angle, and gives the bounce room to finish: the ball slides roughly 10 to 20 mm up the face while it is in
   contact (2 to 3 ms at about 6 m/s), and one that runs off the lip mid-bounce is turned less and falls short. On
-  the Fruitport hood a POLLEN exactly on the axis had 18.6 mm of face above its first touch; on A it has 46.7 mm.
-- **Three leans.** Each degree of lean is worth 1.8 mm more forward POLLEN and costs 1.6° of exit angle, and the exit
+  the Fruitport hood a POLLEN exactly on the axis had 18.6 mm of face above its first touch; on A it has 42.7 mm.
+- **Three leans.** Each degree of lean is worth 1.7 mm more forward POLLEN and costs 1.6° of exit angle, and the exit
   angle moves 1.3° for every 0.1 of restitution, which is not measured. Whichever way the real bounce differs from
   the model, one of the three puts the exit near 69 to 71°.
 - **The face 49 mm behind the axis** (50 mm on C, whose lean brings it in fastest). A NECTAR (45.7 mm radius, centred
@@ -153,8 +190,9 @@ the flat face, standing up to 3.5 mm proud of it; no ball reaches them.
 ## What was checked (`verify.py`, on the released files)
 
 **The solids.** Each hood is one valid solid and its STL one watertight body of the same volume; the face is on its
-plane to 0.013 mm; every hole of the Fruitport hood is still there and the four that open on the face are open; no
-hood overlaps a side plate, and the new upper part clears both plates by 0.33 mm or more; the top is at 449.9 mm.
+plane to 0.011 mm; every hole of the Fruitport hood is still there and the four that open on the face are open; no
+hood overlaps a side plate, and the new upper part clears both plates by 0.32 mm or more; the top is at 445.9 mm; the two
+switch holes are where they are drawn and blind, with the face whole in front of them.
 
 **Both pieces, swept through as spheres** against each hood and both side plates: the turret at every 45°, the piece
 anywhere in its float, leaving the wheels straight up or tilted 3° or 5° along or across the wheel axles. The bounce
@@ -164,24 +202,25 @@ M4 screw head 68 mm from the axis and up to 378 mm high (30 Nov assembly).
 | | Straight up | Tilted 3° | Tilted 5° |
 |---|---|---|---|
 | **NECTAR**: first thing it touches | the face, every shot, all three hoods | the face, every shot | the face, every shot |
-| NECTAR: nearest it comes to a side plate, in and out | 6.7 mm | 3.7 mm | 1.4 mm |
-| NECTAR: nearest it comes to that screw head (A / B / C) | 8.3 / 11.1 / 6.8 mm | 5.0 / 8.0 / 2.7 mm | 2.0 / 6.2 / 1.4 mm |
-| **POLLEN**: shots that land on the face (A / B / C) | 72 / 70 / 72 of 72 | 266 / 252 / 274 of 288 | 226 / 210 / 234 of 288 |
-| POLLEN: shots that clear the hood untouched (A / B / C) | 0 / 2 / 0 | 14 / 36 / 4 | 52 / 74 / 24 |
-| POLLEN: shots that clip the lip (A / B / C) | 0 / 0 / 0 | 8 / 0 / 10 | 6 / 0 / 26 |
+| NECTAR: nearest it comes to a side plate, in and out | 6.8 mm | 3.7 mm | 1.5 mm |
+| NECTAR: nearest it comes to that screw head (A / B / C) | 7.4 / 10.6 / 6.7 mm | 5.1 / 8.4 / 4.0 mm | 2.6 / 6.1 / 0.7 mm |
+| **POLLEN**: shots that land on the face (A / B / C) | 70 / 66 / 72 of 72 | 260 / 238 / 274 of 288 | 220 / 208 / 232 of 288 |
+| POLLEN: shots that clear the hood untouched (A / B / C) | 0 / 2 / 0 | 22 / 36 / 14 | 60 / 74 / 52 |
+| POLLEN: shots that clip the lip (A / B / C) | 2 / 4 / 0 | 6 / 14 / 0 | 4 / 2 / 0 |
 | POLLEN: shots that touch a side plate before the hood | 0 | 0 (1.5 mm clear) | 4 of 288, on every hood |
-| POLLEN: nearest it comes to that screw head (A / B / C) | 21 mm | 16 mm | −6.5 / −5.0 / +6.9 mm |
+| POLLEN: nearest it comes to that screw head (A / B / C) | 21 mm | 16 mm | −7.3 / −5.0 / +6.6 mm |
 
 No shot, at any tilt, touches the hood a second time or a side plate on its way out.
 
 **What that does and does not establish about shooting all the way round.** For pieces leaving the wheels straight
-up, both clear everything at every turret angle on all three hoods (B misses only a POLLEN at the last 2.5 mm of
-its float away from the hood). At 3° of tilt a NECTAR still clears everything; a POLLEN tilted away from the hood
+up, both clear everything at every turret angle on all three hoods; with the lip 4 mm lower a POLLEN at the far
+end of its float away from the hood clips the lip on A (the last 1 mm of float) and clips or misses it on B (the
+last 3.4 mm), and C still covers the whole float. At 3° of tilt a NECTAR still clears everything; a POLLEN tilted away from the hood
 starts to clear it untouched, because 3° is worth 8 mm of offset by the time the ball is at the lip. **At 5° of
 tilt full-circle shooting is not established:** a POLLEN at the edge of its float and tilted further the same way
 across the hood touches a side plate first (4 shots of 288); one at the edge of its float toward the hood and tilted
 5° further toward it lands where the lead-in meets the face and leaves at about 47° (2 shots of 288 on A and B),
-low enough to reach that screw head's radius if the turret points at it; and a NECTAR passes within 1.4 mm of a
+low enough to reach that screw head's radius if the turret points at it; and a NECTAR passes within 1.5 mm of a
 side plate. Whether the pieces ever leave the wheels 5° off vertical is not known.
 
 **Where a missed ball goes** is not something the swept model answers. A ball that clears the hood untouched leaves

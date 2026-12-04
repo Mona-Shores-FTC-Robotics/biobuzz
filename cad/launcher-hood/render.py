@@ -125,7 +125,7 @@ def section(hoods, old, plates, fr):
     a.view_init(elev=10, azim=-40)
     a.set_axis_off()
     fig.text(0.60, 0.94, "Hood A between the existing side plates", fontsize=13, color=INK, weight="bold")
-    fig.text(0.60, 0.905, "Same mounting as the Fruitport hood; 17 mm taller, top sloped back.", fontsize=9.5, color=SUB)
+    fig.text(0.60, 0.905, "Same mounting as the Fruitport hood; 13 mm taller, top sloped back.", fontsize=9.5, color=SUB)
     fig.savefig(os.path.join(P.HERE, "section.png"), facecolor="white")
     plt.close(fig)
 
@@ -164,8 +164,8 @@ def mounting():
     plain(b)
     lip = P.face_s(14.0, P.TOP_H)
     back_h = P.TOP_H - (lip - P.TOP_FLAT - P.BACK_S) * math.tan(math.radians(P.TOP_SLOPE_DEG))
-    b.add_patch(Polygon([(-53.8, 342.8), (54.2, 342.8), (54.2, 449.9), (-53.8, 449.9)], closed=True, fc=BLUE, alpha=0.10, ec="none"))
-    b.plot([-53.8, 54.2, 54.2, -53.8, -53.8], [342.8, 342.8, 449.9, 449.9, 342.8], color=BLUE, lw=2)
+    b.add_patch(Polygon([(-53.8, 342.8), (54.2, 342.8), (54.2, P.TOP_H), (-53.8, P.TOP_H)], closed=True, fc=BLUE, alpha=0.10, ec="none"))
+    b.plot([-53.8, 54.2, 54.2, -53.8, -53.8], [342.8, 342.8, P.TOP_H, P.TOP_H, 342.8], color=BLUE, lw=2)
     b.plot([-53.8, 54.2], [back_h, back_h], color=BLUE, lw=1, ls=(0, (4, 3)))
     for x in (-24.5, 24.5):
         b.plot([x, x], [342.8, back_h], color=BLUE, lw=0.8, ls=(0, (2, 3)))
@@ -183,7 +183,7 @@ def mounting():
     b.annotate("two 3.8 mm holes, 406.8 mm up,\n9 mm deep", xy=(16.2, 406.8), xytext=(78, 408), **NOTE)
     b.annotate("side plate screws (orange):\nM4 across, 393.8 and 423.8 mm up", xy=(56, 423.8), xytext=(78, 432), **NOTE)
     b.annotate("side plate and\nits foot (grey)", xy=(-56.5, 388), xytext=(-131, 398), **NOTE)
-    b.annotate("top of the back, %.0f mm;\nthe lip is 449.9 mm" % back_h, xy=(-30, back_h), xytext=(-131, 452), **NOTE)
+    b.annotate("top of the back, %.0f mm;\nthe lip is P.TOP_H mm" % back_h, xy=(-30, back_h), xytext=(-131, 452), **NOTE)
     b.annotate("", xy=(16.2, 336), xytext=(-15.8, 336), arrowprops=dict(arrowstyle="<->", color=INK, lw=1))
     b.text(0.2, 331.5, "32 mm", fontsize=9, color=INK, ha="center")
     b.set_xlim(-132, 150)

@@ -49,30 +49,52 @@ LABELS = {14.0: "A Balanced, 14°", 12.5: "B Close Range, 12.5°", 15.5: "C Capt
 # touches 15 mm above the lead-in), 50 mm for the 15.5 degree face, whose lean already brings it in fastest.
 FACE_S_AT_345 = {12.5: -49.0, 14.0: -49.0, 15.5: -50.0}
 FACE_H_REF = 345.0
-# ---- hoods D and E: two flat zones, one under the other, meeting at a crease (4 Dec 2026)
+# ---- hoods D, E and F: two flat zones, one under the other, meeting at a crease (4 Dec 2026)
 # On hood C the team found two separate wear marks: NECTAR's at the centre of the face, POLLEN's near the top.
-# So the face below the crease is NECTAR's and the face above it is POLLEN's, each with its own lean. Both marks
-# sit about 30 mm higher than the drawing puts them, as if each piece ran 8 mm further from the hood than the
-# column's centre (WEAR_OFFSET); the crease is placed between the marks, not between the drawing's contacts.
+# So the face below the crease is NECTAR's and the face above it is POLLEN's, each with its own lean. The hood is
+# fitted where the drawing puts it (mentor, 4 Dec 2026), so it is the pieces that are not where the drawing has
+# them: both marks sit about 30 mm higher than a piece rising up the column's centre line would leave them, which
+# is each piece reaching the face about 8 mm forward of that line (WEAR_OFFSET, the piece's offset along the shot,
+# never a move of the hood). The crease is placed between the marks, not between the drawing's contacts.
 # lower/upper: the leans; crease: its height; upper_through: a point (s, h) the upper zone passes through.
 WEAR_OFFSET = 8.0
+CREASE_H = 416.0
 TWO_ZONE = {
     # POLLEN's zone is hood C's face exactly, so POLLEN flies as it does today; NECTAR's is 2 degrees more upright
     "D": dict(lower=13.5, upper=15.5, crease=416.0, upper_through=(-50.0, 345.0)),
     # POLLEN's zone leans 1.5 degrees further, placed to touch a POLLEN at the height hood C does (431.5)
     "E": dict(lower=13.5, upper=17.0, crease=416.0, upper_through=(-26.0, 431.5)),
+    # NECTAR's zone is hood C's face exactly, so NECTAR flies as it does today; POLLEN's leans 3 degrees further,
+    # from the point of C's face at the crease. The one of the three that does not depend on how upright the
+    # pieces rise: a NECTAR 8 mm forward in a lane that holds it within 1.3 mm is rising at a lean, a lean makes
+    # every exit steeper than flight.py has it, and a steeper zone under NECTAR (D, E) then costs speed.
+    "F": dict(lower=15.5, upper=18.5, crease=CREASE_H,
+              upper_through=(FACE_S_AT_345[15.5] + math.tan(math.radians(15.5)) * (CREASE_H - FACE_H_REF), CREASE_H)),
 }
-NAMES.update({"D": "D_two_zone_13p5_under_15p5deg", "E": "E_two_zone_13p5_under_17deg"})
-LABELS.update({"D": "D Two-zone, 13.5° under 15.5°", "E": "E Two-zone, 13.5° under 17°"})
+NAMES.update({"D": "D_two_zone_13p5_under_15p5deg", "E": "E_two_zone_13p5_under_17deg",
+              "F": "F_two_zone_15p5_under_18p5deg"})
+LABELS.update({"D": "D Two-zone, 13.5° under 15.5°", "E": "E Two-zone, 13.5° under 17°",
+               "F": "F Two-zone, 15.5° under 18.5°"})
 HOODS = LEANS_DEG + tuple(TWO_ZONE)   # every hood this file builds: a flat hood is named by its lean
-TOP_H = 449.9                # the lip; the 18 in limit is 457.2
+# The lip. The 18 in limit is 457.2 mm and the CAD had the lip 7.3 mm under it at 449.9, but with hood C fitted
+# the robot measured 18.0 to 18.1 in at the lip (mentor, 4 Dec 2026): 7 to 10 mm more than the CAD, cause not
+# found (the wheels are not in the CAD). So the lip comes down 4 mm, to measure about 17.85 to 17.95 in. No more
+# than that in the print: a POLLEN 8 mm forward touches 15 to 16 mm below this lip and rubs about 15 mm up the
+# face, so every millimetre off the top is face a POLLEN may be using, and a lip still too tall can be sanded.
+TOP_H = 445.9
 # ---- the lead-in under the face, so a NECTAR still ringing from the wheels meets a ramp, not a corner
 LEADIN_TOP_H = 348.5
 LEADIN_BOTTOM_S = -52.5       # the turret gear's bore is 52 to 52.5 mm in radius: the hood never overhangs it
 # ---- the top: no shelf. A 1.5 mm flat at the lip, then it falls away to the back, so a ball that comes down on
 # the hood rolls off behind the turret, not back into the column
 TOP_FLAT = 1.5
-TOP_SLOPE_DEG = 20.0
+TOP_SLOPE_DEG = 15.0         # was 20 with the lip 4 mm higher: the slope must still clear the old hood's top
+# ---- two blind holes in the back for the turret's magnetic home switch (mentor, 4 Dec 2026: screws, not tape):
+# for M3 screws cutting their own thread, 16 mm apart about the centre, between the two 3.8 mm holes
+SWITCH_HOLE_D = 2.7
+SWITCH_HOLE_SPACING = 16.0
+SWITCH_HOLE_H = 358.8
+SWITCH_HOLE_DEPTH = 10.0     # the hood is 18 mm thick there: 8 mm is left to the face
 LIP_FILLET_R = 0.6           # the lip's front edge, rounded so it prints and wears as a bead, not a knife edge
 # ---- where the flat face is, across the hood, below the old hood's top: the old flat centre and its two curved
 # flanks. Outside it the old side lands stay as they are (they hold the side plates' screws).
@@ -180,7 +202,7 @@ def name(lean):
 
 
 def face_s(lean, h):
-    """How far behind the axis the face is at height h. `lean` names the hood: a flat hood's lean, or "D" / "E"."""
+    """How far behind the axis the face is at height h. `lean` names the hood: a flat hood's lean, or a two-zone hood's letter."""
     if lean in TWO_ZONE:
         z = TWO_ZONE[lean]
         s0, h0 = z["upper_through"]
@@ -284,6 +306,10 @@ def build(lean=14.0):
         h = fr.to_hood(on_axis)[2]
         start = on_axis + ((fr.to_file(fr.old_s(h) - 5.5, 0, BOTTOM_H) - on_axis) @ fr.shot) * fr.shot
         hood = op(BRepAlgoAPI_Cut, hood, cylinder_along(fr, start, fr.shot, r + REOPEN_EXTRA_R, 40))
+    # the switch's two screw holes, in from the flat back
+    for side in (-1, 1):
+        start = fr.to_file(BACK_S - 1, side * SWITCH_HOLE_SPACING / 2, SWITCH_HOLE_H)
+        hood = op(BRepAlgoAPI_Cut, hood, cylinder_along(fr, start, fr.shot, SWITCH_HOLE_D / 2, SWITCH_HOLE_DEPTH + 1))
     unify = ShapeUpgrade_UnifySameDomain(hood, True, True, True)
     unify.Build()
     hood = unify.Shape()

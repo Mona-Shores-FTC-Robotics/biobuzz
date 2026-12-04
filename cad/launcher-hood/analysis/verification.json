@@ -24,11 +24,11 @@
  "A_balanced_14deg": {
   "geometry": {
    "one_valid_solid": true,
-   "volume_cm3": 247.0,
+   "volume_cm3": 238.9,
    "extents": {
     "s": [
      -64.41,
-     -23.01
+     -24.01
     ],
     "l": [
      -53.82,
@@ -36,29 +36,40 @@
     ],
     "h": [
      342.76,
-     449.9
+     445.9
     ]
    },
-   "face_worst_off_plane_mm": 0.013,
-   "face_full_width_above_old_top_mm": 0.009,
-   "lip_s": -22.85,
+   "face_worst_off_plane_mm": 0.011,
+   "face_full_width_above_old_top_mm": 0.006,
+   "lip_s": -23.84,
    "lip_round_setback_mm": 0.33,
    "leadin_bottom_s": -52.35,
-   "top_slope_deg": 20.1,
+   "top_slope_deg": 15.0,
    "source_holes_kept": true,
    "face_holes_open": true,
+   "switch_holes": [
+    [
+     -8.0,
+     358.8
+    ],
+    [
+     8.0,
+     358.8
+    ]
+   ],
+   "switch_holes_ok": true,
    "side_plate_overlap_mm3": [
     0.0,
     0.0
    ],
-   "extension_gap_to_plates_mm": 0.35,
+   "extension_gap_to_plates_mm": 0.33,
    "stl": {
     "watertight": true,
     "bodies": 1,
-    "volume_cm3": 246.9,
+    "volume_cm3": 238.8,
     "size_on_bed_mm": [
-     107.1,
-     41.4,
+     103.1,
+     40.4,
      108.1
     ]
    }
@@ -73,10 +84,10 @@
     "outgoing_side_plate_clearance_min_mm": 6.8,
     "outgoing_shots_touching_a_side_plate": 0,
     "outgoing_shots_touching_the_hood_again": 0,
-    "clearance_to_nearest_fixed_part_min_mm": 8.3,
+    "clearance_to_nearest_fixed_part_min_mm": 7.4,
     "shots_reaching_the_fixed_part_radius": 0,
     "shots_leaving_below_60_deg": 0,
-    "lowest_exit_deg": 68.0
+    "lowest_exit_deg": 67.4
    },
    "NECTAR, tilt 3 deg": {
     "shots": 160,
@@ -84,13 +95,13 @@
      "face": 160
     },
     "incoming_side_plate_clearance_min_mm": 4.7,
-    "outgoing_side_plate_clearance_min_mm": 3.8,
+    "outgoing_side_plate_clearance_min_mm": 3.7,
     "outgoing_shots_touching_a_side_plate": 0,
     "outgoing_shots_touching_the_hood_again": 0,
-    "clearance_to_nearest_fixed_part_min_mm": 5.0,
+    "clearance_to_nearest_fixed_part_min_mm": 5.1,
     "shots_reaching_the_fixed_part_radius": 0,
     "shots_leaving_below_60_deg": 0,
-    "lowest_exit_deg": 66.1
+    "lowest_exit_deg": 66.3
    },
    "NECTAR, tilt 5 deg": {
     "shots": 160,
@@ -98,18 +109,19 @@
      "face": 160
     },
     "incoming_side_plate_clearance_min_mm": 3.3,
-    "outgoing_side_plate_clearance_min_mm": 1.6,
+    "outgoing_side_plate_clearance_min_mm": 1.5,
     "outgoing_shots_touching_a_side_plate": 0,
     "outgoing_shots_touching_the_hood_again": 0,
-    "clearance_to_nearest_fixed_part_min_mm": 2.0,
+    "clearance_to_nearest_fixed_part_min_mm": 2.6,
     "shots_reaching_the_fixed_part_radius": 0,
     "shots_leaving_below_60_deg": 0,
-    "lowest_exit_deg": 64.4
+    "lowest_exit_deg": 64.5
    },
    "POLLEN, tilt 0 deg": {
     "shots": 72,
     "first_touch": {
-     "face": 72
+     "face": 70,
+     "lip": 2
     },
     "incoming_side_plate_clearance_min_mm": 6.8,
     "outgoing_side_plate_clearance_min_mm": 7.2,
@@ -118,14 +130,14 @@
     "clearance_to_nearest_fixed_part_min_mm": 21.0,
     "shots_reaching_the_fixed_part_radius": 0,
     "shots_leaving_below_60_deg": 0,
-    "lowest_exit_deg": 67.4
+    "lowest_exit_deg": 68.0
    },
    "POLLEN, tilt 3 deg": {
     "shots": 288,
     "first_touch": {
-     "face": 266,
-     "clears": 14,
-     "lip": 8
+     "face": 260,
+     "lip": 6,
+     "clears": 22
     },
     "incoming_side_plate_clearance_min_mm": 1.5,
     "outgoing_side_plate_clearance_min_mm": 1.5,
@@ -134,37 +146,37 @@
     "clearance_to_nearest_fixed_part_min_mm": 16.1,
     "shots_reaching_the_fixed_part_radius": 0,
     "shots_leaving_below_60_deg": 0,
-    "lowest_exit_deg": 60.8
+    "lowest_exit_deg": 61.0
    },
    "POLLEN, tilt 5 deg": {
     "shots": 288,
     "first_touch": {
-     "face": 226,
-     "clears": 52,
-     "lip": 6,
+     "face": 220,
+     "clears": 60,
+     "lip": 4,
      "side plate": 4
     },
     "incoming_side_plate_clearance_min_mm": -2.3,
     "outgoing_side_plate_clearance_min_mm": 0.6,
     "outgoing_shots_touching_a_side_plate": 0,
     "outgoing_shots_touching_the_hood_again": 0,
-    "clearance_to_nearest_fixed_part_min_mm": -6.5,
+    "clearance_to_nearest_fixed_part_min_mm": -7.3,
     "shots_reaching_the_fixed_part_radius": 2,
     "shots_leaving_below_60_deg": 2,
-    "lowest_exit_deg": 46.6
+    "lowest_exit_deg": 46.4
    },
    "POLLEN at turret home": {
     "offset -11.45 mm, tilted 0 deg away": "face at 357 mm",
     "offset -11.45 mm, tilted 3 deg away": "face at 374 mm",
-    "offset -11.45 mm, tilted 5 deg away": "face at 392 mm",
+    "offset -11.45 mm, tilted 5 deg away": "face at 391 mm",
     "offset -6.00 mm, tilted 0 deg away": "face at 379 mm",
     "offset -6.00 mm, tilted 3 deg away": "face at 402 mm",
     "offset -6.00 mm, tilted 5 deg away": "face at 425 mm",
     "offset +0.00 mm, tilted 0 deg away": "face at 403 mm",
     "offset +0.00 mm, tilted 3 deg away": "face at 432 mm",
     "offset +0.00 mm, tilted 5 deg away": "clears",
-    "offset +3.00 mm, tilted 0 deg away": "face at 415 mm",
-    "offset +3.00 mm, tilted 3 deg away": "face at 448 mm",
+    "offset +3.00 mm, tilted 0 deg away": "face at 416 mm",
+    "offset +3.00 mm, tilted 3 deg away": "lip at 445 mm",
     "offset +3.00 mm, tilted 5 deg away": "clears",
     "offset +6.00 mm, tilted 0 deg away": "face at 428 mm",
     "offset +6.00 mm, tilted 3 deg away": "clears",
@@ -172,7 +184,7 @@
     "offset +9.00 mm, tilted 0 deg away": "face at 439 mm",
     "offset +9.00 mm, tilted 3 deg away": "clears",
     "offset +9.00 mm, tilted 5 deg away": "clears",
-    "offset +11.45 mm, tilted 0 deg away": "face at 449 mm",
+    "offset +11.45 mm, tilted 0 deg away": "lip at 445 mm",
     "offset +11.45 mm, tilted 3 deg away": "clears",
     "offset +11.45 mm, tilted 5 deg away": "clears"
    }
@@ -181,11 +193,11 @@
  "B_close_range_12p5deg": {
   "geometry": {
    "one_valid_solid": true,
-   "volume_cm3": 237.6,
+   "volume_cm3": 229.5,
    "extents": {
     "s": [
      -64.41,
-     -25.89
+     -26.78
     ],
     "l": [
      -53.82,
@@ -193,29 +205,40 @@
     ],
     "h": [
      342.76,
-     449.9
+     445.9
     ]
    },
    "face_worst_off_plane_mm": 0.0,
    "face_full_width_above_old_top_mm": 0.0,
-   "lip_s": -25.74,
+   "lip_s": -26.63,
    "lip_round_setback_mm": 0.32,
    "leadin_bottom_s": -52.35,
-   "top_slope_deg": 20.0,
+   "top_slope_deg": 15.0,
    "source_holes_kept": true,
    "face_holes_open": true,
+   "switch_holes": [
+    [
+     -8.0,
+     358.8
+    ],
+    [
+     8.0,
+     358.8
+    ]
+   ],
+   "switch_holes_ok": true,
    "side_plate_overlap_mm3": [
     0.0,
     0.0
    ],
-   "extension_gap_to_plates_mm": 0.34,
+   "extension_gap_to_plates_mm": 0.32,
    "stl": {
     "watertight": true,
     "bodies": 1,
-    "volume_cm3": 237.6,
+    "volume_cm3": 229.5,
     "size_on_bed_mm": [
-     107.1,
-     38.5,
+     103.1,
+     37.6,
      108.1
     ]
    }
@@ -227,13 +250,13 @@
      "face": 40
     },
     "incoming_side_plate_clearance_min_mm": 6.8,
-    "outgoing_side_plate_clearance_min_mm": 6.7,
+    "outgoing_side_plate_clearance_min_mm": 6.8,
     "outgoing_shots_touching_a_side_plate": 0,
     "outgoing_shots_touching_the_hood_again": 0,
-    "clearance_to_nearest_fixed_part_min_mm": 11.1,
+    "clearance_to_nearest_fixed_part_min_mm": 10.6,
     "shots_reaching_the_fixed_part_radius": 0,
     "shots_leaving_below_60_deg": 0,
-    "lowest_exit_deg": 70.5
+    "lowest_exit_deg": 70.4
    },
    "NECTAR, tilt 3 deg": {
     "shots": 160,
@@ -244,7 +267,7 @@
     "outgoing_side_plate_clearance_min_mm": 3.7,
     "outgoing_shots_touching_a_side_plate": 0,
     "outgoing_shots_touching_the_hood_again": 0,
-    "clearance_to_nearest_fixed_part_min_mm": 8.0,
+    "clearance_to_nearest_fixed_part_min_mm": 8.4,
     "shots_reaching_the_fixed_part_radius": 0,
     "shots_leaving_below_60_deg": 0,
     "lowest_exit_deg": 68.9
@@ -255,18 +278,19 @@
      "face": 160
     },
     "incoming_side_plate_clearance_min_mm": 3.1,
-    "outgoing_side_plate_clearance_min_mm": 1.4,
+    "outgoing_side_plate_clearance_min_mm": 1.5,
     "outgoing_shots_touching_a_side_plate": 0,
     "outgoing_shots_touching_the_hood_again": 0,
-    "clearance_to_nearest_fixed_part_min_mm": 6.2,
+    "clearance_to_nearest_fixed_part_min_mm": 6.1,
     "shots_reaching_the_fixed_part_radius": 0,
     "shots_leaving_below_60_deg": 0,
-    "lowest_exit_deg": 67.0
+    "lowest_exit_deg": 67.7
    },
    "POLLEN, tilt 0 deg": {
     "shots": 72,
     "first_touch": {
-     "face": 70,
+     "face": 66,
+     "lip": 4,
      "clears": 2
     },
     "incoming_side_plate_clearance_min_mm": 6.8,
@@ -276,12 +300,13 @@
     "clearance_to_nearest_fixed_part_min_mm": 21.0,
     "shots_reaching_the_fixed_part_radius": 0,
     "shots_leaving_below_60_deg": 0,
-    "lowest_exit_deg": 69.9
+    "lowest_exit_deg": 69.6
    },
    "POLLEN, tilt 3 deg": {
     "shots": 288,
     "first_touch": {
-     "face": 252,
+     "face": 238,
+     "lip": 14,
      "clears": 36
     },
     "incoming_side_plate_clearance_min_mm": 1.5,
@@ -291,13 +316,14 @@
     "clearance_to_nearest_fixed_part_min_mm": 16.1,
     "shots_reaching_the_fixed_part_radius": 0,
     "shots_leaving_below_60_deg": 0,
-    "lowest_exit_deg": 61.8
+    "lowest_exit_deg": 61.9
    },
    "POLLEN, tilt 5 deg": {
     "shots": 288,
     "first_touch": {
-     "face": 210,
+     "face": 208,
      "clears": 74,
+     "lip": 2,
      "side plate": 4
     },
     "incoming_side_plate_clearance_min_mm": -2.4,
@@ -307,7 +333,7 @@
     "clearance_to_nearest_fixed_part_min_mm": -5.0,
     "shots_reaching_the_fixed_part_radius": 2,
     "shots_leaving_below_60_deg": 2,
-    "lowest_exit_deg": 47.3
+    "lowest_exit_deg": 47.4
    },
    "POLLEN at turret home": {
     "offset -11.45 mm, tilted 0 deg away": "face at 358 mm",
@@ -317,15 +343,15 @@
     "offset -6.00 mm, tilted 3 deg away": "face at 410 mm",
     "offset -6.00 mm, tilted 5 deg away": "face at 441 mm",
     "offset +0.00 mm, tilted 0 deg away": "face at 409 mm",
-    "offset +0.00 mm, tilted 3 deg away": "face at 446 mm",
+    "offset +0.00 mm, tilted 3 deg away": "lip at 445 mm",
     "offset +0.00 mm, tilted 5 deg away": "clears",
     "offset +3.00 mm, tilted 0 deg away": "face at 423 mm",
     "offset +3.00 mm, tilted 3 deg away": "clears",
     "offset +3.00 mm, tilted 5 deg away": "clears",
-    "offset +6.00 mm, tilted 0 deg away": "face at 437 mm",
+    "offset +6.00 mm, tilted 0 deg away": "face at 436 mm",
     "offset +6.00 mm, tilted 3 deg away": "clears",
     "offset +6.00 mm, tilted 5 deg away": "clears",
-    "offset +9.00 mm, tilted 0 deg away": "lip at 449 mm",
+    "offset +9.00 mm, tilted 0 deg away": "clears",
     "offset +9.00 mm, tilted 3 deg away": "clears",
     "offset +9.00 mm, tilted 5 deg away": "clears",
     "offset +11.45 mm, tilted 0 deg away": "clears",
@@ -337,11 +363,11 @@
  "C_capture_15p5deg": {
   "geometry": {
    "one_valid_solid": true,
-   "volume_cm3": 249.2,
+   "volume_cm3": 241.2,
    "extents": {
     "s": [
      -64.41,
-     -21.1
+     -22.21
     ],
     "l": [
      -53.82,
@@ -349,17 +375,28 @@
     ],
     "h": [
      342.76,
-     449.9
+     445.9
     ]
    },
    "face_worst_off_plane_mm": 0.0,
    "face_full_width_above_old_top_mm": 0.0,
-   "lip_s": -20.91,
+   "lip_s": -22.02,
    "lip_round_setback_mm": 0.35,
    "leadin_bottom_s": -52.38,
-   "top_slope_deg": 19.9,
+   "top_slope_deg": 15.0,
    "source_holes_kept": true,
    "face_holes_open": true,
+   "switch_holes": [
+    [
+     -8.0,
+     358.8
+    ],
+    [
+     8.0,
+     358.8
+    ]
+   ],
+   "switch_holes_ok": true,
    "side_plate_overlap_mm3": [
     0.0,
     0.0
@@ -368,10 +405,10 @@
    "stl": {
     "watertight": true,
     "bodies": 1,
-    "volume_cm3": 249.2,
+    "volume_cm3": 241.2,
     "size_on_bed_mm": [
-     107.1,
-     43.3,
+     103.1,
+     42.2,
      108.1
     ]
    }
@@ -386,10 +423,10 @@
     "outgoing_side_plate_clearance_min_mm": 6.8,
     "outgoing_shots_touching_a_side_plate": 0,
     "outgoing_shots_touching_the_hood_again": 0,
-    "clearance_to_nearest_fixed_part_min_mm": 6.8,
+    "clearance_to_nearest_fixed_part_min_mm": 6.7,
     "shots_reaching_the_fixed_part_radius": 0,
     "shots_leaving_below_60_deg": 0,
-    "lowest_exit_deg": 65.5
+    "lowest_exit_deg": 65.8
    },
    "NECTAR, tilt 3 deg": {
     "shots": 160,
@@ -397,13 +434,13 @@
      "face": 160
     },
     "incoming_side_plate_clearance_min_mm": 4.6,
-    "outgoing_side_plate_clearance_min_mm": 3.8,
+    "outgoing_side_plate_clearance_min_mm": 3.7,
     "outgoing_shots_touching_a_side_plate": 0,
     "outgoing_shots_touching_the_hood_again": 0,
-    "clearance_to_nearest_fixed_part_min_mm": 2.7,
+    "clearance_to_nearest_fixed_part_min_mm": 4.0,
     "shots_reaching_the_fixed_part_radius": 0,
     "shots_leaving_below_60_deg": 0,
-    "lowest_exit_deg": 62.7
+    "lowest_exit_deg": 63.7
    },
    "NECTAR, tilt 5 deg": {
     "shots": 160,
@@ -414,10 +451,10 @@
     "outgoing_side_plate_clearance_min_mm": 1.6,
     "outgoing_shots_touching_a_side_plate": 0,
     "outgoing_shots_touching_the_hood_again": 0,
-    "clearance_to_nearest_fixed_part_min_mm": 1.4,
+    "clearance_to_nearest_fixed_part_min_mm": 0.7,
     "shots_reaching_the_fixed_part_radius": 0,
     "shots_leaving_below_60_deg": 0,
-    "lowest_exit_deg": 62.2
+    "lowest_exit_deg": 62.1
    },
    "POLLEN, tilt 0 deg": {
     "shots": 72,
@@ -431,14 +468,13 @@
     "clearance_to_nearest_fixed_part_min_mm": 21.0,
     "shots_reaching_the_fixed_part_radius": 0,
     "shots_leaving_below_60_deg": 0,
-    "lowest_exit_deg": 65.4
+    "lowest_exit_deg": 65.2
    },
    "POLLEN, tilt 3 deg": {
     "shots": 288,
     "first_touch": {
      "face": 274,
-     "lip": 10,
-     "clears": 4
+     "clears": 14
     },
     "incoming_side_plate_clearance_min_mm": 1.5,
     "outgoing_side_plate_clearance_min_mm": 1.5,
@@ -447,39 +483,38 @@
     "clearance_to_nearest_fixed_part_min_mm": 16.1,
     "shots_reaching_the_fixed_part_radius": 0,
     "shots_leaving_below_60_deg": 0,
-    "lowest_exit_deg": 62.6
+    "lowest_exit_deg": 63.2
    },
    "POLLEN, tilt 5 deg": {
     "shots": 288,
     "first_touch": {
-     "face": 234,
-     "lip": 26,
-     "clears": 24,
+     "face": 232,
+     "clears": 52,
      "side plate": 4
     },
     "incoming_side_plate_clearance_min_mm": -2.2,
     "outgoing_side_plate_clearance_min_mm": 0.6,
     "outgoing_shots_touching_a_side_plate": 0,
     "outgoing_shots_touching_the_hood_again": 0,
-    "clearance_to_nearest_fixed_part_min_mm": 6.9,
+    "clearance_to_nearest_fixed_part_min_mm": 6.6,
     "shots_reaching_the_fixed_part_radius": 0,
     "shots_leaving_below_60_deg": 2,
-    "lowest_exit_deg": 52.6
+    "lowest_exit_deg": 52.4
    },
    "POLLEN at turret home": {
-    "offset -11.45 mm, tilted 0 deg away": "face at 361 mm",
+    "offset -11.45 mm, tilted 0 deg away": "face at 360 mm",
     "offset -11.45 mm, tilted 3 deg away": "face at 376 mm",
     "offset -11.45 mm, tilted 5 deg away": "face at 391 mm",
     "offset -6.00 mm, tilted 0 deg away": "face at 380 mm",
-    "offset -6.00 mm, tilted 3 deg away": "face at 400 mm",
-    "offset -6.00 mm, tilted 5 deg away": "face at 420 mm",
+    "offset -6.00 mm, tilted 3 deg away": "face at 401 mm",
+    "offset -6.00 mm, tilted 5 deg away": "face at 419 mm",
     "offset +0.00 mm, tilted 0 deg away": "face at 402 mm",
     "offset +0.00 mm, tilted 3 deg away": "face at 427 mm",
-    "offset +0.00 mm, tilted 5 deg away": "lip at 449 mm",
-    "offset +3.00 mm, tilted 0 deg away": "face at 412 mm",
+    "offset +0.00 mm, tilted 5 deg away": "clears",
+    "offset +3.00 mm, tilted 0 deg away": "face at 413 mm",
     "offset +3.00 mm, tilted 3 deg away": "face at 440 mm",
     "offset +3.00 mm, tilted 5 deg away": "clears",
-    "offset +6.00 mm, tilted 0 deg away": "face at 423 mm",
+    "offset +6.00 mm, tilted 0 deg away": "face at 424 mm",
     "offset +6.00 mm, tilted 3 deg away": "clears",
     "offset +6.00 mm, tilted 5 deg away": "clears",
     "offset +9.00 mm, tilted 0 deg away": "face at 434 mm",
@@ -494,11 +529,11 @@
  "D_two_zone_13p5_under_15p5deg": {
   "geometry": {
    "one_valid_solid": true,
-   "volume_cm3": 256.0,
+   "volume_cm3": 248.0,
    "extents": {
     "s": [
      -64.41,
-     -21.1
+     -22.21
     ],
     "l": [
      -53.82,
@@ -506,29 +541,40 @@
     ],
     "h": [
      342.76,
-     449.9
+     445.9
     ]
    },
    "face_worst_off_plane_mm": 0.0,
    "face_full_width_above_old_top_mm": 0.0,
-   "lip_s": -20.91,
+   "lip_s": -22.02,
    "lip_round_setback_mm": 0.35,
    "leadin_bottom_s": -52.29,
-   "top_slope_deg": 20.0,
+   "top_slope_deg": 15.0,
    "source_holes_kept": true,
    "face_holes_open": true,
+   "switch_holes": [
+    [
+     -8.0,
+     358.8
+    ],
+    [
+     8.0,
+     358.8
+    ]
+   ],
+   "switch_holes_ok": true,
    "side_plate_overlap_mm3": [
     0.0,
     0.0
    ],
-   "extension_gap_to_plates_mm": 0.34,
+   "extension_gap_to_plates_mm": 0.33,
    "stl": {
     "watertight": true,
     "bodies": 1,
-    "volume_cm3": 256.0,
+    "volume_cm3": 248.0,
     "size_on_bed_mm": [
-     107.1,
-     43.3,
+     103.1,
+     42.2,
      108.1
     ]
    }
@@ -543,7 +589,7 @@
     "outgoing_side_plate_clearance_min_mm": 6.8,
     "outgoing_shots_touching_a_side_plate": 0,
     "outgoing_shots_touching_the_hood_again": 0,
-    "clearance_to_nearest_fixed_part_min_mm": 6.5,
+    "clearance_to_nearest_fixed_part_min_mm": 6.4,
     "shots_reaching_the_fixed_part_radius": 0,
     "shots_leaving_below_60_deg": 0,
     "lowest_exit_deg": 68.8
@@ -554,13 +600,13 @@
      "face": 160
     },
     "incoming_side_plate_clearance_min_mm": 5.0,
-    "outgoing_side_plate_clearance_min_mm": 4.0,
+    "outgoing_side_plate_clearance_min_mm": 3.9,
     "outgoing_shots_touching_a_side_plate": 0,
     "outgoing_shots_touching_the_hood_again": 0,
-    "clearance_to_nearest_fixed_part_min_mm": -0.6,
+    "clearance_to_nearest_fixed_part_min_mm": -0.4,
     "shots_reaching_the_fixed_part_radius": 2,
     "shots_leaving_below_60_deg": 0,
-    "lowest_exit_deg": 64.0
+    "lowest_exit_deg": 64.2
    },
    "NECTAR, tilt 5 deg": {
     "shots": 160,
@@ -571,10 +617,10 @@
     "outgoing_side_plate_clearance_min_mm": 1.8,
     "outgoing_shots_touching_a_side_plate": 0,
     "outgoing_shots_touching_the_hood_again": 0,
-    "clearance_to_nearest_fixed_part_min_mm": -11.1,
+    "clearance_to_nearest_fixed_part_min_mm": -10.8,
     "shots_reaching_the_fixed_part_radius": 12,
     "shots_leaving_below_60_deg": 2,
-    "lowest_exit_deg": 57.4
+    "lowest_exit_deg": 57.6
    },
    "POLLEN, tilt 0 deg": {
     "shots": 72,
@@ -588,40 +634,38 @@
     "clearance_to_nearest_fixed_part_min_mm": 21.0,
     "shots_reaching_the_fixed_part_radius": 0,
     "shots_leaving_below_60_deg": 0,
-    "lowest_exit_deg": 66.2
+    "lowest_exit_deg": 65.4
    },
    "POLLEN, tilt 3 deg": {
     "shots": 288,
     "first_touch": {
-     "face": 276,
-     "lip": 8,
-     "clears": 4
+     "face": 274,
+     "clears": 14
     },
     "incoming_side_plate_clearance_min_mm": 1.5,
     "outgoing_side_plate_clearance_min_mm": 1.5,
     "outgoing_shots_touching_a_side_plate": 0,
     "outgoing_shots_touching_the_hood_again": 0,
-    "clearance_to_nearest_fixed_part_min_mm": -2.5,
+    "clearance_to_nearest_fixed_part_min_mm": -3.2,
     "shots_reaching_the_fixed_part_radius": 2,
     "shots_leaving_below_60_deg": 2,
-    "lowest_exit_deg": 49.2
+    "lowest_exit_deg": 49.0
    },
    "POLLEN, tilt 5 deg": {
     "shots": 288,
     "first_touch": {
-     "face": 238,
-     "lip": 22,
-     "clears": 24,
+     "face": 232,
+     "clears": 52,
      "side plate": 4
     },
     "incoming_side_plate_clearance_min_mm": -2.1,
     "outgoing_side_plate_clearance_min_mm": 0.7,
     "outgoing_shots_touching_a_side_plate": 0,
     "outgoing_shots_touching_the_hood_again": 0,
-    "clearance_to_nearest_fixed_part_min_mm": -41.7,
+    "clearance_to_nearest_fixed_part_min_mm": -37.9,
     "shots_reaching_the_fixed_part_radius": 2,
     "shots_leaving_below_60_deg": 4,
-    "lowest_exit_deg": 35.9
+    "lowest_exit_deg": 36.9
    },
    "POLLEN at turret home": {
     "offset -11.45 mm, tilted 0 deg away": "face at 351 mm",
@@ -632,7 +676,7 @@
     "offset -6.00 mm, tilted 5 deg away": "face at 419 mm",
     "offset +0.00 mm, tilted 0 deg away": "face at 398 mm",
     "offset +0.00 mm, tilted 3 deg away": "face at 427 mm",
-    "offset +0.00 mm, tilted 5 deg away": "lip at 449 mm",
+    "offset +0.00 mm, tilted 5 deg away": "clears",
     "offset +3.00 mm, tilted 0 deg away": "face at 411 mm",
     "offset +3.00 mm, tilted 3 deg away": "face at 440 mm",
     "offset +3.00 mm, tilted 5 deg away": "clears",
@@ -650,94 +694,94 @@
   "at_the_wear_marks": {
    "NECTAR, +5.0 mm from the hood": {
     "first": "face",
-    "touch_h": 378.0,
+    "touch_h": 378.3,
     "zone": "lower",
-    "below_lip_mm": 71.9,
-    "exit_deg": 69.6,
-    "clear_of_hood_after_mm": 1.42
+    "below_lip_mm": 67.6,
+    "exit_deg": 69.0,
+    "clear_of_hood_after_mm": 1.54
    },
    "NECTAR, +6.5 mm from the hood": {
     "first": "face",
-    "touch_h": 384.2,
+    "touch_h": 384.4,
     "zone": "lower",
-    "below_lip_mm": 65.7,
-    "exit_deg": 69.6,
-    "clear_of_hood_after_mm": 1.43
+    "below_lip_mm": 61.5,
+    "exit_deg": 69.2,
+    "clear_of_hood_after_mm": 1.51
    },
    "NECTAR, +8.0 mm from the hood": {
     "first": "face",
-    "touch_h": 390.5,
+    "touch_h": 390.6,
     "zone": "lower",
-    "below_lip_mm": 59.4,
-    "exit_deg": 69.8,
-    "clear_of_hood_after_mm": 1.36
+    "below_lip_mm": 55.3,
+    "exit_deg": 69.5,
+    "clear_of_hood_after_mm": 1.41
    },
    "NECTAR, +9.5 mm from the hood": {
     "first": "face",
-    "touch_h": 396.5,
+    "touch_h": 397.0,
     "zone": "lower",
-    "below_lip_mm": 53.4,
-    "exit_deg": 70.2,
-    "clear_of_hood_after_mm": 1.29
+    "below_lip_mm": 48.9,
+    "exit_deg": 69.2,
+    "clear_of_hood_after_mm": 1.49
    },
    "NECTAR, +11.0 mm from the hood": {
     "first": "face",
-    "touch_h": 402.9,
+    "touch_h": 402.8,
     "zone": "lower",
-    "below_lip_mm": 47.0,
-    "exit_deg": 69.9,
-    "clear_of_hood_after_mm": 1.36
+    "below_lip_mm": 43.1,
+    "exit_deg": 70.1,
+    "clear_of_hood_after_mm": 1.32
    },
    "POLLEN, +5.0 mm from the hood": {
     "first": "face",
-    "touch_h": 420.2,
+    "touch_h": 419.7,
     "zone": "upper",
-    "below_lip_mm": 29.7,
-    "exit_deg": 65.3,
-    "clear_of_hood_after_mm": 1.89
+    "below_lip_mm": 26.2,
+    "exit_deg": 66.9,
+    "clear_of_hood_after_mm": 1.56
    },
    "POLLEN, +6.5 mm from the hood": {
     "first": "face",
-    "touch_h": 425.3,
+    "touch_h": 425.2,
     "zone": "upper",
-    "below_lip_mm": 24.6,
-    "exit_deg": 66.3,
-    "clear_of_hood_after_mm": 1.68
+    "below_lip_mm": 20.7,
+    "exit_deg": 66.5,
+    "clear_of_hood_after_mm": 1.65
    },
    "POLLEN, +8.0 mm from the hood": {
     "first": "face",
-    "touch_h": 430.5,
+    "touch_h": 430.4,
     "zone": "upper",
-    "below_lip_mm": 19.4,
-    "exit_deg": 66.8,
-    "clear_of_hood_after_mm": 1.59
+    "below_lip_mm": 15.5,
+    "exit_deg": 67.0,
+    "clear_of_hood_after_mm": 1.55
    },
    "POLLEN, +9.5 mm from the hood": {
     "first": "face",
-    "touch_h": 436.3,
+    "touch_h": 435.9,
     "zone": "upper",
-    "below_lip_mm": 13.6,
-    "exit_deg": 65.7,
-    "clear_of_hood_after_mm": 1.82
+    "below_lip_mm": 10.0,
+    "exit_deg": 66.9,
+    "clear_of_hood_after_mm": 1.65
    },
    "POLLEN, +11.0 mm from the hood": {
     "first": "face",
-    "touch_h": 441.8,
+    "touch_h": 441.5,
     "zone": "upper",
-    "below_lip_mm": 8.1,
-    "exit_deg": 65.4,
-    "clear_of_hood_after_mm": 2.09
+    "below_lip_mm": 4.4,
+    "exit_deg": 66.3,
+    "clear_of_hood_after_mm": 2.57
    }
   }
  },
  "E_two_zone_13p5_under_17deg": {
   "geometry": {
    "one_valid_solid": true,
-   "volume_cm3": 253.2,
+   "volume_cm3": 245.4,
    "extents": {
     "s": [
      -64.41,
-     -20.59
+     -21.81
     ],
     "l": [
      -53.82,
@@ -745,17 +789,28 @@
     ],
     "h": [
      342.76,
-     449.9
+     445.9
     ]
    },
    "face_worst_off_plane_mm": 0.0,
    "face_full_width_above_old_top_mm": 0.0,
-   "lip_s": -20.37,
+   "lip_s": -21.6,
    "lip_round_setback_mm": 0.37,
    "leadin_bottom_s": -52.31,
-   "top_slope_deg": 20.0,
+   "top_slope_deg": 15.0,
    "source_holes_kept": true,
    "face_holes_open": true,
+   "switch_holes": [
+    [
+     -8.0,
+     358.8
+    ],
+    [
+     8.0,
+     358.8
+    ]
+   ],
+   "switch_holes_ok": true,
    "side_plate_overlap_mm3": [
     0.0,
     0.0
@@ -764,10 +819,10 @@
    "stl": {
     "watertight": true,
     "bodies": 1,
-    "volume_cm3": 253.2,
+    "volume_cm3": 245.4,
     "size_on_bed_mm": [
-     107.1,
-     43.8,
+     103.1,
+     42.6,
      108.1
     ]
    }
@@ -782,7 +837,7 @@
     "outgoing_side_plate_clearance_min_mm": 6.8,
     "outgoing_shots_touching_a_side_plate": 0,
     "outgoing_shots_touching_the_hood_again": 0,
-    "clearance_to_nearest_fixed_part_min_mm": 6.6,
+    "clearance_to_nearest_fixed_part_min_mm": 7.4,
     "shots_reaching_the_fixed_part_radius": 0,
     "shots_leaving_below_60_deg": 0,
     "lowest_exit_deg": 68.7
@@ -796,10 +851,10 @@
     "outgoing_side_plate_clearance_min_mm": 3.8,
     "outgoing_shots_touching_a_side_plate": 0,
     "outgoing_shots_touching_the_hood_again": 0,
-    "clearance_to_nearest_fixed_part_min_mm": 3.2,
+    "clearance_to_nearest_fixed_part_min_mm": 2.3,
     "shots_reaching_the_fixed_part_radius": 0,
     "shots_leaving_below_60_deg": 0,
-    "lowest_exit_deg": 66.5
+    "lowest_exit_deg": 65.8
    },
    "NECTAR, tilt 5 deg": {
     "shots": 160,
@@ -807,13 +862,13 @@
      "face": 160
     },
     "incoming_side_plate_clearance_min_mm": 3.7,
-    "outgoing_side_plate_clearance_min_mm": 1.7,
+    "outgoing_side_plate_clearance_min_mm": 1.6,
     "outgoing_shots_touching_a_side_plate": 0,
     "outgoing_shots_touching_the_hood_again": 0,
-    "clearance_to_nearest_fixed_part_min_mm": -5.2,
-    "shots_reaching_the_fixed_part_radius": 2,
+    "clearance_to_nearest_fixed_part_min_mm": -5.6,
+    "shots_reaching_the_fixed_part_radius": 4,
     "shots_leaving_below_60_deg": 0,
-    "lowest_exit_deg": 60.6
+    "lowest_exit_deg": 60.3
    },
    "POLLEN, tilt 0 deg": {
     "shots": 72,
@@ -827,40 +882,38 @@
     "clearance_to_nearest_fixed_part_min_mm": 21.0,
     "shots_reaching_the_fixed_part_radius": 0,
     "shots_leaving_below_60_deg": 0,
-    "lowest_exit_deg": 62.5
+    "lowest_exit_deg": 62.8
    },
    "POLLEN, tilt 3 deg": {
     "shots": 288,
     "first_touch": {
-     "face": 282,
-     "clears": 4,
-     "lip": 2
+     "face": 274,
+     "clears": 14
     },
     "incoming_side_plate_clearance_min_mm": 1.5,
     "outgoing_side_plate_clearance_min_mm": 1.5,
     "outgoing_shots_touching_a_side_plate": 0,
     "outgoing_shots_touching_the_hood_again": 0,
-    "clearance_to_nearest_fixed_part_min_mm": 4.4,
+    "clearance_to_nearest_fixed_part_min_mm": 3.7,
     "shots_reaching_the_fixed_part_radius": 0,
     "shots_leaving_below_60_deg": 2,
-    "lowest_exit_deg": 52.5
+    "lowest_exit_deg": 52.1
    },
    "POLLEN, tilt 5 deg": {
     "shots": 288,
     "first_touch": {
-     "face": 250,
-     "clears": 24,
-     "lip": 10,
+     "face": 232,
+     "clears": 52,
      "side plate": 4
     },
     "incoming_side_plate_clearance_min_mm": -2.2,
     "outgoing_side_plate_clearance_min_mm": 0.6,
     "outgoing_shots_touching_a_side_plate": 0,
     "outgoing_shots_touching_the_hood_again": 0,
-    "clearance_to_nearest_fixed_part_min_mm": -29.1,
+    "clearance_to_nearest_fixed_part_min_mm": -28.7,
     "shots_reaching_the_fixed_part_radius": 2,
     "shots_leaving_below_60_deg": 4,
-    "lowest_exit_deg": 39.2
+    "lowest_exit_deg": 39.3
    },
    "POLLEN at turret home": {
     "offset -11.45 mm, tilted 0 deg away": "face at 352 mm",
@@ -871,12 +924,12 @@
     "offset -6.00 mm, tilted 5 deg away": "face at 422 mm",
     "offset +0.00 mm, tilted 0 deg away": "face at 400 mm",
     "offset +0.00 mm, tilted 3 deg away": "face at 428 mm",
-    "offset +0.00 mm, tilted 5 deg away": "face at 449 mm",
+    "offset +0.00 mm, tilted 5 deg away": "clears",
     "offset +3.00 mm, tilted 0 deg away": "face at 413 mm",
     "offset +3.00 mm, tilted 3 deg away": "face at 440 mm",
     "offset +3.00 mm, tilted 5 deg away": "clears",
     "offset +6.00 mm, tilted 0 deg away": "face at 425 mm",
-    "offset +6.00 mm, tilted 3 deg away": "lip at 449 mm",
+    "offset +6.00 mm, tilted 3 deg away": "clears",
     "offset +6.00 mm, tilted 5 deg away": "clears",
     "offset +9.00 mm, tilted 0 deg away": "face at 435 mm",
     "offset +9.00 mm, tilted 3 deg away": "clears",
@@ -889,83 +942,333 @@
   "at_the_wear_marks": {
    "NECTAR, +5.0 mm from the hood": {
     "first": "face",
-    "touch_h": 380.0,
+    "touch_h": 379.9,
     "zone": "lower",
-    "below_lip_mm": 69.9,
-    "exit_deg": 69.3,
-    "clear_of_hood_after_mm": 1.48
-   },
-   "NECTAR, +6.5 mm from the hood": {
-    "first": "face",
-    "touch_h": 386.2,
-    "zone": "lower",
-    "below_lip_mm": 63.7,
-    "exit_deg": 69.1,
-    "clear_of_hood_after_mm": 1.53
-   },
-   "NECTAR, +8.0 mm from the hood": {
-    "first": "face",
-    "touch_h": 392.3,
-    "zone": "lower",
-    "below_lip_mm": 57.6,
+    "below_lip_mm": 66.0,
     "exit_deg": 69.4,
     "clear_of_hood_after_mm": 1.47
    },
+   "NECTAR, +6.5 mm from the hood": {
+    "first": "face",
+    "touch_h": 386.1,
+    "zone": "lower",
+    "below_lip_mm": 59.8,
+    "exit_deg": 69.3,
+    "clear_of_hood_after_mm": 1.49
+   },
+   "NECTAR, +8.0 mm from the hood": {
+    "first": "face",
+    "touch_h": 392.0,
+    "zone": "lower",
+    "below_lip_mm": 53.9,
+    "exit_deg": 70.0,
+    "clear_of_hood_after_mm": 1.37
+   },
    "NECTAR, +9.5 mm from the hood": {
     "first": "face",
-    "touch_h": 398.8,
+    "touch_h": 399.2,
     "zone": "lower",
-    "below_lip_mm": 51.1,
-    "exit_deg": 69.1,
-    "clear_of_hood_after_mm": 1.51
+    "below_lip_mm": 46.7,
+    "exit_deg": 68.4,
+    "clear_of_hood_after_mm": 1.65
    },
    "NECTAR, +11.0 mm from the hood": {
     "first": "face",
-    "touch_h": 404.8,
+    "touch_h": 404.5,
     "zone": "lower",
-    "below_lip_mm": 45.1,
-    "exit_deg": 69.6,
-    "clear_of_hood_after_mm": 1.31
+    "below_lip_mm": 41.4,
+    "exit_deg": 70.3,
+    "clear_of_hood_after_mm": 1.15
    },
    "POLLEN, +5.0 mm from the hood": {
     "first": "face",
-    "touch_h": 422.0,
+    "touch_h": 421.6,
     "zone": "upper",
-    "below_lip_mm": 27.9,
-    "exit_deg": 63.3,
-    "clear_of_hood_after_mm": 2.0
+    "below_lip_mm": 24.3,
+    "exit_deg": 64.3,
+    "clear_of_hood_after_mm": 1.79
    },
    "POLLEN, +6.5 mm from the hood": {
     "first": "face",
     "touch_h": 426.8,
     "zone": "upper",
-    "below_lip_mm": 23.1,
-    "exit_deg": 63.7,
-    "clear_of_hood_after_mm": 1.89
+    "below_lip_mm": 19.1,
+    "exit_deg": 63.6,
+    "clear_of_hood_after_mm": 1.9
    },
    "POLLEN, +8.0 mm from the hood": {
     "first": "face",
-    "touch_h": 431.7,
+    "touch_h": 431.3,
     "zone": "upper",
-    "below_lip_mm": 18.2,
-    "exit_deg": 63.4,
-    "clear_of_hood_after_mm": 1.99
+    "below_lip_mm": 14.6,
+    "exit_deg": 64.5,
+    "clear_of_hood_after_mm": 1.74
    },
    "POLLEN, +9.5 mm from the hood": {
     "first": "face",
-    "touch_h": 436.5,
+    "touch_h": 436.9,
     "zone": "upper",
-    "below_lip_mm": 13.4,
-    "exit_deg": 63.9,
-    "clear_of_hood_after_mm": 1.85
+    "below_lip_mm": 9.0,
+    "exit_deg": 62.9,
+    "clear_of_hood_after_mm": 2.17
    },
    "POLLEN, +11.0 mm from the hood": {
     "first": "face",
-    "touch_h": 441.1,
+    "touch_h": 441.3,
     "zone": "upper",
-    "below_lip_mm": 8.8,
-    "exit_deg": 64.5,
-    "clear_of_hood_after_mm": 1.95
+    "below_lip_mm": 4.6,
+    "exit_deg": 64.1,
+    "clear_of_hood_after_mm": 2.67
+   }
+  }
+ },
+ "F_two_zone_15p5_under_18p5deg": {
+  "geometry": {
+   "one_valid_solid": true,
+   "volume_cm3": 242.0,
+   "extents": {
+    "s": [
+     -64.41,
+     -20.54
+    ],
+    "l": [
+     -53.82,
+     54.23
+    ],
+    "h": [
+     342.76,
+     445.9
+    ]
+   },
+   "face_worst_off_plane_mm": 0.0,
+   "face_full_width_above_old_top_mm": 0.0,
+   "lip_s": -20.31,
+   "lip_round_setback_mm": 0.39,
+   "leadin_bottom_s": -52.38,
+   "top_slope_deg": 15.0,
+   "source_holes_kept": true,
+   "face_holes_open": true,
+   "switch_holes": [
+    [
+     -8.0,
+     358.8
+    ],
+    [
+     8.0,
+     358.8
+    ]
+   ],
+   "switch_holes_ok": true,
+   "side_plate_overlap_mm3": [
+    0.0,
+    0.0
+   ],
+   "extension_gap_to_plates_mm": 0.33,
+   "stl": {
+    "watertight": true,
+    "bodies": 1,
+    "volume_cm3": 242.0,
+    "size_on_bed_mm": [
+     103.1,
+     43.9,
+     108.1
+    ]
+   }
+  },
+  "paths": {
+   "NECTAR, tilt 0 deg": {
+    "shots": 40,
+    "first_touch": {
+     "face": 40
+    },
+    "incoming_side_plate_clearance_min_mm": 6.8,
+    "outgoing_side_plate_clearance_min_mm": 6.8,
+    "outgoing_shots_touching_a_side_plate": 0,
+    "outgoing_shots_touching_the_hood_again": 0,
+    "clearance_to_nearest_fixed_part_min_mm": 6.1,
+    "shots_reaching_the_fixed_part_radius": 0,
+    "shots_leaving_below_60_deg": 0,
+    "lowest_exit_deg": 64.8
+   },
+   "NECTAR, tilt 3 deg": {
+    "shots": 160,
+    "first_touch": {
+     "face": 160
+    },
+    "incoming_side_plate_clearance_min_mm": 4.6,
+    "outgoing_side_plate_clearance_min_mm": 3.8,
+    "outgoing_shots_touching_a_side_plate": 0,
+    "outgoing_shots_touching_the_hood_again": 0,
+    "clearance_to_nearest_fixed_part_min_mm": 3.4,
+    "shots_reaching_the_fixed_part_radius": 0,
+    "shots_leaving_below_60_deg": 0,
+    "lowest_exit_deg": 63.3
+   },
+   "NECTAR, tilt 5 deg": {
+    "shots": 160,
+    "first_touch": {
+     "face": 160
+    },
+    "incoming_side_plate_clearance_min_mm": 3.2,
+    "outgoing_side_plate_clearance_min_mm": 1.6,
+    "outgoing_shots_touching_a_side_plate": 0,
+    "outgoing_shots_touching_the_hood_again": 0,
+    "clearance_to_nearest_fixed_part_min_mm": 1.6,
+    "shots_reaching_the_fixed_part_radius": 0,
+    "shots_leaving_below_60_deg": 0,
+    "lowest_exit_deg": 62.1
+   },
+   "POLLEN, tilt 0 deg": {
+    "shots": 72,
+    "first_touch": {
+     "face": 72
+    },
+    "incoming_side_plate_clearance_min_mm": 6.8,
+    "outgoing_side_plate_clearance_min_mm": 7.1,
+    "outgoing_shots_touching_a_side_plate": 0,
+    "outgoing_shots_touching_the_hood_again": 0,
+    "clearance_to_nearest_fixed_part_min_mm": 21.0,
+    "shots_reaching_the_fixed_part_radius": 0,
+    "shots_leaving_below_60_deg": 2,
+    "lowest_exit_deg": 59.6
+   },
+   "POLLEN, tilt 3 deg": {
+    "shots": 288,
+    "first_touch": {
+     "face": 276,
+     "lip": 8,
+     "clears": 4
+    },
+    "incoming_side_plate_clearance_min_mm": 1.5,
+    "outgoing_side_plate_clearance_min_mm": 1.5,
+    "outgoing_shots_touching_a_side_plate": 0,
+    "outgoing_shots_touching_the_hood_again": 0,
+    "clearance_to_nearest_fixed_part_min_mm": 16.1,
+    "shots_reaching_the_fixed_part_radius": 0,
+    "shots_leaving_below_60_deg": 4,
+    "lowest_exit_deg": 59.5
+   },
+   "POLLEN, tilt 5 deg": {
+    "shots": 288,
+    "first_touch": {
+     "face": 256,
+     "clears": 24,
+     "side plate": 4,
+     "lip": 4
+    },
+    "incoming_side_plate_clearance_min_mm": -2.2,
+    "outgoing_side_plate_clearance_min_mm": 0.6,
+    "outgoing_shots_touching_a_side_plate": 0,
+    "outgoing_shots_touching_the_hood_again": 0,
+    "clearance_to_nearest_fixed_part_min_mm": 6.9,
+    "shots_reaching_the_fixed_part_radius": 0,
+    "shots_leaving_below_60_deg": 2,
+    "lowest_exit_deg": 52.6
+   },
+   "POLLEN at turret home": {
+    "offset -11.45 mm, tilted 0 deg away": "face at 360 mm",
+    "offset -11.45 mm, tilted 3 deg away": "face at 376 mm",
+    "offset -11.45 mm, tilted 5 deg away": "face at 391 mm",
+    "offset -6.00 mm, tilted 0 deg away": "face at 380 mm",
+    "offset -6.00 mm, tilted 3 deg away": "face at 400 mm",
+    "offset -6.00 mm, tilted 5 deg away": "face at 420 mm",
+    "offset +0.00 mm, tilted 0 deg away": "face at 402 mm",
+    "offset +0.00 mm, tilted 3 deg away": "face at 426 mm",
+    "offset +0.00 mm, tilted 5 deg away": "face at 445 mm",
+    "offset +3.00 mm, tilted 0 deg away": "face at 413 mm",
+    "offset +3.00 mm, tilted 3 deg away": "face at 437 mm",
+    "offset +3.00 mm, tilted 5 deg away": "clears",
+    "offset +6.00 mm, tilted 0 deg away": "face at 424 mm",
+    "offset +6.00 mm, tilted 3 deg away": "lip at 445 mm",
+    "offset +6.00 mm, tilted 5 deg away": "clears",
+    "offset +9.00 mm, tilted 0 deg away": "face at 433 mm",
+    "offset +9.00 mm, tilted 3 deg away": "clears",
+    "offset +9.00 mm, tilted 5 deg away": "clears",
+    "offset +11.45 mm, tilted 0 deg away": "face at 440 mm",
+    "offset +11.45 mm, tilted 3 deg away": "clears",
+    "offset +11.45 mm, tilted 5 deg away": "clears"
+   }
+  },
+  "at_the_wear_marks": {
+   "NECTAR, +5.0 mm from the hood": {
+    "first": "face",
+    "touch_h": 384.5,
+    "zone": "lower",
+    "below_lip_mm": 61.4,
+    "exit_deg": 66.5,
+    "clear_of_hood_after_mm": 1.64
+   },
+   "NECTAR, +6.5 mm from the hood": {
+    "first": "face",
+    "touch_h": 390.1,
+    "zone": "lower",
+    "below_lip_mm": 55.8,
+    "exit_deg": 66.1,
+    "clear_of_hood_after_mm": 1.73
+   },
+   "NECTAR, +8.0 mm from the hood": {
+    "first": "face",
+    "touch_h": 395.7,
+    "zone": "lower",
+    "below_lip_mm": 50.2,
+    "exit_deg": 65.7,
+    "clear_of_hood_after_mm": 1.81
+   },
+   "NECTAR, +9.5 mm from the hood": {
+    "first": "face",
+    "touch_h": 400.9,
+    "zone": "lower",
+    "below_lip_mm": 45.0,
+    "exit_deg": 66.1,
+    "clear_of_hood_after_mm": 1.74
+   },
+   "NECTAR, +11.0 mm from the hood": {
+    "first": "face",
+    "touch_h": 406.3,
+    "zone": "lower",
+    "below_lip_mm": 39.6,
+    "exit_deg": 66.0,
+    "clear_of_hood_after_mm": 1.61
+   },
+   "POLLEN, +5.0 mm from the hood": {
+    "first": "face",
+    "touch_h": 421.1,
+    "zone": "upper",
+    "below_lip_mm": 24.8,
+    "exit_deg": 60.7,
+    "clear_of_hood_after_mm": 2.22
+   },
+   "POLLEN, +6.5 mm from the hood": {
+    "first": "face",
+    "touch_h": 425.4,
+    "zone": "upper",
+    "below_lip_mm": 20.5,
+    "exit_deg": 60.9,
+    "clear_of_hood_after_mm": 2.21
+   },
+   "POLLEN, +8.0 mm from the hood": {
+    "first": "face",
+    "touch_h": 430.0,
+    "zone": "upper",
+    "below_lip_mm": 15.9,
+    "exit_deg": 60.9,
+    "clear_of_hood_after_mm": 2.17
+   },
+   "POLLEN, +9.5 mm from the hood": {
+    "first": "face",
+    "touch_h": 434.2,
+    "zone": "upper",
+    "below_lip_mm": 11.7,
+    "exit_deg": 61.5,
+    "clear_of_hood_after_mm": 2.06
+   },
+   "POLLEN, +11.0 mm from the hood": {
+    "first": "face",
+    "touch_h": 438.6,
+    "zone": "upper",
+    "below_lip_mm": 7.3,
+    "exit_deg": 61.8,
+    "clear_of_hood_after_mm": 2.32
    }
   }
  }
