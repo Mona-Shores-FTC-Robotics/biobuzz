@@ -318,6 +318,15 @@ public final class RobotDifferences {
         return TABLE.apply(ActiveConfig.requireIdentity());
     }
 
+    /**
+     * Applies {@code robot}'s lines without an active config, for the simulator only (a request's {@code "robot"},
+     * through the test source's {@code SimRobotDifferences}): never from robot code, which keys off
+     * {@link ActiveConfig#requireIdentity()} through {@link #applyForActiveRobot()}.
+     */
+    static List<String> applyForSimulation(RobotIdentity robot) {
+        return TABLE.apply(robot);
+    }
+
     /** The reasons listed for {@code robot}, without applying anything. */
     public static List<String> of(RobotIdentity robot) {
         return TABLE.reasons(robot);

@@ -509,11 +509,15 @@ public final class AutoSim {
     }
 
     /**
-     * The least a GardenGather takes, seconds: master's typical time, a placeholder until an Auto's gather is timed.
-     * {@code BIOBUZZ_SIM_GARDEN_S} sets it for a what-if (0: only as long as the routine's own drive and dwell).
+     * The least a GardenGather takes, seconds: 0, the routine's own drive in, dwell and back out, as master runs them
+     * from an Auto ({@code GardenGather.dwellMs} and {@code handOverBackIn} with {@code inAuto}). Until 4 Dec 2026 it
+     * stood out master's typical time ({@link AutoRegistration#GARDEN_GATHER_TYPICAL_S}, 3.0 s), a placeholder until an
+     * Auto's gather was timed: 19429's R-RightUnderHive gathers then took 1.64 to 1.95 s (logs/2026-12-04-19429-RC,
+     * 00:15, 00:26, 00:30; dwell 0.86 s, handed over 1 in out of the corner), and the 3.0 s floor made a GARDEN leg
+     * about 2 s slower here than on the robot. The guard still plans with the typical time.
+     * {@code BIOBUZZ_SIM_GARDEN_S} sets a floor for a what-if.
      */
-    static double gardenGatherMinS = Double.parseDouble(System.getenv().getOrDefault("BIOBUZZ_SIM_GARDEN_S",
-            Double.toString(AutoRegistration.GARDEN_GATHER_TYPICAL_S)));
+    static double gardenGatherMinS = Double.parseDouble(System.getenv().getOrDefault("BIOBUZZ_SIM_GARDEN_S", "0"));
     /** {@link #gardenGatherMinS} for a GardenGatherAlongWall: its own typical time, or {@code BIOBUZZ_SIM_GARDEN_S}. */
     static double gardenGatherAlongWallMinS = Double.parseDouble(System.getenv().getOrDefault("BIOBUZZ_SIM_GARDEN_S",
             Double.toString(AutoRegistration.GARDEN_GATHER_ALONG_WALL_TYPICAL_S)));
@@ -2955,8 +2959,10 @@ public final class AutoSim {
          * the robot's own half within {@code maxRangeIn}; the intake on; a drive in, at {@code inSpeed} of the top
          * speed, toward master's in pose ({@link #gardenInPose}: the gather pose moved deeper, toward the side wall
          * and turned {@code intoCornerDeg} into the corner), which the walls stop, so it ends, as the robot's does,
-         * on its stall ({@code stallMs}) with the nose on the wall; a dwell of {@code dwellMs}; and a drive back, at
-         * {@code backSpeed}, to where the card started. Every number is read from GardenGather, never copied. The
+         * on its stall ({@code stallMs}) with the nose on the wall; a dwell of master's Auto dwell
+         * ({@code GardenGather.dwellMs}: {@code autoDwellMs} when set, else {@code dwellMs}); and a drive back, at
+         * {@code backSpeed}, to where the card started, or handed over once {@code GardenGather.handOverBackIn} out of the
+         * corner (an Auto's {@code autoHandOverBackIn}, or the along-the-wall way in's own). Every number is read from GardenGather, never copied. The
          * GARDEN's 4 POLLEN start in a line against the audience wall from the side wall ({@link FieldSim#GARDEN_LENGTH_IN},
          * the field model's staged pieces); through the drive in and the dwell the mouth takes every one of them it
          * touches at once ({@link FieldSim.Bot#gardenGather}), not one per {@code intakeIntervalS}.
@@ -3304,7 +3310,7 @@ public final class AutoSim {
                             phaseFrom[0] = now;
                             drive.decel = decelBefore[0];
                             inEndAt[0] = drive.pose;
-                        } else if (phase[0] == 2 && (FieldSim.full(body) || now - phaseFrom[0] >= GardenGather.dwell.dwellMs / 1000.0)) {
+                        } else if (phase[0] == 2 && (FieldSim.full(body) || now - phaseFrom[0] >= GardenGather.dwellMs(alongWall, true) / 1000.0)) {
                             phaseS[1] = now - phaseFrom[0];
                             body.gardenGather = false;
                             phase[0] = 3;
@@ -3314,8 +3320,9 @@ public final class AutoSim {
                             Pose from = new Pose(at[0], at[1], at[2]);
                             drive.follow(Paths.line(from, back[0]).linear(from, back[0]));
                         } else if (phase[0] == 3 && (drive.pathDone() || now - phaseFrom[0] >= GardenGather.back.backTimeoutMs / 1000.0
-                                || (alongWall && Math.hypot(drive.pose.x() - inEndAt[0].x(), drive.pose.y() - inEndAt[0].y())
-                                        >= GardenGather.alongWall.handOverBackIn))) {
+                                || (GardenGather.handOverBackIn(alongWall, true) > 0
+                                        && Math.hypot(drive.pose.x() - inEndAt[0].x(), drive.pose.y() - inEndAt[0].y())
+                                        >= GardenGather.handOverBackIn(alongWall, true)))) {
                             phaseS[2] = now - phaseFrom[0];
                             phase[0] = 4;
                             drive.hold(drive.pose);

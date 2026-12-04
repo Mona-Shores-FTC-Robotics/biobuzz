@@ -701,7 +701,7 @@ public final class GardenGather extends GrabRoutine {
     }
 
     /** {@link #handOverBackIn()}, pure: the along-the-wall way in's, an Auto corner gather's, else 0 (back all the way). */
-    static double handOverBackIn(boolean alongTheWall, boolean inAuto) {
+    public static double handOverBackIn(boolean alongTheWall, boolean inAuto) {
         if (alongTheWall) return nn(alongWall.handOverBackIn);
         return inAuto ? Math.max(0.0, nn(back.autoHandOverBackIn)) : 0.0;
     }
@@ -906,7 +906,7 @@ public final class GardenGather extends GrabRoutine {
     @Override protected double dwellMs() { return dwellMs(alongTheWall, inAuto()); }
 
     /** {@link Dwell#autoDwellMs} for an Auto's corner gather when set (over 0), else {@link Dwell#dwellMs}. */
-    static double dwellMs(boolean alongTheWall, boolean inAuto) {
+    public static double dwellMs(boolean alongTheWall, boolean inAuto) {
         double auto = nn(dwell.autoDwellMs);
         return !alongTheWall && inAuto && auto > 0.0 ? auto : dwell.dwellMs;
     }
