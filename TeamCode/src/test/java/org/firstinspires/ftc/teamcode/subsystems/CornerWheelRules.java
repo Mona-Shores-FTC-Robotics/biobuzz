@@ -19,8 +19,8 @@ public final class CornerWheelRules {
      * Whether the wheels rake now: after PLAY, with {@link CornerWheelSubsystem#stopFor} naming no reason to stop, the
      * stick down counting only with {@link CornerWheelSubsystem#spinWithStickDown} off, as on the robot.
      */
-    public static boolean raking(boolean takingIn, boolean laneFull, int held, boolean wrongNectar, boolean stickDown) {
-        return CornerWheelSubsystem.stopFor(true, takingIn, laneFull, held, wrongNectar,
+    public static boolean raking(boolean takingIn, boolean laneFull, boolean wrongNectar, boolean stickDown) {
+        return CornerWheelSubsystem.stopFor(true, takingIn, laneFull, wrongNectar,
                 CornerWheelSubsystem.stickStops(stickDown, CornerWheelSubsystem.spinWithStickDown))
                 == CornerWheelSubsystem.Why.RAKING;
     }

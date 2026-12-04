@@ -2188,12 +2188,12 @@ final class FieldSim {
 
     /**
      * Whether a robot's corner wheels rake now: it has them, and master's own rules say so
-     * ({@code CornerWheelSubsystem.stopFor}, through {@link CornerWheelRules}): the intake taking in, fewer than 4
-     * held, the FLOWER stick up. The simulator has no wrong NECTAR in a lane, so that rule never stops them here.
+     * ({@code CornerWheelSubsystem.stopFor}, through {@link CornerWheelRules}): the intake taking in, the lane not
+     * full, the FLOWER stick up. The simulator has no wrong NECTAR in a lane, so that rule never stops them here.
      */
     static boolean cornerWheelsRaking(Bot bot) {
         return bot.design.cornerWheels && !bot.design.intakeAtBack
-                && CornerWheelRules.raking(bot.intaking, full(bot), bot.stored.size(), false, bot.extractorDown > 0);
+                && CornerWheelRules.raking(bot.intaking, full(bot), false, bot.extractorDown > 0);
     }
 
     /**
