@@ -114,13 +114,14 @@
   "metadata": {
     "AutoSource": "l-left-under-hive.pp",
     "SavedBy": "Lane pair: R on the wall lane, L under the HIVE; L parks facing LEFT at LEFT_AUTO_PARK and fires LaunchAllAimed there if RIGHT never came up; no TIP 1 by 9 s: the rescue to RIGHT_AUTO_FIX_TIP",
-    "SavedAt": "2026-12-04T20:52:00+00:00",
-    "SimNote": "4 Dec 2026: wall sweep after the GARDEN gather (L_GARDEN_WALL down onto the audience wall, along it to L_GARDEN_SWEEP_END, then on to RIGHT_AUTO_HIVE without a stop), as R-RightUnderHive #885"
+    "SavedAt": "2026-12-04T21:20:00+00:00",
+    "SimNote": "4 Dec 2026: the drive into the GARDEN runs straight down the corridor under the HIVE at x 61.5 (clear of the HIVE foot it clipped since #895); 19429 RobotDifferences"
   },
   "usual": true,
   "scenario": "best",
   "humanAimRolls": "40.2,120.8,215|8,98.3|24|facing",
   "partnerPicks": {
     "NECTAR": "ON"
-  }
+  },
+  "robot": "19429"
 }
