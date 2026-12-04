@@ -2,6 +2,7 @@
   "pp": "TeamCode/autos/l-no-cross.pp",
   "spec": "LNoCrossAuto",
   "design": "real robot",
+  "robot": "19429",
   "seeds": [
     1,
     2,
@@ -111,7 +112,7 @@
     "AutoSource": "l-no-cross.pp",
     "SavedBy": "dustinhans",
     "SavedAt": "2026-11-25T14:41:03.550Z",
-    "SimNote": "30 Nov 2026: the RIGHT-SHOOT-PARK stand-in holds clear of our human player's release mark until 12 s (partner-r-launch-park-clear); the old one, parked on the mark by about 5 s, is kept as the cost"
+    "SimNote": "NECTAR 1 right after the FLOWER volley, then check TIP 2, then NECTAR 2 (12-04 10:52AM)"
   },
   "usual": true,
   "scenario": "best",
