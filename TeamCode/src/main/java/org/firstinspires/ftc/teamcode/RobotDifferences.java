@@ -243,6 +243,12 @@ public final class RobotDifferences {
                         + " rejected our own red NECTAR with NECTAR OFF and shut the gate on the third volley): TeleOps"
                         + " and benches keep it, Autos start the NECTAR row ON; the other alliance's is still rejected",
                 () -> ColorSensorSubsystem.keepOwnNectarByDefault = true);
+        differs(RobotIdentity.TEAM_19429,
+                "No feed jam clear (mentor, 4 Dec 2026): its first run on a robot, R-RightUnderHive 18:46, called a"
+                        + " slow two-piece feed after the long corridor drive stuck after 1.2 s and backed the lane"
+                        + " out twice, spitting a ball out of the intake; with the gate beam behind the gate a"
+                        + " stuck feed now feeds on to its set time and nothing reverses",
+                () -> IntakeSubsystem.clearFeedJam = false);
 
         // ---------------------------------------------------------------- 20245 (Ultraviolet)
         // The shared values were mostly measured on 20245.
