@@ -313,21 +313,17 @@ public class GardenGatherTest {
     }
 
     @Test
-    public void anAutoCornerGatherPushesTwiceOnlyWhenSet() {
-        int before = GardenGather.repush.autoPushes;
+    public void anAutoCornerGatherDwellsItsOwnTimeOnlyWhenSet() {
+        double before = GardenGather.dwell.autoDwellMs;
         try {
-            GardenGather.repush.autoPushes = 1;
-            assertEquals("one push by default", 1, GardenGather.pushCount(false, true));
-            GardenGather.repush.autoPushes = 2;
-            assertEquals("an Auto's corner gather pushes twice", 2, GardenGather.pushCount(false, true));
-            assertEquals("the button's gather pushes once", 1, GardenGather.pushCount(false, false));
-            assertEquals("the along-the-wall way in pushes once", 1, GardenGather.pushCount(true, true));
-            GardenGather.repush.autoPushes = 9;
-            assertEquals("at most three", 3, GardenGather.pushCount(false, true));
-            GardenGather.repush.autoPushes = 0;
-            assertEquals("at least one", 1, GardenGather.pushCount(false, true));
+            GardenGather.dwell.autoDwellMs = 0;
+            assertEquals("off by default", GardenGather.dwell.dwellMs, GardenGather.dwellMs(false, true), EPS);
+            GardenGather.dwell.autoDwellMs = 500;
+            assertEquals("an Auto's corner gather", 500, GardenGather.dwellMs(false, true), EPS);
+            assertEquals("the button's gather keeps dwellMs", GardenGather.dwell.dwellMs, GardenGather.dwellMs(false, false), EPS);
+            assertEquals("along the wall keeps dwellMs", GardenGather.dwell.dwellMs, GardenGather.dwellMs(true, true), EPS);
         } finally {
-            GardenGather.repush.autoPushes = before;
+            GardenGather.dwell.autoDwellMs = before;
         }
     }
 }

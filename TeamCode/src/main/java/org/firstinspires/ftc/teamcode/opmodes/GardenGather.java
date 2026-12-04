@@ -395,6 +395,14 @@ public final class GardenGather extends GrabRoutine {
          */
         public double dwellMs = 850;
         /**
+         * An Auto's corner gather's dwell cap, ms, in place of {@link #dwellMs}; 0 (the default) uses
+         * {@link #dwellMs}. The button's gather and the along-the-wall way in always use {@link #dwellMs}.
+         * Why (mentor, 4 Dec 2026): in 19429's one-motion gathers (21:21 to 00:30, 3-4 Dec) the pieces
+         * reached the entrance sensor 0.05 to 0.51 s into the dwell (once 0.79 s), and nothing came in
+         * after; the robot's back out and its wall sweep, intake on, already take what the dwell left.
+         */
+        public double autoDwellMs = 0;
+        /**
          * The dwell ends as soon as the lane is full (the colour sensor's full), as the FLOWER pick's does.
          * Until this switch a gather with a full lane sat out the whole dwell (14 Nov 13:13, 4 held, twice).
          */
@@ -419,29 +427,6 @@ public final class GardenGather extends GrabRoutine {
 
     /** See {@link Dwell}. */
     public static Dwell dwell = new Dwell();
-
-    /**
-     * An Auto's corner gather goes in twice: a short dwell, a back-off with the intake still on, and a
-     * second push into the corner, in place of the one long dwell. Why (mentor, 4 Dec 2026, from four
-     * films of 19429's one-motion gather, 23:54 to 00:30): the intake takes the two middle pieces within
-     * about 0.6 s of reaching the corner and the rest of the 0.86 s dwell brings nothing, while the corner
-     * piece sits under the robot's front edge outside the intake; when the robot backs away that piece
-     * rolls out, and a push back in takes it almost every time. The button's gather and the along-the-wall
-     * way in keep one push.
-     */
-    public static final class Repush {
-        /** How many times an Auto's corner gather goes in: 1 (the default) is the one dwell; 2 or 3. */
-        public int autoPushes = 1;
-        /** Every dwell but the last, ms. A full lane does not end it. */
-        public double firstDwellMs = 400;
-        /** How far the robot backs off between pushes, inches, intake still on. */
-        public double backOffIn = 4.0;
-        /** The last dwell's cap, ms (a full lane ends it sooner), in place of {@link Dwell#dwellMs}. */
-        public double lastDwellMs = 400;
-    }
-
-    /** See {@link Repush}. */
-    public static Repush repush = new Repush();
 
     /** Steering onto the line into the GARDEN: during the dwell, and during twoStep's push. */
     public static final class Steering {
@@ -715,21 +700,6 @@ public final class GardenGather extends GrabRoutine {
         return handOverBackIn(alongTheWall, inAuto());
     }
 
-    @Override
-    protected int pushCount() {
-        return pushCount(alongTheWall, inAuto());
-    }
-
-    /** {@link Repush#autoPushes} for an Auto's corner gather, kept to 1 to 3; the button and along the wall push once. */
-    static int pushCount(boolean alongTheWall, boolean inAuto) {
-        if (alongTheWall || !inAuto) return 1;
-        return Math.max(1, Math.min(3, repush.autoPushes));
-    }
-
-    @Override protected double firstDwellMs() { return Math.max(0.0, nn(repush.firstDwellMs)); }
-    @Override protected double backOffIn() { return Math.max(0.0, nn(repush.backOffIn)); }
-    @Override protected double lastDwellMs() { return Math.max(0.0, nn(repush.lastDwellMs)); }
-
     /** {@link #handOverBackIn()}, pure: the along-the-wall way in's, an Auto corner gather's, else 0 (back all the way). */
     static double handOverBackIn(boolean alongTheWall, boolean inAuto) {
         if (alongTheWall) return nn(alongWall.handOverBackIn);
@@ -933,7 +903,13 @@ public final class GardenGather extends GrabRoutine {
     @Override protected double inTimeoutMs() { return driveIn.inTimeoutMs; }
     @Override protected double stallProgressIn() { return driveIn.stallProgressIn; }
     @Override protected double stallMs() { return driveIn.stallMs; }
-    @Override protected double dwellMs() { return dwell.dwellMs; }
+    @Override protected double dwellMs() { return dwellMs(alongTheWall, inAuto()); }
+
+    /** {@link Dwell#autoDwellMs} for an Auto's corner gather when set (over 0), else {@link Dwell#dwellMs}. */
+    static double dwellMs(boolean alongTheWall, boolean inAuto) {
+        double auto = nn(dwell.autoDwellMs);
+        return !alongTheWall && inAuto && auto > 0.0 ? auto : dwell.dwellMs;
+    }
     @Override protected double dwellPushPower() { return dwell.dwellPushPower; }
     @Override protected double backSpeed() { return back.backSpeed; }
     @Override protected double unprepAfterBackIn() { return stick.retractAfterBackIn; }
