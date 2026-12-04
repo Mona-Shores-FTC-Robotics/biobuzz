@@ -21,7 +21,7 @@ public final class RRightUnderHiveAuto {
     public static final String SOURCE = "r-right-under-hive.pp";
 
     /** When the .pp was saved, Michigan time (empty if unknown); the OpMode's name on the Driver Station ends with it. */
-    public static final String SAVED = "12-03|11:45PM";
+    public static final String SAVED = "12-04|12:07AM";
 
     /** Registered robot commands this Auto uses; checked when the OpMode initialises. */
     public static final String[] COMMANDS = {"GardenGather", "LaunchAll", "PickFlower", "SpinUp"};
@@ -49,7 +49,6 @@ public final class RRightUnderHiveAuto {
         PoseFactory p = poses(rotated);
 
         // Named points (x, y in inches, heading in degrees, Pedro field frame).
-        Pose gardenStaging = p.of(11.5, 22.1, 270);
         Pose scoringFlowerStaging = p.of(47.2, 119.3, 90);
         Pose rRightCatch = p.of(59.2, 18.5, 95.7);
         Pose rLeftCatch = p.of(61.4, 122.9, 268.9);
@@ -60,17 +59,21 @@ public final class RRightUnderHiveAuto {
         Pose rightAutoHive = p.of(59.2, 20.9, 96.1);
         Pose leftPark = p.of(14.5, 117.4, 0);
         Pose gardenSweepEnd = p.of(34, 9.8, 270);
+        Pose rGardenWall = p.of(9, 20.5, 270);
 
         // Other poses the paths need (control points, unnamed endpoints).
-        Pose guardAfterStartGardenGardenToRightParkWallControl1 = p.of(30, 30, 0);
-        Pose guardAfterStartGardenGardenToRightParkWallControl2 = p.of(30, 46, 0);
-        Pose guardAfterStartGardenGardenToRightParkWallControl3 = p.of(16, 62, 0);
-        Pose guardAfterStartGardenGardenToRightParkWallControl4 = p.of(14, 72, 0);
-        Pose gardenStagingBackOntoTheAudienceWallAndAlongItToGardenSweepEndIntakeOnTheGardenPieceItMissedControl1 = p.of(11.5, 9.8, 0);
-        Pose gardenStagingBackOntoTheAudienceWallAndAlongItToGardenSweepEndIntakeOnTheGardenPieceItMissedControl2 = p.of(11.5, 9.8, 0);
-        Pose gardenStagingBackOntoTheAudienceWallAndAlongItToGardenSweepEndIntakeOnTheGardenPieceItMissedControl3 = p.of(13, 9.8, 0);
-        Pose gardenStagingBackOntoTheAudienceWallAndAlongItToGardenSweepEndIntakeOnTheGardenPieceItMissedControl4 = p.of(16, 9.8, 0);
-        Pose gardenStagingBackOntoTheAudienceWallAndAlongItToGardenSweepEndIntakeOnTheGardenPieceItMissedControl5 = p.of(20, 9.8, 0);
+        Pose rightAutoHiveToRGardenWallOntoTheAllianceWallTurnedEarlyControl1 = p.of(40, 24, 0);
+        Pose rightAutoHiveToRGardenWallOntoTheAllianceWallTurnedEarlyControl2 = p.of(20, 21, 0);
+        Pose rightAutoHiveToRGardenWallOntoTheAllianceWallTurnedEarlySegment1Start = p.of(9, 20.5, 96.1);
+        Pose guardAfterStartGardenRGardenWallToRightParkWallControl1 = p.of(30, 30, 0);
+        Pose guardAfterStartGardenRGardenWallToRightParkWallControl2 = p.of(30, 46, 0);
+        Pose guardAfterStartGardenRGardenWallToRightParkWallControl3 = p.of(16, 62, 0);
+        Pose guardAfterStartGardenRGardenWallToRightParkWallControl4 = p.of(14, 72, 0);
+        Pose rGardenWallDownOntoTheAudienceWallAndAlongItToGardenSweepEndIntakeOnTheGardenPieceItMissedControl1 = p.of(11.5, 9.8, 0);
+        Pose rGardenWallDownOntoTheAudienceWallAndAlongItToGardenSweepEndIntakeOnTheGardenPieceItMissedControl2 = p.of(11.5, 9.8, 0);
+        Pose rGardenWallDownOntoTheAudienceWallAndAlongItToGardenSweepEndIntakeOnTheGardenPieceItMissedControl3 = p.of(13, 9.8, 0);
+        Pose rGardenWallDownOntoTheAudienceWallAndAlongItToGardenSweepEndIntakeOnTheGardenPieceItMissedControl4 = p.of(16, 9.8, 0);
+        Pose rGardenWallDownOntoTheAudienceWallAndAlongItToGardenSweepEndIntakeOnTheGardenPieceItMissedControl5 = p.of(20, 9.8, 0);
         Pose gardenSweepEndBackwardUpTheCorridorUnderTheHiveToRLeftCatchControl1 = p.of(40, 10, 0);
         Pose gardenSweepEndBackwardUpTheCorridorUnderTheHiveToRLeftCatchControl2 = p.of(61, 14, 0);
         Pose gardenSweepEndBackwardUpTheCorridorUnderTheHiveToRLeftCatchControl3 = p.of(61, 18, 0);
@@ -147,9 +150,9 @@ public final class RRightUnderHiveAuto {
 
         // Paths, written as the stock Visualizer export writes them.
         Path rightStartToRightAutoHive = Paths.line(rightStart, rightAutoHive).linear(rightStart, rightAutoHive);
-        Path rightAutoHiveStraightToGardenStaging = Paths.line(rightAutoHive, gardenStaging).linear(rightAutoHive, gardenStaging);
-        Path guardAfterStartGardenGardenToRightParkWall = Paths.curve(gardenStaging, guardAfterStartGardenGardenToRightParkWallControl1, guardAfterStartGardenGardenToRightParkWallControl2, guardAfterStartGardenGardenToRightParkWallControl3, guardAfterStartGardenGardenToRightParkWallControl4, rightParkWall).constant(rightParkWall);
-        Path gardenStagingBackOntoTheAudienceWallAndAlongItToGardenSweepEndIntakeOnTheGardenPieceItMissed = Paths.curve(gardenStaging, gardenStagingBackOntoTheAudienceWallAndAlongItToGardenSweepEndIntakeOnTheGardenPieceItMissedControl1, gardenStagingBackOntoTheAudienceWallAndAlongItToGardenSweepEndIntakeOnTheGardenPieceItMissedControl2, gardenStagingBackOntoTheAudienceWallAndAlongItToGardenSweepEndIntakeOnTheGardenPieceItMissedControl3, gardenStagingBackOntoTheAudienceWallAndAlongItToGardenSweepEndIntakeOnTheGardenPieceItMissedControl4, gardenStagingBackOntoTheAudienceWallAndAlongItToGardenSweepEndIntakeOnTheGardenPieceItMissedControl5, gardenSweepEnd).constant(gardenSweepEnd);
+        Path rightAutoHiveToRGardenWallOntoTheAllianceWallTurnedEarly = Paths.curve(rightAutoHive, rightAutoHiveToRGardenWallOntoTheAllianceWallTurnedEarlyControl1, rightAutoHiveToRGardenWallOntoTheAllianceWallTurnedEarlyControl2, rGardenWall).heading(Interpolator.piecewise().until(0.6, Interpolator.linear(rightAutoHiveToRGardenWallOntoTheAllianceWallTurnedEarlySegment1Start, rGardenWall)).until(1, Interpolator.constant(rGardenWall)));
+        Path guardAfterStartGardenRGardenWallToRightParkWall = Paths.curve(rGardenWall, guardAfterStartGardenRGardenWallToRightParkWallControl1, guardAfterStartGardenRGardenWallToRightParkWallControl2, guardAfterStartGardenRGardenWallToRightParkWallControl3, guardAfterStartGardenRGardenWallToRightParkWallControl4, rightParkWall).constant(rightParkWall);
+        Path rGardenWallDownOntoTheAudienceWallAndAlongItToGardenSweepEndIntakeOnTheGardenPieceItMissed = Paths.curve(rGardenWall, rGardenWallDownOntoTheAudienceWallAndAlongItToGardenSweepEndIntakeOnTheGardenPieceItMissedControl1, rGardenWallDownOntoTheAudienceWallAndAlongItToGardenSweepEndIntakeOnTheGardenPieceItMissedControl2, rGardenWallDownOntoTheAudienceWallAndAlongItToGardenSweepEndIntakeOnTheGardenPieceItMissedControl3, rGardenWallDownOntoTheAudienceWallAndAlongItToGardenSweepEndIntakeOnTheGardenPieceItMissedControl4, rGardenWallDownOntoTheAudienceWallAndAlongItToGardenSweepEndIntakeOnTheGardenPieceItMissedControl5, gardenSweepEnd).constant(gardenSweepEnd);
         Path gardenSweepEndBackwardUpTheCorridorUnderTheHiveToRLeftCatch = Paths.curve(gardenSweepEnd, gardenSweepEndBackwardUpTheCorridorUnderTheHiveToRLeftCatchControl1, gardenSweepEndBackwardUpTheCorridorUnderTheHiveToRLeftCatchControl2, gardenSweepEndBackwardUpTheCorridorUnderTheHiveToRLeftCatchControl3, gardenSweepEndBackwardUpTheCorridorUnderTheHiveToRLeftCatchControl4, gardenSweepEndBackwardUpTheCorridorUnderTheHiveToRLeftCatchControl5, gardenSweepEndBackwardUpTheCorridorUnderTheHiveToRLeftCatchControl6, rLeftCatch).linear(gardenSweepEnd, rLeftCatch);
         Path guardAfterGardenLeftRLeftCatchToRightParkWall = Paths.curve(rLeftCatch, guardAfterGardenLeftRLeftCatchToRightParkWallControl1, guardAfterGardenLeftRLeftCatchToRightParkWallControl2, guardAfterGardenLeftRLeftCatchToRightParkWallControl3, guardAfterGardenLeftRLeftCatchToRightParkWallControl4, guardAfterGardenLeftRLeftCatchToRightParkWallControl5, guardAfterGardenLeftRLeftCatchToRightParkWallControl6, guardAfterGardenLeftRLeftCatchToRightParkWallControl7, rightParkWall).heading(Interpolator.piecewise().until(0.2, Interpolator.linear(guardAfterGardenLeftRLeftCatchToRightParkWallSegment1Start, rightParkWall)).until(1, Interpolator.constant(rightParkWall)));
         Path fullLaneLeftNeverUpRLeftCatchNoseFirstDownTheCorridor = Paths.curve(rLeftCatch, fullLaneLeftNeverUpRLeftCatchNoseFirstDownTheCorridorControl1, fullLaneLeftNeverUpRLeftCatchNoseFirstDownTheCorridorControl2, rUnderExit).linear(rLeftCatch, rUnderExit);
@@ -171,9 +174,9 @@ public final class RRightUnderHiveAuto {
                         kit.command("SpinUp"),
                         kit.path("RIGHT_START to RIGHT_AUTO_HIVE", rightStartToRightAutoHive, 1.1),
                         kit.command("LaunchAll"),
-                        kit.path("RIGHT_AUTO_HIVE straight to GARDEN_STAGING", rightAutoHiveStraightToGardenStaging, 2, guardAfterStartGardenGardenToRightParkWall, 2.6),
+                        kit.path("RIGHT_AUTO_HIVE to R_GARDEN_WALL (onto the alliance wall, turned early)", rightAutoHiveToRGardenWallOntoTheAllianceWallTurnedEarly, 2.2, guardAfterStartGardenRGardenWallToRightParkWall, 2.6),
                         kit.command("GardenGather", 5.5),
-                        kit.path("GARDEN_STAGING back onto the audience wall and along it to GARDEN_SWEEP_END (intake on: the GARDEN piece it missed) → GARDEN_SWEEP_END backward up the corridor under the HIVE to R_LEFT_CATCH", Paths.path(gardenStagingBackOntoTheAudienceWallAndAlongItToGardenSweepEndIntakeOnTheGardenPieceItMissed, gardenSweepEndBackwardUpTheCorridorUnderTheHiveToRLeftCatch), 5.3),
+                        kit.path("R_GARDEN_WALL down onto the audience wall and along it to GARDEN_SWEEP_END (intake on: the GARDEN piece it missed) → GARDEN_SWEEP_END backward up the corridor under the HIVE to R_LEFT_CATCH", Paths.path(rGardenWallDownOntoTheAudienceWallAndAlongItToGardenSweepEndIntakeOnTheGardenPieceItMissed, gardenSweepEndBackwardUpTheCorridorUnderTheHiveToRLeftCatch), 5.3),
                         kit.firstOf("LEFT up? (TIP 1 came; else wait for L's fix)",
                                 kit.atMatchSeconds(22.3).then(
                                         kit.guarded("Timed out", fullLaneLeftNeverUpRoundTheHiveSFootToRightParkWall, 3.2,
