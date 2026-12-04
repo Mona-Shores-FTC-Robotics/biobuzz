@@ -96,16 +96,19 @@ SWITCH_HOLE_SPACING = 16.0
 SWITCH_HOLE_H = 358.8
 SWITCH_HOLE_DEPTH = 10.0     # the hood is 18 mm thick there: 8 mm is left to the face
 # ---- lettering, engraved (mentor, 4 Dec 2026). On the top, the team's name as the Fruitport hood has it, read
-# from in front of the robot, and under it which hood this is and its revision; on the back, the hood's letter
-# large enough to read across the pit. A change to any hood's shape changes REVISION.
+# from in front of the robot, centred on the sloped top. On the back, small and out of the way, which hood this
+# is, its lean and its revision. A change to any hood's shape changes REVISION.
 REVISION = "4 DEC 2026"
 TEXT_DEPTH = 1.0
 TEXT_TOLERANCE = 0.02        # how far a letter's flats may stand off its true curve
 LETTER = {14.0: "A", 12.5: "B", 15.5: "C", "D": "D", "E": "E", "F": "F"}
-# each line of the top: the text, where its middle is behind the axis, its capital height and the widest it may be
-TOP_NAME = (("MONA SHORES", -52.5, 9.0, 72.0), ("FTC", -41.0, 8.0, 30.0))
-TOP_REVISION_S, TOP_REVISION_CAP, TOP_REVISION_WIDTH = -32.6, 4.2, 92.0
-BACK_LETTER_H, BACK_LETTER_CAP = 385.0, 18.0     # between the holes at 358.8 and 406.8, above the home switch
+# the top's lines, back one first: the text, its capital height and the widest it may be; and the gap between them
+TOP_NAME = (("MONA SHORES", 9.0, 72.0), ("FTC", 8.0, 30.0))
+TOP_NAME_GAP = 3.0
+# the back's lines, top one first: the height of each line's middle, its capital height and the widest it may be.
+# All between the holes at h 358.8 and 406.8 and inside the back's flat middle (21 mm either side of centre).
+BACK_TEXT_DEPTH = 0.6
+BACK_LINES = ((393.0, 4.5, 30.0), (386.0, 3.2, 30.0), (380.5, 3.2, 30.0))
 LIP_FILLET_R = 0.6           # the lip's front edge, rounded so it prints and wears as a bead, not a knife edge
 # ---- where the flat face is, across the hood, below the old hood's top: the old flat centre and its two curved
 # flanks. Outside it the old side lands stay as they are (they hold the side plates' screws).
@@ -241,11 +244,10 @@ def prism(fr, profile, l0, l1):
     return BRepPrimAPI_MakePrism(face, gp_Vec(*((l1 - l0) * fr.lat))).Shape()
 
 
-def revision_line(lean):
-    """Which hood and which revision, as engraved: "HOOD F  15.5°/18.5°  4 DEC 2026"."""
+def revision_lines(lean):
+    """Which hood, its lean and its revision, as the back's three lines: "HOOD F", "15.5°/18.5°", "4 DEC 2026"."""
     z = TWO_ZONE.get(lean)
-    leans = "%g°/%g°" % (z["lower"], z["upper"]) if z else "%g°" % lean
-    return "HOOD %s  %s  %s" % (LETTER[lean], leans, REVISION)
+    return ("HOOD " + LETTER[lean], "%g°/%g°" % (z["lower"], z["upper"]) if z else "%g°" % lean, REVISION)
 
 
 def fewer_points(loop, tolerance):
@@ -307,22 +309,26 @@ def lettering(fr, lines, place, start_to_end):
 
 
 def engrave(hood, fr, lean):
-    """The lettering, cut TEXT_DEPTH into the sloped top and into the flat back."""
-    # the top: read from in front of the robot, so a line runs along +l and its capitals stand toward the back
+    """The lettering: the name cut TEXT_DEPTH into the sloped top, the designation BACK_TEXT_DEPTH into the back."""
+    # the top: read from in front of the robot, so a line runs along +l and its capitals stand toward the back.
+    # The two lines together sit midway between the lip's flat and the back edge.
     flat_s = face_s(lean, TOP_H) - TOP_FLAT
     slope = math.tan(math.radians(TOP_SLOPE_DEG))
-    lines = TOP_NAME + ((revision_line(lean), TOP_REVISION_S, TOP_REVISION_CAP, TOP_REVISION_WIDTH),)
-    if TOP_REVISION_S + TOP_REVISION_CAP / 2 > flat_s - 1.5:
-        raise SystemExit("the revision line would run onto the lip's flat")
+    deep = sum(cap for _, cap, _ in TOP_NAME) + TOP_NAME_GAP * (len(TOP_NAME) - 1)
+    back_edge = (flat_s + BACK_S) / 2 - deep / 2
+    lines = []
+    for text, cap, width in TOP_NAME:
+        lines.append((text, back_edge + cap / 2, cap, width))
+        back_edge += cap + TOP_NAME_GAP
     low = OLD_TOP_H - 6
     letters = lettering(fr, lines, lambda x, y, line: fr.to_file(line[1] + line[2] / 2 - y, x, low), (TOP_H + 4 - low) * fr.up)
     skin = prism(fr, [(BACK_S - 2, TOP_H - (flat_s - BACK_S + 2) * slope - TEXT_DEPTH), (flat_s, TOP_H - TEXT_DEPTH),
                       (flat_s, TOP_H + 4), (BACK_S - 2, TOP_H + 4)], SIDES_L[0] - 2, SIDES_L[1] + 2)
     hood = op(BRepAlgoAPI_Cut, hood, op(BRepAlgoAPI_Common, letters, skin))
-    # the back: read from behind the robot, so the letter runs along -l and stands up
-    line = (LETTER[lean], BACK_LETTER_H, BACK_LETTER_CAP, 24.0)
-    letter = lettering(fr, [line], lambda x, y, ln: fr.to_file(BACK_S - 1, -x, ln[1] - ln[2] / 2 + y), (1 + TEXT_DEPTH) * fr.shot)
-    return op(BRepAlgoAPI_Cut, hood, letter)
+    # the back: read from behind the robot, so a line runs along -l and stands up
+    lines = [(text, h, cap, width) for text, (h, cap, width) in zip(revision_lines(lean), BACK_LINES)]
+    letters = lettering(fr, lines, lambda x, y, ln: fr.to_file(BACK_S - 1, -x, ln[1] - ln[2] / 2 + y), (1 + BACK_TEXT_DEPTH) * fr.shot)
+    return op(BRepAlgoAPI_Cut, hood, letters)
 
 
 def cylinder_along(fr, start, direction, radius, length):

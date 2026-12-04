@@ -7,8 +7,8 @@ between the same two side plates. Designed from the CAD and the arithmetic below
 engineering reviews, with no robot time. Since then C has run on 20245 (3 Dec 2026) and is the one fitted there;
 D, E and F below came out of that, and so did two changes to every hood on 4 Dec 2026: the lip is 4 mm lower
 (the robot measured 18.0 to 18.1 in with C fitted), the back has two holes for the turret's home switch, and
-each hood is lettered: MONA SHORES FTC on the top as the Fruitport hood has it, with which hood it is and its
-revision under it, and the hood's letter on the back.
+each hood is lettered: MONA SHORES FTC on the top as the Fruitport hood has it, and small on the back which hood
+it is, its lean and its revision.
 
 **Print one of each. Fit A first.**
 
@@ -162,10 +162,10 @@ the floor.
 | A POLLEN on the axis first touches | 18.6 mm below the lip | 42.7 mm below | 36.4 mm below | 44.1 mm below |
 | A NECTAR on the axis first touches at | h 371 | h 364 | h 365 | h 367 |
 
-**Lettering**, engraved 1 mm deep on every hood: on the sloped top, MONA SHORES over FTC, read from in front of
-the robot as on the Fruitport hood, and under it one line with the hood, its lean and its revision
-(`HOOD F  15.5°/18.5°  4 DEC 2026`); on the back, the hood's letter 18 mm tall, above the home switch. A change to
-any hood's shape changes `REVISION` in `parts.py`, so two prints with the same line are the same shape.
+**Lettering**, engraved on every hood: on the sloped top, 1 mm deep and centred, MONA SHORES over FTC, read from in
+front of the robot as on the Fruitport hood; on the back, 0.6 mm deep and small (capitals 4.5 and 3.2 mm), three
+lines between the screw holes with the hood, its lean and its revision (`HOOD F`, `15.5°/18.5°`, `4 DEC 2026`). A
+change to any hood's shape changes `REVISION` in `parts.py`, so two prints with the same lines are the same shape.
 
 On all three: the lip's front edge is rounded 0.6 mm; the top is a 1.5 mm flat at the lip and then falls 15° to the
 back, so a ball that lands on it rolls off behind the turret, not back into the column; under the face a 6 mm
@@ -209,15 +209,16 @@ M4 screw head 68 mm from the axis and up to 378 mm high (30 Nov assembly).
 | | Straight up | Tilted 3° | Tilted 5° |
 |---|---|---|---|
 | **NECTAR**: first thing it touches | the face, every shot, all three hoods | the face, every shot | the face, every shot |
-| NECTAR: nearest it comes to a side plate, in and out | 6.8 mm | 3.6 mm | 1.4 mm |
-| NECTAR: nearest it comes to that screw head (A / B / C) | 7.8 / 10.7 / 6.6 mm | 5.5 / 8.7 / 3.4 mm | 2.9 / 6.4 / 0.4 mm |
-| **POLLEN**: shots that land on the face (A / B / C) | 70 / 66 / 72 of 72 | 260 / 240 / 274 of 288 | 220 / 206 / 232 of 288 |
+| NECTAR: nearest it comes to a side plate, in and out | 6.7 mm | 3.7 mm | 1.4 mm |
+| NECTAR: nearest it comes to that screw head (A / B / C) | 8.1 / 10.5 / 6.6 mm | 4.9 / 8.1 / 4.0 mm | 3.1 / 6.6 / 0.9 mm |
+| **POLLEN**: shots that land on the face (A / B / C) | 70 / 66 / 72 of 72 | 260 / 242 / 274 of 288 | 220 / 206 / 232 of 288 |
 | POLLEN: shots that clear the hood untouched (A / B / C) | 0 / 2 / 0 | 22 / 36 / 14 | 60 / 74 / 52 |
-| POLLEN: shots that clip the lip (A / B / C) | 2 / 4 / 0 | 6 / 12 / 0 | 4 / 4 / 0 |
+| POLLEN: shots that clip the lip (A / B / C) | 2 / 4 / 0 | 6 / 10 / 0 | 4 / 4 / 0 |
 | POLLEN: shots that touch a side plate before the hood | 0 | 0 (1.5 mm clear) | 4 of 288, on every hood |
-| POLLEN: nearest it comes to that screw head (A / B / C) | 21 mm | 16 mm | −6.6 / −5.3 / +7.2 mm |
+| POLLEN: nearest it comes to that screw head (A / B / C) | 21 mm | 16 mm | −7.5 / −4.6 / +5.9 mm |
 
-No shot, at any tilt, touches the hood a second time or a side plate on its way out.
+No shot, at any tilt, touches the hood a second time or a side plate on its way out. The sweep bounces each
+piece off the hood's mesh, so the screw-head clearances move by up to about 1 mm from one rebuild to the next.
 
 **What that does and does not establish about shooting all the way round.** For pieces leaving the wheels straight
 up, both clear everything at every turret angle on all three hoods; with the lip 4 mm lower a POLLEN at the far
