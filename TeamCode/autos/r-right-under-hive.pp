@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "timestamp": "2026-12-04T04:45:38.453Z",
+  "timestamp": "2026-12-04T05:07:27.951Z",
   "startPoint": {
     "x": 55.6,
     "y": 7.7,
@@ -32,7 +32,7 @@
     {
       "id": "start-garden",
       "color": "#4e79a7",
-      "name": "RIGHT_AUTO_HIVE straight to GARDEN_STAGING",
+      "name": "RIGHT_AUTO_HIVE to R_GARDEN_WALL (onto the alliance wall, turned early)",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
@@ -40,20 +40,56 @@
       "waitAfterName": "",
       "kind": "atomic",
       "endPoint": {
-        "x": 11.5,
-        "y": 22.1
+        "x": 9,
+        "y": 20.5
       },
-      "controlPoints": [],
+      "controlPoints": [
+        {
+          "x": 40,
+          "y": 24
+        },
+        {
+          "x": 20,
+          "y": 21
+        }
+      ],
       "heading": {
-        "type": "linear",
+        "type": "piecewise",
         "startDeg": 96.1,
-        "endDeg": 270
+        "endDeg": 270,
+        "degrees": 0,
+        "reverse": false,
+        "piecewiseHeading": {
+          "segments": [
+            {
+              "startProgress": 0,
+              "endProgress": 0.6,
+              "interpolationType": "linear",
+              "reversed": false,
+              "continueFromPrevious": false,
+              "parameters": {
+                "startDeg": 96.1,
+                "endDeg": 270
+              }
+            },
+            {
+              "startProgress": 0.6,
+              "endProgress": 1,
+              "interpolationType": "constant",
+              "reversed": false,
+              "continueFromPrevious": false,
+              "parameters": {
+                "degrees": 270
+              }
+            }
+          ]
+        }
       }
     },
     {
       "id": "garden-park",
       "color": "#f28e2b",
-      "name": "guard after start-garden: GARDEN to RIGHT_PARK_WALL",
+      "name": "guard after start-garden: R_GARDEN_WALL to RIGHT_PARK_WALL",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
@@ -93,19 +129,19 @@
       "color": "#6b7280",
       "kind": "atomic",
       "endPoint": {
-        "x": 11.5,
-        "y": 22.1
+        "x": 9,
+        "y": 20.5
       },
       "controlPoints": [],
       "heading": {
         "type": "constant",
-        "degrees": 270
+        "degrees": -90
       }
     },
     {
       "id": "garden-sweep",
       "color": "#b07aa1",
-      "name": "GARDEN_STAGING back onto the audience wall and along it to GARDEN_SWEEP_END (intake on: the GARDEN piece it missed)",
+      "name": "R_GARDEN_WALL down onto the audience wall and along it to GARDEN_SWEEP_END (intake on: the GARDEN piece it missed)",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
@@ -1014,7 +1050,7 @@
     {
       "id": "garden-sweep-2",
       "color": "#4e79a7",
-      "name": "Short gather: GARDEN_STAGING back onto the audience wall and along it to GARDEN_SWEEP_END (intake on: the GARDEN piece it missed)",
+      "name": "Short gather: R_GARDEN_WALL down onto the audience wall and along it to GARDEN_SWEEP_END (intake on: the GARDEN piece it missed)",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
@@ -3397,11 +3433,6 @@
       }
     },
     "points": {
-      "GARDEN_STAGING": [
-        11.5,
-        22.1,
-        270
-      ],
       "SCORING_FLOWER_STAGING": [
         47.2,
         119.3,
@@ -3451,10 +3482,15 @@
         34,
         9.8,
         270
+      ],
+      "R_GARDEN_WALL": [
+        9,
+        20.5,
+        270
       ]
     },
     "pathEnds": {
-      "start-garden": "GARDEN_STAGING",
+      "start-garden": "R_GARDEN_WALL",
       "garden-park": "RIGHT_PARK_WALL",
       "left-sf": "SCORING_FLOWER_STAGING",
       "sf-park": "RIGHT_PARK_WALL",
@@ -3792,7 +3828,6 @@
       "c62-left-down": "exit-park-19"
     },
     "teamSpots": [
-      "GARDEN_STAGING",
       "LEFT_PARK",
       "RIGHT_AUTO_HIVE",
       "RIGHT_START",
