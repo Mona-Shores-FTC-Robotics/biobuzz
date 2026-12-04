@@ -55,6 +55,9 @@ Controls page and the printed cheat sheet are the only place for those.
       FIX IT`. At 20 s R then drives the wall side to the left end, puts its four in the LEFT CELL
       if it is still up, and parks on `RIGHT_PARK`, beside a partner on `LEFT_PARK`. Ask the
       partner where it parks and when; one in that lane, or still there after 20 s, means stay safe.
+      **Beside our own L-NoCross: always WAIT FOR PARTNER** (mentor, 4 Dec 2026). L fixes a missed TIP 2 itself with
+      NECTAR and stands on `NECTAR_LEFT_CATCH`, where R's fix would drive (`LEFT_AUTO_OFFSET`), until about 28 s; in the
+      simulator R on CROSS AND FIX IT hit it in 4 to 5 runs of 5. CROSS AND FIX IT is for a partner that cannot fix its own TIP 2.
 - [ ] **NECTAR: OFF or ON?** R-Solo, L-NoCross, R-LeftUnderHive, L-RightUnderHive and both Clockwise halves have
       a `NECTAR` row on the INIT menu, `OFF` by default (mentor, 29 Nov 2026): the Auto runs POLLEN only, with no
       light for the human player and no wait for a roll, and the intake spits out **both** NECTAR colours for the
