@@ -69,7 +69,7 @@ public final class RClockwiseAuto {
         Pose outsideLaneBackwardFromTheFlowerToNectarLeftCatchSegment1End = p.of(39.6, 120.2, 270);
         Pose outsideLaneBackwardFromTheFlowerToNectarLeftCatchSegment2Heading = p.of(39.6, 120.2, 270);
         Pose catchParkToRightParkControl1 = p.of(38, 102, 0);
-        Pose catchParkToRightParkControl2 = p.of(26, 98.7, 0);
+        Pose catchParkToRightParkControl2 = p.of(26, 96, 0);
         Pose catchParkToRightParkSegment1Start = p.of(14.5, 96, 215);
         Pose toGardenStagingControl1 = p.of(46, 22, 0);
         Pose toGardenStagingControl2 = p.of(30, 22.1, 0);
@@ -97,7 +97,7 @@ public final class RClockwiseAuto {
         Pose outsideLaneToRightParkSegment1Heading = p.of(14.5, 96, 90);
         Pose outsideLaneToRightParkSegment2Start = p.of(14.5, 96, 90);
         Pose holdParkToRightParkControl1 = p.of(50, 100, 0);
-        Pose holdParkToRightParkControl2 = p.of(30, 98.7, 0);
+        Pose holdParkToRightParkControl2 = p.of(30, 96, 0);
         Pose holdParkToRightParkSegment1Start = p.of(14.5, 96, 205);
 
         // Paths, written as the stock Visualizer export writes them.

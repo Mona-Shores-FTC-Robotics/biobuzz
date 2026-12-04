@@ -69,11 +69,11 @@ public final class RLeftUnderHiveAuto {
         Pose wallLaneNorthBackwardToLeftAutoOffsetSegment3Start = p.of(40.7, 121.1, 270);
         Pose leftParkToRightParkControl1 = p.of(44, 104, 0);
         Pose leftParkToRightParkControl2 = p.of(34, 96, 0);
-        Pose leftParkToRightParkControl3 = p.of(26, 98.7, 0);
+        Pose leftParkToRightParkControl3 = p.of(26, 96, 0);
         Pose leftParkToRightParkSegment1Start = p.of(14.5, 96, 298.7);
         Pose nectarLeftCatchParkToRightParkControl1 = p.of(44, 104, 0);
         Pose nectarLeftCatchParkToRightParkControl2 = p.of(34, 96, 0);
-        Pose nectarLeftCatchParkToRightParkControl3 = p.of(26, 98.7, 0);
+        Pose nectarLeftCatchParkToRightParkControl3 = p.of(26, 96, 0);
         Pose nectarLeftCatchParkToRightParkSegment1Start = p.of(14.5, 96, 215);
         Pose flowerAbortParkToRightParkControl1 = p.of(38, 112.6, 0);
         Pose flowerAbortParkToRightParkControl2 = p.of(31.8, 94.1, 0);
@@ -123,9 +123,9 @@ public final class RLeftUnderHiveAuto {
                                         kit.guarded("Timed out", leftParkToRightPark, 1.9,
                                                 kit.path("left park to RIGHT_PARK", leftParkToRightPark, 1.9))),
                                 kit.when("LeftCellUp").then(
-                                        kit.guarded("If LeftCellUp", nectarLeftCatchParkToRightPark, 2,
+                                        kit.guarded("If LeftCellUp", nectarLeftCatchParkToRightPark, 2.1,
                                                 kit.command("CallNectar"),
-                                                kit.path("LEFT_AUTO_OFFSET: turn the intake to the LOADING ZONE", leftAutoOffsetTurnTheIntakeToTheLoadingZone, 0.5, nectarLeftCatchParkToRightPark, 2),
+                                                kit.path("LEFT_AUTO_OFFSET: turn the intake to the LOADING ZONE", leftAutoOffsetTurnTheIntakeToTheLoadingZone, 0.5, nectarLeftCatchParkToRightPark, 2.1),
                                                 kit.commandAwayFromPark("LaunchAllAimed", 1),
                                                 kit.firstOf("NECTAR 1 already in, from the roll during the volley? (fire it at LEFT; else hold for it)",
                                                         kit.when("NectarIn").then(
@@ -143,8 +143,8 @@ public final class RLeftUnderHiveAuto {
                                                                         kit.atMatchSeconds(14.8)))),
                                                 kit.firstOf("LEFT volley done before 16 s, otherwise park",
                                                         kit.atMatchSeconds(16).then(
-                                                                kit.guarded("Timed out", nectarLeftCatchParkToRightPark, 2,
-                                                                        kit.path("NECTAR_LEFT_CATCH park to RIGHT_PARK", nectarLeftCatchParkToRightPark, 2))),
+                                                                kit.guarded("Timed out", nectarLeftCatchParkToRightPark, 2.1,
+                                                                        kit.path("NECTAR_LEFT_CATCH park to RIGHT_PARK", nectarLeftCatchParkToRightPark, 2.1))),
                                                         kit.when("CellLastSeenUp").then(
                                                                 kit.guarded("If CellLastSeenUp", wallLaneParkToRightPark, 2.6,
                                                                         kit.path("NECTAR_LEFT_CATCH to SCORING_FLOWER_STAGING", nectarLeftCatchToScoringFlowerStaging, 0.9, flowerAbortParkToRightPark, 1.9),

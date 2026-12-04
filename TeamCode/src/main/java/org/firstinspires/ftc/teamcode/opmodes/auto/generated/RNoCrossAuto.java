@@ -73,13 +73,13 @@ public final class RNoCrossAuto {
         Pose wallSideToLeftAutoOffsetControl1 = p.of(35, 25, 0);
         Pose wallSideToLeftAutoOffsetControl2 = p.of(20, 70, 0);
         Pose leftAutoOffsetParkControl1 = p.of(40, 95, 0);
-        Pose leftAutoOffsetParkControl2 = p.of(30, 98.7, 0);
+        Pose leftAutoOffsetParkControl2 = p.of(30, 96, 0);
         Pose leftAutoOffsetParkSegment1Start = p.of(14.5, 96, 298.7);
         Pose toRightPark_5Control1 = p.of(40, 95, 0);
-        Pose toRightPark_5Control2 = p.of(30, 98.7, 0);
+        Pose toRightPark_5Control2 = p.of(30, 96, 0);
         Pose toRightPark_5Segment1Start = p.of(14.5, 96, 298.7);
         Pose toRightPark_6Control1 = p.of(40, 95, 0);
-        Pose toRightPark_6Control2 = p.of(30, 98.7, 0);
+        Pose toRightPark_6Control2 = p.of(30, 96, 0);
         Pose toRightPark_6Segment1Start = p.of(14.5, 96, 298.7);
 
         // Paths, written as the stock Visualizer export writes them.
