@@ -28,7 +28,7 @@ the pickup was counted as spin-up.)
 
 **Fire when the robot's light goes green.** Green means the lane is full. A green lane fired 4 or
 more in 74% of 20245's Fruitport volleys and 47% of 19429's. A lane that was not green fired 4 at most
-9% of the time. The number on the Match page (`3 PIECES`) is a guess. It matched the shots in only
+9% of the time. The number on the Match page (`3 IN`) is a guess. It matched the shots in only
 about 4 volleys in 10, so go by the green, not the number. The lane beam (PR #706), once it is fitted,
 makes green need both the colour sensor and the beam to agree.
 

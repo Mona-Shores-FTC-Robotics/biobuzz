@@ -121,6 +121,24 @@ guard's PARK FIRST budget is now a volley's last piece out plus the park, with n
       PARK FIRST run is parked by 30 s on the video. **Stop:** a PARK FIRST park still driving at 30 s → note
       how late (the margin went from 1 s to none) and tell a mentor; push the logs.
 
+## The one-screen Match page (4 Dec 2026, either robot, Basic Drive; PR: one-screen Match page)
+
+The TeleOp's Match page was rebuilt to fit one Driver Hub screen with nothing to scroll, the trims first and
+largest (mentor, 4 Dec 2026; mock-up: https://claude.ai/artifact/VexYMWuGm4YrQtg7n2aGXS). Read it from the
+operator's seat and from the coach's spot.
+
+- [ ] **The trims are the biggest thing on the screen.** Under the header: `AIM 0` then `LAUNCH 0`, each about
+      three times ordinary text (five nested `<big>`), bigger than everything under them. Tap the trims:
+      `AIM L 1.5°` amber, `AIM R 6.0°` red, `LAUNCH +25` green, `LAUNCH -25` red. **Stop:** the trims are no
+      bigger than the status line (the Driver Station capped the nesting) → photograph it; `Display.GIANT_NESTING`
+      is the knob.
+- [ ] **Nothing scrolls.** Under the trims: the status line (`AIM · READY · 4 IN`, medium), the CELL line
+      (`OUR CELL UP`), and the small footer (`Pinpoint OK · loop 21 ms`, and on 20245 `· robot +35`). Then make it
+      busy: LOCKED (operator Triangle held 0.5 s), Cross held (`NECTAR BOOST +55` under the trims), the intake off,
+      aim trim past 5° (`TURRET ZERO OFF?`), and fire outside the arc (`TURN ROBOT TO FIRE`). **Good:** one alert
+      in big amber under the trims and the others on a small amber `also:` line, the footer still on screen,
+      no line wrapped. **Stop:** anything cut off at the bottom or wrapped → photograph the screen.
+
 ## Beam breaks, the day they are fitted (Michigan State Championship, from 10 Dec)
 
 Code is ready and off on both robots: `BeamBreakSubsystem` ([PR: beam breaks]), issues #213 and
@@ -677,7 +695,7 @@ missed shot, so the checks below in this order decide it.
       scores: the NECTAR's miss is not speed alone, say where it lands.
 - [ ] **20245's +35 launch speed offset** (same branch; `RobotDifferences`, `LaunchSpeedTable.robotOffsetTicksPerSecond`;
       from Brady's shooting on 3 Dec 2026: POLLEN always in at trim +30 to +40). The Match page reads
-      `LAUNCH TRIM 0 (robot +35)`, and **Brady's old trim numbers now read 35 lower** (his +40 is about +5).
+      `LAUNCH 0` with `robot +35` in the small footer, and **Brady's old trim numbers now read 35 lower** (his +40 is about +5).
       (a) Basic Drive, trim at 0: POLLEN scores from the usual marks, five loads. (b) The same with a NECTAR load and
       Cross held (the check below). (c) An Auto (R-Solo, then one paired Auto): every `LaunchAll` volley still scores
       with the +35 on it; the log's `launcher: speed table … robot offset +35 in it` shows it. **Good:** all
@@ -784,7 +802,7 @@ drill, and after each run `python3 tools/pull-logs/read_logs.py cycles <log>`.
       idle (1495 ticks/s)` and the wheels spin. The first fire press says `launcher …/… ticks/s`
       near 1495, not `0/`. **Stop:** anything moves before PLAY → switch it off and report it.
 - [ ] **Full-load rule** (`TeleOpConfig.fullLoadGate`, off). Turn it on in Panels. Press fire with 3
-      in the lane: the Match page says `FIRE: WAITING FOR 4`, the intake keeps running, and the volley
+      in the lane: the Match page's alert says `WAITING FOR 4`, the intake keeps running, and the volley
       goes the moment the light goes green. Held 1 s with no 4th piece, it fires the 3. **Good:** the
       log has `fire: held back (full load)` and `fire: let through after …` lines, and the `cycles`
       pieces column reads 4 more often than with it off. **Stop:** a volley stops after its first ball
@@ -800,9 +818,9 @@ drill, and after each run `python3 tools/pull-logs/read_logs.py cycles <log>`.
 - [ ] **OUR CELL line.** Drive to each end with the CELL there up, then down. **Good:** the Match page
       reads `OUR CELL UP` (green) and `OUR CELL DOWN: LOAD 4` to match, and, out of the camera's view,
       `OUR CELL UP? (N s ago)` for 8 s, then `OUR CELL ?`. **Then** try `TeleOpConfig.holdFireAtDownCell`: fire at a down CELL waits 1 s and
-      then fires, and the page says `FIRE: OUR CELL IS DOWN` meanwhile.
+      then fires, and the page's alert says `OUR CELL IS DOWN` meanwhile.
 - [ ] **Turret drop alert.** Hold the turret still by hand while it aims (it drops its hold after 0.7 s).
-      **Good:** the Match page's alert reads `TURRET DROPPED: TOGGLE AIM`, and one AIM / LOCKED toggle
+      **Good:** the Match page's alert reads `TURRET: TOGGLE AIM`, and one AIM / LOCKED toggle
       brings the turret back. (19429 dropped its hold 0.7 s into one Fruitport TeleOp and fired blind
       for the rest of it, with the turret driven at full power and its encoder not moving: find why,
       in the jam check above or on Bench: Turret.)
@@ -879,8 +897,8 @@ Each step stands alone: what to run, what good looks like, when to stop. Push th
    after Circle is let go → push the log.
 - [ ] Circle LOCKED: turned on and fired 4 from all three spots; AIM unchanged
 8. **Operator fine trim.** Basic Drive: the operator taps R1 (launch trim +25) and D-pad left (aim trim
-   L 1.5°), then holds Circle and taps them again: +10 and 0.5° per press (Match page: LAUNCH TRIM +35,
-   AIM TRIM L 2.0°), one/two rumble blips as before, and Circle fires nothing. **Stop:** Circle fires,
+   L 1.5°), then holds Circle and taps them again: +10 and 0.5° per press (Match page: LAUNCH +35,
+   AIM L 2.0°), one/two rumble blips as before, and Circle fires nothing. **Stop:** Circle fires,
    or the step does not change → push the log.
 - [ ] Fine trim: smaller steps with Circle held, no fire
 9. **Backward with a load (bottom plate).** R-Solo's WALL FLOWER leg (`BACKWARD to LEFT_AUTO_HIVE`) drives backward
@@ -1371,7 +1389,7 @@ Result, with the gap on each own-start run, → [PR #372].
       never settled, 1 was too much): on 19429 press Square from the tile row against the audience
       wall and against the scoring table's wall. **Good:** it arrives, settles and fires. 20245
       now launches 50 ticks/s slower at every range, in TeleOp and the Autos
-      (`LaunchSpeedTable.robotOffsetTicksPerSecond`, its `RobotDifferences` line): its LAUNCH TRIM
+      (`LaunchSpeedTable.robotOffsetTicksPerSecond`, its `RobotDifferences` line): its launch trim
       starts at 0. Check its shots land from a wall spot and a close spot, and in an Auto. 20245's turret is
       unlocked in the code (`RobotDifferences`); 19429's stays locked until it is rewired.
 - [ ] **20245: straight ahead holds at the aim trim** (17 Nov). Basic Drive, turret straight
@@ -1969,26 +1987,16 @@ measurement is [#255].
       early (`fire: held back`), the volley opens at the spot as usual. (d) gone with the toggle too.
       **Stop:** FIRE feeds before arrival, or the launcher keeps spinning after Square is let go
       → run `Belding`'s Basic Drive and tell a mentor.
-- [ ] **Match page: loop time and Pinpoint lines (mentor, 14 Nov 2026):** Basic Drive, Match page.
-      **Good:** under `N PIECES`, two more huge lines: `LOOP 21 ms` (whole milliseconds, the last
-      loop) and `PINPOINT OK` in green. Unplug the Pinpoint's cable for a second and plug it back:
-      `PINPOINT LOST` in red, then `PINPOINT CHECK` in amber until a corner or camera reset, then
-      `PINPOINT 1 FAULT` in amber for the rest of the OpMode. All five lines and an alert fit the
-      screen with none cut off. **Stop:** a line is cut off at the bottom, or the Pinpoint line
-      stays green through the unplug → photograph the screen and save the match log.
-- [ ] **Operator's glance page, trim rumble, D-pad trim reset, no intake toggle (`belding-plus`,
-      7 Nov):** Basic Drive, Match page, read from the operator's seat and from the coach's spot.
-      **Good:** under the header and the alliance line, three lines in text about twice ordinary
-      size (three nested `<big>`): `TRIM 0`, then `IDLE` / `SPIN` (amber) / `READY` (green), then
-      `N PIECES`, green while the sensor sees the lane full; a fourth, amber, only when
-      something is wrong (`INTAKE OFF`, `ROBOT-CENTRIC`, `SQUARE REFUSED` while Square is held,
-      `FLOWER STICK OUT`, `NO PINPOINT`). Everything else is on the Robot page (Share twice).
-      Operator R1: `TRIM +25` in green and one rumble blip; L1: `TRIM -25` in red, two blips; D-pad down: back to
-      `TRIM 0` with a long buzz. The intake runs from PLAY with nobody touching R2, and no R2 press
-      on either pad stops it; with `TeleOpConfig.intakeAlwaysOn` off it runs only while R2 is held.
-      Note every green count under 4 (`3 PIECES` in green): that is the tracker missing a piece.
-      **Stop:** the three lines are no bigger than the header (the Driver Station ignored the
-      nesting) → note it, and try `<h1>` in `Display.huge`.
+- [ ] **Match page: Pinpoint in the footer (mentor, 14 Nov 2026; small since 4 Dec):** Basic Drive, Match page.
+      **Good:** the small last line reads `Pinpoint OK` in green and `loop 21 ms`. Unplug the Pinpoint's cable for a
+      second and plug it back: `Pinpoint LOST` in red (and RobotOpMode's own alert above the page), then
+      `Pinpoint CHECK` in amber until a corner or camera reset, then `Pinpoint 1 fault` in amber for the rest of
+      the OpMode. **Stop:** the footer stays green through the unplug → photograph the screen and save the match log.
+- [ ] **Trim rumble, D-pad trim reset, no intake toggle (`belding-plus`, 7 Nov):** Basic Drive, Match page.
+      Operator R1: `LAUNCH +25` in green and one rumble blip; L1: `LAUNCH -25` in red, two blips; D-pad down: back
+      to `LAUNCH 0` with a long buzz. The intake runs from PLAY with nobody touching R2, and no R2 press on either
+      pad stops it; with `TeleOpConfig.intakeAlwaysOn` off it runs only while R2 is held. Note every green count
+      under 4 (`3 IN` in green on the status line): that is the tracker missing a piece.
 - [ ] **Unassigned gamepad warning (`belding-plus`, 7 Nov):** INIT Basic Drive with only
       gamepad 1 assigned. **Good:** under the alliance, `Gamepad 2 (operator) not assigned` big and
       amber with `operator: hold Options, press Circle`, and the light flashing white; Options +

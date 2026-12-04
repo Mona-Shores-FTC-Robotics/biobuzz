@@ -83,6 +83,16 @@ public final class Display {
      */
     public static final int HUGE_NESTING = 3;
     public static final double HUGE_SCALE = BIG_SCALE * BIG_SCALE * BIG_SCALE;
+    /**
+     * {@link #giant} text: five nested {@code <big>}, about three times ordinary text. Only for the
+     * Match page's two trims, the numbers the operator reads most (mentor, 4 Dec 2026): about 12
+     * characters fit on a row.
+     */
+    public static final int GIANT_NESTING = 5;
+    public static final double GIANT_SCALE = HUGE_SCALE * BIG_SCALE * BIG_SCALE;
+    /** {@link #medium} text: two nested {@code <big>}, about 1.56 times ordinary; about 25 characters a row. */
+    public static final int MEDIUM_NESTING = 2;
+    public static final double MEDIUM_SCALE = BIG_SCALE * BIG_SCALE;
     /** {@code <small>} text is 0.8 times ordinary. */
     public static final double SMALL_SCALE = 0.8;
 
@@ -245,13 +255,39 @@ public final class Display {
 
     /** {@link #huge} in {@code level}'s colour, or the page's own with null. */
     public static String huge(String text, Level level) {
-        StringBuilder html = new StringBuilder();
-        for (int i = 0; i < HUGE_NESTING; i++) html.append("<big>");
-        html.append("<b>");
-        html.append(level != null ? "<font color=\"" + level.color + "\">" + text + "</font>" : text);
-        html.append("</b>");
-        for (int i = 0; i < HUGE_NESTING; i++) html.append("</big>");
-        return html.toString();
+        return sized(HUGE_NESTING, colored(text, level));
+    }
+
+    /** {@code text} {@link #GIANT_SCALE} times ordinary, bold, in {@code level}'s colour or the page's own with null. */
+    public static String giant(String text, Level level) {
+        return sized(GIANT_NESTING, colored(text, level));
+    }
+
+    /**
+     * {@code html} {@link #MEDIUM_SCALE} times ordinary, bold. It may hold several {@link #colored}
+     * pieces, so one row carries several short states.
+     */
+    public static String medium(String html) {
+        return sized(MEDIUM_NESTING, html);
+    }
+
+    /** {@code text} in {@code level}'s colour, or as it is with null: a piece of a line. */
+    public static String colored(String text, Level level) {
+        return level != null ? "<font color=\"" + level.color + "\">" + text + "</font>" : text;
+    }
+
+    /** {@code html} bold inside {@code nesting} {@code <big>}s. */
+    private static String sized(int nesting, String html) {
+        StringBuilder out = new StringBuilder();
+        for (int i = 0; i < nesting; i++) out.append("<big>");
+        out.append("<b>").append(html).append("</b>");
+        for (int i = 0; i < nesting; i++) out.append("</big>");
+        return out.toString();
+    }
+
+    /** {@code text} at {@link #SMALL_SCALE}, plain or bold in {@code level}'s colour. */
+    public static String small(String text, Level level) {
+        return "<small>" + (level != null ? "<b>" + colored(text, level) + "</b>" : text) + "</small>";
     }
 
     /** {@link #alert}'s second line. */
