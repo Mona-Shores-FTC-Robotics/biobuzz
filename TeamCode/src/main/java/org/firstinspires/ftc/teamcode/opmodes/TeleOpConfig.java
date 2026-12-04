@@ -96,8 +96,9 @@ public final class TeleOpConfig {
     /**
      * Ticks per second one launcher trim press moves the launch speed. Clamped to [0, 200]. The
      * trim lasts the OpMode; the launch speed it trims is {@code LauncherSubsystem.targetTicksPerSecond}.
+     * 5 (mentor, 4 Dec 2026: small steps in a match; it was 25).
      */
-    public static double launcherTrimStepTps = 25.0;
+    public static double launcherTrimStepTps = 5.0;
 
     /**
      * Ticks per second one launcher trim press moves the launch speed while the operator holds the

@@ -106,7 +106,7 @@
     "trimFineStepDeg": 0.5,
     "maxAimTrimDeg": 180.0,
     "launcherTargetTps": 1595.0,
-    "launcherTrimStepTps": 25.0,
+    "launcherTrimStepTps": 5.0,
     "launcherTrimFineStepTps": 10.0,
     "maxLauncherTrimTps": 500.0,
     "launcherKeepSpinningAfterSquareS": 3.0,
