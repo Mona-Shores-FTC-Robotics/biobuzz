@@ -457,6 +457,16 @@ public final class GardenGather extends GrabRoutine {
          * seconds lost standing. 400 is a plan.
          */
         public double backStallMs = 400;
+        /**
+         * An Auto's corner gather ({@code GardenGather} card) hands the robot to the next path once it has
+         * backed this far out of the corner, inches, instead of backing all the way to where the card
+         * started (as {@link AlongWall#handOverBackIn} does for the along-the-wall way in). 0, the default:
+         * backs all the way, as before. Why (mentor, 3 Dec 2026): R-RightUnderHive backs out to
+         * GARDEN_STAGING (0.7 s) and its next path drives straight back down onto the wall to sweep it;
+         * handing over in the corner joins the gather, the sweep and the drive up the corridor into one
+         * motion. Not yet run: try 1 in Panels. The button's gather always backs all the way.
+         */
+        public double autoHandOverBackIn = 0.0;
     }
 
     /** See {@link Back}. */
@@ -679,7 +689,13 @@ public final class GardenGather extends GrabRoutine {
 
     @Override
     protected double handOverBackIn() {
-        return alongTheWall ? nn(alongWall.handOverBackIn) : 0.0;
+        return handOverBackIn(alongTheWall, inAuto());
+    }
+
+    /** {@link #handOverBackIn()}, pure: the along-the-wall way in's, an Auto corner gather's, else 0 (back all the way). */
+    static double handOverBackIn(boolean alongTheWall, boolean inAuto) {
+        if (alongTheWall) return nn(alongWall.handOverBackIn);
+        return inAuto ? Math.max(0.0, nn(back.autoHandOverBackIn)) : 0.0;
     }
 
     @Override
