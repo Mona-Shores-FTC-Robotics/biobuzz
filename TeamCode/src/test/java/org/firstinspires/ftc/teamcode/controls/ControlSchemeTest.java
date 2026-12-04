@@ -128,21 +128,24 @@ public class ControlSchemeTest {
     }
 
     @Test
-    public void theNectarBoostIsTheOperatorsDpadUpInAMatchOnly() {
+    public void theNectarBoostIsTheOperatorsCrossInAMatchAndTheLauncherToggleIsTheBenchs() {
         assertEquals(Action.Pad.OPERATOR, Action.NECTAR_BOOST.pad);
         for (boolean locked : new boolean[] {true, false}) {
             for (boolean spot : new boolean[] {true, false}) {
                 Map<Action, Input> match = ControlScheme.layout(ControlScheme.DEFAULT_FLOWER_PICK, locked, spot);
-                assertEquals("a locked turret launches NECTAR too", Input.DPAD_UP, match.get(Action.NECTAR_BOOST));
+                assertEquals("a locked turret launches NECTAR too", Input.CROSS, match.get(Action.NECTAR_BOOST));
+                assertFalse("no spin up / idle toggle in a match", match.containsKey(Action.LAUNCHER_TOGGLE));
                 for (Map.Entry<Action, Input> entry : match.entrySet()) {
-                    if (entry.getKey().pad == Action.Pad.OPERATOR && entry.getValue() == Input.DPAD_UP) {
-                        assertEquals(Action.NECTAR_BOOST, entry.getKey());
-                    }
+                    if (entry.getKey().pad != Action.Pad.OPERATOR) continue;
+                    if (entry.getValue() == Input.CROSS) assertEquals(Action.NECTAR_BOOST, entry.getKey());
+                    assertFalse("the operator's D-pad up is unbound: " + entry.getKey(), entry.getValue() == Input.DPAD_UP);
                 }
             }
         }
-        // The bench's D-pad up is a setup step (Bench: Launch Test).
-        assertFalse(ControlScheme.layout(ControlScheme.DEFAULT_FLOWER_PICK).containsKey(Action.NECTAR_BOOST));
+        // The bench keeps its toggle on Cross and has no boost: Bench: Launch Test runs the operator's layout.
+        Map<Action, Input> bench = ControlScheme.layout(ControlScheme.DEFAULT_FLOWER_PICK);
+        assertEquals(Input.CROSS, bench.get(Action.LAUNCHER_TOGGLE));
+        assertFalse(bench.containsKey(Action.NECTAR_BOOST));
     }
 
     @Test

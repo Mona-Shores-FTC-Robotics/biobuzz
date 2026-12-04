@@ -91,7 +91,7 @@
       "145": "<big><big><big><b><font color=\"#4CAF50\">LAUNCH TRIM +145</font></b></big></big></big>",
       "150": "<big><big><big><b><font color=\"#4CAF50\">LAUNCH TRIM +150</font></b></big></big></big>"
     }},
-    {"id": "nectarBoost", "shownWhen": "While the operator holds the NECTAR boost (D-pad up): the boost in the launch speed, ticks/s; \"off\" while LauncherSubsystem.nectarBoostTicksPerSecond is 0.", "samples": {
+    {"id": "nectarBoost", "shownWhen": "While the operator holds the NECTAR boost (Cross): the boost in the launch speed, ticks/s; \"off\" while LauncherSubsystem.nectarBoostTicksPerSecond is 0.", "samples": {
       "held": "<big><big><big><b><font color=\"#FFB300\">NECTAR BOOST +40</font></b></big></big></big>",
       "off": "<big><big><big><b><font color=\"#E53935\">NECTAR BOOST 0: OFF</font></b></big></big></big>"
     }},

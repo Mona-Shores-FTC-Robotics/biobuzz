@@ -66,9 +66,10 @@ import java.util.Map;
  * driving under it.
  *
  * <p>The launcher ({@link LauncherOwner}): letting go of Square means "done shooting", so the
- * launcher idles when a Square press ends, whoever spun it up. The operator's toggle spins it up
- * early, so Square finds it at speed; while a Square press is firing the toggle cannot idle it and
- * their Fire waits for the volley. Without Square, the operator's toggle idles it.
+ * launcher idles when a Square press ends, whoever spun it up; while a Square press is firing a
+ * Circle waits for the volley. Without Square, a launcher that Circle spun up stays at launch speed.
+ * There is no spin up / idle toggle in a match (mentor, 4 Dec 2026): the idle speed
+ * ({@code TeleOpConfig.launcherIdleTicksPerSecond}) made it unused.
  *
  * <h2>Aiming</h2>
  *
@@ -422,14 +423,6 @@ public class BasicDriveTeleOp extends RobotOpMode {
 
         controls.note(Action.OPERATOR_INTAKE);
         controls.note(Action.UNJAM);
-        controls.on(Action.LAUNCHER_TOGGLE).onPress(() -> {
-            boolean spotFiring = launchSpot.wantsLauncher();
-            LauncherOwner.Effect effect = launcherOwner.operatorToggle(spotFiring);
-            if (effect == LauncherOwner.Effect.KEEP) {
-                log.event("launcher: toggle during Square's volley: kept spinning (idles after Square is let go)");
-            }
-            applyLauncher(effect);
-        });
         controls.on(Action.LAUNCHER_TRIM_DOWN).onPress(() -> trimLauncher(-1));
         controls.on(Action.LAUNCHER_TRIM_UP).onPress(() -> trimLauncher(+1));
         controls.on(Action.LAUNCHER_TRIM_RESET).onPress(this::resetLauncherTrim);
@@ -445,8 +438,8 @@ public class BasicDriveTeleOp extends RobotOpMode {
         });
         controls.note(Action.TURRET_LOCK);
 
-        operator.note("Launcher and Square", "spin up early when a shot is coming; while the driver "
-                + "holds Square, your toggle cannot idle it; it idles a few seconds after Square is let go. "
+        operator.note("Launcher", "it idles at speed by itself and spins up for the driver's Circle and Square; "
+                + "it idles a few seconds after Square is let go. Hold Cross for a NECTAR load. "
                 + "Hold Circle while trimming for smaller steps");
         driver.note("Angles on the Match page", "degrees; heading is in the field frame; "
                 + "a bearing is from the robot's forward, 0 = ahead, + = left (counter-clockwise), - = right");
@@ -755,7 +748,7 @@ public class BasicDriveTeleOp extends RobotOpMode {
 
     /**
      * The Match page's line while the operator holds the NECTAR boost, huge, under the launch trim, so the driver
-     * confirms it before firing: the boost in ticks/s, amber. With the boost at 0 the button does nothing, and the
+     * confirms it before firing (Cross): the boost in ticks/s, amber. With the boost at 0 the button does nothing, and the
      * line says so in red. Nothing is shown while the button is up.
      */
     static String nectarBoostLine(double boostTps) {

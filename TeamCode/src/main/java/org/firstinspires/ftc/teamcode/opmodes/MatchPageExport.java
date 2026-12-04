@@ -78,7 +78,7 @@ public final class MatchPageExport {
             launchTrim.add(String.valueOf(t), BasicDriveTeleOp.launchTrimLine(t));
         }
         rows.add(launchTrim);
-        rows.add(new Row("nectarBoost", "While the operator holds the NECTAR boost (D-pad up): the boost in the launch"
+        rows.add(new Row("nectarBoost", "While the operator holds the NECTAR boost (Cross): the boost in the launch"
                 + " speed, ticks/s; \"off\" while LauncherSubsystem.nectarBoostTicksPerSecond is 0.")
                 .add("held", BasicDriveTeleOp.nectarBoostLine(LauncherSubsystem.nectarBoost()))
                 .add("off", BasicDriveTeleOp.nectarBoostLine(0.0)));

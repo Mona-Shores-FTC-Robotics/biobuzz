@@ -676,14 +676,14 @@ missed shot, so the checks below in this order decide it.
       needs another (a `RobotDifferences` line); the number goes to the PR. **Stop:** no boost up to 400 (the cap)
       scores: the NECTAR's miss is not speed alone, say where it lands.
 - [ ] **The operator's NECTAR boost in TeleOp** (same branch and number; Basic Drive, 20245 first, a load of NECTAR
-      only, HIVE upright). The operator holds D-pad up, the Match page shows `NECTAR BOOST +N`, the launcher line
+      only, HIVE upright). The operator holds Cross, the Match page shows `NECTAR BOOST +N`, the launcher line
       goes back to READY, then the driver fires (Circle). From each spot where POLLEN scores without the boost
       (the Square spots, and one long shot), five NECTAR loads with the boost held and two without. **Good:** the
       NECTAR scores with it held from the spots POLLEN scores from without it, and a POLLEN load right after,
       button up, still scores. The log's `fire (…): … NECTAR boost held +N` and `NECTAR boost held: …` / `let go`
       lines say what each volley ran. **Report** the boost found, whether it is the Auto shot's, and whether it
       holds over the ranges (if the far spots want more, say by how much: one number may not do). **Stop:** the
-      operator cannot hold it and trim or toggle at once: say which button it should be instead.
+      operator cannot hold it and trim at once: say which button it should be instead.
 - [ ] **R's park back under the HIVE** (`R_RIGHT_CATCH` nose first to `LEFT_PARK`). Five runs, filmed from the end
       of the field. **Good:** about 4.1 s, clear of the HIVE's foot bar (2.2 in in the plan) and short of the centre
       line (1.2 in). **Stop:** it touches the foot bar or reaches over the line: the clearance to the PR, and the
@@ -1955,13 +1955,10 @@ measurement is [#255].
       speed → `fireOnStall` off in Panels and note the log line.
 - [ ] **The operator cannot hurt a Square volley (`belding-plus`, `LauncherOwner`, 7 Nov):**
       (a) operator spin up, wait for the rumble, then the driver holds Square: the gate opens on
-      arrival with no spin-up wait, and the launcher idles when Square is let go. (b) Square from
-      idle, operator presses the toggle mid-drive: the launcher keeps spinning (`launcher: toggle
-      during Square's volley: kept spinning`), the volley fires at speed, and it idles when Square
-      is let go. (c) Square from idle, operator holds FIRE before the robot arrives: nothing feeds
-      early (`fire: held back`), the volley opens at the spot as usual. (d) No Square: operator
-      toggle up, FIRE, toggle down, as before. **Stop:** a toggle press during Square idles the
-      launcher, FIRE feeds before arrival, or the launcher keeps spinning after Square is let go
+      arrival with no spin-up wait, and the launcher idles when Square is let go. (b) gone with the
+      operator's launcher toggle (off the match layout, 4 Dec 2026). (c) Square from idle, operator holds FIRE before the robot arrives: nothing feeds
+      early (`fire: held back`), the volley opens at the spot as usual. (d) gone with the toggle too.
+      **Stop:** FIRE feeds before arrival, or the launcher keeps spinning after Square is let go
       → run `Belding`'s Basic Drive and tell a mentor.
 - [ ] **Match page: loop time and Pinpoint lines (mentor, 14 Nov 2026):** Basic Drive, Match page.
       **Good:** under `N PIECES`, two more huge lines: `LOOP 21 ms` (whole milliseconds, the last
@@ -2274,7 +2271,7 @@ of 94 dips over 60). Those are `LauncherSubsystem`'s defaults now. On 19429, che
 a difference is one `RobotDifferences` line.
 
 - [ ] **FIRE from the 1000 idle** (Basic Drive; `TeleOpConfig.launcherIdleTicksPerSecond` 1000 since
-      13 Nov). Spin up, toggle the launcher off so it idles at 1000, then press and hold the operator's
+      13 Nov). With the launcher at its idle (the match layout has no toggle since 4 Dec 2026), press and hold the operator's
       FIRE. **Good:** the gate opens only once the wheels reach the launch speed (the `fire:` line, then
       `/Launcher/AtSpeed`), and the volley scores like one from rest. **Stop:** balls leave slow → note
       the log; set the idle back to 0 in Panels. Also note the battery at the end of a match with it.
@@ -2525,10 +2522,9 @@ The cycle and press analysis of the 7 Nov match logs: `events/2026-11-belding` b
 - [ ] **The launcher keeps spinning after Square** (`TeleOpConfig.launcherKeepSpinningAfterSquareS`,
       3 s, not measured; #497). Basic Drive, loaded: (a) hold Square, fire, let go, and press Square
       again within 2 s: the gate opens on arrival with no spin-up wait. (b) Let go of Square and the
-      operator holds FIRE within 2 s: the first ball leaves at once, and the launcher then stays on
-      until the operator's toggle. (c) Let go and touch nothing: `launcher: idle` in the log about
-      3 s later, and the Match page reads IDLE. (d) Let go, operator toggle at once: it idles at
-      once. **Good:** all four, and the drivers say whether 3 s is long enough for their cycle.
+      operator holds FIRE within 2 s: the first ball leaves at once, and the launcher then stays at
+      launch speed (no toggle in a match since 4 Dec 2026). (c) Let go and touch nothing: `launcher: idle` in the log about
+      3 s later, and the Match page reads IDLE. **Good:** all three, and the drivers say whether 3 s is long enough for their cycle.
       **Stop:** they want it off between volleys → 0 in Panels is the old rule.
 - [ ] **19429: a shorter route from full to the shot.** At Belding it drove a median 191 in with a
       full robot before shooting (20245: 97 in). Try filling nearer a launch spot, or firing from

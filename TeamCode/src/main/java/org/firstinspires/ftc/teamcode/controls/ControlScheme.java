@@ -17,10 +17,10 @@ import java.util.Set;
  * lane, so a false full reading never leaves the driver without an intake.
  *
  * <p><b>The driver owns every shot</b> (mentor, 18 Nov 2026): the driver's Circle fires. The
- * operator has no fire button in a match ({@link #BENCH_ONLY}); they keep the launcher spin-up and
- * its trim, the aim trim and zero (Circle held makes both trims step finer, {@link #MATCH_ONLY}),
+ * operator has no fire button and no launcher toggle in a match ({@link #BENCH_ONLY}); they keep the
+ * launcher's trim, the aim trim and zero (Circle held makes both trims step finer, {@link #MATCH_ONLY}),
  * the turret mode (Triangle held 0.5 s, AIM or LOCKED, which sets what the driver's Circle does;
- * {@link #MATCH_ONLY}), the NECTAR boost (D-pad up, held: the launch speed plus
+ * {@link #MATCH_ONLY}), the NECTAR boost (Cross, held: the launch speed plus
  * {@code LauncherSubsystem.nectarBoostTicksPerSecond} for a load of NECTAR, since no sensor can say which the
  * lane holds; {@link #MATCH_ONLY}), the FLOWER stick, and the intake and unjam.
  *
@@ -55,18 +55,20 @@ public final class ControlScheme {
 
     /**
      * Bound only on the bench ({@code Bench: Launch Test}, which runs the operator's layout on one
-     * pad, and the base {@link #layout(Input)}): the operator's FIRE (Circle) and the bench's setup
-     * modifier (Triangle). The match TeleOp's layout leaves them out and gives those two inputs to
-     * {@link #MATCH_ONLY}, so the cheat sheet never lists a bench button.
+     * pad, and the base {@link #layout(Input)}): the operator's FIRE (Circle), the bench's setup
+     * modifier (Triangle) and the launcher's spin up / idle toggle (Cross; in a match the launcher idles
+     * at speed by itself and nobody used the toggle: mentor, 4 Dec 2026). The match TeleOp's layout leaves
+     * them out and gives those three inputs to {@link #MATCH_ONLY}, so the cheat sheet never lists a bench
+     * button.
      */
-    public static final Set<Action> BENCH_ONLY = Collections.unmodifiableSet(EnumSet.of(Action.FIRE, Action.BENCH_SETUP));
+    public static final Set<Action> BENCH_ONLY = Collections.unmodifiableSet(EnumSet.of(Action.FIRE, Action.BENCH_SETUP,
+            Action.LAUNCHER_TOGGLE));
 
     /**
      * Bound only in the match layout ({@link #layout(Input, boolean, boolean)}), on an input the
      * bench gives to {@link #BENCH_ONLY}: the operator's fine-trim modifier, Circle, held with L1/R1
      * or the D-pad for smaller trim steps, and the turret mode, Triangle held. The operator's Circle
-     * is never a fire in a match. Also the NECTAR boost, D-pad up held, which the bench has no use for (its
-     * D-pad up is a setup step).
+     * is never a fire in a match. Also the NECTAR boost, Cross held, the bench's launcher toggle.
      */
     public static final Set<Action> MATCH_ONLY = Collections.unmodifiableSet(EnumSet.of(Action.FINE_TRIM,
             Action.TURRET_LOCK, Action.NECTAR_BOOST));
@@ -103,9 +105,10 @@ public final class ControlScheme {
         map.put(Action.FINE_TRIM, Input.CIRCLE);
         // The operator's Triangle, the bench's setup layer, is the turret mode in a match.
         map.put(Action.TURRET_LOCK, Input.TRIANGLE);
-        // The operator's D-pad up, held: the NECTAR boost on the launch speed (4 Dec 2026). A hold, so letting
-        // go is always the POLLEN speed; kept with a locked turret, which launches NECTAR too.
-        map.put(Action.NECTAR_BOOST, Input.DPAD_UP);
+        // The operator's Cross, the bench's launcher toggle, held: the NECTAR boost on the launch speed
+        // (mentor, 4 Dec 2026). A hold, so letting go is always the POLLEN speed; kept with a locked turret,
+        // which launches NECTAR too.
+        map.put(Action.NECTAR_BOOST, Input.CROSS);
         if (turretLocked) {
             for (Action action : TURRET_ACTIONS) map.remove(action);
             map.put(Action.LAUNCHER_TRIM_RESET, Input.DPAD_DOWN);
@@ -148,6 +151,7 @@ public final class ControlScheme {
 
         map.put(Action.OPERATOR_INTAKE, Input.R2);
         map.put(Action.UNJAM, Input.L2);
+        // The bench's spin up / idle only (BENCH_ONLY): in a match, the NECTAR boost (MATCH_ONLY).
         map.put(Action.LAUNCHER_TOGGLE, Input.CROSS);
         map.put(Action.LAUNCHER_TRIM_DOWN, Input.L1);
         map.put(Action.LAUNCHER_TRIM_UP, Input.R1);
