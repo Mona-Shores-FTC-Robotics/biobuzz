@@ -105,6 +105,6 @@
     "NECTAR": "ON"
   },
   "metadata": {
-    "SimNote": "L-RightUnderHive fires NECTAR 1 when it is already in after L's preload volley (rolled during the volley), before the 11 s gate and the hold; else it holds as before (3 Dec 2026)"
+    "SimNote": "R-RightUnderHive always goes for the SCORING FLOWER after volley 2 and fires its load at LEFT when LEFT reads up: the 16.0 s and 21.3 s park-first cutoffs are gone, and the LEFT check waits 1.0 s for the camera, not 0.15 s (mentor, 3 Dec 2026)"
   }
 }

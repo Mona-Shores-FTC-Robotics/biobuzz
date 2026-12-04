@@ -21,13 +21,13 @@ public final class RRightUnderHiveAuto {
     public static final String SOURCE = "r-right-under-hive.pp";
 
     /** When the .pp was saved, Michigan time (empty if unknown); the OpMode's name on the Driver Station ends with it. */
-    public static final String SAVED = "11-27|11:30PM";
+    public static final String SAVED = "12-03|8:39PM";
 
     /** Registered robot commands this Auto uses; checked when the OpMode initialises. */
-    public static final String[] COMMANDS = {"GardenGather", "LaunchAll", "PickFlower", "SpinUp"};
+    public static final String[] COMMANDS = {"GardenGatherAlongWall", "LaunchAll", "PickFlower", "SpinUp"};
 
     /** Registered robot triggers this Auto uses; checked when the OpMode initialises. */
-    public static final String[] TRIGGERS = {"Always", "IntakeFull", "LeftCellUp", "RightCellUp"};
+    public static final String[] TRIGGERS = {"IntakeFull", "LeftCellUp", "RightCellUp"};
 
     /** The alliance the Auto was drawn for ("RED" or "BLUE"); the other alliance runs it rotated half a turn about the field centre. */
     public static final String DRAWN_FOR = "RED";
@@ -49,7 +49,6 @@ public final class RRightUnderHiveAuto {
         PoseFactory p = poses(rotated);
 
         // Named points (x, y in inches, heading in degrees, Pedro field frame).
-        Pose gardenStaging = p.of(11.5, 22.1, 270);
         Pose scoringFlowerStaging = p.of(47.2, 119.3, 90);
         Pose rRightCatch = p.of(59.2, 18.5, 95.7);
         Pose rLeftCatch = p.of(61.4, 122.9, 268.9);
@@ -59,18 +58,19 @@ public final class RRightUnderHiveAuto {
         Pose rightStart = p.of(55.6, 7.7, 90);
         Pose rightAutoHive = p.of(59.2, 20.9, 96.1);
         Pose leftPark = p.of(14.5, 117.4, 0);
+        Pose gardenWallStaging = p.of(26, 8.5, 180);
+        Pose rCorridorIn = p.of(61, 30, 268.9);
 
         // Other poses the paths need (control points, unnamed endpoints).
-        Pose guardAfterStartGardenGardenToRightParkWallControl1 = p.of(30, 30, 0);
-        Pose guardAfterStartGardenGardenToRightParkWallControl2 = p.of(30, 46, 0);
-        Pose guardAfterStartGardenGardenToRightParkWallControl3 = p.of(16, 62, 0);
-        Pose guardAfterStartGardenGardenToRightParkWallControl4 = p.of(14, 72, 0);
-        Pose gardenBackwardUpTheCorridorUnderTheHiveToRLeftCatchControl1 = p.of(30, 12, 0);
-        Pose gardenBackwardUpTheCorridorUnderTheHiveToRLeftCatchControl2 = p.of(61, 14, 0);
-        Pose gardenBackwardUpTheCorridorUnderTheHiveToRLeftCatchControl3 = p.of(61, 40, 0);
-        Pose gardenBackwardUpTheCorridorUnderTheHiveToRLeftCatchControl4 = p.of(61, 70, 0);
-        Pose gardenBackwardUpTheCorridorUnderTheHiveToRLeftCatchControl5 = p.of(61, 98, 0);
-        Pose gardenBackwardUpTheCorridorUnderTheHiveToRLeftCatchControl6 = p.of(61, 112, 0);
+        Pose rightAutoHiveOntoTheAudienceWallToGardenWallStagingControl1 = p.of(45, 18, 0);
+        Pose rightAutoHiveOntoTheAudienceWallToGardenWallStagingControl2 = p.of(34, 9, 0);
+        Pose rightAutoHiveOntoTheAudienceWallToGardenWallStagingSegment1Start = p.of(26, 8.5, 96.1);
+        Pose guardAfterStartGardenGardenWallStagingToRightParkWallControl1 = p.of(30, 30, 0);
+        Pose guardAfterStartGardenGardenWallStagingToRightParkWallControl2 = p.of(30, 46, 0);
+        Pose guardAfterStartGardenGardenWallStagingToRightParkWallControl3 = p.of(16, 62, 0);
+        Pose guardAfterStartGardenGardenWallStagingToRightParkWallControl4 = p.of(14, 72, 0);
+        Pose gardenWallBackwardOffTheWallTurningToRCorridorInControl1 = p.of(34, 12, 0);
+        Pose gardenWallBackwardOffTheWallTurningToRCorridorInControl2 = p.of(55, 20, 0);
         Pose guardAfterGardenLeftRLeftCatchToRightParkWallControl1 = p.of(32, 121, 0);
         Pose guardAfterGardenLeftRLeftCatchToRightParkWallControl2 = p.of(33, 104, 0);
         Pose guardAfterGardenLeftRLeftCatchToRightParkWallControl3 = p.of(33, 86, 0);
@@ -89,16 +89,6 @@ public final class RRightUnderHiveAuto {
         Pose fullLaneLeftNeverUpRoundTheHiveSFootToRightParkWallControl2 = p.of(26, 12, 0);
         Pose fullLaneLeftNeverUpRoundTheHiveSFootToRightParkWallControl3 = p.of(22, 50, 0);
         Pose fullLaneLeftNeverUpRoundTheHiveSFootToRightParkWallControl4 = p.of(14, 70, 0);
-        Pose fullLaneLateRLeftCatchNoseFirstDownTheCorridorControl1 = p.of(61, 100, 0);
-        Pose fullLaneLateRLeftCatchNoseFirstDownTheCorridorControl2 = p.of(60.5, 60, 0);
-        Pose fullLaneLateGuardRoundTheHiveSFootToRightParkWallControl1 = p.of(59, 8, 0);
-        Pose fullLaneLateGuardRoundTheHiveSFootToRightParkWallControl2 = p.of(26, 12, 0);
-        Pose fullLaneLateGuardRoundTheHiveSFootToRightParkWallControl3 = p.of(22, 50, 0);
-        Pose fullLaneLateGuardRoundTheHiveSFootToRightParkWallControl4 = p.of(14, 70, 0);
-        Pose fullLaneLateRoundTheHiveSFootToRightParkWallControl1 = p.of(59, 8, 0);
-        Pose fullLaneLateRoundTheHiveSFootToRightParkWallControl2 = p.of(26, 12, 0);
-        Pose fullLaneLateRoundTheHiveSFootToRightParkWallControl3 = p.of(22, 50, 0);
-        Pose fullLaneLateRoundTheHiveSFootToRightParkWallControl4 = p.of(14, 70, 0);
         Pose guardAfterLeftSfScoringFlowerStagingToRightParkWallControl1 = p.of(38, 121, 0);
         Pose guardAfterLeftSfScoringFlowerStagingToRightParkWallControl2 = p.of(32.5, 106, 0);
         Pose guardAfterLeftSfScoringFlowerStagingToRightParkWallControl3 = p.of(32.5, 86, 0);
@@ -131,12 +121,8 @@ public final class RRightUnderHiveAuto {
         Pose nectar2LaneClearRRightCatchNoseFirstUpTheCorridorUnderTheHiveToLeftParkSegment1Start = p.of(14.5, 117.4, 95.7);
         Pose nectar2LaneClearRRightCatchNoseFirstUpTheCorridorUnderTheHiveToLeftParkSegment1End = p.of(14.5, 117.4, 90);
         Pose nectar2LaneClearRRightCatchNoseFirstUpTheCorridorUnderTheHiveToLeftParkSegment2Start = p.of(14.5, 117.4, 90);
-        Pose shortGatherGardenBackwardUpTheCorridorUnderTheHiveToRLeftCatchControl1 = p.of(30, 12, 0);
-        Pose shortGatherGardenBackwardUpTheCorridorUnderTheHiveToRLeftCatchControl2 = p.of(61, 14, 0);
-        Pose shortGatherGardenBackwardUpTheCorridorUnderTheHiveToRLeftCatchControl3 = p.of(61, 40, 0);
-        Pose shortGatherGardenBackwardUpTheCorridorUnderTheHiveToRLeftCatchControl4 = p.of(61, 70, 0);
-        Pose shortGatherGardenBackwardUpTheCorridorUnderTheHiveToRLeftCatchControl5 = p.of(61, 98, 0);
-        Pose shortGatherGardenBackwardUpTheCorridorUnderTheHiveToRLeftCatchControl6 = p.of(61, 112, 0);
+        Pose shortGatherGardenWallBackwardOffTheWallTurningToRCorridorInControl1 = p.of(34, 12, 0);
+        Pose shortGatherGardenWallBackwardOffTheWallTurningToRCorridorInControl2 = p.of(55, 20, 0);
         Pose shortGatherGuardRLeftCatchToRightParkWall2Control1 = p.of(32, 121, 0);
         Pose shortGatherGuardRLeftCatchToRightParkWall2Control2 = p.of(33, 104, 0);
         Pose shortGatherGuardRLeftCatchToRightParkWall2Control3 = p.of(33, 86, 0);
@@ -155,16 +141,6 @@ public final class RRightUnderHiveAuto {
         Pose shortGatherLeftNeverUpRoundTheHiveSFootToRightParkWallControl2 = p.of(26, 12, 0);
         Pose shortGatherLeftNeverUpRoundTheHiveSFootToRightParkWallControl3 = p.of(22, 50, 0);
         Pose shortGatherLeftNeverUpRoundTheHiveSFootToRightParkWallControl4 = p.of(14, 70, 0);
-        Pose shortGatherLateRLeftCatchNoseFirstDownTheCorridorControl1 = p.of(61, 100, 0);
-        Pose shortGatherLateRLeftCatchNoseFirstDownTheCorridorControl2 = p.of(60.5, 60, 0);
-        Pose shortGatherLateGuardRoundTheHiveSFootToRightParkWallControl1 = p.of(59, 8, 0);
-        Pose shortGatherLateGuardRoundTheHiveSFootToRightParkWallControl2 = p.of(26, 12, 0);
-        Pose shortGatherLateGuardRoundTheHiveSFootToRightParkWallControl3 = p.of(22, 50, 0);
-        Pose shortGatherLateGuardRoundTheHiveSFootToRightParkWallControl4 = p.of(14, 70, 0);
-        Pose shortGatherLateRoundTheHiveSFootToRightParkWallControl1 = p.of(59, 8, 0);
-        Pose shortGatherLateRoundTheHiveSFootToRightParkWallControl2 = p.of(26, 12, 0);
-        Pose shortGatherLateRoundTheHiveSFootToRightParkWallControl3 = p.of(22, 50, 0);
-        Pose shortGatherLateRoundTheHiveSFootToRightParkWallControl4 = p.of(14, 70, 0);
         Pose shortGatherGuardScoringFlowerStagingToRightParkWallControl1 = p.of(38, 121, 0);
         Pose shortGatherGuardScoringFlowerStagingToRightParkWallControl2 = p.of(32.5, 106, 0);
         Pose shortGatherGuardScoringFlowerStagingToRightParkWallControl3 = p.of(32.5, 86, 0);
@@ -180,16 +156,6 @@ public final class RRightUnderHiveAuto {
         Pose shortGatherGuardRLeftCatchToRightParkWallControl6 = p.of(14.5, 70, 0);
         Pose shortGatherGuardRLeftCatchToRightParkWallControl7 = p.of(14.5, 80, 0);
         Pose shortGatherGuardRLeftCatchToRightParkWallSegment1Start = p.of(14.5, 92.5, 268.9);
-        Pose shortGatherTooLateToTopUpRLeftCatchNoseFirstDownTheCorridorControl1 = p.of(61, 100, 0);
-        Pose shortGatherTooLateToTopUpRLeftCatchNoseFirstDownTheCorridorControl2 = p.of(60.5, 60, 0);
-        Pose shortGatherTooLateToTopUpGuardRoundTheHiveSFootToRightParkWallControl1 = p.of(59, 8, 0);
-        Pose shortGatherTooLateToTopUpGuardRoundTheHiveSFootToRightParkWallControl2 = p.of(26, 12, 0);
-        Pose shortGatherTooLateToTopUpGuardRoundTheHiveSFootToRightParkWallControl3 = p.of(22, 50, 0);
-        Pose shortGatherTooLateToTopUpGuardRoundTheHiveSFootToRightParkWallControl4 = p.of(14, 70, 0);
-        Pose shortGatherTooLateToTopUpRoundTheHiveSFootToRightParkWallControl1 = p.of(59, 8, 0);
-        Pose shortGatherTooLateToTopUpRoundTheHiveSFootToRightParkWallControl2 = p.of(26, 12, 0);
-        Pose shortGatherTooLateToTopUpRoundTheHiveSFootToRightParkWallControl3 = p.of(22, 50, 0);
-        Pose shortGatherTooLateToTopUpRoundTheHiveSFootToRightParkWallControl4 = p.of(14, 70, 0);
         Pose shortGatherToppedUpRLeftCatchNoseFirstDownTheCorridorControl1 = p.of(61, 100, 0);
         Pose shortGatherToppedUpRLeftCatchNoseFirstDownTheCorridorControl2 = p.of(60.5, 60, 0);
         Pose shortGatherToppedUpGuardRoundTheHiveSFootToRightParkWallControl1 = p.of(59, 8, 0);
@@ -213,16 +179,14 @@ public final class RRightUnderHiveAuto {
 
         // Paths, written as the stock Visualizer export writes them.
         Path rightStartToRightAutoHive = Paths.line(rightStart, rightAutoHive).linear(rightStart, rightAutoHive);
-        Path rightAutoHiveStraightToGardenStaging = Paths.line(rightAutoHive, gardenStaging).linear(rightAutoHive, gardenStaging);
-        Path guardAfterStartGardenGardenToRightParkWall = Paths.curve(gardenStaging, guardAfterStartGardenGardenToRightParkWallControl1, guardAfterStartGardenGardenToRightParkWallControl2, guardAfterStartGardenGardenToRightParkWallControl3, guardAfterStartGardenGardenToRightParkWallControl4, rightParkWall).constant(rightParkWall);
-        Path gardenBackwardUpTheCorridorUnderTheHiveToRLeftCatch = Paths.curve(gardenStaging, gardenBackwardUpTheCorridorUnderTheHiveToRLeftCatchControl1, gardenBackwardUpTheCorridorUnderTheHiveToRLeftCatchControl2, gardenBackwardUpTheCorridorUnderTheHiveToRLeftCatchControl3, gardenBackwardUpTheCorridorUnderTheHiveToRLeftCatchControl4, gardenBackwardUpTheCorridorUnderTheHiveToRLeftCatchControl5, gardenBackwardUpTheCorridorUnderTheHiveToRLeftCatchControl6, rLeftCatch).linear(gardenStaging, rLeftCatch);
+        Path rightAutoHiveOntoTheAudienceWallToGardenWallStaging = Paths.curve(rightAutoHive, rightAutoHiveOntoTheAudienceWallToGardenWallStagingControl1, rightAutoHiveOntoTheAudienceWallToGardenWallStagingControl2, gardenWallStaging).heading(Interpolator.piecewise().until(0.7, Interpolator.linear(rightAutoHiveOntoTheAudienceWallToGardenWallStagingSegment1Start, gardenWallStaging)).until(1, Interpolator.constant(gardenWallStaging)));
+        Path guardAfterStartGardenGardenWallStagingToRightParkWall = Paths.curve(gardenWallStaging, guardAfterStartGardenGardenWallStagingToRightParkWallControl1, guardAfterStartGardenGardenWallStagingToRightParkWallControl2, guardAfterStartGardenGardenWallStagingToRightParkWallControl3, guardAfterStartGardenGardenWallStagingToRightParkWallControl4, rightParkWall).linear(gardenWallStaging, rightParkWall);
+        Path gardenWallBackwardOffTheWallTurningToRCorridorIn = Paths.curve(gardenWallStaging, gardenWallBackwardOffTheWallTurningToRCorridorInControl1, gardenWallBackwardOffTheWallTurningToRCorridorInControl2, rCorridorIn).linear(gardenWallStaging, rCorridorIn);
+        Path rCorridorInStraightUpTheCorridorUnderTheHiveToRLeftCatch = Paths.line(rCorridorIn, rLeftCatch).constant(rLeftCatch);
         Path guardAfterGardenLeftRLeftCatchToRightParkWall = Paths.curve(rLeftCatch, guardAfterGardenLeftRLeftCatchToRightParkWallControl1, guardAfterGardenLeftRLeftCatchToRightParkWallControl2, guardAfterGardenLeftRLeftCatchToRightParkWallControl3, guardAfterGardenLeftRLeftCatchToRightParkWallControl4, guardAfterGardenLeftRLeftCatchToRightParkWallControl5, guardAfterGardenLeftRLeftCatchToRightParkWallControl6, guardAfterGardenLeftRLeftCatchToRightParkWallControl7, rightParkWall).heading(Interpolator.piecewise().until(0.2, Interpolator.linear(guardAfterGardenLeftRLeftCatchToRightParkWallSegment1Start, rightParkWall)).until(1, Interpolator.constant(rightParkWall)));
         Path fullLaneLeftNeverUpRLeftCatchNoseFirstDownTheCorridor = Paths.curve(rLeftCatch, fullLaneLeftNeverUpRLeftCatchNoseFirstDownTheCorridorControl1, fullLaneLeftNeverUpRLeftCatchNoseFirstDownTheCorridorControl2, rUnderExit).linear(rLeftCatch, rUnderExit);
         Path fullLaneLeftNeverUpGuardRoundTheHiveSFootToRightParkWall = Paths.curve(rUnderExit, fullLaneLeftNeverUpGuardRoundTheHiveSFootToRightParkWallControl1, fullLaneLeftNeverUpGuardRoundTheHiveSFootToRightParkWallControl2, fullLaneLeftNeverUpGuardRoundTheHiveSFootToRightParkWallControl3, fullLaneLeftNeverUpGuardRoundTheHiveSFootToRightParkWallControl4, rightParkWall).constant(rightParkWall);
         Path fullLaneLeftNeverUpRoundTheHiveSFootToRightParkWall = Paths.curve(rUnderExit, fullLaneLeftNeverUpRoundTheHiveSFootToRightParkWallControl1, fullLaneLeftNeverUpRoundTheHiveSFootToRightParkWallControl2, fullLaneLeftNeverUpRoundTheHiveSFootToRightParkWallControl3, fullLaneLeftNeverUpRoundTheHiveSFootToRightParkWallControl4, rightParkWall).constant(rightParkWall);
-        Path fullLaneLateRLeftCatchNoseFirstDownTheCorridor = Paths.curve(rLeftCatch, fullLaneLateRLeftCatchNoseFirstDownTheCorridorControl1, fullLaneLateRLeftCatchNoseFirstDownTheCorridorControl2, rUnderExit).linear(rLeftCatch, rUnderExit);
-        Path fullLaneLateGuardRoundTheHiveSFootToRightParkWall = Paths.curve(rUnderExit, fullLaneLateGuardRoundTheHiveSFootToRightParkWallControl1, fullLaneLateGuardRoundTheHiveSFootToRightParkWallControl2, fullLaneLateGuardRoundTheHiveSFootToRightParkWallControl3, fullLaneLateGuardRoundTheHiveSFootToRightParkWallControl4, rightParkWall).constant(rightParkWall);
-        Path fullLaneLateRoundTheHiveSFootToRightParkWall = Paths.curve(rUnderExit, fullLaneLateRoundTheHiveSFootToRightParkWallControl1, fullLaneLateRoundTheHiveSFootToRightParkWallControl2, fullLaneLateRoundTheHiveSFootToRightParkWallControl3, fullLaneLateRoundTheHiveSFootToRightParkWallControl4, rightParkWall).constant(rightParkWall);
         Path rLeftCatchToScoringFlowerStaging = Paths.line(rLeftCatch, scoringFlowerStaging).linear(rLeftCatch, scoringFlowerStaging);
         Path guardAfterLeftSfScoringFlowerStagingToRightParkWall = Paths.curve(scoringFlowerStaging, guardAfterLeftSfScoringFlowerStagingToRightParkWallControl1, guardAfterLeftSfScoringFlowerStagingToRightParkWallControl2, guardAfterLeftSfScoringFlowerStagingToRightParkWallControl3, guardAfterLeftSfScoringFlowerStagingToRightParkWallControl4, guardAfterLeftSfScoringFlowerStagingToRightParkWallControl5, guardAfterLeftSfScoringFlowerStagingToRightParkWallControl6, guardAfterLeftSfScoringFlowerStagingToRightParkWallControl7, rightParkWall).heading(Interpolator.piecewise().until(0.2, Interpolator.linear(rParkNoseIn, rightParkWall)).until(1, Interpolator.constant(rightParkWall)));
         Path scoringFlowerBackwardDownTheCorridorUnderTheHiveToRRightCatch = Paths.curve(scoringFlowerStaging, scoringFlowerBackwardDownTheCorridorUnderTheHiveToRRightCatchControl1, scoringFlowerBackwardDownTheCorridorUnderTheHiveToRRightCatchControl2, scoringFlowerBackwardDownTheCorridorUnderTheHiveToRRightCatchControl3, scoringFlowerBackwardDownTheCorridorUnderTheHiveToRRightCatchControl4, rRightCatch).heading(Interpolator.piecewise().until(0.15, Interpolator.constant(scoringFlowerBackwardDownTheCorridorUnderTheHiveToRRightCatchSegment1Heading)).until(1, Interpolator.linear(scoringFlowerBackwardDownTheCorridorUnderTheHiveToRRightCatchSegment2Start, rRightCatch)));
@@ -230,21 +194,16 @@ public final class RRightUnderHiveAuto {
         Path rightNotUpOuterLaneRRightCatchNoseFirstToThePark = Paths.curve(rRightCatch, rightNotUpOuterLaneRRightCatchNoseFirstToTheParkControl1, rightNotUpOuterLaneRRightCatchNoseFirstToTheParkControl2, rightNotUpOuterLaneRRightCatchNoseFirstToTheParkControl3, rParkNoseIn).linear(rRightCatch, rParkNoseIn);
         Path outerLaneRRightCatchNoseFirstToThePark = Paths.curve(rRightCatch, outerLaneRRightCatchNoseFirstToTheParkControl1, outerLaneRRightCatchNoseFirstToTheParkControl2, outerLaneRRightCatchNoseFirstToTheParkControl3, rParkNoseIn).linear(rRightCatch, rParkNoseIn);
         Path nectar2LaneClearRRightCatchNoseFirstUpTheCorridorUnderTheHiveToLeftPark = Paths.curve(rRightCatch, nectar2LaneClearRRightCatchNoseFirstUpTheCorridorUnderTheHiveToLeftParkControl1, nectar2LaneClearRRightCatchNoseFirstUpTheCorridorUnderTheHiveToLeftParkControl2, nectar2LaneClearRRightCatchNoseFirstUpTheCorridorUnderTheHiveToLeftParkControl3, nectar2LaneClearRRightCatchNoseFirstUpTheCorridorUnderTheHiveToLeftParkControl4, nectar2LaneClearRRightCatchNoseFirstUpTheCorridorUnderTheHiveToLeftParkControl5, nectar2LaneClearRRightCatchNoseFirstUpTheCorridorUnderTheHiveToLeftParkControl6, nectar2LaneClearRRightCatchNoseFirstUpTheCorridorUnderTheHiveToLeftParkControl7, leftPark).heading(Interpolator.piecewise().until(0.55, Interpolator.linear(nectar2LaneClearRRightCatchNoseFirstUpTheCorridorUnderTheHiveToLeftParkSegment1Start, nectar2LaneClearRRightCatchNoseFirstUpTheCorridorUnderTheHiveToLeftParkSegment1End)).until(1, Interpolator.linear(nectar2LaneClearRRightCatchNoseFirstUpTheCorridorUnderTheHiveToLeftParkSegment2Start, leftPark)));
-        Path shortGatherGardenBackwardUpTheCorridorUnderTheHiveToRLeftCatch = Paths.curve(gardenStaging, shortGatherGardenBackwardUpTheCorridorUnderTheHiveToRLeftCatchControl1, shortGatherGardenBackwardUpTheCorridorUnderTheHiveToRLeftCatchControl2, shortGatherGardenBackwardUpTheCorridorUnderTheHiveToRLeftCatchControl3, shortGatherGardenBackwardUpTheCorridorUnderTheHiveToRLeftCatchControl4, shortGatherGardenBackwardUpTheCorridorUnderTheHiveToRLeftCatchControl5, shortGatherGardenBackwardUpTheCorridorUnderTheHiveToRLeftCatchControl6, rLeftCatch).linear(gardenStaging, rLeftCatch);
+        Path shortGatherGardenWallBackwardOffTheWallTurningToRCorridorIn = Paths.curve(gardenWallStaging, shortGatherGardenWallBackwardOffTheWallTurningToRCorridorInControl1, shortGatherGardenWallBackwardOffTheWallTurningToRCorridorInControl2, rCorridorIn).linear(gardenWallStaging, rCorridorIn);
+        Path shortGatherRCorridorInStraightUpTheCorridorUnderTheHiveToRLeftCatch = Paths.line(rCorridorIn, rLeftCatch).constant(rLeftCatch);
         Path shortGatherGuardRLeftCatchToRightParkWall2 = Paths.curve(rLeftCatch, shortGatherGuardRLeftCatchToRightParkWall2Control1, shortGatherGuardRLeftCatchToRightParkWall2Control2, shortGatherGuardRLeftCatchToRightParkWall2Control3, shortGatherGuardRLeftCatchToRightParkWall2Control4, shortGatherGuardRLeftCatchToRightParkWall2Control5, shortGatherGuardRLeftCatchToRightParkWall2Control6, shortGatherGuardRLeftCatchToRightParkWall2Control7, rightParkWall).heading(Interpolator.piecewise().until(0.2, Interpolator.linear(shortGatherGuardRLeftCatchToRightParkWall2Segment1Start, rightParkWall)).until(1, Interpolator.constant(rightParkWall)));
         Path shortGatherLeftNeverUpRLeftCatchNoseFirstDownTheCorridor = Paths.curve(rLeftCatch, shortGatherLeftNeverUpRLeftCatchNoseFirstDownTheCorridorControl1, shortGatherLeftNeverUpRLeftCatchNoseFirstDownTheCorridorControl2, rUnderExit).linear(rLeftCatch, rUnderExit);
         Path shortGatherLeftNeverUpGuardRoundTheHiveSFootToRightParkWall = Paths.curve(rUnderExit, shortGatherLeftNeverUpGuardRoundTheHiveSFootToRightParkWallControl1, shortGatherLeftNeverUpGuardRoundTheHiveSFootToRightParkWallControl2, shortGatherLeftNeverUpGuardRoundTheHiveSFootToRightParkWallControl3, shortGatherLeftNeverUpGuardRoundTheHiveSFootToRightParkWallControl4, rightParkWall).constant(rightParkWall);
         Path shortGatherLeftNeverUpRoundTheHiveSFootToRightParkWall = Paths.curve(rUnderExit, shortGatherLeftNeverUpRoundTheHiveSFootToRightParkWallControl1, shortGatherLeftNeverUpRoundTheHiveSFootToRightParkWallControl2, shortGatherLeftNeverUpRoundTheHiveSFootToRightParkWallControl3, shortGatherLeftNeverUpRoundTheHiveSFootToRightParkWallControl4, rightParkWall).constant(rightParkWall);
-        Path shortGatherLateRLeftCatchNoseFirstDownTheCorridor = Paths.curve(rLeftCatch, shortGatherLateRLeftCatchNoseFirstDownTheCorridorControl1, shortGatherLateRLeftCatchNoseFirstDownTheCorridorControl2, rUnderExit).linear(rLeftCatch, rUnderExit);
-        Path shortGatherLateGuardRoundTheHiveSFootToRightParkWall = Paths.curve(rUnderExit, shortGatherLateGuardRoundTheHiveSFootToRightParkWallControl1, shortGatherLateGuardRoundTheHiveSFootToRightParkWallControl2, shortGatherLateGuardRoundTheHiveSFootToRightParkWallControl3, shortGatherLateGuardRoundTheHiveSFootToRightParkWallControl4, rightParkWall).constant(rightParkWall);
-        Path shortGatherLateRoundTheHiveSFootToRightParkWall = Paths.curve(rUnderExit, shortGatherLateRoundTheHiveSFootToRightParkWallControl1, shortGatherLateRoundTheHiveSFootToRightParkWallControl2, shortGatherLateRoundTheHiveSFootToRightParkWallControl3, shortGatherLateRoundTheHiveSFootToRightParkWallControl4, rightParkWall).constant(rightParkWall);
         Path shortGatherRLeftCatchToScoringFlowerStaging = Paths.line(rLeftCatch, scoringFlowerStaging).linear(rLeftCatch, scoringFlowerStaging);
         Path shortGatherGuardScoringFlowerStagingToRightParkWall = Paths.curve(scoringFlowerStaging, shortGatherGuardScoringFlowerStagingToRightParkWallControl1, shortGatherGuardScoringFlowerStagingToRightParkWallControl2, shortGatherGuardScoringFlowerStagingToRightParkWallControl3, shortGatherGuardScoringFlowerStagingToRightParkWallControl4, shortGatherGuardScoringFlowerStagingToRightParkWallControl5, shortGatherGuardScoringFlowerStagingToRightParkWallControl6, shortGatherGuardScoringFlowerStagingToRightParkWallControl7, rightParkWall).heading(Interpolator.piecewise().until(0.2, Interpolator.linear(rParkNoseIn, rightParkWall)).until(1, Interpolator.constant(rightParkWall)));
         Path shortGatherScoringFlowerStagingToRLeftCatch = Paths.line(scoringFlowerStaging, rLeftCatch).linear(scoringFlowerStaging, rLeftCatch);
         Path shortGatherGuardRLeftCatchToRightParkWall = Paths.curve(rLeftCatch, shortGatherGuardRLeftCatchToRightParkWallControl1, shortGatherGuardRLeftCatchToRightParkWallControl2, shortGatherGuardRLeftCatchToRightParkWallControl3, shortGatherGuardRLeftCatchToRightParkWallControl4, shortGatherGuardRLeftCatchToRightParkWallControl5, shortGatherGuardRLeftCatchToRightParkWallControl6, shortGatherGuardRLeftCatchToRightParkWallControl7, rightParkWall).heading(Interpolator.piecewise().until(0.2, Interpolator.linear(shortGatherGuardRLeftCatchToRightParkWallSegment1Start, rightParkWall)).until(1, Interpolator.constant(rightParkWall)));
-        Path shortGatherTooLateToTopUpRLeftCatchNoseFirstDownTheCorridor = Paths.curve(rLeftCatch, shortGatherTooLateToTopUpRLeftCatchNoseFirstDownTheCorridorControl1, shortGatherTooLateToTopUpRLeftCatchNoseFirstDownTheCorridorControl2, rUnderExit).linear(rLeftCatch, rUnderExit);
-        Path shortGatherTooLateToTopUpGuardRoundTheHiveSFootToRightParkWall = Paths.curve(rUnderExit, shortGatherTooLateToTopUpGuardRoundTheHiveSFootToRightParkWallControl1, shortGatherTooLateToTopUpGuardRoundTheHiveSFootToRightParkWallControl2, shortGatherTooLateToTopUpGuardRoundTheHiveSFootToRightParkWallControl3, shortGatherTooLateToTopUpGuardRoundTheHiveSFootToRightParkWallControl4, rightParkWall).constant(rightParkWall);
-        Path shortGatherTooLateToTopUpRoundTheHiveSFootToRightParkWall = Paths.curve(rUnderExit, shortGatherTooLateToTopUpRoundTheHiveSFootToRightParkWallControl1, shortGatherTooLateToTopUpRoundTheHiveSFootToRightParkWallControl2, shortGatherTooLateToTopUpRoundTheHiveSFootToRightParkWallControl3, shortGatherTooLateToTopUpRoundTheHiveSFootToRightParkWallControl4, rightParkWall).constant(rightParkWall);
         Path shortGatherToppedUpRLeftCatchNoseFirstDownTheCorridor = Paths.curve(rLeftCatch, shortGatherToppedUpRLeftCatchNoseFirstDownTheCorridorControl1, shortGatherToppedUpRLeftCatchNoseFirstDownTheCorridorControl2, rUnderExit).linear(rLeftCatch, rUnderExit);
         Path shortGatherToppedUpGuardRoundTheHiveSFootToRightParkWall = Paths.curve(rUnderExit, shortGatherToppedUpGuardRoundTheHiveSFootToRightParkWallControl1, shortGatherToppedUpGuardRoundTheHiveSFootToRightParkWallControl2, shortGatherToppedUpGuardRoundTheHiveSFootToRightParkWallControl3, shortGatherToppedUpGuardRoundTheHiveSFootToRightParkWallControl4, rightParkWall).constant(rightParkWall);
         Path shortGatherToppedUpRoundTheHiveSFootToRightParkWall = Paths.curve(rUnderExit, shortGatherToppedUpRoundTheHiveSFootToRightParkWallControl1, shortGatherToppedUpRoundTheHiveSFootToRightParkWallControl2, shortGatherToppedUpRoundTheHiveSFootToRightParkWallControl3, shortGatherToppedUpRoundTheHiveSFootToRightParkWallControl4, rightParkWall).constant(rightParkWall);
@@ -253,16 +212,16 @@ public final class RRightUnderHiveAuto {
         Path shortGatherTip2CameRoundTheHiveSFootToRightParkWall = Paths.curve(rUnderExit, shortGatherTip2CameRoundTheHiveSFootToRightParkWallControl1, shortGatherTip2CameRoundTheHiveSFootToRightParkWallControl2, shortGatherTip2CameRoundTheHiveSFootToRightParkWallControl3, shortGatherTip2CameRoundTheHiveSFootToRightParkWallControl4, rightParkWall).constant(rightParkWall);
 
         return kit.sequence(
-                kit.guarded("Auto", guardAfterStartGardenGardenToRightParkWall, 2.6,
+                kit.guarded("Auto", guardAfterStartGardenGardenWallStagingToRightParkWall, 2.8,
                         kit.command("SpinUp"),
                         kit.path("RIGHT_START to RIGHT_AUTO_HIVE", rightStartToRightAutoHive, 1.1),
                         kit.command("LaunchAll"),
-                        kit.path("RIGHT_AUTO_HIVE straight to GARDEN_STAGING", rightAutoHiveStraightToGardenStaging, 2, guardAfterStartGardenGardenToRightParkWall, 2.6),
-                        kit.command("GardenGather", 5.5),
+                        kit.path("RIGHT_AUTO_HIVE onto the audience wall to GARDEN_WALL_STAGING", rightAutoHiveOntoTheAudienceWallToGardenWallStaging, 1.7, guardAfterStartGardenGardenWallStagingToRightParkWall, 2.8),
+                        kit.command("GardenGatherAlongWall", 5.5),
                         kit.firstOf("Lane full after the gather? (short: LEFT will need the FLOWER load)",
                                 kit.when("IntakeFull").then(
                                         kit.guarded("If IntakeFull", guardAfterGardenLeftRLeftCatchToRightParkWall, 2.8,
-                                                kit.path("GARDEN backward up the corridor under the HIVE to R_LEFT_CATCH", gardenBackwardUpTheCorridorUnderTheHiveToRLeftCatch, 3.8, guardAfterGardenLeftRLeftCatchToRightParkWall, 2.8),
+                                                kit.path("GARDEN wall backward off the wall, turning to R_CORRIDOR_IN → R_CORRIDOR_IN straight up the corridor under the HIVE to R_LEFT_CATCH", Paths.path(gardenWallBackwardOffTheWallTurningToRCorridorIn, rCorridorInStraightUpTheCorridorUnderTheHiveToRLeftCatch), 4.7),
                                                 kit.firstOf("LEFT up? (TIP 1 came; else wait for L's fix)",
                                                         kit.atMatchSeconds(22.3).then(
                                                                 kit.guarded("Timed out", fullLaneLeftNeverUpRoundTheHiveSFootToRightParkWall, 3.2,
@@ -270,36 +229,29 @@ public final class RRightUnderHiveAuto {
                                                                                 kit.atMatchSeconds(22.6)),
                                                                         kit.path("Full lane, LEFT never up: R_LEFT_CATCH nose first down the corridor → Full lane, LEFT never up: Round the HIVE's foot to RIGHT_PARK_WALL", Paths.path(fullLaneLeftNeverUpRLeftCatchNoseFirstDownTheCorridor, fullLaneLeftNeverUpRoundTheHiveSFootToRightParkWall), 5.9))),
                                                         kit.when("LeftCellUp").then(
-                                                                kit.command("LaunchAll"),
-                                                                kit.firstOf("Time for the SCORING FLOWER?",
-                                                                        kit.atMatchSeconds(16).then(
-                                                                                kit.guarded("Timed out", fullLaneLateRoundTheHiveSFootToRightParkWall, 3.2,
-                                                                                        kit.firstOf("Until L is off the outer lane",
-                                                                                                kit.atMatchSeconds(22.6)),
-                                                                                        kit.path("Full lane, late: R_LEFT_CATCH nose first down the corridor → Full lane, late: Round the HIVE's foot to RIGHT_PARK_WALL", Paths.path(fullLaneLateRLeftCatchNoseFirstDownTheCorridor, fullLaneLateRoundTheHiveSFootToRightParkWall), 5.9))),
-                                                                        kit.when("Always").then(
-                                                                                kit.guarded("If Always", rightNotUpOuterLaneRRightCatchNoseFirstToThePark, 2.9,
-                                                                                        kit.path("R_LEFT_CATCH to SCORING_FLOWER_STAGING", rLeftCatchToScoringFlowerStaging, 1.3, guardAfterLeftSfScoringFlowerStagingToRightParkWall, 2.9),
-                                                                                        kit.command("PickFlower", 8),
-                                                                                        kit.path("SCORING FLOWER backward down the corridor under the HIVE to R_RIGHT_CATCH", scoringFlowerBackwardDownTheCorridorUnderTheHiveToRRightCatch, 3.2, guardAfterSfDownOuterLaneRRightCatchNoseFirstToThePark, 2.9),
-                                                                                        kit.firstOf("RIGHT up already? (TIP 2 came in time for L's NECTAR 2: fire, park left)",
-                                                                                                kit.afterMs(300).then(
-                                                                                                        kit.guarded("Timed out", rightNotUpOuterLaneRRightCatchNoseFirstToThePark, 2.9,
-                                                                                                                kit.firstOf("RIGHT up? (TIP 2 came)",
-                                                                                                                        kit.atMatchSeconds(24.2).then(
-                                                                                                                                kit.guarded("Timed out", rightNotUpOuterLaneRRightCatchNoseFirstToThePark, 2.9,
-                                                                                                                                        kit.path("RIGHT not up: Outer lane: R_RIGHT_CATCH nose first to the park", rightNotUpOuterLaneRRightCatchNoseFirstToThePark, 2.9))),
-                                                                                                                        kit.when("RightCellUp").then(
-                                                                                                                                kit.guarded("If RightCellUp", outerLaneRRightCatchNoseFirstToThePark, 2.9,
-                                                                                                                                        kit.command("LaunchAll"),
-                                                                                                                                        kit.path("Outer lane: R_RIGHT_CATCH nose first to the park", outerLaneRRightCatchNoseFirstToThePark, 2.9)))))),
-                                                                                                kit.when("RightCellUp").then(
-                                                                                                        kit.guarded("If RightCellUp", nectar2LaneClearRRightCatchNoseFirstUpTheCorridorUnderTheHiveToLeftPark, 3.7,
-                                                                                                                kit.command("LaunchAll"),
-                                                                                                                kit.path("NECTAR 2 lane clear: R_RIGHT_CATCH nose first up the corridor under the HIVE to LEFT_PARK", nectar2LaneClearRRightCatchNoseFirstUpTheCorridorUnderTheHiveToLeftPark, 3.7))))))))))),
+                                                                kit.guarded("If LeftCellUp", rightNotUpOuterLaneRRightCatchNoseFirstToThePark, 2.9,
+                                                                        kit.command("LaunchAll"),
+                                                                        kit.path("R_LEFT_CATCH to SCORING_FLOWER_STAGING", rLeftCatchToScoringFlowerStaging, 1.3, guardAfterLeftSfScoringFlowerStagingToRightParkWall, 2.9),
+                                                                        kit.command("PickFlower", 8),
+                                                                        kit.path("SCORING FLOWER backward down the corridor under the HIVE to R_RIGHT_CATCH", scoringFlowerBackwardDownTheCorridorUnderTheHiveToRRightCatch, 3.2, guardAfterSfDownOuterLaneRRightCatchNoseFirstToThePark, 2.9),
+                                                                        kit.firstOf("RIGHT up already? (TIP 2 came in time for L's NECTAR 2: fire, park left)",
+                                                                                kit.afterMs(300).then(
+                                                                                        kit.guarded("Timed out", rightNotUpOuterLaneRRightCatchNoseFirstToThePark, 2.9,
+                                                                                                kit.firstOf("RIGHT up? (TIP 2 came)",
+                                                                                                        kit.atMatchSeconds(24.2).then(
+                                                                                                                kit.guarded("Timed out", rightNotUpOuterLaneRRightCatchNoseFirstToThePark, 2.9,
+                                                                                                                        kit.path("RIGHT not up: Outer lane: R_RIGHT_CATCH nose first to the park", rightNotUpOuterLaneRRightCatchNoseFirstToThePark, 2.9))),
+                                                                                                        kit.when("RightCellUp").then(
+                                                                                                                kit.guarded("If RightCellUp", outerLaneRRightCatchNoseFirstToThePark, 2.9,
+                                                                                                                        kit.command("LaunchAll"),
+                                                                                                                        kit.path("Outer lane: R_RIGHT_CATCH nose first to the park", outerLaneRRightCatchNoseFirstToThePark, 2.9)))))),
+                                                                                kit.when("RightCellUp").then(
+                                                                                        kit.guarded("If RightCellUp", nectar2LaneClearRRightCatchNoseFirstUpTheCorridorUnderTheHiveToLeftPark, 3.7,
+                                                                                                kit.command("LaunchAll"),
+                                                                                                kit.path("NECTAR 2 lane clear: R_RIGHT_CATCH nose first up the corridor under the HIVE to LEFT_PARK", nectar2LaneClearRRightCatchNoseFirstUpTheCorridorUnderTheHiveToLeftPark, 3.7))))))))),
                                 kit.afterMs(100).then(
                                         kit.guarded("Timed out", shortGatherGuardRLeftCatchToRightParkWall2, 2.8,
-                                                kit.path("Short gather: GARDEN backward up the corridor under the HIVE to R_LEFT_CATCH", shortGatherGardenBackwardUpTheCorridorUnderTheHiveToRLeftCatch, 3.8, shortGatherGuardRLeftCatchToRightParkWall2, 2.8),
+                                                kit.path("Short gather: GARDEN wall backward off the wall, turning to R_CORRIDOR_IN → Short gather: R_CORRIDOR_IN straight up the corridor under the HIVE to R_LEFT_CATCH", Paths.path(shortGatherGardenWallBackwardOffTheWallTurningToRCorridorIn, shortGatherRCorridorInStraightUpTheCorridorUnderTheHiveToRLeftCatch), 4.7),
                                                 kit.firstOf("LEFT up? (TIP 1 came; else wait for L's fix)",
                                                         kit.atMatchSeconds(22.3).then(
                                                                 kit.guarded("Timed out", shortGatherLeftNeverUpRoundTheHiveSFootToRightParkWall, 3.2,
@@ -307,38 +259,24 @@ public final class RRightUnderHiveAuto {
                                                                                 kit.atMatchSeconds(22.6)),
                                                                         kit.path("Short gather, LEFT never up: R_LEFT_CATCH nose first down the corridor → Short gather, LEFT never up: Round the HIVE's foot to RIGHT_PARK_WALL", Paths.path(shortGatherLeftNeverUpRLeftCatchNoseFirstDownTheCorridor, shortGatherLeftNeverUpRoundTheHiveSFootToRightParkWall), 5.9))),
                                                         kit.when("LeftCellUp").then(
-                                                                kit.command("LaunchAll"),
-                                                                kit.firstOf("Time for the SCORING FLOWER?",
-                                                                        kit.atMatchSeconds(16).then(
-                                                                                kit.guarded("Timed out", shortGatherLateRoundTheHiveSFootToRightParkWall, 3.2,
-                                                                                        kit.firstOf("Until L is off the outer lane",
-                                                                                                kit.atMatchSeconds(22.6)),
-                                                                                        kit.path("Short gather, late: R_LEFT_CATCH nose first down the corridor → Short gather, late: Round the HIVE's foot to RIGHT_PARK_WALL", Paths.path(shortGatherLateRLeftCatchNoseFirstDownTheCorridor, shortGatherLateRoundTheHiveSFootToRightParkWall), 5.9))),
-                                                                        kit.when("Always").then(
-                                                                                kit.guarded("If Always", shortGatherGuardRLeftCatchToRightParkWall, 2.8,
-                                                                                        kit.path("Short gather: R_LEFT_CATCH to SCORING_FLOWER_STAGING", shortGatherRLeftCatchToScoringFlowerStaging, 1.3, shortGatherGuardScoringFlowerStagingToRightParkWall, 2.9),
-                                                                                        kit.command("PickFlower", 8),
-                                                                                        kit.path("Short gather: SCORING_FLOWER_STAGING to R_LEFT_CATCH", shortGatherScoringFlowerStagingToRLeftCatch, 1.3, shortGatherGuardRLeftCatchToRightParkWall, 2.8),
-                                                                                        kit.firstOf("TIP 2, if LEFT has its 8, has come by now",
-                                                                                                kit.atMatchSeconds(19.8)),
-                                                                                        kit.firstOf("LEFT still up? (TIP 2 has not come: this load tops LEFT up)",
-                                                                                                kit.when("LeftCellUp").then(
-                                                                                                        kit.firstOf("Time to top LEFT up?",
-                                                                                                                kit.atMatchSeconds(21.3).then(
-                                                                                                                        kit.guarded("Timed out", shortGatherTooLateToTopUpRoundTheHiveSFootToRightParkWall, 3.2,
-                                                                                                                                kit.firstOf("Until L is off the outer lane",
-                                                                                                                                        kit.atMatchSeconds(22.6)),
-                                                                                                                                kit.path("Short gather, too late to top up: R_LEFT_CATCH nose first down the corridor → Short gather, too late to top up: Round the HIVE's foot to RIGHT_PARK_WALL", Paths.path(shortGatherTooLateToTopUpRLeftCatchNoseFirstDownTheCorridor, shortGatherTooLateToTopUpRoundTheHiveSFootToRightParkWall), 5.9))),
-                                                                                                                kit.when("Always").then(
-                                                                                                                        kit.guarded("If Always", shortGatherToppedUpRoundTheHiveSFootToRightParkWall, 3.2,
-                                                                                                                                kit.command("LaunchAll"),
-                                                                                                                                kit.firstOf("Until L is off the outer lane",
-                                                                                                                                        kit.atMatchSeconds(22.6)),
-                                                                                                                                kit.path("Short gather, topped up: R_LEFT_CATCH nose first down the corridor → Short gather, topped up: Round the HIVE's foot to RIGHT_PARK_WALL", Paths.path(shortGatherToppedUpRLeftCatchNoseFirstDownTheCorridor, shortGatherToppedUpRoundTheHiveSFootToRightParkWall), 5.9))))),
-                                                                                                kit.afterMs(150).then(
-                                                                                                        kit.guarded("Timed out", shortGatherTip2CameRoundTheHiveSFootToRightParkWall, 3.2,
-                                                                                                                kit.firstOf("Until L is off the outer lane",
-                                                                                                                        kit.atMatchSeconds(22.6)),
-                                                                                                                kit.path("Short gather, TIP 2 came: R_LEFT_CATCH nose first down the corridor → Short gather, TIP 2 came: Round the HIVE's foot to RIGHT_PARK_WALL", Paths.path(shortGatherTip2CameRLeftCatchNoseFirstDownTheCorridor, shortGatherTip2CameRoundTheHiveSFootToRightParkWall), 5.9))))))))))))));
+                                                                kit.guarded("If LeftCellUp", shortGatherGuardRLeftCatchToRightParkWall, 2.8,
+                                                                        kit.command("LaunchAll"),
+                                                                        kit.path("Short gather: R_LEFT_CATCH to SCORING_FLOWER_STAGING", shortGatherRLeftCatchToScoringFlowerStaging, 1.3, shortGatherGuardScoringFlowerStagingToRightParkWall, 2.9),
+                                                                        kit.command("PickFlower", 8),
+                                                                        kit.path("Short gather: SCORING_FLOWER_STAGING to R_LEFT_CATCH", shortGatherScoringFlowerStagingToRLeftCatch, 1.3, shortGatherGuardRLeftCatchToRightParkWall, 2.8),
+                                                                        kit.firstOf("TIP 2, if LEFT has its 8, has come by now",
+                                                                                kit.atMatchSeconds(19.8)),
+                                                                        kit.firstOf("LEFT still up? (TIP 2 has not come: this load tops LEFT up)",
+                                                                                kit.when("LeftCellUp").then(
+                                                                                        kit.guarded("If LeftCellUp", shortGatherToppedUpRoundTheHiveSFootToRightParkWall, 3.2,
+                                                                                                kit.command("LaunchAll"),
+                                                                                                kit.firstOf("Until L is off the outer lane",
+                                                                                                        kit.atMatchSeconds(22.6)),
+                                                                                                kit.path("Short gather, topped up: R_LEFT_CATCH nose first down the corridor → Short gather, topped up: Round the HIVE's foot to RIGHT_PARK_WALL", Paths.path(shortGatherToppedUpRLeftCatchNoseFirstDownTheCorridor, shortGatherToppedUpRoundTheHiveSFootToRightParkWall), 5.9))),
+                                                                                kit.afterMs(1000).then(
+                                                                                        kit.guarded("Timed out", shortGatherTip2CameRoundTheHiveSFootToRightParkWall, 3.2,
+                                                                                                kit.firstOf("Until L is off the outer lane",
+                                                                                                        kit.atMatchSeconds(22.6)),
+                                                                                                kit.path("Short gather, TIP 2 came: R_LEFT_CATCH nose first down the corridor → Short gather, TIP 2 came: Round the HIVE's foot to RIGHT_PARK_WALL", Paths.path(shortGatherTip2CameRLeftCatchNoseFirstDownTheCorridor, shortGatherTip2CameRoundTheHiveSFootToRightParkWall), 5.9))))))))))));
     }
 }

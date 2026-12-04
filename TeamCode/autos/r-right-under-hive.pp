@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "timestamp": "2026-11-28T04:30:00.000Z",
+  "timestamp": "2026-12-04T01:39:43.403Z",
   "startPoint": {
     "x": 55.6,
     "y": 7.7,
@@ -32,7 +32,7 @@
     {
       "id": "start-garden",
       "color": "#4e79a7",
-      "name": "RIGHT_AUTO_HIVE straight to GARDEN_STAGING",
+      "name": "RIGHT_AUTO_HIVE onto the audience wall to GARDEN_WALL_STAGING",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
@@ -40,20 +40,56 @@
       "waitAfterName": "",
       "kind": "atomic",
       "endPoint": {
-        "x": 11.5,
-        "y": 22.1
+        "x": 26,
+        "y": 8.5
       },
-      "controlPoints": [],
+      "controlPoints": [
+        {
+          "x": 45,
+          "y": 18
+        },
+        {
+          "x": 34,
+          "y": 9
+        }
+      ],
       "heading": {
-        "type": "linear",
+        "type": "piecewise",
         "startDeg": 96.1,
-        "endDeg": 270
+        "endDeg": 180,
+        "degrees": 0,
+        "reverse": false,
+        "piecewiseHeading": {
+          "segments": [
+            {
+              "startProgress": 0,
+              "endProgress": 0.7,
+              "interpolationType": "linear",
+              "reversed": false,
+              "continueFromPrevious": false,
+              "parameters": {
+                "startDeg": 96.1,
+                "endDeg": 180
+              }
+            },
+            {
+              "startProgress": 0.7,
+              "endProgress": 1,
+              "interpolationType": "constant",
+              "reversed": false,
+              "continueFromPrevious": false,
+              "parameters": {
+                "degrees": 180
+              }
+            }
+          ]
+        }
       }
     },
     {
       "id": "garden-park",
       "color": "#f28e2b",
-      "name": "guard after start-garden: GARDEN to RIGHT_PARK_WALL",
+      "name": "guard after start-garden: GARDEN_WALL_STAGING to RIGHT_PARK_WALL",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
@@ -83,8 +119,9 @@
         }
       ],
       "heading": {
-        "type": "constant",
-        "degrees": 270
+        "type": "linear",
+        "startDeg": 180,
+        "endDeg": 270
       }
     },
     {
@@ -93,19 +130,49 @@
       "color": "#6b7280",
       "kind": "atomic",
       "endPoint": {
-        "x": 11.5,
-        "y": 22.1
+        "x": 26,
+        "y": 8.5
       },
       "controlPoints": [],
       "heading": {
         "type": "constant",
-        "degrees": 270
+        "degrees": 180
+      }
+    },
+    {
+      "id": "wall-corridor",
+      "color": "#b07aa1",
+      "name": "GARDEN wall backward off the wall, turning to R_CORRIDOR_IN",
+      "locked": false,
+      "waitBeforeMs": 0,
+      "waitAfterMs": 0,
+      "waitBeforeName": "",
+      "waitAfterName": "",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 61,
+        "y": 30
+      },
+      "controlPoints": [
+        {
+          "x": 34,
+          "y": 12
+        },
+        {
+          "x": 55,
+          "y": 20
+        }
+      ],
+      "heading": {
+        "type": "linear",
+        "startDeg": 180,
+        "endDeg": 268.9
       }
     },
     {
       "id": "garden-left",
       "color": "#b07aa1",
-      "name": "GARDEN backward up the corridor under the HIVE to R_LEFT_CATCH",
+      "name": "R_CORRIDOR_IN straight up the corridor under the HIVE to R_LEFT_CATCH",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
@@ -116,36 +183,10 @@
         "x": 61.4,
         "y": 122.9
       },
-      "controlPoints": [
-        {
-          "x": 30,
-          "y": 12
-        },
-        {
-          "x": 61,
-          "y": 14
-        },
-        {
-          "x": 61,
-          "y": 40
-        },
-        {
-          "x": 61,
-          "y": 70
-        },
-        {
-          "x": 61,
-          "y": 98
-        },
-        {
-          "x": 61,
-          "y": 112
-        }
-      ],
+      "controlPoints": [],
       "heading": {
-        "type": "linear",
-        "startDeg": 270,
-        "endDeg": 268.9
+        "type": "constant",
+        "degrees": 268.9
       }
     },
     {
@@ -375,140 +416,6 @@
       }
     },
     {
-      "id": "left-down-4",
-      "color": "#e15759",
-      "name": "Full lane, late: R_LEFT_CATCH nose first down the corridor",
-      "locked": false,
-      "waitBeforeMs": 0,
-      "waitAfterMs": 0,
-      "waitBeforeName": "",
-      "waitAfterName": "",
-      "kind": "atomic",
-      "endPoint": {
-        "x": 60,
-        "y": 34
-      },
-      "controlPoints": [
-        {
-          "x": 61,
-          "y": 100
-        },
-        {
-          "x": 60.5,
-          "y": 60
-        }
-      ],
-      "heading": {
-        "type": "linear",
-        "startDeg": 268.9,
-        "endDeg": 270
-      }
-    },
-    {
-      "id": "exit-park-7",
-      "color": "#76b7b2",
-      "name": "Full lane, late (guard): Round the HIVE's foot to RIGHT_PARK_WALL",
-      "locked": false,
-      "waitBeforeMs": 0,
-      "waitAfterMs": 0,
-      "waitBeforeName": "",
-      "waitAfterName": "",
-      "kind": "atomic",
-      "endPoint": {
-        "x": 14.5,
-        "y": 92.5
-      },
-      "controlPoints": [
-        {
-          "x": 59,
-          "y": 8
-        },
-        {
-          "x": 26,
-          "y": 12
-        },
-        {
-          "x": 22,
-          "y": 50
-        },
-        {
-          "x": 14,
-          "y": 70
-        }
-      ],
-      "heading": {
-        "type": "constant",
-        "degrees": 270
-      }
-    },
-    {
-      "id": "link-5",
-      "name": "Link (never driven)",
-      "color": "#6b7280",
-      "kind": "atomic",
-      "endPoint": {
-        "x": 60,
-        "y": 34
-      },
-      "controlPoints": [],
-      "heading": {
-        "type": "constant",
-        "degrees": 270
-      }
-    },
-    {
-      "id": "exit-park-8",
-      "color": "#edc948",
-      "name": "Full lane, late: Round the HIVE's foot to RIGHT_PARK_WALL",
-      "locked": false,
-      "waitBeforeMs": 0,
-      "waitAfterMs": 0,
-      "waitBeforeName": "",
-      "waitAfterName": "",
-      "kind": "atomic",
-      "endPoint": {
-        "x": 14.5,
-        "y": 92.5
-      },
-      "controlPoints": [
-        {
-          "x": 59,
-          "y": 8
-        },
-        {
-          "x": 26,
-          "y": 12
-        },
-        {
-          "x": 22,
-          "y": 50
-        },
-        {
-          "x": 14,
-          "y": 70
-        }
-      ],
-      "heading": {
-        "type": "constant",
-        "degrees": 270
-      }
-    },
-    {
-      "id": "link-6",
-      "name": "Link (never driven)",
-      "color": "#6b7280",
-      "kind": "atomic",
-      "endPoint": {
-        "x": 61.4,
-        "y": 122.9
-      },
-      "controlPoints": [],
-      "heading": {
-        "type": "constant",
-        "degrees": 268.9
-      }
-    },
-    {
       "id": "left-sf",
       "color": "#59a14f",
       "name": "R_LEFT_CATCH to SCORING_FLOWER_STAGING",
@@ -607,7 +514,7 @@
       }
     },
     {
-      "id": "link-7",
+      "id": "link-5",
       "name": "Link (never driven)",
       "color": "#6b7280",
       "kind": "atomic",
@@ -721,7 +628,7 @@
       }
     },
     {
-      "id": "link-8",
+      "id": "link-6",
       "name": "Link (never driven)",
       "color": "#6b7280",
       "kind": "atomic",
@@ -732,7 +639,7 @@
       "controlPoints": [],
       "heading": {
         "type": "constant",
-        "degrees": 95.7
+        "degrees": 95.69999999999999
       }
     },
     {
@@ -770,7 +677,7 @@
       }
     },
     {
-      "id": "link-9",
+      "id": "link-7",
       "name": "Link (never driven)",
       "color": "#6b7280",
       "kind": "atomic",
@@ -781,7 +688,7 @@
       "controlPoints": [],
       "heading": {
         "type": "constant",
-        "degrees": 95.7
+        "degrees": 95.69999999999999
       }
     },
     {
@@ -819,45 +726,24 @@
       }
     },
     {
-      "id": "link-10",
+      "id": "link-8",
       "name": "Link (never driven)",
       "color": "#6b7280",
       "kind": "atomic",
       "endPoint": {
-        "x": 61.4,
-        "y": 122.9
+        "x": 59.2,
+        "y": 18.5
       },
       "controlPoints": [],
       "heading": {
         "type": "constant",
-        "degrees": 268.9
+        "degrees": 95.69999999999999
       }
     },
     {
-      "id": "left-sf-2",
+      "id": "right-left-park",
       "color": "#9c755f",
-      "name": "SURE TIP 2: R_LEFT_CATCH to SCORING_FLOWER_STAGING",
-      "locked": false,
-      "waitBeforeMs": 0,
-      "waitAfterMs": 0,
-      "waitBeforeName": "",
-      "waitAfterName": "",
-      "kind": "atomic",
-      "endPoint": {
-        "x": 47.2,
-        "y": 119.3
-      },
-      "controlPoints": [],
-      "heading": {
-        "type": "linear",
-        "startDeg": 268.9,
-        "endDeg": 90
-      }
-    },
-    {
-      "id": "sf-park-2",
-      "color": "#4e79a7",
-      "name": "SURE TIP 2 (guard): SCORING_FLOWER_STAGING to RIGHT_PARK_WALL",
+      "name": "NECTAR 2 lane clear: R_RIGHT_CATCH nose first up the corridor under the HIVE to LEFT_PARK",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
@@ -866,65 +752,66 @@
       "kind": "atomic",
       "endPoint": {
         "x": 14.5,
-        "y": 92.5
+        "y": 117.4
       },
       "controlPoints": [
         {
-          "x": 38,
-          "y": 121
+          "x": 59.5,
+          "y": 40
         },
         {
-          "x": 32.5,
-          "y": 106
-        },
-        {
-          "x": 32.5,
-          "y": 86
-        },
-        {
-          "x": 32.5,
-          "y": 76
-        },
-        {
-          "x": 32.5,
-          "y": 72
-        },
-        {
-          "x": 14.5,
+          "x": 60,
           "y": 70
         },
         {
-          "x": 14.5,
-          "y": 80
+          "x": 61,
+          "y": 100
+        },
+        {
+          "x": 62,
+          "y": 118
+        },
+        {
+          "x": 58,
+          "y": 112
+        },
+        {
+          "x": 40,
+          "y": 106
+        },
+        {
+          "x": 28,
+          "y": 112
         }
       ],
       "heading": {
         "type": "piecewise",
-        "startDeg": 90,
-        "endDeg": 270,
+        "startDeg": 95.7,
+        "endDeg": 0,
         "degrees": 0,
         "reverse": false,
         "piecewiseHeading": {
           "segments": [
             {
               "startProgress": 0,
-              "endProgress": 0.2,
+              "endProgress": 0.55,
+              "interpolationType": "linear",
+              "reversed": false,
+              "continueFromPrevious": false,
+              "parameters": {
+                "startDeg": 95.7,
+                "endDeg": 90
+              }
+            },
+            {
+              "startProgress": 0.55,
+              "endProgress": 1,
               "interpolationType": "linear",
               "reversed": false,
               "continueFromPrevious": false,
               "parameters": {
                 "startDeg": 90,
-                "endDeg": -90
-              }
-            },
-            {
-              "startProgress": 0.2,
-              "endProgress": 1,
-              "interpolationType": "constant",
-              "reversed": false,
-              "continueFromPrevious": false,
-              "parameters": {
-                "degrees": 270
+                "endDeg": 0
               }
             }
           ]
@@ -932,435 +819,24 @@
       }
     },
     {
-      "id": "link-11",
+      "id": "link-9",
       "name": "Link (never driven)",
       "color": "#6b7280",
       "kind": "atomic",
       "endPoint": {
-        "x": 47.2,
-        "y": 119.3
+        "x": 26,
+        "y": 8.5
       },
       "controlPoints": [],
       "heading": {
         "type": "constant",
-        "degrees": 90
+        "degrees": 180
       }
     },
     {
-      "id": "sf-left",
-      "color": "#f28e2b",
-      "name": "SURE TIP 2: SCORING_FLOWER_STAGING to R_LEFT_CATCH",
-      "locked": false,
-      "waitBeforeMs": 0,
-      "waitAfterMs": 0,
-      "waitBeforeName": "",
-      "waitAfterName": "",
-      "kind": "atomic",
-      "endPoint": {
-        "x": 61.4,
-        "y": 122.9
-      },
-      "controlPoints": [],
-      "heading": {
-        "type": "linear",
-        "startDeg": 90,
-        "endDeg": 268.9
-      }
-    },
-    {
-      "id": "left-park",
-      "color": "#59a14f",
-      "name": "SURE TIP 2 (guard): R_LEFT_CATCH to RIGHT_PARK_WALL",
-      "locked": false,
-      "waitBeforeMs": 0,
-      "waitAfterMs": 0,
-      "waitBeforeName": "",
-      "waitAfterName": "",
-      "kind": "atomic",
-      "endPoint": {
-        "x": 14.5,
-        "y": 92.5
-      },
-      "controlPoints": [
-        {
-          "x": 32,
-          "y": 121
-        },
-        {
-          "x": 33,
-          "y": 104
-        },
-        {
-          "x": 33,
-          "y": 86
-        },
-        {
-          "x": 33,
-          "y": 76
-        },
-        {
-          "x": 33,
-          "y": 72
-        },
-        {
-          "x": 14.5,
-          "y": 70
-        },
-        {
-          "x": 14.5,
-          "y": 80
-        }
-      ],
-      "heading": {
-        "type": "piecewise",
-        "startDeg": 268.9,
-        "endDeg": 270,
-        "degrees": 0,
-        "reverse": false,
-        "piecewiseHeading": {
-          "segments": [
-            {
-              "startProgress": 0,
-              "endProgress": 0.2,
-              "interpolationType": "linear",
-              "reversed": false,
-              "continueFromPrevious": false,
-              "parameters": {
-                "startDeg": 268.9,
-                "endDeg": 270
-              }
-            },
-            {
-              "startProgress": 0.2,
-              "endProgress": 1,
-              "interpolationType": "constant",
-              "reversed": false,
-              "continueFromPrevious": false,
-              "parameters": {
-                "degrees": 270
-              }
-            }
-          ]
-        }
-      }
-    },
-    {
-      "id": "link-12",
-      "name": "Link (never driven)",
-      "color": "#6b7280",
-      "kind": "atomic",
-      "endPoint": {
-        "x": 61.4,
-        "y": 122.9
-      },
-      "controlPoints": [],
-      "heading": {
-        "type": "constant",
-        "degrees": 268.9
-      }
-    },
-    {
-      "id": "left-down-2",
-      "color": "#59a14f",
-      "name": "SURE TIP 2, too late to top up: R_LEFT_CATCH nose first down the corridor",
-      "locked": false,
-      "waitBeforeMs": 0,
-      "waitAfterMs": 0,
-      "waitBeforeName": "",
-      "waitAfterName": "",
-      "kind": "atomic",
-      "endPoint": {
-        "x": 60,
-        "y": 34
-      },
-      "controlPoints": [
-        {
-          "x": 61,
-          "y": 100
-        },
-        {
-          "x": 60.5,
-          "y": 60
-        }
-      ],
-      "heading": {
-        "type": "linear",
-        "startDeg": 268.9,
-        "endDeg": 270
-      }
-    },
-    {
-      "id": "exit-park-3",
-      "color": "#e15759",
-      "name": "SURE TIP 2, too late to top up (guard): Round the HIVE's foot to RIGHT_PARK_WALL",
-      "locked": false,
-      "waitBeforeMs": 0,
-      "waitAfterMs": 0,
-      "waitBeforeName": "",
-      "waitAfterName": "",
-      "kind": "atomic",
-      "endPoint": {
-        "x": 14.5,
-        "y": 92.5
-      },
-      "controlPoints": [
-        {
-          "x": 59,
-          "y": 8
-        },
-        {
-          "x": 26,
-          "y": 12
-        },
-        {
-          "x": 22,
-          "y": 50
-        },
-        {
-          "x": 14,
-          "y": 70
-        }
-      ],
-      "heading": {
-        "type": "constant",
-        "degrees": 270
-      }
-    },
-    {
-      "id": "link-13",
-      "name": "Link (never driven)",
-      "color": "#6b7280",
-      "kind": "atomic",
-      "endPoint": {
-        "x": 60,
-        "y": 34
-      },
-      "controlPoints": [],
-      "heading": {
-        "type": "constant",
-        "degrees": 270
-      }
-    },
-    {
-      "id": "exit-park-4",
-      "color": "#76b7b2",
-      "name": "SURE TIP 2, too late to top up: Round the HIVE's foot to RIGHT_PARK_WALL",
-      "locked": false,
-      "waitBeforeMs": 0,
-      "waitAfterMs": 0,
-      "waitBeforeName": "",
-      "waitAfterName": "",
-      "kind": "atomic",
-      "endPoint": {
-        "x": 14.5,
-        "y": 92.5
-      },
-      "controlPoints": [
-        {
-          "x": 59,
-          "y": 8
-        },
-        {
-          "x": 26,
-          "y": 12
-        },
-        {
-          "x": 22,
-          "y": 50
-        },
-        {
-          "x": 14,
-          "y": 70
-        }
-      ],
-      "heading": {
-        "type": "constant",
-        "degrees": 270
-      }
-    },
-    {
-      "id": "link-14",
-      "name": "Link (never driven)",
-      "color": "#6b7280",
-      "kind": "atomic",
-      "endPoint": {
-        "x": 61.4,
-        "y": 122.9
-      },
-      "controlPoints": [],
-      "heading": {
-        "type": "constant",
-        "degrees": 268.9
-      }
-    },
-    {
-      "id": "left-down",
-      "color": "#9c755f",
-      "name": "SURE TIP 2, topped up: R_LEFT_CATCH nose first down the corridor",
-      "locked": false,
-      "waitBeforeMs": 0,
-      "waitAfterMs": 0,
-      "waitBeforeName": "",
-      "waitAfterName": "",
-      "kind": "atomic",
-      "endPoint": {
-        "x": 60,
-        "y": 34
-      },
-      "controlPoints": [
-        {
-          "x": 61,
-          "y": 100
-        },
-        {
-          "x": 60.5,
-          "y": 60
-        }
-      ],
-      "heading": {
-        "type": "linear",
-        "startDeg": 268.9,
-        "endDeg": 270
-      }
-    },
-    {
-      "id": "exit-park",
-      "color": "#4e79a7",
-      "name": "SURE TIP 2, topped up (guard): Round the HIVE's foot to RIGHT_PARK_WALL",
-      "locked": false,
-      "waitBeforeMs": 0,
-      "waitAfterMs": 0,
-      "waitBeforeName": "",
-      "waitAfterName": "",
-      "kind": "atomic",
-      "endPoint": {
-        "x": 14.5,
-        "y": 92.5
-      },
-      "controlPoints": [
-        {
-          "x": 59,
-          "y": 8
-        },
-        {
-          "x": 26,
-          "y": 12
-        },
-        {
-          "x": 22,
-          "y": 50
-        },
-        {
-          "x": 14,
-          "y": 70
-        }
-      ],
-      "heading": {
-        "type": "constant",
-        "degrees": 270
-      }
-    },
-    {
-      "id": "link-15",
-      "name": "Link (never driven)",
-      "color": "#6b7280",
-      "kind": "atomic",
-      "endPoint": {
-        "x": 60,
-        "y": 34
-      },
-      "controlPoints": [],
-      "heading": {
-        "type": "constant",
-        "degrees": 270
-      }
-    },
-    {
-      "id": "exit-park-2",
-      "color": "#f28e2b",
-      "name": "SURE TIP 2, topped up: Round the HIVE's foot to RIGHT_PARK_WALL",
-      "locked": false,
-      "waitBeforeMs": 0,
-      "waitAfterMs": 0,
-      "waitBeforeName": "",
-      "waitAfterName": "",
-      "kind": "atomic",
-      "endPoint": {
-        "x": 14.5,
-        "y": 92.5
-      },
-      "controlPoints": [
-        {
-          "x": 59,
-          "y": 8
-        },
-        {
-          "x": 26,
-          "y": 12
-        },
-        {
-          "x": 22,
-          "y": 50
-        },
-        {
-          "x": 14,
-          "y": 70
-        }
-      ],
-      "heading": {
-        "type": "constant",
-        "degrees": 270
-      }
-    },
-    {
-      "id": "link-16",
-      "name": "Link (never driven)",
-      "color": "#6b7280",
-      "kind": "atomic",
-      "endPoint": {
-        "x": 61.4,
-        "y": 122.9
-      },
-      "controlPoints": [],
-      "heading": {
-        "type": "constant",
-        "degrees": 268.9
-      }
-    },
-    {
-      "id": "left-down-3",
-      "color": "#edc948",
-      "name": "SURE TIP 2, TIP 2 came: R_LEFT_CATCH nose first down the corridor",
-      "locked": false,
-      "waitBeforeMs": 0,
-      "waitAfterMs": 0,
-      "waitBeforeName": "",
-      "waitAfterName": "",
-      "kind": "atomic",
-      "endPoint": {
-        "x": 60,
-        "y": 34
-      },
-      "controlPoints": [
-        {
-          "x": 61,
-          "y": 100
-        },
-        {
-          "x": 60.5,
-          "y": 60
-        }
-      ],
-      "heading": {
-        "type": "linear",
-        "startDeg": 268.9,
-        "endDeg": 270
-      }
-    },
-    {
-      "id": "exit-park-5",
+      "id": "wall-corridor-2",
       "color": "#b07aa1",
-      "name": "SURE TIP 2, TIP 2 came (guard): Round the HIVE's foot to RIGHT_PARK_WALL",
+      "name": "Short gather: GARDEN wall backward off the wall, turning to R_CORRIDOR_IN",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
@@ -1368,103 +844,29 @@
       "waitAfterName": "",
       "kind": "atomic",
       "endPoint": {
-        "x": 14.5,
-        "y": 92.5
+        "x": 61,
+        "y": 30
       },
       "controlPoints": [
         {
-          "x": 59,
-          "y": 8
-        },
-        {
-          "x": 26,
+          "x": 34,
           "y": 12
         },
         {
-          "x": 22,
-          "y": 50
-        },
-        {
-          "x": 14,
-          "y": 70
+          "x": 55,
+          "y": 20
         }
       ],
       "heading": {
-        "type": "constant",
-        "degrees": 270
-      }
-    },
-    {
-      "id": "link-17",
-      "name": "Link (never driven)",
-      "color": "#6b7280",
-      "kind": "atomic",
-      "endPoint": {
-        "x": 60,
-        "y": 34
-      },
-      "controlPoints": [],
-      "heading": {
-        "type": "constant",
-        "degrees": 270
-      }
-    },
-    {
-      "id": "exit-park-6",
-      "color": "#ff9da7",
-      "name": "SURE TIP 2, TIP 2 came: Round the HIVE's foot to RIGHT_PARK_WALL",
-      "locked": false,
-      "waitBeforeMs": 0,
-      "waitAfterMs": 0,
-      "waitBeforeName": "",
-      "waitAfterName": "",
-      "kind": "atomic",
-      "endPoint": {
-        "x": 14.5,
-        "y": 92.5
-      },
-      "controlPoints": [
-        {
-          "x": 59,
-          "y": 8
-        },
-        {
-          "x": 26,
-          "y": 12
-        },
-        {
-          "x": 22,
-          "y": 50
-        },
-        {
-          "x": 14,
-          "y": 70
-        }
-      ],
-      "heading": {
-        "type": "constant",
-        "degrees": 270
-      }
-    },
-    {
-      "id": "link-18",
-      "name": "Link (never driven)",
-      "color": "#6b7280",
-      "kind": "atomic",
-      "endPoint": {
-        "x": 11.5,
-        "y": 22.1
-      },
-      "controlPoints": [],
-      "heading": {
-        "type": "constant",
-        "degrees": 270
+        "type": "linear",
+        "startDeg": 180,
+        "endDeg": 268.9
       }
     },
     {
       "id": "garden-left-2",
       "color": "#4e79a7",
-      "name": "Short gather: GARDEN backward up the corridor under the HIVE to R_LEFT_CATCH",
+      "name": "Short gather: R_CORRIDOR_IN straight up the corridor under the HIVE to R_LEFT_CATCH",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
@@ -1475,36 +877,10 @@
         "x": 61.4,
         "y": 122.9
       },
-      "controlPoints": [
-        {
-          "x": 30,
-          "y": 12
-        },
-        {
-          "x": 61,
-          "y": 14
-        },
-        {
-          "x": 61,
-          "y": 40
-        },
-        {
-          "x": 61,
-          "y": 70
-        },
-        {
-          "x": 61,
-          "y": 98
-        },
-        {
-          "x": 61,
-          "y": 112
-        }
-      ],
+      "controlPoints": [],
       "heading": {
-        "type": "linear",
-        "startDeg": 270,
-        "endDeg": 268.9
+        "type": "constant",
+        "degrees": 268.9
       }
     },
     {
@@ -1585,7 +961,7 @@
       }
     },
     {
-      "id": "link-19",
+      "id": "link-10",
       "name": "Link (never driven)",
       "color": "#6b7280",
       "kind": "atomic",
@@ -1667,7 +1043,7 @@
       }
     },
     {
-      "id": "link-20",
+      "id": "link-11",
       "name": "Link (never driven)",
       "color": "#6b7280",
       "kind": "atomic",
@@ -1719,141 +1095,7 @@
       }
     },
     {
-      "id": "link-21",
-      "name": "Link (never driven)",
-      "color": "#6b7280",
-      "kind": "atomic",
-      "endPoint": {
-        "x": 61.4,
-        "y": 122.9
-      },
-      "controlPoints": [],
-      "heading": {
-        "type": "constant",
-        "degrees": 268.9
-      }
-    },
-    {
-      "id": "left-down-9",
-      "color": "#b07aa1",
-      "name": "Short gather, late: R_LEFT_CATCH nose first down the corridor",
-      "locked": false,
-      "waitBeforeMs": 0,
-      "waitAfterMs": 0,
-      "waitBeforeName": "",
-      "waitAfterName": "",
-      "kind": "atomic",
-      "endPoint": {
-        "x": 60,
-        "y": 34
-      },
-      "controlPoints": [
-        {
-          "x": 61,
-          "y": 100
-        },
-        {
-          "x": 60.5,
-          "y": 60
-        }
-      ],
-      "heading": {
-        "type": "linear",
-        "startDeg": 268.9,
-        "endDeg": 270
-      }
-    },
-    {
-      "id": "exit-park-17",
-      "color": "#ff9da7",
-      "name": "Short gather, late (guard): Round the HIVE's foot to RIGHT_PARK_WALL",
-      "locked": false,
-      "waitBeforeMs": 0,
-      "waitAfterMs": 0,
-      "waitBeforeName": "",
-      "waitAfterName": "",
-      "kind": "atomic",
-      "endPoint": {
-        "x": 14.5,
-        "y": 92.5
-      },
-      "controlPoints": [
-        {
-          "x": 59,
-          "y": 8
-        },
-        {
-          "x": 26,
-          "y": 12
-        },
-        {
-          "x": 22,
-          "y": 50
-        },
-        {
-          "x": 14,
-          "y": 70
-        }
-      ],
-      "heading": {
-        "type": "constant",
-        "degrees": 270
-      }
-    },
-    {
-      "id": "link-22",
-      "name": "Link (never driven)",
-      "color": "#6b7280",
-      "kind": "atomic",
-      "endPoint": {
-        "x": 60,
-        "y": 34
-      },
-      "controlPoints": [],
-      "heading": {
-        "type": "constant",
-        "degrees": 270
-      }
-    },
-    {
-      "id": "exit-park-18",
-      "color": "#9c755f",
-      "name": "Short gather, late: Round the HIVE's foot to RIGHT_PARK_WALL",
-      "locked": false,
-      "waitBeforeMs": 0,
-      "waitAfterMs": 0,
-      "waitBeforeName": "",
-      "waitAfterName": "",
-      "kind": "atomic",
-      "endPoint": {
-        "x": 14.5,
-        "y": 92.5
-      },
-      "controlPoints": [
-        {
-          "x": 59,
-          "y": 8
-        },
-        {
-          "x": 26,
-          "y": 12
-        },
-        {
-          "x": 22,
-          "y": 50
-        },
-        {
-          "x": 14,
-          "y": 70
-        }
-      ],
-      "heading": {
-        "type": "constant",
-        "degrees": 270
-      }
-    },
-    {
-      "id": "link-23",
+      "id": "link-12",
       "name": "Link (never driven)",
       "color": "#6b7280",
       "kind": "atomic",
@@ -1966,7 +1208,7 @@
       }
     },
     {
-      "id": "link-24",
+      "id": "link-13",
       "name": "Link (never driven)",
       "color": "#6b7280",
       "kind": "atomic",
@@ -2079,141 +1321,7 @@
       }
     },
     {
-      "id": "link-25",
-      "name": "Link (never driven)",
-      "color": "#6b7280",
-      "kind": "atomic",
-      "endPoint": {
-        "x": 61.4,
-        "y": 122.9
-      },
-      "controlPoints": [],
-      "heading": {
-        "type": "constant",
-        "degrees": 268.9
-      }
-    },
-    {
-      "id": "left-down-7",
-      "color": "#edc948",
-      "name": "Short gather, too late to top up: R_LEFT_CATCH nose first down the corridor",
-      "locked": false,
-      "waitBeforeMs": 0,
-      "waitAfterMs": 0,
-      "waitBeforeName": "",
-      "waitAfterName": "",
-      "kind": "atomic",
-      "endPoint": {
-        "x": 60,
-        "y": 34
-      },
-      "controlPoints": [
-        {
-          "x": 61,
-          "y": 100
-        },
-        {
-          "x": 60.5,
-          "y": 60
-        }
-      ],
-      "heading": {
-        "type": "linear",
-        "startDeg": 268.9,
-        "endDeg": 270
-      }
-    },
-    {
-      "id": "exit-park-13",
-      "color": "#b07aa1",
-      "name": "Short gather, too late to top up (guard): Round the HIVE's foot to RIGHT_PARK_WALL",
-      "locked": false,
-      "waitBeforeMs": 0,
-      "waitAfterMs": 0,
-      "waitBeforeName": "",
-      "waitAfterName": "",
-      "kind": "atomic",
-      "endPoint": {
-        "x": 14.5,
-        "y": 92.5
-      },
-      "controlPoints": [
-        {
-          "x": 59,
-          "y": 8
-        },
-        {
-          "x": 26,
-          "y": 12
-        },
-        {
-          "x": 22,
-          "y": 50
-        },
-        {
-          "x": 14,
-          "y": 70
-        }
-      ],
-      "heading": {
-        "type": "constant",
-        "degrees": 270
-      }
-    },
-    {
-      "id": "link-26",
-      "name": "Link (never driven)",
-      "color": "#6b7280",
-      "kind": "atomic",
-      "endPoint": {
-        "x": 60,
-        "y": 34
-      },
-      "controlPoints": [],
-      "heading": {
-        "type": "constant",
-        "degrees": 270
-      }
-    },
-    {
-      "id": "exit-park-14",
-      "color": "#ff9da7",
-      "name": "Short gather, too late to top up: Round the HIVE's foot to RIGHT_PARK_WALL",
-      "locked": false,
-      "waitBeforeMs": 0,
-      "waitAfterMs": 0,
-      "waitBeforeName": "",
-      "waitAfterName": "",
-      "kind": "atomic",
-      "endPoint": {
-        "x": 14.5,
-        "y": 92.5
-      },
-      "controlPoints": [
-        {
-          "x": 59,
-          "y": 8
-        },
-        {
-          "x": 26,
-          "y": 12
-        },
-        {
-          "x": 22,
-          "y": 50
-        },
-        {
-          "x": 14,
-          "y": 70
-        }
-      ],
-      "heading": {
-        "type": "constant",
-        "degrees": 270
-      }
-    },
-    {
-      "id": "link-27",
+      "id": "link-14",
       "name": "Link (never driven)",
       "color": "#6b7280",
       "kind": "atomic",
@@ -2295,7 +1403,7 @@
       }
     },
     {
-      "id": "link-28",
+      "id": "link-15",
       "name": "Link (never driven)",
       "color": "#6b7280",
       "kind": "atomic",
@@ -2347,7 +1455,7 @@
       }
     },
     {
-      "id": "link-29",
+      "id": "link-16",
       "name": "Link (never driven)",
       "color": "#6b7280",
       "kind": "atomic",
@@ -2429,7 +1537,7 @@
       }
     },
     {
-      "id": "link-30",
+      "id": "link-17",
       "name": "Link (never driven)",
       "color": "#6b7280",
       "kind": "atomic",
@@ -2481,24 +1589,54 @@
       }
     },
     {
-      "id": "link-31",
+      "id": "link-18",
       "name": "Link (never driven)",
       "color": "#6b7280",
       "kind": "atomic",
       "endPoint": {
-        "x": 59.2,
-        "y": 18.5
+        "x": 61.4,
+        "y": 122.9
       },
       "controlPoints": [],
       "heading": {
         "type": "constant",
-        "degrees": 95.7
+        "degrees": 270
       }
     },
     {
-      "id": "right-left-park",
-      "color": "#9c755f",
-      "name": "NECTAR 2 lane clear: R_RIGHT_CATCH nose first up the corridor under the HIVE to LEFT_PARK",
+      "id": "left-down-4",
+      "color": "#e15759",
+      "name": "Full lane, late: R_LEFT_CATCH nose first down the corridor",
+      "locked": false,
+      "waitBeforeMs": 0,
+      "waitAfterMs": 0,
+      "waitBeforeName": "",
+      "waitAfterName": "",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 60,
+        "y": 34
+      },
+      "controlPoints": [
+        {
+          "x": 61,
+          "y": 100
+        },
+        {
+          "x": 60.5,
+          "y": 60
+        }
+      ],
+      "heading": {
+        "type": "linear",
+        "startDeg": 268.9,
+        "endDeg": 270
+      }
+    },
+    {
+      "id": "exit-park-7",
+      "color": "#76b7b2",
+      "name": "Full lane, late (guard): Round the HIVE's foot to RIGHT_PARK_WALL",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
@@ -2507,70 +1645,977 @@
       "kind": "atomic",
       "endPoint": {
         "x": 14.5,
-        "y": 117.4
+        "y": 92.5
       },
       "controlPoints": [
         {
-          "x": 59.5,
-          "y": 40
+          "x": 59,
+          "y": 8
         },
         {
-          "x": 60,
+          "x": 26,
+          "y": 12
+        },
+        {
+          "x": 22,
+          "y": 50
+        },
+        {
+          "x": 14,
           "y": 70
+        }
+      ],
+      "heading": {
+        "type": "constant",
+        "degrees": 270
+      }
+    },
+    {
+      "id": "link-19",
+      "name": "Link (never driven)",
+      "color": "#6b7280",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 60,
+        "y": 34
+      },
+      "controlPoints": [],
+      "heading": {
+        "type": "constant",
+        "degrees": 270
+      }
+    },
+    {
+      "id": "exit-park-8",
+      "color": "#edc948",
+      "name": "Full lane, late: Round the HIVE's foot to RIGHT_PARK_WALL",
+      "locked": false,
+      "waitBeforeMs": 0,
+      "waitAfterMs": 0,
+      "waitBeforeName": "",
+      "waitAfterName": "",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 14.5,
+        "y": 92.5
+      },
+      "controlPoints": [
+        {
+          "x": 59,
+          "y": 8
         },
         {
-          "x": 61,
-          "y": 100
+          "x": 26,
+          "y": 12
         },
         {
-          "x": 62,
-          "y": 118
+          "x": 22,
+          "y": 50
         },
         {
-          "x": 58,
-          "y": 112
+          "x": 14,
+          "y": 70
+        }
+      ],
+      "heading": {
+        "type": "constant",
+        "degrees": 270
+      }
+    },
+    {
+      "id": "link-20",
+      "name": "Link (never driven)",
+      "color": "#6b7280",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 61.4,
+        "y": 122.9
+      },
+      "controlPoints": [],
+      "heading": {
+        "type": "constant",
+        "degrees": 90
+      }
+    },
+    {
+      "id": "left-sf-2",
+      "color": "#9c755f",
+      "name": "SURE TIP 2: R_LEFT_CATCH to SCORING_FLOWER_STAGING",
+      "locked": false,
+      "waitBeforeMs": 0,
+      "waitAfterMs": 0,
+      "waitBeforeName": "",
+      "waitAfterName": "",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 47.2,
+        "y": 119.3
+      },
+      "controlPoints": [],
+      "heading": {
+        "type": "linear",
+        "startDeg": 268.9,
+        "endDeg": 90
+      }
+    },
+    {
+      "id": "sf-park-2",
+      "color": "#4e79a7",
+      "name": "SURE TIP 2 (guard): SCORING_FLOWER_STAGING to RIGHT_PARK_WALL",
+      "locked": false,
+      "waitBeforeMs": 0,
+      "waitAfterMs": 0,
+      "waitBeforeName": "",
+      "waitAfterName": "",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 14.5,
+        "y": 92.5
+      },
+      "controlPoints": [
+        {
+          "x": 38,
+          "y": 121
         },
         {
-          "x": 40,
+          "x": 32.5,
           "y": 106
         },
         {
-          "x": 28,
-          "y": 112
+          "x": 32.5,
+          "y": 86
+        },
+        {
+          "x": 32.5,
+          "y": 76
+        },
+        {
+          "x": 32.5,
+          "y": 72
+        },
+        {
+          "x": 14.5,
+          "y": 70
+        },
+        {
+          "x": 14.5,
+          "y": 80
         }
       ],
       "heading": {
         "type": "piecewise",
-        "startDeg": 95.7,
-        "endDeg": 0,
+        "startDeg": 90,
+        "endDeg": 270,
         "degrees": 0,
         "reverse": false,
         "piecewiseHeading": {
           "segments": [
             {
               "startProgress": 0,
-              "endProgress": 0.55,
-              "interpolationType": "linear",
-              "reversed": false,
-              "continueFromPrevious": false,
-              "parameters": {
-                "startDeg": 95.7,
-                "endDeg": 90
-              }
-            },
-            {
-              "startProgress": 0.55,
-              "endProgress": 1,
+              "endProgress": 0.2,
               "interpolationType": "linear",
               "reversed": false,
               "continueFromPrevious": false,
               "parameters": {
                 "startDeg": 90,
-                "endDeg": 0
+                "endDeg": -90
+              }
+            },
+            {
+              "startProgress": 0.2,
+              "endProgress": 1,
+              "interpolationType": "constant",
+              "reversed": false,
+              "continueFromPrevious": false,
+              "parameters": {
+                "degrees": 270
               }
             }
           ]
         }
+      }
+    },
+    {
+      "id": "link-21",
+      "name": "Link (never driven)",
+      "color": "#6b7280",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 47.2,
+        "y": 119.3
+      },
+      "controlPoints": [],
+      "heading": {
+        "type": "constant",
+        "degrees": 268.9
+      }
+    },
+    {
+      "id": "sf-left",
+      "color": "#f28e2b",
+      "name": "SURE TIP 2: SCORING_FLOWER_STAGING to R_LEFT_CATCH",
+      "locked": false,
+      "waitBeforeMs": 0,
+      "waitAfterMs": 0,
+      "waitBeforeName": "",
+      "waitAfterName": "",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 61.4,
+        "y": 122.9
+      },
+      "controlPoints": [],
+      "heading": {
+        "type": "linear",
+        "startDeg": 90,
+        "endDeg": 268.9
+      }
+    },
+    {
+      "id": "left-park",
+      "color": "#59a14f",
+      "name": "SURE TIP 2 (guard): R_LEFT_CATCH to RIGHT_PARK_WALL",
+      "locked": false,
+      "waitBeforeMs": 0,
+      "waitAfterMs": 0,
+      "waitBeforeName": "",
+      "waitAfterName": "",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 14.5,
+        "y": 92.5
+      },
+      "controlPoints": [
+        {
+          "x": 32,
+          "y": 121
+        },
+        {
+          "x": 33,
+          "y": 104
+        },
+        {
+          "x": 33,
+          "y": 86
+        },
+        {
+          "x": 33,
+          "y": 76
+        },
+        {
+          "x": 33,
+          "y": 72
+        },
+        {
+          "x": 14.5,
+          "y": 70
+        },
+        {
+          "x": 14.5,
+          "y": 80
+        }
+      ],
+      "heading": {
+        "type": "piecewise",
+        "startDeg": 268.9,
+        "endDeg": 270,
+        "degrees": 0,
+        "reverse": false,
+        "piecewiseHeading": {
+          "segments": [
+            {
+              "startProgress": 0,
+              "endProgress": 0.2,
+              "interpolationType": "linear",
+              "reversed": false,
+              "continueFromPrevious": false,
+              "parameters": {
+                "startDeg": 268.9,
+                "endDeg": 270
+              }
+            },
+            {
+              "startProgress": 0.2,
+              "endProgress": 1,
+              "interpolationType": "constant",
+              "reversed": false,
+              "continueFromPrevious": false,
+              "parameters": {
+                "degrees": 270
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "link-22",
+      "name": "Link (never driven)",
+      "color": "#6b7280",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 61.4,
+        "y": 122.9
+      },
+      "controlPoints": [],
+      "heading": {
+        "type": "constant",
+        "degrees": 270
+      }
+    },
+    {
+      "id": "left-down-2",
+      "color": "#59a14f",
+      "name": "SURE TIP 2, too late to top up: R_LEFT_CATCH nose first down the corridor",
+      "locked": false,
+      "waitBeforeMs": 0,
+      "waitAfterMs": 0,
+      "waitBeforeName": "",
+      "waitAfterName": "",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 60,
+        "y": 34
+      },
+      "controlPoints": [
+        {
+          "x": 61,
+          "y": 100
+        },
+        {
+          "x": 60.5,
+          "y": 60
+        }
+      ],
+      "heading": {
+        "type": "linear",
+        "startDeg": 268.9,
+        "endDeg": 270
+      }
+    },
+    {
+      "id": "exit-park-3",
+      "color": "#e15759",
+      "name": "SURE TIP 2, too late to top up (guard): Round the HIVE's foot to RIGHT_PARK_WALL",
+      "locked": false,
+      "waitBeforeMs": 0,
+      "waitAfterMs": 0,
+      "waitBeforeName": "",
+      "waitAfterName": "",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 14.5,
+        "y": 92.5
+      },
+      "controlPoints": [
+        {
+          "x": 59,
+          "y": 8
+        },
+        {
+          "x": 26,
+          "y": 12
+        },
+        {
+          "x": 22,
+          "y": 50
+        },
+        {
+          "x": 14,
+          "y": 70
+        }
+      ],
+      "heading": {
+        "type": "constant",
+        "degrees": 270
+      }
+    },
+    {
+      "id": "link-23",
+      "name": "Link (never driven)",
+      "color": "#6b7280",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 60,
+        "y": 34
+      },
+      "controlPoints": [],
+      "heading": {
+        "type": "constant",
+        "degrees": 270
+      }
+    },
+    {
+      "id": "exit-park-4",
+      "color": "#76b7b2",
+      "name": "SURE TIP 2, too late to top up: Round the HIVE's foot to RIGHT_PARK_WALL",
+      "locked": false,
+      "waitBeforeMs": 0,
+      "waitAfterMs": 0,
+      "waitBeforeName": "",
+      "waitAfterName": "",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 14.5,
+        "y": 92.5
+      },
+      "controlPoints": [
+        {
+          "x": 59,
+          "y": 8
+        },
+        {
+          "x": 26,
+          "y": 12
+        },
+        {
+          "x": 22,
+          "y": 50
+        },
+        {
+          "x": 14,
+          "y": 70
+        }
+      ],
+      "heading": {
+        "type": "constant",
+        "degrees": 270
+      }
+    },
+    {
+      "id": "link-24",
+      "name": "Link (never driven)",
+      "color": "#6b7280",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 61.4,
+        "y": 122.9
+      },
+      "controlPoints": [],
+      "heading": {
+        "type": "constant",
+        "degrees": 270
+      }
+    },
+    {
+      "id": "left-down",
+      "color": "#9c755f",
+      "name": "SURE TIP 2, topped up: R_LEFT_CATCH nose first down the corridor",
+      "locked": false,
+      "waitBeforeMs": 0,
+      "waitAfterMs": 0,
+      "waitBeforeName": "",
+      "waitAfterName": "",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 60,
+        "y": 34
+      },
+      "controlPoints": [
+        {
+          "x": 61,
+          "y": 100
+        },
+        {
+          "x": 60.5,
+          "y": 60
+        }
+      ],
+      "heading": {
+        "type": "linear",
+        "startDeg": 268.9,
+        "endDeg": 270
+      }
+    },
+    {
+      "id": "exit-park",
+      "color": "#4e79a7",
+      "name": "SURE TIP 2, topped up (guard): Round the HIVE's foot to RIGHT_PARK_WALL",
+      "locked": false,
+      "waitBeforeMs": 0,
+      "waitAfterMs": 0,
+      "waitBeforeName": "",
+      "waitAfterName": "",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 14.5,
+        "y": 92.5
+      },
+      "controlPoints": [
+        {
+          "x": 59,
+          "y": 8
+        },
+        {
+          "x": 26,
+          "y": 12
+        },
+        {
+          "x": 22,
+          "y": 50
+        },
+        {
+          "x": 14,
+          "y": 70
+        }
+      ],
+      "heading": {
+        "type": "constant",
+        "degrees": 270
+      }
+    },
+    {
+      "id": "link-25",
+      "name": "Link (never driven)",
+      "color": "#6b7280",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 60,
+        "y": 34
+      },
+      "controlPoints": [],
+      "heading": {
+        "type": "constant",
+        "degrees": 270
+      }
+    },
+    {
+      "id": "exit-park-2",
+      "color": "#f28e2b",
+      "name": "SURE TIP 2, topped up: Round the HIVE's foot to RIGHT_PARK_WALL",
+      "locked": false,
+      "waitBeforeMs": 0,
+      "waitAfterMs": 0,
+      "waitBeforeName": "",
+      "waitAfterName": "",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 14.5,
+        "y": 92.5
+      },
+      "controlPoints": [
+        {
+          "x": 59,
+          "y": 8
+        },
+        {
+          "x": 26,
+          "y": 12
+        },
+        {
+          "x": 22,
+          "y": 50
+        },
+        {
+          "x": 14,
+          "y": 70
+        }
+      ],
+      "heading": {
+        "type": "constant",
+        "degrees": 270
+      }
+    },
+    {
+      "id": "link-26",
+      "name": "Link (never driven)",
+      "color": "#6b7280",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 61.4,
+        "y": 122.9
+      },
+      "controlPoints": [],
+      "heading": {
+        "type": "constant",
+        "degrees": 270
+      }
+    },
+    {
+      "id": "left-down-3",
+      "color": "#edc948",
+      "name": "SURE TIP 2, TIP 2 came: R_LEFT_CATCH nose first down the corridor",
+      "locked": false,
+      "waitBeforeMs": 0,
+      "waitAfterMs": 0,
+      "waitBeforeName": "",
+      "waitAfterName": "",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 60,
+        "y": 34
+      },
+      "controlPoints": [
+        {
+          "x": 61,
+          "y": 100
+        },
+        {
+          "x": 60.5,
+          "y": 60
+        }
+      ],
+      "heading": {
+        "type": "linear",
+        "startDeg": 268.9,
+        "endDeg": 270
+      }
+    },
+    {
+      "id": "exit-park-5",
+      "color": "#b07aa1",
+      "name": "SURE TIP 2, TIP 2 came (guard): Round the HIVE's foot to RIGHT_PARK_WALL",
+      "locked": false,
+      "waitBeforeMs": 0,
+      "waitAfterMs": 0,
+      "waitBeforeName": "",
+      "waitAfterName": "",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 14.5,
+        "y": 92.5
+      },
+      "controlPoints": [
+        {
+          "x": 59,
+          "y": 8
+        },
+        {
+          "x": 26,
+          "y": 12
+        },
+        {
+          "x": 22,
+          "y": 50
+        },
+        {
+          "x": 14,
+          "y": 70
+        }
+      ],
+      "heading": {
+        "type": "constant",
+        "degrees": 270
+      }
+    },
+    {
+      "id": "link-27",
+      "name": "Link (never driven)",
+      "color": "#6b7280",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 60,
+        "y": 34
+      },
+      "controlPoints": [],
+      "heading": {
+        "type": "constant",
+        "degrees": 270
+      }
+    },
+    {
+      "id": "exit-park-6",
+      "color": "#ff9da7",
+      "name": "SURE TIP 2, TIP 2 came: Round the HIVE's foot to RIGHT_PARK_WALL",
+      "locked": false,
+      "waitBeforeMs": 0,
+      "waitAfterMs": 0,
+      "waitBeforeName": "",
+      "waitAfterName": "",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 14.5,
+        "y": 92.5
+      },
+      "controlPoints": [
+        {
+          "x": 59,
+          "y": 8
+        },
+        {
+          "x": 26,
+          "y": 12
+        },
+        {
+          "x": 22,
+          "y": 50
+        },
+        {
+          "x": 14,
+          "y": 70
+        }
+      ],
+      "heading": {
+        "type": "constant",
+        "degrees": 270
+      }
+    },
+    {
+      "id": "link-28",
+      "name": "Link (never driven)",
+      "color": "#6b7280",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 61.4,
+        "y": 122.9
+      },
+      "controlPoints": [],
+      "heading": {
+        "type": "constant",
+        "degrees": 270
+      }
+    },
+    {
+      "id": "left-down-9",
+      "color": "#b07aa1",
+      "name": "Short gather, late: R_LEFT_CATCH nose first down the corridor",
+      "locked": false,
+      "waitBeforeMs": 0,
+      "waitAfterMs": 0,
+      "waitBeforeName": "",
+      "waitAfterName": "",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 60,
+        "y": 34
+      },
+      "controlPoints": [
+        {
+          "x": 61,
+          "y": 100
+        },
+        {
+          "x": 60.5,
+          "y": 60
+        }
+      ],
+      "heading": {
+        "type": "linear",
+        "startDeg": 268.9,
+        "endDeg": 270
+      }
+    },
+    {
+      "id": "exit-park-17",
+      "color": "#ff9da7",
+      "name": "Short gather, late (guard): Round the HIVE's foot to RIGHT_PARK_WALL",
+      "locked": false,
+      "waitBeforeMs": 0,
+      "waitAfterMs": 0,
+      "waitBeforeName": "",
+      "waitAfterName": "",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 14.5,
+        "y": 92.5
+      },
+      "controlPoints": [
+        {
+          "x": 59,
+          "y": 8
+        },
+        {
+          "x": 26,
+          "y": 12
+        },
+        {
+          "x": 22,
+          "y": 50
+        },
+        {
+          "x": 14,
+          "y": 70
+        }
+      ],
+      "heading": {
+        "type": "constant",
+        "degrees": 270
+      }
+    },
+    {
+      "id": "link-29",
+      "name": "Link (never driven)",
+      "color": "#6b7280",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 60,
+        "y": 34
+      },
+      "controlPoints": [],
+      "heading": {
+        "type": "constant",
+        "degrees": 270
+      }
+    },
+    {
+      "id": "exit-park-18",
+      "color": "#9c755f",
+      "name": "Short gather, late: Round the HIVE's foot to RIGHT_PARK_WALL",
+      "locked": false,
+      "waitBeforeMs": 0,
+      "waitAfterMs": 0,
+      "waitBeforeName": "",
+      "waitAfterName": "",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 14.5,
+        "y": 92.5
+      },
+      "controlPoints": [
+        {
+          "x": 59,
+          "y": 8
+        },
+        {
+          "x": 26,
+          "y": 12
+        },
+        {
+          "x": 22,
+          "y": 50
+        },
+        {
+          "x": 14,
+          "y": 70
+        }
+      ],
+      "heading": {
+        "type": "constant",
+        "degrees": 270
+      }
+    },
+    {
+      "id": "link-30",
+      "name": "Link (never driven)",
+      "color": "#6b7280",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 61.4,
+        "y": 122.9
+      },
+      "controlPoints": [],
+      "heading": {
+        "type": "constant",
+        "degrees": 270
+      }
+    },
+    {
+      "id": "left-down-7",
+      "color": "#edc948",
+      "name": "Short gather, too late to top up: R_LEFT_CATCH nose first down the corridor",
+      "locked": false,
+      "waitBeforeMs": 0,
+      "waitAfterMs": 0,
+      "waitBeforeName": "",
+      "waitAfterName": "",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 60,
+        "y": 34
+      },
+      "controlPoints": [
+        {
+          "x": 61,
+          "y": 100
+        },
+        {
+          "x": 60.5,
+          "y": 60
+        }
+      ],
+      "heading": {
+        "type": "linear",
+        "startDeg": 268.9,
+        "endDeg": 270
+      }
+    },
+    {
+      "id": "exit-park-13",
+      "color": "#b07aa1",
+      "name": "Short gather, too late to top up (guard): Round the HIVE's foot to RIGHT_PARK_WALL",
+      "locked": false,
+      "waitBeforeMs": 0,
+      "waitAfterMs": 0,
+      "waitBeforeName": "",
+      "waitAfterName": "",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 14.5,
+        "y": 92.5
+      },
+      "controlPoints": [
+        {
+          "x": 59,
+          "y": 8
+        },
+        {
+          "x": 26,
+          "y": 12
+        },
+        {
+          "x": 22,
+          "y": 50
+        },
+        {
+          "x": 14,
+          "y": 70
+        }
+      ],
+      "heading": {
+        "type": "constant",
+        "degrees": 270
+      }
+    },
+    {
+      "id": "link-31",
+      "name": "Link (never driven)",
+      "color": "#6b7280",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 60,
+        "y": 34
+      },
+      "controlPoints": [],
+      "heading": {
+        "type": "constant",
+        "degrees": 270
+      }
+    },
+    {
+      "id": "exit-park-14",
+      "color": "#ff9da7",
+      "name": "Short gather, too late to top up: Round the HIVE's foot to RIGHT_PARK_WALL",
+      "locked": false,
+      "waitBeforeMs": 0,
+      "waitAfterMs": 0,
+      "waitBeforeName": "",
+      "waitAfterName": "",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 14.5,
+        "y": 92.5
+      },
+      "controlPoints": [
+        {
+          "x": 59,
+          "y": 8
+        },
+        {
+          "x": 26,
+          "y": 12
+        },
+        {
+          "x": 22,
+          "y": 50
+        },
+        {
+          "x": 14,
+          "y": 70
+        }
+      ],
+      "heading": {
+        "type": "constant",
+        "degrees": 270
       }
     }
   ],
@@ -2755,6 +2800,10 @@
     },
     {
       "kind": "path",
+      "lineId": "wall-corridor"
+    },
+    {
+      "kind": "path",
       "lineId": "garden-left"
     },
     {
@@ -2787,26 +2836,6 @@
     },
     {
       "kind": "path",
-      "lineId": "left-down-4"
-    },
-    {
-      "kind": "path",
-      "lineId": "exit-park-7"
-    },
-    {
-      "kind": "path",
-      "lineId": "link-5"
-    },
-    {
-      "kind": "path",
-      "lineId": "exit-park-8"
-    },
-    {
-      "kind": "path",
-      "lineId": "link-6"
-    },
-    {
-      "kind": "path",
       "lineId": "left-sf"
     },
     {
@@ -2815,7 +2844,7 @@
     },
     {
       "kind": "path",
-      "lineId": "link-7"
+      "lineId": "link-5"
     },
     {
       "kind": "path",
@@ -2827,7 +2856,7 @@
     },
     {
       "kind": "path",
-      "lineId": "link-8"
+      "lineId": "link-6"
     },
     {
       "kind": "path",
@@ -2835,7 +2864,7 @@
     },
     {
       "kind": "path",
-      "lineId": "link-9"
+      "lineId": "link-7"
     },
     {
       "kind": "path",
@@ -2843,91 +2872,19 @@
     },
     {
       "kind": "path",
-      "lineId": "link-10"
+      "lineId": "link-8"
     },
     {
       "kind": "path",
-      "lineId": "left-sf-2"
+      "lineId": "right-left-park"
     },
     {
       "kind": "path",
-      "lineId": "sf-park-2"
+      "lineId": "link-9"
     },
     {
       "kind": "path",
-      "lineId": "link-11"
-    },
-    {
-      "kind": "path",
-      "lineId": "sf-left"
-    },
-    {
-      "kind": "path",
-      "lineId": "left-park"
-    },
-    {
-      "kind": "path",
-      "lineId": "link-12"
-    },
-    {
-      "kind": "path",
-      "lineId": "left-down-2"
-    },
-    {
-      "kind": "path",
-      "lineId": "exit-park-3"
-    },
-    {
-      "kind": "path",
-      "lineId": "link-13"
-    },
-    {
-      "kind": "path",
-      "lineId": "exit-park-4"
-    },
-    {
-      "kind": "path",
-      "lineId": "link-14"
-    },
-    {
-      "kind": "path",
-      "lineId": "left-down"
-    },
-    {
-      "kind": "path",
-      "lineId": "exit-park"
-    },
-    {
-      "kind": "path",
-      "lineId": "link-15"
-    },
-    {
-      "kind": "path",
-      "lineId": "exit-park-2"
-    },
-    {
-      "kind": "path",
-      "lineId": "link-16"
-    },
-    {
-      "kind": "path",
-      "lineId": "left-down-3"
-    },
-    {
-      "kind": "path",
-      "lineId": "exit-park-5"
-    },
-    {
-      "kind": "path",
-      "lineId": "link-17"
-    },
-    {
-      "kind": "path",
-      "lineId": "exit-park-6"
-    },
-    {
-      "kind": "path",
-      "lineId": "link-18"
+      "lineId": "wall-corridor-2"
     },
     {
       "kind": "path",
@@ -2939,7 +2896,7 @@
     },
     {
       "kind": "path",
-      "lineId": "link-19"
+      "lineId": "link-10"
     },
     {
       "kind": "path",
@@ -2951,7 +2908,7 @@
     },
     {
       "kind": "path",
-      "lineId": "link-20"
+      "lineId": "link-11"
     },
     {
       "kind": "path",
@@ -2959,27 +2916,7 @@
     },
     {
       "kind": "path",
-      "lineId": "link-21"
-    },
-    {
-      "kind": "path",
-      "lineId": "left-down-9"
-    },
-    {
-      "kind": "path",
-      "lineId": "exit-park-17"
-    },
-    {
-      "kind": "path",
-      "lineId": "link-22"
-    },
-    {
-      "kind": "path",
-      "lineId": "exit-park-18"
-    },
-    {
-      "kind": "path",
-      "lineId": "link-23"
+      "lineId": "link-12"
     },
     {
       "kind": "path",
@@ -2991,7 +2928,7 @@
     },
     {
       "kind": "path",
-      "lineId": "link-24"
+      "lineId": "link-13"
     },
     {
       "kind": "path",
@@ -3003,27 +2940,7 @@
     },
     {
       "kind": "path",
-      "lineId": "link-25"
-    },
-    {
-      "kind": "path",
-      "lineId": "left-down-7"
-    },
-    {
-      "kind": "path",
-      "lineId": "exit-park-13"
-    },
-    {
-      "kind": "path",
-      "lineId": "link-26"
-    },
-    {
-      "kind": "path",
-      "lineId": "exit-park-14"
-    },
-    {
-      "kind": "path",
-      "lineId": "link-27"
+      "lineId": "link-14"
     },
     {
       "kind": "path",
@@ -3035,7 +2952,7 @@
     },
     {
       "kind": "path",
-      "lineId": "link-28"
+      "lineId": "link-15"
     },
     {
       "kind": "path",
@@ -3043,7 +2960,7 @@
     },
     {
       "kind": "path",
-      "lineId": "link-29"
+      "lineId": "link-16"
     },
     {
       "kind": "path",
@@ -3055,7 +2972,7 @@
     },
     {
       "kind": "path",
-      "lineId": "link-30"
+      "lineId": "link-17"
     },
     {
       "kind": "path",
@@ -3063,11 +2980,147 @@
     },
     {
       "kind": "path",
+      "lineId": "link-18"
+    },
+    {
+      "kind": "path",
+      "lineId": "left-down-4"
+    },
+    {
+      "kind": "path",
+      "lineId": "exit-park-7"
+    },
+    {
+      "kind": "path",
+      "lineId": "link-19"
+    },
+    {
+      "kind": "path",
+      "lineId": "exit-park-8"
+    },
+    {
+      "kind": "path",
+      "lineId": "link-20"
+    },
+    {
+      "kind": "path",
+      "lineId": "left-sf-2"
+    },
+    {
+      "kind": "path",
+      "lineId": "sf-park-2"
+    },
+    {
+      "kind": "path",
+      "lineId": "link-21"
+    },
+    {
+      "kind": "path",
+      "lineId": "sf-left"
+    },
+    {
+      "kind": "path",
+      "lineId": "left-park"
+    },
+    {
+      "kind": "path",
+      "lineId": "link-22"
+    },
+    {
+      "kind": "path",
+      "lineId": "left-down-2"
+    },
+    {
+      "kind": "path",
+      "lineId": "exit-park-3"
+    },
+    {
+      "kind": "path",
+      "lineId": "link-23"
+    },
+    {
+      "kind": "path",
+      "lineId": "exit-park-4"
+    },
+    {
+      "kind": "path",
+      "lineId": "link-24"
+    },
+    {
+      "kind": "path",
+      "lineId": "left-down"
+    },
+    {
+      "kind": "path",
+      "lineId": "exit-park"
+    },
+    {
+      "kind": "path",
+      "lineId": "link-25"
+    },
+    {
+      "kind": "path",
+      "lineId": "exit-park-2"
+    },
+    {
+      "kind": "path",
+      "lineId": "link-26"
+    },
+    {
+      "kind": "path",
+      "lineId": "left-down-3"
+    },
+    {
+      "kind": "path",
+      "lineId": "exit-park-5"
+    },
+    {
+      "kind": "path",
+      "lineId": "link-27"
+    },
+    {
+      "kind": "path",
+      "lineId": "exit-park-6"
+    },
+    {
+      "kind": "path",
+      "lineId": "link-28"
+    },
+    {
+      "kind": "path",
+      "lineId": "left-down-9"
+    },
+    {
+      "kind": "path",
+      "lineId": "exit-park-17"
+    },
+    {
+      "kind": "path",
+      "lineId": "link-29"
+    },
+    {
+      "kind": "path",
+      "lineId": "exit-park-18"
+    },
+    {
+      "kind": "path",
+      "lineId": "link-30"
+    },
+    {
+      "kind": "path",
+      "lineId": "left-down-7"
+    },
+    {
+      "kind": "path",
+      "lineId": "exit-park-13"
+    },
+    {
+      "kind": "path",
       "lineId": "link-31"
     },
     {
       "kind": "path",
-      "lineId": "right-left-park"
+      "lineId": "exit-park-14"
     }
   ],
   "fieldPoints": [],
@@ -3130,11 +3183,6 @@
       }
     },
     "points": {
-      "GARDEN_STAGING": [
-        11.5,
-        22.1,
-        270
-      ],
       "SCORING_FLOWER_STAGING": [
         47.2,
         119.3,
@@ -3179,10 +3227,20 @@
         14.5,
         117.4,
         0
+      ],
+      "GARDEN_WALL_STAGING": [
+        26,
+        8.5,
+        180
+      ],
+      "R_CORRIDOR_IN": [
+        61,
+        30,
+        268.9
       ]
     },
     "pathEnds": {
-      "start-garden": "GARDEN_STAGING",
+      "start-garden": "GARDEN_WALL_STAGING",
       "garden-park": "RIGHT_PARK_WALL",
       "left-sf": "SCORING_FLOWER_STAGING",
       "sf-park": "RIGHT_PARK_WALL",
@@ -3233,7 +3291,9 @@
       "exit-park-19": "RIGHT_PARK_WALL",
       "exit-park-20": "RIGHT_PARK_WALL",
       "start-hive": "RIGHT_AUTO_HIVE",
-      "right-left-park": "LEFT_PARK"
+      "right-left-park": "LEFT_PARK",
+      "wall-corridor": "R_CORRIDOR_IN",
+      "wall-corridor-2": "R_CORRIDOR_IN"
     },
     "cards": [
       {
@@ -3261,7 +3321,7 @@
       {
         "id": "c4-gardengather",
         "kind": "action",
-        "name": "GardenGather",
+        "name": "GardenGatherAlongWall",
         "timeoutS": 5.5
       },
       {
@@ -3275,6 +3335,13 @@
             ],
             "cards": [
               {
+                "id": "c-wall-corridor",
+                "kind": "path",
+                "lineId": "wall-corridor",
+                "park": false,
+                "through": true
+              },
+              {
                 "id": "c33-garden-left",
                 "kind": "path",
                 "lineId": "garden-left",
@@ -3287,6 +3354,7 @@
                 "rows": [
                   {
                     "afterMs": 22300,
+                    "matchClock": true,
                     "cards": [
                       {
                         "id": "c35-hold",
@@ -3313,8 +3381,7 @@
                         "lineId": "exit-park-10",
                         "park": true
                       }
-                    ],
-                    "matchClock": true
+                    ]
                   },
                   {
                     "when": [
@@ -3327,108 +3394,45 @@
                         "name": "LaunchAll"
                       },
                       {
-                        "id": "c32-check",
+                        "id": "c5-left-sf",
+                        "kind": "path",
+                        "lineId": "left-sf",
+                        "park": false
+                      },
+                      {
+                        "id": "c6-pickflower",
+                        "kind": "action",
+                        "name": "PickFlower",
+                        "timeoutS": 8
+                      },
+                      {
+                        "id": "c7-sf-down",
+                        "kind": "path",
+                        "lineId": "sf-down",
+                        "park": false
+                      },
+                      {
+                        "id": "c202-check",
                         "kind": "firstOf",
-                        "label": "Time for the SCORING FLOWER?",
+                        "label": "RIGHT up already? (TIP 2 came in time for L's NECTAR 2: fire, park left)",
                         "rows": [
                           {
-                            "afterMs": 16000,
+                            "afterMs": 300,
                             "cards": [
                               {
-                                "id": "c29-hold",
+                                "id": "c11-check",
                                 "kind": "firstOf",
-                                "label": "Until L is off the outer lane",
+                                "label": "RIGHT up? (TIP 2 came)",
                                 "rows": [
                                   {
-                                    "afterMs": 22600,
+                                    "afterMs": 24200,
                                     "matchClock": true,
-                                    "cards": []
-                                  }
-                                ]
-                              },
-                              {
-                                "id": "c30-left-down",
-                                "kind": "path",
-                                "lineId": "left-down-4",
-                                "park": false,
-                                "through": true
-                              },
-                              {
-                                "id": "c31-exit-park",
-                                "kind": "path",
-                                "lineId": "exit-park-8",
-                                "park": true
-                              }
-                            ],
-                            "matchClock": true
-                          },
-                          {
-                            "when": [
-                              "Always"
-                            ],
-                            "cards": [
-                              {
-                                "id": "c5-left-sf",
-                                "kind": "path",
-                                "lineId": "left-sf",
-                                "park": false
-                              },
-                              {
-                                "id": "c6-pickflower",
-                                "kind": "action",
-                                "name": "PickFlower",
-                                "timeoutS": 8
-                              },
-                              {
-                                "id": "c7-sf-down",
-                                "kind": "path",
-                                "lineId": "sf-down",
-                                "park": false
-                              },
-                              {
-                                "id": "c202-check",
-                                "kind": "firstOf",
-                                "label": "RIGHT up already? (TIP 2 came in time for L's NECTAR 2: fire, park left)",
-                                "rows": [
-                                  {
-                                    "afterMs": 300,
                                     "cards": [
                                       {
-                                        "id": "c11-check",
-                                        "kind": "firstOf",
-                                        "label": "RIGHT up? (TIP 2 came)",
-                                        "rows": [
-                                          {
-                                            "afterMs": 24200,
-                                            "cards": [
-                                              {
-                                                "id": "c10-right-park",
-                                                "kind": "path",
-                                                "lineId": "right-park-3",
-                                                "park": true
-                                              }
-                                            ],
-                                            "matchClock": true
-                                          },
-                                          {
-                                            "when": [
-                                              "RightCellUp"
-                                            ],
-                                            "cards": [
-                                              {
-                                                "id": "c8-launchall",
-                                                "kind": "action",
-                                                "name": "LaunchAll"
-                                              },
-                                              {
-                                                "id": "c9-right-park",
-                                                "kind": "path",
-                                                "lineId": "right-park-2",
-                                                "park": true
-                                              }
-                                            ]
-                                          }
-                                        ]
+                                        "id": "c10-right-park",
+                                        "kind": "path",
+                                        "lineId": "right-park-3",
+                                        "park": true
                                       }
                                     ]
                                   },
@@ -3438,19 +3442,37 @@
                                     ],
                                     "cards": [
                                       {
-                                        "id": "c203-launchall",
+                                        "id": "c8-launchall",
                                         "kind": "action",
                                         "name": "LaunchAll"
                                       },
                                       {
-                                        "id": "c201-right-left-park",
+                                        "id": "c9-right-park",
                                         "kind": "path",
-                                        "lineId": "right-left-park",
+                                        "lineId": "right-park-2",
                                         "park": true
                                       }
                                     ]
                                   }
                                 ]
+                              }
+                            ]
+                          },
+                          {
+                            "when": [
+                              "RightCellUp"
+                            ],
+                            "cards": [
+                              {
+                                "id": "c203-launchall",
+                                "kind": "action",
+                                "name": "LaunchAll"
+                              },
+                              {
+                                "id": "c201-right-left-park",
+                                "kind": "path",
+                                "lineId": "right-left-park",
+                                "park": true
                               }
                             ]
                           }
@@ -3466,6 +3488,13 @@
             "afterMs": 100,
             "cards": [
               {
+                "id": "c-wall-corridor-2",
+                "kind": "path",
+                "lineId": "wall-corridor-2",
+                "park": false,
+                "through": true
+              },
+              {
                 "id": "c59-garden-left",
                 "kind": "path",
                 "lineId": "garden-left-2",
@@ -3478,6 +3507,7 @@
                 "rows": [
                   {
                     "afterMs": 22300,
+                    "matchClock": true,
                     "cards": [
                       {
                         "id": "c61-hold",
@@ -3504,8 +3534,7 @@
                         "lineId": "exit-park-20",
                         "park": true
                       }
-                    ],
-                    "matchClock": true
+                    ]
                   },
                   {
                     "when": [
@@ -3518,15 +3547,52 @@
                         "name": "LaunchAll"
                       },
                       {
-                        "id": "c58-check",
+                        "id": "c51-left-sf",
+                        "kind": "path",
+                        "lineId": "left-sf-3",
+                        "park": false
+                      },
+                      {
+                        "id": "c52-pickflower",
+                        "kind": "action",
+                        "name": "PickFlower",
+                        "timeoutS": 8
+                      },
+                      {
+                        "id": "c53-sf-left",
+                        "kind": "path",
+                        "lineId": "sf-left-2",
+                        "park": false
+                      },
+                      {
+                        "id": "c54-hold",
                         "kind": "firstOf",
-                        "label": "Time for the SCORING FLOWER?",
+                        "label": "TIP 2, if LEFT has its 8, has come by now",
                         "rows": [
                           {
-                            "afterMs": 16000,
+                            "afterMs": 19800,
+                            "matchClock": true,
+                            "cards": []
+                          }
+                        ]
+                      },
+                      {
+                        "id": "c50-check",
+                        "kind": "firstOf",
+                        "label": "LEFT still up? (TIP 2 has not come: this load tops LEFT up)",
+                        "rows": [
+                          {
+                            "when": [
+                              "LeftCellUp"
+                            ],
                             "cards": [
                               {
-                                "id": "c55-hold",
+                                "id": "c39-launchall",
+                                "kind": "action",
+                                "name": "LaunchAll"
+                              },
+                              {
+                                "id": "c40-hold",
                                 "kind": "firstOf",
                                 "label": "Until L is off the outer lane",
                                 "rows": [
@@ -3538,174 +3604,47 @@
                                 ]
                               },
                               {
-                                "id": "c56-left-down",
+                                "id": "c41-left-down",
                                 "kind": "path",
-                                "lineId": "left-down-9",
+                                "lineId": "left-down-6",
                                 "park": false,
                                 "through": true
                               },
                               {
-                                "id": "c57-exit-park",
+                                "id": "c42-exit-park",
                                 "kind": "path",
-                                "lineId": "exit-park-18",
+                                "lineId": "exit-park-12",
                                 "park": true
                               }
-                            ],
-                            "matchClock": true
+                            ]
                           },
                           {
-                            "when": [
-                              "Always"
-                            ],
+                            "afterMs": 1000,
                             "cards": [
                               {
-                                "id": "c51-left-sf",
-                                "kind": "path",
-                                "lineId": "left-sf-3",
-                                "park": false
-                              },
-                              {
-                                "id": "c52-pickflower",
-                                "kind": "action",
-                                "name": "PickFlower",
-                                "timeoutS": 8
-                              },
-                              {
-                                "id": "c53-sf-left",
-                                "kind": "path",
-                                "lineId": "sf-left-2",
-                                "park": false
-                              },
-                              {
-                                "id": "c54-hold",
+                                "id": "c47-hold",
                                 "kind": "firstOf",
-                                "label": "TIP 2, if LEFT has its 8, has come by now",
+                                "label": "Until L is off the outer lane",
                                 "rows": [
                                   {
-                                    "afterMs": 19800,
+                                    "afterMs": 22600,
                                     "matchClock": true,
                                     "cards": []
                                   }
                                 ]
                               },
                               {
-                                "id": "c50-check",
-                                "kind": "firstOf",
-                                "label": "LEFT still up? (TIP 2 has not come: this load tops LEFT up)",
-                                "rows": [
-                                  {
-                                    "when": [
-                                      "LeftCellUp"
-                                    ],
-                                    "cards": [
-                                      {
-                                        "id": "c46-check",
-                                        "kind": "firstOf",
-                                        "label": "Time to top LEFT up?",
-                                        "rows": [
-                                          {
-                                            "afterMs": 21300,
-                                            "cards": [
-                                              {
-                                                "id": "c43-hold",
-                                                "kind": "firstOf",
-                                                "label": "Until L is off the outer lane",
-                                                "rows": [
-                                                  {
-                                                    "afterMs": 22600,
-                                                    "matchClock": true,
-                                                    "cards": []
-                                                  }
-                                                ]
-                                              },
-                                              {
-                                                "id": "c44-left-down",
-                                                "kind": "path",
-                                                "lineId": "left-down-7",
-                                                "park": false,
-                                                "through": true
-                                              },
-                                              {
-                                                "id": "c45-exit-park",
-                                                "kind": "path",
-                                                "lineId": "exit-park-14",
-                                                "park": true
-                                              }
-                                            ],
-                                            "matchClock": true
-                                          },
-                                          {
-                                            "when": [
-                                              "Always"
-                                            ],
-                                            "cards": [
-                                              {
-                                                "id": "c39-launchall",
-                                                "kind": "action",
-                                                "name": "LaunchAll"
-                                              },
-                                              {
-                                                "id": "c40-hold",
-                                                "kind": "firstOf",
-                                                "label": "Until L is off the outer lane",
-                                                "rows": [
-                                                  {
-                                                    "afterMs": 22600,
-                                                    "matchClock": true,
-                                                    "cards": []
-                                                  }
-                                                ]
-                                              },
-                                              {
-                                                "id": "c41-left-down",
-                                                "kind": "path",
-                                                "lineId": "left-down-6",
-                                                "park": false,
-                                                "through": true
-                                              },
-                                              {
-                                                "id": "c42-exit-park",
-                                                "kind": "path",
-                                                "lineId": "exit-park-12",
-                                                "park": true
-                                              }
-                                            ]
-                                          }
-                                        ]
-                                      }
-                                    ]
-                                  },
-                                  {
-                                    "afterMs": 150,
-                                    "cards": [
-                                      {
-                                        "id": "c47-hold",
-                                        "kind": "firstOf",
-                                        "label": "Until L is off the outer lane",
-                                        "rows": [
-                                          {
-                                            "afterMs": 22600,
-                                            "matchClock": true,
-                                            "cards": []
-                                          }
-                                        ]
-                                      },
-                                      {
-                                        "id": "c48-left-down",
-                                        "kind": "path",
-                                        "lineId": "left-down-8",
-                                        "park": false,
-                                        "through": true
-                                      },
-                                      {
-                                        "id": "c49-exit-park",
-                                        "kind": "path",
-                                        "lineId": "exit-park-16",
-                                        "park": true
-                                      }
-                                    ]
-                                  }
-                                ]
+                                "id": "c48-left-down",
+                                "kind": "path",
+                                "lineId": "left-down-8",
+                                "park": false,
+                                "through": true
+                              },
+                              {
+                                "id": "c49-exit-park",
+                                "kind": "path",
+                                "lineId": "exit-park-16",
+                                "park": true
                               }
                             ]
                           }
@@ -3776,7 +3715,6 @@
       "c62-left-down": "exit-park-19"
     },
     "teamSpots": [
-      "GARDEN_STAGING",
       "LEFT_PARK",
       "RIGHT_AUTO_HIVE",
       "RIGHT_START",
