@@ -107,9 +107,10 @@ public final class TeleOpConfig {
 
     /**
      * The most launch speed trim the D-pad can set, ticks per second either way (mentor, 18 Nov
-     * 2026). A press past it stops at it. Clamped to [0, 500]; NaN or negative is the default, 150.
+     * 2026). A press past it stops at it. Clamped to [0, 500]; NaN or negative is the default, 500
+     * (mentor, 4 Dec 2026: 150 was not low enough on 20245 with its new transfer; it was 150).
      */
-    public static double maxLauncherTrimTps = 150.0;
+    public static double maxLauncherTrimTps = 500.0;
 
     /**
      * The speed table follows the range during a feed too, so a volley fired while the robot moves

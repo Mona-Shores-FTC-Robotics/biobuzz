@@ -120,7 +120,7 @@ public class LaunchTrimLineTest {
         assertEquals(15.0, BasicDriveTeleOp.trimCap(-3.0, 15.0, 45.0), 1e-9);
         assertEquals(45.0, BasicDriveTeleOp.trimCap(400.0, 15.0, 45.0), 1e-9);
         assertEquals(0.0, BasicDriveTeleOp.trimCap(0.0, 15.0, 45.0), 1e-9);
-        assertEquals(150.0, BasicDriveTeleOp.trimCap(TeleOpConfig.maxLauncherTrimTps, 150.0, 500.0), 1e-9);
+        assertEquals(500.0, BasicDriveTeleOp.trimCap(TeleOpConfig.maxLauncherTrimTps, 500.0, 500.0), 1e-9);
         assertEquals(180.0, BasicDriveTeleOp.trimCap(TeleOpConfig.maxAimTrimDeg, 180.0, 180.0), 1e-9);
     }
 

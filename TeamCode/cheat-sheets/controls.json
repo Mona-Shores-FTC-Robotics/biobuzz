@@ -108,7 +108,7 @@
     "launcherTargetTps": 1595.0,
     "launcherTrimStepTps": 25.0,
     "launcherTrimFineStepTps": 10.0,
-    "maxLauncherTrimTps": 150.0,
+    "maxLauncherTrimTps": 500.0,
     "launcherKeepSpinningAfterSquareS": 3.0,
     "staleStickCancelsAfterS": 0.6
   },
