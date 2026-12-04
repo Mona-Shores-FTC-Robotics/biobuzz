@@ -694,11 +694,29 @@ public class BasicDriveTeleOp extends RobotOpMode {
      * 7 Nov 2026). The trim is on every shot, Square's included.
      */
     static String launchTrimLine(double trimTps) {
-        if (trimTps == 0.0) return Display.huge("LAUNCH TRIM 0", false);
+        return launchTrimLine(trimTps, 0.0);
+    }
+
+    /**
+     * {@link #launchTrimLine(double)} on a robot with a launch speed offset
+     * ({@code LaunchSpeedTable.robotOffsetTicksPerSecond}, its {@code RobotDifferences} line): the offset follows
+     * the trim, "LAUNCH TRIM 0 (robot +35)", so nobody looks for a trim that has moved into the robot's own
+     * number (4 Dec 2026: 20245's +35). The colour is still the trim's. An offset of 0, or NaN, shows nothing.
+     */
+    static String launchTrimLine(double trimTps, double robotOffsetTps) {
+        String robot = robotOffsetTps == 0.0 || Double.isNaN(robotOffsetTps) ? ""
+                : String.format(Locale.US, " (robot %+.0f)", robotOffsetTps);
+        if (trimTps == 0.0) return Display.huge("LAUNCH TRIM 0" + robot, false);
         // Whole ticks unless a step left a fraction (a fine step typed as 2.5): then to 0.1.
         String format = trimTps == Math.rint(trimTps) ? "LAUNCH TRIM %+.0f" : "LAUNCH TRIM %+.1f";
-        return Display.huge(String.format(Locale.US, format, trimTps),
+        return Display.huge(String.format(Locale.US, format, trimTps) + robot,
                 trimTps > 0.0 ? Display.Level.OK : Display.Level.FAULT);
+    }
+
+    /** For the log: ", robot offset +35" on a robot with a launch speed offset, else empty. Pure. */
+    static String robotOffsetNote(double robotOffsetTps) {
+        return robotOffsetTps == 0.0 || Double.isNaN(robotOffsetTps) ? ""
+                : String.format(Locale.US, ", robot offset %+.0f", robotOffsetTps);
     }
 
     /**
@@ -1067,7 +1085,7 @@ public class BasicDriveTeleOp extends RobotOpMode {
         if (!TurretSubsystem.lockedForward) {
             display.line(turretModeLine(turretMode == TurretMode.AIM));
         }
-        display.line(launchTrimLine(launcherTrimTps));
+        display.line(launchTrimLine(launcherTrimTps, LaunchSpeedTable.robotOffset()));
         if (nectarBoostHeld) display.line(nectarBoostLine(nectarBoostTps));
         display.line(launcherLine(launcherOwner.spinning(), robot.launcher.atSpeed()));
         display.line(piecesLine(robot.colorSensor.lane().count(), robot.colorSensor.full()));
@@ -1644,11 +1662,12 @@ public class BasicDriveTeleOp extends RobotOpMode {
                 : !open && spunUpByFire ? "SPINNING UP: feeds at launch speed"
                 : !open ? "WAITING: an enforced gate is closed"
                 : gates.anyWouldBlock() ? "fired; a gate would have blocked it (shadow)" : "fired; gates clear";
-        return String.format(Locale.US, "fire (%s): launcher %.0f/%.0f ticks/s%s, %s, aim %s (%s), trim %+.1f°, turret %s, %s, gates %s → %s",
+        return String.format(Locale.US, "fire (%s): launcher %.0f/%.0f ticks/s%s%s, %s, aim %s (%s), trim %+.1f°, turret %s, %s, gates %s → %s",
                 circleAimFires ? "driver's Circle, aim then fire" : spotStallFires && !circleFires
                         ? "Square stalled, Circle's AIM shot" : "driver's Circle",
                 (robot.launcher.leftTicksPerSecond() + robot.launcher.rightTicksPerSecond()) / 2.0,
                 robot.launcher.target(), launcherOwner.spinning() ? "" : " (idle)",
+                robotOffsetNote(LaunchSpeedTable.robotOffset()),
                 nectarBoostNote(nectarBoostHeld, nectarBoostTps),
                 Double.isNaN(aimErrorDeg) ? "unknown" : String.format(Locale.US, "%+.1f°", aimErrorDeg),
                 aimer.source(), aimer.trimDeg(), turretMode, where, gates.summary(), outcome);
@@ -1821,10 +1840,12 @@ public class BasicDriveTeleOp extends RobotOpMode {
         tableFromSpot = fromSpot;
         if (launcherOwner.spinning()) sendLaunchSpeed();
         log.event(Double.isNaN(next)
-                ? String.format(Locale.US, "launcher: speed table %s, configured speed %.0f ticks/s",
-                        LaunchSpeedTable.enabled ? "has no rows" : "off", launchSpeed())
-                : String.format(Locale.US, "launcher: speed table %.0f ticks/s at %.0f in (%s), launch speed %.0f%s",
-                        next, range, fromSpot ? "launch spot" : rangeSource(), launchSpeed(),
+                ? String.format(Locale.US, "launcher: speed table %s, configured speed %.0f ticks/s%s",
+                        LaunchSpeedTable.enabled ? "has no rows" : "off", launchSpeed(),
+                        robotOffsetNote(LaunchSpeedTable.robotOffset()))
+                : String.format(Locale.US, "launcher: speed table %.0f ticks/s at %.0f in (%s)%s, launch speed %.0f%s",
+                        next, range, fromSpot ? "launch spot" : rangeSource(),
+                        robotOffsetNote(LaunchSpeedTable.robotOffset()), launchSpeed(),
                         feeding ? " during the feed" : ""));
     }
 

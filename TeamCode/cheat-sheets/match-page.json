@@ -91,8 +91,13 @@
       "145": "<big><big><big><b><font color=\"#4CAF50\">LAUNCH TRIM +145</font></b></big></big></big>",
       "150": "<big><big><big><b><font color=\"#4CAF50\">LAUNCH TRIM +150</font></b></big></big></big>"
     }},
+    {"id": "launchTrimRobot", "shownWhen": "In launchTrim's place on a robot with a launch speed offset (LaunchSpeedTable.robotOffsetTicksPerSecond, its RobotDifferences line; 20245's +35): the offset follows the trim (keys are the trim).", "samples": {
+      "0": "<big><big><big><b>LAUNCH TRIM 0 (robot +35)</b></big></big></big>",
+      "10": "<big><big><big><b><font color=\"#4CAF50\">LAUNCH TRIM +10 (robot +35)</font></b></big></big></big>",
+      "-10": "<big><big><big><b><font color=\"#E53935\">LAUNCH TRIM -10 (robot +35)</font></b></big></big></big>"
+    }},
     {"id": "nectarBoost", "shownWhen": "While the operator holds the NECTAR boost (Cross): the boost in the launch speed, ticks/s; \"off\" while LauncherSubsystem.nectarBoostTicksPerSecond is 0.", "samples": {
-      "held": "<big><big><big><b><font color=\"#FFB300\">NECTAR BOOST +40</font></b></big></big></big>",
+      "held": "<big><big><big><b><font color=\"#FFB300\">NECTAR BOOST +55</font></b></big></big></big>",
       "off": "<big><big><big><b><font color=\"#E53935\">NECTAR BOOST 0: OFF</font></b></big></big></big>"
     }},
     {"id": "launcher", "shownWhen": "Always: IDLE while nothing spins the launcher, SPIN while it spins up, READY at speed.", "samples": {

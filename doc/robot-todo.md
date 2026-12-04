@@ -663,11 +663,11 @@ missed shot, so the checks below in this order decide it.
 - [ ] **The NECTAR 2 shot:** `LaunchOneAimed` from 109° at `NECTAR_RIGHT_CATCH`, the turret about 45° right of
       forward. Five times. **Good:** the NECTAR goes in and the log's `LaunchOneAimed fed … 1 shots detected`.
 - [ ] **The NECTAR shot's speed boost** (20245 first, the fixed-wheel launcher with the flat hood; NECTAR row ON;
-      Panels → LauncherSubsystem → `nectarBoostTicksPerSecond`, 40 to start (mentor, 4 Dec 2026; the wheel dips suggest about 110), 0 is off; branch
+      Panels → LauncherSubsystem → `nectarBoostTicksPerSecond`, 55 to start (mentor, 4 Dec 2026), 0 is off; branch
       `claude/launch-one-aimed-nectar-boost`). `LaunchOneAimed` asks for the launch speed plus this number, and
       nothing else does. From `NECTAR_LEFT_CATCH`, then from `NECTAR_RIGHT_CATCH`, fire the human player's NECTAR
-      five times at each of 0, 40 and up in steps of 20 until it scores and then stops scoring, filmed. An Auto has no
-      operator trim, so the shot is the table plus this number. **Good:** a boost
+      five times at each of 0, 55 and steps of 10 either side of 55, filmed. On 20245 the shot is the table + 35
+      (its robot offset) + the boost: table + 90 at 55. **Good:** a boost
       at which the NECTAR goes in at both spots; take the middle of the boosts that score. The log's
       `LaunchOneAimed opened the gate, …, NECTAR boost N ticks/s` states what each shot ran, `launcher: … plus the
       NECTAR boost N: … ticks/s asked` the speed asked (from the `CatchNectar` hold on), and `launcher: NECTAR boost
@@ -675,6 +675,15 @@ missed shot, so the checks below in this order decide it.
       and waits for it (no POLLEN flies long). **Report** the boost, per spot if they differ, and whether 19429
       needs another (a `RobotDifferences` line); the number goes to the PR. **Stop:** no boost up to 400 (the cap)
       scores: the NECTAR's miss is not speed alone, say where it lands.
+- [ ] **20245's +35 launch speed offset** (same branch; `RobotDifferences`, `LaunchSpeedTable.robotOffsetTicksPerSecond`;
+      from Brady's shooting on 3 Dec 2026: POLLEN always in at trim +30 to +40). The Match page reads
+      `LAUNCH TRIM 0 (robot +35)`, and **Brady's old trim numbers now read 35 lower** (his +40 is about +5).
+      (a) Basic Drive, trim at 0: POLLEN scores from the usual marks, five loads. (b) The same with a NECTAR load and
+      Cross held (the check below). (c) An Auto (R-Solo, then one paired Auto): every `LaunchAll` volley still scores
+      with the +35 on it; the log's `launcher: speed table … robot offset +35 in it` shows it. **Good:** all
+      three with the trim left at 0. **Stop:** POLLEN goes long in the Auto or from the far marks: say from which
+      spots and by how much trim it came back, and the offset changes in its `RobotDifferences` line. 19429 stays
+      at 0 until someone shoots it.
 - [ ] **The operator's NECTAR boost in TeleOp** (same branch and number; Basic Drive, 20245 first, a load of NECTAR
       only, HIVE upright). The operator holds Cross, the Match page shows `NECTAR BOOST +N`, the launcher line
       goes back to READY, then the driver fires (Circle). From each spot where POLLEN scores without the boost

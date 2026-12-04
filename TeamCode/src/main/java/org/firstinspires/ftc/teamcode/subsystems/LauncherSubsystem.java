@@ -166,20 +166,20 @@ public class LauncherSubsystem implements Subsystem {
      * ({@link #nectarBoost()}). The subsystem itself never adds it: a caller asks for the boosted speed with
      * {@link #spinUp(double)}, so {@link #atSpeed()} is about the boosted speed.
      *
-     * <p><b>40 is the mentor's chosen starting value (4 Dec 2026), not a measured one</b>: below the estimate, to
-     * step up on the robot. The mentor runs POLLEN at the table plus 40 of operator trim and wants NECTAR at the
-     * table plus 80 in the TeleOp, so the boost over the plain speed is 40. An Auto has no operator trim: there
-     * the NECTAR shot is the table plus this number. The estimate is about 110 (20245's TeleOp logs of
-     * 3 Dec 2026, 683 counted shots, the fixed-wheel launcher with the flat hood): a POLLEN pulls the wheels down
-     * about 95 ticks/s (median), a NECTAR about 204 (main cluster 160 to 260), so a NECTAR most likely leaves about
-     * 110 ticks/s slower than a POLLEN at the same setting, and it flies low at the speed a POLLEN scores at). That
-     * last step is an inference from the dips, not a measured release speed. The checks that find the number are in
-     * {@code doc/robot-todo.md}.
+     * <p><b>55 is the mentor's starting value (4 Dec 2026), from shooting, not yet a measured optimum.</b> On
+     * 20245 on 3 Dec 2026 (the new fixed-wheel launcher and transfer, hood C; Brady's shooting, the mentor's
+     * summary, as operator trim over the table): POLLEN always went in at +30 to +40, both pieces mostly at +40
+     * to +80, and at +80 to +100 NECTAR basically always went in and POLLEN basically always missed. 20245's
+     * robot offset is +35 ({@code RobotDifferences}, the middle of POLLEN's band), so 55 puts its NECTAR at the
+     * table plus 90, the middle of NECTAR's band. 19429 has no measurement of its own yet: it shares this
+     * number over an offset of 0. An earlier estimate of about 110, from how much further a NECTAR pulls the
+     * wheels down than a POLLEN (20245's TeleOp logs of 3 Dec 2026: about 204 against 95 ticks/s), overstated
+     * the gap. The checks that confirm the number are in {@code doc/robot-todo.md}.
      *
      * <p>A boost no bigger than {@link #toleranceTicksPerSecond} would not make {@link #spinUp(double)} start
      * "at speed" over, so a caller that puts the boost on or takes it off also calls {@link #rearmAtSpeed()}.
      */
-    public static double nectarBoostTicksPerSecond = 40.0;
+    public static double nectarBoostTicksPerSecond = 55.0;
 
     /**
      * The most {@link #nectarBoostTicksPerSecond} may add, ticks per second: a guard against a Panels typo (1100

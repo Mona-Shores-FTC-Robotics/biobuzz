@@ -489,8 +489,11 @@ public final class LaunchCards {
                             "launcher: %.0f in (%s) is past the speed table, not believed: configured %.0f ticks/s%s",
                             range, where, tps, boostNote(tps, boost)));
                 } else {
-                    log.accept(String.format(Locale.US, "launcher: speed table %.0f ticks/s for %.0f in (%s)%s",
-                            tps, range, where, boostNote(tps, boost)));
+                    double offset = LaunchSpeedTable.robotOffset();
+                    log.accept(String.format(Locale.US, "launcher: speed table %.0f ticks/s for %.0f in (%s)%s%s",
+                            tps, range, where,
+                            offset == 0.0 ? "" : String.format(Locale.US, ", robot offset %+.0f in it", offset),
+                            boostNote(tps, boost)));
                 }
             }
             @Override public boolean atSpeed() { return robot.launcher.atSpeed(); }
