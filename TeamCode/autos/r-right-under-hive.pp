@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "timestamp": "2026-12-04T05:07:27.951Z",
+  "timestamp": "2026-12-04T05:38:25.935Z",
   "startPoint": {
     "x": 55.6,
     "y": 7.7,
@@ -862,9 +862,9 @@
       }
     },
     {
-      "id": "right-left-park-late",
+      "id": "right-left-park-late-up",
       "color": "#9c755f",
-      "name": "TIP 3 fired late: R_RIGHT_CATCH nose first up the corridor under the HIVE to LEFT_PARK",
+      "name": "TIP 3 fired late: R_RIGHT_CATCH nose first up the corridor under the HIVE to R_LEFT_EXIT",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
@@ -872,7 +872,7 @@
       "waitAfterName": "",
       "kind": "atomic",
       "endPoint": {
-        "x": 14.5,
+        "x": 61.5,
         "y": 117.4
       },
       "controlPoints": [
@@ -887,56 +887,31 @@
         {
           "x": 61.5,
           "y": 100
-        },
-        {
-          "x": 62,
-          "y": 118
-        },
-        {
-          "x": 61.5,
-          "y": 112
-        },
-        {
-          "x": 40,
-          "y": 106
-        },
-        {
-          "x": 28,
-          "y": 112
         }
       ],
       "heading": {
-        "type": "piecewise",
-        "startDeg": 95.7,
-        "endDeg": 0,
-        "degrees": 0,
-        "reverse": false,
-        "piecewiseHeading": {
-          "segments": [
-            {
-              "startProgress": 0,
-              "endProgress": 0.55,
-              "interpolationType": "linear",
-              "reversed": false,
-              "continueFromPrevious": false,
-              "parameters": {
-                "startDeg": 95.7,
-                "endDeg": 90
-              }
-            },
-            {
-              "startProgress": 0.55,
-              "endProgress": 1,
-              "interpolationType": "linear",
-              "reversed": false,
-              "continueFromPrevious": false,
-              "parameters": {
-                "startDeg": 90,
-                "endDeg": 0
-              }
-            }
-          ]
-        }
+        "type": "constant",
+        "degrees": 95.7
+      }
+    },
+    {
+      "id": "right-left-park-late",
+      "color": "#9c755f",
+      "name": "TIP 3 fired late: R_LEFT_EXIT straight across to LEFT_PARK (no turn, above where missed balls land)",
+      "locked": false,
+      "waitBeforeMs": 0,
+      "waitAfterMs": 0,
+      "waitBeforeName": "",
+      "waitAfterName": "",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 14.5,
+        "y": 117.4
+      },
+      "controlPoints": [],
+      "heading": {
+        "type": "constant",
+        "degrees": 95.7
       }
     },
     {
@@ -955,9 +930,9 @@
       }
     },
     {
-      "id": "right-left-park",
+      "id": "right-left-park-up",
       "color": "#9c755f",
-      "name": "NECTAR 2 lane clear: R_RIGHT_CATCH nose first up the corridor under the HIVE to LEFT_PARK",
+      "name": "NECTAR 2 lane clear: R_RIGHT_CATCH nose first up the corridor under the HIVE to R_LEFT_EXIT",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
@@ -965,7 +940,7 @@
       "waitAfterName": "",
       "kind": "atomic",
       "endPoint": {
-        "x": 14.5,
+        "x": 61.5,
         "y": 117.4
       },
       "controlPoints": [
@@ -980,56 +955,31 @@
         {
           "x": 61.5,
           "y": 100
-        },
-        {
-          "x": 62,
-          "y": 118
-        },
-        {
-          "x": 61.5,
-          "y": 112
-        },
-        {
-          "x": 40,
-          "y": 106
-        },
-        {
-          "x": 28,
-          "y": 112
         }
       ],
       "heading": {
-        "type": "piecewise",
-        "startDeg": 95.7,
-        "endDeg": 0,
-        "degrees": 0,
-        "reverse": false,
-        "piecewiseHeading": {
-          "segments": [
-            {
-              "startProgress": 0,
-              "endProgress": 0.55,
-              "interpolationType": "linear",
-              "reversed": false,
-              "continueFromPrevious": false,
-              "parameters": {
-                "startDeg": 95.7,
-                "endDeg": 90
-              }
-            },
-            {
-              "startProgress": 0.55,
-              "endProgress": 1,
-              "interpolationType": "linear",
-              "reversed": false,
-              "continueFromPrevious": false,
-              "parameters": {
-                "startDeg": 90,
-                "endDeg": 0
-              }
-            }
-          ]
-        }
+        "type": "constant",
+        "degrees": 95.7
+      }
+    },
+    {
+      "id": "right-left-park",
+      "color": "#9c755f",
+      "name": "NECTAR 2 lane clear: R_LEFT_EXIT straight across to LEFT_PARK (no turn, above where missed balls land)",
+      "locked": false,
+      "waitBeforeMs": 0,
+      "waitAfterMs": 0,
+      "waitBeforeName": "",
+      "waitAfterName": "",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 14.5,
+        "y": 117.4
+      },
+      "controlPoints": [],
+      "heading": {
+        "type": "constant",
+        "degrees": 95.7
       }
     },
     {
@@ -3122,11 +3072,19 @@
     },
     {
       "kind": "path",
+      "lineId": "right-left-park-late-up"
+    },
+    {
+      "kind": "path",
       "lineId": "right-left-park-late"
     },
     {
       "kind": "path",
       "lineId": "link-10"
+    },
+    {
+      "kind": "path",
+      "lineId": "right-left-park-up"
     },
     {
       "kind": "path",
@@ -3487,6 +3445,11 @@
         9,
         20.5,
         270
+      ],
+      "R_LEFT_EXIT": [
+        61.5,
+        117.4,
+        95.7
       ]
     },
     "pathEnds": {
@@ -3545,7 +3508,9 @@
       "tip2-left-park": "LEFT_PARK",
       "right-left-park-late": "LEFT_PARK",
       "garden-sweep": "GARDEN_SWEEP_END",
-      "garden-sweep-2": "GARDEN_SWEEP_END"
+      "garden-sweep-2": "GARDEN_SWEEP_END",
+      "right-left-park-up": "R_LEFT_EXIT",
+      "right-left-park-late-up": "R_LEFT_EXIT"
     },
     "cards": [
       {
@@ -3730,6 +3695,13 @@
                                         "name": "LaunchAll"
                                       },
                                       {
+                                        "id": "c-right-left-park-late-up",
+                                        "kind": "path",
+                                        "lineId": "right-left-park-late-up",
+                                        "park": false,
+                                        "through": true
+                                      },
+                                      {
                                         "id": "c9-right-park",
                                         "kind": "path",
                                         "lineId": "right-left-park-late",
@@ -3750,6 +3722,13 @@
                                 "id": "c203-launchall",
                                 "kind": "action",
                                 "name": "LaunchAll"
+                              },
+                              {
+                                "id": "c-right-left-park-up",
+                                "kind": "path",
+                                "lineId": "right-left-park-up",
+                                "park": false,
+                                "through": true
                               },
                               {
                                 "id": "c201-right-left-park",
