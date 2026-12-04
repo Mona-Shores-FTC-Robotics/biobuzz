@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "timestamp": "2026-12-04T21:02:58.000Z",
+  "timestamp": "2026-12-04T21:11:49.168Z",
   "startPoint": {
     "x": 55.6,
     "y": 7.7,
@@ -156,7 +156,7 @@
     {
       "id": "line-rnc-offset-to-flower",
       "color": "#edc948",
-      "name": "RIGHT_AUTO_OFFSET to R_GARDEN_WALL (onto the alliance wall, turned early)",
+      "name": "RIGHT_AUTO_OFFSET straight to R_GARDEN_WALL (turned early)",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
@@ -167,16 +167,7 @@
         "x": 7,
         "y": 20.5
       },
-      "controlPoints": [
-        {
-          "x": 40,
-          "y": 24
-        },
-        {
-          "x": 20,
-          "y": 21
-        }
-      ],
+      "controlPoints": [],
       "heading": {
         "type": "piecewise",
         "startDeg": 61,
