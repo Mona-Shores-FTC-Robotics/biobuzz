@@ -99,6 +99,21 @@ public final class InitOptions implements AutoKit.Picks {
         wasDown = down;
     }
 
+    /**
+     * Starts the CHOICE row {@code option} on choice {@code index} instead of its first, before the drive team
+     * touches it: a robot's own default (20245's NECTAR ON, {@code BuiltAuto}). The D-pad changes it as any
+     * other pick. No such row, a bad index, or after PLAY: nothing.
+     */
+    public void preset(String option, int index) {
+        if (locked) return;
+        for (int i = 0; i < options.length; i++) {
+            if (options[i].name.equals(option) && options[i].kind == AutoOption.Kind.CHOICE
+                    && index >= 0 && index < options[i].choices.size()) {
+                choice[i] = index == 0 ? -1 : index;
+            }
+        }
+    }
+
     /** PLAY: the picks hold for the match. */
     public void lock() {
         locked = true;

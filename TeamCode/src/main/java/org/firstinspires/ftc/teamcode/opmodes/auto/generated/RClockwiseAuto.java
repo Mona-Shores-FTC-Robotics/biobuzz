@@ -21,7 +21,7 @@ public final class RClockwiseAuto {
     public static final String SOURCE = "r-clockwise.pp";
 
     /** When the .pp was saved, Michigan time (empty if unknown); the OpMode's name on the Driver Station ends with it. */
-    public static final String SAVED = "11-28|5:00PM";
+    public static final String SAVED = "12-03|2:18PM";
 
     /** Registered robot commands this Auto uses; checked when the OpMode initialises. */
     public static final String[] COMMANDS = {"CallNectar", "CatchNectar", "GardenGather", "LaunchAll", "LaunchAllAimed", "LaunchOneAimed", "PickFlower", "SpinUp"};
@@ -136,13 +136,20 @@ public final class RClockwiseAuto {
                                 kit.command("CallNectar"),
                                 kit.path("NECTAR_LEFT_CATCH: turn the intake to the LOADING ZONE", nectarLeftCatchTurnTheIntakeToTheLoadingZone, 0.4, catchParkToRightPark, 1.9),
                                 kit.commandAwayFromPark("LaunchAllAimed", 2),
-                                kit.firstOf("Optional earned NECTAR: receive until 16.2 s", kit.command("CatchNectar"),
-                                        kit.atMatchSeconds(16.2),
+                                kit.firstOf("NECTAR 1 already in, from the roll during the volley? (fire it at LEFT; else hold for it)",
                                         kit.when("NectarIn").then(
-                                                kit.firstOf("Left still up for the extra NECTAR?",
+                                                kit.firstOf("LEFT still up? (fire the NECTAR that came in during the volley)",
                                                         kit.when("CellLastSeenUp").then(
                                                                 kit.command("LaunchOneAimed", 1.6)),
-                                                        kit.afterMs(80)))),
+                                                        kit.afterMs(150))),
+                                        kit.afterMs(0).then(
+                                                kit.firstOf("Optional earned NECTAR: receive until 16.2 s", kit.command("CatchNectar"),
+                                                        kit.atMatchSeconds(16.2),
+                                                        kit.when("NectarIn").then(
+                                                                kit.firstOf("Left still up for the extra NECTAR?",
+                                                                        kit.when("CellLastSeenUp").then(
+                                                                                kit.command("LaunchOneAimed", 1.6)),
+                                                                        kit.afterMs(80)))))),
                                 kit.firstOf("Time for the scoring FLOWER: before 17.6 s",
                                         kit.atMatchSeconds(17.6).then(
                                                 kit.guarded("Timed out", catchParkToRightPark, 1.9,

@@ -12,6 +12,7 @@ import org.firstinspires.ftc.teamcode.subsystems.FeedGateSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.FlowerStickSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.IndicatorSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.IntakeSubsystem;
+import org.firstinspires.ftc.teamcode.subsystems.LaunchSpeedTable;
 import org.firstinspires.ftc.teamcode.subsystems.PrefeedSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.TurretSubsystem;
 import org.firstinspires.ftc.teamcode.vision.CameraMount;
@@ -145,6 +146,30 @@ public final class RobotDifferences {
                         + " sooner; -1 was good in Panels (mentor, 21 Nov 2026)",
                 () -> GardenGather.driveIn.extraDepthIn = -1.0);
         differs(RobotIdentity.TEAM_19429,
+                "GARDEN gather in one motion (mentor, 3 Dec 2026: no settings to change, make it work): an Auto's"
+                        + " corner gather hands over 1 in out of the corner instead of backing out to GARDEN_STAGING"
+                        + " (0.71 s at 23:54), so R-RightUnderHive goes straight into its wall sweep; and the line-up"
+                        + " (0.69 s) is skipped when the drive in ends within 7 in of it (the Auto's drive ends 4 to 6 in"
+                        + " from its pose, which presses 2 in into the side wall; also the TeleOp button's, only when already that close)",
+                () -> {
+                    GardenGather.back.autoHandOverBackIn = 1.0;
+                    GardenGather.lineUp.atLineUpIn = 7.0;
+                });
+        differs(RobotIdentity.TEAM_19429,
+                "GARDEN gather in an Auto dwells 0.5 s, not 0.85 (mentor, 4 Dec 2026): in the one-motion gathers"
+                        + " (21:21 to 00:30, 3-4 Dec) the pieces came in 0.05 to 0.51 s into the dwell (once 0.79),"
+                        + " nothing after; the back out and the wall sweep, intake on, take what is left",
+                () -> GardenGather.dwell.autoDwellMs = 500);
+        differs(RobotIdentity.TEAM_19429,
+                "GARDEN gather presses harder into the alliance wall in the dwell (mentor, 4 Dec 2026: the films show"
+                        + " a gap to the side wall and the corner piece left outside the intake, while the pose said"
+                        + " the frame was touching, x 8.1 to 8.3 for 8.0): the dwell aims about 4.6 in into the wall,"
+                        + " so this is a sideways push of about 0.5 power whatever the pose says, against 0.23 before",
+                () -> {
+                    GardenGather.steering.lateralKp = 0.12;
+                    GardenGather.steering.maxCorrection = 0.5;
+                });
+        differs(RobotIdentity.TEAM_19429,
                 "Camera mount: fitted from the Belding and Fruitport logs, the camera read -0.92 in"
                         + " forward and +0.90 in left of the robot (each +/-0.15) at 3.55 / 0.95; 20245's"
                         + " camera reads differently (CameraMount has the method; 22 Nov 2026)",
@@ -196,15 +221,33 @@ public final class RobotDifferences {
                     BeamBreakSubsystem.throatFitted = true;
                     BeamBreakSubsystem.throatBehindGate = true;
                 });
+        differs(RobotIdentity.TEAM_19429,
+                "Auto volleys feed until the gate beam says the lane is empty, the set time only a 4 s backstop"
+                        + " (was 2.4, the preloads' 2.8): the beam already ends a volley whose lane is empty, so the"
+                        + " thin timer only ever cut volleys with balls still coming (R-RightUnderHive 3 Dec 21:21:"
+                        + " volley 2's second ball came 1.4 s after the first and the 2.4 s timer ended the feed;"
+                        + " mentor, 3 Dec 2026: we need all 4 to leave)",
+                () -> {
+                    LaunchCards.launchAllFeedS = 4.0;
+                    LaunchCards.firstLaunchAllFeedS = 4.0;
+                });
 
         differs(RobotIdentity.TEAM_19429,
-                "Auto FLOWER picks: the MASTER pick (the full dwell, backing all the way out), and the stick"
-                        + " down until 16 in past the nearest the push got; the button pick keeps the shared"
-                        + " routine and 10 in (mentor, 2 Dec 2026)",
+                "Auto FLOWER picks: MULTI_PUSH (two pushes; 19429's logs since 29 Nov: 3.5 balls a pick and 8 of"
+                        + " 13 full, against MASTER's 3.0 and 6 of 13; mentor, 3 Dec 2026, was MASTER from 2 Dec), and the"
+                        + " stick down until 16 in past the nearest the push got; the button pick keeps the shared"
+                        + " routine and 10 in",
                 () -> {
-                    FlowerPicker.autoRoutine = FlowerPicker.AutoRoutine.MASTER;
+                    FlowerPicker.autoRoutine = FlowerPicker.AutoRoutine.MULTI_PUSH;
+                    // Mentor, 3 Dec 2026: a false full stopped the intake for a whole Auto pick.
+                    FlowerPicker.autoIgnoresFull = true;
                     FlowerPicker.stick.autoRetractAfterBackIn = 16.0;
                 });
+        differs(RobotIdentity.TEAM_19429,
+                "Keeps our own NECTAR, as 20245 (mentor, 3 Dec 2026: NECTAR is on for 19429; its R-Solo of 18:28"
+                        + " rejected our own red NECTAR with NECTAR OFF and shut the gate on the third volley): TeleOps"
+                        + " and benches keep it, Autos start the NECTAR row ON; the other alliance's is still rejected",
+                () -> ColorSensorSubsystem.keepOwnNectarByDefault = true);
 
         // ---------------------------------------------------------------- 20245 (Ultraviolet)
         // The shared values were mostly measured on 20245.
@@ -238,11 +281,27 @@ public final class RobotDifferences {
                         + " (mentor, 2 Dec 2026)",
                 () -> ColorSensorSubsystem.keepOwnNectarByDefault = true);
         differs(RobotIdentity.TEAM_20245,
+                "Intake beams fitted as 19429's, front on the Expansion Hub, back on the Control Hub (mentor,"
+                        + " 3 Dec 2026; ports in robot_20245.xml); logged only. Its gate beam is in the XML for"
+                        + " Bench: Beams, not used until its bench check",
+                () -> {
+                    BeamBreakSubsystem.intakeFrontFitted = true;
+                    BeamBreakSubsystem.intakeBackFitted = true;
+                });
+        differs(RobotIdentity.TEAM_20245,
                 "New transfer's feed gate: blocks at 0, open to feed at 0.4 (mentor, 2 Dec 2026; 0.2 blocked at first)",
                 () -> {
                     FeedGateSubsystem.blockingPosition = 0.0;
                     FeedGateSubsystem.feedingPosition = 0.4;
                 });
+        differs(RobotIdentity.TEAM_20245,
+                "Launch speed +35 ticks/s over the table, on every launch, TeleOp and Auto: with the new fixed-wheel"
+                        + " launcher and transfer (hood C), as operator trim over the table, POLLEN always went in at"
+                        + " +30 to +40, both pieces mostly at +40 to +80, and at +80 to +100 NECTAR went in and POLLEN"
+                        + " missed (Brady's shooting, mentor's summary, 3 Dec 2026). The middle of POLLEN's band, so"
+                        + " an Auto, which has no operator trim, gets it too; the operator's trim starts at 0 on top"
+                        + " (mentor, 4 Dec 2026). The rows are unchanged",
+                () -> LaunchSpeedTable.robotOffsetTicksPerSecond = 35.0);
         // Corner wheels: both robots have them (mentor, 26 Nov 2026), so CornerWheelSubsystem.fitted is on in
         // the shared value and no robot has a line here. 19429's, mounted sideways like 20245's since
         // 1 Dec 2026, turn the shared way (left not reversed, right reversed; mentor, bench).
@@ -266,6 +325,15 @@ public final class RobotDifferences {
      */
     public static List<String> applyForActiveRobot() {
         return TABLE.apply(ActiveConfig.requireIdentity());
+    }
+
+    /**
+     * Applies {@code robot}'s lines without an active config, for the simulator only (a request's {@code "robot"},
+     * through the test source's {@code SimRobotDifferences}): never from robot code, which keys off
+     * {@link ActiveConfig#requireIdentity()} through {@link #applyForActiveRobot()}.
+     */
+    static List<String> applyForSimulation(RobotIdentity robot) {
+        return TABLE.apply(robot);
     }
 
     /** The reasons listed for {@code robot}, without applying anything. */

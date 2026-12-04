@@ -395,6 +395,14 @@ public final class GardenGather extends GrabRoutine {
          */
         public double dwellMs = 850;
         /**
+         * An Auto's corner gather's dwell cap, ms, in place of {@link #dwellMs}; 0 (the default) uses
+         * {@link #dwellMs}. The button's gather and the along-the-wall way in always use {@link #dwellMs}.
+         * Why (mentor, 4 Dec 2026): in 19429's one-motion gathers (21:21 to 00:30, 3-4 Dec) the pieces
+         * reached the entrance sensor 0.05 to 0.51 s into the dwell (once 0.79 s), and nothing came in
+         * after; the robot's back out and its wall sweep, intake on, already take what the dwell left.
+         */
+        public double autoDwellMs = 0;
+        /**
          * The dwell ends as soon as the lane is full (the colour sensor's full), as the FLOWER pick's does.
          * Until this switch a gather with a full lane sat out the whole dwell (14 Nov 13:13, 4 held, twice).
          */
@@ -457,6 +465,16 @@ public final class GardenGather extends GrabRoutine {
          * seconds lost standing. 400 is a plan.
          */
         public double backStallMs = 400;
+        /**
+         * An Auto's corner gather ({@code GardenGather} card) hands the robot to the next path once it has
+         * backed this far out of the corner, inches, instead of backing all the way to where the card
+         * started (as {@link AlongWall#handOverBackIn} does for the along-the-wall way in). 0, the default:
+         * backs all the way, as before. Why (mentor, 3 Dec 2026): R-RightUnderHive backs out to
+         * GARDEN_STAGING (0.7 s) and its next path drives straight back down onto the wall to sweep it;
+         * handing over in the corner joins the gather, the sweep and the drive up the corridor into one
+         * motion. Not yet run: try 1 in Panels. The button's gather always backs all the way.
+         */
+        public double autoHandOverBackIn = 0.0;
     }
 
     /** See {@link Back}. */
@@ -679,7 +697,13 @@ public final class GardenGather extends GrabRoutine {
 
     @Override
     protected double handOverBackIn() {
-        return alongTheWall ? nn(alongWall.handOverBackIn) : 0.0;
+        return handOverBackIn(alongTheWall, inAuto());
+    }
+
+    /** {@link #handOverBackIn()}, pure: the along-the-wall way in's, an Auto corner gather's, else 0 (back all the way). */
+    public static double handOverBackIn(boolean alongTheWall, boolean inAuto) {
+        if (alongTheWall) return nn(alongWall.handOverBackIn);
+        return inAuto ? Math.max(0.0, nn(back.autoHandOverBackIn)) : 0.0;
     }
 
     @Override
@@ -879,7 +903,13 @@ public final class GardenGather extends GrabRoutine {
     @Override protected double inTimeoutMs() { return driveIn.inTimeoutMs; }
     @Override protected double stallProgressIn() { return driveIn.stallProgressIn; }
     @Override protected double stallMs() { return driveIn.stallMs; }
-    @Override protected double dwellMs() { return dwell.dwellMs; }
+    @Override protected double dwellMs() { return dwellMs(alongTheWall, inAuto()); }
+
+    /** {@link Dwell#autoDwellMs} for an Auto's corner gather when set (over 0), else {@link Dwell#dwellMs}. */
+    public static double dwellMs(boolean alongTheWall, boolean inAuto) {
+        double auto = nn(dwell.autoDwellMs);
+        return !alongTheWall && inAuto && auto > 0.0 ? auto : dwell.dwellMs;
+    }
     @Override protected double dwellPushPower() { return dwell.dwellPushPower; }
     @Override protected double backSpeed() { return back.backSpeed; }
     @Override protected double unprepAfterBackIn() { return stick.retractAfterBackIn; }

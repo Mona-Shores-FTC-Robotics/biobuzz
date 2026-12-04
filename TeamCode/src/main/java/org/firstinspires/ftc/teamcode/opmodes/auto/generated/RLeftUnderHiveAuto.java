@@ -21,7 +21,7 @@ public final class RLeftUnderHiveAuto {
     public static final String SOURCE = "r-left-under-hive.pp";
 
     /** When the .pp was saved, Michigan time (empty if unknown); the OpMode's name on the Driver Station ends with it. */
-    public static final String SAVED = "11-28|3:00PM";
+    public static final String SAVED = "12-03|2:23PM";
 
     /** Registered robot commands this Auto uses; checked when the OpMode initialises. */
     public static final String[] COMMANDS = {"CallNectar", "CatchNectar", "LaunchAll", "LaunchAllAimed", "LaunchOneAimed", "PickFlower", "SpinUp"};
@@ -127,13 +127,20 @@ public final class RLeftUnderHiveAuto {
                                                 kit.command("CallNectar"),
                                                 kit.path("LEFT_AUTO_OFFSET: turn the intake to the LOADING ZONE", leftAutoOffsetTurnTheIntakeToTheLoadingZone, 0.5, nectarLeftCatchParkToRightPark, 2),
                                                 kit.commandAwayFromPark("LaunchAllAimed", 1),
-                                                kit.firstOf("Hold for NECTAR 1 (TIP 1 earned it), intake on: until it is in, or 14.5 s", kit.command("CatchNectar"),
+                                                kit.firstOf("NECTAR 1 already in, from the roll during the volley? (fire it at LEFT; else hold for it)",
                                                         kit.when("NectarIn").then(
-                                                                kit.firstOf("LEFT still up, and before 14.5 s? (fire NECTAR 1 at LEFT: TIP 2's spare; later, it rides to RIGHT)",
-                                                                        kit.atMatchSeconds(14.5),
+                                                                kit.firstOf("LEFT still up? (fire the NECTAR that came in during the volley)",
                                                                         kit.when("CellLastSeenUp").then(
-                                                                                kit.command("LaunchOneAimed")))),
-                                                        kit.atMatchSeconds(14.5)),
+                                                                                kit.command("LaunchOneAimed")),
+                                                                        kit.afterMs(150))),
+                                                        kit.afterMs(0).then(
+                                                                kit.firstOf("Hold for NECTAR 1 (TIP 1 earned it), intake on: until it is in, or 14.8 s", kit.command("CatchNectar"),
+                                                                        kit.when("NectarIn").then(
+                                                                                kit.firstOf("LEFT still up, and before 14.8 s? (fire NECTAR 1 at LEFT: TIP 2's spare; later, it rides to RIGHT)",
+                                                                                        kit.atMatchSeconds(14.8),
+                                                                                        kit.when("CellLastSeenUp").then(
+                                                                                                kit.command("LaunchOneAimed")))),
+                                                                        kit.atMatchSeconds(14.8)))),
                                                 kit.firstOf("LEFT volley done before 16 s, otherwise park",
                                                         kit.atMatchSeconds(16).then(
                                                                 kit.guarded("Timed out", nectarLeftCatchParkToRightPark, 2,

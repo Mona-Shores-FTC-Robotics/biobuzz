@@ -115,7 +115,7 @@
     "AutoSource": "r-left-under-hive.pp",
     "SavedBy": "R receives NECTAR 1 on NECTAR_LEFT_CATCH (draft #804, promoted 28 Nov 2026)",
     "SavedAt": "2026-11-28T20:00:00+00:00",
-    "SimNote": "Fruitport calibration (the realistic case). R turns to 215 deg on NECTAR_LEFT_CATCH, fires its WALL FLOWER load at LEFT turret-aimed while the human player rolls NECTAR 1 from the release mark (8, 98.3), holds for it until 14.5 s and fires it at LEFT. Placeholder roll: 24 in/s, released once R faces the zone."
+    "SimNote": "R fires NECTAR 1 when it is already in after R's LEFT volley (rolled during the volley); else it holds to 14.8 s, was 14.5 s (3 Dec 2026)"
   },
   "usual": true,
   "picks": {

@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "timestamp": "2026-11-28T22:00:00.000Z",
+  "timestamp": "2026-12-03T19:18:20.549Z",
   "startPoint": {
     "x": 55.6,
     "y": 7.7,
@@ -371,6 +371,27 @@
       }
     },
     {
+      "id": "r-turn-catch",
+      "color": "#e15759",
+      "name": "NECTAR_LEFT_CATCH: turn the intake to the LOADING ZONE",
+      "locked": false,
+      "waitBeforeMs": 0,
+      "waitAfterMs": 0,
+      "waitBeforeName": "",
+      "waitAfterName": "",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 40.2,
+        "y": 120.8
+      },
+      "controlPoints": [],
+      "heading": {
+        "type": "linear",
+        "startDeg": 270,
+        "endDeg": 215
+      }
+    },
+    {
       "id": "r-scoring-flower",
       "color": "#e15759",
       "name": "to SCORING_FLOWER_STAGING",
@@ -527,7 +548,7 @@
       }
     },
     {
-      "id": "link-6",
+      "id": "link-5",
       "name": "Link (never driven)",
       "color": "#6b7280",
       "kind": "atomic",
@@ -610,42 +631,6 @@
           ]
         }
       }
-    },
-    {
-      "id": "r-turn-catch",
-      "color": "#e15759",
-      "name": "NECTAR_LEFT_CATCH: turn the intake to the LOADING ZONE",
-      "locked": false,
-      "waitBeforeMs": 0,
-      "waitAfterMs": 0,
-      "waitBeforeName": "",
-      "waitAfterName": "",
-      "kind": "atomic",
-      "endPoint": {
-        "x": 40.2,
-        "y": 120.8
-      },
-      "controlPoints": [],
-      "heading": {
-        "type": "linear",
-        "startDeg": 270,
-        "endDeg": 215
-      }
-    },
-    {
-      "id": "link-7",
-      "name": "Link (never driven)",
-      "color": "#6b7280",
-      "kind": "atomic",
-      "endPoint": {
-        "x": 40.2,
-        "y": 120.8
-      },
-      "controlPoints": [],
-      "heading": {
-        "type": "constant",
-        "degrees": 215
-      }
     }
   ],
   "shapes": [],
@@ -669,10 +654,6 @@
     {
       "kind": "path",
       "lineId": "r-lane-north-flower"
-    },
-    {
-      "kind": "path",
-      "lineId": "r-turn-catch"
     },
     {
       "kind": "path",
@@ -704,7 +685,7 @@
     },
     {
       "kind": "path",
-      "lineId": "link-7"
+      "lineId": "r-turn-catch"
     },
     {
       "kind": "path",
@@ -728,7 +709,7 @@
     },
     {
       "kind": "path",
-      "lineId": "link-6"
+      "lineId": "link-5"
     },
     {
       "kind": "path",
@@ -995,24 +976,19 @@
                 "timeoutS": 2
               },
               {
-                "id": "r-nectar-1",
+                "id": "r-n1-in",
                 "kind": "firstOf",
-                "label": "Optional earned NECTAR: receive until 16.2 s",
+                "label": "NECTAR 1 already in, from the roll during the volley? (fire it at LEFT; else hold for it)",
                 "rows": [
-                  {
-                    "afterMs": 16200,
-                    "matchClock": true,
-                    "cards": []
-                  },
                   {
                     "when": [
                       "NectarIn"
                     ],
                     "cards": [
                       {
-                        "id": "r-nectar-1-cell",
+                        "id": "r-n1-in-cell",
                         "kind": "firstOf",
-                        "label": "Left still up for the extra NECTAR?",
+                        "label": "LEFT still up? (fire the NECTAR that came in during the volley)",
                         "rows": [
                           {
                             "when": [
@@ -1020,7 +996,7 @@
                             ],
                             "cards": [
                               {
-                                "id": "r-nectar-1-shot",
+                                "id": "r-n1-in-shot",
                                 "kind": "action",
                                 "name": "LaunchOneAimed",
                                 "timeoutS": 1.6
@@ -1028,15 +1004,63 @@
                             ]
                           },
                           {
-                            "afterMs": 80,
+                            "afterMs": 150,
                             "cards": []
                           }
                         ]
                       }
                     ]
+                  },
+                  {
+                    "afterMs": 0,
+                    "cards": [
+                      {
+                        "id": "r-nectar-1",
+                        "kind": "firstOf",
+                        "label": "Optional earned NECTAR: receive until 16.2 s",
+                        "rows": [
+                          {
+                            "afterMs": 16200,
+                            "matchClock": true,
+                            "cards": []
+                          },
+                          {
+                            "when": [
+                              "NectarIn"
+                            ],
+                            "cards": [
+                              {
+                                "id": "r-nectar-1-cell",
+                                "kind": "firstOf",
+                                "label": "Left still up for the extra NECTAR?",
+                                "rows": [
+                                  {
+                                    "when": [
+                                      "CellLastSeenUp"
+                                    ],
+                                    "cards": [
+                                      {
+                                        "id": "r-nectar-1-shot",
+                                        "kind": "action",
+                                        "name": "LaunchOneAimed",
+                                        "timeoutS": 1.6
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "afterMs": 80,
+                                    "cards": []
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ],
+                        "alongside": "CatchNectar"
+                      }
+                    ]
                   }
-                ],
-                "alongside": "CatchNectar"
+                ]
               },
               {
                 "id": "r-gate-flower",
@@ -1230,8 +1254,7 @@
       "link-2",
       "link-3",
       "link-4",
-      "link-6",
-      "link-7"
+      "link-5"
     ],
     "parkFrom": {
       "r-c-pickup-flower": "r-pickup-park-flower",

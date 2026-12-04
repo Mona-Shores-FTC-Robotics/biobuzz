@@ -162,8 +162,8 @@ public final class AutoSim {
      * {@code spot | from | speed | facing | after}: where the robot waits ("x,y,heading°" or a team spot), where on the zone's
      * tile it is released ("x,y"), its speed (in/s), and "facing" when the human holds it until one of our robots
      * stands within {@link #HUMAN_AIM_AT_SPOT_IN} of that spot with its intake within {@link #HUMAN_AIM_FACING_DEG}
-     * of the spot's heading, and then {@link #humanAimReactS} more (the human watches the robot turn; nobody signals
-     * anybody); and, optionally, the least seconds after the TIP before it is released (1 s when left out).
+     * of the spot's heading, its light calling the roll if its Auto calls ({@code Bot.callingNectar}, 4 Dec 2026:
+     * L-NoCross stands there for its preloads long before it calls), and then {@link #humanAimReactS} more; and, optionally, the least seconds after the TIP before it is released (1 s when left out).
      * {@code BIOBUZZ_AUTO_HUMAN_AIM_ROLLS="40.7,121.1,195|8,112|15|facing;RIGHT_AUTO_OFFSET|5.5,95|21"}.
      * Null: the one {@link #humanAimSpot} for every NECTAR, released as soon as it is owed. Placeholders all: no
      * drill has timed a human's release or measured a roll's speed and spread.
@@ -509,11 +509,15 @@ public final class AutoSim {
     }
 
     /**
-     * The least a GardenGather takes, seconds: master's typical time, a placeholder until an Auto's gather is timed.
-     * {@code BIOBUZZ_SIM_GARDEN_S} sets it for a what-if (0: only as long as the routine's own drive and dwell).
+     * The least a GardenGather takes, seconds: 0, the routine's own drive in, dwell and back out, as master runs them
+     * from an Auto ({@code GardenGather.dwellMs} and {@code handOverBackIn} with {@code inAuto}). Until 4 Dec 2026 it
+     * stood out master's typical time ({@link AutoRegistration#GARDEN_GATHER_TYPICAL_S}, 3.0 s), a placeholder until an
+     * Auto's gather was timed: 19429's R-RightUnderHive gathers then took 1.64 to 1.95 s (logs/2026-12-04-19429-RC,
+     * 00:15, 00:26, 00:30; dwell 0.86 s, handed over 1 in out of the corner), and the 3.0 s floor made a GARDEN leg
+     * about 2 s slower here than on the robot. The guard still plans with the typical time.
+     * {@code BIOBUZZ_SIM_GARDEN_S} sets a floor for a what-if.
      */
-    static double gardenGatherMinS = Double.parseDouble(System.getenv().getOrDefault("BIOBUZZ_SIM_GARDEN_S",
-            Double.toString(AutoRegistration.GARDEN_GATHER_TYPICAL_S)));
+    static double gardenGatherMinS = Double.parseDouble(System.getenv().getOrDefault("BIOBUZZ_SIM_GARDEN_S", "0"));
     /** {@link #gardenGatherMinS} for a GardenGatherAlongWall: its own typical time, or {@code BIOBUZZ_SIM_GARDEN_S}. */
     static double gardenGatherAlongWallMinS = Double.parseDouble(System.getenv().getOrDefault("BIOBUZZ_SIM_GARDEN_S",
             Double.toString(AutoRegistration.GARDEN_GATHER_ALONG_WALL_TYPICAL_S)));
@@ -848,7 +852,8 @@ public final class AutoSim {
                 double[] pose = pedro(b.drive.pose);
                 double intake = pose[2] + (b.design.intakeAtBack ? Math.PI : 0);
                 facing |= Math.hypot(pose[0] - want[0], pose[1] - want[1]) <= HUMAN_AIM_AT_SPOT_IN
-                        && Math.abs(Math.toDegrees(AdvantageScopeFrame.wrap(intake - want[2]))) <= HUMAN_AIM_FACING_DEG;
+                        && Math.abs(Math.toDegrees(AdvantageScopeFrame.wrap(intake - want[2]))) <= HUMAN_AIM_FACING_DEG
+                        && (!b.callsNectar || b.callingNectar);
             }
             if (!facing) {
                 aimFacingSince[side] = Double.NaN;
@@ -1408,10 +1413,11 @@ public final class AutoSim {
     /** One robot: its exported Auto, drivetrain, launcher and intake. */
     /**
      * Designs drawn with the CAD's whole-robot model ({@code BIOBUZZ Robot}, the team's robot) rather than
-     * {@code BIOBUZZ Robot (designs)}: the real robot and its variants ({@link RobotDesign#real}).
+     * {@code BIOBUZZ Robot (designs)}: the real robot and its variants ({@link RobotDesign#real}), and
+     * 19429 and 20245 ({@link RobotDesign#robot19429}, {@link RobotDesign#robot20245}).
      */
     static boolean cadModel(String design) {
-        return design.startsWith(RobotDesign.REAL);
+        return design.startsWith(RobotDesign.REAL) || design.equals(RobotDesign.T19429) || design.equals(RobotDesign.T20245);
     }
     /**
      * The CAD model's turret axis, +Z through here (m; RobotComponents, from cad/advantagescope/Robot_BIOBUZZ/components.json);
@@ -1483,6 +1489,15 @@ public final class AutoSim {
         double[] zone;
         /** Where this robot sets its preloads on the tiles, drawn for RED; null to carry them. */
         double[][] stagedPreloads;
+        /**
+         * The robot's light calls the roll: from its CallNectar until the CatchNectar hold that follows ends, as the
+         * robot's indicator flashes. A human rolling "facing" waits for it on a robot whose Auto calls at all
+         * ({@link #callsNectar}), as the real one watches the light (doc/human-player-playbook.md), so a robot that
+         * stands on the catch spot for another reason (a volley) gets no roll.
+         */
+        boolean callingNectar;
+        /** Whether this robot's Auto has a CallNectar card: without one, "facing" alone cues the roll, as before. */
+        boolean callsNectar;
         FieldSim.Bot body;
         Command auto;
         final List<String> pending = new ArrayList<>();
@@ -1576,6 +1591,7 @@ public final class AutoSim {
             try {
                 drawnFor = (String) autoClass.getField("DRAWN_FOR").get(null);
                 commands = (String[]) autoClass.getField("COMMANDS").get(null);
+                callsNectar = java.util.Arrays.asList(commands).contains("CallNectar");
                 triggers = (String[]) autoClass.getField("TRIGGERS").get(null);
                 startPose = autoClass.getMethod("startPose", boolean.class);
                 build = autoClass.getMethod("build", AutoKit.class, boolean.class);
@@ -2438,8 +2454,8 @@ public final class AutoSim {
                     .command("LaunchOneAimed", LaunchCards.launchOneAimedFeedS, this::launchOneAimed)
                     // The robot's CatchNectar: the intake on until whoever runs the card ends it.
                     .command("CatchNectar", 2.0, this::catchNectar)
-                    // The robot's CallNectar: the indicator light only; nothing on the field.
-                    .command("CallNectar", 0.1, () -> Commands.instant(() -> { }))
+                    // The robot's CallNectar: the indicator light only, which the human player watches (callingNectar).
+                    .command("CallNectar", 0.1, () -> Commands.instant(() -> callingNectar = true))
                     .command("CollectSeen", 2.0, this::collectSeen)
                     .command("SpinUp", 0.1, () -> Commands.instant(this::spinUp))
                     .command("SpinDown", 0.1, () -> Commands.instant(() -> spinning = false))
@@ -2702,7 +2718,10 @@ public final class AutoSim {
                         intakeEnabled = true;
                     })
                     .setDone(() -> false)
-                    .setEnd(end -> intakeEnabled = before[0]);
+                    .setEnd(end -> {
+                        intakeEnabled = before[0];
+                        callingNectar = false;
+                    });
         }
 
         private Command launch(int count) {
@@ -2955,8 +2974,10 @@ public final class AutoSim {
          * the robot's own half within {@code maxRangeIn}; the intake on; a drive in, at {@code inSpeed} of the top
          * speed, toward master's in pose ({@link #gardenInPose}: the gather pose moved deeper, toward the side wall
          * and turned {@code intoCornerDeg} into the corner), which the walls stop, so it ends, as the robot's does,
-         * on its stall ({@code stallMs}) with the nose on the wall; a dwell of {@code dwellMs}; and a drive back, at
-         * {@code backSpeed}, to where the card started. Every number is read from GardenGather, never copied. The
+         * on its stall ({@code stallMs}) with the nose on the wall; a dwell of master's Auto dwell
+         * ({@code GardenGather.dwellMs}: {@code autoDwellMs} when set, else {@code dwellMs}); and a drive back, at
+         * {@code backSpeed}, to where the card started, or handed over once {@code GardenGather.handOverBackIn} out of the
+         * corner (an Auto's {@code autoHandOverBackIn}, or the along-the-wall way in's own). Every number is read from GardenGather, never copied. The
          * GARDEN's 4 POLLEN start in a line against the audience wall from the side wall ({@link FieldSim#GARDEN_LENGTH_IN},
          * the field model's staged pieces); through the drive in and the dwell the mouth takes every one of them it
          * touches at once ({@link FieldSim.Bot#gardenGather}), not one per {@code intakeIntervalS}.
@@ -3304,7 +3325,7 @@ public final class AutoSim {
                             phaseFrom[0] = now;
                             drive.decel = decelBefore[0];
                             inEndAt[0] = drive.pose;
-                        } else if (phase[0] == 2 && (FieldSim.full(body) || now - phaseFrom[0] >= GardenGather.dwell.dwellMs / 1000.0)) {
+                        } else if (phase[0] == 2 && (FieldSim.full(body) || now - phaseFrom[0] >= GardenGather.dwellMs(alongWall, true) / 1000.0)) {
                             phaseS[1] = now - phaseFrom[0];
                             body.gardenGather = false;
                             phase[0] = 3;
@@ -3314,8 +3335,9 @@ public final class AutoSim {
                             Pose from = new Pose(at[0], at[1], at[2]);
                             drive.follow(Paths.line(from, back[0]).linear(from, back[0]));
                         } else if (phase[0] == 3 && (drive.pathDone() || now - phaseFrom[0] >= GardenGather.back.backTimeoutMs / 1000.0
-                                || (alongWall && Math.hypot(drive.pose.x() - inEndAt[0].x(), drive.pose.y() - inEndAt[0].y())
-                                        >= GardenGather.alongWall.handOverBackIn))) {
+                                || (GardenGather.handOverBackIn(alongWall, true) > 0
+                                        && Math.hypot(drive.pose.x() - inEndAt[0].x(), drive.pose.y() - inEndAt[0].y())
+                                        >= GardenGather.handOverBackIn(alongWall, true)))) {
                             phaseS[2] = now - phaseFrom[0];
                             phase[0] = 4;
                             drive.hold(drive.pose);

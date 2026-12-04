@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "timestamp": "2026-11-20T06:57:10.230Z",
+  "timestamp": "2026-12-04T07:04:51.996Z",
   "startPoint": {
     "x": 62.3,
     "y": 133.8,
@@ -177,7 +177,7 @@
     {
       "id": "l-early-garden",
       "color": "#4e79a7",
-      "name": "early garden to GARDEN_STAGING",
+      "name": "early garden to L_GARDEN_WALL (onto the alliance wall)",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
@@ -185,8 +185,8 @@
       "waitAfterName": "",
       "kind": "atomic",
       "endPoint": {
-        "x": 11.5,
-        "y": 22.1
+        "x": 7,
+        "y": 20.5
       },
       "controlPoints": [
         {
@@ -206,8 +206,12 @@
           "y": 18
         },
         {
-          "x": 30,
-          "y": 22
+          "x": 40,
+          "y": 24
+        },
+        {
+          "x": 20,
+          "y": 21
         }
       ],
       "heading": {
@@ -317,8 +321,8 @@
       "color": "#6b7280",
       "kind": "atomic",
       "endPoint": {
-        "x": 11.5,
-        "y": 22.1
+        "x": 7,
+        "y": 20.5
       },
       "controlPoints": [],
       "heading": {
@@ -785,11 +789,6 @@
         120.45,
         268.9
       ],
-      "GARDEN_STAGING": [
-        11.5,
-        22.1,
-        270
-      ],
       "RIGHT_AUTO_HIVE": [
         59.2,
         20.9,
@@ -809,11 +808,16 @@
         55.3,
         25.7,
         90
+      ],
+      "L_GARDEN_WALL": [
+        7,
+        20.5,
+        270
       ]
     },
     "pathEnds": {
       "l-open": "LEFT_AUTO_HIVE",
-      "l-early-garden": "GARDEN_STAGING",
+      "l-early-garden": "L_GARDEN_WALL",
       "l-garden-exit": "RIGHT_AUTO_HIVE",
       "l-under-hive-park": "LEFT_AUTO_PARK",
       "l-garden-abort-park": "LEFT_PARK",
@@ -982,7 +986,6 @@
       "card-l-rescue": "l-rescue-park"
     },
     "teamSpots": [
-      "GARDEN_STAGING",
       "LEFT_AUTO_HIVE",
       "LEFT_PARK",
       "LEFT_START",

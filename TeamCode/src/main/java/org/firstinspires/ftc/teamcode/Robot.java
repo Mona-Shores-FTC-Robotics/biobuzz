@@ -181,14 +181,13 @@ public class Robot {
         colorSensor.laneBeam(beams.lane());
         beams.watchFeeds(() -> feedGate.state() == FeedGateSubsystem.State.FEEDING, launcher::atSpeed, this::laneHolds);
         // After the colour sensor, so its stop rules read this loop's lane: they rake only while the
-        // OpMode's intake takes in, the robot holds fewer than 4, no wrong NECTAR is in or going out, and
+        // OpMode's intake takes in, the lane does not read full, no wrong NECTAR is in or going out, and
         // the FLOWER stick is up (CornerWheelSubsystem). Looks nothing up unless fitted.
         cornerWheels = new CornerWheelSubsystem(hardwareMap);
         cornerWheels.watch(
                 () -> intake.requested() == IntakeSubsystem.State.IN && intake.state() == IntakeSubsystem.State.IN
                         && !intake.rejectActive() && !intake.holdingForFull(),
                 colorSensor::full,
-                () -> colorSensor.lane().count(),
                 () -> colorSensor.wrongNectarMayBeIn() || colorSensor.rejecting(),
                 flowerStick::extended);
 

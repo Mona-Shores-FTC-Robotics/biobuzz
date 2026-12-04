@@ -8,7 +8,6 @@ import org.firstinspires.ftc.teamcode.controls.Display;
 import org.firstinspires.ftc.teamcode.hardware.DeviceNames;
 
 import java.util.function.BooleanSupplier;
-import java.util.function.IntSupplier;
 
 /**
  * The corner wheels ({@code doc/corner-wheels.md}): a 3.5 in SWYFT Intake Wheel at each front corner, upright,
@@ -36,9 +35,11 @@ import java.util.function.IntSupplier;
  *       nothing here.</li>
  *   <li><b>The intake is taking pieces in</b> because the OpMode asked: its own request, the roller turning in,
  *       not a feed's assist, an eject, a reject's burst or hold-off, a wedge or a feed-jam clear.</li>
- *   <li><b>The robot holds fewer than 4</b>: the lane does not read full and the lane tracker counts fewer than
- *       4. A raking wheel herds a piece, which is CONTROL, so a 5th raked in is CONTROL of 5 (G407). The driver's
- *       R2 past a full lane runs the intake, never these.</li>
+ *   <li><b>The lane does not read full</b> ({@code ColorSensorSubsystem.full()}, the sensors). A raking wheel
+ *       herds a piece, which is CONTROL, so a 5th raked in is CONTROL of 5 (G407). Never the lane tracker's
+ *       count (mentor, 3 Dec 2026): it assumes 4 preloads at an Auto's start and misses shots (19429's preload
+ *       volleys counted 2 of 4), so it stopped the wheels with the lane empty, and before the GARDEN at all
+ *       in an Auto run without preloads. The driver's R2 past a full lane runs the intake, never these.</li>
  *   <li><b>No wrong NECTAR may be in the lane</b> ({@code ColorSensorSubsystem.wrongNectarMayBeIn()}) and none is
  *       being spat out: a wheel raking the opponent's NECTAR CONTROLs it (G408).</li>
  *   <li><b>The FLOWER stick is up</b>, only with {@link #spinWithStickDown} off (it is on). A pick lowers it, and a spinning wheel on a FLOWER's side could pull
@@ -91,7 +92,7 @@ public class CornerWheelSubsystem implements Subsystem {
         NOT_FITTED("not fitted"),
         BEFORE_PLAY("before PLAY"),
         INTAKE_NOT_TAKING_IN("intake not taking in"),
-        HOLDS_FOUR("holds 4 (G407)"),
+        LANE_FULL("lane full (G407)"),
         WRONG_NECTAR("wrong NECTAR (G408)"),
         STICK_DOWN("FLOWER stick down (G418)"),
         RAKING("raking");
@@ -109,7 +110,6 @@ public class CornerWheelSubsystem implements Subsystem {
 
     private BooleanSupplier takingIn = () -> false;
     private BooleanSupplier laneFull = () -> true;
-    private IntSupplier held = () -> 0;
     private BooleanSupplier wrongNectar = () -> false;
     private BooleanSupplier stickDown = () -> false;
     private boolean started;
@@ -157,15 +157,13 @@ public class CornerWheelSubsystem implements Subsystem {
 
     /**
      * What the stop rules read, wired once by {@code Robot}: whether the intake is taking in at the OpMode's
-     * request (nothing backing out or holding off), whether the lane reads full, how many pieces the lane
-     * tracker counts, whether a wrong NECTAR may be in or is being spat out, and whether the FLOWER stick is
-     * asked down. Until then the lane reads full, so nothing spins.
+     * request (nothing backing out or holding off), whether the lane reads full, whether a wrong NECTAR may be
+     * in or is being spat out, and whether the FLOWER stick is asked down. Until then the lane reads full, so nothing spins.
      */
-    public void watch(BooleanSupplier takingIn, BooleanSupplier laneFull, IntSupplier held,
-                      BooleanSupplier wrongNectar, BooleanSupplier stickDown) {
+    public void watch(BooleanSupplier takingIn, BooleanSupplier laneFull, BooleanSupplier wrongNectar,
+                      BooleanSupplier stickDown) {
         this.takingIn = takingIn;
         this.laneFull = laneFull;
-        this.held = held;
         this.wrongNectar = wrongNectar;
         this.stickDown = stickDown;
     }
@@ -186,7 +184,7 @@ public class CornerWheelSubsystem implements Subsystem {
             why = Why.NOT_FITTED;
             return;
         }
-        why = stopFor(started, takingIn.getAsBoolean(), laneFull.getAsBoolean(), held.getAsInt(),
+        why = stopFor(started, takingIn.getAsBoolean(), laneFull.getAsBoolean(),
                 wrongNectar.getAsBoolean(), stickStops(stickDown.getAsBoolean(), spinWithStickDown));
         if (!started) return;
         boolean on = why == Why.RAKING;
@@ -237,13 +235,13 @@ public class CornerWheelSubsystem implements Subsystem {
 
     /**
      * The stop rules, in order; the first that holds is why the wheels are stopped, else {@link Why#RAKING}.
-     * {@code held} is the lane tracker's count. Pure, so a test can check it.
+     * {@code laneFull} is the sensors' full, never the lane tracker's count. Pure, so a test can check it.
      */
-    static Why stopFor(boolean started, boolean takingIn, boolean laneFull, int held, boolean wrongNectar,
+    static Why stopFor(boolean started, boolean takingIn, boolean laneFull, boolean wrongNectar,
                        boolean stickDown) {
         if (!started) return Why.BEFORE_PLAY;
         if (!takingIn) return Why.INTAKE_NOT_TAKING_IN;
-        if (laneFull || held >= 4) return Why.HOLDS_FOUR;
+        if (laneFull) return Why.LANE_FULL;
         if (wrongNectar) return Why.WRONG_NECTAR;
         if (stickDown) return Why.STICK_DOWN;
         return Why.RAKING;

@@ -21,7 +21,7 @@ public final class LLeftUnderHiveAuto {
     public static final String SOURCE = "l-left-under-hive.pp";
 
     /** When the .pp was saved, Michigan time (empty if unknown); the OpMode's name on the Driver Station ends with it. */
-    public static final String SAVED = "11-20|1:57AM";
+    public static final String SAVED = "12-04|2:04AM";
 
     /** Registered robot commands this Auto uses; checked when the OpMode initialises. */
     public static final String[] COMMANDS = {"GardenGather", "LaunchAll", "LaunchAllAimed", "SpinUp"};
@@ -51,11 +51,11 @@ public final class LLeftUnderHiveAuto {
         // Named points (x, y in inches, heading in degrees, Pedro field frame).
         Pose leftStart = p.of(62.3, 133.8, 270);
         Pose leftAutoHive = p.of(61.4, 120.45, 268.9);
-        Pose gardenStaging = p.of(11.5, 22.1, 270);
         Pose rightAutoHive = p.of(59.2, 20.9, 96.1);
         Pose leftPark = p.of(14.5, 117.4, 0);
         Pose leftAutoPark = p.of(14.5, 120.5, 322.6);
         Pose rightAutoFixTip = p.of(55.3, 25.7, 90);
+        Pose lGardenWall = p.of(7, 20.5, 270);
 
         // Other poses the paths need (control points, unnamed endpoints).
         Pose underTheHiveToRightAutoFixTipControl1 = p.of(59, 101.6, 0);
@@ -70,11 +70,12 @@ public final class LLeftUnderHiveAuto {
         Pose rescueParkToLeftAutoParkControl5 = p.of(40, 122, 0);
         Pose rescueParkToLeftAutoParkSegment1Heading = p.of(14.5, 120.5, 90);
         Pose rescueParkToLeftAutoParkSegment2Start = p.of(14.5, 120.5, 90);
-        Pose earlyGardenToGardenStagingControl1 = p.of(59.5, 101.6, 0);
-        Pose earlyGardenToGardenStagingControl2 = p.of(67, 72, 0);
-        Pose earlyGardenToGardenStagingControl3 = p.of(63, 44, 0);
-        Pose earlyGardenToGardenStagingControl4 = p.of(60, 18, 0);
-        Pose earlyGardenToGardenStagingControl5 = p.of(30, 22, 0);
+        Pose earlyGardenToLGardenWallOntoTheAllianceWallControl1 = p.of(59.5, 101.6, 0);
+        Pose earlyGardenToLGardenWallOntoTheAllianceWallControl2 = p.of(67, 72, 0);
+        Pose earlyGardenToLGardenWallOntoTheAllianceWallControl3 = p.of(63, 44, 0);
+        Pose earlyGardenToLGardenWallOntoTheAllianceWallControl4 = p.of(60, 18, 0);
+        Pose earlyGardenToLGardenWallOntoTheAllianceWallControl5 = p.of(40, 24, 0);
+        Pose earlyGardenToLGardenWallOntoTheAllianceWallControl6 = p.of(20, 21, 0);
         Pose gardenAbortParkToLeftParkControl1 = p.of(40, 20, 0);
         Pose gardenAbortParkToLeftParkControl2 = p.of(68, 18, 0);
         Pose gardenAbortParkToLeftParkControl3 = p.of(62, 50, 0);
@@ -103,9 +104,9 @@ public final class LLeftUnderHiveAuto {
         Path openToLeftAutoHive = Paths.line(leftStart, leftAutoHive).linear(leftStart, leftAutoHive);
         Path underTheHiveToRightAutoFixTip = Paths.curve(leftAutoHive, underTheHiveToRightAutoFixTipControl1, underTheHiveToRightAutoFixTipControl2, underTheHiveToRightAutoFixTipControl3, rightAutoFixTip).heading(Interpolator.piecewise().until(0.79, Interpolator.constant(underTheHiveToRightAutoFixTipSegment1Heading)).until(0.885, Interpolator.linear(underTheHiveToRightAutoFixTipSegment2Start, rightAutoFixTip)).until(1, Interpolator.constant(rightAutoFixTip)));
         Path rescueParkToLeftAutoPark = Paths.curve(rightAutoFixTip, rescueParkToLeftAutoParkControl1, rescueParkToLeftAutoParkControl2, rescueParkToLeftAutoParkControl3, rescueParkToLeftAutoParkControl4, rescueParkToLeftAutoParkControl5, leftAutoPark).heading(Interpolator.piecewise().until(0.62, Interpolator.constant(rescueParkToLeftAutoParkSegment1Heading)).until(0.86, Interpolator.linear(rescueParkToLeftAutoParkSegment2Start, leftAutoPark)).until(1, Interpolator.constant(leftAutoPark)));
-        Path earlyGardenToGardenStaging = Paths.curve(leftAutoHive, earlyGardenToGardenStagingControl1, earlyGardenToGardenStagingControl2, earlyGardenToGardenStagingControl3, earlyGardenToGardenStagingControl4, earlyGardenToGardenStagingControl5, gardenStaging).linear(leftAutoHive, gardenStaging);
-        Path gardenAbortParkToLeftPark = Paths.curve(gardenStaging, gardenAbortParkToLeftParkControl1, gardenAbortParkToLeftParkControl2, gardenAbortParkToLeftParkControl3, gardenAbortParkToLeftParkControl4, gardenAbortParkToLeftParkControl5, gardenAbortParkToLeftParkControl6, gardenAbortParkToLeftParkControl7, leftPark).heading(Interpolator.piecewise().until(0.12, Interpolator.linear(gardenAbortParkToLeftParkSegment1Start, leftPark)).until(0.26, Interpolator.linear(leftPark, gardenAbortParkToLeftParkSegment2End)).until(0.7, Interpolator.constant(gardenAbortParkToLeftParkSegment3Heading)).until(0.9, Interpolator.linear(gardenAbortParkToLeftParkSegment4Start, leftPark)).until(1, Interpolator.constant(leftPark)));
-        Path gardenExitToRightAutoHive = Paths.line(gardenStaging, rightAutoHive).heading(Interpolator.piecewise().until(0.5, Interpolator.linear(gardenExitToRightAutoHiveSegment1Start, gardenExitToRightAutoHiveSegment1End)).until(1, Interpolator.linear(gardenExitToRightAutoHiveSegment2Start, rightAutoHive)));
+        Path earlyGardenToLGardenWallOntoTheAllianceWall = Paths.curve(leftAutoHive, earlyGardenToLGardenWallOntoTheAllianceWallControl1, earlyGardenToLGardenWallOntoTheAllianceWallControl2, earlyGardenToLGardenWallOntoTheAllianceWallControl3, earlyGardenToLGardenWallOntoTheAllianceWallControl4, earlyGardenToLGardenWallOntoTheAllianceWallControl5, earlyGardenToLGardenWallOntoTheAllianceWallControl6, lGardenWall).linear(leftAutoHive, lGardenWall);
+        Path gardenAbortParkToLeftPark = Paths.curve(lGardenWall, gardenAbortParkToLeftParkControl1, gardenAbortParkToLeftParkControl2, gardenAbortParkToLeftParkControl3, gardenAbortParkToLeftParkControl4, gardenAbortParkToLeftParkControl5, gardenAbortParkToLeftParkControl6, gardenAbortParkToLeftParkControl7, leftPark).heading(Interpolator.piecewise().until(0.12, Interpolator.linear(gardenAbortParkToLeftParkSegment1Start, leftPark)).until(0.26, Interpolator.linear(leftPark, gardenAbortParkToLeftParkSegment2End)).until(0.7, Interpolator.constant(gardenAbortParkToLeftParkSegment3Heading)).until(0.9, Interpolator.linear(gardenAbortParkToLeftParkSegment4Start, leftPark)).until(1, Interpolator.constant(leftPark)));
+        Path gardenExitToRightAutoHive = Paths.line(lGardenWall, rightAutoHive).heading(Interpolator.piecewise().until(0.5, Interpolator.linear(gardenExitToRightAutoHiveSegment1Start, gardenExitToRightAutoHiveSegment1End)).until(1, Interpolator.linear(gardenExitToRightAutoHiveSegment2Start, rightAutoHive)));
         Path underHiveParkToLeftAutoPark = Paths.curve(rightAutoHive, underHiveParkToLeftAutoParkControl1, underHiveParkToLeftAutoParkControl2, underHiveParkToLeftAutoParkControl3, underHiveParkToLeftAutoParkControl4, underHiveParkToLeftAutoParkControl5, leftAutoPark).heading(Interpolator.piecewise().until(0.1, Interpolator.linear(underHiveParkToLeftAutoParkSegment1Start, underHiveParkToLeftAutoParkSegment1End)).until(0.62, Interpolator.constant(underHiveParkToLeftAutoParkSegment2Heading)).until(0.86, Interpolator.linear(underHiveParkToLeftAutoParkSegment3Start, leftAutoPark)).until(1, Interpolator.constant(leftAutoPark)));
 
         return kit.sequence(
@@ -122,9 +123,9 @@ public final class LLeftUnderHiveAuto {
                         kit.when("LeftCellUp").then(
                                 kit.guarded("If LeftCellUp", underHiveParkToLeftAutoPark, 3.8,
                                         kit.command("LaunchAll", 1),
-                                        kit.path("early garden to GARDEN_STAGING", earlyGardenToGardenStaging, 3.7, gardenAbortParkToLeftPark, 4.5),
+                                        kit.path("early garden to L_GARDEN_WALL (onto the alliance wall)", earlyGardenToLGardenWallOntoTheAllianceWall, 3.8, gardenAbortParkToLeftPark, 4.5),
                                         kit.command("GardenGather", 5.5),
-                                        kit.path("garden exit to RIGHT_AUTO_HIVE", gardenExitToRightAutoHive, 2, underHiveParkToLeftAutoPark, 3.8),
+                                        kit.path("garden exit to RIGHT_AUTO_HIVE", gardenExitToRightAutoHive, 2.1, underHiveParkToLeftAutoPark, 3.8),
                                         kit.firstOf("RIGHT up before 22 s, otherwise park, then fire at LEFT from the park if it is up",
                                                 kit.atMatchSeconds(22).then(
                                                         kit.guarded("Timed out", underHiveParkToLeftAutoPark, 3.8,

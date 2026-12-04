@@ -153,6 +153,9 @@ public class ColorSensorSubsystem implements Subsystem {
      * by itself; but a piece can roll off the sensor that called it. 19429's R-Solo of 1 Dec 22:10: the entrance
      * called full at 8.67 s, the 4th piece rolled off it as the robot drove back at 8.92 s, full cleared (the light
      * went out, the intake ran again) until spot 3 called it at 9.99 s. What first calls full is unchanged.
+     * The hold also lets go once neither colour sensor sees a piece at all (mentor, 3 Dec 2026): 19429's R-Solo of
+     * 3 Dec 17:59 re-latched full from a piece stuck at the entrance as a volley ended, then held it with both
+     * sensors empty through the whole next FLOWER pick, the intake stopped, and the third volley fired nothing.
      * Off (the shared value): full follows the sensors. Read every loop.
      */
     public static boolean fullHoldsUntilFeed = false;
@@ -558,7 +561,8 @@ public class ColorSensorSubsystem implements Subsystem {
                         spot3PresentAbove, spot3LeaveBelow, spot3FullHoldS * 1000.0);
             }
         }
-        fullHeld = holdFull(fullHeld, sensorsFull(), fullHoldsUntilFeed, ejecting || feeding.getAsBoolean());
+        fullHeld = holdFull(fullHeld, sensorsFull(), fullHoldsUntilFeed, ejecting || feeding.getAsBoolean(),
+                anyPiecePresent());
     }
 
     /**
@@ -586,17 +590,24 @@ public class ColorSensorSubsystem implements Subsystem {
         return spot3LaneFull.full() || (spot3OrEntranceFull && laneFull.full());
     }
 
+    /** Either colour sensor sees a piece under it now: the entrance's, or spot 3's where it is fitted. */
+    private boolean anyPiecePresent() {
+        return laneFull.present() || (spot3Sensor != null && spot3LaneFull.present());
+    }
+
     /**
-     * {@link #fullHoldsUntilFeed}'s hold, one step: held from the first full until a feed or an eject.
+     * {@link #fullHoldsUntilFeed}'s hold, one step: held from the first full until a feed, an eject, or both colour
+     * sensors empty.
      *
      * @param held        held as of the last step
      * @param sensorsFull the sensors call full now
      * @param on          the switch
      * @param released    the feed gate is open, or an eject runs, this step
+     * @param anyPresent  a colour sensor sees a piece now; none lets the hold go
      */
-    static boolean holdFull(boolean held, boolean sensorsFull, boolean on, boolean released) {
+    static boolean holdFull(boolean held, boolean sensorsFull, boolean on, boolean released, boolean anyPresent) {
         if (!on || released) return false;
-        return held || sensorsFull;
+        return sensorsFull || (held && anyPresent);
     }
 
     /** What opens the feed gate, which ends a held full ({@link #fullHoldsUntilFeed}). {@code Robot} wires it once. */

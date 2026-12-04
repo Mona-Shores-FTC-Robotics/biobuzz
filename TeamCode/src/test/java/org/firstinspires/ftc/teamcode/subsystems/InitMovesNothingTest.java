@@ -260,7 +260,7 @@ public class InitMovesNothingTest {
             Devices devices = new Devices().crServo(DeviceNames.CORNER_WHEEL_LEFT).crServo(DeviceNames.CORNER_WHEEL_RIGHT);
             CornerWheelSubsystem wheels = new CornerWheelSubsystem(devices.map);
             // Taking in, the lane empty, nothing wrong, the stick up: all that stops them is PLAY.
-            wheels.watch(() -> true, () -> false, () -> 0, () -> false, () -> false);
+            wheels.watch(() -> true, () -> false, () -> false, () -> false);
             runInit(wheels, devices);
 
             wheels.start();
@@ -286,7 +286,7 @@ public class InitMovesNothingTest {
         try {
             Devices devices = new Devices();
             CornerWheelSubsystem wheels = new CornerWheelSubsystem(devices.map);
-            wheels.watch(() -> true, () -> false, () -> 0, () -> false, () -> false);
+            wheels.watch(() -> true, () -> false, () -> false, () -> false);
             runInit(wheels, devices);
             wheels.start();
             wheels.update();

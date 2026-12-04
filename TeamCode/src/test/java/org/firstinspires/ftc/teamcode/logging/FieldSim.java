@@ -1341,7 +1341,7 @@ final class FieldSim {
         if (belding) {
             double range = TurretAim.rangeFromFieldIn(bot.x, bot.y, bot.h,
                     TurretSubsystem.turretForwardIn, TurretSubsystem.turretLeftIn, target[0], target[1]);
-            beldingMiss = random.nextDouble() >= BeldingCalibration.stayInFraction(range, bots.indexOf(bot));
+            beldingMiss = random.nextDouble() >= BeldingCalibration.stayInFraction(range, bots.indexOf(bot), bot.design.stayIn);
         }
         boolean setpoint = bot.design.fixedSetpoint && !idealSpeed && !belding;
         double[] v = setpoint ? setpointLaunch(bot.design, from, target, launchTicks(bot, target))
@@ -2188,12 +2188,12 @@ final class FieldSim {
 
     /**
      * Whether a robot's corner wheels rake now: it has them, and master's own rules say so
-     * ({@code CornerWheelSubsystem.stopFor}, through {@link CornerWheelRules}): the intake taking in, fewer than 4
-     * held, the FLOWER stick up. The simulator has no wrong NECTAR in a lane, so that rule never stops them here.
+     * ({@code CornerWheelSubsystem.stopFor}, through {@link CornerWheelRules}): the intake taking in, the lane not
+     * full, the FLOWER stick up. The simulator has no wrong NECTAR in a lane, so that rule never stops them here.
      */
     static boolean cornerWheelsRaking(Bot bot) {
         return bot.design.cornerWheels && !bot.design.intakeAtBack
-                && CornerWheelRules.raking(bot.intaking, full(bot), bot.stored.size(), false, bot.extractorDown > 0);
+                && CornerWheelRules.raking(bot.intaking, full(bot), false, bot.extractorDown > 0);
     }
 
     /**

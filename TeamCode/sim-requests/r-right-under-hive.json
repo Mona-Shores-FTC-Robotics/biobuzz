@@ -2,6 +2,7 @@
   "pp": "TeamCode/autos/r-right-under-hive.pp",
   "spec": "RRightUnderHiveAuto",
   "design": "real robot",
+  "robot": "19429",
   "partnerDesign": "real robot",
   "calibration": "fruitport",
   "seeds": [
@@ -103,5 +104,8 @@
   "humanAimRolls": "40.2,120.8,215|8,98.3|24|facing;32.1,17.0,109|8,98.3|24|facing|0.5",
   "partnerPicks": {
     "NECTAR": "ON"
+  },
+  "metadata": {
+    "SimNote": "robot 19429, gather timed as master runs it from an Auto (no 3.0 s floor)"
   }
 }

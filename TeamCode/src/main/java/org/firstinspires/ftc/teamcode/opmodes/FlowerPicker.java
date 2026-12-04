@@ -359,6 +359,15 @@ public final class FlowerPicker extends GrabRoutine {
      */
     public static AutoRoutine autoRoutine = AutoRoutine.SAME_AS_BUTTON;
 
+    /**
+     * An Auto's FLOWER pick ignores a full lane: the intake keeps taking in (as the driver's R2,
+     * {@code IntakeSubsystem.intakePastFull}) and the dwell never ends on full, so the pick runs its whole routine;
+     * the full hold is back as the pick ends. Pieces come in on the back-out, and a false full had a whole pick run
+     * with the intake stopped (19429, 3 Dec 2026 17:59). The button pick keeps stopping on full. Off (shared); a
+     * robot's {@code RobotDifferences} line turns it on.
+     */
+    public static boolean autoIgnoresFull = false;
+
     /** {@link #autoRoutine}'s choices: the button's routine, or one of {@link Routine}'s. */
     public enum AutoRoutine {
         SAME_AS_BUTTON(null), MASTER(Routine.MASTER), FAST(Routine.FAST), MULTI_PUSH(Routine.MULTI_PUSH);
@@ -511,7 +520,8 @@ public final class FlowerPicker extends GrabRoutine {
             if (lowered || flower == null || !lowerOnApproach(flower, pose, remainingIn)) return;
             lowered = true;
             robot.flowerStick.extend();
-            robot.intake.intake();
+            if (autoIgnoresFull) robot.intake.intakePastFull();
+            else robot.intake.intake();
             event.accept(String.format(Locale.US, "FLOWER pick: stick down on the drive in, %.1f in to go", remainingIn));
         }
 
@@ -520,6 +530,7 @@ public final class FlowerPicker extends GrabRoutine {
             if (!lowered) return;
             lowered = false;
             robot.flowerStick.retract();
+            if (robot.intake.pastFull()) robot.intake.intake();
             event.accept("FLOWER pick: not running after this drive, stick up");
         }
     }
@@ -642,7 +653,13 @@ public final class FlowerPicker extends GrabRoutine {
     @Override
     protected void prep() {
         robot.flowerStick.extend();
-        robot.intake.intake();
+        if (ignoresFull()) robot.intake.intakePastFull();
+        else robot.intake.intake();
+    }
+
+    /** This pick takes in past a full lane: an Auto's, with {@link #autoIgnoresFull} on. */
+    private boolean ignoresFull() {
+        return inAuto() && autoIgnoresFull;
     }
 
     /** A stick already down (lowered on the drive in, or by the driver) has had its time since it was asked out. */
@@ -654,11 +671,18 @@ public final class FlowerPicker extends GrabRoutine {
     @Override
     protected void unprep() {
         retractWhenClear();
+        fullHoldAgain();
     }
 
     @Override
     protected void stopMechanisms() {
         retractWhenClear();
+        fullHoldAgain();
+    }
+
+    /** As a pick that took in past full ends, the intake keeps taking in, with the full hold back. */
+    private void fullHoldAgain() {
+        if (ignoresFull() && robot.intake.pastFull()) robot.intake.intake();
     }
 
     /**
@@ -702,7 +726,7 @@ public final class FlowerPicker extends GrabRoutine {
     @Override protected boolean mayTakeMoreTime(double seconds) { return moreTime != null && moreTime.test(seconds); }
     @Override protected boolean dwellStays() { return stay != null; }
     @Override protected String stayOver() { return stay.get(); }
-    @Override protected boolean dwellFull() { return dwell.dwellEndsOnFull && robot.colorSensor.full(); }
+    @Override protected boolean dwellFull() { return dwell.dwellEndsOnFull && !ignoresFull() && robot.colorSensor.full(); }
     @Override protected double dwellEmptyMs() { return dwell.dwellEmptyMs; }
     @Override protected double spikeAboveAmps() { return dwell.spikeAboveAmps; }
     @Override protected double settledInPerSec() { return running == Routine.MASTER ? push.settledInPerSec : fast.fastSettledInPerSec; }

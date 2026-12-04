@@ -96,8 +96,9 @@ public final class TeleOpConfig {
     /**
      * Ticks per second one launcher trim press moves the launch speed. Clamped to [0, 200]. The
      * trim lasts the OpMode; the launch speed it trims is {@code LauncherSubsystem.targetTicksPerSecond}.
+     * 5 (mentor, 4 Dec 2026: small steps in a match; it was 25).
      */
-    public static double launcherTrimStepTps = 25.0;
+    public static double launcherTrimStepTps = 5.0;
 
     /**
      * Ticks per second one launcher trim press moves the launch speed while the operator holds the
@@ -107,9 +108,10 @@ public final class TeleOpConfig {
 
     /**
      * The most launch speed trim the D-pad can set, ticks per second either way (mentor, 18 Nov
-     * 2026). A press past it stops at it. Clamped to [0, 500]; NaN or negative is the default, 150.
+     * 2026). A press past it stops at it. Clamped to [0, 500]; NaN or negative is the default, 500
+     * (mentor, 4 Dec 2026: 150 was not low enough on 20245 with its new transfer; it was 150).
      */
-    public static double maxLauncherTrimTps = 150.0;
+    public static double maxLauncherTrimTps = 500.0;
 
     /**
      * The speed table follows the range during a feed too, so a volley fired while the robot moves
@@ -270,7 +272,7 @@ public final class TeleOpConfig {
      * The go-to-launch-spot button also launches: the launcher spins up as the drive starts, and
      * once the robot is at the spot, aimed and settled, it feeds while the button is held
      * ({@link SpotVolley}). On for testing in Basic Drive (mentor, 4 Nov 2026); off, Square only
-     * drives and the driver's Circle fires. The operator's launcher toggle keeps working either way.
+     * drives and the driver's Circle fires.
      * Read at each press.
      */
     public static boolean goToSpotAlsoFires = true;

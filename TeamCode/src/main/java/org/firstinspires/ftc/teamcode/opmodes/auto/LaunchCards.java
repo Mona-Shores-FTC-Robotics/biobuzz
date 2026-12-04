@@ -232,6 +232,15 @@ public final class LaunchCards {
          * launch from there. Nothing by default; the robot's launcher uses it for the speed table.
          */
         default void spinUpFor(Pose launchPose) { }
+        /**
+         * {@link #spinUp()} with {@code boostTicksPerSecond} (above 0) added to the speed, for
+         * {@code LaunchOneAimed}'s NECTAR ({@link LauncherSubsystem#nectarBoostTicksPerSecond}): {@link #atSpeed()} is then
+         * about the boosted speed. The boost lasts until {@link #endBoost()} or the next {@link #spinUp()} or
+         * {@link #spinUpFor}. The default has no speed to add to and only spins up.
+         */
+        default void spinUpBoosted(double boostTicksPerSecond) { spinUp(); }
+        /** Take a {@link #spinUpBoosted} boost off again, the launcher still spinning; nothing with none in force. */
+        default void endBoost() { }
         boolean atSpeed();
         /**
          * Shots the launcher's detector has counted, or -1 if it has none. A {@code LaunchAll} ends
@@ -403,10 +412,37 @@ public final class LaunchCards {
         Launcher launcher = new Launcher() {
             /** The table speed last asked for, ticks/s; NaN before the first. */
             private double heldTps = Double.NaN;
+            /** {@code LaunchOneAimed}'s boost in the speed last asked for, ticks/s; 0 with none. */
+            private double boostTps = 0.0;
 
-            @Override public void spinUp() {
+            @Override public void spinUp() { ask(0.0); }
+
+            @Override public void spinUpBoosted(double boostTicksPerSecond) {
+                ask(boostTicksPerSecond > 0.0 ? boostTicksPerSecond : 0.0);
+            }
+
+            @Override public void endBoost() {
+                if (!(boostTps > 0.0)) return;
+                boostTps = 0.0;
+                // The same table speed as under the boost, so the next volley starts from the plain speed.
+                if (LaunchSpeedTable.enabled && !Double.isNaN(heldTps)) robot.launcher.spinUp(heldTps);
+                else robot.launcher.spinUp();
+                robot.launcher.rearmAtSpeed();
+                log.accept(String.format(Locale.US, "launcher: NECTAR boost off, back to %.0f ticks/s", robot.launcher.target()));
+            }
+
+            private void ask(double boost) {
                 if (!LaunchSpeedTable.enabled) {
-                    robot.launcher.spinUp();
+                    boolean changed = Double.compare(boost, boostTps) != 0;
+                    boostTps = boost;
+                    if (boost > 0.0) robot.launcher.spinUp(LauncherSubsystem.targetTicksPerSecond + boost);
+                    else robot.launcher.spinUp();
+                    if (changed) {
+                        // Even a boost inside the at-speed tolerance is waited for, on and off.
+                        robot.launcher.rearmAtSpeed();
+                        log.accept(String.format(Locale.US, "launcher: configured %.0f ticks/s%s",
+                                LauncherSubsystem.targetTicksPerSecond, boostNote(LauncherSubsystem.targetTicksPerSecond, boost)));
+                    }
                     return;
                 }
                 // Where the robot is: the camera's range when it sees one of our CELLs (what the
@@ -417,34 +453,47 @@ public final class LaunchCards {
                 double pose = rangeToHalfCellIn(at, ours);
                 if (!Double.isNaN(camera)) {
                     spinUpAtRange(camera, Double.isNaN(pose) ? "here, camera"
-                            : String.format(Locale.US, "here, camera; pose says %.1f in", pose));
+                            : String.format(Locale.US, "here, camera; pose says %.1f in", pose), boost);
                     return;
                 }
-                spinUpAtRange(pose, "here, pose");
+                spinUpAtRange(pose, "here, pose", boost);
             }
 
             @Override public void spinUpFor(Pose launchPose) {
                 if (LaunchSpeedTable.enabled) {
                     spinUpAtRange(rangeToHalfCellIn(launchPose, alliance == null ? null : alliance.get()),
-                            "at the path end");
+                            "at the path end", 0.0);
+                } else {
+                    // A boost left by a NECTAR hold whose shot never ran: never into the next volley.
+                    endBoost();
                 }
             }
 
-            private void spinUpAtRange(double range, String where) {
+            /** {@code boost}: {@code LaunchOneAimed}'s, added on top of the table's speed; 0 for every other launch. */
+            private void spinUpAtRange(double range, String where, double boost) {
                 double answer = LaunchSpeedTable.launchSpeed(range, LauncherSubsystem.targetTicksPerSecond);
                 double tps = LaunchSpeedTable.held(heldTps, answer, LauncherSubsystem.toleranceTicksPerSecond / 2.0);
-                boolean changed = Double.compare(tps, heldTps) != 0;
+                boolean boostChanged = Double.compare(boost, boostTps) != 0;
+                boolean changed = Double.compare(tps, heldTps) != 0 || boostChanged;
                 heldTps = tps;
-                robot.launcher.spinUp(tps);
+                boostTps = boost;
+                robot.launcher.spinUp(tps + boost);
+                // Even a boost inside the at-speed tolerance is waited for, on and off.
+                if (boostChanged) robot.launcher.rearmAtSpeed();
                 if (!changed) return;
                 if (Double.isNaN(range)) {
-                    log.accept(String.format(Locale.US, "launcher: speed table on, no range: configured %.0f ticks/s", tps));
+                    log.accept(String.format(Locale.US, "launcher: speed table on, no range: configured %.0f ticks/s%s",
+                            tps, boostNote(tps, boost)));
                 } else if (Double.isNaN(LaunchSpeedTable.ticksPerSecondFor(range))) {
                     log.accept(String.format(Locale.US,
-                            "launcher: %.0f in (%s) is past the speed table, not believed: configured %.0f ticks/s",
-                            range, where, tps));
+                            "launcher: %.0f in (%s) is past the speed table, not believed: configured %.0f ticks/s%s",
+                            range, where, tps, boostNote(tps, boost)));
                 } else {
-                    log.accept(String.format(Locale.US, "launcher: speed table %.0f ticks/s for %.0f in (%s)", tps, range, where));
+                    double offset = LaunchSpeedTable.robotOffset();
+                    log.accept(String.format(Locale.US, "launcher: speed table %.0f ticks/s for %.0f in (%s)%s%s",
+                            tps, range, where,
+                            offset == 0.0 ? "" : String.format(Locale.US, ", robot offset %+.0f in it", offset),
+                            boostNote(tps, boost)));
                 }
             }
             @Override public boolean atSpeed() { return robot.launcher.atSpeed(); }
@@ -521,6 +570,23 @@ public final class LaunchCards {
         if (launcher.atSpeed()) return "";
         return String.format(Locale.US, ", %.2f s ahead of launch speed (gateLeadS %.2f)",
                 launcher.secondsToSpeed(), gateLeadS);
+    }
+
+    /** For the match log, after a speed: ", plus the NECTAR boost 110: 1630 ticks/s asked", or empty with no boost. Pure. */
+    static String boostNote(double ticksPerSecond, double boost) {
+        if (!(boost > 0.0)) return "";
+        return String.format(Locale.US, ", plus the NECTAR boost %.0f: %.0f ticks/s asked", boost, ticksPerSecond + boost);
+    }
+
+    /**
+     * The launcher up to {@code LaunchOneAimed}'s boosted speed ahead of the card, for the hold that waits for the
+     * human player's NECTAR ({@code CatchNectar}): the robot stands where it will fire, so the wheels are there
+     * when the NECTAR is. Nothing with the boost at 0. The boost comes off at the card's end, or at the next
+     * volley's spin-up if the NECTAR never came and the card never ran.
+     */
+    public void spinUpForNectar() {
+        double boost = LauncherSubsystem.nectarBoost();
+        if (boost > 0.0) launcher.spinUpBoosted(boost);
     }
 
     /** {@code SpinUp}: ask the launcher for speed and finish at once. The wheels come up while the robot drives. */
@@ -615,23 +681,31 @@ public final class LaunchCards {
      * counted shot or {@link #launchOneAimedFeedS}. A turret that cannot aim (locked forward, a dropped hold) fires
      * from home only where home points at the CELL; anywhere else, as for any other {@link AimedShot#refusal()}, the
      * card ends with nothing fed and the piece still in the lane, and it says why. Does not count toward {@code Empty}.
+     *
+     * <p>Its speed is the launch speed plus {@link LauncherSubsystem#nectarBoostTicksPerSecond} (the piece is the human
+     * player's NECTAR, which leaves slower than a POLLEN): asked for as the card starts, so "at speed" is the boosted
+     * speed and the gate never opens at the plain one, and taken off as the card ends, however it ends, so the next
+     * volley gets the plain speed. The gate's log line states the boost.
      */
     public Command launchOneAimed(AimedShot shot) {
         if (shot == null) throw new IllegalArgumentException("LaunchOneAimed needs a turret to aim");
         final Volley volley = new Volley("LaunchOneAimed", false, true);
         final boolean[] refused = new boolean[1];
         final double[] startedAt = new double[1];
+        final double[] boost = new double[1];
         return new CommandBuilder()
                 .setStart(() -> {
                     volley.reset();
                     startedAt[0] = secondsNow.getAsDouble();
+                    boost[0] = LauncherSubsystem.nectarBoost();
                     String why = shot.refusal();
                     refused[0] = why != null;
                     if (refused[0]) {
                         note.accept("LaunchOneAimed: not firing, " + why + "; the piece stays in the lane");
                         return;
                     }
-                    launcher.spinUp();
+                    if (boost[0] > 0.0) launcher.spinUpBoosted(boost[0]);
+                    else launcher.spinUp();
                     shot.start();
                 })
                 .setExecute(() -> {
@@ -648,19 +722,19 @@ public final class LaunchCards {
                         return;
                     }
                     if (!speedReady() || (aiming && !shot.onTarget())) return;
-                    note.accept(String.format(Locale.US, "LaunchOneAimed opened the gate, %s, %.2f s after it started%s",
+                    note.accept(String.format(Locale.US, "LaunchOneAimed opened the gate, %s, %.2f s after it started%s, NECTAR boost %.0f ticks/s",
                             aiming ? "the turret on target" : "the turret at home, which points at the CELL",
-                            secondsNow.getAsDouble() - startedAt[0], aheadOfSpeed()));
+                            secondsNow.getAsDouble() - startedAt[0], aheadOfSpeed(), boost[0]));
                     volley.begin(secondsNow.getAsDouble(), false);
                 })
                 .setDone(() -> refused[0] || volley.done(secondsNow.getAsDouble()))
                 .setEnd(end -> {
                     shot.done();
-                    if (!volley.fed()) {
-                        if (!refused[0]) note.accept("LaunchOneAimed ended before the gate opened (" + end + "): nothing fed");
-                        return;
-                    }
-                    volley.end(end);
+                    if (volley.fed()) volley.end(end);
+                    else if (!refused[0]) note.accept("LaunchOneAimed ended before the gate opened (" + end + "): nothing fed");
+                    // Off once the gate is shut, whatever happened, a boost from the NECTAR hold included: the next
+                    // volley's speed is plain.
+                    launcher.endBoost();
                 });
     }
 

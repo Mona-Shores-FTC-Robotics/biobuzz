@@ -171,6 +171,13 @@ final class RobotDesign {
      * the gate to the wheels. 0: none modelled. {@link #real()} has the measured 0.85.
      */
     double gateToFirstBallS = 0;
+    /**
+     * The share of this robot's launched pieces that stay in, from any range, in place of the calibration's rows
+     * ({@link BeldingCalibration#STAY_IN}, Fruitport's or Belding's) while a calibration is on. NaN: the rows. A
+     * request's {@code "ourInRate"} / {@code "partnerInRate"} still win over it. {@link #robot19429()} and
+     * {@link #robot20245()} set it; {@link #real()} does not.
+     */
+    double stayIn = Double.NaN;
     double spinUpS = 1.0;
     /**
      * How fast the turret turns, rad/s ({@link Launcher#TURRET} only). The 8 Oct 2026 design meeting put the turret
@@ -476,6 +483,40 @@ final class RobotDesign {
         return d;
     }
 
+    /** Each competition robot by its team number: {@link #real()} with that robot's own measured transfer. */
+    static final String T19429 = "19429";
+    static final String T20245 = "20245";
+
+    /**
+     * Team 19429's robot: {@link #real()} with its own transfer. The feed's rhythm, measured (4 Dec 2026) from the
+     * LaunchAll volleys in the 3 and 4 Dec 2026 logs (logs/2026-12-03-19429-RC, logs/2026-12-04-19429-RC) by the shot
+     * counter: the first ball a median 0.82 s after the gate opens, then one every 0.44 s (73 volleys, 165 gaps, most
+     * 0.40 to 0.47). Shots in: 0.90 from any range, the mentor's estimate (4 Dec 2026: about 90% once the POLLEN
+     * shots were dialed in); replace it with counts.
+     */
+    static RobotDesign robot19429() {
+        RobotDesign d = real().copy(T19429);
+        d.gateToFirstBallS = 0.82;
+        d.shotIntervalS = 0.44;
+        d.stayIn = 0.90;
+        return d;
+    }
+
+    /**
+     * Team 20245's robot, on its new transfer: {@link #real()} with its own. The feed's rhythm, measured (4 Dec 2026)
+     * from the LaunchAll volleys in the 3 Dec 2026 logs (logs/2026-12-03-20245-RC) by the shot counter: the first
+     * ball 0.70 s after the gate opens, then one every 0.31 s (245 volleys, gaps median 0.31, most 0.27 to 0.37).
+     * Shots in: 0.90 from any range, the mentor's estimate (4 Dec 2026: about 90% once the POLLEN shots were dialed
+     * in); replace it with counts.
+     */
+    static RobotDesign robot20245() {
+        RobotDesign d = real().copy(T20245);
+        d.gateToFirstBallS = 0.70;
+        d.shotIntervalS = 0.31;
+        d.stayIn = 0.90;
+        return d;
+    }
+
     /** {@link #real()} with the turret locked straight ahead (R-Quals-Locked): the drivetrain aims. */
     static RobotDesign realLocked() {
         RobotDesign d = real().copy(REAL_LOCKED);
@@ -613,6 +654,7 @@ final class RobotDesign {
         d.launchers = launchers;
         d.shotIntervalS = shotIntervalS;
         d.gateToFirstBallS = gateToFirstBallS;
+        d.stayIn = stayIn;
         d.laneCapacity = laneCapacity;
         d.spinUpS = spinUpS;
         d.turretSlewRadPerS = turretSlewRadPerS;

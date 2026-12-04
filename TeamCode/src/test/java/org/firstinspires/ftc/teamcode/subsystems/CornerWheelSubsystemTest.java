@@ -23,7 +23,7 @@ import java.util.Map;
 
 /**
  * The corner wheels' stop rules ({@link CornerWheelSubsystem#stopFor}): they rake only after PLAY, while the
- * OpMode's intake takes in, with fewer than 4 held (G407), no wrong NECTAR in or going out (G408), and the
+ * OpMode's intake takes in, with the lane not reading full (G407), no wrong NECTAR in or going out (G408), and the
  * FLOWER stick up (G418). Nothing moving before PLAY is {@code InitMovesNothingTest}'s.
  */
 public class CornerWheelSubsystemTest {
@@ -59,38 +59,33 @@ public class CornerWheelSubsystemTest {
 
     @Test
     public void rakesOnlyWithEveryRuleClear() {
-        assertEquals(Why.RAKING, CornerWheelSubsystem.stopFor(true, true, false, 0, false, false));
-        assertEquals(Why.RAKING, CornerWheelSubsystem.stopFor(true, true, false, 3, false, false));
+        assertEquals(Why.RAKING, CornerWheelSubsystem.stopFor(true, true, false, false, false));
     }
 
     @Test
     public void nothingBeforePlay() {
-        assertEquals(Why.BEFORE_PLAY, CornerWheelSubsystem.stopFor(false, true, false, 0, false, false));
+        assertEquals(Why.BEFORE_PLAY, CornerWheelSubsystem.stopFor(false, true, false, false, false));
     }
 
     @Test
     public void onlyWhileTheIntakeTakesIn() {
-        assertEquals(Why.INTAKE_NOT_TAKING_IN, CornerWheelSubsystem.stopFor(true, false, false, 0, false, false));
+        assertEquals(Why.INTAKE_NOT_TAKING_IN, CornerWheelSubsystem.stopFor(true, false, false, false, false));
     }
 
     @Test
-    public void stopAtFourHeld() {
-        assertEquals("the lane reads full", Why.HOLDS_FOUR,
-                CornerWheelSubsystem.stopFor(true, true, true, 0, false, false));
-        assertEquals("the tracker counts 4", Why.HOLDS_FOUR,
-                CornerWheelSubsystem.stopFor(true, true, false, 4, false, false));
-        assertEquals("or more", Why.HOLDS_FOUR,
-                CornerWheelSubsystem.stopFor(true, true, false, 5, false, false));
+    public void stopWhenTheLaneReadsFull() {
+        assertEquals("the lane reads full", Why.LANE_FULL,
+                CornerWheelSubsystem.stopFor(true, true, true, false, false));
     }
 
     @Test
     public void stopWhileAWrongNectarMayBeIn() {
-        assertEquals(Why.WRONG_NECTAR, CornerWheelSubsystem.stopFor(true, true, false, 0, true, false));
+        assertEquals(Why.WRONG_NECTAR, CornerWheelSubsystem.stopFor(true, true, false, true, false));
     }
 
     @Test
     public void stopWhileTheFlowerStickIsDown() {
-        assertEquals(Why.STICK_DOWN, CornerWheelSubsystem.stopFor(true, true, false, 0, false, true));
+        assertEquals(Why.STICK_DOWN, CornerWheelSubsystem.stopFor(true, true, false, false, true));
     }
 
     @Test
@@ -103,7 +98,7 @@ public class CornerWheelSubsystemTest {
             boolean stick = (mask & 16) != 0;
             boolean rakes = started && takingIn && !full && !wrong && !stick;
             assertEquals("mask " + mask, rakes,
-                    CornerWheelSubsystem.stopFor(started, takingIn, full, 0, wrong, stick) == Why.RAKING);
+                    CornerWheelSubsystem.stopFor(started, takingIn, full, wrong, stick) == Why.RAKING);
         }
     }
 
@@ -137,10 +132,9 @@ public class CornerWheelSubsystemTest {
         CornerWheelSubsystem wheels = new CornerWheelSubsystem(fakes.map);
         boolean[] takingIn = {true};
         boolean[] full = {false};
-        int[] held = {0};
         boolean[] wrong = {false};
         boolean[] stick = {false};
-        wheels.watch(() -> takingIn[0], () -> full[0], () -> held[0], () -> wrong[0], () -> stick[0]);
+        wheels.watch(() -> takingIn[0], () -> full[0], () -> wrong[0], () -> stick[0]);
         wheels.initialize();
         wheels.start();
 
@@ -149,11 +143,8 @@ public class CornerWheelSubsystemTest {
         assertTrue(fakes.last(DeviceNames.CORNER_WHEEL_LEFT) != 0.0);
         assertTrue(fakes.last(DeviceNames.CORNER_WHEEL_RIGHT) != 0.0);
 
-        held[0] = 4;
-        assertStopped(wheels, fakes, Why.HOLDS_FOUR);
-        held[0] = 0;
         full[0] = true;
-        assertStopped(wheels, fakes, Why.HOLDS_FOUR);
+        assertStopped(wheels, fakes, Why.LANE_FULL);
         full[0] = false;
         wrong[0] = true;
         assertStopped(wheels, fakes, Why.WRONG_NECTAR);
