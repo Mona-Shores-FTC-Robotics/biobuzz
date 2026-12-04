@@ -21,7 +21,7 @@ public final class RRightUnderHiveAuto {
     public static final String SOURCE = "r-right-under-hive.pp";
 
     /** When the .pp was saved, Michigan time (empty if unknown); the OpMode's name on the Driver Station ends with it. */
-    public static final String SAVED = "12-03|9:33PM";
+    public static final String SAVED = "12-03|9:35PM";
 
     /** Registered robot commands this Auto uses; checked when the OpMode initialises. */
     public static final String[] COMMANDS = {"GardenGather", "LaunchAll", "PickFlower", "SpinUp"};
@@ -108,9 +108,16 @@ public final class RRightUnderHiveAuto {
         Pose rightNotUpOuterLaneRRightCatchNoseFirstToTheParkControl1 = p.of(30, 40, 0);
         Pose rightNotUpOuterLaneRRightCatchNoseFirstToTheParkControl2 = p.of(16, 62, 0);
         Pose rightNotUpOuterLaneRRightCatchNoseFirstToTheParkControl3 = p.of(14, 72, 0);
-        Pose outerLaneRRightCatchNoseFirstToTheParkControl1 = p.of(30, 40, 0);
-        Pose outerLaneRRightCatchNoseFirstToTheParkControl2 = p.of(16, 62, 0);
-        Pose outerLaneRRightCatchNoseFirstToTheParkControl3 = p.of(14, 72, 0);
+        Pose tip3FiredLateRRightCatchNoseFirstUpTheCorridorUnderTheHiveToLeftParkControl1 = p.of(61.5, 40, 0);
+        Pose tip3FiredLateRRightCatchNoseFirstUpTheCorridorUnderTheHiveToLeftParkControl2 = p.of(61.5, 70, 0);
+        Pose tip3FiredLateRRightCatchNoseFirstUpTheCorridorUnderTheHiveToLeftParkControl3 = p.of(61.5, 100, 0);
+        Pose tip3FiredLateRRightCatchNoseFirstUpTheCorridorUnderTheHiveToLeftParkControl4 = p.of(62, 118, 0);
+        Pose tip3FiredLateRRightCatchNoseFirstUpTheCorridorUnderTheHiveToLeftParkControl5 = p.of(61.5, 112, 0);
+        Pose tip3FiredLateRRightCatchNoseFirstUpTheCorridorUnderTheHiveToLeftParkControl6 = p.of(40, 106, 0);
+        Pose tip3FiredLateRRightCatchNoseFirstUpTheCorridorUnderTheHiveToLeftParkControl7 = p.of(28, 112, 0);
+        Pose tip3FiredLateRRightCatchNoseFirstUpTheCorridorUnderTheHiveToLeftParkSegment1Start = p.of(14.5, 117.4, 95.7);
+        Pose tip3FiredLateRRightCatchNoseFirstUpTheCorridorUnderTheHiveToLeftParkSegment1End = p.of(14.5, 117.4, 90);
+        Pose tip3FiredLateRRightCatchNoseFirstUpTheCorridorUnderTheHiveToLeftParkSegment2Start = p.of(14.5, 117.4, 90);
         Pose nectar2LaneClearRRightCatchNoseFirstUpTheCorridorUnderTheHiveToLeftParkControl1 = p.of(61.5, 40, 0);
         Pose nectar2LaneClearRRightCatchNoseFirstUpTheCorridorUnderTheHiveToLeftParkControl2 = p.of(61.5, 70, 0);
         Pose nectar2LaneClearRRightCatchNoseFirstUpTheCorridorUnderTheHiveToLeftParkControl3 = p.of(61.5, 100, 0);
@@ -188,7 +195,7 @@ public final class RRightUnderHiveAuto {
         Path scoringFlowerBackwardDownTheCorridorUnderTheHiveToRRightCatch = Paths.curve(scoringFlowerStaging, scoringFlowerBackwardDownTheCorridorUnderTheHiveToRRightCatchControl1, scoringFlowerBackwardDownTheCorridorUnderTheHiveToRRightCatchControl2, scoringFlowerBackwardDownTheCorridorUnderTheHiveToRRightCatchControl3, scoringFlowerBackwardDownTheCorridorUnderTheHiveToRRightCatchControl4, rRightCatch).heading(Interpolator.piecewise().until(0.15, Interpolator.constant(scoringFlowerBackwardDownTheCorridorUnderTheHiveToRRightCatchSegment1Heading)).until(1, Interpolator.linear(scoringFlowerBackwardDownTheCorridorUnderTheHiveToRRightCatchSegment2Start, rRightCatch)));
         Path guardAfterSfDownOuterLaneRRightCatchNoseFirstToThePark = Paths.curve(rRightCatch, guardAfterSfDownOuterLaneRRightCatchNoseFirstToTheParkControl1, guardAfterSfDownOuterLaneRRightCatchNoseFirstToTheParkControl2, guardAfterSfDownOuterLaneRRightCatchNoseFirstToTheParkControl3, rParkNoseIn).linear(rRightCatch, rParkNoseIn);
         Path rightNotUpOuterLaneRRightCatchNoseFirstToThePark = Paths.curve(rRightCatch, rightNotUpOuterLaneRRightCatchNoseFirstToTheParkControl1, rightNotUpOuterLaneRRightCatchNoseFirstToTheParkControl2, rightNotUpOuterLaneRRightCatchNoseFirstToTheParkControl3, rParkNoseIn).linear(rRightCatch, rParkNoseIn);
-        Path outerLaneRRightCatchNoseFirstToThePark = Paths.curve(rRightCatch, outerLaneRRightCatchNoseFirstToTheParkControl1, outerLaneRRightCatchNoseFirstToTheParkControl2, outerLaneRRightCatchNoseFirstToTheParkControl3, rParkNoseIn).linear(rRightCatch, rParkNoseIn);
+        Path tip3FiredLateRRightCatchNoseFirstUpTheCorridorUnderTheHiveToLeftPark = Paths.curve(rRightCatch, tip3FiredLateRRightCatchNoseFirstUpTheCorridorUnderTheHiveToLeftParkControl1, tip3FiredLateRRightCatchNoseFirstUpTheCorridorUnderTheHiveToLeftParkControl2, tip3FiredLateRRightCatchNoseFirstUpTheCorridorUnderTheHiveToLeftParkControl3, tip3FiredLateRRightCatchNoseFirstUpTheCorridorUnderTheHiveToLeftParkControl4, tip3FiredLateRRightCatchNoseFirstUpTheCorridorUnderTheHiveToLeftParkControl5, tip3FiredLateRRightCatchNoseFirstUpTheCorridorUnderTheHiveToLeftParkControl6, tip3FiredLateRRightCatchNoseFirstUpTheCorridorUnderTheHiveToLeftParkControl7, leftPark).heading(Interpolator.piecewise().until(0.55, Interpolator.linear(tip3FiredLateRRightCatchNoseFirstUpTheCorridorUnderTheHiveToLeftParkSegment1Start, tip3FiredLateRRightCatchNoseFirstUpTheCorridorUnderTheHiveToLeftParkSegment1End)).until(1, Interpolator.linear(tip3FiredLateRRightCatchNoseFirstUpTheCorridorUnderTheHiveToLeftParkSegment2Start, leftPark)));
         Path nectar2LaneClearRRightCatchNoseFirstUpTheCorridorUnderTheHiveToLeftPark = Paths.curve(rRightCatch, nectar2LaneClearRRightCatchNoseFirstUpTheCorridorUnderTheHiveToLeftParkControl1, nectar2LaneClearRRightCatchNoseFirstUpTheCorridorUnderTheHiveToLeftParkControl2, nectar2LaneClearRRightCatchNoseFirstUpTheCorridorUnderTheHiveToLeftParkControl3, nectar2LaneClearRRightCatchNoseFirstUpTheCorridorUnderTheHiveToLeftParkControl4, nectar2LaneClearRRightCatchNoseFirstUpTheCorridorUnderTheHiveToLeftParkControl5, nectar2LaneClearRRightCatchNoseFirstUpTheCorridorUnderTheHiveToLeftParkControl6, nectar2LaneClearRRightCatchNoseFirstUpTheCorridorUnderTheHiveToLeftParkControl7, leftPark).heading(Interpolator.piecewise().until(0.55, Interpolator.linear(nectar2LaneClearRRightCatchNoseFirstUpTheCorridorUnderTheHiveToLeftParkSegment1Start, nectar2LaneClearRRightCatchNoseFirstUpTheCorridorUnderTheHiveToLeftParkSegment1End)).until(1, Interpolator.linear(nectar2LaneClearRRightCatchNoseFirstUpTheCorridorUnderTheHiveToLeftParkSegment2Start, leftPark)));
         Path shortGatherGardenBackwardUpTheCorridorUnderTheHiveToRLeftCatch = Paths.curve(gardenStaging, shortGatherGardenBackwardUpTheCorridorUnderTheHiveToRLeftCatchControl1, shortGatherGardenBackwardUpTheCorridorUnderTheHiveToRLeftCatchControl2, shortGatherGardenBackwardUpTheCorridorUnderTheHiveToRLeftCatchControl3, shortGatherGardenBackwardUpTheCorridorUnderTheHiveToRLeftCatchControl4, shortGatherGardenBackwardUpTheCorridorUnderTheHiveToRLeftCatchControl5, shortGatherGardenBackwardUpTheCorridorUnderTheHiveToRLeftCatchControl6, rLeftCatch).linear(gardenStaging, rLeftCatch);
         Path shortGatherGuardRLeftCatchToRightParkWall2 = Paths.curve(rLeftCatch, shortGatherGuardRLeftCatchToRightParkWall2Control1, shortGatherGuardRLeftCatchToRightParkWall2Control2, shortGatherGuardRLeftCatchToRightParkWall2Control3, shortGatherGuardRLeftCatchToRightParkWall2Control4, shortGatherGuardRLeftCatchToRightParkWall2Control5, shortGatherGuardRLeftCatchToRightParkWall2Control6, shortGatherGuardRLeftCatchToRightParkWall2Control7, rightParkWall).heading(Interpolator.piecewise().until(0.2, Interpolator.linear(shortGatherGuardRLeftCatchToRightParkWall2Segment1Start, rightParkWall)).until(1, Interpolator.constant(rightParkWall)));
@@ -235,9 +242,9 @@ public final class RRightUnderHiveAuto {
                                                                                                                 kit.guarded("Timed out", rightNotUpOuterLaneRRightCatchNoseFirstToThePark, 2.9,
                                                                                                                         kit.path("RIGHT not up: Outer lane: R_RIGHT_CATCH nose first to the park", rightNotUpOuterLaneRRightCatchNoseFirstToThePark, 2.9))),
                                                                                                         kit.when("RightCellUp").then(
-                                                                                                                kit.guarded("If RightCellUp", outerLaneRRightCatchNoseFirstToThePark, 2.9,
+                                                                                                                kit.guarded("If RightCellUp", tip3FiredLateRRightCatchNoseFirstUpTheCorridorUnderTheHiveToLeftPark, 3.7,
                                                                                                                         kit.command("LaunchAll"),
-                                                                                                                        kit.path("Outer lane: R_RIGHT_CATCH nose first to the park", outerLaneRRightCatchNoseFirstToThePark, 2.9)))))),
+                                                                                                                        kit.path("TIP 3 fired late: R_RIGHT_CATCH nose first up the corridor under the HIVE to LEFT_PARK", tip3FiredLateRRightCatchNoseFirstUpTheCorridorUnderTheHiveToLeftPark, 3.7)))))),
                                                                                 kit.when("RightCellUp").then(
                                                                                         kit.guarded("If RightCellUp", nectar2LaneClearRRightCatchNoseFirstUpTheCorridorUnderTheHiveToLeftPark, 3.7,
                                                                                                 kit.command("LaunchAll"),

@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "timestamp": "2026-12-04T02:33:18.212Z",
+  "timestamp": "2026-12-04T02:35:19.700Z",
   "startPoint": {
     "x": 55.6,
     "y": 7.7,
@@ -651,9 +651,9 @@
       }
     },
     {
-      "id": "right-park-2",
-      "color": "#b07aa1",
-      "name": "Outer lane: R_RIGHT_CATCH nose first to the park",
+      "id": "right-left-park-late",
+      "color": "#9c755f",
+      "name": "TIP 3 fired late: R_RIGHT_CATCH nose first up the corridor under the HIVE to LEFT_PARK",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
@@ -662,26 +662,70 @@
       "kind": "atomic",
       "endPoint": {
         "x": 14.5,
-        "y": 92.5
+        "y": 117.4
       },
       "controlPoints": [
         {
-          "x": 30,
+          "x": 61.5,
           "y": 40
         },
         {
-          "x": 16,
-          "y": 62
+          "x": 61.5,
+          "y": 70
         },
         {
-          "x": 14,
-          "y": 72
+          "x": 61.5,
+          "y": 100
+        },
+        {
+          "x": 62,
+          "y": 118
+        },
+        {
+          "x": 61.5,
+          "y": 112
+        },
+        {
+          "x": 40,
+          "y": 106
+        },
+        {
+          "x": 28,
+          "y": 112
         }
       ],
       "heading": {
-        "type": "linear",
+        "type": "piecewise",
         "startDeg": 95.7,
-        "endDeg": 90
+        "endDeg": 0,
+        "degrees": 0,
+        "reverse": false,
+        "piecewiseHeading": {
+          "segments": [
+            {
+              "startProgress": 0,
+              "endProgress": 0.55,
+              "interpolationType": "linear",
+              "reversed": false,
+              "continueFromPrevious": false,
+              "parameters": {
+                "startDeg": 95.7,
+                "endDeg": 90
+              }
+            },
+            {
+              "startProgress": 0.55,
+              "endProgress": 1,
+              "interpolationType": "linear",
+              "reversed": false,
+              "continueFromPrevious": false,
+              "parameters": {
+                "startDeg": 90,
+                "endDeg": 0
+              }
+            }
+          ]
+        }
       }
     },
     {
@@ -1483,6 +1527,55 @@
       "color": "#6b7280",
       "kind": "atomic",
       "endPoint": {
+        "x": 59.2,
+        "y": 18.5
+      },
+      "controlPoints": [],
+      "heading": {
+        "type": "constant",
+        "degrees": 90.00000000000001
+      }
+    },
+    {
+      "id": "right-park-2",
+      "color": "#b07aa1",
+      "name": "Outer lane: R_RIGHT_CATCH nose first to the park",
+      "locked": false,
+      "waitBeforeMs": 0,
+      "waitAfterMs": 0,
+      "waitBeforeName": "",
+      "waitAfterName": "",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 14.5,
+        "y": 92.5
+      },
+      "controlPoints": [
+        {
+          "x": 30,
+          "y": 40
+        },
+        {
+          "x": 16,
+          "y": 62
+        },
+        {
+          "x": 14,
+          "y": 72
+        }
+      ],
+      "heading": {
+        "type": "linear",
+        "startDeg": 95.7,
+        "endDeg": 90
+      }
+    },
+    {
+      "id": "link-18",
+      "name": "Link (never driven)",
+      "color": "#6b7280",
+      "kind": "atomic",
+      "endPoint": {
         "x": 61.4,
         "y": 122.9
       },
@@ -1560,7 +1653,7 @@
       }
     },
     {
-      "id": "link-18",
+      "id": "link-19",
       "name": "Link (never driven)",
       "color": "#6b7280",
       "kind": "atomic",
@@ -1612,7 +1705,7 @@
       }
     },
     {
-      "id": "link-19",
+      "id": "link-20",
       "name": "Link (never driven)",
       "color": "#6b7280",
       "kind": "atomic",
@@ -1694,7 +1787,7 @@
       }
     },
     {
-      "id": "link-20",
+      "id": "link-21",
       "name": "Link (never driven)",
       "color": "#6b7280",
       "kind": "atomic",
@@ -1746,7 +1839,7 @@
       }
     },
     {
-      "id": "link-21",
+      "id": "link-22",
       "name": "Link (never driven)",
       "color": "#6b7280",
       "kind": "atomic",
@@ -1859,7 +1952,7 @@
       }
     },
     {
-      "id": "link-22",
+      "id": "link-23",
       "name": "Link (never driven)",
       "color": "#6b7280",
       "kind": "atomic",
@@ -1972,7 +2065,7 @@
       }
     },
     {
-      "id": "link-23",
+      "id": "link-24",
       "name": "Link (never driven)",
       "color": "#6b7280",
       "kind": "atomic",
@@ -2054,7 +2147,7 @@
       }
     },
     {
-      "id": "link-24",
+      "id": "link-25",
       "name": "Link (never driven)",
       "color": "#6b7280",
       "kind": "atomic",
@@ -2106,7 +2199,7 @@
       }
     },
     {
-      "id": "link-25",
+      "id": "link-26",
       "name": "Link (never driven)",
       "color": "#6b7280",
       "kind": "atomic",
@@ -2188,7 +2281,7 @@
       }
     },
     {
-      "id": "link-26",
+      "id": "link-27",
       "name": "Link (never driven)",
       "color": "#6b7280",
       "kind": "atomic",
@@ -2240,7 +2333,7 @@
       }
     },
     {
-      "id": "link-27",
+      "id": "link-28",
       "name": "Link (never driven)",
       "color": "#6b7280",
       "kind": "atomic",
@@ -2322,7 +2415,7 @@
       }
     },
     {
-      "id": "link-28",
+      "id": "link-29",
       "name": "Link (never driven)",
       "color": "#6b7280",
       "kind": "atomic",
@@ -2374,7 +2467,7 @@
       }
     },
     {
-      "id": "link-29",
+      "id": "link-30",
       "name": "Link (never driven)",
       "color": "#6b7280",
       "kind": "atomic",
@@ -2456,7 +2549,7 @@
       }
     },
     {
-      "id": "link-30",
+      "id": "link-31",
       "name": "Link (never driven)",
       "color": "#6b7280",
       "kind": "atomic",
@@ -2508,7 +2601,7 @@
       }
     },
     {
-      "id": "link-31",
+      "id": "link-32",
       "name": "Link (never driven)",
       "color": "#6b7280",
       "kind": "atomic",
@@ -2590,7 +2683,7 @@
       }
     },
     {
-      "id": "link-32",
+      "id": "link-33",
       "name": "Link (never driven)",
       "color": "#6b7280",
       "kind": "atomic",
@@ -2887,7 +2980,7 @@
     },
     {
       "kind": "path",
-      "lineId": "right-park-2"
+      "lineId": "right-left-park-late"
     },
     {
       "kind": "path",
@@ -2987,6 +3080,14 @@
     },
     {
       "kind": "path",
+      "lineId": "right-park-2"
+    },
+    {
+      "kind": "path",
+      "lineId": "link-18"
+    },
+    {
+      "kind": "path",
       "lineId": "left-down-8"
     },
     {
@@ -2995,7 +3096,7 @@
     },
     {
       "kind": "path",
-      "lineId": "link-18"
+      "lineId": "link-19"
     },
     {
       "kind": "path",
@@ -3003,7 +3104,7 @@
     },
     {
       "kind": "path",
-      "lineId": "link-19"
+      "lineId": "link-20"
     },
     {
       "kind": "path",
@@ -3015,7 +3116,7 @@
     },
     {
       "kind": "path",
-      "lineId": "link-20"
+      "lineId": "link-21"
     },
     {
       "kind": "path",
@@ -3023,7 +3124,7 @@
     },
     {
       "kind": "path",
-      "lineId": "link-21"
+      "lineId": "link-22"
     },
     {
       "kind": "path",
@@ -3035,7 +3136,7 @@
     },
     {
       "kind": "path",
-      "lineId": "link-22"
+      "lineId": "link-23"
     },
     {
       "kind": "path",
@@ -3047,7 +3148,7 @@
     },
     {
       "kind": "path",
-      "lineId": "link-23"
+      "lineId": "link-24"
     },
     {
       "kind": "path",
@@ -3059,7 +3160,7 @@
     },
     {
       "kind": "path",
-      "lineId": "link-24"
+      "lineId": "link-25"
     },
     {
       "kind": "path",
@@ -3067,7 +3168,7 @@
     },
     {
       "kind": "path",
-      "lineId": "link-25"
+      "lineId": "link-26"
     },
     {
       "kind": "path",
@@ -3079,7 +3180,7 @@
     },
     {
       "kind": "path",
-      "lineId": "link-26"
+      "lineId": "link-27"
     },
     {
       "kind": "path",
@@ -3087,7 +3188,7 @@
     },
     {
       "kind": "path",
-      "lineId": "link-27"
+      "lineId": "link-28"
     },
     {
       "kind": "path",
@@ -3099,7 +3200,7 @@
     },
     {
       "kind": "path",
-      "lineId": "link-28"
+      "lineId": "link-29"
     },
     {
       "kind": "path",
@@ -3107,7 +3208,7 @@
     },
     {
       "kind": "path",
-      "lineId": "link-29"
+      "lineId": "link-30"
     },
     {
       "kind": "path",
@@ -3119,7 +3220,7 @@
     },
     {
       "kind": "path",
-      "lineId": "link-30"
+      "lineId": "link-31"
     },
     {
       "kind": "path",
@@ -3127,7 +3228,7 @@
     },
     {
       "kind": "path",
-      "lineId": "link-31"
+      "lineId": "link-32"
     },
     {
       "kind": "path",
@@ -3139,7 +3240,7 @@
     },
     {
       "kind": "path",
-      "lineId": "link-32"
+      "lineId": "link-33"
     },
     {
       "kind": "path",
@@ -3310,7 +3411,8 @@
       "exit-park-20": "RIGHT_PARK_WALL",
       "start-hive": "RIGHT_AUTO_HIVE",
       "right-left-park": "LEFT_PARK",
-      "tip2-left-park": "LEFT_PARK"
+      "tip2-left-park": "LEFT_PARK",
+      "right-left-park-late": "LEFT_PARK"
     },
     "cards": [
       {
@@ -3459,7 +3561,7 @@
                                       {
                                         "id": "c9-right-park",
                                         "kind": "path",
-                                        "lineId": "right-park-2",
+                                        "lineId": "right-left-park-late",
                                         "park": true
                                       }
                                     ]
@@ -3688,7 +3790,8 @@
       "link-29",
       "link-30",
       "link-31",
-      "link-32"
+      "link-32",
+      "link-33"
     ],
     "parkFrom": {
       "c3-start-garden": "garden-park",
