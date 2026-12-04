@@ -4,7 +4,7 @@
     "GARDEN_STAGING": [11.5, 22.1, 270],
     "LEFT_AUTO_HIVE": [61.4, 120.45, 268.9],
     "LEFT_AUTO_OFFSET": [40.7, 121.1, 298.7],
-    "LEFT_PARK": [14.5, 117.4, 0],
+    "LEFT_PARK": [14.5, 120, 0],
     "LEFT_START": [62.3, 133.8, 270],
     "NECTAR_LEFT_CATCH": [40.2, 120.8, 215],
     "NECTAR_RIGHT_CATCH": [32.1, 17, 109],
@@ -12,7 +12,7 @@
     "RIGHT_AUTO_FIX_TIP": [55.3, 25.7, 90],
     "RIGHT_AUTO_HIVE": [59.2, 20.9, 96.1],
     "RIGHT_AUTO_OFFSET": [32.1, 16.4, 61],
-    "RIGHT_PARK": [14.5, 98.7, 0],
+    "RIGHT_PARK": [14.5, 96, 0],
     "RIGHT_START": [55.6, 7.7, 90],
     "SCORING_FLOWER_STAGING": [47.2, 119.3, 90],
     "WALL_FLOWER_STAGING": [23.1, 47.2, 180]

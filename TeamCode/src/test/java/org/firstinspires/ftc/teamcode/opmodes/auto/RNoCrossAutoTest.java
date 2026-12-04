@@ -108,7 +108,7 @@ public class RNoCrossAutoTest {
 
     private void parkedRightPark() {
         assertEquals(14.5, pose.x(), .01);
-        assertEquals(98.7, pose.y(), .01);
+        assertEquals(96.0, pose.y(), .01);
         assertTrue("parked by 30 s: " + now + " " + trace, now <= 30);
     }
 

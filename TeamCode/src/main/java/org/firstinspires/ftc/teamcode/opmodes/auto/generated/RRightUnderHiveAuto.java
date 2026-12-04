@@ -21,7 +21,7 @@ public final class RRightUnderHiveAuto {
     public static final String SOURCE = "r-right-under-hive.pp";
 
     /** When the .pp was saved, Michigan time (empty if unknown); the OpMode's name on the Driver Station ends with it. */
-    public static final String SAVED = "12-04|1:28AM";
+    public static final String SAVED = "12-04|11:12AM";
 
     /** Registered robot commands this Auto uses; checked when the OpMode initialises. */
     public static final String[] COMMANDS = {"GardenGather", "LaunchAll", "PickFlower", "SpinUp"};
@@ -57,7 +57,7 @@ public final class RRightUnderHiveAuto {
         Pose rUnderExit = p.of(60, 34, 270);
         Pose rightStart = p.of(55.6, 7.7, 90);
         Pose rightAutoHive = p.of(59.2, 20.9, 96.1);
-        Pose leftPark = p.of(14.5, 117.4, 0);
+        Pose leftPark = p.of(14.5, 120, 0);
         Pose gardenSweepEnd = p.of(34, 9.8, 270);
         Pose rGardenWall = p.of(7, 20.5, 270);
         Pose rLeftExit = p.of(61.5, 117.4, 95.7);
@@ -131,11 +131,11 @@ public final class RRightUnderHiveAuto {
         Pose tip3FiredLateRRightCatchNoseFirstUpTheCorridorUnderTheHiveToRLeftExitControl1 = p.of(61.5, 40, 0);
         Pose tip3FiredLateRRightCatchNoseFirstUpTheCorridorUnderTheHiveToRLeftExitControl2 = p.of(61.5, 70, 0);
         Pose tip3FiredLateRRightCatchNoseFirstUpTheCorridorUnderTheHiveToRLeftExitControl3 = p.of(61.5, 100, 0);
-        Pose tip3FiredLateRLeftExitStraightAcrossToLeftParkNoTurnAboveWhereMissedBallsLand = p.of(14.5, 117.4, 95.7);
+        Pose tip3FiredLateRLeftExitStraightAcrossToLeftParkNoTurnAboveWhereMissedBallsLand = p.of(14.5, 120, 95.7);
         Pose nectar2LaneClearRRightCatchNoseFirstUpTheCorridorUnderTheHiveToRLeftExitControl1 = p.of(61.5, 40, 0);
         Pose nectar2LaneClearRRightCatchNoseFirstUpTheCorridorUnderTheHiveToRLeftExitControl2 = p.of(61.5, 70, 0);
         Pose nectar2LaneClearRRightCatchNoseFirstUpTheCorridorUnderTheHiveToRLeftExitControl3 = p.of(61.5, 100, 0);
-        Pose nectar2LaneClearRLeftExitStraightAcrossToLeftParkNoTurnAboveWhereMissedBallsLand = p.of(14.5, 117.4, 95.7);
+        Pose nectar2LaneClearRLeftExitStraightAcrossToLeftParkNoTurnAboveWhereMissedBallsLand = p.of(14.5, 120, 95.7);
 
         // Paths, written as the stock Visualizer export writes them.
         Path rightStartToRightAutoHive = Paths.line(rightStart, rightAutoHive).linear(rightStart, rightAutoHive);

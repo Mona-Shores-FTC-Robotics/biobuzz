@@ -21,7 +21,7 @@ public final class RLeftUnderHiveAuto {
     public static final String SOURCE = "r-left-under-hive.pp";
 
     /** When the .pp was saved, Michigan time (empty if unknown); the OpMode's name on the Driver Station ends with it. */
-    public static final String SAVED = "12-03|2:23PM";
+    public static final String SAVED = "12-04|11:12AM";
 
     /** Registered robot commands this Auto uses; checked when the OpMode initialises. */
     public static final String[] COMMANDS = {"CallNectar", "CatchNectar", "LaunchAll", "LaunchAllAimed", "LaunchOneAimed", "PickFlower", "SpinUp"};
@@ -52,7 +52,7 @@ public final class RLeftUnderHiveAuto {
         Pose rightStart = p.of(55.6, 7.7, 90);
         Pose wallFlowerStaging = p.of(23.1, 47.2, 180);
         Pose leftAutoOffset = p.of(40.7, 121.1, 298.7);
-        Pose rightPark = p.of(14.5, 98.7, 0);
+        Pose rightPark = p.of(14.5, 96, 0);
         Pose scoringFlowerStaging = p.of(47.2, 119.3, 90);
         Pose rightAutoClose = p.of(36.3, 19.6, 63.8);
         Pose rightAutoHive = p.of(59.2, 20.9, 96.1);
@@ -69,12 +69,12 @@ public final class RLeftUnderHiveAuto {
         Pose wallLaneNorthBackwardToLeftAutoOffsetSegment3Start = p.of(40.7, 121.1, 270);
         Pose leftParkToRightParkControl1 = p.of(44, 104, 0);
         Pose leftParkToRightParkControl2 = p.of(34, 96, 0);
-        Pose leftParkToRightParkControl3 = p.of(26, 98.7, 0);
-        Pose leftParkToRightParkSegment1Start = p.of(14.5, 98.7, 298.7);
+        Pose leftParkToRightParkControl3 = p.of(26, 96, 0);
+        Pose leftParkToRightParkSegment1Start = p.of(14.5, 96, 298.7);
         Pose nectarLeftCatchParkToRightParkControl1 = p.of(44, 104, 0);
         Pose nectarLeftCatchParkToRightParkControl2 = p.of(34, 96, 0);
-        Pose nectarLeftCatchParkToRightParkControl3 = p.of(26, 98.7, 0);
-        Pose nectarLeftCatchParkToRightParkSegment1Start = p.of(14.5, 98.7, 215);
+        Pose nectarLeftCatchParkToRightParkControl3 = p.of(26, 96, 0);
+        Pose nectarLeftCatchParkToRightParkSegment1Start = p.of(14.5, 96, 215);
         Pose flowerAbortParkToRightParkControl1 = p.of(38, 112.6, 0);
         Pose flowerAbortParkToRightParkControl2 = p.of(31.8, 94.1, 0);
         Pose backwardToRightAutoCloseControl1 = p.of(40.1611, 115.3688, 0);
@@ -85,16 +85,16 @@ public final class RLeftUnderHiveAuto {
         Pose gardenAbortParkToRightParkControl1 = p.of(30, 28, 0);
         Pose gardenAbortParkToRightParkControl2 = p.of(30, 60, 0);
         Pose gardenAbortParkToRightParkControl3 = p.of(30, 92, 0);
-        Pose gardenAbortParkToRightParkSegment1Start = p.of(14.5, 98.7, 270);
-        Pose gardenAbortParkToRightParkSegment1End = p.of(14.5, 98.7, 90);
-        Pose gardenAbortParkToRightParkSegment2Heading = p.of(14.5, 98.7, 90);
-        Pose gardenAbortParkToRightParkSegment3Start = p.of(14.5, 98.7, 90);
+        Pose gardenAbortParkToRightParkSegment1Start = p.of(14.5, 96, 270);
+        Pose gardenAbortParkToRightParkSegment1End = p.of(14.5, 96, 90);
+        Pose gardenAbortParkToRightParkSegment2Heading = p.of(14.5, 96, 90);
+        Pose gardenAbortParkToRightParkSegment3Start = p.of(14.5, 96, 90);
         Pose wallLaneParkToRightParkControl1 = p.of(27, 44, 0);
         Pose wallLaneParkToRightParkControl2 = p.of(28, 78, 0);
-        Pose wallLaneParkToRightParkSegment1Start = p.of(14.5, 98.7, 61);
-        Pose wallLaneParkToRightParkSegment1End = p.of(14.5, 98.7, 90);
-        Pose wallLaneParkToRightParkSegment2Heading = p.of(14.5, 98.7, 90);
-        Pose wallLaneParkToRightParkSegment3Start = p.of(14.5, 98.7, 90);
+        Pose wallLaneParkToRightParkSegment1Start = p.of(14.5, 96, 61);
+        Pose wallLaneParkToRightParkSegment1End = p.of(14.5, 96, 90);
+        Pose wallLaneParkToRightParkSegment2Heading = p.of(14.5, 96, 90);
+        Pose wallLaneParkToRightParkSegment3Start = p.of(14.5, 96, 90);
 
         // Paths, written as the stock Visualizer export writes them.
         Path toRightAutoHive = Paths.line(rightStart, rightAutoHive).linear(rightStart, rightAutoHive);
@@ -123,9 +123,9 @@ public final class RLeftUnderHiveAuto {
                                         kit.guarded("Timed out", leftParkToRightPark, 1.9,
                                                 kit.path("left park to RIGHT_PARK", leftParkToRightPark, 1.9))),
                                 kit.when("LeftCellUp").then(
-                                        kit.guarded("If LeftCellUp", nectarLeftCatchParkToRightPark, 2,
+                                        kit.guarded("If LeftCellUp", nectarLeftCatchParkToRightPark, 2.1,
                                                 kit.command("CallNectar"),
-                                                kit.path("LEFT_AUTO_OFFSET: turn the intake to the LOADING ZONE", leftAutoOffsetTurnTheIntakeToTheLoadingZone, 0.5, nectarLeftCatchParkToRightPark, 2),
+                                                kit.path("LEFT_AUTO_OFFSET: turn the intake to the LOADING ZONE", leftAutoOffsetTurnTheIntakeToTheLoadingZone, 0.5, nectarLeftCatchParkToRightPark, 2.1),
                                                 kit.commandAwayFromPark("LaunchAllAimed", 1),
                                                 kit.firstOf("NECTAR 1 already in, from the roll during the volley? (fire it at LEFT; else hold for it)",
                                                         kit.when("NectarIn").then(
@@ -143,10 +143,10 @@ public final class RLeftUnderHiveAuto {
                                                                         kit.atMatchSeconds(14.8)))),
                                                 kit.firstOf("LEFT volley done before 16 s, otherwise park",
                                                         kit.atMatchSeconds(16).then(
-                                                                kit.guarded("Timed out", nectarLeftCatchParkToRightPark, 2,
-                                                                        kit.path("NECTAR_LEFT_CATCH park to RIGHT_PARK", nectarLeftCatchParkToRightPark, 2))),
+                                                                kit.guarded("Timed out", nectarLeftCatchParkToRightPark, 2.1,
+                                                                        kit.path("NECTAR_LEFT_CATCH park to RIGHT_PARK", nectarLeftCatchParkToRightPark, 2.1))),
                                                         kit.when("CellLastSeenUp").then(
-                                                                kit.guarded("If CellLastSeenUp", wallLaneParkToRightPark, 2.7,
+                                                                kit.guarded("If CellLastSeenUp", wallLaneParkToRightPark, 2.6,
                                                                         kit.path("NECTAR_LEFT_CATCH to SCORING_FLOWER_STAGING", nectarLeftCatchToScoringFlowerStaging, 0.9, flowerAbortParkToRightPark, 1.9),
                                                                         kit.command("PickFlower", 4.5),
                                                                         kit.firstOf("L has left the GARDEN: go at 18.6 s",
@@ -154,11 +154,11 @@ public final class RLeftUnderHiveAuto {
                                                                         kit.path("BACKWARD to RIGHT_AUTO_CLOSE", backwardToRightAutoClose, 3.1, gardenAbortParkToRightPark, 3),
                                                                         kit.firstOf("RIGHT up before 26 s, otherwise park",
                                                                                 kit.atMatchSeconds(26).then(
-                                                                                        kit.guarded("Timed out", wallLaneParkToRightPark, 2.7,
-                                                                                                kit.path("wall lane park to RIGHT_PARK", wallLaneParkToRightPark, 2.7))),
+                                                                                        kit.guarded("Timed out", wallLaneParkToRightPark, 2.6,
+                                                                                                kit.path("wall lane park to RIGHT_PARK", wallLaneParkToRightPark, 2.6))),
                                                                                 kit.when("RightCellUp").then(
-                                                                                        kit.guarded("If RightCellUp", wallLaneParkToRightPark, 2.7,
+                                                                                        kit.guarded("If RightCellUp", wallLaneParkToRightPark, 2.6,
                                                                                                 kit.command("LaunchAll", 0.5),
-                                                                                                kit.path("wall lane park to RIGHT_PARK", wallLaneParkToRightPark, 2.7))))))))))));
+                                                                                                kit.path("wall lane park to RIGHT_PARK", wallLaneParkToRightPark, 2.6))))))))))));
     }
 }

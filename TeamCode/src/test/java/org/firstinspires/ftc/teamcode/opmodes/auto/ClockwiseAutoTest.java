@@ -148,7 +148,7 @@ public class ClockwiseAutoTest {
         assertEquals("no NECTAR came", 0, count("LaunchOneAimed"));
         assertTrue("it crossed under the HIVE: " + trace, trace.contains(CROSS));
         assertTrue("not before L is up the lane: " + drive.parkAt, drive.parkAt >= 26.0);
-        parked(98.7);
+        parked(96.0);
     }
 
     /**
@@ -165,7 +165,7 @@ public class ClockwiseAutoTest {
         assertEquals("the WALL FLOWER load at LEFT", 1, count("LaunchAllAimed"));
         assertEquals(2, count("PickFlower"));
         assertTrue("it crossed under the HIVE: " + trace, trace.contains(CROSS));
-        parked(98.7);
+        parked(96.0);
     }
 
     /** NECTAR OFF: L fires its load at RIGHT from NECTAR_RIGHT_CATCH with no light and no hold, then parks. */
@@ -190,7 +190,7 @@ public class ClockwiseAutoTest {
         assertEquals(1, count("LaunchOneAimed"));
         assertTrue("after the aimed volley: " + startedAt, startedAt.get("LaunchOneAimed") > startedAt.get("LaunchAllAimed"));
         assertEquals(2, count("PickFlower"));
-        parked(98.7);
+        parked(96.0);
     }
 
     /** The NECTAR never comes: the hold ends at 16.2 s and R goes on to the SCORING FLOWER with nothing lost. */
@@ -212,7 +212,7 @@ public class ClockwiseAutoTest {
         assertEquals("the preloads", 1, count("LaunchAll"));
         assertEquals("the first load", 1, count("LaunchAllAimed"));
         assertTrue("not before 25.5 s: " + drive.parkAt, drive.parkAt >= 25.5);
-        parked(98.7);
+        parked(96.0);
     }
 
     @Test public void rightTakesTheGardenWhenPicked() {
@@ -222,7 +222,7 @@ public class ClockwiseAutoTest {
         assertEquals("only the SCORING FLOWER", 1, count("PickFlower"));
         assertTrue(trace.toString(), trace.contains("path outside lane BACKWARD from the GARDEN to NECTAR_LEFT_CATCH"));
         assertFalse(trace.toString(), trace.contains("path to WALL_FLOWER_STAGING"));
-        parked(98.7);
+        parked(96.0);
     }
 
     /** R2 "no": LEFT is not up by 15.5 s, so R moves to its hold, keeps its load (LEFT never comes up) and parks after L has passed. */
@@ -234,7 +234,7 @@ public class ClockwiseAutoTest {
         assertEquals(1, count("PickFlower"));
         assertTrue(trace.toString(), trace.contains("path NECTAR_LEFT_CATCH to LEFT_CLOCKWISE_HOLD"));
         assertTrue("not before L has passed: " + drive.parkAt, drive.parkAt >= 26.8);
-        parked(98.7);
+        parked(96.0);
     }
 
     /** R2 "no", then L's rescue tips LEFT up late: R fires its load at LEFT from the hold, then parks. */
@@ -244,7 +244,7 @@ public class ClockwiseAutoTest {
         run(RClockwiseAuto.build(kit(), false));
         assertEquals(1, count("LaunchAllAimed"));
         assertTrue("from the hold, after 15.5 s: " + startedAt, startedAt.get("LaunchAllAimed") >= 18);
-        parked(98.7);
+        parked(96.0);
     }
 
     /** After a late first LEFT volley there is no time for the SCORING FLOWER: R parks from the catch spot. */
@@ -255,7 +255,7 @@ public class ClockwiseAutoTest {
         assertEquals(1, count("LaunchAllAimed"));
         assertEquals("the WALL FLOWER only", 1, count("PickFlower"));
         assertTrue(trace.toString(), trace.contains("path catch park to RIGHT_PARK"));
-        parked(98.7);
+        parked(96.0);
     }
 
     // ---- L-Clockwise -------------------------------------------------------------------------
@@ -382,7 +382,7 @@ public class ClockwiseAutoTest {
     @Test public void bothBuildForBlueAndParkOnBluesSpots() {
         run(RClockwiseAuto.build(kit(), true));
         assertEquals(141.5 - 14.5, drive.pose.x(), .01);
-        assertEquals(141.5 - 98.7, drive.pose.y(), .01);
+        assertEquals(141.5 - 96.0, drive.pose.y(), .01);
     }
 
     /**

@@ -21,7 +21,7 @@ public final class RNoCrossAuto {
     public static final String SOURCE = "r-no-cross.pp";
 
     /** When the .pp was saved, Michigan time (empty if unknown); the OpMode's name on the Driver Station ends with it. */
-    public static final String SAVED = "12-04|3:32PM";
+    public static final String SAVED = "12-04|4:02PM";
 
     /** Registered robot commands this Auto uses; checked when the OpMode initialises. */
     public static final String[] COMMANDS = {"GardenGather", "LaunchAll", "LaunchAllAimed", "PickFlower", "SpinUp"};
@@ -52,7 +52,7 @@ public final class RNoCrossAuto {
         Pose rightStart = p.of(55.6, 7.7, 90);
         Pose wallFlowerStaging = p.of(23.1, 47.2, 180);
         Pose rightAutoHive = p.of(59.2, 20.9, 96.1);
-        Pose rightPark = p.of(14.5, 98.7, 0);
+        Pose rightPark = p.of(14.5, 96, 0);
         Pose leftAutoOffset = p.of(40.7, 121.1, 298.7);
         Pose rGardenWall = p.of(7, 20.5, 270);
         Pose rightAutoOffset = p.of(32.1, 16.4, 61);
@@ -78,14 +78,14 @@ public final class RNoCrossAuto {
         Pose wallSideToLeftAutoOffsetControl1 = p.of(35, 25, 0);
         Pose wallSideToLeftAutoOffsetControl2 = p.of(20, 70, 0);
         Pose leftAutoOffsetParkControl1 = p.of(40, 95, 0);
-        Pose leftAutoOffsetParkControl2 = p.of(30, 98.7, 0);
-        Pose leftAutoOffsetParkSegment1Start = p.of(14.5, 98.7, 298.7);
+        Pose leftAutoOffsetParkControl2 = p.of(30, 96, 0);
+        Pose leftAutoOffsetParkSegment1Start = p.of(14.5, 96, 298.7);
         Pose toRightPark_5Control1 = p.of(40, 95, 0);
-        Pose toRightPark_5Control2 = p.of(30, 98.7, 0);
-        Pose toRightPark_5Segment1Start = p.of(14.5, 98.7, 298.7);
+        Pose toRightPark_5Control2 = p.of(30, 96, 0);
+        Pose toRightPark_5Segment1Start = p.of(14.5, 96, 298.7);
         Pose toRightPark_6Control1 = p.of(40, 95, 0);
-        Pose toRightPark_6Control2 = p.of(30, 98.7, 0);
-        Pose toRightPark_6Segment1Start = p.of(14.5, 98.7, 298.7);
+        Pose toRightPark_6Control2 = p.of(30, 96, 0);
+        Pose toRightPark_6Segment1Start = p.of(14.5, 96, 298.7);
 
         // Paths, written as the stock Visualizer export writes them.
         Path toRightAutoHive = Paths.line(rightStart, rightAutoHive).linear(rightStart, rightAutoHive);
@@ -119,7 +119,7 @@ public final class RNoCrossAuto {
                                 kit.when("CellUp").then(
                                         kit.guarded("If CellUp", toRightParkPath, 2.7,
                                                 kit.commandAwayFromPark("LaunchAllAimed"),
-                                                kit.path("RIGHT_AUTO_OFFSET to R_GARDEN_WALL (onto the alliance wall, turned early)", rightAutoOffsetToRGardenWallOntoTheAllianceWallTurnedEarly, 1.8, rGardenWallPark, 2.7),
+                                                kit.path("RIGHT_AUTO_OFFSET to R_GARDEN_WALL (onto the alliance wall, turned early)", rightAutoOffsetToRGardenWallOntoTheAllianceWallTurnedEarly, 1.8, rGardenWallPark, 2.6),
                                                 kit.command("GardenGather", 5.5),
                                                 kit.path("R_GARDEN_WALL down onto the audience wall and along it to GARDEN_SWEEP_END (intake on: the GARDEN piece it missed) → GARDEN_SWEEP_END to RIGHT_AUTO_OFFSET", Paths.path(rGardenWallDownOntoTheAudienceWallAndAlongItToGardenSweepEndIntakeOnTheGardenPieceItMissed, gardenSweepEndToRightAutoOffset), 2.7),
                                                 kit.firstOf("RIGHT CELL back up?",

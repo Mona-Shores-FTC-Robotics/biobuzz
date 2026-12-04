@@ -21,7 +21,7 @@ public final class LNoCrossAuto {
     public static final String SOURCE = "l-no-cross.pp";
 
     /** When the .pp was saved, Michigan time (empty if unknown); the OpMode's name on the Driver Station ends with it. */
-    public static final String SAVED = "12-04|2:10PM";
+    public static final String SAVED = "12-04|4:02PM";
 
     /** Registered robot commands this Auto uses; checked when the OpMode initialises. */
     public static final String[] COMMANDS = {"CallNectar", "CatchNectar", "LaunchAll", "LaunchAllAimed", "LaunchOneAimed", "PickFlower", "SpinUp"};
@@ -52,21 +52,21 @@ public final class LNoCrossAuto {
         Pose leftStart = p.of(62.3, 133.8, 270);
         Pose leftAutoHive = p.of(61.4, 120.45, 268.9);
         Pose scoringFlowerStaging = p.of(47.2, 119.3, 90);
-        Pose leftPark = p.of(14.5, 117.4, 0);
+        Pose leftPark = p.of(14.5, 120, 0);
         Pose rightAutoFixTip = p.of(55.3, 25.7, 90);
         Pose lNocrossObserve = p.of(47.4, 119.3, 290);
         Pose nectarLeftCatch = p.of(40.2, 120.8, 215);
 
         // Other poses the paths need (control points, unnamed endpoints).
-        Pose lNocrossObserveToLeftParkNoseFirstSegment1Start = p.of(14.5, 117.4, 290);
-        Pose lNocrossObserveToLeftParkNoseFirstSegment1End = p.of(14.5, 117.4, 185);
-        Pose lNocrossObserveToLeftParkNoseFirstSegment2Heading = p.of(14.5, 117.4, 185);
-        Pose scoringFlowerStagingParkNoseFirstSegment1Start = p.of(14.5, 117.4, 90);
-        Pose scoringFlowerStagingParkNoseFirstSegment1End = p.of(14.5, 117.4, 185);
-        Pose scoringFlowerStagingParkNoseFirstSegment2Heading = p.of(14.5, 117.4, 185);
-        Pose nectarLeftCatchToLeftParkNoseFirstSegment1Start = p.of(14.5, 117.4, 215);
-        Pose nectarLeftCatchToLeftParkNoseFirstSegment1End = p.of(14.5, 117.4, 185);
-        Pose nectarLeftCatchToLeftParkNoseFirstSegment2Heading = p.of(14.5, 117.4, 185);
+        Pose lNocrossObserveToLeftParkNoseFirstSegment1Start = p.of(14.5, 120, 290);
+        Pose lNocrossObserveToLeftParkNoseFirstSegment1End = p.of(14.5, 120, 185);
+        Pose lNocrossObserveToLeftParkNoseFirstSegment2Heading = p.of(14.5, 120, 185);
+        Pose scoringFlowerStagingParkNoseFirstSegment1Start = p.of(14.5, 120, 90);
+        Pose scoringFlowerStagingParkNoseFirstSegment1End = p.of(14.5, 120, 185);
+        Pose scoringFlowerStagingParkNoseFirstSegment2Heading = p.of(14.5, 120, 185);
+        Pose nectarLeftCatchToLeftParkNoseFirstSegment1Start = p.of(14.5, 120, 215);
+        Pose nectarLeftCatchToLeftParkNoseFirstSegment1End = p.of(14.5, 120, 185);
+        Pose nectarLeftCatchToLeftParkNoseFirstSegment2Heading = p.of(14.5, 120, 185);
         Pose noTip1FromLNocrossObserveUnderTheHiveToRightAutoFixTipControl1 = p.of(58, 108, 0);
         Pose noTip1FromLNocrossObserveUnderTheHiveToRightAutoFixTipControl2 = p.of(66.5, 74, 0);
         Pose noTip1FromLNocrossObserveUnderTheHiveToRightAutoFixTipControl3 = p.of(58.7, 27, 0);
@@ -78,36 +78,36 @@ public final class LNoCrossAuto {
         Pose rightAutoFixTipParkUnderTheHiveControl3 = p.of(65, 105, 0);
         Pose rightAutoFixTipParkUnderTheHiveControl4 = p.of(62, 122, 0);
         Pose rightAutoFixTipParkUnderTheHiveControl5 = p.of(40, 122, 0);
-        Pose rightAutoFixTipParkUnderTheHiveSegment1Start = p.of(14.5, 117.4, 90);
-        Pose rightAutoFixTipParkUnderTheHiveSegment1End = p.of(14.5, 117.4, 90);
-        Pose rightAutoFixTipParkUnderTheHiveSegment2Start = p.of(14.5, 117.4, 90);
+        Pose rightAutoFixTipParkUnderTheHiveSegment1Start = p.of(14.5, 120, 90);
+        Pose rightAutoFixTipParkUnderTheHiveSegment1End = p.of(14.5, 120, 90);
+        Pose rightAutoFixTipParkUnderTheHiveSegment2Start = p.of(14.5, 120, 90);
         Pose underTheHiveToScoringFlowerStagingControl1 = p.of(58.7, 40, 0);
         Pose underTheHiveToScoringFlowerStagingControl2 = p.of(66, 73, 0);
         Pose underTheHiveToScoringFlowerStagingControl3 = p.of(62.7255, 112.9021, 0);
-        Pose leftAutoHiveParkNoseFirstSegment1Start = p.of(14.5, 117.4, 268.1);
-        Pose leftAutoHiveParkNoseFirstSegment1End = p.of(14.5, 117.4, 185);
-        Pose leftAutoHiveParkNoseFirstSegment2Heading = p.of(14.5, 117.4, 185);
-        Pose toLeftParkNoseFirstSegment1Start = p.of(14.5, 117.4, 268.9);
-        Pose toLeftParkNoseFirstSegment1End = p.of(14.5, 117.4, 185);
-        Pose toLeftParkNoseFirstSegment2Heading = p.of(14.5, 117.4, 185);
-        Pose toLeftParkNoseFirst_2Segment1Start = p.of(14.5, 117.4, 268.9);
-        Pose toLeftParkNoseFirst_2Segment1End = p.of(14.5, 117.4, 185);
-        Pose toLeftParkNoseFirst_2Segment2Heading = p.of(14.5, 117.4, 185);
+        Pose leftAutoHiveParkNoseFirstSegment1Start = p.of(14.5, 120, 268.1);
+        Pose leftAutoHiveParkNoseFirstSegment1End = p.of(14.5, 120, 185);
+        Pose leftAutoHiveParkNoseFirstSegment2Heading = p.of(14.5, 120, 185);
+        Pose toLeftParkNoseFirstSegment1Start = p.of(14.5, 120, 268.9);
+        Pose toLeftParkNoseFirstSegment1End = p.of(14.5, 120, 185);
+        Pose toLeftParkNoseFirstSegment2Heading = p.of(14.5, 120, 185);
+        Pose toLeftParkNoseFirst_2Segment1Start = p.of(14.5, 120, 268.9);
+        Pose toLeftParkNoseFirst_2Segment1End = p.of(14.5, 120, 185);
+        Pose toLeftParkNoseFirst_2Segment2Heading = p.of(14.5, 120, 185);
         Pose toLeftAutoHive_2Control1 = p.of(58.7, 27, 0);
         Pose toLeftAutoHive_2Control2 = p.of(68.2657, 72.9873, 0);
         Pose toLeftAutoHive_2Control3 = p.of(52, 94, 0);
         Pose toLeftAutoHive_2Segment1Start = p.of(61.4, 120.45, 90);
         Pose toLeftAutoHive_2Segment1End = p.of(61.4, 120.45, 90);
         Pose toLeftAutoHive_2Segment2Start = p.of(61.4, 120.45, 90);
-        Pose toLeftParkNoseFirst_3Segment1Start = p.of(14.5, 117.4, 268.9);
-        Pose toLeftParkNoseFirst_3Segment1End = p.of(14.5, 117.4, 185);
-        Pose toLeftParkNoseFirst_3Segment2Heading = p.of(14.5, 117.4, 185);
-        Pose toLeftParkNoseFirst_4Segment1Start = p.of(14.5, 117.4, 268.9);
-        Pose toLeftParkNoseFirst_4Segment1End = p.of(14.5, 117.4, 185);
-        Pose toLeftParkNoseFirst_4Segment2Heading = p.of(14.5, 117.4, 185);
-        Pose toLeftParkNoseFirst_5Segment1Start = p.of(14.5, 117.4, 268.1);
-        Pose toLeftParkNoseFirst_5Segment1End = p.of(14.5, 117.4, 185);
-        Pose toLeftParkNoseFirst_5Segment2Heading = p.of(14.5, 117.4, 185);
+        Pose toLeftParkNoseFirst_3Segment1Start = p.of(14.5, 120, 268.9);
+        Pose toLeftParkNoseFirst_3Segment1End = p.of(14.5, 120, 185);
+        Pose toLeftParkNoseFirst_3Segment2Heading = p.of(14.5, 120, 185);
+        Pose toLeftParkNoseFirst_4Segment1Start = p.of(14.5, 120, 268.9);
+        Pose toLeftParkNoseFirst_4Segment1End = p.of(14.5, 120, 185);
+        Pose toLeftParkNoseFirst_4Segment2Heading = p.of(14.5, 120, 185);
+        Pose toLeftParkNoseFirst_5Segment1Start = p.of(14.5, 120, 268.1);
+        Pose toLeftParkNoseFirst_5Segment1End = p.of(14.5, 120, 185);
+        Pose toLeftParkNoseFirst_5Segment2Heading = p.of(14.5, 120, 185);
 
         // Paths, written as the stock Visualizer export writes them.
         Path leftStartToLNocrossObserveCameraTowardLeft = Paths.line(leftStart, lNocrossObserve).linear(leftStart, lNocrossObserve);
