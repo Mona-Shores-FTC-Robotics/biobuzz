@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "timestamp": "2026-12-04T02:39:51.057Z",
+  "timestamp": "2026-12-04T04:30:22.046Z",
   "startPoint": {
     "x": 55.6,
     "y": 7.7,
@@ -3511,7 +3511,7 @@
                         "label": "Time for the SCORING FLOWER? (only a volley 2 that waited for L's fix of TIP 1 is too late)",
                         "rows": [
                           {
-                            "afterMs": 18000,
+                            "afterMs": 20500,
                             "matchClock": true,
                             "cards": [
                               {
@@ -3702,7 +3702,7 @@
                         "label": "Time for the SCORING FLOWER? (only a volley 2 that waited for L's fix of TIP 1 is too late)",
                         "rows": [
                           {
-                            "afterMs": 18000,
+                            "afterMs": 20500,
                             "matchClock": true,
                             "cards": [
                               {

@@ -21,7 +21,7 @@ public final class RRightUnderHiveAuto {
     public static final String SOURCE = "r-right-under-hive.pp";
 
     /** When the .pp was saved, Michigan time (empty if unknown); the OpMode's name on the Driver Station ends with it. */
-    public static final String SAVED = "12-03|9:39PM";
+    public static final String SAVED = "12-03|11:30PM";
 
     /** Registered robot commands this Auto uses; checked when the OpMode initialises. */
     public static final String[] COMMANDS = {"GardenGather", "LaunchAll", "PickFlower", "SpinUp"};
@@ -257,7 +257,7 @@ public final class RRightUnderHiveAuto {
                                                         kit.when("LeftCellUp").then(
                                                                 kit.command("LaunchAll"),
                                                                 kit.firstOf("Time for the SCORING FLOWER? (only a volley 2 that waited for L's fix of TIP 1 is too late)",
-                                                                        kit.atMatchSeconds(18).then(
+                                                                        kit.atMatchSeconds(20.5).then(
                                                                                 kit.guarded("Timed out", fullLaneLateRoundTheHiveSFootToRightParkWall, 3.2,
                                                                                         kit.firstOf("Until L is off the outer lane",
                                                                                                 kit.atMatchSeconds(22.6)),
@@ -294,7 +294,7 @@ public final class RRightUnderHiveAuto {
                                                         kit.when("LeftCellUp").then(
                                                                 kit.command("LaunchAll"),
                                                                 kit.firstOf("Time for the SCORING FLOWER? (only a volley 2 that waited for L's fix of TIP 1 is too late)",
-                                                                        kit.atMatchSeconds(18).then(
+                                                                        kit.atMatchSeconds(20.5).then(
                                                                                 kit.guarded("Timed out", shortGatherLateRoundTheHiveSFootToRightParkWall, 3.2,
                                                                                         kit.firstOf("Until L is off the outer lane",
                                                                                                 kit.atMatchSeconds(22.6)),
