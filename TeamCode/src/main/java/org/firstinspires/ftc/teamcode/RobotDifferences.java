@@ -156,11 +156,6 @@ public final class RobotDifferences {
                     GardenGather.lineUp.atLineUpIn = 7.0;
                 });
         differs(RobotIdentity.TEAM_19429,
-                "GARDEN gather in an Auto dwells 0.5 s, not 0.85 (mentor, 4 Dec 2026): in the one-motion gathers"
-                        + " (21:21 to 00:30, 3-4 Dec) the pieces came in 0.05 to 0.51 s into the dwell (once 0.79),"
-                        + " nothing after; the back out and the wall sweep, intake on, take what is left",
-                () -> GardenGather.dwell.autoDwellMs = 500);
-        differs(RobotIdentity.TEAM_19429,
                 "GARDEN gather presses harder into the alliance wall in the dwell (mentor, 4 Dec 2026: the films show"
                         + " a gap to the side wall and the corner piece left outside the intake, while the pose said"
                         + " the frame was touching, x 8.1 to 8.3 for 8.0): the dwell aims about 4.6 in into the wall,"
