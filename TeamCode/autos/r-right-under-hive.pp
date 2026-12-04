@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "timestamp": "2026-12-04T01:08:35.820Z",
+  "timestamp": "2026-12-04T01:39:43.403Z",
   "startPoint": {
     "x": 55.6,
     "y": 7.7,
@@ -32,7 +32,7 @@
     {
       "id": "start-garden",
       "color": "#4e79a7",
-      "name": "RIGHT_AUTO_HIVE straight to GARDEN_STAGING",
+      "name": "RIGHT_AUTO_HIVE onto the audience wall to GARDEN_WALL_STAGING",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
@@ -40,20 +40,56 @@
       "waitAfterName": "",
       "kind": "atomic",
       "endPoint": {
-        "x": 11.5,
-        "y": 22.1
+        "x": 26,
+        "y": 8.5
       },
-      "controlPoints": [],
+      "controlPoints": [
+        {
+          "x": 45,
+          "y": 18
+        },
+        {
+          "x": 34,
+          "y": 9
+        }
+      ],
       "heading": {
-        "type": "linear",
+        "type": "piecewise",
         "startDeg": 96.1,
-        "endDeg": 270
+        "endDeg": 180,
+        "degrees": 0,
+        "reverse": false,
+        "piecewiseHeading": {
+          "segments": [
+            {
+              "startProgress": 0,
+              "endProgress": 0.7,
+              "interpolationType": "linear",
+              "reversed": false,
+              "continueFromPrevious": false,
+              "parameters": {
+                "startDeg": 96.1,
+                "endDeg": 180
+              }
+            },
+            {
+              "startProgress": 0.7,
+              "endProgress": 1,
+              "interpolationType": "constant",
+              "reversed": false,
+              "continueFromPrevious": false,
+              "parameters": {
+                "degrees": 180
+              }
+            }
+          ]
+        }
       }
     },
     {
       "id": "garden-park",
       "color": "#f28e2b",
-      "name": "guard after start-garden: GARDEN to RIGHT_PARK_WALL",
+      "name": "guard after start-garden: GARDEN_WALL_STAGING to RIGHT_PARK_WALL",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
@@ -83,8 +119,9 @@
         }
       ],
       "heading": {
-        "type": "constant",
-        "degrees": 270
+        "type": "linear",
+        "startDeg": 180,
+        "endDeg": 270
       }
     },
     {
@@ -93,19 +130,49 @@
       "color": "#6b7280",
       "kind": "atomic",
       "endPoint": {
-        "x": 11.5,
-        "y": 22.1
+        "x": 26,
+        "y": 8.5
       },
       "controlPoints": [],
       "heading": {
         "type": "constant",
-        "degrees": 270
+        "degrees": 180
+      }
+    },
+    {
+      "id": "wall-corridor",
+      "color": "#b07aa1",
+      "name": "GARDEN wall backward off the wall, turning to R_CORRIDOR_IN",
+      "locked": false,
+      "waitBeforeMs": 0,
+      "waitAfterMs": 0,
+      "waitBeforeName": "",
+      "waitAfterName": "",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 61,
+        "y": 30
+      },
+      "controlPoints": [
+        {
+          "x": 34,
+          "y": 12
+        },
+        {
+          "x": 55,
+          "y": 20
+        }
+      ],
+      "heading": {
+        "type": "linear",
+        "startDeg": 180,
+        "endDeg": 268.9
       }
     },
     {
       "id": "garden-left",
       "color": "#b07aa1",
-      "name": "GARDEN backward up the corridor under the HIVE to R_LEFT_CATCH",
+      "name": "R_CORRIDOR_IN straight up the corridor under the HIVE to R_LEFT_CATCH",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
@@ -116,36 +183,10 @@
         "x": 61.4,
         "y": 122.9
       },
-      "controlPoints": [
-        {
-          "x": 40,
-          "y": 10
-        },
-        {
-          "x": 61,
-          "y": 14
-        },
-        {
-          "x": 61,
-          "y": 18
-        },
-        {
-          "x": 61,
-          "y": 22
-        },
-        {
-          "x": 61,
-          "y": 26
-        },
-        {
-          "x": 61,
-          "y": 112
-        }
-      ],
+      "controlPoints": [],
       "heading": {
-        "type": "linear",
-        "startDeg": 270,
-        "endDeg": 268.9
+        "type": "constant",
+        "degrees": 268.9
       }
     },
     {
@@ -783,19 +824,49 @@
       "color": "#6b7280",
       "kind": "atomic",
       "endPoint": {
-        "x": 11.5,
-        "y": 22.1
+        "x": 26,
+        "y": 8.5
       },
       "controlPoints": [],
       "heading": {
         "type": "constant",
-        "degrees": 270
+        "degrees": 180
+      }
+    },
+    {
+      "id": "wall-corridor-2",
+      "color": "#b07aa1",
+      "name": "Short gather: GARDEN wall backward off the wall, turning to R_CORRIDOR_IN",
+      "locked": false,
+      "waitBeforeMs": 0,
+      "waitAfterMs": 0,
+      "waitBeforeName": "",
+      "waitAfterName": "",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 61,
+        "y": 30
+      },
+      "controlPoints": [
+        {
+          "x": 34,
+          "y": 12
+        },
+        {
+          "x": 55,
+          "y": 20
+        }
+      ],
+      "heading": {
+        "type": "linear",
+        "startDeg": 180,
+        "endDeg": 268.9
       }
     },
     {
       "id": "garden-left-2",
       "color": "#4e79a7",
-      "name": "Short gather: GARDEN backward up the corridor under the HIVE to R_LEFT_CATCH",
+      "name": "Short gather: R_CORRIDOR_IN straight up the corridor under the HIVE to R_LEFT_CATCH",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
@@ -806,36 +877,10 @@
         "x": 61.4,
         "y": 122.9
       },
-      "controlPoints": [
-        {
-          "x": 40,
-          "y": 10
-        },
-        {
-          "x": 61,
-          "y": 14
-        },
-        {
-          "x": 61,
-          "y": 18
-        },
-        {
-          "x": 61,
-          "y": 22
-        },
-        {
-          "x": 61,
-          "y": 26
-        },
-        {
-          "x": 61,
-          "y": 112
-        }
-      ],
+      "controlPoints": [],
       "heading": {
-        "type": "linear",
-        "startDeg": 270,
-        "endDeg": 268.9
+        "type": "constant",
+        "degrees": 268.9
       }
     },
     {
@@ -2755,6 +2800,10 @@
     },
     {
       "kind": "path",
+      "lineId": "wall-corridor"
+    },
+    {
+      "kind": "path",
       "lineId": "garden-left"
     },
     {
@@ -2832,6 +2881,10 @@
     {
       "kind": "path",
       "lineId": "link-9"
+    },
+    {
+      "kind": "path",
+      "lineId": "wall-corridor-2"
     },
     {
       "kind": "path",
@@ -3130,11 +3183,6 @@
       }
     },
     "points": {
-      "GARDEN_STAGING": [
-        11.5,
-        22.1,
-        270
-      ],
       "SCORING_FLOWER_STAGING": [
         47.2,
         119.3,
@@ -3179,10 +3227,20 @@
         14.5,
         117.4,
         0
+      ],
+      "GARDEN_WALL_STAGING": [
+        26,
+        8.5,
+        180
+      ],
+      "R_CORRIDOR_IN": [
+        61,
+        30,
+        268.9
       ]
     },
     "pathEnds": {
-      "start-garden": "GARDEN_STAGING",
+      "start-garden": "GARDEN_WALL_STAGING",
       "garden-park": "RIGHT_PARK_WALL",
       "left-sf": "SCORING_FLOWER_STAGING",
       "sf-park": "RIGHT_PARK_WALL",
@@ -3233,7 +3291,9 @@
       "exit-park-19": "RIGHT_PARK_WALL",
       "exit-park-20": "RIGHT_PARK_WALL",
       "start-hive": "RIGHT_AUTO_HIVE",
-      "right-left-park": "LEFT_PARK"
+      "right-left-park": "LEFT_PARK",
+      "wall-corridor": "R_CORRIDOR_IN",
+      "wall-corridor-2": "R_CORRIDOR_IN"
     },
     "cards": [
       {
@@ -3261,7 +3321,7 @@
       {
         "id": "c4-gardengather",
         "kind": "action",
-        "name": "GardenGather",
+        "name": "GardenGatherAlongWall",
         "timeoutS": 5.5
       },
       {
@@ -3274,6 +3334,13 @@
               "IntakeFull"
             ],
             "cards": [
+              {
+                "id": "c-wall-corridor",
+                "kind": "path",
+                "lineId": "wall-corridor",
+                "park": false,
+                "through": true
+              },
               {
                 "id": "c33-garden-left",
                 "kind": "path",
@@ -3420,6 +3487,13 @@
           {
             "afterMs": 100,
             "cards": [
+              {
+                "id": "c-wall-corridor-2",
+                "kind": "path",
+                "lineId": "wall-corridor-2",
+                "park": false,
+                "through": true
+              },
               {
                 "id": "c59-garden-left",
                 "kind": "path",
@@ -3641,7 +3715,6 @@
       "c62-left-down": "exit-park-19"
     },
     "teamSpots": [
-      "GARDEN_STAGING",
       "LEFT_PARK",
       "RIGHT_AUTO_HIVE",
       "RIGHT_START",
