@@ -21,7 +21,7 @@ public final class RRightUnderHiveAuto {
     public static final String SOURCE = "r-right-under-hive.pp";
 
     /** When the .pp was saved, Michigan time (empty if unknown); the OpMode's name on the Driver Station ends with it. */
-    public static final String SAVED = "12-03|8:04PM";
+    public static final String SAVED = "12-03|8:08PM";
 
     /** Registered robot commands this Auto uses; checked when the OpMode initialises. */
     public static final String[] COMMANDS = {"GardenGather", "LaunchAll", "PickFlower", "SpinUp"};
@@ -65,11 +65,11 @@ public final class RRightUnderHiveAuto {
         Pose guardAfterStartGardenGardenToRightParkWallControl2 = p.of(30, 46, 0);
         Pose guardAfterStartGardenGardenToRightParkWallControl3 = p.of(16, 62, 0);
         Pose guardAfterStartGardenGardenToRightParkWallControl4 = p.of(14, 72, 0);
-        Pose gardenBackwardUpTheCorridorUnderTheHiveToRLeftCatchControl1 = p.of(30, 12, 0);
+        Pose gardenBackwardUpTheCorridorUnderTheHiveToRLeftCatchControl1 = p.of(40, 10, 0);
         Pose gardenBackwardUpTheCorridorUnderTheHiveToRLeftCatchControl2 = p.of(61, 14, 0);
-        Pose gardenBackwardUpTheCorridorUnderTheHiveToRLeftCatchControl3 = p.of(61, 40, 0);
-        Pose gardenBackwardUpTheCorridorUnderTheHiveToRLeftCatchControl4 = p.of(61, 70, 0);
-        Pose gardenBackwardUpTheCorridorUnderTheHiveToRLeftCatchControl5 = p.of(61, 98, 0);
+        Pose gardenBackwardUpTheCorridorUnderTheHiveToRLeftCatchControl3 = p.of(61, 18, 0);
+        Pose gardenBackwardUpTheCorridorUnderTheHiveToRLeftCatchControl4 = p.of(61, 22, 0);
+        Pose gardenBackwardUpTheCorridorUnderTheHiveToRLeftCatchControl5 = p.of(61, 26, 0);
         Pose gardenBackwardUpTheCorridorUnderTheHiveToRLeftCatchControl6 = p.of(61, 112, 0);
         Pose guardAfterGardenLeftRLeftCatchToRightParkWallControl1 = p.of(32, 121, 0);
         Pose guardAfterGardenLeftRLeftCatchToRightParkWallControl2 = p.of(33, 104, 0);
@@ -121,11 +121,11 @@ public final class RRightUnderHiveAuto {
         Pose nectar2LaneClearRRightCatchNoseFirstUpTheCorridorUnderTheHiveToLeftParkSegment1Start = p.of(14.5, 117.4, 95.7);
         Pose nectar2LaneClearRRightCatchNoseFirstUpTheCorridorUnderTheHiveToLeftParkSegment1End = p.of(14.5, 117.4, 90);
         Pose nectar2LaneClearRRightCatchNoseFirstUpTheCorridorUnderTheHiveToLeftParkSegment2Start = p.of(14.5, 117.4, 90);
-        Pose shortGatherGardenBackwardUpTheCorridorUnderTheHiveToRLeftCatchControl1 = p.of(30, 12, 0);
+        Pose shortGatherGardenBackwardUpTheCorridorUnderTheHiveToRLeftCatchControl1 = p.of(40, 10, 0);
         Pose shortGatherGardenBackwardUpTheCorridorUnderTheHiveToRLeftCatchControl2 = p.of(61, 14, 0);
-        Pose shortGatherGardenBackwardUpTheCorridorUnderTheHiveToRLeftCatchControl3 = p.of(61, 40, 0);
-        Pose shortGatherGardenBackwardUpTheCorridorUnderTheHiveToRLeftCatchControl4 = p.of(61, 70, 0);
-        Pose shortGatherGardenBackwardUpTheCorridorUnderTheHiveToRLeftCatchControl5 = p.of(61, 98, 0);
+        Pose shortGatherGardenBackwardUpTheCorridorUnderTheHiveToRLeftCatchControl3 = p.of(61, 18, 0);
+        Pose shortGatherGardenBackwardUpTheCorridorUnderTheHiveToRLeftCatchControl4 = p.of(61, 22, 0);
+        Pose shortGatherGardenBackwardUpTheCorridorUnderTheHiveToRLeftCatchControl5 = p.of(61, 26, 0);
         Pose shortGatherGardenBackwardUpTheCorridorUnderTheHiveToRLeftCatchControl6 = p.of(61, 112, 0);
         Pose shortGatherGuardRLeftCatchToRightParkWall2Control1 = p.of(32, 121, 0);
         Pose shortGatherGuardRLeftCatchToRightParkWall2Control2 = p.of(33, 104, 0);
@@ -223,7 +223,7 @@ public final class RRightUnderHiveAuto {
                         kit.firstOf("Lane full after the gather? (short: LEFT will need the FLOWER load)",
                                 kit.when("IntakeFull").then(
                                         kit.guarded("If IntakeFull", guardAfterGardenLeftRLeftCatchToRightParkWall, 2.8,
-                                                kit.path("GARDEN backward up the corridor under the HIVE to R_LEFT_CATCH", gardenBackwardUpTheCorridorUnderTheHiveToRLeftCatch, 3.8, guardAfterGardenLeftRLeftCatchToRightParkWall, 2.8),
+                                                kit.path("GARDEN backward up the corridor under the HIVE to R_LEFT_CATCH", gardenBackwardUpTheCorridorUnderTheHiveToRLeftCatch, 4.1, guardAfterGardenLeftRLeftCatchToRightParkWall, 2.8),
                                                 kit.firstOf("LEFT up? (TIP 1 came; else wait for L's fix)",
                                                         kit.atMatchSeconds(22.3).then(
                                                                 kit.guarded("Timed out", fullLaneLeftNeverUpRoundTheHiveSFootToRightParkWall, 3.2,
@@ -253,7 +253,7 @@ public final class RRightUnderHiveAuto {
                                                                                                 kit.path("NECTAR 2 lane clear: R_RIGHT_CATCH nose first up the corridor under the HIVE to LEFT_PARK", nectar2LaneClearRRightCatchNoseFirstUpTheCorridorUnderTheHiveToLeftPark, 3.7))))))))),
                                 kit.afterMs(100).then(
                                         kit.guarded("Timed out", shortGatherGuardRLeftCatchToRightParkWall2, 2.8,
-                                                kit.path("Short gather: GARDEN backward up the corridor under the HIVE to R_LEFT_CATCH", shortGatherGardenBackwardUpTheCorridorUnderTheHiveToRLeftCatch, 3.8, shortGatherGuardRLeftCatchToRightParkWall2, 2.8),
+                                                kit.path("Short gather: GARDEN backward up the corridor under the HIVE to R_LEFT_CATCH", shortGatherGardenBackwardUpTheCorridorUnderTheHiveToRLeftCatch, 4.1, shortGatherGuardRLeftCatchToRightParkWall2, 2.8),
                                                 kit.firstOf("LEFT up? (TIP 1 came; else wait for L's fix)",
                                                         kit.atMatchSeconds(22.3).then(
                                                                 kit.guarded("Timed out", shortGatherLeftNeverUpRoundTheHiveSFootToRightParkWall, 3.2,
