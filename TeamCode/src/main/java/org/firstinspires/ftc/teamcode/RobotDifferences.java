@@ -12,6 +12,7 @@ import org.firstinspires.ftc.teamcode.subsystems.FeedGateSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.FlowerStickSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.IndicatorSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.IntakeSubsystem;
+import org.firstinspires.ftc.teamcode.subsystems.LaunchSpeedTable;
 import org.firstinspires.ftc.teamcode.subsystems.PrefeedSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.TurretSubsystem;
 import org.firstinspires.ftc.teamcode.vision.CameraMount;
@@ -293,6 +294,14 @@ public final class RobotDifferences {
                     FeedGateSubsystem.blockingPosition = 0.0;
                     FeedGateSubsystem.feedingPosition = 0.4;
                 });
+        differs(RobotIdentity.TEAM_20245,
+                "Launch speed +35 ticks/s over the table, on every launch, TeleOp and Auto: with the new fixed-wheel"
+                        + " launcher and transfer (hood C), as operator trim over the table, POLLEN always went in at"
+                        + " +30 to +40, both pieces mostly at +40 to +80, and at +80 to +100 NECTAR went in and POLLEN"
+                        + " missed (Brady's shooting, mentor's summary, 3 Dec 2026). The middle of POLLEN's band, so"
+                        + " an Auto, which has no operator trim, gets it too; the operator's trim starts at 0 on top"
+                        + " (mentor, 4 Dec 2026). The rows are unchanged",
+                () -> LaunchSpeedTable.robotOffsetTicksPerSecond = 35.0);
         // Corner wheels: both robots have them (mentor, 26 Nov 2026), so CornerWheelSubsystem.fitted is on in
         // the shared value and no robot has a line here. 19429's, mounted sideways like 20245's since
         // 1 Dec 2026, turn the shared way (left not reversed, right reversed; mentor, bench).

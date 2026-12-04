@@ -272,7 +272,7 @@ public final class TeleOpConfig {
      * The go-to-launch-spot button also launches: the launcher spins up as the drive starts, and
      * once the robot is at the spot, aimed and settled, it feeds while the button is held
      * ({@link SpotVolley}). On for testing in Basic Drive (mentor, 4 Nov 2026); off, Square only
-     * drives and the driver's Circle fires. The operator's launcher toggle keeps working either way.
+     * drives and the driver's Circle fires.
      * Read at each press.
      */
     public static boolean goToSpotAlsoFires = true;

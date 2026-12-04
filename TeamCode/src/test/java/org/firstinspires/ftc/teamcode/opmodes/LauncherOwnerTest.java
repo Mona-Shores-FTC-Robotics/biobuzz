@@ -28,17 +28,9 @@ public class LauncherOwnerTest {
     }
 
     @Test
-    public void operatorTogglesUpAndDownWithNoSquare() {
-        LauncherOwner o = new LauncherOwner();
-        assertEquals(Effect.SPIN_UP, o.operatorToggle(false));
-        assertEquals(Effect.SPIN_DOWN, o.operatorToggle(false));
-        assertFalse(o.spinning());
-    }
-
-    @Test
     public void preSpunLauncherStaysOnThroughSquareAndIdlesWhenItIsLetGo() {
         LauncherOwner o = new LauncherOwner();
-        o.operatorToggle(false);
+        o.operatorFire(false);
         assertEquals(Effect.KEEP, o.spotPressStarted()); // already at speed: no spin-up wait
         assertTrue(o.spinning());
         assertEquals(Effect.SPIN_DOWN, o.spotPressEnded(0.0, 0.0)); // let go: done shooting
@@ -46,32 +38,13 @@ public class LauncherOwnerTest {
     }
 
     @Test
-    public void toggleDuringSquareNeverSpinsDown() {
-        LauncherOwner o = new LauncherOwner();
-        o.spotPressStarted();
-        assertEquals(Effect.KEEP, o.operatorToggle(true));
-        assertEquals(Effect.KEEP, o.operatorToggle(true));
-        assertTrue(o.spinning());
-        assertEquals(Effect.SPIN_DOWN, o.spotPressEnded(0.0, 0.0));
-        assertFalse(o.spinning());
-    }
-
-    @Test
-    public void toggleDuringSquareOnAPreSpunLauncherAlsoKeepsIt() {
-        LauncherOwner o = new LauncherOwner();
-        o.operatorToggle(false);
-        o.spotPressStarted();
-        assertEquals(Effect.KEEP, o.operatorToggle(true));
-        assertTrue(o.spinning());
-    }
-
-    @Test
-    public void fireFromIdleSpinsUpForTheOperatorAndTheToggleIdlesIt() {
+    public void fireFromIdleSpinsUpAndItStaysUp() {
         LauncherOwner o = new LauncherOwner();
         assertEquals(Effect.SPIN_UP, o.operatorFire(false));
         assertEquals(Owner.OPERATOR, o.owner());
         assertEquals(Effect.KEEP, o.operatorFire(false));
-        assertEquals(Effect.SPIN_DOWN, o.operatorToggle(false));
+        assertEquals("nothing idles it without Square: no toggle in a match", Effect.KEEP, o.tick(1000.0));
+        assertTrue(o.spinning());
     }
 
     @Test
@@ -122,18 +95,8 @@ public class LauncherOwnerTest {
         o.spotPressEnded(10.0, 3.0);
         assertEquals(Effect.KEEP, o.operatorFire(false));
         assertEquals(Owner.OPERATOR, o.owner());
-        assertEquals(Effect.KEEP, o.tick(20.0)); // theirs until their toggle
-        assertEquals(Effect.SPIN_DOWN, o.operatorToggle(false));
-    }
-
-    @Test
-    public void operatorToggleWhileStillSpinningIdlesItAtOnce() {
-        LauncherOwner o = new LauncherOwner();
-        o.spotPressStarted();
-        o.spotPressEnded(10.0, 3.0);
-        assertEquals(Effect.SPIN_DOWN, o.operatorToggle(false));
-        assertFalse(o.spinning());
-        assertEquals(Effect.KEEP, o.tick(20.0));
+        assertEquals(Effect.KEEP, o.tick(20.0)); // the Fire's now: it stays at launch speed
+        assertTrue(o.spinning());
     }
 
     @Test

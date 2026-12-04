@@ -142,4 +142,15 @@ public class LaunchTrimLineTest {
         assertEquals("set it on its mark; at PLAY it turns 2.0\u00b0 right and holds (aim offset)",
                 RobotOpMode.turretOffsetNote(-2.0));
     }
+
+    @Test
+    public void aRobotsOffsetFollowsTheTrimAndZeroShowsNothing() {
+        assertEquals(Display.huge("LAUNCH TRIM 0 (robot +35)", false), BasicDriveTeleOp.launchTrimLine(0.0, 35.0));
+        assertEquals(Display.huge("LAUNCH TRIM +10 (robot +35)", Display.Level.OK), BasicDriveTeleOp.launchTrimLine(10, 35));
+        assertEquals(Display.huge("LAUNCH TRIM -5 (robot -25)", Display.Level.FAULT), BasicDriveTeleOp.launchTrimLine(-5, -25));
+        assertEquals(BasicDriveTeleOp.launchTrimLine(10), BasicDriveTeleOp.launchTrimLine(10, 0.0));
+        assertEquals(BasicDriveTeleOp.launchTrimLine(10), BasicDriveTeleOp.launchTrimLine(10, Double.NaN));
+        assertEquals("", BasicDriveTeleOp.robotOffsetNote(0.0));
+        assertEquals(", robot offset +35", BasicDriveTeleOp.robotOffsetNote(35.0));
+    }
 }

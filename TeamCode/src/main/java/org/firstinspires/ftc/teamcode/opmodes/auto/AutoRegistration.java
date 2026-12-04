@@ -88,8 +88,9 @@ import java.util.function.Function;
  * keeps the gate shut whatever an Auto asks. So the wait is "NectarIn, at most until a second on the match
  * clock, while CatchNectar runs": a NECTAR that does not come costs the wait and nothing else.
  * {@code LaunchOneAimed} fires that one piece with the turret aimed at the CELL at the robot's end
- * ({@link LaunchCards#launchOneAimed}), from a spot whose heading faces the zone, not the CELL. It ends at its
- * first counted shot, never fires from home, and leaves the piece in the lane if the turret cannot aim: the
+ * ({@link LaunchCards#launchOneAimed}), from a spot whose heading faces the zone, not the CELL, at the launch
+ * speed plus {@code LauncherSubsystem.nectarBoostTicksPerSecond} (a NECTAR leaves slower than a POLLEN).
+ * It ends at its first counted shot, never fires from home, and leaves the piece in the lane if the turret cannot aim: the
  * NECTAR then rides to the next volley. {@code AutoVolleySpotsTest} holds the spot to
  * {@code AutoLaunchSpots.aimedShotProblem}.
  *
@@ -365,7 +366,7 @@ public final class AutoRegistration {
                 }))
                 // ---- real: the intake running, for a NECTAR the human player rolls at the robot. It never ends
                 // by itself: a wait runs it alongside (NectarIn, at most until a match second) and ends it.
-                .command("CatchNectar", 2.0, () -> catchNectar(robot))
+                .command("CatchNectar", 2.0, () -> catchNectar(robot, launch))
                 // ---- real: the indicator light calls for the human player's NECTAR (flashing the alliance's
                 // colour) from now until the CatchNectar hold ends; drawn as the robot starts its turn to the
                 // LOADING ZONE, so the human player sees it early (mentor, 28 Nov 2026).
@@ -418,13 +419,16 @@ public final class AutoRegistration {
      * {@code IndicatorSubsystem.NECTAR_FAST_AFTER_MS} into the hold (mentor, 28 Nov 2026).
      * It leaves the intake on as it ends: an Auto runs the intake the whole time
      * ({@code BuiltAuto.intakeRequest}; the intake holds itself once the lane is full), so an idle
-     * here would leave it off for the rest of the Auto.
+     * here would leave it off for the rest of the Auto. It also brings the launcher up to the NECTAR shot's
+     * boosted speed ({@link LaunchCards#spinUpForNectar}; nothing with the boost at 0), so {@code LaunchOneAimed}
+     * does not wait for the wheels once the NECTAR is in.
      */
-    private static Command catchNectar(Robot robot) {
+    private static Command catchNectar(Robot robot, LaunchCards launch) {
         return new CommandBuilder()
                 .setStart(() -> {
                     robot.intake.intake();
                     robot.indicator.nectarHold();
+                    launch.spinUpForNectar();
                 })
                 .setDone(() -> false)
                 .setEnd(end -> robot.indicator.nectarCue(false));
