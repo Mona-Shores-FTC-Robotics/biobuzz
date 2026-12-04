@@ -21,7 +21,7 @@ public final class RRightUnderHiveAuto {
     public static final String SOURCE = "r-right-under-hive.pp";
 
     /** When the .pp was saved, Michigan time (empty if unknown); the OpMode's name on the Driver Station ends with it. */
-    public static final String SAVED = "12-03|9:31PM";
+    public static final String SAVED = "12-03|9:33PM";
 
     /** Registered robot commands this Auto uses; checked when the OpMode initialises. */
     public static final String[] COMMANDS = {"GardenGather", "LaunchAll", "PickFlower", "SpinUp"};
@@ -70,7 +70,7 @@ public final class RRightUnderHiveAuto {
         Pose gardenBackwardUpTheCorridorUnderTheHiveToRLeftCatchControl3 = p.of(61, 18, 0);
         Pose gardenBackwardUpTheCorridorUnderTheHiveToRLeftCatchControl4 = p.of(61, 22, 0);
         Pose gardenBackwardUpTheCorridorUnderTheHiveToRLeftCatchControl5 = p.of(61, 26, 0);
-        Pose gardenBackwardUpTheCorridorUnderTheHiveToRLeftCatchControl6 = p.of(61, 112, 0);
+        Pose gardenBackwardUpTheCorridorUnderTheHiveToRLeftCatchControl6 = p.of(61.5, 112, 0);
         Pose guardAfterGardenLeftRLeftCatchToRightParkWallControl1 = p.of(32, 121, 0);
         Pose guardAfterGardenLeftRLeftCatchToRightParkWallControl2 = p.of(33, 104, 0);
         Pose guardAfterGardenLeftRLeftCatchToRightParkWallControl3 = p.of(33, 86, 0);
@@ -79,8 +79,8 @@ public final class RRightUnderHiveAuto {
         Pose guardAfterGardenLeftRLeftCatchToRightParkWallControl6 = p.of(14.5, 70, 0);
         Pose guardAfterGardenLeftRLeftCatchToRightParkWallControl7 = p.of(14.5, 80, 0);
         Pose guardAfterGardenLeftRLeftCatchToRightParkWallSegment1Start = p.of(14.5, 92.5, 268.9);
-        Pose fullLaneLeftNeverUpRLeftCatchNoseFirstDownTheCorridorControl1 = p.of(61, 100, 0);
-        Pose fullLaneLeftNeverUpRLeftCatchNoseFirstDownTheCorridorControl2 = p.of(60.5, 60, 0);
+        Pose fullLaneLeftNeverUpRLeftCatchNoseFirstDownTheCorridorControl1 = p.of(61.5, 100, 0);
+        Pose fullLaneLeftNeverUpRLeftCatchNoseFirstDownTheCorridorControl2 = p.of(61.5, 60, 0);
         Pose fullLaneLeftNeverUpGuardRoundTheHiveSFootToRightParkWallControl1 = p.of(59, 8, 0);
         Pose fullLaneLeftNeverUpGuardRoundTheHiveSFootToRightParkWallControl2 = p.of(26, 12, 0);
         Pose fullLaneLeftNeverUpGuardRoundTheHiveSFootToRightParkWallControl3 = p.of(22, 50, 0);
@@ -97,9 +97,9 @@ public final class RRightUnderHiveAuto {
         Pose guardAfterLeftSfScoringFlowerStagingToRightParkWallControl6 = p.of(14.5, 70, 0);
         Pose guardAfterLeftSfScoringFlowerStagingToRightParkWallControl7 = p.of(14.5, 80, 0);
         Pose scoringFlowerBackwardDownTheCorridorUnderTheHiveToRRightCatchControl1 = p.of(58, 121, 0);
-        Pose scoringFlowerBackwardDownTheCorridorUnderTheHiveToRRightCatchControl2 = p.of(60, 106, 0);
-        Pose scoringFlowerBackwardDownTheCorridorUnderTheHiveToRRightCatchControl3 = p.of(59, 70, 0);
-        Pose scoringFlowerBackwardDownTheCorridorUnderTheHiveToRRightCatchControl4 = p.of(59, 40, 0);
+        Pose scoringFlowerBackwardDownTheCorridorUnderTheHiveToRRightCatchControl2 = p.of(61.5, 106, 0);
+        Pose scoringFlowerBackwardDownTheCorridorUnderTheHiveToRRightCatchControl3 = p.of(61.5, 70, 0);
+        Pose scoringFlowerBackwardDownTheCorridorUnderTheHiveToRRightCatchControl4 = p.of(61.5, 40, 0);
         Pose scoringFlowerBackwardDownTheCorridorUnderTheHiveToRRightCatchSegment1Heading = p.of(59.2, 18.5, 90);
         Pose scoringFlowerBackwardDownTheCorridorUnderTheHiveToRRightCatchSegment2Start = p.of(59.2, 18.5, 90);
         Pose guardAfterSfDownOuterLaneRRightCatchNoseFirstToTheParkControl1 = p.of(30, 40, 0);
@@ -111,11 +111,11 @@ public final class RRightUnderHiveAuto {
         Pose outerLaneRRightCatchNoseFirstToTheParkControl1 = p.of(30, 40, 0);
         Pose outerLaneRRightCatchNoseFirstToTheParkControl2 = p.of(16, 62, 0);
         Pose outerLaneRRightCatchNoseFirstToTheParkControl3 = p.of(14, 72, 0);
-        Pose nectar2LaneClearRRightCatchNoseFirstUpTheCorridorUnderTheHiveToLeftParkControl1 = p.of(59.5, 40, 0);
-        Pose nectar2LaneClearRRightCatchNoseFirstUpTheCorridorUnderTheHiveToLeftParkControl2 = p.of(60, 70, 0);
-        Pose nectar2LaneClearRRightCatchNoseFirstUpTheCorridorUnderTheHiveToLeftParkControl3 = p.of(61, 100, 0);
+        Pose nectar2LaneClearRRightCatchNoseFirstUpTheCorridorUnderTheHiveToLeftParkControl1 = p.of(61.5, 40, 0);
+        Pose nectar2LaneClearRRightCatchNoseFirstUpTheCorridorUnderTheHiveToLeftParkControl2 = p.of(61.5, 70, 0);
+        Pose nectar2LaneClearRRightCatchNoseFirstUpTheCorridorUnderTheHiveToLeftParkControl3 = p.of(61.5, 100, 0);
         Pose nectar2LaneClearRRightCatchNoseFirstUpTheCorridorUnderTheHiveToLeftParkControl4 = p.of(62, 118, 0);
-        Pose nectar2LaneClearRRightCatchNoseFirstUpTheCorridorUnderTheHiveToLeftParkControl5 = p.of(58, 112, 0);
+        Pose nectar2LaneClearRRightCatchNoseFirstUpTheCorridorUnderTheHiveToLeftParkControl5 = p.of(61.5, 112, 0);
         Pose nectar2LaneClearRRightCatchNoseFirstUpTheCorridorUnderTheHiveToLeftParkControl6 = p.of(40, 106, 0);
         Pose nectar2LaneClearRRightCatchNoseFirstUpTheCorridorUnderTheHiveToLeftParkControl7 = p.of(28, 112, 0);
         Pose nectar2LaneClearRRightCatchNoseFirstUpTheCorridorUnderTheHiveToLeftParkSegment1Start = p.of(14.5, 117.4, 95.7);
@@ -126,7 +126,7 @@ public final class RRightUnderHiveAuto {
         Pose shortGatherGardenBackwardUpTheCorridorUnderTheHiveToRLeftCatchControl3 = p.of(61, 18, 0);
         Pose shortGatherGardenBackwardUpTheCorridorUnderTheHiveToRLeftCatchControl4 = p.of(61, 22, 0);
         Pose shortGatherGardenBackwardUpTheCorridorUnderTheHiveToRLeftCatchControl5 = p.of(61, 26, 0);
-        Pose shortGatherGardenBackwardUpTheCorridorUnderTheHiveToRLeftCatchControl6 = p.of(61, 112, 0);
+        Pose shortGatherGardenBackwardUpTheCorridorUnderTheHiveToRLeftCatchControl6 = p.of(61.5, 112, 0);
         Pose shortGatherGuardRLeftCatchToRightParkWall2Control1 = p.of(32, 121, 0);
         Pose shortGatherGuardRLeftCatchToRightParkWall2Control2 = p.of(33, 104, 0);
         Pose shortGatherGuardRLeftCatchToRightParkWall2Control3 = p.of(33, 86, 0);
@@ -135,8 +135,8 @@ public final class RRightUnderHiveAuto {
         Pose shortGatherGuardRLeftCatchToRightParkWall2Control6 = p.of(14.5, 70, 0);
         Pose shortGatherGuardRLeftCatchToRightParkWall2Control7 = p.of(14.5, 80, 0);
         Pose shortGatherGuardRLeftCatchToRightParkWall2Segment1Start = p.of(14.5, 92.5, 268.9);
-        Pose shortGatherLeftNeverUpRLeftCatchNoseFirstDownTheCorridorControl1 = p.of(61, 100, 0);
-        Pose shortGatherLeftNeverUpRLeftCatchNoseFirstDownTheCorridorControl2 = p.of(60.5, 60, 0);
+        Pose shortGatherLeftNeverUpRLeftCatchNoseFirstDownTheCorridorControl1 = p.of(61.5, 100, 0);
+        Pose shortGatherLeftNeverUpRLeftCatchNoseFirstDownTheCorridorControl2 = p.of(61.5, 60, 0);
         Pose shortGatherLeftNeverUpGuardRoundTheHiveSFootToRightParkWallControl1 = p.of(59, 8, 0);
         Pose shortGatherLeftNeverUpGuardRoundTheHiveSFootToRightParkWallControl2 = p.of(26, 12, 0);
         Pose shortGatherLeftNeverUpGuardRoundTheHiveSFootToRightParkWallControl3 = p.of(22, 50, 0);
@@ -160,8 +160,8 @@ public final class RRightUnderHiveAuto {
         Pose shortGatherGuardRLeftCatchToRightParkWallControl6 = p.of(14.5, 70, 0);
         Pose shortGatherGuardRLeftCatchToRightParkWallControl7 = p.of(14.5, 80, 0);
         Pose shortGatherGuardRLeftCatchToRightParkWallSegment1Start = p.of(14.5, 92.5, 268.9);
-        Pose shortGatherToppedUpRLeftCatchNoseFirstDownTheCorridorControl1 = p.of(61, 100, 0);
-        Pose shortGatherToppedUpRLeftCatchNoseFirstDownTheCorridorControl2 = p.of(60.5, 60, 0);
+        Pose shortGatherToppedUpRLeftCatchNoseFirstDownTheCorridorControl1 = p.of(61.5, 100, 0);
+        Pose shortGatherToppedUpRLeftCatchNoseFirstDownTheCorridorControl2 = p.of(61.5, 60, 0);
         Pose shortGatherToppedUpGuardRoundTheHiveSFootToRightParkWallControl1 = p.of(59, 8, 0);
         Pose shortGatherToppedUpGuardRoundTheHiveSFootToRightParkWallControl2 = p.of(26, 12, 0);
         Pose shortGatherToppedUpGuardRoundTheHiveSFootToRightParkWallControl3 = p.of(22, 50, 0);
