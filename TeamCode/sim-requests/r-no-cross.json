@@ -1,9 +1,9 @@
 {
   "pp": "TeamCode/autos/r-no-cross.pp",
   "spec": "RNoCrossAuto",
-  "design": "19429",
-  "robot": "19429",
-  "partnerDesign": "20245",
+  "design": "20245",
+  "robot": "20245",
+  "partnerDesign": "19429",
   "partnerSpeed": null,
   "seeds": [
     1,
@@ -113,7 +113,7 @@
     "AutoSource": "r-no-cross.pp",
     "SavedBy": "dustinhans; LEFT_AUTO_HIVE 0.5 in off the centre line",
     "SavedAt": "2026-11-18T19:45:00+00:00",
-    "SimNote": "pair check after #906 (L waits for TIP 2 before NECTAR 1); R 19429, L 20245"
+    "SimNote": "timing check: R as 20245, L as 19429 (not for merge)"
   },
   "usual": true,
   "scenario": "best",
