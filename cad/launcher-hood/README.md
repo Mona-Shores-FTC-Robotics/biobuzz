@@ -6,7 +6,9 @@ leans. Everything that touches the robot is the Fruitport hood's own, so each go
 between the same two side plates. Designed from the CAD and the arithmetic below, and agreed by two independent
 engineering reviews, with no robot time. Since then C has run on 20245 (3 Dec 2026) and is the one fitted there;
 D, E and F below came out of that, and so did two changes to every hood on 4 Dec 2026: the lip is 4 mm lower
-(the robot measured 18.0 to 18.1 in with C fitted) and the back has two holes for the turret's home switch.
+(the robot measured 18.0 to 18.1 in with C fitted), the back has two holes for the turret's home switch, and
+each hood is lettered: MONA SHORES FTC on the top as the Fruitport hood has it, with which hood it is and its
+revision under it, and the hood's letter on the back.
 
 **Print one of each. Fit A first.**
 
@@ -83,10 +85,10 @@ with a crease between them 30 mm below the lip (h 416):
   20 to 45 ticks/s above where 20245 runs now (the table plus 35), so raise
   `LaunchSpeedTable.robotOffsetTicksPerSecond` on Panels until POLLEN stops falling short. On E, the shared setting
   is expected near where 20245 runs now, and poor closer than about 38 in.
-- They fit, print and bolt on exactly as A, B and C do: same side plates, same screws. 248, 245 and 242 cm³ solid.
-- **Tilted pieces.** In `verify.py`'s sweep E is the least forgiving of a piece that leaves the wheels 5° off
-  vertical: a NECTAR tilted toward the hood leaves low enough to reach the fixed screw head's radius (4 shots of
-  160), which no flat hood and not F does.
+- They fit, print and bolt on exactly as A, B and C do: same side plates, same screws. 247, 245 and 241 cm³ solid.
+- **Tilted pieces.** In `verify.py`'s sweep D and E are the least forgiving of a piece that leaves the wheels 5° off
+  vertical: a NECTAR tilted toward the hood leaves low enough to reach the fixed screw head's radius (a few shots
+  of 160 on each), which it does on no flat hood and not on F.
 
 ## Files
 
@@ -113,7 +115,7 @@ To rebuild everything: `pip install cadquery-ocp numpy scipy trimesh matplotlib`
 PETG, **lying on its side exactly as the STL loads** (103 mm by 38 to 44 mm on the bed, 108 mm tall), 0.2 mm
 layers, 5 walls, 35% gyroid. On its side the layers run along the ball's path and the face prints as a wall, not a
 staircase. Leave the face bare: no sanding, no coating. The rounded back corner starts about 50° from vertical for
-its first 9 mm: support that corner only if the printer needs it, and nowhere else. 239, 230 and 241 cm³ solid.
+its first 9 mm: support that corner only if the printer needs it, and nowhere else. 238, 229 and 241 cm³ solid.
 
 ## How it goes on the turret
 
@@ -160,6 +162,11 @@ the floor.
 | A POLLEN on the axis first touches | 18.6 mm below the lip | 42.7 mm below | 36.4 mm below | 44.1 mm below |
 | A NECTAR on the axis first touches at | h 371 | h 364 | h 365 | h 367 |
 
+**Lettering**, engraved 1 mm deep on every hood: on the sloped top, MONA SHORES over FTC, read from in front of
+the robot as on the Fruitport hood, and under it one line with the hood, its lean and its revision
+(`HOOD F  15.5°/18.5°  4 DEC 2026`); on the back, the hood's letter 18 mm tall, above the home switch. A change to
+any hood's shape changes `REVISION` in `parts.py`, so two prints with the same line are the same shape.
+
 On all three: the lip's front edge is rounded 0.6 mm; the top is a 1.5 mm flat at the lip and then falls 15° to the
 back, so a ball that lands on it rolls off behind the turret, not back into the column; under the face a 6 mm
 lead-in ramp starts at the turret gear's 52.5 mm bore, so nothing overhangs the column; the upper 13 mm stands
@@ -191,7 +198,7 @@ the flat face, standing up to 3.5 mm proud of it; no ball reaches them.
 
 **The solids.** Each hood is one valid solid and its STL one watertight body of the same volume; the face is on its
 plane to 0.011 mm; every hole of the Fruitport hood is still there and the four that open on the face are open; no
-hood overlaps a side plate, and the new upper part clears both plates by 0.32 mm or more; the top is at 445.9 mm; the two
+hood overlaps a side plate, and the new upper part clears both plates by 0.32 mm or more; the lettering leaves each hood one watertight body; the top is at 445.9 mm; the two
 switch holes are where they are drawn and blind, with the face whole in front of them.
 
 **Both pieces, swept through as spheres** against each hood and both side plates: the turret at every 45°, the piece
@@ -202,13 +209,13 @@ M4 screw head 68 mm from the axis and up to 378 mm high (30 Nov assembly).
 | | Straight up | Tilted 3° | Tilted 5° |
 |---|---|---|---|
 | **NECTAR**: first thing it touches | the face, every shot, all three hoods | the face, every shot | the face, every shot |
-| NECTAR: nearest it comes to a side plate, in and out | 6.8 mm | 3.7 mm | 1.5 mm |
-| NECTAR: nearest it comes to that screw head (A / B / C) | 7.4 / 10.6 / 6.7 mm | 5.1 / 8.4 / 4.0 mm | 2.6 / 6.1 / 0.7 mm |
-| **POLLEN**: shots that land on the face (A / B / C) | 70 / 66 / 72 of 72 | 260 / 238 / 274 of 288 | 220 / 208 / 232 of 288 |
+| NECTAR: nearest it comes to a side plate, in and out | 6.8 mm | 3.6 mm | 1.4 mm |
+| NECTAR: nearest it comes to that screw head (A / B / C) | 7.8 / 10.7 / 6.6 mm | 5.5 / 8.7 / 3.4 mm | 2.9 / 6.4 / 0.4 mm |
+| **POLLEN**: shots that land on the face (A / B / C) | 70 / 66 / 72 of 72 | 260 / 240 / 274 of 288 | 220 / 206 / 232 of 288 |
 | POLLEN: shots that clear the hood untouched (A / B / C) | 0 / 2 / 0 | 22 / 36 / 14 | 60 / 74 / 52 |
-| POLLEN: shots that clip the lip (A / B / C) | 2 / 4 / 0 | 6 / 14 / 0 | 4 / 2 / 0 |
+| POLLEN: shots that clip the lip (A / B / C) | 2 / 4 / 0 | 6 / 12 / 0 | 4 / 4 / 0 |
 | POLLEN: shots that touch a side plate before the hood | 0 | 0 (1.5 mm clear) | 4 of 288, on every hood |
-| POLLEN: nearest it comes to that screw head (A / B / C) | 21 mm | 16 mm | −7.3 / −5.0 / +6.6 mm |
+| POLLEN: nearest it comes to that screw head (A / B / C) | 21 mm | 16 mm | −6.6 / −5.3 / +7.2 mm |
 
 No shot, at any tilt, touches the hood a second time or a side plate on its way out.
 
@@ -220,7 +227,7 @@ starts to clear it untouched, because 3° is worth 8 mm of offset by the time th
 tilt full-circle shooting is not established:** a POLLEN at the edge of its float and tilted further the same way
 across the hood touches a side plate first (4 shots of 288); one at the edge of its float toward the hood and tilted
 5° further toward it lands where the lead-in meets the face and leaves at about 47° (2 shots of 288 on A and B),
-low enough to reach that screw head's radius if the turret points at it; and a NECTAR passes within 1.5 mm of a
+low enough to reach that screw head's radius if the turret points at it; and a NECTAR passes within 1.4 mm of a
 side plate. Whether the pieces ever leave the wheels 5° off vertical is not known.
 
 **Where a missed ball goes** is not something the swept model answers. A ball that clears the hood untouched leaves

@@ -17,7 +17,7 @@ import math
 import os
 
 import numpy as np
-from OCP.BRep import BRep_Tool
+from OCP.BRep import BRep_Builder, BRep_Tool
 from OCP.BRepAdaptor import BRepAdaptor_Curve, BRepAdaptor_Surface
 from OCP.BRepAlgoAPI import BRepAlgoAPI_Common, BRepAlgoAPI_Cut, BRepAlgoAPI_Fuse
 from OCP.BRepBuilderAPI import BRepBuilderAPI_MakeFace, BRepBuilderAPI_MakePolygon, BRepBuilderAPI_Transform
@@ -35,7 +35,7 @@ from OCP.STEPControl import STEPControl_AsIs, STEPControl_Reader, STEPControl_Wr
 from OCP.StlAPI import StlAPI_Writer
 from OCP.TopAbs import TopAbs_EDGE, TopAbs_FACE, TopAbs_REVERSED, TopAbs_SOLID
 from OCP.TopExp import TopExp_Explorer
-from OCP.TopoDS import TopoDS
+from OCP.TopoDS import TopoDS, TopoDS_Compound
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SOURCE = os.path.join(HERE, "cad", "fruitport_hood_source.step")
@@ -95,6 +95,17 @@ SWITCH_HOLE_D = 2.7
 SWITCH_HOLE_SPACING = 16.0
 SWITCH_HOLE_H = 358.8
 SWITCH_HOLE_DEPTH = 10.0     # the hood is 18 mm thick there: 8 mm is left to the face
+# ---- lettering, engraved (mentor, 4 Dec 2026). On the top, the team's name as the Fruitport hood has it, read
+# from in front of the robot, and under it which hood this is and its revision; on the back, the hood's letter
+# large enough to read across the pit. A change to any hood's shape changes REVISION.
+REVISION = "4 DEC 2026"
+TEXT_DEPTH = 1.0
+TEXT_TOLERANCE = 0.02        # how far a letter's flats may stand off its true curve
+LETTER = {14.0: "A", 12.5: "B", 15.5: "C", "D": "D", "E": "E", "F": "F"}
+# each line of the top: the text, where its middle is behind the axis, its capital height and the widest it may be
+TOP_NAME = (("MONA SHORES", -52.5, 9.0, 72.0), ("FTC", -41.0, 8.0, 30.0))
+TOP_REVISION_S, TOP_REVISION_CAP, TOP_REVISION_WIDTH = -32.6, 4.2, 92.0
+BACK_LETTER_H, BACK_LETTER_CAP = 385.0, 18.0     # between the holes at 358.8 and 406.8, above the home switch
 LIP_FILLET_R = 0.6           # the lip's front edge, rounded so it prints and wears as a bead, not a knife edge
 # ---- where the flat face is, across the hood, below the old hood's top: the old flat centre and its two curved
 # flanks. Outside it the old side lands stay as they are (they hold the side plates' screws).
@@ -230,6 +241,90 @@ def prism(fr, profile, l0, l1):
     return BRepPrimAPI_MakePrism(face, gp_Vec(*((l1 - l0) * fr.lat))).Shape()
 
 
+def revision_line(lean):
+    """Which hood and which revision, as engraved: "HOOD F  15.5°/18.5°  4 DEC 2026"."""
+    z = TWO_ZONE.get(lean)
+    leans = "%g°/%g°" % (z["lower"], z["upper"]) if z else "%g°" % lean
+    return "HOOD %s  %s  %s" % (LETTER[lean], leans, REVISION)
+
+
+def fewer_points(loop, tolerance):
+    """A closed outline with the points that are within `tolerance` of the line between their neighbours dropped
+    (Douglas-Peucker), so a letter's curve is a few dozen flats and not hundreds."""
+    def keep(a, b):
+        if b - a < 2:
+            return []
+        d = loop[b % len(loop)] - loop[a]
+        rest = loop[a + 1:b] - loop[a]
+        off = np.abs(rest[:, 0] * d[1] - rest[:, 1] * d[0]) / max(float(np.hypot(*d)), 1e-9) if np.hypot(*d) > 1e-9 \
+            else np.hypot(rest[:, 0], rest[:, 1])
+        k = int(off.argmax())
+        return keep(a, a + 1 + k) + [a + 1 + k] + keep(a + 1 + k, b) if off[k] > tolerance else []
+    far = int(np.hypot(*(loop - loop[0]).T).argmax())
+    return loop[sorted({0, far, *keep(0, far), *keep(far, len(loop))})]
+
+
+def text_loops(text, cap, max_width):
+    """The outlines of a line of text, baseline at y = 0 and centred on x = 0, capitals `cap` tall, squeezed to
+    `max_width` if wider: [(outline, [holes])], each a list of (x, y). The font is the bold DejaVu Sans that
+    matplotlib carries, so the same letters come out on any machine."""
+    from matplotlib.font_manager import FontProperties
+    from matplotlib.path import Path
+    from matplotlib.textpath import TextPath
+    font = FontProperties(family="DejaVu Sans", weight="bold")
+    scale = cap / TextPath((0, 0), "H", size=100, prop=font).get_extents().height
+    loops = [np.asarray(q[:-1]) * scale for q in TextPath((0, 0), text, size=100, prop=font).to_polygons(closed_only=True)
+             if len(q) > 3]
+    lo, hi = min(q[:, 0].min() for q in loops), max(q[:, 0].max() for q in loops)
+    squeeze = min(1.0, max_width / (hi - lo))
+    loops = [fewer_points(np.column_stack(((q[:, 0] - (lo + hi) / 2) * squeeze, q[:, 1])), TEXT_TOLERANCE) for q in loops]
+    inside = [sum(Path(o).contains_point(q[0]) for o in loops if o is not q) for q in loops]
+    out = []
+    for q, depth in zip(loops, inside):
+        if depth % 2 == 0:
+            out.append((q, [h for h, d in zip(loops, inside) if d == depth + 1 and Path(q).contains_point(h[0])]))
+    return out
+
+
+def lettering(fr, lines, place, start_to_end):
+    """Every letter of `lines` as one compound of prisms. place(x, y, line) gives a letter's point in the file;
+    start_to_end is the vector each outline is swept along."""
+    def swept(outline, line):
+        poly = BRepBuilderAPI_MakePolygon()
+        for x, y in outline:
+            poly.Add(gp_Pnt(*place(x, y, line)))
+        poly.Close()
+        return BRepPrimAPI_MakePrism(BRepBuilderAPI_MakeFace(poly.Wire()).Face(), gp_Vec(*start_to_end)).Shape()
+    letters, builder = TopoDS_Compound(), BRep_Builder()
+    builder.MakeCompound(letters)
+    for line in lines:
+        for outline, holes in text_loops(line[0], line[2], line[3]):
+            solid = swept(outline, line)
+            for hole in holes:
+                solid = op(BRepAlgoAPI_Cut, solid, swept(hole, line))
+            builder.Add(letters, solid)
+    return letters
+
+
+def engrave(hood, fr, lean):
+    """The lettering, cut TEXT_DEPTH into the sloped top and into the flat back."""
+    # the top: read from in front of the robot, so a line runs along +l and its capitals stand toward the back
+    flat_s = face_s(lean, TOP_H) - TOP_FLAT
+    slope = math.tan(math.radians(TOP_SLOPE_DEG))
+    lines = TOP_NAME + ((revision_line(lean), TOP_REVISION_S, TOP_REVISION_CAP, TOP_REVISION_WIDTH),)
+    if TOP_REVISION_S + TOP_REVISION_CAP / 2 > flat_s - 1.5:
+        raise SystemExit("the revision line would run onto the lip's flat")
+    low = OLD_TOP_H - 6
+    letters = lettering(fr, lines, lambda x, y, line: fr.to_file(line[1] + line[2] / 2 - y, x, low), (TOP_H + 4 - low) * fr.up)
+    skin = prism(fr, [(BACK_S - 2, TOP_H - (flat_s - BACK_S + 2) * slope - TEXT_DEPTH), (flat_s, TOP_H - TEXT_DEPTH),
+                      (flat_s, TOP_H + 4), (BACK_S - 2, TOP_H + 4)], SIDES_L[0] - 2, SIDES_L[1] + 2)
+    hood = op(BRepAlgoAPI_Cut, hood, op(BRepAlgoAPI_Common, letters, skin))
+    # the back: read from behind the robot, so the letter runs along -l and stands up
+    line = (LETTER[lean], BACK_LETTER_H, BACK_LETTER_CAP, 24.0)
+    letter = lettering(fr, [line], lambda x, y, ln: fr.to_file(BACK_S - 1, -x, ln[1] - ln[2] / 2 + y), (1 + TEXT_DEPTH) * fr.shot)
+    return op(BRepAlgoAPI_Cut, hood, letter)
+
+
 def cylinder_along(fr, start, direction, radius, length):
     return BRepPrimAPI_MakeCylinder(gp_Ax2(gp_Pnt(*start), gp_Dir(*direction)), radius, length).Shape()
 
@@ -331,7 +426,7 @@ def build(lean=14.0):
     fillet.Build()
     if not fillet.IsDone():
         raise SystemExit("the lip fillet failed")
-    hood = fillet.Shape()
+    hood = engrave(fillet.Shape(), fr, lean)
     solids, ex = [], TopExp_Explorer(hood, TopAbs_SOLID)
     while ex.More():
         solids.append(ex.Current())
