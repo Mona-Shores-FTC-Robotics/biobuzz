@@ -137,6 +137,7 @@ def low(series, a, b):
 
 
 KNOBS = ['LauncherSubsystem.targetTicksPerSecond', 'FeederSubsystem.feedPower', 'FeederSubsystem.standbyPower',
+         'FeederSubsystem.speedControl', 'FeederSubsystem.feedTicksPerSecond', 'FeederSubsystem.encoderFitted',
          'FeederSubsystem.reversePower', 'LaunchCards.launchAllFeedS', 'PrefeedSubsystem.inPower',
          'PrefeedSubsystem.gateClearSeconds', 'PrefeedSubsystem.gateClearPower', 'LauncherSubsystem.leftReversed',
          'LauncherSubsystem.rightReversed', 'LauncherSubsystem.toleranceTicksPerSecond']

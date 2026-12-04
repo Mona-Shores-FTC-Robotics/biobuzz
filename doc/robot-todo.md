@@ -28,23 +28,38 @@ says what it decides. Take a line off here when its item below is done.
    gate shut and loses the NECTAR shot.
 4. **`LaunchOneAimed` feeds and counts one ball** (same group). Every NECTAR shot is this card.
 
-## The launch guide: one film decides the rest (3 Dec 2026, either robot with v3 fitted, cover off, phone at 240 fps; `cad/feed-centering/DESIGN.md`)
+## One launcher speed for POLLEN and NECTAR: the feed speed (4 Dec 2026, 20245 first, Bench: Launch Test, Panels open, one launch spot, fresh battery)
 
-- [ ] **Film v3 as it is.** Turret at home, hood off, phone side-on along the wheel axles, a ruler in frame, 10 POLLEN
-      and 10 NECTAR. From it: each ball's speed leaving the feeders (frames per 10 mm of travel just above them), and
-      its offset across the lane at the flywheels' midline and at hood height. **This decides** whether POLLEN leaves
-      are worth a bench test (feed speed above about 1.6 m/s and POLLEN really off by more than a few mm) and what
-      the hoods must tolerate.
-- [ ] **The feeder stacks line up across the lane.** In the launcher export the two feeder wheel stacks are 6.25 mm
-      apart across the lane. Measure each stack's centre from the flywheels' centre. **Good:** within 1 mm of each
-      other and of the flywheels. **Stop:** they differ → spacers to line them up, then film again.
-- [ ] **v5 rigid, only when the guide is off anyway** (a 2 to 4 hour job): fit `launch_guide_v5` as v3, the 3-hole
-      channel's two screws as M4 × 6. Pass a NECTAR and a POLLEN up and down the column by hand: both free. Film as
-      above. **Good:** NECTAR within about 2 mm at the flywheels, no slower off the wheels than with v3.
-- [ ] **Leaf test, bench only, after the film says it is worth it:** `launch_guide_v5_leaf_test` with the 1.0 mm leaves
-      loaded from the top (DESIGN, section 9; check each leaf will not lift more than about 1 mm). Film as above.
-      **Good:** POLLEN's offset at the flywheels smaller than with v3, NECTAR's feed no slower, no ball stopping in
-      the column. **Stop:** any ball stops between the feeders and the flywheels.
+At NECTAR's launcher speed POLLEN sails over. NECTAR is squeezed about 24 mm and gripped from z ~103, POLLEN about 4 mm
+from z ~132, so POLLEN keeps more of the speed it was fed at: a slower feed should bring POLLEN down more than NECTAR.
+
+- [ ] **Find the pair.** Set `FeederSubsystem.standbyPower` equal to `feedPower` each time (the wheels stand by behind the
+      shut gate at `standbyPower`, so the first ball sees it). At `feedPower` 1.0, step `LauncherSubsystem.targetTicksPerSecond`
+      until NECTAR goes in, 5 balls a setting. Hold that speed and try `feedPower` 0.9, 0.8, 0.7 (0.6 last: at 0.5 the balls
+      reached the launcher too slowly and hit the turret walls, 1 Nov) with 5 POLLEN each; at the power POLLEN goes in,
+      5 NECTAR again and nudge the speed if NECTAR dropped. Restart Launch Test after each change so the log carries it.
+      Write down power, speed and in/over/short. **Stop going lower** at the first POLLEN that pauses in the column or
+      a stutter in the shot rhythm: POLLEN must leave the feeders at about 1.2 m/s or more just to climb to the flywheels.
+- [ ] **Then hold it as a speed.** Both robots' feeder encoder cables in the feeder motor's own socket (the turret's encoder
+      stays in the intake's); a `RobotDifferences` line turning `FeederSubsystem.encoderFitted` on for each. Read the feeder's
+      ticks/s at the chosen power off 20245's log (`/Feeder/TicksPerSecond`), set `FeederSubsystem.feedTicksPerSecond` to
+      it, turn `FeederSubsystem.speedControl` on, and repeat the 5 + 5. **Good:** the same in/over/short as on power, and
+      the feeder's speed during a volley (`/Feeder/TicksPerSecond` against `/Feeder/TargetTicksPerSecond`) within about
+      100 ticks/s, fresh battery and tired. **Stop:** the Robot page says speed control gave up (cable), or the target is
+      above about 2,000 ticks/s (no headroom on a tired battery: full power reads about 2,060 at 10.6 V).
+
+## The launch guide v5 (4 Dec 2026, printing; `cad/feed-centering/README.md`)
+
+- [ ] **Fit `launch_guide_v5_leaf_test` on both sides with the pockets empty**, the 3-hole channel's two screws as
+      M4 × 6. Pass a NECTAR and a POLLEN up and down the column by hand: both free. With the pockets empty it runs as
+      the rigid guide: NECTAR held to about ±1.8 mm (v3: ±1.3) and centred by z 100, before the flywheels grab it
+      (v3 is still narrowing there). If the leaf root binds in its slot on a test fit, sand its ball-side face.
+- [ ] **Before and after on the same robot:** 5 NECTAR and 5 POLLEN at the chosen feed power and launcher speed, with
+      the old guide and with v5. **Good:** the same or better; the shot spacing in the log unchanged (19429, 3 Dec: median
+      446 ms, 90 % within 366 to 515). **Stop:** a ball pausing in the column or longer gaps between shots.
+- [ ] **Leaves only with a fast feed:** the 1.0 mm leaves need POLLEN leaving the feeders at about 1.6 to 1.8 m/s; with
+      a slowed feed (above) they stay in the bag. If ever fitted: drop each down its slot 3 mm toward +U, slide it back,
+      it drops 1 mm into the lock; pull them if any ball stops in the column.
 
 ## R-Solo's third volley: the gate waits for the aim, and NECTAR OFF faces the HIVE (29 Nov 2026, either robot, HIVE upright, LEFT CELL up)
 
