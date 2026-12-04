@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "timestamp": "2026-12-04T16:04:50.779Z",
+  "timestamp": "2026-12-04T19:10:56.143Z",
   "startPoint": {
     "x": 62.3,
     "y": 133.8,
@@ -45,9 +45,36 @@
       },
       "controlPoints": [],
       "heading": {
-        "type": "linear",
+        "type": "piecewise",
         "startDeg": 290,
-        "endDeg": 185
+        "endDeg": 185,
+        "degrees": 0,
+        "reverse": false,
+        "piecewiseHeading": {
+          "segments": [
+            {
+              "startProgress": 0,
+              "endProgress": 0.4,
+              "interpolationType": "linear",
+              "reversed": false,
+              "continueFromPrevious": false,
+              "parameters": {
+                "startDeg": 290,
+                "endDeg": 185
+              }
+            },
+            {
+              "startProgress": 0.4,
+              "endProgress": 1,
+              "interpolationType": "constant",
+              "reversed": false,
+              "continueFromPrevious": false,
+              "parameters": {
+                "degrees": 185
+              }
+            }
+          ]
+        }
       }
     },
     {
@@ -102,9 +129,36 @@
       },
       "controlPoints": [],
       "heading": {
-        "type": "linear",
+        "type": "piecewise",
         "startDeg": 90,
-        "endDeg": 185
+        "endDeg": 185,
+        "degrees": 0,
+        "reverse": false,
+        "piecewiseHeading": {
+          "segments": [
+            {
+              "startProgress": 0,
+              "endProgress": 0.4,
+              "interpolationType": "linear",
+              "reversed": false,
+              "continueFromPrevious": false,
+              "parameters": {
+                "startDeg": 90,
+                "endDeg": 185
+              }
+            },
+            {
+              "startProgress": 0.4,
+              "endProgress": 1,
+              "interpolationType": "constant",
+              "reversed": false,
+              "continueFromPrevious": false,
+              "parameters": {
+                "degrees": 185
+              }
+            }
+          ]
+        }
       }
     },
     {
@@ -180,9 +234,36 @@
       },
       "controlPoints": [],
       "heading": {
-        "type": "linear",
+        "type": "piecewise",
         "startDeg": 215,
-        "endDeg": 185
+        "endDeg": 185,
+        "degrees": 0,
+        "reverse": false,
+        "piecewiseHeading": {
+          "segments": [
+            {
+              "startProgress": 0,
+              "endProgress": 0.4,
+              "interpolationType": "linear",
+              "reversed": false,
+              "continueFromPrevious": false,
+              "parameters": {
+                "startDeg": 215,
+                "endDeg": 185
+              }
+            },
+            {
+              "startProgress": 0.4,
+              "endProgress": 1,
+              "interpolationType": "constant",
+              "reversed": false,
+              "continueFromPrevious": false,
+              "parameters": {
+                "degrees": 185
+              }
+            }
+          ]
+        }
       }
     },
     {
@@ -449,9 +530,36 @@
       },
       "controlPoints": [],
       "heading": {
-        "type": "linear",
+        "type": "piecewise",
         "startDeg": 268.1,
-        "endDeg": 185
+        "endDeg": 185,
+        "degrees": 0,
+        "reverse": false,
+        "piecewiseHeading": {
+          "segments": [
+            {
+              "startProgress": 0,
+              "endProgress": 0.4,
+              "interpolationType": "linear",
+              "reversed": false,
+              "continueFromPrevious": false,
+              "parameters": {
+                "startDeg": 268.1,
+                "endDeg": 185
+              }
+            },
+            {
+              "startProgress": 0.4,
+              "endProgress": 1,
+              "interpolationType": "constant",
+              "reversed": false,
+              "continueFromPrevious": false,
+              "parameters": {
+                "degrees": 185
+              }
+            }
+          ]
+        }
       }
     },
     {
@@ -485,9 +593,36 @@
       },
       "controlPoints": [],
       "heading": {
-        "type": "linear",
+        "type": "piecewise",
         "startDeg": 268.9,
-        "endDeg": 185
+        "endDeg": 185,
+        "degrees": 0,
+        "reverse": false,
+        "piecewiseHeading": {
+          "segments": [
+            {
+              "startProgress": 0,
+              "endProgress": 0.4,
+              "interpolationType": "linear",
+              "reversed": false,
+              "continueFromPrevious": false,
+              "parameters": {
+                "startDeg": 268.9,
+                "endDeg": 185
+              }
+            },
+            {
+              "startProgress": 0.4,
+              "endProgress": 1,
+              "interpolationType": "constant",
+              "reversed": false,
+              "continueFromPrevious": false,
+              "parameters": {
+                "degrees": 185
+              }
+            }
+          ]
+        }
       }
     },
     {
@@ -521,9 +656,36 @@
       },
       "controlPoints": [],
       "heading": {
-        "type": "linear",
+        "type": "piecewise",
         "startDeg": 268.9,
-        "endDeg": 185
+        "endDeg": 185,
+        "degrees": 0,
+        "reverse": false,
+        "piecewiseHeading": {
+          "segments": [
+            {
+              "startProgress": 0,
+              "endProgress": 0.4,
+              "interpolationType": "linear",
+              "reversed": false,
+              "continueFromPrevious": false,
+              "parameters": {
+                "startDeg": 268.9,
+                "endDeg": 185
+              }
+            },
+            {
+              "startProgress": 0.4,
+              "endProgress": 1,
+              "interpolationType": "constant",
+              "reversed": false,
+              "continueFromPrevious": false,
+              "parameters": {
+                "degrees": 185
+              }
+            }
+          ]
+        }
       }
     },
     {
@@ -666,9 +828,36 @@
       },
       "controlPoints": [],
       "heading": {
-        "type": "linear",
+        "type": "piecewise",
         "startDeg": 268.9,
-        "endDeg": 185
+        "endDeg": 185,
+        "degrees": 0,
+        "reverse": false,
+        "piecewiseHeading": {
+          "segments": [
+            {
+              "startProgress": 0,
+              "endProgress": 0.4,
+              "interpolationType": "linear",
+              "reversed": false,
+              "continueFromPrevious": false,
+              "parameters": {
+                "startDeg": 268.9,
+                "endDeg": 185
+              }
+            },
+            {
+              "startProgress": 0.4,
+              "endProgress": 1,
+              "interpolationType": "constant",
+              "reversed": false,
+              "continueFromPrevious": false,
+              "parameters": {
+                "degrees": 185
+              }
+            }
+          ]
+        }
       }
     },
     {
@@ -702,9 +891,36 @@
       },
       "controlPoints": [],
       "heading": {
-        "type": "linear",
+        "type": "piecewise",
         "startDeg": 268.9,
-        "endDeg": 185
+        "endDeg": 185,
+        "degrees": 0,
+        "reverse": false,
+        "piecewiseHeading": {
+          "segments": [
+            {
+              "startProgress": 0,
+              "endProgress": 0.4,
+              "interpolationType": "linear",
+              "reversed": false,
+              "continueFromPrevious": false,
+              "parameters": {
+                "startDeg": 268.9,
+                "endDeg": 185
+              }
+            },
+            {
+              "startProgress": 0.4,
+              "endProgress": 1,
+              "interpolationType": "constant",
+              "reversed": false,
+              "continueFromPrevious": false,
+              "parameters": {
+                "degrees": 185
+              }
+            }
+          ]
+        }
       }
     },
     {
@@ -738,9 +954,36 @@
       },
       "controlPoints": [],
       "heading": {
-        "type": "linear",
+        "type": "piecewise",
         "startDeg": 268.1,
-        "endDeg": 185
+        "endDeg": 185,
+        "degrees": 0,
+        "reverse": false,
+        "piecewiseHeading": {
+          "segments": [
+            {
+              "startProgress": 0,
+              "endProgress": 0.4,
+              "interpolationType": "linear",
+              "reversed": false,
+              "continueFromPrevious": false,
+              "parameters": {
+                "startDeg": 268.1,
+                "endDeg": 185
+              }
+            },
+            {
+              "startProgress": 0.4,
+              "endProgress": 1,
+              "interpolationType": "constant",
+              "reversed": false,
+              "continueFromPrevious": false,
+              "parameters": {
+                "degrees": 185
+              }
+            }
+          ]
+        }
       }
     },
     {
@@ -1305,100 +1548,28 @@
                                 "park": false
                               },
                               {
-                                "id": "lnc-n1-cell",
+                                "id": "lnc-tip2-first",
                                 "kind": "firstOf",
-                                "label": "LEFT still up? (no TIP 2 yet: NECTAR 1 goes in; else keep it and get NECTAR 2)",
+                                "label": "TIP 2 coming? (watch LEFT up to 3 s before NECTAR 1 goes in)",
                                 "rows": [
                                   {
                                     "when": [
-                                      "CellUp"
+                                      "RightCellUp"
                                     ],
                                     "cards": [
                                       {
-                                        "id": "lnc-n1-shot",
-                                        "kind": "action",
-                                        "name": "LaunchOneAimed"
-                                      },
-                                      {
-                                        "id": "lnc-tip2-watch",
-                                        "kind": "firstOf",
-                                        "label": "TIP 2 seen by 27 s? (watching LEFT after NECTAR 1)",
-                                        "rows": [
-                                          {
-                                            "when": [
-                                              "RightCellUp"
-                                            ],
-                                            "cards": [
-                                              {
-                                                "id": "lnc-n2b-turn",
-                                                "kind": "path",
-                                                "lineId": "lnc-observe-receive",
-                                                "park": false
-                                              },
-                                              {
-                                                "id": "lnc-n2b-call",
-                                                "kind": "action",
-                                                "name": "CallNectar"
-                                              },
-                                              {
-                                                "id": "lnc-n2b-hold",
-                                                "kind": "firstOf",
-                                                "label": "NECTAR 2 (TIP 2 came): receive until 28.3 s, keep it for TeleOp",
-                                                "rows": [
-                                                  {
-                                                    "when": [
-                                                      "NectarIn"
-                                                    ],
-                                                    "cards": []
-                                                  },
-                                                  {
-                                                    "afterMs": 28300,
-                                                    "matchClock": true,
-                                                    "cards": []
-                                                  }
-                                                ],
-                                                "alongside": "CatchNectar"
-                                              },
-                                              {
-                                                "id": "lnc-n2b-park",
-                                                "kind": "path",
-                                                "lineId": "lnc-shot-park",
-                                                "park": true
-                                              }
-                                            ]
-                                          },
-                                          {
-                                            "afterMs": 27000,
-                                            "matchClock": true,
-                                            "cards": [
-                                              {
-                                                "id": "lnc-n1-park",
-                                                "kind": "path",
-                                                "lineId": "lnc-observe-park",
-                                                "park": true
-                                              }
-                                            ]
-                                          }
-                                        ]
-                                      }
-                                    ]
-                                  },
-                                  {
-                                    "afterMs": 300,
-                                    "cards": [
-                                      {
-                                        "id": "lnc-n2a-turn",
+                                        "id": "lnc-n2a-turn-w",
                                         "kind": "path",
                                         "lineId": "lnc-observe-receive",
                                         "park": false
                                       },
                                       {
-                                        "id": "lnc-n2a-call",
+                                        "id": "lnc-n2a-call-w",
                                         "kind": "action",
                                         "name": "CallNectar"
                                       },
                                       {
-                                        "id": "lnc-n2a-hold",
+                                        "id": "lnc-n2a-hold-w",
                                         "kind": "firstOf",
                                         "label": "NECTAR 2 (TIP 2 came): receive until 28.3 s, keep it for TeleOp",
                                         "rows": [
@@ -1417,10 +1588,137 @@
                                         "alongside": "CatchNectar"
                                       },
                                       {
-                                        "id": "lnc-n2a-park",
+                                        "id": "lnc-n2a-park-w",
                                         "kind": "path",
                                         "lineId": "lnc-shot-park",
                                         "park": true
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "afterMs": 3000,
+                                    "cards": [
+                                      {
+                                        "id": "lnc-n1-cell",
+                                        "kind": "firstOf",
+                                        "label": "LEFT still up after 3 s? (no TIP 2: NECTAR 1 goes in; else keep it and get NECTAR 2)",
+                                        "rows": [
+                                          {
+                                            "when": [
+                                              "CellUp"
+                                            ],
+                                            "cards": [
+                                              {
+                                                "id": "lnc-n1-shot",
+                                                "kind": "action",
+                                                "name": "LaunchOneAimed"
+                                              },
+                                              {
+                                                "id": "lnc-tip2-watch",
+                                                "kind": "firstOf",
+                                                "label": "TIP 2 seen by 27 s? (watching LEFT after NECTAR 1)",
+                                                "rows": [
+                                                  {
+                                                    "when": [
+                                                      "RightCellUp"
+                                                    ],
+                                                    "cards": [
+                                                      {
+                                                        "id": "lnc-n2b-turn",
+                                                        "kind": "path",
+                                                        "lineId": "lnc-observe-receive",
+                                                        "park": false
+                                                      },
+                                                      {
+                                                        "id": "lnc-n2b-call",
+                                                        "kind": "action",
+                                                        "name": "CallNectar"
+                                                      },
+                                                      {
+                                                        "id": "lnc-n2b-hold",
+                                                        "kind": "firstOf",
+                                                        "label": "NECTAR 2 (TIP 2 came): receive until 28.3 s, keep it for TeleOp",
+                                                        "rows": [
+                                                          {
+                                                            "when": [
+                                                              "NectarIn"
+                                                            ],
+                                                            "cards": []
+                                                          },
+                                                          {
+                                                            "afterMs": 28300,
+                                                            "matchClock": true,
+                                                            "cards": []
+                                                          }
+                                                        ],
+                                                        "alongside": "CatchNectar"
+                                                      },
+                                                      {
+                                                        "id": "lnc-n2b-park",
+                                                        "kind": "path",
+                                                        "lineId": "lnc-shot-park",
+                                                        "park": true
+                                                      }
+                                                    ]
+                                                  },
+                                                  {
+                                                    "afterMs": 27000,
+                                                    "matchClock": true,
+                                                    "cards": [
+                                                      {
+                                                        "id": "lnc-n1-park",
+                                                        "kind": "path",
+                                                        "lineId": "lnc-observe-park",
+                                                        "park": true
+                                                      }
+                                                    ]
+                                                  }
+                                                ]
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "afterMs": 300,
+                                            "cards": [
+                                              {
+                                                "id": "lnc-n2a-turn",
+                                                "kind": "path",
+                                                "lineId": "lnc-observe-receive",
+                                                "park": false
+                                              },
+                                              {
+                                                "id": "lnc-n2a-call",
+                                                "kind": "action",
+                                                "name": "CallNectar"
+                                              },
+                                              {
+                                                "id": "lnc-n2a-hold",
+                                                "kind": "firstOf",
+                                                "label": "NECTAR 2 (TIP 2 came): receive until 28.3 s, keep it for TeleOp",
+                                                "rows": [
+                                                  {
+                                                    "when": [
+                                                      "CellLastSeenUp"
+                                                    ],
+                                                    "cards": []
+                                                  },
+                                                  {
+                                                    "afterMs": 28300,
+                                                    "matchClock": true,
+                                                    "cards": []
+                                                  }
+                                                ],
+                                                "alongside": "CatchNectar"
+                                              },
+                                              {
+                                                "id": "lnc-n2a-park",
+                                                "kind": "path",
+                                                "lineId": "lnc-shot-park",
+                                                "park": true
+                                              }
+                                            ]
+                                          }
+                                        ]
                                       }
                                     ]
                                   }
@@ -1792,7 +2090,8 @@
       "lnc-n1-turn": "lnc-shot-park",
       "lnc-n1-back": "lnc-observe-park",
       "lnc-n2a-turn": "lnc-shot-park",
-      "lnc-n2b-turn": "lnc-shot-park"
+      "lnc-n2b-turn": "lnc-shot-park",
+      "lnc-n2a-turn-w": "lnc-shot-park"
     },
     "teamSpots": [
       "LEFT_AUTO_HIVE",
