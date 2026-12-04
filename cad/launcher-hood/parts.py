@@ -1,5 +1,6 @@
 """Launcher hoods A, B and C: the Fruitport hood with a flat face carried up to 450 mm, in three leans
-(A Balanced 14 degrees, the one to fit first; B Close Range 12.5; C Capture 15.5). See README.md for why.
+(A Balanced 14 degrees, the one to fit first; B Close Range 12.5; C Capture 15.5), and the two-zone hoods D and E,
+whose face is one lean under NECTAR and another under POLLEN. See README.md for why.
 
     pip install cadquery-ocp numpy
     python3 cad/launcher-hood/parts.py      # writes cad/*.step and print/*.stl under this folder
@@ -48,6 +49,22 @@ LABELS = {14.0: "A Balanced, 14°", 12.5: "B Close Range, 12.5°", 15.5: "C Capt
 # touches 15 mm above the lead-in), 50 mm for the 15.5 degree face, whose lean already brings it in fastest.
 FACE_S_AT_345 = {12.5: -49.0, 14.0: -49.0, 15.5: -50.0}
 FACE_H_REF = 345.0
+# ---- hoods D and E: two flat zones, one under the other, meeting at a crease (4 Dec 2026)
+# On hood C the team found two separate wear marks: NECTAR's at the centre of the face, POLLEN's near the top.
+# So the face below the crease is NECTAR's and the face above it is POLLEN's, each with its own lean. Both marks
+# sit about 30 mm higher than the drawing puts them, as if each piece ran 8 mm further from the hood than the
+# column's centre (WEAR_OFFSET); the crease is placed between the marks, not between the drawing's contacts.
+# lower/upper: the leans; crease: its height; upper_through: a point (s, h) the upper zone passes through.
+WEAR_OFFSET = 8.0
+TWO_ZONE = {
+    # POLLEN's zone is hood C's face exactly, so POLLEN flies as it does today; NECTAR's is 2 degrees more upright
+    "D": dict(lower=13.5, upper=15.5, crease=416.0, upper_through=(-50.0, 345.0)),
+    # POLLEN's zone leans 1.5 degrees further, placed to touch a POLLEN at the height hood C does (431.5)
+    "E": dict(lower=13.5, upper=17.0, crease=416.0, upper_through=(-26.0, 431.5)),
+}
+NAMES.update({"D": "D_two_zone_13p5_under_15p5deg", "E": "E_two_zone_13p5_under_17deg"})
+LABELS.update({"D": "D Two-zone, 13.5° under 15.5°", "E": "E Two-zone, 13.5° under 17°"})
+HOODS = LEANS_DEG + tuple(TWO_ZONE)   # every hood this file builds: a flat hood is named by its lean
 TOP_H = 449.9                # the lip; the 18 in limit is 457.2
 # ---- the lead-in under the face, so a NECTAR still ringing from the wheels meets a ramp, not a corner
 LEADIN_TOP_H = 348.5
@@ -163,7 +180,22 @@ def name(lean):
 
 
 def face_s(lean, h):
+    """How far behind the axis the face is at height h. `lean` names the hood: a flat hood's lean, or "D" / "E"."""
+    if lean in TWO_ZONE:
+        z = TWO_ZONE[lean]
+        s0, h0 = z["upper_through"]
+        upper = lambda hh: s0 + math.tan(math.radians(z["upper"])) * (hh - h0)
+        if h >= z["crease"]:
+            return upper(h)
+        return upper(z["crease"]) - math.tan(math.radians(z["lower"])) * (z["crease"] - h)
     return FACE_S_AT_345[lean] + math.tan(math.radians(lean)) * (h - FACE_H_REF)
+
+
+def face_corners(lean, low, high):
+    """The face's corners strictly between two heights, bottom first: a two-zone hood's crease, else none."""
+    if lean in TWO_ZONE and low < TWO_ZONE[lean]["crease"] < high:
+        return [(face_s(lean, TWO_ZONE[lean]["crease"]), TWO_ZONE[lean]["crease"])]
+    return []
 
 
 def prism(fr, profile, l0, l1):
@@ -220,15 +252,18 @@ def build(lean=14.0):
         return face_s(lean, h)
 
     lead_slope = (new_s(LEADIN_TOP_H) - LEADIN_BOTTOM_S) / (LEADIN_TOP_H - BOTTOM_H)
+    corners = face_corners(lean, LEADIN_TOP_H, OLD_TOP_H)
+    if face_corners(lean, EXTENSION_FROM_H - 0.01, TOP_H):
+        raise SystemExit("a crease in the extension is not built: keep it below %.0f" % EXTENSION_FROM_H)
 
     # 1. fill from just inside the old face out to the new plane, across the band
     fill = prism(fr, [(fr.old_s(BOTTOM_H) - 4, BOTTOM_H), (LEADIN_BOTTOM_S, BOTTOM_H),
-                      (new_s(LEADIN_TOP_H), LEADIN_TOP_H), (new_s(OLD_TOP_H), OLD_TOP_H),
+                      (new_s(LEADIN_TOP_H), LEADIN_TOP_H), *corners, (new_s(OLD_TOP_H), OLD_TOP_H),
                       (fr.old_s(OLD_TOP_H) - 4, OLD_TOP_H)], *BAND_L)
     hood = op(BRepAlgoAPI_Fuse, old, fill)
     # 2. shave whatever of the old flanks stands in front of the new plane and its lead-in, across the band
     shave = prism(fr, [(LEADIN_BOTTOM_S - lead_slope, BOTTOM_H - 1), (40, BOTTOM_H - 1), (40, OLD_TOP_H),
-                       (new_s(OLD_TOP_H), OLD_TOP_H), (new_s(LEADIN_TOP_H), LEADIN_TOP_H)], *BAND_L)
+                       (new_s(OLD_TOP_H), OLD_TOP_H), *reversed(corners), (new_s(LEADIN_TOP_H), LEADIN_TOP_H)], *BAND_L)
     hood = op(BRepAlgoAPI_Cut, hood, shave)
     # 3. the extension: the old outline (flat back, rounded back corners, flat sides) carried up to the lip
     back_h = TOP_H - (new_s(TOP_H) - TOP_FLAT - BACK_S) * math.tan(math.radians(TOP_SLOPE_DEG))
@@ -322,7 +357,7 @@ def write_spare_side_plates():
 if __name__ == "__main__":
     os.makedirs(os.path.join(HERE, "print"), exist_ok=True)
     write_spare_side_plates()
-    for lean in LEANS_DEG:
+    for lean in HOODS:
         old, hood, fr = build(lean)
         write(hood, fr, lean)
         pts = np.array([fr.to_hood(p) for p in mesh_points(hood)])

@@ -1,10 +1,11 @@
-# Launcher hoods A, B and C
+# Launcher hoods A, B and C, and the two-zone hoods D and E
 
 The competition hoods for the launcher as it is since the NECTAR launch guide v3 (`cad/feed-centering/`). Each is the
 hood both robots ran at Fruitport (`Hood 13 deg`) with a **flat face carried up to 449.9 mm**, in one of three
 leans. Everything that touches the robot is the Fruitport hood's own, so each goes on where that one comes off,
 between the same two side plates. Designed from the CAD and the arithmetic below, and agreed by two independent
-engineering reviews, with no robot time: **none of them has been on a robot yet.**
+engineering reviews, with no robot time. Since then C has run on 20245 (3 Dec 2026) and is the one fitted there;
+D and E below came out of that.
 
 **Print one of each. Fit A first.**
 
@@ -21,19 +22,56 @@ The Fruitport hood on the same scale: 13°, lip 30.3 mm behind the axis at 432.5
 
 ![The three hoods, and how each lies on the printer](views.png)
 
+## Hoods D and E: one lean under NECTAR, another under POLLEN (4 Dec 2026)
+
+**Print both. Fit D first.** Neither has been on a robot, and both are placed from a description of wear marks, not a
+measurement.
+
+On hood C, 20245 could not find one wheel speed that scores both pieces: its logs show a NECTAR pulls the wheels
+down 215 ticks/s and a POLLEN 89, so at one setting the NECTAR leaves slower and flies a lower arc. The team also
+found two separate wear marks on C's face, one at its centre and one near the lip. The larger piece meets a leaning
+face lower down, so the centre mark is NECTAR's and the upper one POLLEN's. D and E give each mark its own lean, with
+a crease between them 34 mm below the lip (h 416):
+
+| Hood | Under NECTAR (below the crease) | Under POLLEN (above it) | What it is for |
+|---|---|---|---|
+| **D Two-zone** | 13.5° | 15.5°, hood C's face exactly | POLLEN flies as it does on C; NECTAR leaves about 3.5° steeper, so it needs less wheel speed |
+| E Two-zone | 13.5° | 17°, placed to touch a POLLEN at the height C does | The same for NECTAR, and POLLEN leaves about 3° flatter, so it needs more: the two meet in the middle |
+
+![Hoods C, D and E in section, with both pieces where the wear marks put them](section_D_E.png)
+
+- **Where the crease is.** Both marks sit about 30 mm higher on C than the drawing puts them, as if each piece ran
+  8 mm further from the hood than the column's centre (`WEAR_OFFSET` in `parts.py`; one hole of the turret gear, or
+  the lane not on the turret's axis: not known which). Placed there, a NECTAR first touches 59 mm below the lip and
+  a POLLEN 19 mm below it, and the crease is between them. `verify.py` sweeps both pieces at that position and 3 mm
+  either side: each stays in its own zone, and a NECTAR leaving the lower zone clears the upper one.
+- **If the pieces run on the column's centre after all** (the drawing's position), a POLLEN within 3 mm of centre
+  lands below the crease too, and either hood then behaves as a flat 13.5° hood for it, between A and B.
+- **What the model expects**, at 45 in, as the band of wheel settings that scores both pieces at once: 40 ticks/s
+  wide on C, about 75 on D, about 105 on E; about 95 covers both pieces' shot-to-shot spread. The model's ranking
+  between leans has been wrong before, so read these as a direction, not a promise.
+- **On the robot.** With either, fire NECTAR **without** the Cross boost first: it should now score at or near
+  POLLEN's setting, and the boost (`LauncherSubsystem.nectarBoostTicksPerSecond`, 55) may overshoot. On D, POLLEN's
+  speeds stay as they are on C. On E, POLLEN's best setting is expected to stay near where 20245 runs it now
+  (the table plus 35) but with room on both sides, and poor closer than about 38 in.
+- They fit, print and bolt on exactly as A, B and C do: same side plates, same screws. 256 and 253 cm³ solid.
+
 ## Files
 
 | File | What it is |
 |---|---|
 | `Launcher hoods - print sheet.pdf` | The sheet for whoever prints and fits them (its source is `print_sheet.html`) |
 | `print/A_balanced_14deg.stl`, `print/B_close_range_12p5deg.stl`, `print/C_capture_15p5deg.stl` | The hoods, lying on their side as they print |
+| `print/D_two_zone_13p5_under_15p5deg.stl`, `print/E_two_zone_13p5_under_17deg.stl` | The two-zone hoods, lying the same way |
 | `print/side_plate_spare_left.stl`, `print/side_plate_spare_right.stl` | The Fruitport hood's two side plates, unchanged, each lying on its inner face: only if a plate on the robot is damaged |
 | `cad/A_balanced_14deg.step`, `cad/B_close_range_12p5deg.step`, `cad/C_capture_15p5deg.step` | Each hood in the Robot assembly's coordinates: insert at the origin and it lands on `Hood 13 deg` |
+| `cad/D_two_zone_13p5_under_15p5deg.step`, `cad/E_two_zone_13p5_under_17deg.step` | The two-zone hoods, in the same coordinates |
 | `cad/fruitport_hood_source.step` | `Hood 13 deg` and its two side plates, the mentor's export of 2 Dec 2026, that the hoods are built from |
 | `parts.py` | Builds the hoods from that source. Every size is a constant at the top |
 | `verify.py`, `analysis/verification.json` | Checks the released files: the solids, the mounting, and both pieces swept through as spheres |
 | `flight.py`, `analysis/flight.json` | The bounce and the flight into the CELL: exit angles and the band of wheel speed that scores both pieces |
 | `render.py`, `section.png`, `views.png`, `mounting.png` | The drawings, made from the released solids |
+| `render_two_zone.py`, `section_D_E.png` | The section of C, D and E above |
 
 To rebuild everything: `pip install cadquery-ocp numpy scipy trimesh matplotlib`, then `parts.py`, `verify.py`,
 `flight.py`, `render.py`, in that order. The PDF is `print_sheet.html` printed to PDF from a browser.

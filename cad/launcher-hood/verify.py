@@ -252,6 +252,25 @@ def check_paths(scene):
     return out
 
 
+def check_wear_position(scene):
+    """Hoods D and E are placed for where hood C's wear marks say the pieces run: both about P.WEAR_OFFSET further
+    from the hood than the column's centre, turret near home. Each piece, there and 3 mm either side: which zone it
+    touches first, how high, how it leaves, and whether it meets the hood again on the way out."""
+    crease = P.TWO_ZONE[scene.lean]["crease"]
+    out = {}
+    for piece, radius in (("NECTAR", NECTAR_R), ("POLLEN", POLLEN_R)):
+        for off in (P.WEAR_OFFSET - 3, P.WEAR_OFFSET - 1.5, P.WEAR_OFFSET, P.WEAR_OFFSET + 1.5, P.WEAR_OFFSET + 3):
+            sh = scene.shot(radius, RELEASE_H[piece], off, 0, 0, "D")
+            row = {"first": sh["first"]}
+            if "touch_h" in sh:
+                row.update(touch_h=round(sh["touch_h"], 1), zone="upper" if sh["touch_h"] > crease else "lower",
+                           below_lip_mm=round(P.TOP_H - sh["touch_h"], 1))
+            if "exit_elevation_deg" in sh:
+                row.update(exit_deg=round(sh["exit_elevation_deg"], 1), clear_of_hood_after_mm=round(sh["hood_clearance_out"], 2))
+            out["%s, %+.1f mm from the hood" % (piece, off)] = row
+    return out
+
+
 if __name__ == "__main__":
     source = P.load_solids(P.SOURCE)
     fr = P.Frame(source[0])
@@ -260,10 +279,16 @@ if __name__ == "__main__":
                               "pollen_float_mm": POLLEN_FLOAT, "nectar_float_mm": NECTAR_FLOAT,
                               "fixed_part": "M4 screw head %g mm from the axis, up to %g mm" % (FIXED_PART_RADIUS, FIXED_PART_TOP_H)}}
     ok = True
-    for lean in P.LEANS_DEG:
+    only = sys.argv[1:]                              # e.g. "D E": check just these hoods and leave the report as it is
+    for lean in P.HOODS:
+        if only and str(lean) not in only:
+            continue
         geometry, tris = check_geometry(lean, fr, source[0], source[1:], plate_pts)
-        paths = check_paths(Scene(lean, tris, plate_pts))
+        scene = Scene(lean, tris, plate_pts)
+        paths = check_paths(scene)
         report[P.name(lean)] = {"geometry": geometry, "paths": paths}
+        if lean in P.TWO_ZONE:
+            report[P.name(lean)]["at_the_wear_marks"] = check_wear_position(scene)
         good = (geometry["one_valid_solid"] and geometry["face_worst_off_plane_mm"] < 0.05 and geometry["source_holes_kept"]
                 and geometry["face_holes_open"] and max(geometry["side_plate_overlap_mm3"]) < 0.001
                 and geometry["extension_gap_to_plates_mm"] >= 0.25 and geometry["stl"]["watertight"]
@@ -273,6 +298,10 @@ if __name__ == "__main__":
         print("  ", json.dumps(geometry))
         for k, v in paths.items():
             print("  ", k, json.dumps(v))
+        for k, v in report[P.name(lean)].get("at_the_wear_marks", {}).items():
+            print("   at the wear marks:", k, json.dumps(v))
+    if only:
+        raise SystemExit(0 if ok else "a geometry check failed")
     os.makedirs(os.path.join(HERE, "analysis"), exist_ok=True)
     with open(os.path.join(HERE, "analysis", "verification.json"), "w") as f:
         json.dump(report, f, indent=1)
