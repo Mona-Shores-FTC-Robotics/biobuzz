@@ -196,6 +196,16 @@ public final class RobotDifferences {
                     BeamBreakSubsystem.throatFitted = true;
                     BeamBreakSubsystem.throatBehindGate = true;
                 });
+        differs(RobotIdentity.TEAM_19429,
+                "Auto volleys feed until the gate beam says the lane is empty, the set time only a 4 s backstop"
+                        + " (was 2.4, the preloads' 2.8): the beam already ends a volley whose lane is empty, so the"
+                        + " thin timer only ever cut volleys with balls still coming (R-RightUnderHive 3 Dec 21:21:"
+                        + " volley 2's second ball came 1.4 s after the first and the 2.4 s timer ended the feed;"
+                        + " mentor, 3 Dec 2026: we need all 4 to leave)",
+                () -> {
+                    LaunchCards.launchAllFeedS = 4.0;
+                    LaunchCards.firstLaunchAllFeedS = 4.0;
+                });
 
         differs(RobotIdentity.TEAM_19429,
                 "Auto FLOWER picks: MULTI_PUSH (two pushes; 19429's logs since 29 Nov: 3.5 balls a pick and 8 of"
