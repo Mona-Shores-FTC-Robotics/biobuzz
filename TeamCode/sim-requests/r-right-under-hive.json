@@ -2,6 +2,7 @@
   "pp": "TeamCode/autos/r-right-under-hive.pp",
   "spec": "RRightUnderHiveAuto",
   "design": "real robot",
+  "robot": "19429",
   "partnerDesign": "real robot",
   "calibration": "fruitport",
   "seeds": [
@@ -105,6 +106,6 @@
     "NECTAR": "ON"
   },
   "metadata": {
-    "SimNote": "R_GARDEN_WALL at x 7.0: the drive into the GARDEN ends pressed on the alliance wall (12-04 1:28AM)"
+    "SimNote": "robot 19429, gather timed as master runs it from an Auto (no 3.0 s floor)"
   }
 }
