@@ -21,7 +21,7 @@ public final class LLeftUnderHiveAuto {
     public static final String SOURCE = "l-left-under-hive.pp";
 
     /** When the .pp was saved, Michigan time (empty if unknown); the OpMode's name on the Driver Station ends with it. */
-    public static final String SAVED = "12-04|2:04AM";
+    public static final String SAVED = "12-04|11:12AM";
 
     /** Registered robot commands this Auto uses; checked when the OpMode initialises. */
     public static final String[] COMMANDS = {"GardenGather", "LaunchAll", "LaunchAllAimed", "SpinUp"};
@@ -52,7 +52,7 @@ public final class LLeftUnderHiveAuto {
         Pose leftStart = p.of(62.3, 133.8, 270);
         Pose leftAutoHive = p.of(61.4, 120.45, 268.9);
         Pose rightAutoHive = p.of(59.2, 20.9, 96.1);
-        Pose leftPark = p.of(14.5, 117.4, 0);
+        Pose leftPark = p.of(14.5, 120, 0);
         Pose leftAutoPark = p.of(14.5, 120.5, 322.6);
         Pose rightAutoFixTip = p.of(55.3, 25.7, 90);
         Pose lGardenWall = p.of(7, 20.5, 270);
@@ -83,10 +83,10 @@ public final class LLeftUnderHiveAuto {
         Pose gardenAbortParkToLeftParkControl5 = p.of(66, 105, 0);
         Pose gardenAbortParkToLeftParkControl6 = p.of(62, 122, 0);
         Pose gardenAbortParkToLeftParkControl7 = p.of(40, 122, 0);
-        Pose gardenAbortParkToLeftParkSegment1Start = p.of(14.5, 117.4, 270);
-        Pose gardenAbortParkToLeftParkSegment2End = p.of(14.5, 117.4, 90);
-        Pose gardenAbortParkToLeftParkSegment3Heading = p.of(14.5, 117.4, 90);
-        Pose gardenAbortParkToLeftParkSegment4Start = p.of(14.5, 117.4, 90);
+        Pose gardenAbortParkToLeftParkSegment1Start = p.of(14.5, 120, 270);
+        Pose gardenAbortParkToLeftParkSegment2End = p.of(14.5, 120, 90);
+        Pose gardenAbortParkToLeftParkSegment3Heading = p.of(14.5, 120, 90);
+        Pose gardenAbortParkToLeftParkSegment4Start = p.of(14.5, 120, 90);
         Pose gardenExitToRightAutoHiveSegment1Start = p.of(59.2, 20.9, 270);
         Pose gardenExitToRightAutoHiveSegment1End = p.of(59.2, 20.9, 360);
         Pose gardenExitToRightAutoHiveSegment2Start = p.of(59.2, 20.9, 0);

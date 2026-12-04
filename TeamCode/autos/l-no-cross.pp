@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "timestamp": "2026-11-28T14:19:10.000Z",
+  "timestamp": "2026-12-04T16:12:51.000Z",
   "startPoint": {
     "x": 62.3,
     "y": 133.8,
@@ -41,7 +41,7 @@
       "kind": "atomic",
       "endPoint": {
         "x": 14.5,
-        "y": 117.4
+        "y": 120
       },
       "controlPoints": [],
       "heading": {
@@ -98,7 +98,7 @@
       "kind": "atomic",
       "endPoint": {
         "x": 14.5,
-        "y": 117.4
+        "y": 120
       },
       "controlPoints": [],
       "heading": {
@@ -155,7 +155,7 @@
       "kind": "atomic",
       "endPoint": {
         "x": 14.5,
-        "y": 117.4
+        "y": 120
       },
       "controlPoints": [],
       "heading": {
@@ -212,7 +212,7 @@
       "kind": "atomic",
       "endPoint": {
         "x": 14.5,
-        "y": 117.4
+        "y": 120
       },
       "controlPoints": [],
       "heading": {
@@ -321,7 +321,7 @@
       "kind": "atomic",
       "endPoint": {
         "x": 14.5,
-        "y": 117.4
+        "y": 120
       },
       "controlPoints": [
         {
@@ -460,7 +460,7 @@
       "kind": "atomic",
       "endPoint": {
         "x": 14.5,
-        "y": 117.4
+        "y": 120
       },
       "controlPoints": [],
       "heading": {
@@ -496,7 +496,7 @@
       "kind": "atomic",
       "endPoint": {
         "x": 14.5,
-        "y": 117.4
+        "y": 120
       },
       "controlPoints": [],
       "heading": {
@@ -641,7 +641,7 @@
       "kind": "atomic",
       "endPoint": {
         "x": 14.5,
-        "y": 117.4
+        "y": 120
       },
       "controlPoints": [],
       "heading": {
@@ -677,7 +677,7 @@
       "kind": "atomic",
       "endPoint": {
         "x": 14.5,
-        "y": 117.4
+        "y": 120
       },
       "controlPoints": [],
       "heading": {
@@ -713,7 +713,7 @@
       "kind": "atomic",
       "endPoint": {
         "x": 14.5,
-        "y": 117.4
+        "y": 120
       },
       "controlPoints": [],
       "heading": {
@@ -1088,7 +1088,7 @@
       ],
       "LEFT_PARK": [
         14.5,
-        117.4,
+        120,
         0
       ],
       "RIGHT_AUTO_FIX_TIP": [

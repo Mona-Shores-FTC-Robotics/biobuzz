@@ -111,7 +111,8 @@
     "AutoSource": "l-no-cross.pp",
     "SavedBy": "dustinhans",
     "SavedAt": "2026-11-25T14:41:03.550Z",
-    "SimNote": "30 Nov 2026: the RIGHT-SHOOT-PARK stand-in holds clear of our human player's release mark until 12 s (partner-r-launch-park-clear); the old one, parked on the mark by about 5 s, is kept as the cost"
+    "SimNote": "30 Nov 2026: the RIGHT-SHOOT-PARK stand-in holds clear of our human player's release mark until 12 s (partner-r-launch-park-clear); the old one, parked on the mark by about 5 s, is kept as the cost",
+    "ParkNote": "4 Dec 2026: parks moved off the LOADING ZONE's centre, RIGHT_PARK y 98.7 to 96, LEFT_PARK y 117.4 to 120"
   },
   "usual": true,
   "scenario": "best",

@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "timestamp": "2026-12-03T19:23:47.103Z",
+  "timestamp": "2026-12-04T16:12:51.000Z",
   "startPoint": {
     "x": 55.6,
     "y": 7.7,
@@ -62,7 +62,7 @@
       "kind": "atomic",
       "endPoint": {
         "x": 14.5,
-        "y": 98.7
+        "y": 96
       },
       "controlPoints": [
         {
@@ -165,7 +165,7 @@
       "kind": "atomic",
       "endPoint": {
         "x": 14.5,
-        "y": 98.7
+        "y": 96
       },
       "controlPoints": [
         {
@@ -254,7 +254,7 @@
       "kind": "atomic",
       "endPoint": {
         "x": 14.5,
-        "y": 98.7
+        "y": 96
       },
       "controlPoints": [
         {
@@ -343,7 +343,7 @@
       "kind": "atomic",
       "endPoint": {
         "x": 14.5,
-        "y": 98.7
+        "y": 96
       },
       "controlPoints": [
         {
@@ -441,7 +441,7 @@
       "kind": "atomic",
       "endPoint": {
         "x": 14.5,
-        "y": 98.7
+        "y": 96
       },
       "controlPoints": [
         {
@@ -518,7 +518,7 @@
       "kind": "atomic",
       "endPoint": {
         "x": 14.5,
-        "y": 98.7
+        "y": 96
       },
       "controlPoints": [
         {
@@ -882,7 +882,7 @@
       ],
       "RIGHT_PARK": [
         14.5,
-        98.7,
+        96,
         0
       ],
       "SCORING_FLOWER_STAGING": [

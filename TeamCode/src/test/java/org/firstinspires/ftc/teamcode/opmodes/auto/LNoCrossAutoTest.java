@@ -95,7 +95,7 @@ public class LNoCrossAutoTest {
 
     private void parkedLeft() {
         assertEquals(14.5, drive.pose.x(), .01);
-        assertEquals(117.4, drive.pose.y(), .01);
+        assertEquals(120.0, drive.pose.y(), .01);
         assertTrue("parked after AUTO: " + now, now < 30);
     }
 

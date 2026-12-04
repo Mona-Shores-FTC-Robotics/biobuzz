@@ -21,7 +21,7 @@ public final class RNoCrossAuto {
     public static final String SOURCE = "r-no-cross.pp";
 
     /** When the .pp was saved, Michigan time (empty if unknown); the OpMode's name on the Driver Station ends with it. */
-    public static final String SAVED = "12-04|7:15AM";
+    public static final String SAVED = "12-04|11:12AM";
 
     /** Registered robot commands this Auto uses; checked when the OpMode initialises. */
     public static final String[] COMMANDS = {"GardenGather", "LaunchAll", "PickFlower", "SpinUp"};
@@ -52,7 +52,7 @@ public final class RNoCrossAuto {
         Pose rightStart = p.of(55.6, 7.7, 90);
         Pose wallFlowerStaging = p.of(23.1, 47.2, 180);
         Pose rightAutoHive = p.of(59.2, 20.9, 96.1);
-        Pose rightPark = p.of(14.5, 98.7, 0);
+        Pose rightPark = p.of(14.5, 96, 0);
         Pose leftAutoOffset = p.of(40.7, 121.1, 298.7);
         Pose rightAutoOffset = p.of(32.1, 16.4, 61);
         Pose rGardenWall = p.of(7, 20.5, 270);
@@ -74,13 +74,13 @@ public final class RNoCrossAuto {
         Pose wallSideToLeftAutoOffsetControl2 = p.of(20, 70, 0);
         Pose leftAutoOffsetParkControl1 = p.of(40, 95, 0);
         Pose leftAutoOffsetParkControl2 = p.of(30, 98.7, 0);
-        Pose leftAutoOffsetParkSegment1Start = p.of(14.5, 98.7, 298.7);
+        Pose leftAutoOffsetParkSegment1Start = p.of(14.5, 96, 298.7);
         Pose toRightPark_5Control1 = p.of(40, 95, 0);
         Pose toRightPark_5Control2 = p.of(30, 98.7, 0);
-        Pose toRightPark_5Segment1Start = p.of(14.5, 98.7, 298.7);
+        Pose toRightPark_5Segment1Start = p.of(14.5, 96, 298.7);
         Pose toRightPark_6Control1 = p.of(40, 95, 0);
         Pose toRightPark_6Control2 = p.of(30, 98.7, 0);
-        Pose toRightPark_6Segment1Start = p.of(14.5, 98.7, 298.7);
+        Pose toRightPark_6Segment1Start = p.of(14.5, 96, 298.7);
 
         // Paths, written as the stock Visualizer export writes them.
         Path toRightAutoHive = Paths.line(rightStart, rightAutoHive).linear(rightStart, rightAutoHive);
@@ -105,7 +105,7 @@ public final class RNoCrossAuto {
                         kit.command("SpinUp"),
                         kit.path("to RIGHT_AUTO_HIVE", toRightAutoHive, 1.1),
                         kit.command("LaunchAll"),
-                        kit.path("RIGHT_AUTO_HIVE to R_GARDEN_WALL (onto the alliance wall, turned early)", rightAutoHiveToRGardenWallOntoTheAllianceWallTurnedEarly, 2.3, rGardenWallPark, 2.7),
+                        kit.path("RIGHT_AUTO_HIVE to R_GARDEN_WALL (onto the alliance wall, turned early)", rightAutoHiveToRGardenWallOntoTheAllianceWallTurnedEarly, 2.3, rGardenWallPark, 2.6),
                         kit.command("GardenGather", 8),
                         kit.path("R_GARDEN_WALL to RIGHT_AUTO_OFFSET (straight off the wall, then turn)", rGardenWallToRightAutoOffsetStraightOffTheWallThenTurn, 1.7, rightAutoOffsetPark, 2.7),
                         kit.firstOf("Wait for TIP or CELL up",

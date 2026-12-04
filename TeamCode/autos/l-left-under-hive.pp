@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "timestamp": "2026-12-04T07:04:51.996Z",
+  "timestamp": "2026-12-04T16:12:51.000Z",
   "startPoint": {
     "x": 62.3,
     "y": 133.8,
@@ -232,7 +232,7 @@
       "kind": "atomic",
       "endPoint": {
         "x": 14.5,
-        "y": 117.4
+        "y": 120
       },
       "controlPoints": [
         {
@@ -796,7 +796,7 @@
       ],
       "LEFT_PARK": [
         14.5,
-        117.4,
+        120,
         0
       ],
       "LEFT_AUTO_PARK": [

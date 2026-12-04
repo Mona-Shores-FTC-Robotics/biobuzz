@@ -21,7 +21,7 @@ public final class LNoCrossAuto {
     public static final String SOURCE = "l-no-cross.pp";
 
     /** When the .pp was saved, Michigan time (empty if unknown); the OpMode's name on the Driver Station ends with it. */
-    public static final String SAVED = "11-28|9:19AM";
+    public static final String SAVED = "12-04|11:12AM";
 
     /** Registered robot commands this Auto uses; checked when the OpMode initialises. */
     public static final String[] COMMANDS = {"CallNectar", "CatchNectar", "LaunchAll", "LaunchAllAimed", "LaunchOneAimed", "PickFlower", "SpinUp"};
@@ -52,7 +52,7 @@ public final class LNoCrossAuto {
         Pose leftStart = p.of(62.3, 133.8, 270);
         Pose leftAutoHive = p.of(61.4, 120.45, 268.9);
         Pose scoringFlowerStaging = p.of(47.2, 119.3, 90);
-        Pose leftPark = p.of(14.5, 117.4, 0);
+        Pose leftPark = p.of(14.5, 120, 0);
         Pose rightAutoFixTip = p.of(55.3, 25.7, 90);
         Pose lNocrossObserve = p.of(47.4, 119.3, 290);
         Pose nectarLeftCatch = p.of(40.2, 120.8, 215);
@@ -70,9 +70,9 @@ public final class LNoCrossAuto {
         Pose rightAutoFixTipParkUnderTheHiveControl3 = p.of(65, 105, 0);
         Pose rightAutoFixTipParkUnderTheHiveControl4 = p.of(62, 122, 0);
         Pose rightAutoFixTipParkUnderTheHiveControl5 = p.of(40, 122, 0);
-        Pose rightAutoFixTipParkUnderTheHiveSegment1Start = p.of(14.5, 117.4, 90);
-        Pose rightAutoFixTipParkUnderTheHiveSegment1End = p.of(14.5, 117.4, 90);
-        Pose rightAutoFixTipParkUnderTheHiveSegment2Start = p.of(14.5, 117.4, 90);
+        Pose rightAutoFixTipParkUnderTheHiveSegment1Start = p.of(14.5, 120, 90);
+        Pose rightAutoFixTipParkUnderTheHiveSegment1End = p.of(14.5, 120, 90);
+        Pose rightAutoFixTipParkUnderTheHiveSegment2Start = p.of(14.5, 120, 90);
         Pose underTheHiveToScoringFlowerStagingControl1 = p.of(58.7, 40, 0);
         Pose underTheHiveToScoringFlowerStagingControl2 = p.of(66, 73, 0);
         Pose underTheHiveToScoringFlowerStagingControl3 = p.of(62.7255, 112.9021, 0);
