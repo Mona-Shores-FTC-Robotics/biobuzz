@@ -114,8 +114,8 @@
   "metadata": {
     "AutoSource": "l-left-under-hive.pp",
     "SavedBy": "Lane pair: R on the wall lane, L under the HIVE; L parks facing LEFT at LEFT_AUTO_PARK and fires LaunchAllAimed there if RIGHT never came up; no TIP 1 by 9 s: the rescue to RIGHT_AUTO_FIX_TIP",
-    "SavedAt": "2026-12-04T07:05:00+00:00",
-    "SimNote": "4 Dec 2026: the drive into the GARDEN ends pressed on the alliance wall at L_GARDEN_WALL (7.0, 20.5, 270), as R-RightUnderHive; Fruitport calibration"
+    "SavedAt": "2026-12-04T20:52:00+00:00",
+    "SimNote": "4 Dec 2026: wall sweep after the GARDEN gather (L_GARDEN_WALL down onto the audience wall, along it to L_GARDEN_SWEEP_END, then on to RIGHT_AUTO_HIVE without a stop), as R-RightUnderHive #885"
   },
   "usual": true,
   "scenario": "best",
