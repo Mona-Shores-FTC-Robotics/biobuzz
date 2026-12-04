@@ -311,4 +311,23 @@ public class GardenGatherTest {
             GardenGather.back.autoHandOverBackIn = before;
         }
     }
+
+    @Test
+    public void anAutoCornerGatherPushesTwiceOnlyWhenSet() {
+        int before = GardenGather.repush.autoPushes;
+        try {
+            GardenGather.repush.autoPushes = 1;
+            assertEquals("one push by default", 1, GardenGather.pushCount(false, true));
+            GardenGather.repush.autoPushes = 2;
+            assertEquals("an Auto's corner gather pushes twice", 2, GardenGather.pushCount(false, true));
+            assertEquals("the button's gather pushes once", 1, GardenGather.pushCount(false, false));
+            assertEquals("the along-the-wall way in pushes once", 1, GardenGather.pushCount(true, true));
+            GardenGather.repush.autoPushes = 9;
+            assertEquals("at most three", 3, GardenGather.pushCount(false, true));
+            GardenGather.repush.autoPushes = 0;
+            assertEquals("at least one", 1, GardenGather.pushCount(false, true));
+        } finally {
+            GardenGather.repush.autoPushes = before;
+        }
+    }
 }
