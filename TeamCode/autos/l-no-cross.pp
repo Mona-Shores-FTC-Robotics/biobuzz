@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "timestamp": "2026-12-04T15:45:23.723Z",
+  "timestamp": "2026-12-04T15:47:27.562Z",
   "startPoint": {
     "x": 62.3,
     "y": 133.8,
@@ -1228,11 +1228,11 @@
                                       {
                                         "id": "lnc-cl-a-hold",
                                         "kind": "firstOf",
-                                        "label": "Keep the NECTAR for TeleOp: receive until 27 s (TIP 2 came: one for each TIP)",
+                                        "label": "Keep the NECTAR for TeleOp: receive until 27 s or LEFT back up (TIP 2 came: one for each TIP)",
                                         "rows": [
                                           {
                                             "when": [
-                                              "IntakeFull"
+                                              "CellLastSeenUp"
                                             ],
                                             "cards": []
                                           },

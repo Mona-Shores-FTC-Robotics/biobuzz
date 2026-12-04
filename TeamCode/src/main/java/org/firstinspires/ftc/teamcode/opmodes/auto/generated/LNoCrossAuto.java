@@ -21,13 +21,13 @@ public final class LNoCrossAuto {
     public static final String SOURCE = "l-no-cross.pp";
 
     /** When the .pp was saved, Michigan time (empty if unknown); the OpMode's name on the Driver Station ends with it. */
-    public static final String SAVED = "12-04|10:45AM";
+    public static final String SAVED = "12-04|10:47AM";
 
     /** Registered robot commands this Auto uses; checked when the OpMode initialises. */
     public static final String[] COMMANDS = {"CallNectar", "CatchNectar", "LaunchAll", "LaunchAllAimed", "LaunchOneAimed", "PickFlower", "SpinUp"};
 
     /** Registered robot triggers this Auto uses; checked when the OpMode initialises. */
-    public static final String[] TRIGGERS = {"CellLastSeenUp", "CellUp", "IntakeFull", "NectarIn", "RightCellUp"};
+    public static final String[] TRIGGERS = {"CellLastSeenUp", "CellUp", "NectarIn", "RightCellUp"};
 
     /** The alliance the Auto was drawn for ("RED" or "BLUE"); the other alliance runs it rotated half a turn about the field centre. */
     public static final String DRAWN_FOR = "RED";
@@ -128,8 +128,8 @@ public final class LNoCrossAuto {
                                                                                                         kit.guarded("If RightCellUp", nectarLeftCatchToLeftPark, 1.5,
                                                                                                                 kit.path("TIP 1 seen: turn to NECTAR_LEFT_CATCH for the roll", tip1SeenTurnToNectarLeftCatchForTheRoll, 0.8, nectarLeftCatchToLeftPark, 1.5),
                                                                                                                 kit.command("CallNectar"),
-                                                                                                                kit.firstOf("Keep the NECTAR for TeleOp: receive until 27 s (TIP 2 came: one for each TIP)", kit.command("CatchNectar"),
-                                                                                                                        kit.when("IntakeFull"),
+                                                                                                                kit.firstOf("Keep the NECTAR for TeleOp: receive until 27 s or LEFT back up (TIP 2 came: one for each TIP)", kit.command("CatchNectar"),
+                                                                                                                        kit.when("CellLastSeenUp"),
                                                                                                                         kit.atMatchSeconds(27)),
                                                                                                                 kit.path("NECTAR_LEFT_CATCH to LEFT_PARK", nectarLeftCatchToLeftPark, 1.5))),
                                                                                                 kit.afterMs(6000).then(
