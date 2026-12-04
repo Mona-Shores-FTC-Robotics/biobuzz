@@ -629,7 +629,7 @@ public class BasicDriveTeleOp extends RobotOpMode {
     private void trimLauncher(int direction) {
         double step = trimStep(controls.held(Action.FINE_TRIM), TeleOpConfig.launcherTrimStepTps,
                 TeleOpConfig.launcherTrimFineStepTps, MAX_LAUNCHER_TRIM_STEP_TPS);
-        double cap = trimCap(TeleOpConfig.maxLauncherTrimTps, 150.0, 500.0);
+        double cap = trimCap(TeleOpConfig.maxLauncherTrimTps, 500.0, 500.0);
         double wanted = launcherTrimTps + direction * step;
         launcherTrimTps = Math.max(-LauncherSubsystem.targetTicksPerSecond, clampTrim(wanted, cap));
         launcherTrimCapLogged = logCap(wanted, cap, launcherTrimCapLogged,
