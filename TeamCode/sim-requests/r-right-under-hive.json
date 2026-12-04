@@ -105,6 +105,6 @@
     "NECTAR": "ON"
   },
   "metadata": {
-    "SimNote": "R-RightUnderHive always goes for the SCORING FLOWER after volley 2 and fires its load at LEFT when LEFT reads up: the 16.0 s and 21.3 s park-first cutoffs are gone, and the LEFT check waits 1.0 s for the camera, not 0.15 s (mentor, 3 Dec 2026)"
+    "SimNote": "R-RightUnderHive: waits at RIGHT for TIP 3 until 27 s, parks under the HIVE at LEFT_PARK after a RIGHT volley, every corridor drive at x 61.5, and skips the SCORING FLOWER only when volley 2 ends after 18 s (it waited for L's fix of TIP 1: at 16 s nothing skipped, R met L by LEFT_AUTO_OFFSET at 22.4 s in 10 of 10) (mentor, 3 Dec 2026)"
   }
 }
