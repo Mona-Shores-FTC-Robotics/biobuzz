@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "timestamp": "2026-12-04T04:34:24.118Z",
+  "timestamp": "2026-12-04T04:45:38.453Z",
   "startPoint": {
     "x": 55.6,
     "y": 7.7,
@@ -1187,7 +1187,7 @@
       "controlPoints": [],
       "heading": {
         "type": "constant",
-        "degrees": 268.9
+        "degrees": 270
       }
     },
     {
@@ -1321,7 +1321,7 @@
       "controlPoints": [],
       "heading": {
         "type": "constant",
-        "degrees": 268.9
+        "degrees": 270
       }
     },
     {
@@ -1455,7 +1455,7 @@
       "controlPoints": [],
       "heading": {
         "type": "constant",
-        "degrees": 268.9
+        "degrees": 90
       }
     },
     {
@@ -1568,7 +1568,7 @@
       "controlPoints": [],
       "heading": {
         "type": "constant",
-        "degrees": 90
+        "degrees": 268.9
       }
     },
     {
@@ -1681,7 +1681,7 @@
       "controlPoints": [],
       "heading": {
         "type": "constant",
-        "degrees": 268.9
+        "degrees": 270
       }
     },
     {
@@ -1815,7 +1815,7 @@
       "controlPoints": [],
       "heading": {
         "type": "constant",
-        "degrees": 268.9
+        "degrees": 360
       }
     },
     {
@@ -3541,39 +3541,75 @@
         "timeoutS": 5.5
       },
       {
-        "id": "c65-check",
+        "id": "c-garden-sweep",
+        "kind": "path",
+        "lineId": "garden-sweep",
+        "park": false,
+        "through": true
+      },
+      {
+        "id": "c33-garden-left",
+        "kind": "path",
+        "lineId": "garden-left",
+        "park": false
+      },
+      {
+        "id": "c38-check",
         "kind": "firstOf",
-        "label": "Lane full after the gather? (short: LEFT will need the FLOWER load)",
+        "label": "LEFT up? (TIP 1 came; else wait for L's fix)",
         "rows": [
           {
-            "when": [
-              "IntakeFull"
-            ],
+            "afterMs": 22300,
+            "matchClock": true,
             "cards": [
               {
-                "id": "c-garden-sweep",
+                "id": "c35-hold",
+                "kind": "firstOf",
+                "label": "Until L is off the outer lane",
+                "rows": [
+                  {
+                    "afterMs": 22600,
+                    "matchClock": true,
+                    "cards": []
+                  }
+                ]
+              },
+              {
+                "id": "c36-left-down",
                 "kind": "path",
-                "lineId": "garden-sweep",
+                "lineId": "left-down-5",
                 "park": false,
                 "through": true
               },
               {
-                "id": "c33-garden-left",
+                "id": "c37-exit-park",
                 "kind": "path",
-                "lineId": "garden-left",
-                "park": false
+                "lineId": "exit-park-10",
+                "park": true
+              }
+            ]
+          },
+          {
+            "when": [
+              "LeftCellUp"
+            ],
+            "cards": [
+              {
+                "id": "c34-launchall",
+                "kind": "action",
+                "name": "LaunchAll"
               },
               {
-                "id": "c38-check",
+                "id": "c32-check",
                 "kind": "firstOf",
-                "label": "LEFT up? (TIP 1 came; else wait for L's fix)",
+                "label": "Time for the SCORING FLOWER? (only a volley 2 that waited for L's fix of TIP 1 is too late)",
                 "rows": [
                   {
-                    "afterMs": 22300,
+                    "afterMs": 20500,
                     "matchClock": true,
                     "cards": [
                       {
-                        "id": "c35-hold",
+                        "id": "c29-hold",
                         "kind": "firstOf",
                         "label": "Until L is off the outer lane",
                         "rows": [
@@ -3585,133 +3621,65 @@
                         ]
                       },
                       {
-                        "id": "c36-left-down",
+                        "id": "c30-left-down",
                         "kind": "path",
-                        "lineId": "left-down-5",
+                        "lineId": "left-down-4",
                         "park": false,
                         "through": true
                       },
                       {
-                        "id": "c37-exit-park",
+                        "id": "c31-exit-park",
                         "kind": "path",
-                        "lineId": "exit-park-10",
+                        "lineId": "exit-park-8",
                         "park": true
                       }
                     ]
                   },
                   {
                     "when": [
-                      "LeftCellUp"
+                      "Always"
                     ],
                     "cards": [
                       {
-                        "id": "c34-launchall",
-                        "kind": "action",
-                        "name": "LaunchAll"
+                        "id": "c5-left-sf",
+                        "kind": "path",
+                        "lineId": "left-sf",
+                        "park": false
                       },
                       {
-                        "id": "c32-check",
+                        "id": "c6-pickflower",
+                        "kind": "action",
+                        "name": "PickFlower",
+                        "timeoutS": 8
+                      },
+                      {
+                        "id": "c7-sf-down",
+                        "kind": "path",
+                        "lineId": "sf-down",
+                        "park": false
+                      },
+                      {
+                        "id": "c202-check",
                         "kind": "firstOf",
-                        "label": "Time for the SCORING FLOWER? (only a volley 2 that waited for L's fix of TIP 1 is too late)",
+                        "label": "RIGHT up already? (TIP 2 came in time for L's NECTAR 2: fire, park left)",
                         "rows": [
                           {
-                            "afterMs": 20500,
-                            "matchClock": true,
+                            "afterMs": 300,
                             "cards": [
                               {
-                                "id": "c29-hold",
+                                "id": "c11-check",
                                 "kind": "firstOf",
-                                "label": "Until L is off the outer lane",
+                                "label": "RIGHT up? (TIP 2 came; wait to 27 s for TIP 3, the park second)",
                                 "rows": [
                                   {
-                                    "afterMs": 22600,
+                                    "afterMs": 27000,
                                     "matchClock": true,
-                                    "cards": []
-                                  }
-                                ]
-                              },
-                              {
-                                "id": "c30-left-down",
-                                "kind": "path",
-                                "lineId": "left-down-4",
-                                "park": false,
-                                "through": true
-                              },
-                              {
-                                "id": "c31-exit-park",
-                                "kind": "path",
-                                "lineId": "exit-park-8",
-                                "park": true
-                              }
-                            ]
-                          },
-                          {
-                            "when": [
-                              "Always"
-                            ],
-                            "cards": [
-                              {
-                                "id": "c5-left-sf",
-                                "kind": "path",
-                                "lineId": "left-sf",
-                                "park": false
-                              },
-                              {
-                                "id": "c6-pickflower",
-                                "kind": "action",
-                                "name": "PickFlower",
-                                "timeoutS": 8
-                              },
-                              {
-                                "id": "c7-sf-down",
-                                "kind": "path",
-                                "lineId": "sf-down",
-                                "park": false
-                              },
-                              {
-                                "id": "c202-check",
-                                "kind": "firstOf",
-                                "label": "RIGHT up already? (TIP 2 came in time for L's NECTAR 2: fire, park left)",
-                                "rows": [
-                                  {
-                                    "afterMs": 300,
                                     "cards": [
                                       {
-                                        "id": "c11-check",
-                                        "kind": "firstOf",
-                                        "label": "RIGHT up? (TIP 2 came; wait to 27 s for TIP 3, the park second)",
-                                        "rows": [
-                                          {
-                                            "afterMs": 27000,
-                                            "matchClock": true,
-                                            "cards": [
-                                              {
-                                                "id": "c10-right-park",
-                                                "kind": "path",
-                                                "lineId": "right-park-3",
-                                                "park": true
-                                              }
-                                            ]
-                                          },
-                                          {
-                                            "when": [
-                                              "RightCellUp"
-                                            ],
-                                            "cards": [
-                                              {
-                                                "id": "c8-launchall",
-                                                "kind": "action",
-                                                "name": "LaunchAll"
-                                              },
-                                              {
-                                                "id": "c9-right-park",
-                                                "kind": "path",
-                                                "lineId": "right-left-park-late",
-                                                "park": true
-                                              }
-                                            ]
-                                          }
-                                        ]
+                                        "id": "c10-right-park",
+                                        "kind": "path",
+                                        "lineId": "right-park-3",
+                                        "park": true
                                       }
                                     ]
                                   },
@@ -3721,229 +3689,37 @@
                                     ],
                                     "cards": [
                                       {
-                                        "id": "c203-launchall",
+                                        "id": "c8-launchall",
                                         "kind": "action",
                                         "name": "LaunchAll"
                                       },
                                       {
-                                        "id": "c201-right-left-park",
+                                        "id": "c9-right-park",
                                         "kind": "path",
-                                        "lineId": "right-left-park",
+                                        "lineId": "right-left-park-late",
                                         "park": true
                                       }
                                     ]
                                   }
                                 ]
-                              }
-                            ]
-                          }
-                        ]
-                      }
-                    ]
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "afterMs": 100,
-            "cards": [
-              {
-                "id": "c-garden-sweep-2",
-                "kind": "path",
-                "lineId": "garden-sweep-2",
-                "park": false,
-                "through": true
-              },
-              {
-                "id": "c59-garden-left",
-                "kind": "path",
-                "lineId": "garden-left-2",
-                "park": false
-              },
-              {
-                "id": "c64-check",
-                "kind": "firstOf",
-                "label": "LEFT up? (TIP 1 came; else wait for L's fix)",
-                "rows": [
-                  {
-                    "afterMs": 22300,
-                    "matchClock": true,
-                    "cards": [
-                      {
-                        "id": "c61-hold",
-                        "kind": "firstOf",
-                        "label": "Until L is off the outer lane",
-                        "rows": [
-                          {
-                            "afterMs": 22600,
-                            "matchClock": true,
-                            "cards": []
-                          }
-                        ]
-                      },
-                      {
-                        "id": "c62-left-down",
-                        "kind": "path",
-                        "lineId": "left-down-10",
-                        "park": false,
-                        "through": true
-                      },
-                      {
-                        "id": "c63-exit-park",
-                        "kind": "path",
-                        "lineId": "exit-park-20",
-                        "park": true
-                      }
-                    ]
-                  },
-                  {
-                    "when": [
-                      "LeftCellUp"
-                    ],
-                    "cards": [
-                      {
-                        "id": "c60-launchall",
-                        "kind": "action",
-                        "name": "LaunchAll"
-                      },
-                      {
-                        "id": "c58-check",
-                        "kind": "firstOf",
-                        "label": "Time for the SCORING FLOWER? (only a volley 2 that waited for L's fix of TIP 1 is too late)",
-                        "rows": [
-                          {
-                            "afterMs": 20500,
-                            "matchClock": true,
-                            "cards": [
-                              {
-                                "id": "c55-hold",
-                                "kind": "firstOf",
-                                "label": "Until L is off the outer lane",
-                                "rows": [
-                                  {
-                                    "afterMs": 22600,
-                                    "matchClock": true,
-                                    "cards": []
-                                  }
-                                ]
-                              },
-                              {
-                                "id": "c56-left-down",
-                                "kind": "path",
-                                "lineId": "left-down-9",
-                                "park": false,
-                                "through": true
-                              },
-                              {
-                                "id": "c57-exit-park",
-                                "kind": "path",
-                                "lineId": "exit-park-18",
-                                "park": true
                               }
                             ]
                           },
                           {
                             "when": [
-                              "Always"
+                              "RightCellUp"
                             ],
                             "cards": [
                               {
-                                "id": "c51-left-sf",
-                                "kind": "path",
-                                "lineId": "left-sf-3",
-                                "park": false
-                              },
-                              {
-                                "id": "c52-pickflower",
+                                "id": "c203-launchall",
                                 "kind": "action",
-                                "name": "PickFlower",
-                                "timeoutS": 8
+                                "name": "LaunchAll"
                               },
                               {
-                                "id": "c53-sf-left",
+                                "id": "c201-right-left-park",
                                 "kind": "path",
-                                "lineId": "sf-left-2",
-                                "park": false
-                              },
-                              {
-                                "id": "c54-hold",
-                                "kind": "firstOf",
-                                "label": "TIP 2, if LEFT has its 8, has come by now",
-                                "rows": [
-                                  {
-                                    "afterMs": 19800,
-                                    "matchClock": true,
-                                    "cards": []
-                                  }
-                                ]
-                              },
-                              {
-                                "id": "c50-check",
-                                "kind": "firstOf",
-                                "label": "LEFT still up? (TIP 2 has not come: this load tops LEFT up)",
-                                "rows": [
-                                  {
-                                    "when": [
-                                      "LeftCellUp"
-                                    ],
-                                    "cards": [
-                                      {
-                                        "id": "c39-launchall",
-                                        "kind": "action",
-                                        "name": "LaunchAll"
-                                      },
-                                      {
-                                        "id": "c40-hold",
-                                        "kind": "firstOf",
-                                        "label": "Until L is off the outer lane",
-                                        "rows": [
-                                          {
-                                            "afterMs": 22600,
-                                            "matchClock": true,
-                                            "cards": []
-                                          }
-                                        ]
-                                      },
-                                      {
-                                        "id": "c41-left-down",
-                                        "kind": "path",
-                                        "lineId": "left-down-6",
-                                        "park": false,
-                                        "through": true
-                                      },
-                                      {
-                                        "id": "c42-exit-park",
-                                        "kind": "path",
-                                        "lineId": "exit-park-12",
-                                        "park": true
-                                      }
-                                    ]
-                                  },
-                                  {
-                                    "afterMs": 1000,
-                                    "cards": [
-                                      {
-                                        "id": "c47-hold",
-                                        "kind": "firstOf",
-                                        "label": "Until L is off the outer lane",
-                                        "rows": [
-                                          {
-                                            "afterMs": 22600,
-                                            "matchClock": true,
-                                            "cards": []
-                                          }
-                                        ]
-                                      },
-                                      {
-                                        "id": "c-tip2-left-park",
-                                        "kind": "path",
-                                        "lineId": "tip2-left-park",
-                                        "park": true
-                                      }
-                                    ]
-                                  }
-                                ]
+                                "lineId": "right-left-park",
+                                "park": true
                               }
                             ]
                           }
