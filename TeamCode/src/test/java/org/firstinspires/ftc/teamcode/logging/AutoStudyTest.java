@@ -117,7 +117,9 @@ public class AutoStudyTest {
     }
 
     /**
-     * The designs the simulator offers: the real robot and its variants ({@link RobotDesign#real}). Until
+     * The designs the simulator offers: the real robot and its variants ({@link RobotDesign#real}), and each
+     * competition robot by team number with its own measured transfer ({@link RobotDesign#robot19429},
+     * {@link RobotDesign#robot20245}). Until
      * 31 Oct 2026 there were 88 what-if designs (launchers, catchers, hooks, rigid Vs, extractors), all on the
      * 18 in start cube; they are in git history. A design is added here once the robot has it.
      */
@@ -126,7 +128,8 @@ public class AutoStudyTest {
         RobotDesign real = RobotDesign.real(), locked = RobotDesign.realLocked();
         for (RobotDesign d : new RobotDesign[] {real, locked,
                 RobotDesign.pollenOnly(real, RobotDesign.REAL_POLLEN),
-                RobotDesign.pollenOnly(locked, RobotDesign.REAL_LOCKED_POLLEN)}) {
+                RobotDesign.pollenOnly(locked, RobotDesign.REAL_LOCKED_POLLEN),
+                RobotDesign.robot19429(), RobotDesign.robot20245()}) {
             m.put(d.name, d.checked());
         }
         return m;

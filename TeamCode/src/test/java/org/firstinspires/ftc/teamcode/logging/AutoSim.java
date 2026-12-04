@@ -1412,10 +1412,11 @@ public final class AutoSim {
     /** One robot: its exported Auto, drivetrain, launcher and intake. */
     /**
      * Designs drawn with the CAD's whole-robot model ({@code BIOBUZZ Robot}, the team's robot) rather than
-     * {@code BIOBUZZ Robot (designs)}: the real robot and its variants ({@link RobotDesign#real}).
+     * {@code BIOBUZZ Robot (designs)}: the real robot and its variants ({@link RobotDesign#real}), and
+     * 19429 and 20245 ({@link RobotDesign#robot19429}, {@link RobotDesign#robot20245}).
      */
     static boolean cadModel(String design) {
-        return design.startsWith(RobotDesign.REAL);
+        return design.startsWith(RobotDesign.REAL) || design.equals(RobotDesign.T19429) || design.equals(RobotDesign.T20245);
     }
     /**
      * The CAD model's turret axis, +Z through here (m; RobotComponents, from cad/advantagescope/Robot_BIOBUZZ/components.json);

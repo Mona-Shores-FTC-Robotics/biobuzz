@@ -134,8 +134,17 @@ final class BeldingCalibration {
 
     /** The fraction of the robot at {@code index} that stays in from {@code rangeIn}: its in-rate if set, else the rows. */
     static double stayInFraction(double rangeIn, int index) {
+        return stayInFraction(rangeIn, index, Double.NaN);
+    }
+
+    /**
+     * As {@link #stayInFraction(double, int)} for a robot whose design states its own share ({@code designStayIn},
+     * {@link RobotDesign#stayIn}; NaN: none): the request's in-rate if set, else the design's, else the rows.
+     */
+    static double stayInFraction(double rangeIn, int index, double designStayIn) {
         double rate = index == 0 ? ourInRate : partnerInRate;
-        return Double.isNaN(rate) ? stayInFraction(rangeIn) : rate;
+        if (!Double.isNaN(rate)) return rate;
+        return Double.isNaN(designStayIn) ? stayInFraction(rangeIn) : designStayIn;
     }
 
     /** The fraction that stays in from {@code rangeIn}: straight lines between the rows, held beyond them. */
