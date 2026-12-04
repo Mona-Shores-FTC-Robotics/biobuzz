@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "timestamp": "2026-12-04T20:01:29.875Z",
+  "timestamp": "2026-12-04T20:32:38.449Z",
   "startPoint": {
     "x": 55.6,
     "y": 7.7,
@@ -252,9 +252,50 @@
       }
     },
     {
+      "id": "line-rnc-garden-sweep",
+      "color": "#b07aa1",
+      "name": "R_GARDEN_WALL down onto the audience wall and along it to GARDEN_SWEEP_END (intake on: the GARDEN piece it missed)",
+      "locked": false,
+      "waitBeforeMs": 0,
+      "waitAfterMs": 0,
+      "waitBeforeName": "",
+      "waitAfterName": "",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 34,
+        "y": 9.8
+      },
+      "controlPoints": [
+        {
+          "x": 11.5,
+          "y": 9.8
+        },
+        {
+          "x": 11.5,
+          "y": 9.8
+        },
+        {
+          "x": 13,
+          "y": 9.8
+        },
+        {
+          "x": 16,
+          "y": 9.8
+        },
+        {
+          "x": 20,
+          "y": 9.8
+        }
+      ],
+      "heading": {
+        "type": "constant",
+        "degrees": 270
+      }
+    },
+    {
       "id": "line-mw0c4s3r-aq2td0",
       "color": "#9c755f",
-      "name": "R_GARDEN_WALL to RIGHT_AUTO_OFFSET (straight off the wall, then turn)",
+      "name": "GARDEN_SWEEP_END to RIGHT_AUTO_OFFSET",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
@@ -267,36 +308,9 @@
       },
       "controlPoints": [],
       "heading": {
-        "type": "piecewise",
+        "type": "linear",
         "startDeg": 270,
-        "endDeg": 61,
-        "degrees": 0,
-        "reverse": false,
-        "piecewiseHeading": {
-          "segments": [
-            {
-              "startProgress": 0,
-              "endProgress": 0.35,
-              "interpolationType": "constant",
-              "reversed": false,
-              "continueFromPrevious": false,
-              "parameters": {
-                "degrees": 270
-              }
-            },
-            {
-              "startProgress": 0.35,
-              "endProgress": 1,
-              "interpolationType": "linear",
-              "reversed": false,
-              "continueFromPrevious": false,
-              "parameters": {
-                "startDeg": 270,
-                "endDeg": 61
-              }
-            }
-          ]
-        }
+        "endDeg": 61
       }
     },
     {
@@ -944,6 +958,10 @@
     },
     {
       "kind": "path",
+      "lineId": "line-rnc-garden-sweep"
+    },
+    {
+      "kind": "path",
       "lineId": "line-mw0c4s3r-aq2td0"
     },
     {
@@ -1106,6 +1124,11 @@
         32.1,
         16.4,
         61
+      ],
+      "GARDEN_SWEEP_END": [
+        34,
+        9.8,
+        270
       ]
     },
     "pathEnds": {
@@ -1125,7 +1148,8 @@
       "line-r-no-cross-to-right-auto-hive": "RIGHT_AUTO_HIVE",
       "line-rnc-hive-to-garden": "WALL_FLOWER_STAGING",
       "line-rnc-offset-to-flower": "R_GARDEN_WALL",
-      "line-rnc-offset-park-3": "RIGHT_PARK"
+      "line-rnc-offset-park-3": "RIGHT_PARK",
+      "line-rnc-garden-sweep": "GARDEN_SWEEP_END"
     },
     "cards": [
       {
@@ -1187,7 +1211,14 @@
                 "id": "c-mw0c4s3r-15n6i",
                 "kind": "action",
                 "name": "GardenGather",
-                "timeoutS": 8
+                "timeoutS": 5.5
+              },
+              {
+                "id": "c-rnc-garden-sweep",
+                "kind": "path",
+                "lineId": "line-rnc-garden-sweep",
+                "park": false,
+                "through": true
               },
               {
                 "id": "c-mw0c4s3r-dm3v0",
