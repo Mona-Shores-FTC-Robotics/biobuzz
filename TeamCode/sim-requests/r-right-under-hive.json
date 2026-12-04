@@ -105,6 +105,6 @@
     "NECTAR": "ON"
   },
   "metadata": {
-    "SimNote": "R-RightUnderHive: waits at RIGHT for TIP 3 until 27 s, parks under the HIVE at LEFT_PARK after a RIGHT volley, every corridor drive at x 61.5, and skips the SCORING FLOWER only when volley 2 ends after 18 s (it waited for L's fix of TIP 1: at 16 s nothing skipped, R met L by LEFT_AUTO_OFFSET at 22.4 s in 10 of 10) (mentor, 3 Dec 2026)"
+    "SimNote": "R-RightUnderHive: when RIGHT never comes up (no TIP 2), R stays at R_RIGHT_CATCH after its 27 s wait instead of parking up the outer lane, so it never drives into a partner's end-of-AUTO path (mentor, 3 Dec 2026)"
   }
 }

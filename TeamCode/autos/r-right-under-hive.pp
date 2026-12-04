@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "timestamp": "2026-12-04T02:39:51.057Z",
+  "timestamp": "2026-12-04T03:44:04.408Z",
   "startPoint": {
     "x": 55.6,
     "y": 7.7,
@@ -736,55 +736,6 @@
       }
     },
     {
-      "id": "right-park-3",
-      "color": "#ff9da7",
-      "name": "RIGHT not up: Outer lane: R_RIGHT_CATCH nose first to the park",
-      "locked": false,
-      "waitBeforeMs": 0,
-      "waitAfterMs": 0,
-      "waitBeforeName": "",
-      "waitAfterName": "",
-      "kind": "atomic",
-      "endPoint": {
-        "x": 14.5,
-        "y": 92.5
-      },
-      "controlPoints": [
-        {
-          "x": 30,
-          "y": 40
-        },
-        {
-          "x": 16,
-          "y": 62
-        },
-        {
-          "x": 14,
-          "y": 72
-        }
-      ],
-      "heading": {
-        "type": "linear",
-        "startDeg": 95.7,
-        "endDeg": 90
-      }
-    },
-    {
-      "id": "link-9",
-      "name": "Link (never driven)",
-      "color": "#6b7280",
-      "kind": "atomic",
-      "endPoint": {
-        "x": 59.2,
-        "y": 18.5
-      },
-      "controlPoints": [],
-      "heading": {
-        "type": "constant",
-        "degrees": 95.69999999999999
-      }
-    },
-    {
       "id": "right-left-park-late",
       "color": "#9c755f",
       "name": "TIP 3 fired late: R_RIGHT_CATCH nose first up the corridor under the HIVE to LEFT_PARK",
@@ -863,7 +814,7 @@
       }
     },
     {
-      "id": "link-10",
+      "id": "link-9",
       "name": "Link (never driven)",
       "color": "#6b7280",
       "kind": "atomic",
@@ -956,7 +907,7 @@
       }
     },
     {
-      "id": "link-11",
+      "id": "link-10",
       "name": "Link (never driven)",
       "color": "#6b7280",
       "kind": "atomic",
@@ -1094,7 +1045,7 @@
       }
     },
     {
-      "id": "link-12",
+      "id": "link-11",
       "name": "Link (never driven)",
       "color": "#6b7280",
       "kind": "atomic",
@@ -1176,7 +1127,7 @@
       }
     },
     {
-      "id": "link-13",
+      "id": "link-12",
       "name": "Link (never driven)",
       "color": "#6b7280",
       "kind": "atomic",
@@ -1228,7 +1179,7 @@
       }
     },
     {
-      "id": "link-14",
+      "id": "link-13",
       "name": "Link (never driven)",
       "color": "#6b7280",
       "kind": "atomic",
@@ -1310,7 +1261,7 @@
       }
     },
     {
-      "id": "link-15",
+      "id": "link-14",
       "name": "Link (never driven)",
       "color": "#6b7280",
       "kind": "atomic",
@@ -1362,7 +1313,7 @@
       }
     },
     {
-      "id": "link-16",
+      "id": "link-15",
       "name": "Link (never driven)",
       "color": "#6b7280",
       "kind": "atomic",
@@ -1475,7 +1426,7 @@
       }
     },
     {
-      "id": "link-17",
+      "id": "link-16",
       "name": "Link (never driven)",
       "color": "#6b7280",
       "kind": "atomic",
@@ -1588,7 +1539,7 @@
       }
     },
     {
-      "id": "link-18",
+      "id": "link-17",
       "name": "Link (never driven)",
       "color": "#6b7280",
       "kind": "atomic",
@@ -1670,7 +1621,7 @@
       }
     },
     {
-      "id": "link-19",
+      "id": "link-18",
       "name": "Link (never driven)",
       "color": "#6b7280",
       "kind": "atomic",
@@ -1722,7 +1673,7 @@
       }
     },
     {
-      "id": "link-20",
+      "id": "link-19",
       "name": "Link (never driven)",
       "color": "#6b7280",
       "kind": "atomic",
@@ -1787,6 +1738,55 @@
             }
           ]
         }
+      }
+    },
+    {
+      "id": "link-20",
+      "name": "Link (never driven)",
+      "color": "#6b7280",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 59.2,
+        "y": 18.5
+      },
+      "controlPoints": [],
+      "heading": {
+        "type": "constant",
+        "degrees": 90.00000000000001
+      }
+    },
+    {
+      "id": "right-park-3",
+      "color": "#ff9da7",
+      "name": "RIGHT not up: Outer lane: R_RIGHT_CATCH nose first to the park",
+      "locked": false,
+      "waitBeforeMs": 0,
+      "waitAfterMs": 0,
+      "waitBeforeName": "",
+      "waitAfterName": "",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 14.5,
+        "y": 92.5
+      },
+      "controlPoints": [
+        {
+          "x": 30,
+          "y": 40
+        },
+        {
+          "x": 16,
+          "y": 62
+        },
+        {
+          "x": 14,
+          "y": 72
+        }
+      ],
+      "heading": {
+        "type": "linear",
+        "startDeg": 95.7,
+        "endDeg": 90
       }
     },
     {
@@ -2992,7 +2992,7 @@
     },
     {
       "kind": "path",
-      "lineId": "right-park-3"
+      "lineId": "right-left-park-late"
     },
     {
       "kind": "path",
@@ -3000,19 +3000,11 @@
     },
     {
       "kind": "path",
-      "lineId": "right-left-park-late"
-    },
-    {
-      "kind": "path",
-      "lineId": "link-10"
-    },
-    {
-      "kind": "path",
       "lineId": "right-left-park"
     },
     {
       "kind": "path",
-      "lineId": "link-11"
+      "lineId": "link-10"
     },
     {
       "kind": "path",
@@ -3024,7 +3016,7 @@
     },
     {
       "kind": "path",
-      "lineId": "link-12"
+      "lineId": "link-11"
     },
     {
       "kind": "path",
@@ -3036,7 +3028,7 @@
     },
     {
       "kind": "path",
-      "lineId": "link-13"
+      "lineId": "link-12"
     },
     {
       "kind": "path",
@@ -3044,7 +3036,7 @@
     },
     {
       "kind": "path",
-      "lineId": "link-14"
+      "lineId": "link-13"
     },
     {
       "kind": "path",
@@ -3056,7 +3048,7 @@
     },
     {
       "kind": "path",
-      "lineId": "link-15"
+      "lineId": "link-14"
     },
     {
       "kind": "path",
@@ -3064,7 +3056,7 @@
     },
     {
       "kind": "path",
-      "lineId": "link-16"
+      "lineId": "link-15"
     },
     {
       "kind": "path",
@@ -3076,7 +3068,7 @@
     },
     {
       "kind": "path",
-      "lineId": "link-17"
+      "lineId": "link-16"
     },
     {
       "kind": "path",
@@ -3088,7 +3080,7 @@
     },
     {
       "kind": "path",
-      "lineId": "link-18"
+      "lineId": "link-17"
     },
     {
       "kind": "path",
@@ -3100,7 +3092,7 @@
     },
     {
       "kind": "path",
-      "lineId": "link-19"
+      "lineId": "link-18"
     },
     {
       "kind": "path",
@@ -3108,11 +3100,19 @@
     },
     {
       "kind": "path",
-      "lineId": "link-20"
+      "lineId": "link-19"
     },
     {
       "kind": "path",
       "lineId": "tip2-left-park"
+    },
+    {
+      "kind": "path",
+      "lineId": "link-20"
+    },
+    {
+      "kind": "path",
+      "lineId": "right-park-3"
     },
     {
       "kind": "path",
@@ -3575,19 +3575,12 @@
                                       {
                                         "id": "c11-check",
                                         "kind": "firstOf",
-                                        "label": "RIGHT up? (TIP 2 came; wait to 27 s for TIP 3, the park second)",
+                                        "label": "RIGHT up? (TIP 2 came; wait to 27 s for TIP 3; if not, stay at R_RIGHT_CATCH)",
                                         "rows": [
                                           {
                                             "afterMs": 27000,
                                             "matchClock": true,
-                                            "cards": [
-                                              {
-                                                "id": "c10-right-park",
-                                                "kind": "path",
-                                                "lineId": "right-park-3",
-                                                "park": true
-                                              }
-                                            ]
+                                            "cards": []
                                           },
                                           {
                                             "when": [
