@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "timestamp": "2026-12-04T16:04:08.600Z",
+  "timestamp": "2026-12-04T16:04:50.779Z",
   "startPoint": {
     "x": 62.3,
     "y": 133.8,
@@ -32,7 +32,7 @@
     {
       "id": "lnc-observe-park",
       "color": "#59a14f",
-      "name": "L_NOCROSS_OBSERVE to LEFT_PARK",
+      "name": "L_NOCROSS_OBSERVE to LEFT_PARK (nose first)",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
@@ -47,7 +47,7 @@
       "heading": {
         "type": "linear",
         "startDeg": 290,
-        "endDeg": 0
+        "endDeg": 185
       }
     },
     {
@@ -89,7 +89,7 @@
     {
       "id": "line-mw0c4s32-ave4gg",
       "color": "#e15759",
-      "name": "SCORING_FLOWER_STAGING park",
+      "name": "SCORING_FLOWER_STAGING park (nose first)",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
@@ -104,7 +104,7 @@
       "heading": {
         "type": "linear",
         "startDeg": 90,
-        "endDeg": 0
+        "endDeg": 185
       }
     },
     {
@@ -167,7 +167,7 @@
     {
       "id": "lnc-shot-park",
       "color": "#59a14f",
-      "name": "NECTAR_LEFT_CATCH to LEFT_PARK",
+      "name": "NECTAR_LEFT_CATCH to LEFT_PARK (nose first)",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
@@ -182,7 +182,7 @@
       "heading": {
         "type": "linear",
         "startDeg": 215,
-        "endDeg": 0
+        "endDeg": 185
       }
     },
     {
@@ -436,7 +436,7 @@
     {
       "id": "line-mw0c4s32-8noomj",
       "color": "#9c755f",
-      "name": "LEFT_AUTO_HIVE park",
+      "name": "LEFT_AUTO_HIVE park (nose first)",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
@@ -451,7 +451,7 @@
       "heading": {
         "type": "linear",
         "startDeg": 268.1,
-        "endDeg": 0
+        "endDeg": 185
       }
     },
     {
@@ -472,7 +472,7 @@
     {
       "id": "line-lnc-park-1",
       "color": "#9c755f",
-      "name": "to LEFT_PARK",
+      "name": "to LEFT_PARK (nose first)",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
@@ -487,7 +487,7 @@
       "heading": {
         "type": "linear",
         "startDeg": 268.9,
-        "endDeg": 0
+        "endDeg": 185
       }
     },
     {
@@ -508,7 +508,7 @@
     {
       "id": "line-lnc-park-2",
       "color": "#9c755f",
-      "name": "to LEFT_PARK",
+      "name": "to LEFT_PARK (nose first)",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
@@ -523,7 +523,7 @@
       "heading": {
         "type": "linear",
         "startDeg": 268.9,
-        "endDeg": 0
+        "endDeg": 185
       }
     },
     {
@@ -653,7 +653,7 @@
     {
       "id": "line-lnc-park-3",
       "color": "#9c755f",
-      "name": "to LEFT_PARK",
+      "name": "to LEFT_PARK (nose first)",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
@@ -668,7 +668,7 @@
       "heading": {
         "type": "linear",
         "startDeg": 268.9,
-        "endDeg": 0
+        "endDeg": 185
       }
     },
     {
@@ -689,7 +689,7 @@
     {
       "id": "line-lnc-park-4",
       "color": "#9c755f",
-      "name": "to LEFT_PARK",
+      "name": "to LEFT_PARK (nose first)",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
@@ -704,7 +704,7 @@
       "heading": {
         "type": "linear",
         "startDeg": 268.9,
-        "endDeg": 0
+        "endDeg": 185
       }
     },
     {
@@ -725,7 +725,7 @@
     {
       "id": "line-lnc-park-5",
       "color": "#9c755f",
-      "name": "to LEFT_PARK",
+      "name": "to LEFT_PARK (nose first)",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
@@ -740,7 +740,7 @@
       "heading": {
         "type": "linear",
         "startDeg": 268.1,
-        "endDeg": 0
+        "endDeg": 185
       }
     },
     {
