@@ -166,14 +166,20 @@ public class LauncherSubsystem implements Subsystem {
      * ({@link #nectarBoost()}). The subsystem itself never adds it: a caller asks for the boosted speed with
      * {@link #spinUp(double)}, so {@link #atSpeed()} is about the boosted speed.
      *
-     * <p><b>110 is a starting value to tune, not a measured one.</b> Where it comes from (20245's TeleOp logs of
+     * <p><b>40 is the mentor's chosen starting value (4 Dec 2026), not a measured one</b>: below the estimate, to
+     * step up on the robot. The mentor runs POLLEN at the table plus 40 of operator trim and wants NECTAR at the
+     * table plus 80 in the TeleOp, so the boost over the plain speed is 40. An Auto has no operator trim: there
+     * the NECTAR shot is the table plus this number. The estimate is about 110 (20245's TeleOp logs of
      * 3 Dec 2026, 683 counted shots, the fixed-wheel launcher with the flat hood): a POLLEN pulls the wheels down
      * about 95 ticks/s (median), a NECTAR about 204 (main cluster 160 to 260), so a NECTAR most likely leaves about
-     * 110 ticks/s slower than a POLLEN at the same setting, and it flies low at the speed a POLLEN scores at. That
+     * 110 ticks/s slower than a POLLEN at the same setting, and it flies low at the speed a POLLEN scores at). That
      * last step is an inference from the dips, not a measured release speed. The checks that find the number are in
      * {@code doc/robot-todo.md}.
+     *
+     * <p>A boost no bigger than {@link #toleranceTicksPerSecond} would not make {@link #spinUp(double)} start
+     * "at speed" over, so a caller that puts the boost on or takes it off also calls {@link #rearmAtSpeed()}.
      */
-    public static double nectarBoostTicksPerSecond = 110.0;
+    public static double nectarBoostTicksPerSecond = 40.0;
 
     /**
      * The most {@link #nectarBoostTicksPerSecond} may add, ticks per second: a guard against a Panels typo (1100
@@ -480,6 +486,19 @@ public class LauncherSubsystem implements Subsystem {
             secondsToSpeed = Double.POSITIVE_INFINITY;
         }
         state = State.SPINNING;
+    }
+
+    /**
+     * Start "at speed" over at the target in force: {@link #atSpeed()} is false until both wheels have again held
+     * it for {@link #atSpeedHoldMs}. For a retarget too small for {@link #spinUp(double)} to do it (within
+     * {@link #toleranceTicksPerSecond}) that must still be waited for: the NECTAR boost going on or off. Nothing
+     * unless spinning.
+     */
+    public void rearmAtSpeed() {
+        if (state != State.SPINNING) return;
+        readiness.reset();
+        atSpeed = false;
+        secondsToSpeed = Double.POSITIVE_INFINITY;
     }
 
     /** Let both wheels coast to a stop. Not {@link #stop()}: the subsystem keeps running. Clears any encoder fault. */

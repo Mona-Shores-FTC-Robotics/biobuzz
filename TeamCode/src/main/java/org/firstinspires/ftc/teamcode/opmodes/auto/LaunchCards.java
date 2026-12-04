@@ -427,6 +427,7 @@ public final class LaunchCards {
                 // The same table speed as under the boost, so the next volley starts from the plain speed.
                 if (LaunchSpeedTable.enabled && !Double.isNaN(heldTps)) robot.launcher.spinUp(heldTps);
                 else robot.launcher.spinUp();
+                robot.launcher.rearmAtSpeed();
                 log.accept(String.format(Locale.US, "launcher: NECTAR boost off, back to %.0f ticks/s", robot.launcher.target()));
             }
 
@@ -437,6 +438,8 @@ public final class LaunchCards {
                     if (boost > 0.0) robot.launcher.spinUp(LauncherSubsystem.targetTicksPerSecond + boost);
                     else robot.launcher.spinUp();
                     if (changed) {
+                        // Even a boost inside the at-speed tolerance is waited for, on and off.
+                        robot.launcher.rearmAtSpeed();
                         log.accept(String.format(Locale.US, "launcher: configured %.0f ticks/s%s",
                                 LauncherSubsystem.targetTicksPerSecond, boostNote(LauncherSubsystem.targetTicksPerSecond, boost)));
                     }
@@ -470,10 +473,13 @@ public final class LaunchCards {
             private void spinUpAtRange(double range, String where, double boost) {
                 double answer = LaunchSpeedTable.launchSpeed(range, LauncherSubsystem.targetTicksPerSecond);
                 double tps = LaunchSpeedTable.held(heldTps, answer, LauncherSubsystem.toleranceTicksPerSecond / 2.0);
-                boolean changed = Double.compare(tps, heldTps) != 0 || Double.compare(boost, boostTps) != 0;
+                boolean boostChanged = Double.compare(boost, boostTps) != 0;
+                boolean changed = Double.compare(tps, heldTps) != 0 || boostChanged;
                 heldTps = tps;
                 boostTps = boost;
                 robot.launcher.spinUp(tps + boost);
+                // Even a boost inside the at-speed tolerance is waited for, on and off.
+                if (boostChanged) robot.launcher.rearmAtSpeed();
                 if (!changed) return;
                 if (Double.isNaN(range)) {
                     log.accept(String.format(Locale.US, "launcher: speed table on, no range: configured %.0f ticks/s%s",

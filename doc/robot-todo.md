@@ -663,10 +663,11 @@ missed shot, so the checks below in this order decide it.
 - [ ] **The NECTAR 2 shot:** `LaunchOneAimed` from 109° at `NECTAR_RIGHT_CATCH`, the turret about 45° right of
       forward. Five times. **Good:** the NECTAR goes in and the log's `LaunchOneAimed fed … 1 shots detected`.
 - [ ] **The NECTAR shot's speed boost** (20245 first, the fixed-wheel launcher with the flat hood; NECTAR row ON;
-      Panels → LauncherSubsystem → `nectarBoostTicksPerSecond`, 110 to start, 0 is off; branch
+      Panels → LauncherSubsystem → `nectarBoostTicksPerSecond`, 40 to start (mentor, 4 Dec 2026; the wheel dips suggest about 110), 0 is off; branch
       `claude/launch-one-aimed-nectar-boost`). `LaunchOneAimed` asks for the launch speed plus this number, and
       nothing else does. From `NECTAR_LEFT_CATCH`, then from `NECTAR_RIGHT_CATCH`, fire the human player's NECTAR
-      five times at each of 0, 110 and steps of 20 either side of where it starts to score, filmed. **Good:** a boost
+      five times at each of 0, 40 and up in steps of 20 until it scores and then stops scoring, filmed. An Auto has no
+      operator trim, so the shot is the table plus this number. **Good:** a boost
       at which the NECTAR goes in at both spots; take the middle of the boosts that score. The log's
       `LaunchOneAimed opened the gate, …, NECTAR boost N ticks/s` states what each shot ran, `launcher: … plus the
       NECTAR boost N: … ticks/s asked` the speed asked (from the `CatchNectar` hold on), and `launcher: NECTAR boost

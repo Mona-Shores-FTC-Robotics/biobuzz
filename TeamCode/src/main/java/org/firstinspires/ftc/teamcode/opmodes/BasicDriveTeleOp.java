@@ -609,6 +609,9 @@ public class BasicDriveTeleOp extends RobotOpMode {
         }
         double was = sentLaunchTps;
         sendLaunchSpeed();
+        // Even a boost inside the at-speed tolerance is waited for before a feed starts. Not under a feed
+        // already running, which would stall on it.
+        if (boostMoved && robot.feeder.state() != FeederSubsystem.State.FEED) robot.launcher.rearmAtSpeed();
         log.event(String.format(Locale.US, "launcher: launch speed %.0f ticks/s, was %.0f (%s)", now, was,
                 boostMoved ? nectarBoostTps > 0.0 ? "the NECTAR boost held" : "the NECTAR boost let go"
                         : "a setting changed while spinning"));
