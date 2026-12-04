@@ -1,9 +1,9 @@
 {
   "pp": "TeamCode/autos/r-no-cross.pp",
   "spec": "RNoCrossAuto",
-  "design": "real robot",
+  "design": "19429",
   "robot": "19429",
-  "partnerDesign": null,
+  "partnerDesign": "20245",
   "partnerSpeed": null,
   "seeds": [
     1,
