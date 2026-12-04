@@ -21,7 +21,7 @@ public final class RRightUnderHiveAuto {
     public static final String SOURCE = "r-right-under-hive.pp";
 
     /** When the .pp was saved, Michigan time (empty if unknown); the OpMode's name on the Driver Station ends with it. */
-    public static final String SAVED = "12-04|12:38AM";
+    public static final String SAVED = "12-04|1:28AM";
 
     /** Registered robot commands this Auto uses; checked when the OpMode initialises. */
     public static final String[] COMMANDS = {"GardenGather", "LaunchAll", "PickFlower", "SpinUp"};
@@ -59,13 +59,13 @@ public final class RRightUnderHiveAuto {
         Pose rightAutoHive = p.of(59.2, 20.9, 96.1);
         Pose leftPark = p.of(14.5, 117.4, 0);
         Pose gardenSweepEnd = p.of(34, 9.8, 270);
-        Pose rGardenWall = p.of(9, 20.5, 270);
+        Pose rGardenWall = p.of(7, 20.5, 270);
         Pose rLeftExit = p.of(61.5, 117.4, 95.7);
 
         // Other poses the paths need (control points, unnamed endpoints).
         Pose rightAutoHiveToRGardenWallOntoTheAllianceWallTurnedEarlyControl1 = p.of(40, 24, 0);
         Pose rightAutoHiveToRGardenWallOntoTheAllianceWallTurnedEarlyControl2 = p.of(20, 21, 0);
-        Pose rightAutoHiveToRGardenWallOntoTheAllianceWallTurnedEarlySegment1Start = p.of(9, 20.5, 96.1);
+        Pose rightAutoHiveToRGardenWallOntoTheAllianceWallTurnedEarlySegment1Start = p.of(7, 20.5, 96.1);
         Pose guardAfterStartGardenRGardenWallToRightParkWallControl1 = p.of(30, 30, 0);
         Pose guardAfterStartGardenRGardenWallToRightParkWallControl2 = p.of(30, 46, 0);
         Pose guardAfterStartGardenRGardenWallToRightParkWallControl3 = p.of(16, 62, 0);
@@ -165,7 +165,7 @@ public final class RRightUnderHiveAuto {
                         kit.command("SpinUp"),
                         kit.path("RIGHT_START to RIGHT_AUTO_HIVE", rightStartToRightAutoHive, 1.1),
                         kit.command("LaunchAll"),
-                        kit.path("RIGHT_AUTO_HIVE to R_GARDEN_WALL (onto the alliance wall, turned early)", rightAutoHiveToRGardenWallOntoTheAllianceWallTurnedEarly, 2.2, guardAfterStartGardenRGardenWallToRightParkWall, 2.6),
+                        kit.path("RIGHT_AUTO_HIVE to R_GARDEN_WALL (onto the alliance wall, turned early)", rightAutoHiveToRGardenWallOntoTheAllianceWallTurnedEarly, 2.3, guardAfterStartGardenRGardenWallToRightParkWall, 2.7),
                         kit.command("GardenGather", 5.5),
                         kit.path("R_GARDEN_WALL down onto the audience wall and along it to GARDEN_SWEEP_END (intake on: the GARDEN piece it missed) → GARDEN_SWEEP_END backward up the corridor under the HIVE to R_LEFT_CATCH", Paths.path(rGardenWallDownOntoTheAudienceWallAndAlongItToGardenSweepEndIntakeOnTheGardenPieceItMissed, gardenSweepEndBackwardUpTheCorridorUnderTheHiveToRLeftCatch), 5.3),
                         kit.firstOf("LEFT up? (TIP 1 came; else wait for L's fix)",
