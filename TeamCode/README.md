@@ -1207,7 +1207,11 @@ and writes a `.wpilog` you open in AdvantageScope like a match log. It is test c
 - **The robot** is `RobotDesign.real()`, the team's robot, in four variants: turret or turret
   locked forward, each POLLEN + NECTAR or POLLEN only. Its frame comes from
   `ResetPositions.WALL_TO_CENTRE_IN`, the FLOWER pick from `FlowerPicker`, the feed from
-  `LaunchCards`; every other number is a placeholder until a match log measures it.
+  `LaunchCards`; every other number is a placeholder until a match log measures it. The `"19429"`
+  and `"20245"` designs (`RobotDesign.robot19429`, `robot20245`) are the real robot with each
+  robot's own measured transfer: its feed rhythm (gate to first ball, shot interval) and a share of
+  shots in that replaces the calibration's rows (a request's `"ourInRate"` / `"partnerInRate"`
+  still wins). A request's `"design"`, ours or a partner's, may name either.
 - **On a laptop**, write a `request.json` into a folder and run `SimRunTest` on it; a few seeds
   take about 15 s:
 
