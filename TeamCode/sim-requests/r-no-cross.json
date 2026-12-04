@@ -113,7 +113,7 @@
     "AutoSource": "r-no-cross.pp",
     "SavedBy": "dustinhans; LEFT_AUTO_HIVE 0.5 in off the centre line",
     "SavedAt": "2026-11-18T19:45:00+00:00",
-    "SimNote": "pair check: R-NoCross (master) with #899 L-NoCross (NECTAR after the FLOWER volley)"
+    "SimNote": "R_NC_WAIT (48, 24, 100): volleys turret-aimed; pair with the #899 L-NoCross"
   },
   "usual": true,
   "scenario": "best",

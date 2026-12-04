@@ -55,7 +55,7 @@ public class RNoCrossAutoTest {
         return new CommandBuilder()
                 .setStart(() -> {
                     began[0] = now;
-                    feeding = name.equals("LaunchAll");
+                    feeding = name.startsWith("LaunchAll");
                     if (feeding) launchedFrom.add(pose);
                 })
                 .setDone(() -> now - began[0] >= seconds)
@@ -69,6 +69,9 @@ public class RNoCrossAutoTest {
                 .command("SpinUp", 0, () -> lasting("SpinUp", 0))
                 .volley("LaunchAll", AutoRegistration.LAUNCH_ALL_TYPICAL_S, AutoRegistration.LAUNCH_ALL_LAST_PIECE_S,
                         () -> lasting("LaunchAll", AutoRegistration.LAUNCH_ALL_TYPICAL_S))
+                // R-NoCross's volleys at R_NC_WAIT are turret-aimed (mentor, 4 Dec 2026).
+                .parkedVolley("LaunchAllAimed", AutoRegistration.LAUNCH_ALL_TYPICAL_S, AutoRegistration.LAUNCH_ALL_LAST_PIECE_S,
+                        () -> lasting("LaunchAllAimed", AutoRegistration.LAUNCH_ALL_TYPICAL_S))
                 .grab("PickFlower", AutoRegistration.PICK_FLOWER_TYPICAL_S,
                         () -> lasting("PickFlower", AutoRegistration.PICK_FLOWER_TYPICAL_S))
                 .grab("GardenGather", AutoRegistration.GARDEN_GATHER_TYPICAL_S,
