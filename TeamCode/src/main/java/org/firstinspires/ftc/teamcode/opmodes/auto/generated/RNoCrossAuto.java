@@ -21,7 +21,7 @@ public final class RNoCrossAuto {
     public static final String SOURCE = "r-no-cross.pp";
 
     /** When the .pp was saved, Michigan time (empty if unknown); the OpMode's name on the Driver Station ends with it. */
-    public static final String SAVED = "12-04|11:09AM";
+    public static final String SAVED = "12-04|2:49PM";
 
     /** Registered robot commands this Auto uses; checked when the OpMode initialises. */
     public static final String[] COMMANDS = {"GardenGather", "LaunchAll", "LaunchAllAimed", "PickFlower", "SpinUp"};
@@ -56,6 +56,7 @@ public final class RNoCrossAuto {
         Pose leftAutoOffset = p.of(40.7, 121.1, 298.7);
         Pose rGardenWall = p.of(7, 20.5, 270);
         Pose rNcWait = p.of(48, 24, 100);
+        Pose rNcFlowerShot = p.of(23.3, 47.2, 30);
 
         // Other poses the paths need (control points, unnamed endpoints).
         Pose rightAutoHiveToRGardenWallOntoTheAllianceWallTurnedEarlyControl1 = p.of(40, 24, 0);
@@ -66,6 +67,7 @@ public final class RNoCrossAuto {
         Pose rGardenWallToRNcWaitStraightOffTheWallThenTurnSegment2Start = p.of(48, 24, 270);
         Pose rNcWaitParkControl1 = p.of(25, 45, 0);
         Pose wallFlowerStagingParkControl1 = p.of(26, 75, 0);
+        Pose rNcFlowerShotParkControl1 = p.of(26, 75, 0);
         Pose toRightParkControl1 = p.of(15.9972, 48.2988, 0);
         Pose toRightPark_2Control1 = p.of(15.9972, 48.2988, 0);
         Pose toRightPark_3Control1 = p.of(17.9975, 42.698, 0);
@@ -90,9 +92,10 @@ public final class RNoCrossAuto {
         Path rNcWaitPark = Paths.curve(rNcWait, rNcWaitParkControl1, rightPark).linear(rNcWait, rightPark);
         Path rNcWaitToWallFlowerStaging = Paths.line(rNcWait, wallFlowerStaging).linear(rNcWait, wallFlowerStaging);
         Path wallFlowerStagingPark = Paths.curve(wallFlowerStaging, wallFlowerStagingParkControl1, rightPark).linear(wallFlowerStaging, rightPark);
-        Path wallFlowerStagingToRNcWait = Paths.line(wallFlowerStaging, rNcWait).linear(wallFlowerStaging, rNcWait);
-        Path toRightPark = Paths.curve(rNcWait, toRightParkControl1, rightPark).linear(rNcWait, rightPark);
-        Path toRightParkPath = Paths.curve(rNcWait, toRightPark_2Control1, rightPark).linear(rNcWait, rightPark);
+        Path afterThePickTurnInPlaceToFaceTheRightCellAtRNcFlowerShot = Paths.line(wallFlowerStaging, rNcFlowerShot).linear(wallFlowerStaging, rNcFlowerShot);
+        Path rNcFlowerShotPark = Paths.curve(rNcFlowerShot, rNcFlowerShotParkControl1, rightPark).linear(rNcFlowerShot, rightPark);
+        Path toRightPark = Paths.curve(rNcFlowerShot, toRightParkControl1, rightPark).linear(rNcFlowerShot, rightPark);
+        Path toRightParkPath = Paths.curve(rNcFlowerShot, toRightPark_2Control1, rightPark).linear(rNcFlowerShot, rightPark);
         Path toRightParkPath2 = Paths.curve(rNcWait, toRightPark_3Control1, rightPark).linear(rNcWait, rightPark);
         Path toRightParkPath3 = Paths.curve(rNcWait, toRightPark_4Control1, rightPark).linear(rNcWait, rightPark);
         Path wallSideToLeftAutoOffset = Paths.curve(rNcWait, wallSideToLeftAutoOffsetControl1, wallSideToLeftAutoOffsetControl2, leftAutoOffset).linear(rNcWait, leftAutoOffset);
@@ -110,19 +113,19 @@ public final class RNoCrossAuto {
                         kit.path("R_GARDEN_WALL to R_NC_WAIT (straight off the wall, then turn)", rGardenWallToRNcWaitStraightOffTheWallThenTurn, 2, rNcWaitPark, 2.7),
                         kit.firstOf("Wait for TIP or CELL up",
                                 kit.when("CellUp").then(
-                                        kit.guarded("If CellUp", toRightParkPath, 2.7,
+                                        kit.guarded("If CellUp", toRightParkPath, 2.1,
                                                 kit.commandAwayFromPark("LaunchAllAimed"),
                                                 kit.path("R_NC_WAIT to WALL_FLOWER_STAGING", rNcWaitToWallFlowerStaging, 1.7, wallFlowerStagingPark, 2.1),
                                                 kit.command("PickFlower", 8),
-                                                kit.path("WALL_FLOWER_STAGING to R_NC_WAIT", wallFlowerStagingToRNcWait, 1.7, rNcWaitPark, 2.7),
-                                                kit.firstOf("RIGHT CELL back up?",
+                                                kit.path("After the pick: turn in place to face the RIGHT CELL at R_NC_FLOWER_SHOT", afterThePickTurnInPlaceToFaceTheRightCellAtRNcFlowerShot, 0.9, rNcFlowerShotPark, 2.1),
+                                                kit.firstOf("RIGHT CELL back up? (from the wall FLOWER, no drive back)",
                                                         kit.when("CellUp").then(
-                                                                kit.guarded("If CellUp", toRightPark, 2.7,
+                                                                kit.guarded("If CellUp", toRightPark, 2.1,
                                                                         kit.commandAwayFromPark("LaunchAllAimed"),
-                                                                        kit.path("to RIGHT_PARK", toRightPark, 2.7))),
+                                                                        kit.path("to RIGHT_PARK", toRightPark, 2.1))),
                                                         kit.atMatchSeconds(26).then(
-                                                                kit.guarded("Timed out", toRightParkPath, 2.7,
-                                                                        kit.path("to RIGHT_PARK", toRightParkPath, 2.7)))))),
+                                                                kit.guarded("Timed out", toRightParkPath, 2.1,
+                                                                        kit.path("to RIGHT_PARK", toRightParkPath, 2.1)))))),
                                 kit.atMatchSeconds(kit.seconds("Wait for TIP or CELL up", 20)).then(
                                         kit.guarded("Timed out", toRightParkPath3, 2.8,
                                                 kit.route("if no TIP 2", 0, () -> kit.firstOf("RIGHT CELL up by 23 s?",

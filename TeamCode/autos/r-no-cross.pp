@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "timestamp": "2026-12-04T16:09:09.731Z",
+  "timestamp": "2026-12-04T19:49:31.356Z",
   "startPoint": {
     "x": 55.6,
     "y": 7.7,
@@ -281,7 +281,7 @@
     {
       "id": "line-mw0c4s3r-aq2td0",
       "color": "#9c755f",
-      "name": "WALL_FLOWER_STAGING to R_NC_WAIT",
+      "name": "After the pick: turn in place to face the RIGHT CELL at R_NC_FLOWER_SHOT",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
@@ -289,14 +289,55 @@
       "waitAfterName": "",
       "kind": "atomic",
       "endPoint": {
-        "x": 48,
-        "y": 24
+        "x": 23.3,
+        "y": 47.2
       },
       "controlPoints": [],
       "heading": {
         "type": "linear",
         "startDeg": 180,
-        "endDeg": 100
+        "endDeg": 30
+      }
+    },
+    {
+      "id": "line-rnc-flower-shot-park",
+      "color": "#9c755f",
+      "name": "R_NC_FLOWER_SHOT park",
+      "locked": false,
+      "waitBeforeMs": 0,
+      "waitAfterMs": 0,
+      "waitBeforeName": "",
+      "waitAfterName": "",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 14.5,
+        "y": 98.7
+      },
+      "controlPoints": [
+        {
+          "x": 26,
+          "y": 75
+        }
+      ],
+      "heading": {
+        "type": "linear",
+        "startDeg": 30,
+        "endDeg": 0
+      }
+    },
+    {
+      "id": "link-4",
+      "name": "Link (never driven)",
+      "color": "#6b7280",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 23.3,
+        "y": 47.2
+      },
+      "controlPoints": [],
+      "heading": {
+        "type": "constant",
+        "degrees": 30
       }
     },
     {
@@ -321,23 +362,23 @@
       ],
       "heading": {
         "type": "linear",
-        "startDeg": 100,
+        "startDeg": 30,
         "endDeg": 0
       }
     },
     {
-      "id": "link-4",
+      "id": "link-5",
       "name": "Link (never driven)",
       "color": "#6b7280",
       "kind": "atomic",
       "endPoint": {
-        "x": 48,
-        "y": 24
+        "x": 23.3,
+        "y": 47.2
       },
       "controlPoints": [],
       "heading": {
         "type": "constant",
-        "degrees": 100
+        "degrees": 30
       }
     },
     {
@@ -362,12 +403,12 @@
       ],
       "heading": {
         "type": "linear",
-        "startDeg": 100,
+        "startDeg": 30,
         "endDeg": 0
       }
     },
     {
-      "id": "link-5",
+      "id": "link-6",
       "name": "Link (never driven)",
       "color": "#6b7280",
       "kind": "atomic",
@@ -408,7 +449,7 @@
       }
     },
     {
-      "id": "link-6",
+      "id": "link-7",
       "name": "Link (never driven)",
       "color": "#6b7280",
       "kind": "atomic",
@@ -449,7 +490,7 @@
       }
     },
     {
-      "id": "link-7",
+      "id": "link-8",
       "name": "Link (never driven)",
       "color": "#6b7280",
       "kind": "atomic",
@@ -552,7 +593,7 @@
       }
     },
     {
-      "id": "link-8",
+      "id": "link-9",
       "name": "Link (never driven)",
       "color": "#6b7280",
       "kind": "atomic",
@@ -625,7 +666,7 @@
       }
     },
     {
-      "id": "link-9",
+      "id": "link-10",
       "name": "Link (never driven)",
       "color": "#6b7280",
       "kind": "atomic",
@@ -907,7 +948,7 @@
     },
     {
       "kind": "path",
-      "lineId": "line-mw0c4s3s-94a0vo"
+      "lineId": "line-rnc-flower-shot-park"
     },
     {
       "kind": "path",
@@ -915,7 +956,7 @@
     },
     {
       "kind": "path",
-      "lineId": "line-mwdn0a02-rnpv3"
+      "lineId": "line-mw0c4s3s-94a0vo"
     },
     {
       "kind": "path",
@@ -923,7 +964,7 @@
     },
     {
       "kind": "path",
-      "lineId": "line-mw49lw1p-d68tx4"
+      "lineId": "line-mwdn0a02-rnpv3"
     },
     {
       "kind": "path",
@@ -931,11 +972,19 @@
     },
     {
       "kind": "path",
-      "lineId": "line-rnc-wait-park-2"
+      "lineId": "line-mw49lw1p-d68tx4"
     },
     {
       "kind": "path",
       "lineId": "link-7"
+    },
+    {
+      "kind": "path",
+      "lineId": "line-rnc-wait-park-2"
+    },
+    {
+      "kind": "path",
+      "lineId": "link-8"
     },
     {
       "kind": "path",
@@ -947,7 +996,7 @@
     },
     {
       "kind": "path",
-      "lineId": "link-8"
+      "lineId": "link-9"
     },
     {
       "kind": "path",
@@ -955,7 +1004,7 @@
     },
     {
       "kind": "path",
-      "lineId": "link-9"
+      "lineId": "link-10"
     },
     {
       "kind": "path",
@@ -1057,10 +1106,15 @@
         48,
         24,
         100
+      ],
+      "R_NC_FLOWER_SHOT": [
+        23.3,
+        47.2,
+        30
       ]
     },
     "pathEnds": {
-      "line-mw0c4s3r-aq2td0": "R_NC_WAIT",
+      "line-mw0c4s3r-aq2td0": "R_NC_FLOWER_SHOT",
       "line-mw0c4s3s-i2nkle": "R_NC_WAIT",
       "line-mw0c4s3s-94a0vo": "RIGHT_PARK",
       "line-mw0c4s3v-i79x23": "RIGHT_PARK",
@@ -1075,7 +1129,8 @@
       "line-rnc-wait-park-2": "RIGHT_PARK",
       "line-r-no-cross-to-right-auto-hive": "RIGHT_AUTO_HIVE",
       "line-rnc-hive-to-garden": "R_GARDEN_WALL",
-      "line-rnc-offset-to-flower": "WALL_FLOWER_STAGING"
+      "line-rnc-offset-to-flower": "WALL_FLOWER_STAGING",
+      "line-rnc-flower-shot-park": "RIGHT_PARK"
     },
     "cards": [
       {
@@ -1148,7 +1203,7 @@
               {
                 "id": "c-mwdn0a02-rncv3",
                 "kind": "firstOf",
-                "label": "RIGHT CELL back up?",
+                "label": "RIGHT CELL back up? (from the wall FLOWER, no drive back)",
                 "rows": [
                   {
                     "when": [
@@ -1306,13 +1361,14 @@
       "link-6",
       "link-7",
       "link-8",
-      "link-9"
+      "link-9",
+      "link-10"
     ],
     "parkFrom": {
       "c-rnc-hive-to-garden": "line-mw0c4s3v-5u6mr8",
       "c-mw0c4s3s-78mu4": "line-mw0c4s3v-u2xhur",
       "c-rnc-offset-to-flower": "line-mw0c4s3v-i79x23",
-      "c-mw0c4s3r-dm3v0": "line-mw0c4s3v-u2xhur",
+      "c-mw0c4s3r-dm3v0": "line-rnc-flower-shot-park",
       "c-rnc-topup-cross": "line-rnc-offset-park"
     },
     "teamSpots": [
