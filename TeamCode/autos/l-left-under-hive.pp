@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "timestamp": "2026-12-04T16:12:51.000Z",
+  "timestamp": "2026-12-04T21:07:17.000Z",
   "startPoint": {
     "x": 62.3,
     "y": 133.8,
@@ -325,6 +325,47 @@
         "y": 20.5
       },
       "controlPoints": [],
+      "heading": {
+        "type": "constant",
+        "degrees": 270
+      }
+    },
+    {
+      "id": "l-garden-sweep",
+      "color": "#b07aa1",
+      "name": "L_GARDEN_WALL down onto the audience wall and along it to L_GARDEN_SWEEP_END (intake on: the GARDEN piece it missed)",
+      "locked": false,
+      "waitBeforeMs": 0,
+      "waitAfterMs": 0,
+      "waitBeforeName": "",
+      "waitAfterName": "",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 34,
+        "y": 9.8
+      },
+      "controlPoints": [
+        {
+          "x": 11.5,
+          "y": 9.8
+        },
+        {
+          "x": 11.5,
+          "y": 9.8
+        },
+        {
+          "x": 13,
+          "y": 9.8
+        },
+        {
+          "x": 16,
+          "y": 9.8
+        },
+        {
+          "x": 20,
+          "y": 9.8
+        }
+      ],
       "heading": {
         "type": "constant",
         "degrees": 270
@@ -700,6 +741,10 @@
     },
     {
       "kind": "path",
+      "lineId": "l-garden-sweep"
+    },
+    {
+      "kind": "path",
       "lineId": "l-garden-exit"
     },
     {
@@ -813,6 +858,11 @@
         7,
         20.5,
         270
+      ],
+      "L_GARDEN_SWEEP_END": [
+        34,
+        9.8,
+        270
       ]
     },
     "pathEnds": {
@@ -822,7 +872,8 @@
       "l-under-hive-park": "LEFT_AUTO_PARK",
       "l-garden-abort-park": "LEFT_PARK",
       "l-rescue": "RIGHT_AUTO_FIX_TIP",
-      "l-rescue-park": "LEFT_AUTO_PARK"
+      "l-rescue-park": "LEFT_AUTO_PARK",
+      "l-garden-sweep": "L_GARDEN_SWEEP_END"
     },
     "cards": [
       {
@@ -899,6 +950,13 @@
                 "kind": "action",
                 "name": "GardenGather",
                 "timeoutS": 5.5
+              },
+              {
+                "id": "card-l-garden-sweep",
+                "kind": "path",
+                "lineId": "l-garden-sweep",
+                "park": false,
+                "through": true
               },
               {
                 "id": "card-l-garden-exit",
