@@ -244,15 +244,6 @@ public final class RobotDifferences {
                         + " and benches keep it, Autos start the NECTAR row ON; the other alliance's is still rejected",
                 () -> ColorSensorSubsystem.keepOwnNectarByDefault = true);
         differs(RobotIdentity.TEAM_19429,
-                "GARDEN gather drives in at 0.6, turned 1 deg into the corner, its lane 1 in toward the alliance"
-                        + " wall (mentor, 4 Dec 2026, set in Panels: two R-RightUnderHive runs after 19:00 gathered"
-                        + " perfectly, where 0.5, 4 deg and 5 in had taken 2 and 3 earlier that evening)",
-                () -> {
-                    GardenGather.driveIn.inSpeed = 0.6;
-                    GardenGather.driveIn.intoCornerDeg = 1.0;
-                    GardenGather.driveIn.laneTowardWallIn = 1.0;
-                });
-        differs(RobotIdentity.TEAM_19429,
                 "No feed jam clear (mentor, 4 Dec 2026): its first run on a robot, R-RightUnderHive 18:46, called a"
                         + " slow two-piece feed after the long corridor drive stuck after 1.2 s and backed the lane"
                         + " out twice, spitting a ball out of the intake; with the gate beam behind the gate a"
