@@ -224,7 +224,8 @@ pose reads it from `TeamSpots`, never a copy of its own.
 it runs the current checkout's generated Autos as they are. `tools/simulate-auto/simulate_auto.py`
 runs a saved local candidate with a selected partner or its curated study, without a push or CI;
 its request, results and AdvantageScope logs are under `TeamCode/build/local-sim/`. It knows one robot, the real one, in four variants
-(`RobotDesign.real`: turret or locked forward, POLLEN + NECTAR or POLLEN only); a number master
+(`RobotDesign.real`: turret or locked forward, POLLEN + NECTAR or POLLEN only), on the shared values unless a request
+names `"robot"` (`"19429"` or `"20245"`: that robot's `RobotDifferences` lines, for both robots of a pair); a number master
 states (frame, FLOWER stick, feed, launcher setpoint and speed table, GARDEN gather) is read from master's code, never copied, and the rest is a
 placeholder until a match log measures it; the TIP lag in every run is the films' (`FieldSim.tipDwellRange`: last ball to CELL settled about 3.9 s at a CELL's tipping weight, 2.4 s well past it; no knock from a hit), and `"calibration": "fruitport"` in a request (`FruitportCalibration`) is the realistic case: the Fruitport Qualifier's shots that stay in and volley and pick times, with the Belding Qualifier's number only where Fruitport's logs have none (the HIVE tip points, the shots from further out than Fruitport fired). Pickup, feed and scoring are separate (mentor, 28 Nov 2026): every FLOWER pick that reaches its FLOWER
 comes back with four (`BeldingCalibration.flowerPicksFull`, a planning assumption, on for Fruitport), a robot keeps every piece it collects, a

@@ -1,5 +1,7 @@
 package org.firstinspires.ftc.teamcode.logging;
 
+import org.firstinspires.ftc.teamcode.SimRobotDifferences;
+import org.firstinspires.ftc.teamcode.hardware.RobotIdentity;
 import org.firstinspires.ftc.teamcode.opmodes.auto.LaunchCards;
 import org.firstinspires.ftc.teamcode.subsystems.BeamBreakSubsystem;
 
@@ -110,6 +112,15 @@ public class SimRunTest {
         double tipPointBefore = HiveCalibration.tipPointInBand;
         try {
             Map<String, Object> request = request(dir);
+            // "robot": "19429" or "20245": that robot's RobotDifferences lines, applied before anything else, so the run
+            // uses its own values (its GARDEN gather's dwell and hand-over, its feed times) and not only the shared ones.
+            // Both robots in a pair run with them. Without it, the shared values, as before.
+            Object robot = request.get("robot");
+            if (robot != null) {
+                RobotIdentity identity = RobotIdentity.fromConfigName("robot_" + robot);
+                SimRobotDifferences.apply(identity);
+                out.put("robot", robot);
+            }
             Object calibration = request.get("calibration");
             if ("belding".equals(calibration)) {
                 BeldingCalibration.on = true;
