@@ -160,6 +160,15 @@ public final class RobotDifferences {
                         + " nothing after; the back out and the wall sweep, intake on, take what is left",
                 () -> GardenGather.dwell.autoDwellMs = 500);
         differs(RobotIdentity.TEAM_19429,
+                "GARDEN gather presses harder into the alliance wall in the dwell (mentor, 4 Dec 2026: the films show"
+                        + " a gap to the side wall and the corner piece left outside the intake, while the pose said"
+                        + " the frame was touching, x 8.1 to 8.3 for 8.0): the dwell aims about 4.6 in into the wall,"
+                        + " so this is a sideways push of about 0.5 power whatever the pose says, against 0.23 before",
+                () -> {
+                    GardenGather.steering.lateralKp = 0.12;
+                    GardenGather.steering.maxCorrection = 0.5;
+                });
+        differs(RobotIdentity.TEAM_19429,
                 "Camera mount: fitted from the Belding and Fruitport logs, the camera read -0.92 in"
                         + " forward and +0.90 in left of the robot (each +/-0.15) at 3.55 / 0.95; 20245's"
                         + " camera reads differently (CameraMount has the method; 22 Nov 2026)",
