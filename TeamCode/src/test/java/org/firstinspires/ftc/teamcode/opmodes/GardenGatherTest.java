@@ -292,4 +292,23 @@ public class GardenGatherTest {
         assertEquals(s - 6.5, blue.x(), 1e-6);
         assertEquals(s - 22.1, blue.y(), 1e-6);
     }
+
+    /** The hand-over: the along-the-wall way in's, an Auto corner gather's when set, never the button's. */
+    @Test
+    public void anAutoCornerGatherHandsOverOnlyWhenSet() {
+        double before = GardenGather.back.autoHandOverBackIn;
+        try {
+            GardenGather.back.autoHandOverBackIn = 0.0;
+            assertEquals("off by default: backs all the way", 0.0, GardenGather.handOverBackIn(false, true), EPS);
+            GardenGather.back.autoHandOverBackIn = 1.0;
+            assertEquals("an Auto's corner gather hands over", 1.0, GardenGather.handOverBackIn(false, true), EPS);
+            assertEquals("the button's gather never does", 0.0, GardenGather.handOverBackIn(false, false), EPS);
+            assertEquals("the along-the-wall way in keeps its own", GardenGather.alongWall.handOverBackIn,
+                    GardenGather.handOverBackIn(true, true), EPS);
+            GardenGather.back.autoHandOverBackIn = -3.0;
+            assertEquals("a negative value is off", 0.0, GardenGather.handOverBackIn(false, true), EPS);
+        } finally {
+            GardenGather.back.autoHandOverBackIn = before;
+        }
+    }
 }
