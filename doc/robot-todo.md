@@ -662,6 +662,18 @@ missed shot, so the checks below in this order decide it.
       (`FruitportCalibration.STAY_IN`'s 53.9 in row, or a new 51 in row).
 - [ ] **The NECTAR 2 shot:** `LaunchOneAimed` from 109° at `NECTAR_RIGHT_CATCH`, the turret about 45° right of
       forward. Five times. **Good:** the NECTAR goes in and the log's `LaunchOneAimed fed … 1 shots detected`.
+- [ ] **The NECTAR shot's speed boost** (20245 first, the fixed-wheel launcher with the flat hood; NECTAR row ON;
+      Panels → LaunchCards → `launchOneAimedBoostTicksPerSecond`, 110 to start, 0 is off; branch
+      `claude/launch-one-aimed-nectar-boost`). `LaunchOneAimed` asks for the launch speed plus this number, and
+      nothing else does. From `NECTAR_LEFT_CATCH`, then from `NECTAR_RIGHT_CATCH`, fire the human player's NECTAR
+      five times at each of 0, 110 and steps of 20 either side of where it starts to score, filmed. **Good:** a boost
+      at which the NECTAR goes in at both spots; take the middle of the boosts that score. The log's
+      `LaunchOneAimed opened the gate, …, NECTAR boost N ticks/s` states what each shot ran, `launcher: … plus the
+      NECTAR boost N: … ticks/s asked` the speed asked (from the `CatchNectar` hold on), and `launcher: NECTAR boost
+      off, back to …` follows the card. **Check too:** the volley after the NECTAR shot is at its plain table speed
+      and waits for it (no POLLEN flies long). **Report** the boost, per spot if they differ, and whether 19429
+      needs another (a `RobotDifferences` line); the number goes to the PR. **Stop:** no boost up to 400 (the cap)
+      scores: the NECTAR's miss is not speed alone, say where it lands.
 - [ ] **R's park back under the HIVE** (`R_RIGHT_CATCH` nose first to `LEFT_PARK`). Five runs, filmed from the end
       of the field. **Good:** about 4.1 s, clear of the HIVE's foot bar (2.2 in in the plan) and short of the centre
       line (1.2 in). **Stop:** it touches the foot bar or reaches over the line: the clearance to the PR, and the

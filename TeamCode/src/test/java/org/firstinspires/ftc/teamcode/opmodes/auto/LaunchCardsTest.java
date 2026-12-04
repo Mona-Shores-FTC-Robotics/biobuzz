@@ -63,9 +63,15 @@ public class LaunchCardsTest {
         LaunchCards.launchAllFeedS = 2.0;
         LaunchCards.firstLaunchAllFeedS = 2.0;
         LaunchCards.launchOneFeedS = 0.5;
+        LaunchCards.launchOneAimedBoostTicksPerSecond = 110.0;
         cards = new LaunchCards(
                 new LaunchCards.Launcher() {
                     @Override public void spinUp() { spinning = true; log.add("spinUp"); }
+                    @Override public void spinUpBoosted(double boost) {
+                        spinning = true;
+                        log.add(String.format(java.util.Locale.US, "spinUpBoosted(%.0f)", boost));
+                    }
+                    @Override public void endBoost() { log.add("endBoost"); }
                     @Override public boolean atSpeed() { return atSpeed; }
                     @Override public int shots() { return shots; }
                     @Override public double secondsToSpeed() {
@@ -255,6 +261,87 @@ public class LaunchCardsTest {
         shot.onTarget = true;
         finish(card, 5);
         assertEquals(0.4, timeOf(first("feed")), 0.05);
+    }
+
+    // ------------------------------------------------ LaunchOneAimed's NECTAR boost (4 Dec 2026)
+
+    @Test
+    public void aOneBallAimedLaunchAsksForTheBoostedSpeedAndWaitsForIt() {
+        FakeShot shot = new FakeShot();
+        shot.onTarget = true;
+        Command card = cards.launchOneAimed(shot);
+        card.schedule();
+        step(0.4);
+        assertEquals("the boosted speed, and only that", "[spinUpBoosted(110)]", log.toString());
+        assertEquals("not at the boosted speed: the gate stays shut", null, first("feed"));
+        atSpeed = true;
+        finish(card, 5);
+        assertEquals(0.4, timeOf(first("feed")), 0.05);
+        assertTrue("the boost comes off after the feed ends: " + log, log.indexOf("endBoost") > log.indexOf(first("idle")));
+        assertTrue(notes.toString(), notes.stream().anyMatch(n -> n.startsWith("LaunchOneAimed opened the gate")
+                && n.endsWith("NECTAR boost 110 ticks/s")));
+    }
+
+    @Test
+    public void aBoostOfZeroIsThePlainSpinUp() {
+        LaunchCards.launchOneAimedBoostTicksPerSecond = 0.0;
+        FakeShot shot = new FakeShot();
+        shot.onTarget = true;
+        atSpeed = true;
+        run(cards.launchOneAimed(shot), 5);
+        assertEquals("spinUp", log.get(0));
+        assertTrue(log.toString(), log.stream().noneMatch(e -> e.startsWith("spinUpBoosted")));
+        assertTrue(notes.toString(), notes.stream().anyMatch(n -> n.endsWith("NECTAR boost 0 ticks/s")));
+        cards.spinUpForNectar();
+        assertTrue("no pre-spin either: " + log, log.stream().noneMatch(e -> e.startsWith("spinUpBoosted")));
+    }
+
+    @Test
+    public void theBoostIsGuardedAgainstBadInput() {
+        LaunchCards.launchOneAimedBoostTicksPerSecond = Double.NaN;
+        assertEquals(0.0, LaunchCards.launchOneAimedBoost(), EPS);
+        LaunchCards.launchOneAimedBoostTicksPerSecond = -50.0;
+        assertEquals(0.0, LaunchCards.launchOneAimedBoost(), EPS);
+        LaunchCards.launchOneAimedBoostTicksPerSecond = Double.POSITIVE_INFINITY;
+        assertEquals(LaunchCards.MAX_LAUNCH_ONE_AIMED_BOOST_TPS, LaunchCards.launchOneAimedBoost(), EPS);
+        LaunchCards.launchOneAimedBoostTicksPerSecond = 1100.0;
+        assertEquals("a typo is capped", LaunchCards.MAX_LAUNCH_ONE_AIMED_BOOST_TPS, LaunchCards.launchOneAimedBoost(), EPS);
+        LaunchCards.launchOneAimedBoostTicksPerSecond = 140.0;
+        assertEquals(140.0, LaunchCards.launchOneAimedBoost(), EPS);
+    }
+
+    @Test
+    public void noOtherCardAsksForTheBoostAndTheNextVolleyIsPlain() {
+        FakeShot shot = new FakeShot();
+        shot.onTarget = true;
+        atSpeed = true;
+        run(cards.launchOneAimed(shot), 5);
+        int after = log.size();
+        assertEquals("the NECTAR shot's last word to the launcher", "endBoost", log.get(after - 1));
+        run(cards.launchAll(), 10);
+        run(cards.launchAllAimed(shot), 10);
+        run(cards.launchOne(), 10);
+        run(cards.spinUp(), 0.1);
+        cards.approach().started(null);
+        List<String> later = log.subList(after, log.size());
+        assertEquals("four plain spin-ups: " + later, 4, later.stream().filter("spinUp"::equals).count());
+        assertTrue(later.toString(), later.stream().noneMatch(e -> e.startsWith("spinUpBoosted")));
+    }
+
+    @Test
+    public void aRefusedOneBallAimedLaunchNeverSpinsUpAndStillDropsABoostFromTheHold() {
+        cards.spinUpForNectar();
+        assertEquals("the NECTAR hold spins up to the boosted speed", "[spinUpBoosted(110)]", log.toString());
+        FakeShot shot = new FakeShot();
+        shot.refusal = "the pose is not referenced on the field";
+        run(cards.launchOneAimed(shot), 0.2);
+        assertEquals("[spinUpBoosted(110), endBoost]", log.toString());
+    }
+
+    @Test
+    public void theBoostNoteStatesTheBoostAndTheSpeedAsked() {
+        assertEquals("", LaunchCards.boostNote(1520, 0));
+        assertEquals(", plus the NECTAR boost 110: 1630 ticks/s asked", LaunchCards.boostNote(1520, 110));
     }
 
     @Test
