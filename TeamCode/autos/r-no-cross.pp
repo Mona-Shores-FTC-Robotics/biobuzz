@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "timestamp": "2026-12-04T16:12:51.000Z",
+  "timestamp": "2026-12-04T16:40:45.000Z",
   "startPoint": {
     "x": 55.6,
     "y": 7.7,
@@ -130,7 +130,7 @@
     {
       "id": "line-mw0c4s3s-i2nkle",
       "color": "#edc948",
-      "name": "R_GARDEN_WALL to RIGHT_AUTO_OFFSET (straight off the wall, then turn)",
+      "name": "R_GARDEN_WALL to R_NC_WAIT (straight off the wall, then turn)",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
@@ -138,14 +138,14 @@
       "waitAfterName": "",
       "kind": "atomic",
       "endPoint": {
-        "x": 32.1,
-        "y": 16.4
+        "x": 48,
+        "y": 24
       },
       "controlPoints": [],
       "heading": {
         "type": "piecewise",
         "startDeg": 270,
-        "endDeg": 61,
+        "endDeg": 100,
         "degrees": 0,
         "reverse": false,
         "piecewiseHeading": {
@@ -168,7 +168,7 @@
               "continueFromPrevious": false,
               "parameters": {
                 "startDeg": 270,
-                "endDeg": 61
+                "endDeg": 100
               }
             }
           ]
@@ -178,7 +178,7 @@
     {
       "id": "line-mw0c4s3v-u2xhur",
       "color": "#edc948",
-      "name": "RIGHT_AUTO_OFFSET park",
+      "name": "R_NC_WAIT park",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
@@ -197,7 +197,7 @@
       ],
       "heading": {
         "type": "linear",
-        "startDeg": 61,
+        "startDeg": 100,
         "endDeg": 0
       }
     },
@@ -207,19 +207,19 @@
       "color": "#6b7280",
       "kind": "atomic",
       "endPoint": {
-        "x": 32.1,
-        "y": 16.4
+        "x": 48,
+        "y": 24
       },
       "controlPoints": [],
       "heading": {
         "type": "constant",
-        "degrees": 421
+        "degrees": 100
       }
     },
     {
       "id": "line-rnc-offset-to-flower",
       "color": "#edc948",
-      "name": "RIGHT_AUTO_OFFSET to WALL_FLOWER_STAGING",
+      "name": "R_NC_WAIT to WALL_FLOWER_STAGING",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
@@ -233,7 +233,7 @@
       "controlPoints": [],
       "heading": {
         "type": "linear",
-        "startDeg": 61,
+        "startDeg": 100,
         "endDeg": 180
       }
     },
@@ -281,7 +281,7 @@
     {
       "id": "line-mw0c4s3r-aq2td0",
       "color": "#9c755f",
-      "name": "to RIGHT_AUTO_OFFSET",
+      "name": "WALL_FLOWER_STAGING to R_NC_WAIT",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
@@ -289,14 +289,14 @@
       "waitAfterName": "",
       "kind": "atomic",
       "endPoint": {
-        "x": 32.1,
-        "y": 16.4
+        "x": 48,
+        "y": 24
       },
       "controlPoints": [],
       "heading": {
         "type": "linear",
         "startDeg": 180,
-        "endDeg": 61
+        "endDeg": 100
       }
     },
     {
@@ -321,7 +321,7 @@
       ],
       "heading": {
         "type": "linear",
-        "startDeg": 61,
+        "startDeg": 100,
         "endDeg": 0
       }
     },
@@ -331,13 +331,13 @@
       "color": "#6b7280",
       "kind": "atomic",
       "endPoint": {
-        "x": 32.1,
-        "y": 16.4
+        "x": 48,
+        "y": 24
       },
       "controlPoints": [],
       "heading": {
         "type": "constant",
-        "degrees": 61
+        "degrees": 100
       }
     },
     {
@@ -362,7 +362,7 @@
       ],
       "heading": {
         "type": "linear",
-        "startDeg": 61,
+        "startDeg": 100,
         "endDeg": 0
       }
     },
@@ -372,13 +372,13 @@
       "color": "#6b7280",
       "kind": "atomic",
       "endPoint": {
-        "x": 32.1,
-        "y": 16.4
+        "x": 48,
+        "y": 24
       },
       "controlPoints": [],
       "heading": {
         "type": "constant",
-        "degrees": 421
+        "degrees": 100
       }
     },
     {
@@ -403,7 +403,7 @@
       ],
       "heading": {
         "type": "linear",
-        "startDeg": 61,
+        "startDeg": 100,
         "endDeg": 0
       }
     },
@@ -413,13 +413,13 @@
       "color": "#6b7280",
       "kind": "atomic",
       "endPoint": {
-        "x": 32.1,
-        "y": 16.4
+        "x": 48,
+        "y": 24
       },
       "controlPoints": [],
       "heading": {
         "type": "constant",
-        "degrees": 421
+        "degrees": 100
       }
     },
     {
@@ -444,7 +444,7 @@
       ],
       "heading": {
         "type": "linear",
-        "startDeg": 61,
+        "startDeg": 100,
         "endDeg": 0
       }
     },
@@ -454,13 +454,13 @@
       "color": "#6b7280",
       "kind": "atomic",
       "endPoint": {
-        "x": 32.1,
-        "y": 16.4
+        "x": 48,
+        "y": 24
       },
       "controlPoints": [],
       "heading": {
         "type": "constant",
-        "degrees": 421
+        "degrees": 100
       }
     },
     {
@@ -489,7 +489,7 @@
       ],
       "heading": {
         "type": "linear",
-        "startDeg": 61,
+        "startDeg": 100,
         "endDeg": 298.7
       }
     },
@@ -993,6 +993,7 @@
     "registry": {
       "actions": [
         "LaunchAll",
+        "LaunchAllAimed",
         "PickFlower",
         "GardenGather",
         "LaunchOne",
@@ -1017,7 +1018,8 @@
         "PickFlower": 4,
         "GardenGather": 3,
         "LaunchOne": 0.5,
-        "SpinUp": 0.1
+        "SpinUp": 0.1,
+        "LaunchAllAimed": 2.5
       }
     },
     "points": {
@@ -1046,20 +1048,20 @@
         121.1,
         298.7
       ],
-      "RIGHT_AUTO_OFFSET": [
-        32.1,
-        16.4,
-        61
-      ],
       "R_GARDEN_WALL": [
         7,
         20.5,
         270
+      ],
+      "R_NC_WAIT": [
+        48,
+        24,
+        100
       ]
     },
     "pathEnds": {
-      "line-mw0c4s3r-aq2td0": "RIGHT_AUTO_OFFSET",
-      "line-mw0c4s3s-i2nkle": "RIGHT_AUTO_OFFSET",
+      "line-mw0c4s3r-aq2td0": "R_NC_WAIT",
+      "line-mw0c4s3s-i2nkle": "R_NC_WAIT",
       "line-mw0c4s3s-94a0vo": "RIGHT_PARK",
       "line-mw0c4s3v-i79x23": "RIGHT_PARK",
       "line-mw0c4s3v-u2xhur": "RIGHT_PARK",
@@ -1123,7 +1125,7 @@
               {
                 "id": "c-mw0c4s3s-1hcr0",
                 "kind": "action",
-                "name": "LaunchAll"
+                "name": "LaunchAllAimed"
               },
               {
                 "id": "c-rnc-offset-to-flower",
@@ -1156,7 +1158,7 @@
                       {
                         "id": "c-mw0c4s3s-bj8i6",
                         "kind": "action",
-                        "name": "LaunchAll"
+                        "name": "LaunchAllAimed"
                       },
                       {
                         "id": "c-mw0c4s3s-nvtgs",
@@ -1212,7 +1214,7 @@
                               {
                                 "id": "c-rnc-wait-launch",
                                 "kind": "action",
-                                "name": "LaunchAll"
+                                "name": "LaunchAllAimed"
                               },
                               {
                                 "id": "c-mw49lw1p-64sdq",
@@ -1318,8 +1320,7 @@
       "RIGHT_AUTO_HIVE",
       "RIGHT_PARK",
       "RIGHT_START",
-      "WALL_FLOWER_STAGING",
-      "RIGHT_AUTO_OFFSET"
+      "WALL_FLOWER_STAGING"
     ],
     "exportName": "R-NoCross"
   }

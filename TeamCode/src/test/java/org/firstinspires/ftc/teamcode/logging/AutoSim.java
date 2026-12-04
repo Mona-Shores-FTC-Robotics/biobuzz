@@ -162,8 +162,8 @@ public final class AutoSim {
      * {@code spot | from | speed | facing | after}: where the robot waits ("x,y,heading°" or a team spot), where on the zone's
      * tile it is released ("x,y"), its speed (in/s), and "facing" when the human holds it until one of our robots
      * stands within {@link #HUMAN_AIM_AT_SPOT_IN} of that spot with its intake within {@link #HUMAN_AIM_FACING_DEG}
-     * of the spot's heading, and then {@link #humanAimReactS} more (the human watches the robot turn; nobody signals
-     * anybody); and, optionally, the least seconds after the TIP before it is released (1 s when left out).
+     * of the spot's heading, its light calling the roll if its Auto calls ({@code Bot.callingNectar}, 4 Dec 2026:
+     * L-NoCross stands there for its preloads long before it calls), and then {@link #humanAimReactS} more; and, optionally, the least seconds after the TIP before it is released (1 s when left out).
      * {@code BIOBUZZ_AUTO_HUMAN_AIM_ROLLS="40.7,121.1,195|8,112|15|facing;RIGHT_AUTO_OFFSET|5.5,95|21"}.
      * Null: the one {@link #humanAimSpot} for every NECTAR, released as soon as it is owed. Placeholders all: no
      * drill has timed a human's release or measured a roll's speed and spread.
@@ -852,7 +852,8 @@ public final class AutoSim {
                 double[] pose = pedro(b.drive.pose);
                 double intake = pose[2] + (b.design.intakeAtBack ? Math.PI : 0);
                 facing |= Math.hypot(pose[0] - want[0], pose[1] - want[1]) <= HUMAN_AIM_AT_SPOT_IN
-                        && Math.abs(Math.toDegrees(AdvantageScopeFrame.wrap(intake - want[2]))) <= HUMAN_AIM_FACING_DEG;
+                        && Math.abs(Math.toDegrees(AdvantageScopeFrame.wrap(intake - want[2]))) <= HUMAN_AIM_FACING_DEG
+                        && (!b.callsNectar || b.callingNectar);
             }
             if (!facing) {
                 aimFacingSince[side] = Double.NaN;
@@ -1488,6 +1489,15 @@ public final class AutoSim {
         double[] zone;
         /** Where this robot sets its preloads on the tiles, drawn for RED; null to carry them. */
         double[][] stagedPreloads;
+        /**
+         * The robot's light calls the roll: from its CallNectar until the CatchNectar hold that follows ends, as the
+         * robot's indicator flashes. A human rolling "facing" waits for it on a robot whose Auto calls at all
+         * ({@link #callsNectar}), as the real one watches the light (doc/human-player-playbook.md), so a robot that
+         * stands on the catch spot for another reason (a volley) gets no roll.
+         */
+        boolean callingNectar;
+        /** Whether this robot's Auto has a CallNectar card: without one, "facing" alone cues the roll, as before. */
+        boolean callsNectar;
         FieldSim.Bot body;
         Command auto;
         final List<String> pending = new ArrayList<>();
@@ -1581,6 +1591,7 @@ public final class AutoSim {
             try {
                 drawnFor = (String) autoClass.getField("DRAWN_FOR").get(null);
                 commands = (String[]) autoClass.getField("COMMANDS").get(null);
+                callsNectar = java.util.Arrays.asList(commands).contains("CallNectar");
                 triggers = (String[]) autoClass.getField("TRIGGERS").get(null);
                 startPose = autoClass.getMethod("startPose", boolean.class);
                 build = autoClass.getMethod("build", AutoKit.class, boolean.class);
@@ -2443,8 +2454,8 @@ public final class AutoSim {
                     .command("LaunchOneAimed", LaunchCards.launchOneAimedFeedS, this::launchOneAimed)
                     // The robot's CatchNectar: the intake on until whoever runs the card ends it.
                     .command("CatchNectar", 2.0, this::catchNectar)
-                    // The robot's CallNectar: the indicator light only; nothing on the field.
-                    .command("CallNectar", 0.1, () -> Commands.instant(() -> { }))
+                    // The robot's CallNectar: the indicator light only, which the human player watches (callingNectar).
+                    .command("CallNectar", 0.1, () -> Commands.instant(() -> callingNectar = true))
                     .command("CollectSeen", 2.0, this::collectSeen)
                     .command("SpinUp", 0.1, () -> Commands.instant(this::spinUp))
                     .command("SpinDown", 0.1, () -> Commands.instant(() -> spinning = false))
@@ -2707,7 +2718,10 @@ public final class AutoSim {
                         intakeEnabled = true;
                     })
                     .setDone(() -> false)
-                    .setEnd(end -> intakeEnabled = before[0]);
+                    .setEnd(end -> {
+                        intakeEnabled = before[0];
+                        callingNectar = false;
+                    });
         }
 
         private Command launch(int count) {
