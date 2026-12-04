@@ -2,6 +2,7 @@
   "pp": "TeamCode/autos/l-no-cross.pp",
   "spec": "LNoCrossAuto",
   "design": "real robot",
+  "robot": "19429",
   "seeds": [
     1,
     2,
@@ -111,7 +112,7 @@
     "AutoSource": "l-no-cross.pp",
     "SavedBy": "dustinhans",
     "SavedAt": "2026-11-25T14:41:03.550Z",
-    "SimNote": "sim human rolls on the robot's light (CallNectar), not on facing alone"
+    "SimNote": "sim human rolls on the robot light (CallNectar), on the #899 L-NoCross"
   },
   "usual": true,
   "scenario": "best",
