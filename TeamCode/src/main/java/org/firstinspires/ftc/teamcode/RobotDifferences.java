@@ -145,6 +145,16 @@ public final class RobotDifferences {
                         + " sooner; -1 was good in Panels (mentor, 21 Nov 2026)",
                 () -> GardenGather.driveIn.extraDepthIn = -1.0);
         differs(RobotIdentity.TEAM_19429,
+                "GARDEN gather in one motion (mentor, 3 Dec 2026: no settings to change, make it work): an Auto's"
+                        + " corner gather hands over 1 in out of the corner instead of backing out to GARDEN_STAGING"
+                        + " (0.71 s at 23:54), so R-RightUnderHive goes straight into its wall sweep; and the line-up"
+                        + " (0.69 s) is skipped when the drive in ends within 7 in of it (the Auto's drive ends 4 to 6 in"
+                        + " from its pose, which presses 2 in into the side wall; also the TeleOp button's, only when already that close)",
+                () -> {
+                    GardenGather.back.autoHandOverBackIn = 1.0;
+                    GardenGather.lineUp.atLineUpIn = 7.0;
+                });
+        differs(RobotIdentity.TEAM_19429,
                 "Camera mount: fitted from the Belding and Fruitport logs, the camera read -0.92 in"
                         + " forward and +0.90 in left of the robot (each +/-0.15) at 3.55 / 0.95; 20245's"
                         + " camera reads differently (CameraMount has the method; 22 Nov 2026)",
