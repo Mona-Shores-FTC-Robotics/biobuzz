@@ -21,7 +21,7 @@ public final class RNoCrossAuto {
     public static final String SOURCE = "r-no-cross.pp";
 
     /** When the .pp was saved, Michigan time (empty if unknown); the OpMode's name on the Driver Station ends with it. */
-    public static final String SAVED = "11-21|5:19PM";
+    public static final String SAVED = "12-04|7:14AM";
 
     /** Registered robot commands this Auto uses; checked when the OpMode initialises. */
     public static final String[] COMMANDS = {"GardenGather", "LaunchAll", "PickFlower", "SpinUp"};
@@ -52,15 +52,20 @@ public final class RNoCrossAuto {
         Pose rightStart = p.of(55.6, 7.7, 90);
         Pose wallFlowerStaging = p.of(23.1, 47.2, 180);
         Pose rightAutoHive = p.of(59.2, 20.9, 96.1);
-        Pose gardenStaging = p.of(11.5, 22.1, 270);
         Pose rightPark = p.of(14.5, 98.7, 0);
         Pose leftAutoOffset = p.of(40.7, 121.1, 298.7);
         Pose rightAutoOffset = p.of(32.1, 16.4, 61);
+        Pose rGardenWall = p.of(7, 20.5, 270);
 
         // Other poses the paths need (control points, unnamed endpoints).
         Pose wallFlowerStagingParkControl1 = p.of(26, 75, 0);
         Pose rightAutoOffsetParkControl1 = p.of(25, 45, 0);
-        Pose gardenStagingParkControl1 = p.of(28, 55, 0);
+        Pose rightAutoOffsetToRGardenWallOntoTheAllianceWallTurnedEarlyControl1 = p.of(22, 21, 0);
+        Pose rightAutoOffsetToRGardenWallOntoTheAllianceWallTurnedEarlyControl2 = p.of(15, 20.5, 0);
+        Pose rightAutoOffsetToRGardenWallOntoTheAllianceWallTurnedEarlySegment1Start = p.of(7, 20.5, 61);
+        Pose rGardenWallParkControl1 = p.of(28, 55, 0);
+        Pose rGardenWallToRightAutoOffsetStraightOffTheWallThenTurnSegment1Heading = p.of(32.1, 16.4, 270);
+        Pose rGardenWallToRightAutoOffsetStraightOffTheWallThenTurnSegment2Start = p.of(32.1, 16.4, 270);
         Pose toRightParkControl1 = p.of(15.9972, 48.2988, 0);
         Pose toRightPark_2Control1 = p.of(15.9972, 48.2988, 0);
         Pose toRightPark_3Control1 = p.of(17.9975, 42.698, 0);
@@ -83,9 +88,9 @@ public final class RNoCrossAuto {
         Path wallFlowerStagingPark = Paths.curve(wallFlowerStaging, wallFlowerStagingParkControl1, rightPark).linear(wallFlowerStaging, rightPark);
         Path toRightAutoOffset = Paths.line(wallFlowerStaging, rightAutoOffset).linear(wallFlowerStaging, rightAutoOffset);
         Path rightAutoOffsetPark = Paths.curve(rightAutoOffset, rightAutoOffsetParkControl1, rightPark).linear(rightAutoOffset, rightPark);
-        Path toGardenStaging = Paths.line(rightAutoOffset, gardenStaging).linear(rightAutoOffset, gardenStaging);
-        Path gardenStagingPark = Paths.curve(gardenStaging, gardenStagingParkControl1, rightPark).linear(gardenStaging, rightPark);
-        Path toRightAutoOffsetPath = Paths.line(gardenStaging, rightAutoOffset).linear(gardenStaging, rightAutoOffset);
+        Path rightAutoOffsetToRGardenWallOntoTheAllianceWallTurnedEarly = Paths.curve(rightAutoOffset, rightAutoOffsetToRGardenWallOntoTheAllianceWallTurnedEarlyControl1, rightAutoOffsetToRGardenWallOntoTheAllianceWallTurnedEarlyControl2, rGardenWall).heading(Interpolator.piecewise().until(0.6, Interpolator.linear(rightAutoOffsetToRGardenWallOntoTheAllianceWallTurnedEarlySegment1Start, rGardenWall)).until(1, Interpolator.constant(rGardenWall)));
+        Path rGardenWallPark = Paths.curve(rGardenWall, rGardenWallParkControl1, rightPark).linear(rGardenWall, rightPark);
+        Path rGardenWallToRightAutoOffsetStraightOffTheWallThenTurn = Paths.line(rGardenWall, rightAutoOffset).heading(Interpolator.piecewise().until(0.35, Interpolator.constant(rGardenWallToRightAutoOffsetStraightOffTheWallThenTurnSegment1Heading)).until(1, Interpolator.linear(rGardenWallToRightAutoOffsetStraightOffTheWallThenTurnSegment2Start, rightAutoOffset)));
         Path toRightPark = Paths.curve(rightAutoOffset, toRightParkControl1, rightPark).linear(rightAutoOffset, rightPark);
         Path toRightParkPath = Paths.curve(rightAutoOffset, toRightPark_2Control1, rightPark).linear(rightAutoOffset, rightPark);
         Path toRightParkPath2 = Paths.curve(rightAutoOffset, toRightPark_3Control1, rightPark).linear(rightAutoOffset, rightPark);
@@ -107,9 +112,9 @@ public final class RNoCrossAuto {
                                 kit.when("CellUp").then(
                                         kit.guarded("If CellUp", toRightParkPath, 2.7,
                                                 kit.command("LaunchAll"),
-                                                kit.path("to GARDEN_STAGING", toGardenStaging, 1.4, gardenStagingPark, 2.6),
+                                                kit.path("RIGHT_AUTO_OFFSET to R_GARDEN_WALL (onto the alliance wall, turned early)", rightAutoOffsetToRGardenWallOntoTheAllianceWallTurnedEarly, 1.7, rGardenWallPark, 2.7),
                                                 kit.command("GardenGather", 8),
-                                                kit.path("to RIGHT_AUTO_OFFSET", toRightAutoOffsetPath, 1.4),
+                                                kit.path("R_GARDEN_WALL to RIGHT_AUTO_OFFSET (straight off the wall, then turn)", rGardenWallToRightAutoOffsetStraightOffTheWallThenTurn, 1.7),
                                                 kit.firstOf("RIGHT CELL back up?",
                                                         kit.when("CellUp").then(
                                                                 kit.guarded("If CellUp", toRightPark, 2.7,
