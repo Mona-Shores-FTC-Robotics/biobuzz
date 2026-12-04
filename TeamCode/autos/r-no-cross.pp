@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "timestamp": "2026-12-04T19:58:42.334Z",
+  "timestamp": "2026-12-04T19:59:15.530Z",
   "startPoint": {
     "x": 55.6,
     "y": 7.7,
@@ -219,7 +219,7 @@
     {
       "id": "line-rnc-offset-to-flower",
       "color": "#edc948",
-      "name": "RIGHT_AUTO_OFFSET to WALL_FLOWER_STAGING",
+      "name": "RIGHT_AUTO_OFFSET to R_GARDEN_WALL (second gather)",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
@@ -227,20 +227,20 @@
       "waitAfterName": "",
       "kind": "atomic",
       "endPoint": {
-        "x": 23.1,
-        "y": 47.2
+        "x": 7,
+        "y": 20.5
       },
       "controlPoints": [],
       "heading": {
         "type": "linear",
         "startDeg": 61,
-        "endDeg": 180
+        "endDeg": 270
       }
     },
     {
       "id": "line-mw0c4s3v-i79x23",
       "color": "#9c755f",
-      "name": "WALL_FLOWER_STAGING park",
+      "name": "R_GARDEN_WALL park (second gather)",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
@@ -253,13 +253,13 @@
       },
       "controlPoints": [
         {
-          "x": 26,
-          "y": 75
+          "x": 28,
+          "y": 55
         }
       ],
       "heading": {
         "type": "linear",
-        "startDeg": 180,
+        "startDeg": 270,
         "endDeg": 0
       }
     },
@@ -269,19 +269,19 @@
       "color": "#6b7280",
       "kind": "atomic",
       "endPoint": {
-        "x": 23.1,
-        "y": 47.2
+        "x": 7,
+        "y": 20.5
       },
       "controlPoints": [],
       "heading": {
         "type": "constant",
-        "degrees": 180
+        "degrees": -90
       }
     },
     {
       "id": "line-mw0c4s3r-aq2td0",
       "color": "#9c755f",
-      "name": "WALL_FLOWER_STAGING to RIGHT_AUTO_OFFSET",
+      "name": "R_GARDEN_WALL to RIGHT_AUTO_OFFSET (after the second gather)",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
@@ -294,9 +294,36 @@
       },
       "controlPoints": [],
       "heading": {
-        "type": "linear",
-        "startDeg": 180,
-        "endDeg": 61
+        "type": "piecewise",
+        "startDeg": 270,
+        "endDeg": 61,
+        "degrees": 0,
+        "reverse": false,
+        "piecewiseHeading": {
+          "segments": [
+            {
+              "startProgress": 0,
+              "endProgress": 0.35,
+              "interpolationType": "constant",
+              "reversed": false,
+              "continueFromPrevious": false,
+              "parameters": {
+                "degrees": 270
+              }
+            },
+            {
+              "startProgress": 0.35,
+              "endProgress": 1,
+              "interpolationType": "linear",
+              "reversed": false,
+              "continueFromPrevious": false,
+              "parameters": {
+                "startDeg": 270,
+                "endDeg": 61
+              }
+            }
+          ]
+        }
       }
     },
     {
@@ -337,7 +364,7 @@
       "controlPoints": [],
       "heading": {
         "type": "constant",
-        "degrees": 61
+        "degrees": 421
       }
     },
     {
@@ -378,7 +405,7 @@
       "controlPoints": [],
       "heading": {
         "type": "constant",
-        "degrees": 61
+        "degrees": 421
       }
     },
     {
@@ -1077,11 +1104,6 @@
         7.7,
         90
       ],
-      "WALL_FLOWER_STAGING": [
-        23.1,
-        47.2,
-        180
-      ],
       "RIGHT_AUTO_HIVE": [
         59.2,
         20.9,
@@ -1124,7 +1146,7 @@
       "line-rnc-wait-park-2": "RIGHT_PARK",
       "line-r-no-cross-to-right-auto-hive": "RIGHT_AUTO_HIVE",
       "line-rnc-hive-to-garden": "R_GARDEN_WALL",
-      "line-rnc-offset-to-flower": "WALL_FLOWER_STAGING",
+      "line-rnc-offset-to-flower": "R_GARDEN_WALL",
       "line-rnc-offset-park-3": "RIGHT_PARK"
     },
     "cards": [
@@ -1186,7 +1208,7 @@
               {
                 "id": "c-mw0c4s3r-15n6i",
                 "kind": "action",
-                "name": "PickFlower",
+                "name": "GardenGather",
                 "timeoutS": 8
               },
               {
@@ -1371,8 +1393,7 @@
       "RIGHT_AUTO_HIVE",
       "RIGHT_AUTO_OFFSET",
       "RIGHT_PARK",
-      "RIGHT_START",
-      "WALL_FLOWER_STAGING"
+      "RIGHT_START"
     ],
     "exportName": "R-NoCross"
   }
