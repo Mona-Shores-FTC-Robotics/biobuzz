@@ -311,4 +311,19 @@ public class GardenGatherTest {
             GardenGather.back.autoHandOverBackIn = before;
         }
     }
+
+    @Test
+    public void anAutoCornerGatherDwellsItsOwnTimeOnlyWhenSet() {
+        double before = GardenGather.dwell.autoDwellMs;
+        try {
+            GardenGather.dwell.autoDwellMs = 0;
+            assertEquals("off by default", GardenGather.dwell.dwellMs, GardenGather.dwellMs(false, true), EPS);
+            GardenGather.dwell.autoDwellMs = 500;
+            assertEquals("an Auto's corner gather", 500, GardenGather.dwellMs(false, true), EPS);
+            assertEquals("the button's gather keeps dwellMs", GardenGather.dwell.dwellMs, GardenGather.dwellMs(false, false), EPS);
+            assertEquals("along the wall keeps dwellMs", GardenGather.dwell.dwellMs, GardenGather.dwellMs(true, true), EPS);
+        } finally {
+            GardenGather.dwell.autoDwellMs = before;
+        }
+    }
 }

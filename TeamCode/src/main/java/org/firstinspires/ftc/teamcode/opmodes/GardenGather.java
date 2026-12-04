@@ -395,6 +395,14 @@ public final class GardenGather extends GrabRoutine {
          */
         public double dwellMs = 850;
         /**
+         * An Auto's corner gather's dwell cap, ms, in place of {@link #dwellMs}; 0 (the default) uses
+         * {@link #dwellMs}. The button's gather and the along-the-wall way in always use {@link #dwellMs}.
+         * Why (mentor, 4 Dec 2026): in 19429's one-motion gathers (21:21 to 00:30, 3-4 Dec) the pieces
+         * reached the entrance sensor 0.05 to 0.51 s into the dwell (once 0.79 s), and nothing came in
+         * after; the robot's back out and its wall sweep, intake on, already take what the dwell left.
+         */
+        public double autoDwellMs = 0;
+        /**
          * The dwell ends as soon as the lane is full (the colour sensor's full), as the FLOWER pick's does.
          * Until this switch a gather with a full lane sat out the whole dwell (14 Nov 13:13, 4 held, twice).
          */
@@ -895,7 +903,13 @@ public final class GardenGather extends GrabRoutine {
     @Override protected double inTimeoutMs() { return driveIn.inTimeoutMs; }
     @Override protected double stallProgressIn() { return driveIn.stallProgressIn; }
     @Override protected double stallMs() { return driveIn.stallMs; }
-    @Override protected double dwellMs() { return dwell.dwellMs; }
+    @Override protected double dwellMs() { return dwellMs(alongTheWall, inAuto()); }
+
+    /** {@link Dwell#autoDwellMs} for an Auto's corner gather when set (over 0), else {@link Dwell#dwellMs}. */
+    static double dwellMs(boolean alongTheWall, boolean inAuto) {
+        double auto = nn(dwell.autoDwellMs);
+        return !alongTheWall && inAuto && auto > 0.0 ? auto : dwell.dwellMs;
+    }
     @Override protected double dwellPushPower() { return dwell.dwellPushPower; }
     @Override protected double backSpeed() { return back.backSpeed; }
     @Override protected double unprepAfterBackIn() { return stick.retractAfterBackIn; }

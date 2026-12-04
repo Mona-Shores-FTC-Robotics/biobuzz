@@ -155,6 +155,11 @@ public final class RobotDifferences {
                     GardenGather.lineUp.atLineUpIn = 7.0;
                 });
         differs(RobotIdentity.TEAM_19429,
+                "GARDEN gather in an Auto dwells 0.5 s, not 0.85 (mentor, 4 Dec 2026): in the one-motion gathers"
+                        + " (21:21 to 00:30, 3-4 Dec) the pieces came in 0.05 to 0.51 s into the dwell (once 0.79),"
+                        + " nothing after; the back out and the wall sweep, intake on, take what is left",
+                () -> GardenGather.dwell.autoDwellMs = 500);
+        differs(RobotIdentity.TEAM_19429,
                 "Camera mount: fitted from the Belding and Fruitport logs, the camera read -0.92 in"
                         + " forward and +0.90 in left of the robot (each +/-0.15) at 3.55 / 0.95; 20245's"
                         + " camera reads differently (CameraMount has the method; 22 Nov 2026)",
