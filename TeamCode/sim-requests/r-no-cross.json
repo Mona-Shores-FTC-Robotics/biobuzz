@@ -1,9 +1,9 @@
 {
   "pp": "TeamCode/autos/r-no-cross.pp",
   "spec": "RNoCrossAuto",
-  "design": "real robot",
+  "design": "19429",
   "robot": "19429",
-  "partnerDesign": null,
+  "partnerDesign": "20245",
   "partnerSpeed": null,
   "seeds": [
     1,
@@ -113,7 +113,7 @@
     "AutoSource": "r-no-cross.pp",
     "SavedBy": "dustinhans; LEFT_AUTO_HIVE 0.5 in off the centre line",
     "SavedAt": "2026-11-18T19:45:00+00:00",
-    "SimNote": "R_NC_WAIT (48, 24, 100): volleys turret-aimed; pair with the #899 L-NoCross"
+    "SimNote": "check only: master NoCross pair, R as 19429, L as 20245"
   },
   "usual": true,
   "scenario": "best",
