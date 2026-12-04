@@ -105,6 +105,6 @@
     "NECTAR": "ON"
   },
   "metadata": {
-    "SimNote": "R-RightUnderHive skips the SCORING FLOWER only when volley 2 ends after 20.5 s on the match clock (was 18): on 19429 (3 Dec 23:40) a jam clear and the 4 s feed ended a normal volley 2 at 18.0 s and the skip fired (mentor, 3 Dec 2026)"
+    "SimNote": "R-RightUnderHive sweeps the audience wall after the GARDEN gather: back onto the wall and along it to GARDEN_SWEEP_END (34, 9.8) with the intake on, for the GARDEN piece the gather leaves just past the intake's edge (19429 video, 3 Dec 23:40), then up the corridor (mentor, 3 Dec 2026)"
   }
 }

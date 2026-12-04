@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "timestamp": "2026-12-04T04:30:22.046Z",
+  "timestamp": "2026-12-04T04:34:02.326Z",
   "startPoint": {
     "x": 55.6,
     "y": 7.7,
@@ -103,9 +103,50 @@
       }
     },
     {
+      "id": "garden-sweep",
+      "color": "#b07aa1",
+      "name": "GARDEN_STAGING back onto the audience wall and along it to GARDEN_SWEEP_END (intake on: the GARDEN piece it missed)",
+      "locked": false,
+      "waitBeforeMs": 0,
+      "waitAfterMs": 0,
+      "waitBeforeName": "",
+      "waitAfterName": "",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 34,
+        "y": 9.8
+      },
+      "controlPoints": [
+        {
+          "x": 11.5,
+          "y": 9.8
+        },
+        {
+          "x": 11.5,
+          "y": 9.8
+        },
+        {
+          "x": 13,
+          "y": 9.8
+        },
+        {
+          "x": 16,
+          "y": 9.8
+        },
+        {
+          "x": 20,
+          "y": 9.8
+        }
+      ],
+      "heading": {
+        "type": "constant",
+        "degrees": 270
+      }
+    },
+    {
       "id": "garden-left",
       "color": "#b07aa1",
-      "name": "GARDEN backward up the corridor under the HIVE to R_LEFT_CATCH",
+      "name": "GARDEN_SWEEP_END backward up the corridor under the HIVE to R_LEFT_CATCH",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
@@ -971,9 +1012,50 @@
       }
     },
     {
+      "id": "garden-sweep-2",
+      "color": "#4e79a7",
+      "name": "Short gather: GARDEN_STAGING back onto the audience wall and along it to GARDEN_SWEEP_END (intake on: the GARDEN piece it missed)",
+      "locked": false,
+      "waitBeforeMs": 0,
+      "waitAfterMs": 0,
+      "waitBeforeName": "",
+      "waitAfterName": "",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 34,
+        "y": 9.8
+      },
+      "controlPoints": [
+        {
+          "x": 11.5,
+          "y": 9.8
+        },
+        {
+          "x": 11.5,
+          "y": 9.8
+        },
+        {
+          "x": 13,
+          "y": 9.8
+        },
+        {
+          "x": 16,
+          "y": 9.8
+        },
+        {
+          "x": 20,
+          "y": 9.8
+        }
+      ],
+      "heading": {
+        "type": "constant",
+        "degrees": 270
+      }
+    },
+    {
       "id": "garden-left-2",
       "color": "#4e79a7",
-      "name": "Short gather: GARDEN backward up the corridor under the HIVE to R_LEFT_CATCH",
+      "name": "Short gather: GARDEN_SWEEP_END backward up the corridor under the HIVE to R_LEFT_CATCH",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
@@ -2916,6 +2998,10 @@
     },
     {
       "kind": "path",
+      "lineId": "garden-sweep"
+    },
+    {
+      "kind": "path",
       "lineId": "garden-left"
     },
     {
@@ -3013,6 +3099,10 @@
     {
       "kind": "path",
       "lineId": "link-11"
+    },
+    {
+      "kind": "path",
+      "lineId": "garden-sweep-2"
     },
     {
       "kind": "path",
@@ -3356,6 +3446,11 @@
         14.5,
         117.4,
         0
+      ],
+      "GARDEN_SWEEP_END": [
+        34,
+        9.8,
+        270
       ]
     },
     "pathEnds": {
@@ -3412,7 +3507,9 @@
       "start-hive": "RIGHT_AUTO_HIVE",
       "right-left-park": "LEFT_PARK",
       "tip2-left-park": "LEFT_PARK",
-      "right-left-park-late": "LEFT_PARK"
+      "right-left-park-late": "LEFT_PARK",
+      "garden-sweep": "GARDEN_SWEEP_END",
+      "garden-sweep-2": "GARDEN_SWEEP_END"
     },
     "cards": [
       {
@@ -3453,6 +3550,13 @@
               "IntakeFull"
             ],
             "cards": [
+              {
+                "id": "c-garden-sweep",
+                "kind": "path",
+                "lineId": "garden-sweep",
+                "park": false,
+                "through": true
+              },
               {
                 "id": "c33-garden-left",
                 "kind": "path",
@@ -3644,6 +3748,13 @@
           {
             "afterMs": 100,
             "cards": [
+              {
+                "id": "c-garden-sweep-2",
+                "kind": "path",
+                "lineId": "garden-sweep-2",
+                "park": false,
+                "through": true
+              },
               {
                 "id": "c59-garden-left",
                 "kind": "path",
