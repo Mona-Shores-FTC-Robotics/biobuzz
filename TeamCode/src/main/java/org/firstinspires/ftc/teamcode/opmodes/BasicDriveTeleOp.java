@@ -35,6 +35,8 @@ import org.firstinspires.ftc.teamcode.vision.HiveCellState;
 import org.firstinspires.ftc.teamcode.vision.HiveTracker;
 import org.firstinspires.ftc.teamcode.vision.Vec3;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 
@@ -282,6 +284,8 @@ public class BasicDriveTeleOp extends RobotOpMode {
      * AIM the aim, points behind the arc, where a ball would go back over the robot.
      */
     private boolean arcBlocked;
+    /** The Match page's alerts this loop ({@link #matchAlerts}), one list kept for the OpMode. */
+    private final List<String> alerts = new ArrayList<>();
     /**
      * The turret, or in AIM the aim, points behind the firing arc this loop, whether or not the arc
      * is enforced ({@link TeleOpConfig#enforceFiringArc}): what the robot's orange light shows.
@@ -687,29 +691,18 @@ public class BasicDriveTeleOp extends RobotOpMode {
     }
 
     /**
-     * The Match page's first line: the operator's launch-speed trim, huge ({@link Display#huge},
-     * about twice ordinary text) so the operator reads it in a glance down at the Driver Station;
+     * The Match page's launch trim, giant ({@link Display#giant}, about three times ordinary text) and
+     * at the top beside the aim trim, the two numbers the operator reads most (mentor, 4 Dec 2026);
      * green while trimmed up and red while trimmed down, so a trim left on is never missed and its
-     * direction reads without the sign (mentor, 14 Nov 2026). "TRIM 0" when there is none (mentor,
-     * 7 Nov 2026). The trim is on every shot, Square's included.
+     * direction reads without the sign (mentor, 14 Nov 2026). "LAUNCH 0" when there is none. The trim is
+     * on every shot, Square's included. A robot's own launch speed offset is in the footer
+     * ({@link #footerLine}), so this line never wraps.
      */
     static String launchTrimLine(double trimTps) {
-        return launchTrimLine(trimTps, 0.0);
-    }
-
-    /**
-     * {@link #launchTrimLine(double)} on a robot with a launch speed offset
-     * ({@code LaunchSpeedTable.robotOffsetTicksPerSecond}, its {@code RobotDifferences} line): the offset follows
-     * the trim, "LAUNCH TRIM 0 (robot +35)", so nobody looks for a trim that has moved into the robot's own
-     * number (4 Dec 2026: 20245's +35). The colour is still the trim's. An offset of 0, or NaN, shows nothing.
-     */
-    static String launchTrimLine(double trimTps, double robotOffsetTps) {
-        String robot = robotOffsetTps == 0.0 || Double.isNaN(robotOffsetTps) ? ""
-                : String.format(Locale.US, " (robot %+.0f)", robotOffsetTps);
-        if (trimTps == 0.0) return Display.huge("LAUNCH TRIM 0" + robot, false);
+        if (trimTps == 0.0 || Double.isNaN(trimTps)) return Display.giant("LAUNCH 0", null);
         // Whole ticks unless a step left a fraction (a fine step typed as 2.5): then to 0.1.
-        String format = trimTps == Math.rint(trimTps) ? "LAUNCH TRIM %+.0f" : "LAUNCH TRIM %+.1f";
-        return Display.huge(String.format(Locale.US, format, trimTps) + robot,
+        String format = trimTps == Math.rint(trimTps) ? "LAUNCH %+.0f" : "LAUNCH %+.1f";
+        return Display.giant(String.format(Locale.US, format, trimTps),
                 trimTps > 0.0 ? Display.Level.OK : Display.Level.FAULT);
     }
 
@@ -720,58 +713,69 @@ public class BasicDriveTeleOp extends RobotOpMode {
     }
 
     /**
-     * The Match page's aim trim, huge like the launch trim's and named apart from it (mentor,
-     * 17 Nov 2026: the operator read the launch trim's number as the aim's). L or R and the
-     * degrees, amber while there is one, red past {@link #AIM_TRIM_LOUD_DEG} (mentor, 18 Nov 2026:
-     * a trim run up to +92.5° went unnoticed); plain at 0. Left is the trim's positive direction.
+     * The Match page's aim trim, giant like the launch trim's and the line above it, named apart from it
+     * (mentor, 17 Nov 2026: the operator read the launch trim's number as the aim's): "AIM", L or R and
+     * the degrees, against "LAUNCH" and a signed number. Amber while there is one, red past
+     * {@link #AIM_TRIM_LOUD_DEG} (mentor, 18 Nov 2026: a trim run up to +92.5° went unnoticed); plain
+     * at 0. Left is the trim's positive direction.
      */
     static String aimTrimLine(double trimDeg) {
-        if (trimDeg == 0.0 || Double.isNaN(trimDeg)) return Display.huge("AIM TRIM 0", false);
-        return Display.huge(String.format(Locale.US, "AIM TRIM %s %.1f\u00b0", trimDeg > 0.0 ? "L" : "R",
+        if (trimDeg == 0.0 || Double.isNaN(trimDeg)) return Display.giant("AIM 0", null);
+        return Display.giant(String.format(Locale.US, "AIM %s %.1f\u00b0", trimDeg > 0.0 ? "L" : "R",
                 Math.abs(trimDeg)), Math.abs(trimDeg) > AIM_TRIM_LOUD_DEG ? Display.Level.FAULT : Display.Level.WARN);
     }
 
     /**
-     * Under a red aim trim, what a trim that big most likely means and the fix (mentor, 18 Nov
-     * 2026); null at {@link #AIM_TRIM_LOUD_DEG} or less.
+     * Whether an aim trim is big enough that the turret's zero is the likelier cause (mentor, 18 Nov
+     * 2026): past {@link #AIM_TRIM_LOUD_DEG}, where the alert slot says {@link #ALERT_TURRET_ZERO}.
      */
-    static String aimTrimHint(double trimDeg) {
-        if (Double.isNaN(trimDeg) || Math.abs(trimDeg) <= AIM_TRIM_LOUD_DEG) return null;
-        return Display.statusLine(Display.Level.FAULT, "turret zero off? swing it across its mark to re-zero");
-    }
-
-    /** The Match page's loop time: the last loop, whole milliseconds, huge (mentor, 14 Nov 2026). */
-    static String loopLine(double lastLoopMs) {
-        return Display.huge(Double.isNaN(lastLoopMs) ? "LOOP -- ms" : String.format(Locale.US, "LOOP %.0f ms", lastLoopMs), false);
+    static boolean aimTrimLoud(double trimDeg) {
+        return !Double.isNaN(trimDeg) && Math.abs(trimDeg) > AIM_TRIM_LOUD_DEG;
     }
 
     /**
-     * The Match page's Pinpoint line, so a driver who feels the robot drive oddly can see whether the
-     * Pinpoint is why (mentor, 14 Nov 2026): green OK; red while it is not there or its pose is
-     * lost; amber while it reads again but is not yet confirmed, and amber with the count once it
-     * has lost the pose at any time since INIT.
+     * The Match page's Pinpoint piece of the footer, so a driver who feels the robot drive oddly can see
+     * whether the Pinpoint is why (mentor, 14 Nov 2026): green OK; red while it is not there or its pose
+     * is lost; amber while it reads again but is not yet confirmed, and amber with the count once it has
+     * lost the pose at any time since INIT. A lost Pinpoint also has its own alert above the page
+     * (RobotOpMode).
      */
-    static String pinpointLine(boolean present, PinpointTrust.State trust, int faults) {
-        if (!present) return Display.huge("PINPOINT NONE", Display.Level.FAULT);
+    static String pinpointPiece(boolean present, PinpointTrust.State trust, int faults) {
+        if (!present) return Display.colored("Pinpoint NONE", Display.Level.FAULT);
         switch (trust) {
             case FAULTED:
-                return Display.huge("PINPOINT LOST", Display.Level.FAULT);
+                return Display.colored("Pinpoint LOST", Display.Level.FAULT);
             case TRUSTED:
-                return faults == 0 ? Display.huge("PINPOINT OK", Display.Level.OK)
-                        : Display.huge("PINPOINT " + faults + (faults == 1 ? " FAULT" : " FAULTS"), Display.Level.WARN);
+                return faults == 0 ? Display.colored("Pinpoint OK", Display.Level.OK)
+                        : Display.colored("Pinpoint " + faults + (faults == 1 ? " fault" : " faults"), Display.Level.WARN);
             default:
-                return Display.huge("PINPOINT CHECK", Display.Level.WARN);
+                return Display.colored("Pinpoint CHECK", Display.Level.WARN);
         }
     }
 
     /**
-     * The Match page's line while the operator holds the NECTAR boost, huge, under the launch trim, so the driver
+     * The Match page's last line, small: the Pinpoint ({@link #pinpointPiece}), the last loop's time in
+     * whole milliseconds (mentor, 14 Nov 2026), and a robot's own launch speed offset
+     * ({@code LaunchSpeedTable.robotOffsetTicksPerSecond}, its {@code RobotDifferences} line: "robot +35",
+     * so nobody looks for a trim that has moved into the robot's own number; 4 Dec 2026: 20245's). An
+     * offset of 0, or NaN, shows nothing. Nobody acts on these mid-match, so they are small (mentor,
+     * 4 Dec 2026).
+     */
+    static String footerLine(String pinpointPiece, double lastLoopMs, double robotOffsetTps) {
+        String loop = Double.isNaN(lastLoopMs) ? "loop -- ms" : String.format(Locale.US, "loop %.0f ms", lastLoopMs);
+        String robot = robotOffsetTps == 0.0 || Double.isNaN(robotOffsetTps) ? ""
+                : String.format(Locale.US, " · robot %+.0f", robotOffsetTps);
+        return "<small>" + pinpointPiece + " · " + loop + robot + "</small>";
+    }
+
+    /**
+     * The Match page's line while the operator holds the NECTAR boost, medium, under the trims, so the driver
      * confirms it before firing (Cross): the boost in ticks/s, amber. With the boost at 0 the button does nothing, and the
      * line says so in red. Nothing is shown while the button is up.
      */
     static String nectarBoostLine(double boostTps) {
-        if (!(boostTps > 0.0)) return Display.huge("NECTAR BOOST 0: OFF", Display.Level.FAULT);
-        return Display.huge(String.format(Locale.US, "NECTAR BOOST +%.0f", boostTps), Display.Level.WARN);
+        if (!(boostTps > 0.0)) return Display.medium(Display.colored("NECTAR BOOST 0: OFF", Display.Level.FAULT));
+        return Display.medium(Display.colored(String.format(Locale.US, "NECTAR BOOST +%.0f", boostTps), Display.Level.WARN));
     }
 
     /** For the fire's log line: the NECTAR boost in the launch speed, or that there is none. Pure. */
@@ -1065,45 +1069,32 @@ public class BasicDriveTeleOp extends RobotOpMode {
                 firePressedThisLoop, robot.feedGate.state() == FeedGateSubsystem.State.FEEDING,
                 robot.launcher.launched());
         lightBar();
-        if (arcBlocked) {
-            display.line(arcBlockedLine(turretMode == TurretMode.AIM));
-        } else if (outsideArc) {
-            display.line(outsideArcLine());
-        }
-        if (robot.colorSensor.wrongNectarMayBeIn()) {
-            // The feed gate stays shut to every fire button (FeedGateSubsystem.shutWhile): say why, and the way out.
-            display.line(wrongNectarLine());
-        }
-
-        // The Match page is a glance (mentor, 7 Nov 2026): the operator and the coach read it from
-        // the Driver Station mid-match, so it is a few huge lines and one alert, nothing to parse:
-        // the launch trim at the top, the aim trim at the bottom, so the two are not mistaken.
+        // The Match page is a glance that fits one screen (mentor, 4 Dec 2026; 7 Nov 2026): the operator
+        // and the coach read it from the Driver Station mid-match, so nothing scrolls. The two trims
+        // first and largest, the numbers the operator reads most, named apart (AIM L 1.5°, LAUNCH +10);
+        // then the state in one medium line, our CELL, one alert slot, and a small footer.
         // Everything a person testing wants is on the Robot page (describeRobotPage).
         // TeleOpConfig.practiceReadout: the drill's pick-up and cycle times first, in large type.
         if (TeleOpConfig.practiceReadout) readout.show(display);
-        // The turret mode decides what Circle does, so it is on the Match page in large type.
-        if (!TurretSubsystem.lockedForward) {
-            display.line(turretModeLine(turretMode == TurretMode.AIM));
-        }
-        display.line(launchTrimLine(launcherTrimTps, LaunchSpeedTable.robotOffset()));
-        if (nectarBoostHeld) display.line(nectarBoostLine(nectarBoostTps));
-        display.line(launcherLine(launcherOwner.spinning(), robot.launcher.atSpeed()));
-        display.line(piecesLine(robot.colorSensor.lane().count(), robot.colorSensor.full()));
-        if (fullHold.holds()) display.line(fullHoldLine());
-        if (cellHold.holds()) display.line(cellHoldLine());
-        display.line(OurCell.line(ourCell, ourCellLastSeen, now / 1e9 - ourCellLastSeenS));
-        display.line(loopLine(loopTimer.lastMs()));
-        display.line(pinpointLine(robot.drive.localizerFault() == null, robot.drive.pinpointTrust(), robot.drive.pinpointFaults()));
         // Only with the turret's controls on the gamepad: locked forward there is no aim trim to set.
-        if (!TurretSubsystem.lockedForward) {
-            display.line(aimTrimLine(aimer.trimDeg()));
-            String hint = aimTrimHint(aimer.trimDeg());
-            if (hint != null) display.line(hint);
-        }
-        String alert = matchAlert();
-        if (alert != null) display.line(matchAlertLine(alert));
+        if (!TurretSubsystem.lockedForward) display.line(aimTrimLine(aimer.trimDeg()));
+        display.line(launchTrimLine(launcherTrimTps));
+        if (nectarBoostHeld) display.line(nectarBoostLine(nectarBoostTps));
+        matchAlerts(alerts);
+        if (!alerts.isEmpty()) display.line(matchAlertLine(alerts.get(0)));
+        String also = alsoLine(alerts);
+        if (also != null) display.line(also);
+        // The turret mode decides what Circle does, so it leads the status line.
+        display.line(statusLine(TurretSubsystem.lockedForward ? null : turretModePiece(turretMode == TurretMode.AIM),
+                launcherPiece(launcherOwner.spinning(), robot.launcher.atSpeed()),
+                piecesPiece(robot.colorSensor.lane().count(), robot.colorSensor.full())));
+        display.line(OurCell.line(ourCell, ourCellLastSeen, now / 1e9 - ourCellLastSeenS));
+        // While a reset button is held, its hint takes the footer's place, so the page still fits.
         if (headingReset.pending() || cameraReset.pending() || leftCornerReset.pending() || rightCornerReset.pending()) {
-            display.line(KEEP_HOLDING);
+            display.line(keepHoldingLine());
+        } else {
+            display.line(footerLine(pinpointPiece(robot.drive.localizerFault() == null, robot.drive.pinpointTrust(),
+                    robot.drive.pinpointFaults()), loopTimer.lastMs(), LaunchSpeedTable.robotOffset()));
         }
         recordShot();
         publish();
@@ -1314,94 +1305,113 @@ public class BasicDriveTeleOp extends RobotOpMode {
         showAim();
     }
 
-    /** The Match page's launcher line, huge: READY in green, SPIN in amber, IDLE plain. */
-    static String launcherLine(boolean spinning, boolean atSpeed) {
-        if (!spinning) return Display.huge("IDLE", (Display.Level) null);
-        return atSpeed ? Display.huge("READY", Display.Level.OK)
-                : Display.huge("SPIN", Display.Level.WARN);
+    /** The status line's launcher piece: READY in green, SPIN in amber, IDLE plain. */
+    static String launcherPiece(boolean spinning, boolean atSpeed) {
+        if (!spinning) return "IDLE";
+        return atSpeed ? Display.colored("READY", Display.Level.OK) : Display.colored("SPIN", Display.Level.WARN);
     }
 
     /**
-     * The Match page's turret mode, huge, because it decides what the driver's Circle does: green
-     * AIM, amber LOCKED. Not written on a robot locked forward.
+     * The status line's turret mode piece, because it decides what the driver's Circle does: green AIM
+     * (Circle fires), amber LOCKED (Circle turns, then fires; the Controls page says so). Left out on a
+     * robot locked forward.
      */
-    static String turretModeLine(boolean aim) {
-        return Display.huge(aim ? "AIM: Circle fires" : "LOCKED: Circle turns, then fires",
-                aim ? Display.Level.OK : Display.Level.WARN);
+    static String turretModePiece(boolean aim) {
+        return aim ? Display.colored("AIM", Display.Level.OK) : Display.colored("LOCKED", Display.Level.WARN);
     }
 
-    /** The Match page's line while the firing arc refuses the feed ({@code TeleOpConfig.enforceFiringArc}). */
-    static String arcBlockedLine(boolean aim) {
-        return Display.statusLine(Display.Level.FAULT, "Fire: " + (aim
-                ? "turn the robot: CELL behind the turret's firing arc (or LOCK and hold Circle)"
-                : "turret outside its firing arc: wait for it to come round to the front"));
+    /**
+     * The status line's lane piece: the lane tracker's count, "4 IN", green while the sensor sees the
+     * lane full (the robot's light means the same). Just the number, no "FULL" beside it, which read as a
+     * contradiction when the two disagreed (mentor, 7 Nov 2026). The count is the tracker's guess (data
+     * only, never decided from); a green count under 4 is the tracker missing a piece, plain to the drive
+     * team and the coach, which is how it gets better.
+     */
+    static String piecesPiece(int count, boolean sensorFull) {
+        return Display.colored(count + " IN", sensorFull ? Display.Level.OK : null);
     }
 
-    /** The Match page's line outside the firing arc on a robot whose drivers make the call. */
-    static String outsideArcLine() {
-        return Display.statusLine(Display.Level.WARN, "Fire: outside the turret's firing arc: shots may hit the robot");
+    /**
+     * The Match page's status line, medium, under the trims: the turret mode (null on a robot locked
+     * forward), the launcher, the lane, one row (mentor, 4 Dec 2026: each was a huge line of its own,
+     * and the page ran off the screen).
+     */
+    static String statusLine(String turretModePiece, String launcherPiece, String piecesPiece) {
+        String sep = " \u00b7 ";
+        return Display.medium((turretModePiece != null ? turretModePiece + sep : "") + launcherPiece + sep + piecesPiece);
     }
 
-    /** The Match page's line while wrong NECTAR may be in the lane and the gate is shut to every feed. */
-    static String wrongNectarLine() {
-        return Display.statusLine(Display.Level.FAULT, "Fire: WRONG NECTAR may be in the lane: gate shut. EJECT to clear");
-    }
-
-    /** The Match page's line while {@code TeleOpConfig.fullLoadGate} holds a fire for a full lane. */
-    static String fullHoldLine() {
-        return Display.huge("FIRE: WAITING FOR 4", Display.Level.WARN);
-    }
-
-    /** The Match page's line while {@code TeleOpConfig.holdFireAtDownCell} holds a fire at our CELL down. */
-    static String cellHoldLine() {
-        return Display.huge("FIRE: OUR CELL IS DOWN", Display.Level.WARN);
-    }
-
-    /** {@link #matchAlert}'s texts, most urgent first. */
+    /**
+     * The alert slot's texts, most urgent first ({@link #matchAlerts}): first why a fire button did
+     * nothing, then what needs doing. Each fits one huge row (about 20 characters).
+     */
+    static final String ALERT_TURN_TO_FIRE = "TURN ROBOT TO FIRE";
+    static final String ALERT_WAIT_FOR_ARC = "WAIT: OUT OF ARC";
+    static final String ALERT_OUTSIDE_ARC = "OUT OF ARC: MAY HIT";
+    static final String ALERT_WRONG_NECTAR = "WRONG NECTAR: EJECT";
+    static final String ALERT_WAITING_FOR_4 = "WAITING FOR 4";
+    static final String ALERT_CELL_DOWN = "OUR CELL IS DOWN";
     static final String ALERT_FEED_STUCK = "FEED STUCK: UNJAM";
-    static final String ALERT_TURRET_DROPPED = "TURRET DROPPED: TOGGLE AIM";
+    static final String ALERT_TURRET_DROPPED = "TURRET: TOGGLE AIM";
     static final String ALERT_NO_PINPOINT = "NO PINPOINT";
     static final String ALERT_INTAKE_OFF = "INTAKE OFF";
     static final String ALERT_ROBOT_CENTRIC = "ROBOT-CENTRIC";
     static final String ALERT_SQUARE_REFUSED = "SQUARE REFUSED";
     static final String ALERT_FLOWER_STICK_OUT = "FLOWER STICK OUT";
-    static final String[] MATCH_ALERTS = {ALERT_FEED_STUCK, ALERT_TURRET_DROPPED, ALERT_NO_PINPOINT,
-            ALERT_INTAKE_OFF, ALERT_ROBOT_CENTRIC, ALERT_SQUARE_REFUSED, ALERT_FLOWER_STICK_OUT};
+    static final String ALERT_TURRET_ZERO = "TURRET ZERO OFF?";
+    static final String[] MATCH_ALERTS = {ALERT_TURN_TO_FIRE, ALERT_WAIT_FOR_ARC, ALERT_OUTSIDE_ARC,
+            ALERT_WRONG_NECTAR, ALERT_WAITING_FOR_4, ALERT_CELL_DOWN, ALERT_FEED_STUCK, ALERT_TURRET_DROPPED,
+            ALERT_NO_PINPOINT, ALERT_INTAKE_OFF, ALERT_ROBOT_CENTRIC, ALERT_SQUARE_REFUSED, ALERT_FLOWER_STICK_OUT,
+            ALERT_TURRET_ZERO};
 
-    /** {@link #matchAlert}'s line: huge and amber. */
+    /** The alert slot: the first alert that holds, huge and amber (never red: red is an alliance). */
     static String matchAlertLine(String alert) {
         return Display.huge(alert, Display.Level.WARN);
     }
 
     /**
-     * The Match page's lane line, huge: the lane tracker's count, green while the sensor sees the
-     * lane full (the robot's light means the same). Just the number, no "FULL" beside it, which read
-     * as a contradiction when the two disagreed (mentor, 7 Nov 2026). The count is the tracker's guess
-     * (data only, never decided from); a green count under 4 is the tracker missing a piece, plain to
-     * the drive team and the coach, which is how it gets better.
+     * Under the alert slot, small and amber: every other alert that holds, "also: INTAKE OFF ·
+     * TURRET ZERO OFF?", so a second problem is never hidden behind the first. Null with none.
      */
-    static String piecesLine(int count, boolean sensorFull) {
-        return Display.huge(count + (count == 1 ? " PIECE" : " PIECES"), sensorFull ? Display.Level.OK : null);
+    static String alsoLine(List<String> alerts) {
+        if (alerts.size() < 2) return null;
+        StringBuilder b = new StringBuilder("also: ");
+        for (int i = 1; i < alerts.size(); i++) b.append(i > 1 ? " \u00b7 " : "").append(alerts.get(i));
+        return Display.small(b.toString(), Display.Level.WARN);
+    }
+
+    /** The last line while a reset button is held, small, in the footer's place. */
+    static String keepHoldingLine() {
+        return Display.small(KEEP_HOLDING, null);
     }
 
     /**
-     * The one thing that needs doing, most urgent first, or null: the Match page's fourth line, huge
-     * and amber. A lost Pinpoint has its own alert above the page (RobotOpMode).
+     * Every alert that holds, most urgent first, into {@code out} (cleared first): the alert slot shows
+     * the first and {@link #alsoLine} the rest. A fire button that did nothing says why first. A lost
+     * Pinpoint has its own alert above the page (RobotOpMode).
      */
-    private String matchAlert() {
+    private void matchAlerts(List<String> out) {
+        out.clear();
+        if (arcBlocked) out.add(turretMode == TurretMode.AIM ? ALERT_TURN_TO_FIRE : ALERT_WAIT_FOR_ARC);
+        else if (outsideArc) out.add(ALERT_OUTSIDE_ARC);
+        // The feed gate stays shut to every fire button (FeedGateSubsystem.shutWhile): say why, and the way out.
+        if (robot.colorSensor.wrongNectarMayBeIn()) out.add(ALERT_WRONG_NECTAR);
+        if (fullHold.holds()) out.add(ALERT_WAITING_FOR_4);
+        if (cellHold.holds()) out.add(ALERT_CELL_DOWN);
         // The throat beam sees a ball held at the wheels, or none coming with the lane holding:
         // unjam (hold) backs it out. Only with the beam fitted (BeamBreakSubsystem).
-        if (robot.beams.feedStuck()) return ALERT_FEED_STUCK;
+        if (robot.beams.feedStuck()) out.add(ALERT_FEED_STUCK);
         // A dropped hold stays dropped until a new request (Fruitport, 21 Nov 2026: 19429's turret
         // dropped 0.7 s into one TeleOp and fired blind for the rest of it, the Robot page's note
         // unread). The AIM / LOCKED toggle asks again.
-        if (!TurretSubsystem.lockedForward && robot.turret.faultNote() != null) return ALERT_TURRET_DROPPED;
-        if (!robot.drive.hasHeading() && !robot.drive.pinpointLost()) return ALERT_NO_PINPOINT;
-        if (TeleOpConfig.intakeAlwaysOn && !intakeRunning()) return ALERT_INTAKE_OFF;
-        if (robotCentric() || !robot.drive.isFieldCentric()) return ALERT_ROBOT_CENTRIC;
-        if (launchSpot.refused()) return ALERT_SQUARE_REFUSED;
-        if (robot.flowerStick.extended() || robot.flowerStick.waitingToClear()) return ALERT_FLOWER_STICK_OUT;
-        return null;
+        if (!TurretSubsystem.lockedForward && robot.turret.faultNote() != null) out.add(ALERT_TURRET_DROPPED);
+        if (!robot.drive.hasHeading() && !robot.drive.pinpointLost()) out.add(ALERT_NO_PINPOINT);
+        if (TeleOpConfig.intakeAlwaysOn && !intakeRunning()) out.add(ALERT_INTAKE_OFF);
+        if (robotCentric() || !robot.drive.isFieldCentric()) out.add(ALERT_ROBOT_CENTRIC);
+        if (launchSpot.refused()) out.add(ALERT_SQUARE_REFUSED);
+        if (robot.flowerStick.extended() || robot.flowerStick.waitingToClear()) out.add(ALERT_FLOWER_STICK_OUT);
+        // A trim that big most likely means the turret's zero is off: swing it across its mark (mentor, 18 Nov 2026).
+        if (!TurretSubsystem.lockedForward && aimTrimLoud(aimer.trimDeg())) out.add(ALERT_TURRET_ZERO);
     }
 
     /** The intake is running, or waiting on a full lane, rather than off. */

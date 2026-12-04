@@ -18,29 +18,30 @@ import java.util.Set;
  */
 public class MatchPageExportTest {
 
-    /** The lines exactly as {@code onLoop} built them inline before the extract (c3a6327). */
+    /** The status line's pieces and the alert slot's texts, as the one-screen page has them (4 Dec 2026). */
     @Test
-    public void extractedLinesAreTheOldOnes() {
-        assertEquals(Display.huge("AIM: Circle fires", Display.Level.OK), BasicDriveTeleOp.turretModeLine(true));
-        assertEquals(Display.huge("LOCKED: Circle turns, then fires", Display.Level.WARN), BasicDriveTeleOp.turretModeLine(false));
-        assertEquals(Display.huge("IDLE", (Display.Level) null), BasicDriveTeleOp.launcherLine(false, true));
-        assertEquals(Display.huge("SPIN", Display.Level.WARN), BasicDriveTeleOp.launcherLine(true, false));
-        assertEquals(Display.huge("READY", Display.Level.OK), BasicDriveTeleOp.launcherLine(true, true));
-        assertEquals(Display.statusLine(Display.Level.FAULT,
-                "Fire: turn the robot: CELL behind the turret's firing arc (or LOCK and hold Circle)"), BasicDriveTeleOp.arcBlockedLine(true));
-        assertEquals(Display.statusLine(Display.Level.FAULT,
-                "Fire: turret outside its firing arc: wait for it to come round to the front"), BasicDriveTeleOp.arcBlockedLine(false));
-        assertEquals(Display.statusLine(Display.Level.WARN, "Fire: outside the turret's firing arc: shots may hit the robot"),
-                BasicDriveTeleOp.outsideArcLine());
-        assertEquals(Display.statusLine(Display.Level.FAULT, "Fire: WRONG NECTAR may be in the lane: gate shut. EJECT to clear"),
-                BasicDriveTeleOp.wrongNectarLine());
-        assertEquals(Display.huge("FIRE: WAITING FOR 4", Display.Level.WARN), BasicDriveTeleOp.fullHoldLine());
-        assertEquals(Display.huge("FIRE: OUR CELL IS DOWN", Display.Level.WARN), BasicDriveTeleOp.cellHoldLine());
+    public void theStatusLineAndTheAlerts() {
+        assertEquals(Display.medium(Display.colored("AIM", Display.Level.OK) + " \u00b7 "
+                        + Display.colored("READY", Display.Level.OK) + " \u00b7 " + Display.colored("4 IN", Display.Level.OK)),
+                BasicDriveTeleOp.statusLine(BasicDriveTeleOp.turretModePiece(true), BasicDriveTeleOp.launcherPiece(true, true),
+                        BasicDriveTeleOp.piecesPiece(4, true)));
+        assertEquals(Display.medium("IDLE \u00b7 2 IN"),
+                BasicDriveTeleOp.statusLine(null, BasicDriveTeleOp.launcherPiece(false, true), BasicDriveTeleOp.piecesPiece(2, false)));
+        assertEquals(Display.colored("LOCKED", Display.Level.WARN), BasicDriveTeleOp.turretModePiece(false));
+        assertEquals(Display.colored("SPIN", Display.Level.WARN), BasicDriveTeleOp.launcherPiece(true, false));
         assertEquals(Display.huge("SQUARE REFUSED", Display.Level.WARN), BasicDriveTeleOp.matchAlertLine("SQUARE REFUSED"));
-        String[] alerts = {"FEED STUCK: UNJAM", "TURRET DROPPED: TOGGLE AIM", "NO PINPOINT", "INTAKE OFF",
-                "ROBOT-CENTRIC", "SQUARE REFUSED", "FLOWER STICK OUT"};
+        String[] alerts = {"TURN ROBOT TO FIRE", "WAIT: OUT OF ARC", "OUT OF ARC: MAY HIT", "WRONG NECTAR: EJECT",
+                "WAITING FOR 4", "OUR CELL IS DOWN", "FEED STUCK: UNJAM", "TURRET: TOGGLE AIM", "NO PINPOINT",
+                "INTAKE OFF", "ROBOT-CENTRIC", "SQUARE REFUSED", "FLOWER STICK OUT", "TURRET ZERO OFF?"};
         assertEquals(java.util.Arrays.asList(alerts), java.util.Arrays.asList(BasicDriveTeleOp.MATCH_ALERTS));
+        for (String a : alerts) {
+            assertEquals(a + " fits one huge row", Display.HUGE_SCALE, Display.rows(BasicDriveTeleOp.matchAlertLine(a)), 1e-9);
+        }
+        assertEquals(null, BasicDriveTeleOp.alsoLine(java.util.Collections.singletonList("INTAKE OFF")));
+        assertEquals(Display.small("also: INTAKE OFF \u00b7 TURRET ZERO OFF?", Display.Level.WARN),
+                BasicDriveTeleOp.alsoLine(java.util.Arrays.asList("WAITING FOR 4", "INTAKE OFF", "TURRET ZERO OFF?")));
         assertEquals("Keep holding (0.5 s) to reset…", BasicDriveTeleOp.KEEP_HOLDING);
+        assertEquals("<small>Keep holding (0.5 s) to reset…</small>", BasicDriveTeleOp.keepHoldingLine());
         assertEquals("<b>MATCH</b>  <small>(1/3 · Share (Back) for next page)</small>", Display.headerLine(Display.Page.MATCH));
     }
 
@@ -53,31 +54,33 @@ public class MatchPageExportTest {
             }
         }
         List<String> lines = new ArrayList<>();
-        for (boolean b : new boolean[]{true, false}) {
-            lines.add(BasicDriveTeleOp.turretModeLine(b));
-            lines.add(BasicDriveTeleOp.arcBlockedLine(b));
-            for (boolean c : new boolean[]{true, false}) lines.add(BasicDriveTeleOp.launcherLine(b, c));
-            for (int n = 0; n <= 4; n++) lines.add(BasicDriveTeleOp.piecesLine(n, b));
+        for (String mode : new String[]{null, BasicDriveTeleOp.turretModePiece(true), BasicDriveTeleOp.turretModePiece(false)}) {
+            for (boolean spinning : new boolean[]{true, false}) {
+                for (boolean atSpeed : new boolean[]{true, false}) {
+                    for (int n = 0; n <= 4; n++) {
+                        for (boolean full : new boolean[]{true, false}) {
+                            lines.add(BasicDriveTeleOp.statusLine(mode, BasicDriveTeleOp.launcherPiece(spinning, atSpeed),
+                                    BasicDriveTeleOp.piecesPiece(n, full)));
+                        }
+                    }
+                }
+            }
         }
-        lines.add(BasicDriveTeleOp.outsideArcLine());
-        lines.add(BasicDriveTeleOp.wrongNectarLine());
-        lines.add(BasicDriveTeleOp.fullHoldLine());
-        lines.add(BasicDriveTeleOp.cellHoldLine());
-        lines.add(BasicDriveTeleOp.KEEP_HOLDING);
+        lines.add(BasicDriveTeleOp.keepHoldingLine());
         for (String a : BasicDriveTeleOp.MATCH_ALERTS) lines.add(BasicDriveTeleOp.matchAlertLine(a));
         for (int t = -150; t <= 150; t += 5) lines.add(BasicDriveTeleOp.launchTrimLine(t));
-        for (double d : MatchPageExport.aimTrims()) {
-            lines.add(BasicDriveTeleOp.aimTrimLine(d));
-            String hint = BasicDriveTeleOp.aimTrimHint(d);
-            if (hint != null) lines.add(hint);
-        }
+        for (double d : MatchPageExport.aimTrims()) lines.add(BasicDriveTeleOp.aimTrimLine(d));
         for (int i = -20; i <= 20; i++) lines.add(BasicDriveTeleOp.aimTrimLine(i * 0.5));
         lines.add(BasicDriveTeleOp.aimTrimLine(-180.0));
         lines.add(BasicDriveTeleOp.aimTrimLine(180.0));
-        lines.add(BasicDriveTeleOp.loopLine(Double.NaN));
-        lines.add(BasicDriveTeleOp.pinpointLine(false, PinpointTrust.State.TRUSTED, 0));
-        for (PinpointTrust.State s : PinpointTrust.State.values()) lines.add(BasicDriveTeleOp.pinpointLine(true, s, 0));
-        lines.add(BasicDriveTeleOp.pinpointLine(true, PinpointTrust.State.TRUSTED, 1));
+        List<String> pins = new ArrayList<>();
+        pins.add(BasicDriveTeleOp.pinpointPiece(false, PinpointTrust.State.TRUSTED, 0));
+        for (PinpointTrust.State s : PinpointTrust.State.values()) pins.add(BasicDriveTeleOp.pinpointPiece(true, s, 0));
+        pins.add(BasicDriveTeleOp.pinpointPiece(true, PinpointTrust.State.TRUSTED, 1));
+        for (String pin : pins) {
+            lines.add(BasicDriveTeleOp.footerLine(pin, Double.NaN, 0.0));
+            lines.add(BasicDriveTeleOp.footerLine(pin, Double.NaN, 35.0));
+        }
         for (OurCell.Reading now : OurCell.Reading.values()) {
             for (OurCell.Reading last : OurCell.Reading.values()) {
                 for (int age = 0; age <= 8; age++) lines.add(OurCell.line(now, last, age));

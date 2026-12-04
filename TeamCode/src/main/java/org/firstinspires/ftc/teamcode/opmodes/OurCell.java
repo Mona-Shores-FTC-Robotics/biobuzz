@@ -50,20 +50,19 @@ final class OurCell {
     static final double MEMORY_S = 8.0;
 
     /**
-     * The Match page's line, huge: seen now, green UP or amber DOWN; not seen now but seen within
-     * {@link #MEMORY_S}, the last reading plain with its age; otherwise ?.
+     * The Match page's line, medium (mentor, 4 Dec 2026: huge ran the page off the screen): seen now,
+     * green UP or amber DOWN; not seen now but seen within {@link #MEMORY_S}, the last reading plain with its age; otherwise ?.
      *
      * @param now      this loop's reading
      * @param lastSeen the last UP or DOWN reading, or UNKNOWN
      * @param ageS     seconds since {@code lastSeen}; NaN when none
      */
     static String line(Reading now, Reading lastSeen, double ageS) {
-        if (now == Reading.UP) return Display.huge("OUR CELL UP", Display.Level.OK);
-        if (now == Reading.DOWN) return Display.huge("OUR CELL DOWN: LOAD 4", Display.Level.WARN);
+        if (now == Reading.UP) return Display.medium(Display.colored("OUR CELL UP", Display.Level.OK));
+        if (now == Reading.DOWN) return Display.medium(Display.colored("OUR CELL DOWN: LOAD 4", Display.Level.WARN));
         if (lastSeen != Reading.UNKNOWN && ageS >= 0.0 && ageS <= MEMORY_S) {
-            return Display.huge(String.format(java.util.Locale.US, "OUR CELL %s? (%.0f s ago)", lastSeen, ageS),
-                    (Display.Level) null);
+            return Display.medium(String.format(java.util.Locale.US, "OUR CELL %s? (%.0f s ago)", lastSeen, ageS));
         }
-        return Display.huge("OUR CELL ?", (Display.Level) null);
+        return Display.medium("OUR CELL ?");
     }
 }
