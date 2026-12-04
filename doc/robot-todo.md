@@ -663,7 +663,7 @@ missed shot, so the checks below in this order decide it.
 - [ ] **The NECTAR 2 shot:** `LaunchOneAimed` from 109° at `NECTAR_RIGHT_CATCH`, the turret about 45° right of
       forward. Five times. **Good:** the NECTAR goes in and the log's `LaunchOneAimed fed … 1 shots detected`.
 - [ ] **The NECTAR shot's speed boost** (20245 first, the fixed-wheel launcher with the flat hood; NECTAR row ON;
-      Panels → LaunchCards → `launchOneAimedBoostTicksPerSecond`, 110 to start, 0 is off; branch
+      Panels → LauncherSubsystem → `nectarBoostTicksPerSecond`, 110 to start, 0 is off; branch
       `claude/launch-one-aimed-nectar-boost`). `LaunchOneAimed` asks for the launch speed plus this number, and
       nothing else does. From `NECTAR_LEFT_CATCH`, then from `NECTAR_RIGHT_CATCH`, fire the human player's NECTAR
       five times at each of 0, 110 and steps of 20 either side of where it starts to score, filmed. **Good:** a boost
@@ -674,6 +674,15 @@ missed shot, so the checks below in this order decide it.
       and waits for it (no POLLEN flies long). **Report** the boost, per spot if they differ, and whether 19429
       needs another (a `RobotDifferences` line); the number goes to the PR. **Stop:** no boost up to 400 (the cap)
       scores: the NECTAR's miss is not speed alone, say where it lands.
+- [ ] **The operator's NECTAR boost in TeleOp** (same branch and number; Basic Drive, 20245 first, a load of NECTAR
+      only, HIVE upright). The operator holds D-pad up, the Match page shows `NECTAR BOOST +N`, the launcher line
+      goes back to READY, then the driver fires (Circle). From each spot where POLLEN scores without the boost
+      (the Square spots, and one long shot), five NECTAR loads with the boost held and two without. **Good:** the
+      NECTAR scores with it held from the spots POLLEN scores from without it, and a POLLEN load right after,
+      button up, still scores. The log's `fire (…): … NECTAR boost held +N` and `NECTAR boost held: …` / `let go`
+      lines say what each volley ran. **Report** the boost found, whether it is the Auto shot's, and whether it
+      holds over the ranges (if the far spots want more, say by how much: one number may not do). **Stop:** the
+      operator cannot hold it and trim or toggle at once: say which button it should be instead.
 - [ ] **R's park back under the HIVE** (`R_RIGHT_CATCH` nose first to `LEFT_PARK`). Five runs, filmed from the end
       of the field. **Good:** about 4.1 s, clear of the HIVE's foot bar (2.2 in in the plan) and short of the centre
       line (1.2 in). **Stop:** it touches the foot bar or reaches over the line: the clearance to the PR, and the

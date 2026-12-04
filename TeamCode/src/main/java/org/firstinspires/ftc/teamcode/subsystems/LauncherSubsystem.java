@@ -156,6 +156,41 @@ public class LauncherSubsystem implements Subsystem {
     /** As {@link #leftTrimTicksPerSecond}, for the right wheel. */
     public static double rightTrimTicksPerSecond = 0.0;
 
+    /**
+     * The NECTAR boost, ticks per second: added to the launch speed for a shot a person or an Auto knows is NECTAR,
+     * and for nothing else. Two things read it: an Auto's {@code LaunchOneAimed} (the human player's NECTAR, fired
+     * one at a time: {@code LaunchCards}), and the TeleOp while the operator holds the NECTAR boost button
+     * ({@code Action.NECTAR_BOOST}). No sensor chooses it: the lane tracker labels a real NECTAR at the gate
+     * correctly only about half the time. <b>0 is off</b>: every launch is at the speed it had before this number,
+     * and the button does nothing. NaN or below 0 counts as 0, and it is capped at {@link #MAX_NECTAR_BOOST_TPS}
+     * ({@link #nectarBoost()}). The subsystem itself never adds it: a caller asks for the boosted speed with
+     * {@link #spinUp(double)}, so {@link #atSpeed()} is about the boosted speed.
+     *
+     * <p><b>110 is a starting value to tune, not a measured one.</b> Where it comes from (20245's TeleOp logs of
+     * 3 Dec 2026, 683 counted shots, the fixed-wheel launcher with the flat hood): a POLLEN pulls the wheels down
+     * about 95 ticks/s (median), a NECTAR about 204 (main cluster 160 to 260), so a NECTAR most likely leaves about
+     * 110 ticks/s slower than a POLLEN at the same setting, and it flies low at the speed a POLLEN scores at. That
+     * last step is an inference from the dips, not a measured release speed. The checks that find the number are in
+     * {@code doc/robot-todo.md}.
+     */
+    public static double nectarBoostTicksPerSecond = 110.0;
+
+    /**
+     * The most {@link #nectarBoostTicksPerSecond} may add, ticks per second: a guard against a Panels typo (1100
+     * for 110), not a measured limit. About twice the NECTAR's whole dip.
+     */
+    public static final double MAX_NECTAR_BOOST_TPS = 400.0;
+
+    /**
+     * {@link #nectarBoostTicksPerSecond} as its callers use it: 0 for NaN or below 0, never above
+     * {@link #MAX_NECTAR_BOOST_TPS}. Pure.
+     */
+    public static double nectarBoost() {
+        double boost = nectarBoostTicksPerSecond;
+        if (!(boost > 0.0)) return 0.0;
+        return Math.min(boost, MAX_NECTAR_BOOST_TPS);
+    }
+
     /** How close each wheel must be to its own target, ticks per second, to count as at speed. */
     public static double toleranceTicksPerSecond = 60.0;
 

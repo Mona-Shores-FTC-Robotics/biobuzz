@@ -11,6 +11,7 @@ import com.pedropathing.math.Pose;
 
 import org.firstinspires.ftc.teamcode.autokit.AutoRegistry;
 
+import org.firstinspires.ftc.teamcode.subsystems.LauncherSubsystem;
 import org.junit.Before;
 import org.junit.Test;
 
@@ -63,7 +64,7 @@ public class LaunchCardsTest {
         LaunchCards.launchAllFeedS = 2.0;
         LaunchCards.firstLaunchAllFeedS = 2.0;
         LaunchCards.launchOneFeedS = 0.5;
-        LaunchCards.launchOneAimedBoostTicksPerSecond = 110.0;
+        LauncherSubsystem.nectarBoostTicksPerSecond = 110.0;
         cards = new LaunchCards(
                 new LaunchCards.Launcher() {
                     @Override public void spinUp() { spinning = true; log.add("spinUp"); }
@@ -284,7 +285,7 @@ public class LaunchCardsTest {
 
     @Test
     public void aBoostOfZeroIsThePlainSpinUp() {
-        LaunchCards.launchOneAimedBoostTicksPerSecond = 0.0;
+        LauncherSubsystem.nectarBoostTicksPerSecond = 0.0;
         FakeShot shot = new FakeShot();
         shot.onTarget = true;
         atSpeed = true;
@@ -298,16 +299,16 @@ public class LaunchCardsTest {
 
     @Test
     public void theBoostIsGuardedAgainstBadInput() {
-        LaunchCards.launchOneAimedBoostTicksPerSecond = Double.NaN;
-        assertEquals(0.0, LaunchCards.launchOneAimedBoost(), EPS);
-        LaunchCards.launchOneAimedBoostTicksPerSecond = -50.0;
-        assertEquals(0.0, LaunchCards.launchOneAimedBoost(), EPS);
-        LaunchCards.launchOneAimedBoostTicksPerSecond = Double.POSITIVE_INFINITY;
-        assertEquals(LaunchCards.MAX_LAUNCH_ONE_AIMED_BOOST_TPS, LaunchCards.launchOneAimedBoost(), EPS);
-        LaunchCards.launchOneAimedBoostTicksPerSecond = 1100.0;
-        assertEquals("a typo is capped", LaunchCards.MAX_LAUNCH_ONE_AIMED_BOOST_TPS, LaunchCards.launchOneAimedBoost(), EPS);
-        LaunchCards.launchOneAimedBoostTicksPerSecond = 140.0;
-        assertEquals(140.0, LaunchCards.launchOneAimedBoost(), EPS);
+        LauncherSubsystem.nectarBoostTicksPerSecond = Double.NaN;
+        assertEquals(0.0, LauncherSubsystem.nectarBoost(), EPS);
+        LauncherSubsystem.nectarBoostTicksPerSecond = -50.0;
+        assertEquals(0.0, LauncherSubsystem.nectarBoost(), EPS);
+        LauncherSubsystem.nectarBoostTicksPerSecond = Double.POSITIVE_INFINITY;
+        assertEquals(LauncherSubsystem.MAX_NECTAR_BOOST_TPS, LauncherSubsystem.nectarBoost(), EPS);
+        LauncherSubsystem.nectarBoostTicksPerSecond = 1100.0;
+        assertEquals("a typo is capped", LauncherSubsystem.MAX_NECTAR_BOOST_TPS, LauncherSubsystem.nectarBoost(), EPS);
+        LauncherSubsystem.nectarBoostTicksPerSecond = 140.0;
+        assertEquals(140.0, LauncherSubsystem.nectarBoost(), EPS);
     }
 
     @Test

@@ -3,6 +3,7 @@ package org.firstinspires.ftc.teamcode.opmodes;
 import org.firstinspires.ftc.teamcode.controls.ControlsExport;
 import org.firstinspires.ftc.teamcode.controls.Display;
 import org.firstinspires.ftc.teamcode.localization.PinpointTrust;
+import org.firstinspires.ftc.teamcode.subsystems.LauncherSubsystem;
 
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -77,6 +78,10 @@ public final class MatchPageExport {
             launchTrim.add(String.valueOf(t), BasicDriveTeleOp.launchTrimLine(t));
         }
         rows.add(launchTrim);
+        rows.add(new Row("nectarBoost", "While the operator holds the NECTAR boost (D-pad up): the boost in the launch"
+                + " speed, ticks/s; \"off\" while LauncherSubsystem.nectarBoostTicksPerSecond is 0.")
+                .add("held", BasicDriveTeleOp.nectarBoostLine(LauncherSubsystem.nectarBoost()))
+                .add("off", BasicDriveTeleOp.nectarBoostLine(0.0)));
         rows.add(new Row("launcher", "Always: IDLE while nothing spins the launcher, SPIN while it spins up, READY at speed.")
                 .add("IDLE", BasicDriveTeleOp.launcherLine(false, false))
                 .add("SPIN", BasicDriveTeleOp.launcherLine(true, false))

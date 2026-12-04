@@ -304,6 +304,11 @@ public class BasicDriveTeleOp extends RobotOpMode {
     private boolean aimTrimCapLogged;
     /** The same for the launch speed trim's cap. */
     private boolean launcherTrimCapLogged;
+    /** The operator's NECTAR boost in the launch speed this loop, ticks/s: 0 unless the button is held. */
+    private double nectarBoostTps;
+    private boolean nectarBoostHeld;
+    /** The boost in the launch speed last sent to the wheels ({@link #sendLaunchSpeed()}). */
+    private double sentNectarBoostTps;
     /** This fire hold has had its arc-refusal rumble: once per hold, however often the arc flaps. */
     private boolean arcRumbled;
     private String poseNote;
@@ -428,6 +433,7 @@ public class BasicDriveTeleOp extends RobotOpMode {
         controls.on(Action.LAUNCHER_TRIM_DOWN).onPress(() -> trimLauncher(-1));
         controls.on(Action.LAUNCHER_TRIM_UP).onPress(() -> trimLauncher(+1));
         controls.on(Action.LAUNCHER_TRIM_RESET).onPress(this::resetLauncherTrim);
+        controls.note(Action.NECTAR_BOOST);
         controls.note(Action.FINE_TRIM);
         controls.on(Action.FLOWER_STICK).onPress(robot.flowerStick::toggle);
         controls.on(Action.TRIM_LEFT).onPress(() -> trim(+1));
@@ -579,6 +585,7 @@ public class BasicDriveTeleOp extends RobotOpMode {
 
     /** The launch speed to the wheels, and remembered as the one sent ({@link #reapplyLaunchSpeed}). */
     private void sendLaunchSpeed() {
+        sentNectarBoostTps = nectarBoostTps;
         sentLaunchTps = launchSpeed();
         robot.launcher.spinUp(sentLaunchTps);
     }
@@ -593,14 +600,34 @@ public class BasicDriveTeleOp extends RobotOpMode {
     private void reapplyLaunchSpeed() {
         if (launchingEnded()) return;
         double now = launchSpeed();
+        // The NECTAR boost is the one change that goes through a feed: letting go mid-volley is the plain speed
+        // at once, and pressing it is the boosted one.
+        boolean boostMoved = Double.compare(nectarBoostTps, sentNectarBoostTps) != 0;
         if (!resendLaunchSpeed(launcherOwner.spinning(), robot.feeder.state() == FeederSubsystem.State.FEED,
-                sentLaunchTps, now)) {
+                sentLaunchTps, now, boostMoved)) {
             return;
         }
         double was = sentLaunchTps;
         sendLaunchSpeed();
-        log.event(String.format(Locale.US, "launcher: launch speed %.0f ticks/s, was %.0f (a setting changed while spinning)",
-                now, was));
+        log.event(String.format(Locale.US, "launcher: launch speed %.0f ticks/s, was %.0f (%s)", now, was,
+                boostMoved ? nectarBoostTps > 0.0 ? "the NECTAR boost held" : "the NECTAR boost let go"
+                        : "a setting changed while spinning"));
+    }
+
+    /**
+     * The operator's NECTAR boost, once per loop before the launch speed is used: the shared boost
+     * ({@code LauncherSubsystem.nectarBoost()}) while the button is held, 0 the moment it is not. Nothing latches.
+     * One log line per press and release, whether or not the launcher spins.
+     */
+    private void updateNectarBoost() {
+        boolean held = controls.held(Action.NECTAR_BOOST);
+        nectarBoostTps = held ? LauncherSubsystem.nectarBoost() : 0.0;
+        if (held != nectarBoostHeld) {
+            nectarBoostHeld = held;
+            log.event(held ? String.format(Locale.US, "NECTAR boost held: +%.0f ticks/s, launch speed %.0f%s",
+                    nectarBoostTps, launchSpeed(), nectarBoostTps > 0.0 ? "" : " (the boost is 0: the button does nothing)")
+                    : String.format(Locale.US, "NECTAR boost let go: launch speed %.0f", launchSpeed()));
+        }
     }
 
     /**
@@ -608,18 +635,28 @@ public class BasicDriveTeleOp extends RobotOpMode {
      * {@code now} not the speed last sent. Pure, so a test can check it.
      */
     static boolean resendLaunchSpeed(boolean spinning, boolean feeding, double sent, double now) {
-        return spinning && !feeding && !Double.isNaN(now) && !Double.isNaN(sent) && Double.compare(now, sent) != 0;
+        return resendLaunchSpeed(spinning, feeding, sent, now, false);
+    }
+
+    /**
+     * As {@link #resendLaunchSpeed(boolean, boolean, double, double)}, but a change that is the operator's NECTAR
+     * boost pressed or let go ({@code boostMoved}) is sent during a feed too. Pure.
+     */
+    static boolean resendLaunchSpeed(boolean spinning, boolean feeding, double sent, double now, boolean boostMoved) {
+        return spinning && (!feeding || boostMoved) && !Double.isNaN(now) && !Double.isNaN(sent)
+                && Double.compare(now, sent) != 0;
     }
 
     /**
      * The launch speed: the speed table's for the range ({@link #updateTableSpeed()}), else the
-     * configured one, plus the operator's trim, never below zero.
+     * configured one, plus the operator's trim, plus the NECTAR boost while the operator holds its button
+     * ({@link #updateNectarBoost()}), never below zero.
      */
     private double launchSpeed() {
         // The table's answer already carries this robot's offset; the configured speed takes it here.
         double base = Double.isNaN(tableTps)
                 ? LauncherSubsystem.targetTicksPerSecond + LaunchSpeedTable.robotOffset() : tableTps;
-        return Math.max(0.0, base + launcherTrimTps);
+        return Math.max(0.0, base + launcherTrimTps + nectarBoostTps);
     }
 
     /**
@@ -711,6 +748,22 @@ public class BasicDriveTeleOp extends RobotOpMode {
             default:
                 return Display.huge("PINPOINT CHECK", Display.Level.WARN);
         }
+    }
+
+    /**
+     * The Match page's line while the operator holds the NECTAR boost, huge, under the launch trim, so the driver
+     * confirms it before firing: the boost in ticks/s, amber. With the boost at 0 the button does nothing, and the
+     * line says so in red. Nothing is shown while the button is up.
+     */
+    static String nectarBoostLine(double boostTps) {
+        if (!(boostTps > 0.0)) return Display.huge("NECTAR BOOST 0: OFF", Display.Level.FAULT);
+        return Display.huge(String.format(Locale.US, "NECTAR BOOST +%.0f", boostTps), Display.Level.WARN);
+    }
+
+    /** For the fire's log line: the NECTAR boost in the launch speed, or that there is none. Pure. */
+    static String nectarBoostNote(boolean held, double boostTps) {
+        if (!held) return "no NECTAR boost";
+        return String.format(Locale.US, "NECTAR boost held +%.0f", boostTps);
     }
 
     /**
@@ -923,6 +976,7 @@ public class BasicDriveTeleOp extends RobotOpMode {
         // A stalled press fires Circle's AIM shot from where it is; the turret must still be aiming.
         spotStallFires = launchSpot.firingFromStall() && !TurretSubsystem.lockedForward && turretMode == TurretMode.AIM;
         updateTableSpeed();
+        updateNectarBoost();
         reapplyLaunchSpeed();
         spotLauncher();
         boolean chassisAim = chassisAim(circleSticks.moved(circleAimHeld(), rightStick, nowS, staleS));
@@ -976,6 +1030,7 @@ public class BasicDriveTeleOp extends RobotOpMode {
         log.put("/Controls/IntakeOwner", grabActive() ? INTAKE_OWNER_PICK : intakeArbiter.owner().ordinal());
         log.put("/Controls/TrimDeg", aimer.trimDeg());
         log.put("/Controls/LauncherTrimTps", launcherTrimTps);
+        log.put("/Controls/NectarBoostTps", nectarBoostTps);
         log.put("/Controls/TableTicksPerSecond", tableTps);
         log.put("/Launch/CameraRangeIn", cameraRangeIn);
         log.put("/Launch/PoseRangeIn", poseRangeIn);
@@ -1017,6 +1072,7 @@ public class BasicDriveTeleOp extends RobotOpMode {
             display.line(turretModeLine(turretMode == TurretMode.AIM));
         }
         display.line(launchTrimLine(launcherTrimTps));
+        if (nectarBoostHeld) display.line(nectarBoostLine(nectarBoostTps));
         display.line(launcherLine(launcherOwner.spinning(), robot.launcher.atSpeed()));
         display.line(piecesLine(robot.colorSensor.lane().count(), robot.colorSensor.full()));
         if (fullHold.holds()) display.line(fullHoldLine());
@@ -1592,11 +1648,12 @@ public class BasicDriveTeleOp extends RobotOpMode {
                 : !open && spunUpByFire ? "SPINNING UP: feeds at launch speed"
                 : !open ? "WAITING: an enforced gate is closed"
                 : gates.anyWouldBlock() ? "fired; a gate would have blocked it (shadow)" : "fired; gates clear";
-        return String.format(Locale.US, "fire (%s): launcher %.0f/%.0f ticks/s%s, aim %s (%s), trim %+.1f°, turret %s, %s, gates %s → %s",
+        return String.format(Locale.US, "fire (%s): launcher %.0f/%.0f ticks/s%s, %s, aim %s (%s), trim %+.1f°, turret %s, %s, gates %s → %s",
                 circleAimFires ? "driver's Circle, aim then fire" : spotStallFires && !circleFires
                         ? "Square stalled, Circle's AIM shot" : "driver's Circle",
                 (robot.launcher.leftTicksPerSecond() + robot.launcher.rightTicksPerSecond()) / 2.0,
                 robot.launcher.target(), launcherOwner.spinning() ? "" : " (idle)",
+                nectarBoostNote(nectarBoostHeld, nectarBoostTps),
                 Double.isNaN(aimErrorDeg) ? "unknown" : String.format(Locale.US, "%+.1f°", aimErrorDeg),
                 aimer.source(), aimer.trimDeg(), turretMode, where, gates.summary(), outcome);
     }

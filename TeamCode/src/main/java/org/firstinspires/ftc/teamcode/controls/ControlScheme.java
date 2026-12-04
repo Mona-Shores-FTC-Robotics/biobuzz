@@ -20,7 +20,9 @@ import java.util.Set;
  * operator has no fire button in a match ({@link #BENCH_ONLY}); they keep the launcher spin-up and
  * its trim, the aim trim and zero (Circle held makes both trims step finer, {@link #MATCH_ONLY}),
  * the turret mode (Triangle held 0.5 s, AIM or LOCKED, which sets what the driver's Circle does;
- * {@link #MATCH_ONLY}), the FLOWER stick, and the intake and unjam.
+ * {@link #MATCH_ONLY}), the NECTAR boost (D-pad up, held: the launch speed plus
+ * {@code LauncherSubsystem.nectarBoostTicksPerSecond} for a load of NECTAR, since no sensor can say which the
+ * lane holds; {@link #MATCH_ONLY}), the FLOWER stick, and the intake and unjam.
  *
  * <p>The driver's R1 is the heading lock (mentor, 25 Nov 2026), held: the robot snaps to the
  * nearest field cardinal and the left stick drives dead straight along an axis, for the cycle
@@ -63,10 +65,11 @@ public final class ControlScheme {
      * Bound only in the match layout ({@link #layout(Input, boolean, boolean)}), on an input the
      * bench gives to {@link #BENCH_ONLY}: the operator's fine-trim modifier, Circle, held with L1/R1
      * or the D-pad for smaller trim steps, and the turret mode, Triangle held. The operator's Circle
-     * is never a fire in a match.
+     * is never a fire in a match. Also the NECTAR boost, D-pad up held, which the bench has no use for (its
+     * D-pad up is a setup step).
      */
     public static final Set<Action> MATCH_ONLY = Collections.unmodifiableSet(EnumSet.of(Action.FINE_TRIM,
-            Action.TURRET_LOCK));
+            Action.TURRET_LOCK, Action.NECTAR_BOOST));
 
     /**
      * Bound only while the turret is locked forward: the launch trim reset, on D-pad down, the
@@ -100,6 +103,9 @@ public final class ControlScheme {
         map.put(Action.FINE_TRIM, Input.CIRCLE);
         // The operator's Triangle, the bench's setup layer, is the turret mode in a match.
         map.put(Action.TURRET_LOCK, Input.TRIANGLE);
+        // The operator's D-pad up, held: the NECTAR boost on the launch speed (4 Dec 2026). A hold, so letting
+        // go is always the POLLEN speed; kept with a locked turret, which launches NECTAR too.
+        map.put(Action.NECTAR_BOOST, Input.DPAD_UP);
         if (turretLocked) {
             for (Action action : TURRET_ACTIONS) map.remove(action);
             map.put(Action.LAUNCHER_TRIM_RESET, Input.DPAD_DOWN);

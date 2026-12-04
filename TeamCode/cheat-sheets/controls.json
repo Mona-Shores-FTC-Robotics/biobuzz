@@ -39,6 +39,7 @@
       {"pad": "OPERATOR", "action": "LAUNCHER_TOGGLE", "input": "CROSS", "description": "Launcher Spin Up / Idle (Toggle; pre-spin for the driver's Circle)"},
       {"pad": "OPERATOR", "action": "LAUNCHER_TRIM_DOWN", "input": "L1", "description": "Launcher Trim Down"},
       {"pad": "OPERATOR", "action": "LAUNCHER_TRIM_UP", "input": "R1", "description": "Launcher Trim Up"},
+      {"pad": "OPERATOR", "action": "NECTAR_BOOST", "input": "DPAD_UP", "description": "NECTAR Boost (hold while the driver fires a NECTAR load; let go for POLLEN)"},
       {"pad": "OPERATOR", "action": "FINE_TRIM", "input": "CIRCLE", "description": "Fine trim (hold with L1/R1 or D-pad)"},
       {"pad": "OPERATOR", "action": "FLOWER_STICK", "input": "SQUARE", "description": "FLOWER Stick Deploy / Retract (Toggle)"},
       {"pad": "OPERATOR", "action": "TRIM_LEFT", "input": "DPAD_LEFT", "description": "Trim aim left"},
@@ -67,6 +68,7 @@
       {"pad": "OPERATOR", "action": "LAUNCHER_TRIM_DOWN", "input": "L1", "description": "Launcher Trim Down"},
       {"pad": "OPERATOR", "action": "LAUNCHER_TRIM_UP", "input": "R1", "description": "Launcher Trim Up"},
       {"pad": "OPERATOR", "action": "LAUNCHER_TRIM_RESET", "input": "DPAD_DOWN", "description": "Launcher Trim Reset to 0"},
+      {"pad": "OPERATOR", "action": "NECTAR_BOOST", "input": "DPAD_UP", "description": "NECTAR Boost (hold while the driver fires a NECTAR load; let go for POLLEN)"},
       {"pad": "OPERATOR", "action": "FINE_TRIM", "input": "CIRCLE", "description": "Fine trim (hold with L1/R1 or D-pad)"},
       {"pad": "OPERATOR", "action": "FLOWER_STICK", "input": "SQUARE", "description": "FLOWER Stick Deploy / Retract (Toggle)"}
     ]

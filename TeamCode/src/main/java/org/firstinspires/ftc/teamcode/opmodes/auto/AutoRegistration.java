@@ -89,7 +89,7 @@ import java.util.function.Function;
  * clock, while CatchNectar runs": a NECTAR that does not come costs the wait and nothing else.
  * {@code LaunchOneAimed} fires that one piece with the turret aimed at the CELL at the robot's end
  * ({@link LaunchCards#launchOneAimed}), from a spot whose heading faces the zone, not the CELL, at the launch
- * speed plus {@link LaunchCards#launchOneAimedBoostTicksPerSecond} (a NECTAR leaves slower than a POLLEN).
+ * speed plus {@code LauncherSubsystem.nectarBoostTicksPerSecond} (a NECTAR leaves slower than a POLLEN).
  * It ends at its first counted shot, never fires from home, and leaves the piece in the lane if the turret cannot aim: the
  * NECTAR then rides to the next volley. {@code AutoVolleySpotsTest} holds the spot to
  * {@code AutoLaunchSpots.aimedShotProblem}.

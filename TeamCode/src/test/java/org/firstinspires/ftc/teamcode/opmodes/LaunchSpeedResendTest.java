@@ -35,6 +35,26 @@ public class LaunchSpeedResendTest {
     }
 
     @Test
+    public void theNectarBoostGoesThroughAFeed() {
+        // The operator's hold, pressed or let go mid-volley: the target moves at once (4 Dec 2026).
+        assertTrue(BasicDriveTeleOp.resendLaunchSpeed(true, true, 1685.0, 1575.0, true));
+        assertTrue(BasicDriveTeleOp.resendLaunchSpeed(true, true, 1575.0, 1685.0, true));
+        // Nothing else does, and a boost of 0 moves no speed, so nothing is sent.
+        assertFalse(BasicDriveTeleOp.resendLaunchSpeed(true, true, 1575.0, 1600.0, false));
+        assertFalse(BasicDriveTeleOp.resendLaunchSpeed(true, true, 1575.0, 1575.0, true));
+        assertFalse("idle stays idle", BasicDriveTeleOp.resendLaunchSpeed(false, false, Double.NaN, 1685.0, true));
+    }
+
+    @Test
+    public void theNectarBoostLineAndTheFireNoteSayWhatIsHeld() {
+        assertTrue(BasicDriveTeleOp.nectarBoostLine(110.0).contains("NECTAR BOOST +110"));
+        assertTrue("a boost of 0 says the button does nothing", BasicDriveTeleOp.nectarBoostLine(0.0).contains("NECTAR BOOST 0: OFF"));
+        org.junit.Assert.assertEquals("no NECTAR boost", BasicDriveTeleOp.nectarBoostNote(false, 0.0));
+        org.junit.Assert.assertEquals("NECTAR boost held +110", BasicDriveTeleOp.nectarBoostNote(true, 110.0));
+        org.junit.Assert.assertEquals("NECTAR boost held +0", BasicDriveTeleOp.nectarBoostNote(true, 0.0));
+    }
+
+    @Test
     public void aNaNSpeedIsNeverSent() {
         assertFalse(BasicDriveTeleOp.resendLaunchSpeed(true, false, 1575.0, Double.NaN));
     }

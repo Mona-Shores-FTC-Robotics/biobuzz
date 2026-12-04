@@ -194,38 +194,6 @@ public final class LaunchCards {
     public static double launchOneAimedFeedS = 1.2;
 
     /**
-     * Added to the launch speed for {@code LaunchOneAimed} only, ticks per second: the human player's NECTAR, fired
-     * one at a time, where the Auto knows the piece is a NECTAR without a sensor. <b>0 is off</b>: the card asks for
-     * the speed every other launch gets, exactly as before this number. No other card, and nothing in the TeleOp,
-     * reads it. NaN or below 0 counts as 0, and it is capped at {@link #MAX_LAUNCH_ONE_AIMED_BOOST_TPS}
-     * ({@link #launchOneAimedBoost()}).
-     *
-     * <p><b>110 is a starting value to tune, not a measured one.</b> Where it comes from (20245's TeleOp logs of
-     * 3 Dec 2026, 683 counted shots, the fixed-wheel launcher with the flat hood): a POLLEN pulls the wheels down
-     * about 95 ticks/s (median), a NECTAR about 204 (main cluster 160 to 260), so a NECTAR most likely leaves about
-     * 110 ticks/s slower than a POLLEN at the same setting, and it flies low at the speed a POLLEN scores at. That
-     * last step is an inference from the dips, not a measured release speed. The check that finds the number is in
-     * {@code doc/robot-todo.md}.
-     */
-    public static double launchOneAimedBoostTicksPerSecond = 110.0;
-
-    /**
-     * The most {@link #launchOneAimedBoostTicksPerSecond} may add, ticks per second: a guard against a Panels typo
-     * (1100 for 110), not a measured limit. About twice the NECTAR's whole dip.
-     */
-    static final double MAX_LAUNCH_ONE_AIMED_BOOST_TPS = 400.0;
-
-    /**
-     * {@link #launchOneAimedBoostTicksPerSecond} as the card uses it: 0 for NaN or below 0, never above
-     * {@link #MAX_LAUNCH_ONE_AIMED_BOOST_TPS}. Pure.
-     */
-    static double launchOneAimedBoost() {
-        double boost = launchOneAimedBoostTicksPerSecond;
-        if (!(boost > 0.0)) return 0.0;
-        return Math.min(boost, MAX_LAUNCH_ONE_AIMED_BOOST_TPS);
-    }
-
-    /**
      * Whether a {@code LaunchAll} right after a path opens the gate on the approach (see the class
      * comment) rather than only once the robot has settled. On until a robot check shows the hit
      * rate on the approach is worse than firing still; the condition's knobs are
@@ -266,7 +234,7 @@ public final class LaunchCards {
         default void spinUpFor(Pose launchPose) { }
         /**
          * {@link #spinUp()} with {@code boostTicksPerSecond} (above 0) added to the speed, for
-         * {@code LaunchOneAimed}'s NECTAR ({@link #launchOneAimedBoostTicksPerSecond}): {@link #atSpeed()} is then
+         * {@code LaunchOneAimed}'s NECTAR ({@link LauncherSubsystem#nectarBoostTicksPerSecond}): {@link #atSpeed()} is then
          * about the boosted speed. The boost lasts until {@link #endBoost()} or the next {@link #spinUp()} or
          * {@link #spinUpFor}. The default has no speed to add to and only spins up.
          */
@@ -608,7 +576,7 @@ public final class LaunchCards {
      * volley's spin-up if the NECTAR never came and the card never ran.
      */
     public void spinUpForNectar() {
-        double boost = launchOneAimedBoost();
+        double boost = LauncherSubsystem.nectarBoost();
         if (boost > 0.0) launcher.spinUpBoosted(boost);
     }
 
@@ -705,7 +673,7 @@ public final class LaunchCards {
      * from home only where home points at the CELL; anywhere else, as for any other {@link AimedShot#refusal()}, the
      * card ends with nothing fed and the piece still in the lane, and it says why. Does not count toward {@code Empty}.
      *
-     * <p>Its speed is the launch speed plus {@link #launchOneAimedBoostTicksPerSecond} (the piece is the human
+     * <p>Its speed is the launch speed plus {@link LauncherSubsystem#nectarBoostTicksPerSecond} (the piece is the human
      * player's NECTAR, which leaves slower than a POLLEN): asked for as the card starts, so "at speed" is the boosted
      * speed and the gate never opens at the plain one, and taken off as the card ends, however it ends, so the next
      * volley gets the plain speed. The gate's log line states the boost.
@@ -720,7 +688,7 @@ public final class LaunchCards {
                 .setStart(() -> {
                     volley.reset();
                     startedAt[0] = secondsNow.getAsDouble();
-                    boost[0] = launchOneAimedBoost();
+                    boost[0] = LauncherSubsystem.nectarBoost();
                     String why = shot.refusal();
                     refused[0] = why != null;
                     if (refused[0]) {

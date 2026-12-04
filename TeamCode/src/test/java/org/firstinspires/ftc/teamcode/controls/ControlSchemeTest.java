@@ -128,6 +128,24 @@ public class ControlSchemeTest {
     }
 
     @Test
+    public void theNectarBoostIsTheOperatorsDpadUpInAMatchOnly() {
+        assertEquals(Action.Pad.OPERATOR, Action.NECTAR_BOOST.pad);
+        for (boolean locked : new boolean[] {true, false}) {
+            for (boolean spot : new boolean[] {true, false}) {
+                Map<Action, Input> match = ControlScheme.layout(ControlScheme.DEFAULT_FLOWER_PICK, locked, spot);
+                assertEquals("a locked turret launches NECTAR too", Input.DPAD_UP, match.get(Action.NECTAR_BOOST));
+                for (Map.Entry<Action, Input> entry : match.entrySet()) {
+                    if (entry.getKey().pad == Action.Pad.OPERATOR && entry.getValue() == Input.DPAD_UP) {
+                        assertEquals(Action.NECTAR_BOOST, entry.getKey());
+                    }
+                }
+            }
+        }
+        // The bench's D-pad up is a setup step (Bench: Launch Test).
+        assertFalse(ControlScheme.layout(ControlScheme.DEFAULT_FLOWER_PICK).containsKey(Action.NECTAR_BOOST));
+    }
+
+    @Test
     public void theOperatorsCircleIsTheFineTrimModifierAndNeverAFire() {
         for (boolean locked : new boolean[] {true, false}) {
             for (boolean spot : new boolean[] {true, false}) {
