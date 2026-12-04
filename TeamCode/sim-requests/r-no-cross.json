@@ -114,7 +114,7 @@
     "SavedBy": "dustinhans; LEFT_AUTO_HIVE 0.5 in off the centre line",
     "SavedAt": "2026-11-18T19:45:00+00:00",
     "SimNote": "R_NC_WAIT (48, 24, 100): volleys turret-aimed; pair with the #899 L-NoCross",
-    "ParkNote": "4 Dec 2026: parks moved off the LOADING ZONE's centre, RIGHT_PARK y 98.7 to 96, LEFT_PARK y 117.4 to 120"
+    "ParkNote": "4 Dec 2026: parks moved off the LOADING ZONE's centre, RIGHT_PARK y 98.7 to 96, LEFT_PARK y 117.4 to 120; park approaches come in square on them"
   },
   "usual": true,
   "scenario": "best",
