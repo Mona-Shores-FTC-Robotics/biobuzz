@@ -21,7 +21,7 @@ public final class LNoCrossAuto {
     public static final String SOURCE = "l-no-cross.pp";
 
     /** When the .pp was saved, Michigan time (empty if unknown); the OpMode's name on the Driver Station ends with it. */
-    public static final String SAVED = "12-04|10:52AM";
+    public static final String SAVED = "12-04|11:04AM";
 
     /** Registered robot commands this Auto uses; checked when the OpMode initialises. */
     public static final String[] COMMANDS = {"CallNectar", "CatchNectar", "LaunchAll", "LaunchAllAimed", "LaunchOneAimed", "PickFlower", "SpinUp"};
@@ -87,11 +87,11 @@ public final class LNoCrossAuto {
         // Paths, written as the stock Visualizer export writes them.
         Path leftStartToLNocrossObserveCameraTowardLeft = Paths.line(leftStart, lNocrossObserve).linear(leftStart, lNocrossObserve);
         Path lNocrossObserveToLeftPark = Paths.line(lNocrossObserve, leftPark).linear(lNocrossObserve, leftPark);
-        Path tip1SeenTurnToNectarLeftCatchForTheRoll = Paths.line(lNocrossObserve, nectarLeftCatch).linear(lNocrossObserve, nectarLeftCatch);
-        Path nectarLeftCatchToLeftPark = Paths.line(nectarLeftCatch, leftPark).linear(nectarLeftCatch, leftPark);
-        Path turnToTheScoringFlowerFromNectarLeftCatch = Paths.line(nectarLeftCatch, scoringFlowerStaging).linear(nectarLeftCatch, scoringFlowerStaging);
+        Path turnInPlaceToTheScoringFlowerAtLNocrossObserve = Paths.line(lNocrossObserve, scoringFlowerStaging).linear(lNocrossObserve, scoringFlowerStaging);
         Path scoringFlowerStagingPark = Paths.line(scoringFlowerStaging, leftPark).linear(scoringFlowerStaging, leftPark);
         Path afterThePickTurnCameraTowardLeftAtLNocrossObserve = Paths.line(scoringFlowerStaging, lNocrossObserve).linear(scoringFlowerStaging, lNocrossObserve);
+        Path tip1SeenTurnToNectarLeftCatchForTheRoll = Paths.line(lNocrossObserve, nectarLeftCatch).linear(lNocrossObserve, nectarLeftCatch);
+        Path nectarLeftCatchToLeftPark = Paths.line(nectarLeftCatch, leftPark).linear(nectarLeftCatch, leftPark);
         Path nectarLeftCatchBackToLNocrossObserveCameraTowardLeft = Paths.line(nectarLeftCatch, lNocrossObserve).linear(nectarLeftCatch, lNocrossObserve);
         Path noTip1FromLNocrossObserveUnderTheHiveToRightAutoFixTip = Paths.curve(lNocrossObserve, noTip1FromLNocrossObserveUnderTheHiveToRightAutoFixTipControl1, noTip1FromLNocrossObserveUnderTheHiveToRightAutoFixTipControl2, noTip1FromLNocrossObserveUnderTheHiveToRightAutoFixTipControl3, rightAutoFixTip).heading(Interpolator.piecewise().until(0.05, Interpolator.linear(noTip1FromLNocrossObserveUnderTheHiveToRightAutoFixTipSegment1Start, noTip1FromLNocrossObserveUnderTheHiveToRightAutoFixTipSegment1End)).until(0.3, Interpolator.linear(noTip1FromLNocrossObserveUnderTheHiveToRightAutoFixTipSegment2Start, rightAutoFixTip)).until(1, Interpolator.linear(rightAutoFixTip, rightAutoFixTip)));
         Path rightAutoFixTipParkUnderTheHive = Paths.curve(rightAutoFixTip, rightAutoFixTipParkUnderTheHiveControl1, rightAutoFixTipParkUnderTheHiveControl2, rightAutoFixTipParkUnderTheHiveControl3, rightAutoFixTipParkUnderTheHiveControl4, rightAutoFixTipParkUnderTheHiveControl5, leftPark).heading(Interpolator.piecewise().until(0.75, Interpolator.linear(rightAutoFixTipParkUnderTheHiveSegment1Start, rightAutoFixTipParkUnderTheHiveSegment1End)).until(1, Interpolator.linear(rightAutoFixTipParkUnderTheHiveSegment2Start, leftPark)));
@@ -116,9 +116,8 @@ public final class LNoCrossAuto {
                                                 kit.firstOf("LEFT CELL up?",
                                                         kit.when("CellUp").then(
                                                                 kit.guarded("If CellUp", lNocrossObserveToLeftPark, 1.7,
-                                                                        kit.path("TIP 1 seen: turn to NECTAR_LEFT_CATCH for the roll", tip1SeenTurnToNectarLeftCatchForTheRoll, 0.8, nectarLeftCatchToLeftPark, 1.5),
                                                                         kit.commandAwayFromPark("LaunchAllAimed"),
-                                                                        kit.path("Turn to the SCORING FLOWER from NECTAR_LEFT_CATCH", turnToTheScoringFlowerFromNectarLeftCatch, 0.9, scoringFlowerStagingPark, 1.7),
+                                                                        kit.path("Turn in place to the SCORING FLOWER at L_NOCROSS_OBSERVE", turnInPlaceToTheScoringFlowerAtLNocrossObserve, 0.9, scoringFlowerStagingPark, 1.7),
                                                                         kit.command("PickFlower", 8),
                                                                         kit.path("After the pick: turn camera toward LEFT at L_NOCROSS_OBSERVE", afterThePickTurnCameraTowardLeftAtLNocrossObserve, 0.9, lNocrossObserveToLeftPark, 1.7),
                                                                         kit.firstOf("LEFT still up by 23 s? (the SCORING FLOWER's four)",
@@ -203,10 +202,8 @@ public final class LNoCrossAuto {
                                                 kit.route("if no TIP 1", 1, () -> kit.firstOf("LEFT CELL up? (TIP 1 came late: the same cycle from here, no NECTAR hold)",
                                                         kit.when("CellUp").then(
                                                                 kit.guarded("If CellUp", lNocrossObserveToLeftPark, 1.7,
-                                                                        kit.command("CallNectar"),
-                                                                        kit.path("TIP 1 seen: turn to NECTAR_LEFT_CATCH for the roll", tip1SeenTurnToNectarLeftCatchForTheRoll, 0.8, nectarLeftCatchToLeftPark, 1.5),
                                                                         kit.commandAwayFromPark("LaunchAllAimed"),
-                                                                        kit.path("Turn to the SCORING FLOWER from NECTAR_LEFT_CATCH", turnToTheScoringFlowerFromNectarLeftCatch, 0.9, scoringFlowerStagingPark, 1.7),
+                                                                        kit.path("Turn in place to the SCORING FLOWER at L_NOCROSS_OBSERVE", turnInPlaceToTheScoringFlowerAtLNocrossObserve, 0.9, scoringFlowerStagingPark, 1.7),
                                                                         kit.command("PickFlower", 8),
                                                                         kit.path("After the pick: turn camera toward LEFT at L_NOCROSS_OBSERVE", afterThePickTurnCameraTowardLeftAtLNocrossObserve, 0.9, lNocrossObserveToLeftPark, 1.7),
                                                                         kit.firstOf("LEFT still up by 23 s? (the SCORING FLOWER's four)",

@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "timestamp": "2026-12-04T15:52:33.539Z",
+  "timestamp": "2026-12-04T16:04:08.600Z",
   "startPoint": {
     "x": 62.3,
     "y": 133.8,
@@ -66,6 +66,84 @@
       }
     },
     {
+      "id": "lnc-observe-to-flower",
+      "color": "#59a14f",
+      "name": "Turn in place to the SCORING FLOWER at L_NOCROSS_OBSERVE",
+      "locked": false,
+      "waitBeforeMs": 0,
+      "waitAfterMs": 0,
+      "waitBeforeName": "",
+      "waitAfterName": "",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 47.2,
+        "y": 119.3
+      },
+      "controlPoints": [],
+      "heading": {
+        "type": "linear",
+        "startDeg": 290,
+        "endDeg": 90
+      }
+    },
+    {
+      "id": "line-mw0c4s32-ave4gg",
+      "color": "#e15759",
+      "name": "SCORING_FLOWER_STAGING park",
+      "locked": false,
+      "waitBeforeMs": 0,
+      "waitAfterMs": 0,
+      "waitBeforeName": "",
+      "waitAfterName": "",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 14.5,
+        "y": 117.4
+      },
+      "controlPoints": [],
+      "heading": {
+        "type": "linear",
+        "startDeg": 90,
+        "endDeg": 0
+      }
+    },
+    {
+      "id": "link-2",
+      "name": "Link (never driven)",
+      "color": "#6b7280",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 47.2,
+        "y": 119.3
+      },
+      "controlPoints": [],
+      "heading": {
+        "type": "constant",
+        "degrees": 450
+      }
+    },
+    {
+      "id": "lnc-flower-shot",
+      "color": "#59a14f",
+      "name": "After the pick: turn camera toward LEFT at L_NOCROSS_OBSERVE",
+      "locked": false,
+      "waitBeforeMs": 0,
+      "waitAfterMs": 0,
+      "waitBeforeName": "",
+      "waitAfterName": "",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 47.4,
+        "y": 119.3
+      },
+      "controlPoints": [],
+      "heading": {
+        "type": "linear",
+        "startDeg": 90,
+        "endDeg": 290
+      }
+    },
+    {
       "id": "lnc-observe-receive",
       "color": "#59a14f",
       "name": "TIP 1 seen: turn to NECTAR_LEFT_CATCH for the roll",
@@ -108,100 +186,7 @@
       }
     },
     {
-      "id": "link-2",
-      "name": "Link (never driven)",
-      "color": "#6b7280",
-      "kind": "atomic",
-      "endPoint": {
-        "x": 40.2,
-        "y": 120.8
-      },
-      "controlPoints": [],
-      "heading": {
-        "type": "constant",
-        "degrees": 215
-      }
-    },
-    {
-      "id": "lnc-shot-flower",
-      "color": "#59a14f",
-      "name": "Turn to the SCORING FLOWER from NECTAR_LEFT_CATCH",
-      "locked": false,
-      "waitBeforeMs": 0,
-      "waitAfterMs": 0,
-      "waitBeforeName": "",
-      "waitAfterName": "",
-      "kind": "atomic",
-      "endPoint": {
-        "x": 47.2,
-        "y": 119.3
-      },
-      "controlPoints": [],
-      "heading": {
-        "type": "linear",
-        "startDeg": 215,
-        "endDeg": 90
-      }
-    },
-    {
-      "id": "line-mw0c4s32-ave4gg",
-      "color": "#e15759",
-      "name": "SCORING_FLOWER_STAGING park",
-      "locked": false,
-      "waitBeforeMs": 0,
-      "waitAfterMs": 0,
-      "waitBeforeName": "",
-      "waitAfterName": "",
-      "kind": "atomic",
-      "endPoint": {
-        "x": 14.5,
-        "y": 117.4
-      },
-      "controlPoints": [],
-      "heading": {
-        "type": "linear",
-        "startDeg": 90,
-        "endDeg": 0
-      }
-    },
-    {
       "id": "link-3",
-      "name": "Link (never driven)",
-      "color": "#6b7280",
-      "kind": "atomic",
-      "endPoint": {
-        "x": 47.2,
-        "y": 119.3
-      },
-      "controlPoints": [],
-      "heading": {
-        "type": "constant",
-        "degrees": 90
-      }
-    },
-    {
-      "id": "lnc-flower-shot",
-      "color": "#59a14f",
-      "name": "After the pick: turn camera toward LEFT at L_NOCROSS_OBSERVE",
-      "locked": false,
-      "waitBeforeMs": 0,
-      "waitAfterMs": 0,
-      "waitBeforeName": "",
-      "waitAfterName": "",
-      "kind": "atomic",
-      "endPoint": {
-        "x": 47.4,
-        "y": 119.3
-      },
-      "controlPoints": [],
-      "heading": {
-        "type": "linear",
-        "startDeg": 90,
-        "endDeg": 290
-      }
-    },
-    {
-      "id": "link-4",
       "name": "Link (never driven)",
       "color": "#6b7280",
       "kind": "atomic",
@@ -380,7 +365,7 @@
       }
     },
     {
-      "id": "link-5",
+      "id": "link-4",
       "name": "Link (never driven)",
       "color": "#6b7280",
       "kind": "atomic",
@@ -470,7 +455,7 @@
       }
     },
     {
-      "id": "link-6",
+      "id": "link-5",
       "name": "Link (never driven)",
       "color": "#6b7280",
       "kind": "atomic",
@@ -506,7 +491,7 @@
       }
     },
     {
-      "id": "link-7",
+      "id": "link-6",
       "name": "Link (never driven)",
       "color": "#6b7280",
       "kind": "atomic",
@@ -542,7 +527,7 @@
       }
     },
     {
-      "id": "link-8",
+      "id": "link-7",
       "name": "Link (never driven)",
       "color": "#6b7280",
       "kind": "atomic",
@@ -651,7 +636,7 @@
       }
     },
     {
-      "id": "link-9",
+      "id": "link-8",
       "name": "Link (never driven)",
       "color": "#6b7280",
       "kind": "atomic",
@@ -687,7 +672,7 @@
       }
     },
     {
-      "id": "link-10",
+      "id": "link-9",
       "name": "Link (never driven)",
       "color": "#6b7280",
       "kind": "atomic",
@@ -723,7 +708,7 @@
       }
     },
     {
-      "id": "link-11",
+      "id": "link-10",
       "name": "Link (never driven)",
       "color": "#6b7280",
       "kind": "atomic",
@@ -756,6 +741,42 @@
         "type": "linear",
         "startDeg": 268.1,
         "endDeg": 0
+      }
+    },
+    {
+      "id": "link-11",
+      "name": "Link (never driven)",
+      "color": "#6b7280",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 40.2,
+        "y": 120.8
+      },
+      "controlPoints": [],
+      "heading": {
+        "type": "constant",
+        "degrees": 90
+      }
+    },
+    {
+      "id": "lnc-shot-flower",
+      "color": "#59a14f",
+      "name": "Turn to the SCORING FLOWER from NECTAR_LEFT_CATCH",
+      "locked": false,
+      "waitBeforeMs": 0,
+      "waitAfterMs": 0,
+      "waitBeforeName": "",
+      "waitAfterName": "",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 47.2,
+        "y": 119.3
+      },
+      "controlPoints": [],
+      "heading": {
+        "type": "linear",
+        "startDeg": 215,
+        "endDeg": 90
       }
     }
   ],
@@ -936,6 +957,22 @@
     },
     {
       "kind": "path",
+      "lineId": "lnc-observe-to-flower"
+    },
+    {
+      "kind": "path",
+      "lineId": "line-mw0c4s32-ave4gg"
+    },
+    {
+      "kind": "path",
+      "lineId": "link-2"
+    },
+    {
+      "kind": "path",
+      "lineId": "lnc-flower-shot"
+    },
+    {
+      "kind": "path",
       "lineId": "lnc-observe-receive"
     },
     {
@@ -944,27 +981,7 @@
     },
     {
       "kind": "path",
-      "lineId": "link-2"
-    },
-    {
-      "kind": "path",
-      "lineId": "lnc-shot-flower"
-    },
-    {
-      "kind": "path",
-      "lineId": "line-mw0c4s32-ave4gg"
-    },
-    {
-      "kind": "path",
       "lineId": "link-3"
-    },
-    {
-      "kind": "path",
-      "lineId": "lnc-flower-shot"
-    },
-    {
-      "kind": "path",
-      "lineId": "link-4"
     },
     {
       "kind": "path",
@@ -980,7 +997,7 @@
     },
     {
       "kind": "path",
-      "lineId": "link-5"
+      "lineId": "link-4"
     },
     {
       "kind": "path",
@@ -996,7 +1013,7 @@
     },
     {
       "kind": "path",
-      "lineId": "link-6"
+      "lineId": "link-5"
     },
     {
       "kind": "path",
@@ -1004,7 +1021,7 @@
     },
     {
       "kind": "path",
-      "lineId": "link-7"
+      "lineId": "link-6"
     },
     {
       "kind": "path",
@@ -1012,7 +1029,7 @@
     },
     {
       "kind": "path",
-      "lineId": "link-8"
+      "lineId": "link-7"
     },
     {
       "kind": "path",
@@ -1024,7 +1041,7 @@
     },
     {
       "kind": "path",
-      "lineId": "link-9"
+      "lineId": "link-8"
     },
     {
       "kind": "path",
@@ -1032,7 +1049,7 @@
     },
     {
       "kind": "path",
-      "lineId": "link-10"
+      "lineId": "link-9"
     },
     {
       "kind": "path",
@@ -1040,11 +1057,19 @@
     },
     {
       "kind": "path",
-      "lineId": "link-11"
+      "lineId": "link-10"
     },
     {
       "kind": "path",
       "lineId": "line-lnc-park-5"
+    },
+    {
+      "kind": "path",
+      "lineId": "link-11"
+    },
+    {
+      "kind": "path",
+      "lineId": "lnc-shot-flower"
     }
   ],
   "fieldPoints": [],
@@ -1171,7 +1196,8 @@
       "lnc-flower-shot": "L_NOCROSS_OBSERVE",
       "lnc-observe-receive": "NECTAR_LEFT_CATCH",
       "lnc-observe-park": "LEFT_PARK",
-      "lnc-catch-to-observe": "L_NOCROSS_OBSERVE"
+      "lnc-catch-to-observe": "L_NOCROSS_OBSERVE",
+      "lnc-observe-to-flower": "SCORING_FLOWER_STAGING"
     },
     "cards": [
       {
@@ -1206,12 +1232,6 @@
                     ],
                     "cards": [
                       {
-                        "id": "lnc-observe-receive",
-                        "kind": "path",
-                        "lineId": "lnc-observe-receive",
-                        "park": false
-                      },
-                      {
                         "id": "lnc-preloads-aimed",
                         "kind": "action",
                         "name": "LaunchAllAimed"
@@ -1219,7 +1239,7 @@
                       {
                         "id": "lnc-turn-flower",
                         "kind": "path",
-                        "lineId": "lnc-shot-flower",
+                        "lineId": "lnc-observe-to-flower",
                         "park": false
                       },
                       {
@@ -1652,17 +1672,6 @@
                             ],
                             "cards": [
                               {
-                                "id": "lnw-call-nectar",
-                                "kind": "action",
-                                "name": "CallNectar"
-                              },
-                              {
-                                "id": "lnw-turn-catch",
-                                "kind": "path",
-                                "lineId": "lnc-observe-receive",
-                                "park": false
-                              },
-                              {
                                 "id": "lnw-preloads",
                                 "kind": "action",
                                 "name": "LaunchAllAimed"
@@ -1670,7 +1679,7 @@
                               {
                                 "id": "lnw-turn-flower",
                                 "kind": "path",
-                                "lineId": "lnc-shot-flower",
+                                "lineId": "lnc-observe-to-flower",
                                 "park": false
                               },
                               {
