@@ -122,6 +122,37 @@ public class FeederSubsystem implements Subsystem {
     /** The battery voltage the feeder's powers are meant at, for {@link #compensateVoltage}. NaN, zero or negative: no compensation. */
     public static double nominalVolts = 12.0;
 
+    /**
+     * Feed (and stand by) at a speed, {@link #feedTicksPerSecond}, held by the hub's velocity loop,
+     * instead of at a power. Needs the feeder's own encoder: it acts only with {@link #encoderFitted}
+     * on. A power sets a speed that falls with the battery and dips under every ball; a speed loop
+     * holds it, so each ball leaves the feeders at about the same speed, which is what lets one
+     * launcher speed suit both POLLEN and NECTAR (the mentor's aim, 4 Dec 2026: at NECTAR's launcher
+     * speed POLLEN sails over, and a slower feed should bring POLLEN down more than NECTAR).
+     * Reverse (unjam) stays on {@link #reversePower}. With {@link #compensateVoltage} it is the speed
+     * loop that holds the speed, so that switch then does nothing here.
+     *
+     * <p>If the encoder reads nothing for {@link #ENCODER_SILENT_MS} of a feed before it has ever
+     * read the feeder turning in this OpMode (a cable not plugged in), the feeder goes back to
+     * {@link #feedPower} for the rest of the OpMode and the Robot page and match log say so, rather
+     * than driving a motor it cannot see. Off until a robot run picks {@link #feedTicksPerSecond}.
+     */
+    public static boolean speedControl = false;
+
+    /**
+     * With {@link #speedControl}: the feeder's speed while feeding and standing by, encoder ticks per
+     * second (384.5 a turn). Toward the launcher whatever {@link #reversed} says. Full power ran 20245's
+     * feeder at 2,500 to 2,600 ticks/s on a fresh battery (3 Dec 2026) and about 2,060 at 10.6 V
+     * (4 Nov), so a speed loop can hold up to about 2,000 to the end of a match. 2,000 is where to
+     * start, not a measurement: the launch test that finds the speed both balls go in at sets it.
+     */
+    public static double feedTicksPerSecond = 2000.0;
+
+    /** Speed mode's encoder check: this long driven with the encoder reading under {@link #MOVING_TICKS_PER_SECOND}, ms. */
+    static final double ENCODER_SILENT_MS = 500.0;
+    /** Faster than this, ticks/s, the encoder has seen the feeder turn. */
+    static final double MOVING_TICKS_PER_SECOND = 150.0;
+
     private final DcMotorEx motor;
     private State state = State.IDLE;
     private BooleanSupplier ready = () -> false;
@@ -133,6 +164,16 @@ public class FeederSubsystem implements Subsystem {
     private double voltageScale = 1.0;
     private double ticksPerSecond;
     private double currentAmps = Double.NaN;
+    /** The speed the hub's loop was given in the last {@link #update()}, ticks/s, signed; NaN on power. */
+    private double targetTicksPerSecond = Double.NaN;
+    /** Whether the motor is in RUN_USING_ENCODER now, so the mode is written only when it changes. */
+    private boolean usingEncoder;
+    /** The encoder has read the feeder turning since INIT. */
+    private boolean encoderSeen;
+    /** Speed mode gave up on a silent encoder this OpMode (see {@link #speedControl}). */
+    private boolean encoderSilent;
+    /** When speed mode first drove with the encoder reading nothing, ns; 0 when it is not doing so. */
+    private long silentSinceNs;
     /** Four reads a second, not one a loop: see {@code IntakeSubsystem}'s {@link IntakeSubsystem#CURRENT_READ_MS}. */
     private final Throttle currentRead = new Throttle(IntakeSubsystem.CURRENT_READ_MS, 125);
 
@@ -197,6 +238,16 @@ public class FeederSubsystem implements Subsystem {
         return power;
     }
 
+    /** The speed the feeder was held to in the last {@link #update()}, ticks/s, signed; NaN when it ran on power. */
+    public double targetTicksPerSecond() {
+        return targetTicksPerSecond;
+    }
+
+    /** Whether {@link #speedControl} gave up this OpMode because the encoder never read the feeder turning. */
+    public boolean speedControlGaveUp() {
+        return encoderSilent;
+    }
+
     /** Feeder motor speed from the last {@link #update()}, encoder ticks per second, signed. 0 without an encoder. */
     public double ticksPerSecond() {
         return ticksPerSecond;
@@ -245,6 +296,11 @@ public class FeederSubsystem implements Subsystem {
         state = State.IDLE;
         started = false;
         standby = false;
+        usingEncoder = false;
+        encoderSeen = false;
+        encoderSilent = false;
+        silentSinceNs = 0L;
+        targetTicksPerSecond = Double.NaN;
         motor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
         motor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         motor.setPower(0.0);
@@ -275,11 +331,35 @@ public class FeederSubsystem implements Subsystem {
         standby = standsBy(state, started, ready.getAsBoolean(), standbyPower);
         voltageScale = steppedScale(voltageScale,
                 VoltageCompensation.scale(compensateVoltage, nominalVolts, batteryVolts), SCALE_STEP);
-        power = VoltageCompensation.power(standby
-                ? powerFor(State.FEED, standbyPower, 0.0, reversed)
-                : powerFor(state, feedPower, reversePower, reversed), voltageScale);
-        motor.setPower(power);
+        boolean speed = holdsSpeed(standby ? State.FEED : state, speedControl, encoderFitted, encoderSilent);
+        if (speed) {
+            if (!usingEncoder) {
+                motor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+                usingEncoder = true;
+            }
+            targetTicksPerSecond = speedFor(feedTicksPerSecond, reversed);
+            power = reversed ? -1.0 : 1.0;   // driven toward the launcher: for the stall check and the log
+            motor.setVelocity(targetTicksPerSecond);
+        } else {
+            if (usingEncoder) {
+                motor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+                usingEncoder = false;
+            }
+            targetTicksPerSecond = Double.NaN;
+            power = VoltageCompensation.power(standby
+                    ? powerFor(State.FEED, standbyPower, 0.0, reversed)
+                    : powerFor(state, feedPower, reversePower, reversed), voltageScale);
+            motor.setPower(power);
+        }
         ticksPerSecond = motor.getVelocity();
+        if (Math.abs(ticksPerSecond) > MOVING_TICKS_PER_SECOND) encoderSeen = true;
+        long now = System.nanoTime();
+        if (speed && !encoderSeen) {
+            if (silentSinceNs == 0L) silentSinceNs = now;
+            else if ((now - silentSinceNs) / 1e6 >= ENCODER_SILENT_MS) encoderSilent = true;
+        } else {
+            silentSinceNs = 0L;
+        }
         if (state == State.IDLE && !standby) {
             currentAmps = Double.NaN;
             currentRead.reset();
@@ -308,6 +388,15 @@ public class FeederSubsystem implements Subsystem {
                         : state == State.REVERSE ? String.format(Locale.US, "REVERSE (%.2f)", power)
                         : standby ? String.format(Locale.US, "standing by, gate shut (%.2f)", power)
                         : "idle");
+        if (encoderSilent) {
+            display.status("Feeder speed", Display.Level.WARN,
+                    "speed control off: its encoder never read the feeder turning; on power " + feedPower);
+        } else if (speedControl && encoderFitted) {
+            display.line(String.format(Locale.US, "Feeder speed control: %.0f ticks/s%s", feedTicksPerSecond,
+                    Double.isNaN(targetTicksPerSecond) ? "" : String.format(Locale.US, " (now %.0f)", ticksPerSecond)));
+        } else if (speedControl) {
+            display.line("Feeder speed control asked for, but encoderFitted is off: on power");
+        }
         double rpm = rpm();
         display.line(String.format(Locale.US, "Feeder %.0f ticks/s%s · surface %s · %s", ticksPerSecond,
                 Double.isNaN(rpm) ? "" : String.format(Locale.US, " (%.0f rpm)", rpm),
@@ -348,6 +437,28 @@ public class FeederSubsystem implements Subsystem {
      */
     static boolean standsBy(State state, boolean started, boolean ready, double standbyPower) {
         return started && state == State.IDLE && ready && standbyPower > 0.0;
+    }
+
+    /** The fastest speed target taken, ticks/s: about the motor's free speed (435 rpm x 384.5 / 60 = 2,790). */
+    static final double MAX_TICKS_PER_SECOND = 2800.0;
+
+    /**
+     * Whether the feeder holds a speed rather than a power: feeding (or standing by, which is a feed
+     * behind the shut gate), {@link #speedControl} on, its own encoder fitted, and speed mode not given
+     * up on a silent encoder. Reverse and idle are always on power. Pure, so a test can check it.
+     */
+    static boolean holdsSpeed(State drive, boolean speedControl, boolean encoderFitted, boolean gaveUp) {
+        return drive == State.FEED && speedControl && encoderFitted && !gaveUp;
+    }
+
+    /**
+     * The velocity target for a feed, ticks/s: {@code ticksPerSecond} clamped to
+     * [0, {@link #MAX_TICKS_PER_SECOND}] (NaN stops it), negated when {@code reversed}, as
+     * {@link #powerFor} negates a power. Pure, so a test can check it.
+     */
+    static double speedFor(double ticksPerSecond, boolean reversed) {
+        double v = Double.isNaN(ticksPerSecond) ? 0.0 : Math.max(0.0, Math.min(MAX_TICKS_PER_SECOND, ticksPerSecond));
+        return reversed ? -v : v;
     }
 
     /**

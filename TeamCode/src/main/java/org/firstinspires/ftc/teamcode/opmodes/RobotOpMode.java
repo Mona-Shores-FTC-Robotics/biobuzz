@@ -320,6 +320,8 @@ public abstract class RobotOpMode extends OpMode {
     private final MotionWatch intakeWatch = new MotionWatch("intake");
     private int loggedWedgeClears;
     private int loggedFeedJamClears;
+    /** The feeder's speed control gave up on a silent encoder, and the match log has said so. */
+    private boolean loggedFeederSpeedGaveUp;
     private final MotionWatch feederWatch = new MotionWatch("feeder");
     private String loggedLauncherFault;
     private int loggedPidfWrites;
@@ -1811,6 +1813,13 @@ public abstract class RobotOpMode extends OpMode {
         // The battery's scale on that power (FeederSubsystem.compensateVoltage); 1 when off.
         log.put("/Feeder/VoltageScale", robot.feeder.voltageScale());
         log.put("/Feeder/TicksPerSecond", robot.feeder.ticksPerSecond());
+        // The speed the hub's loop held it to (FeederSubsystem.speedControl); skipped while on power.
+        double feederTarget = robot.feeder.targetTicksPerSecond();
+        if (!Double.isNaN(feederTarget)) log.put("/Feeder/TargetTicksPerSecond", feederTarget);
+        if (robot.feeder.speedControlGaveUp() && !loggedFeederSpeedGaveUp) {
+            loggedFeederSpeedGaveUp = true;
+            log.event("feeder: speed control off for this run: its encoder never read the feeder turning (cable?); on power");
+        }
         // Surface speeds, comparable across the two (ticks per second are not); NaN until measured, so skipped.
         double feederIps = robot.feeder.surfaceInchesPerSecond();
         if (!Double.isNaN(feederIps)) log.put("/Feeder/SurfaceInchesPerSecond", feederIps);

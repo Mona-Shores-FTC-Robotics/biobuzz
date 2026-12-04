@@ -21,7 +21,7 @@ public final class RNoCrossAuto {
     public static final String SOURCE = "r-no-cross.pp";
 
     /** When the .pp was saved, Michigan time (empty if unknown); the OpMode's name on the Driver Station ends with it. */
-    public static final String SAVED = "12-04|11:40AM";
+    public static final String SAVED = "12-04|4:02PM";
 
     /** Registered robot commands this Auto uses; checked when the OpMode initialises. */
     public static final String[] COMMANDS = {"GardenGather", "LaunchAll", "LaunchAllAimed", "PickFlower", "SpinUp"};
@@ -55,17 +55,22 @@ public final class RNoCrossAuto {
         Pose rightPark = p.of(14.5, 96, 0);
         Pose leftAutoOffset = p.of(40.7, 121.1, 298.7);
         Pose rGardenWall = p.of(7, 20.5, 270);
-        Pose rNcWait = p.of(48, 24, 100);
+        Pose rightAutoOffset = p.of(32.1, 16.4, 61);
+        Pose gardenSweepEnd = p.of(34, 9.8, 270);
 
         // Other poses the paths need (control points, unnamed endpoints).
-        Pose rightAutoHiveToRGardenWallOntoTheAllianceWallTurnedEarlyControl1 = p.of(40, 24, 0);
-        Pose rightAutoHiveToRGardenWallOntoTheAllianceWallTurnedEarlyControl2 = p.of(20, 21, 0);
-        Pose rightAutoHiveToRGardenWallOntoTheAllianceWallTurnedEarlySegment1Start = p.of(7, 20.5, 96.1);
-        Pose rGardenWallParkControl1 = p.of(28, 55, 0);
-        Pose rGardenWallToRNcWaitStraightOffTheWallThenTurnSegment1Heading = p.of(48, 24, 270);
-        Pose rGardenWallToRNcWaitStraightOffTheWallThenTurnSegment2Start = p.of(48, 24, 270);
-        Pose rNcWaitParkControl1 = p.of(25, 45, 0);
         Pose wallFlowerStagingParkControl1 = p.of(26, 75, 0);
+        Pose rightAutoOffsetParkControl1 = p.of(25, 45, 0);
+        Pose rightAutoOffsetToRGardenWallOntoTheAllianceWallTurnedEarlyControl1 = p.of(40, 24, 0);
+        Pose rightAutoOffsetToRGardenWallOntoTheAllianceWallTurnedEarlyControl2 = p.of(20, 21, 0);
+        Pose rightAutoOffsetToRGardenWallOntoTheAllianceWallTurnedEarlySegment1Start = p.of(7, 20.5, 61);
+        Pose rGardenWallParkControl1 = p.of(28, 55, 0);
+        Pose rGardenWallDownOntoTheAudienceWallAndAlongItToGardenSweepEndIntakeOnTheGardenPieceItMissedControl1 = p.of(11.5, 9.8, 0);
+        Pose rGardenWallDownOntoTheAudienceWallAndAlongItToGardenSweepEndIntakeOnTheGardenPieceItMissedControl2 = p.of(11.5, 9.8, 0);
+        Pose rGardenWallDownOntoTheAudienceWallAndAlongItToGardenSweepEndIntakeOnTheGardenPieceItMissedControl3 = p.of(13, 9.8, 0);
+        Pose rGardenWallDownOntoTheAudienceWallAndAlongItToGardenSweepEndIntakeOnTheGardenPieceItMissedControl4 = p.of(16, 9.8, 0);
+        Pose rGardenWallDownOntoTheAudienceWallAndAlongItToGardenSweepEndIntakeOnTheGardenPieceItMissedControl5 = p.of(20, 9.8, 0);
+        Pose rightAutoOffsetPark_2Control1 = p.of(25, 45, 0);
         Pose toRightParkControl1 = p.of(15.9972, 48.2988, 0);
         Pose toRightPark_2Control1 = p.of(15.9972, 48.2988, 0);
         Pose toRightPark_3Control1 = p.of(17.9975, 42.698, 0);
@@ -84,18 +89,20 @@ public final class RNoCrossAuto {
 
         // Paths, written as the stock Visualizer export writes them.
         Path toRightAutoHive = Paths.line(rightStart, rightAutoHive).linear(rightStart, rightAutoHive);
-        Path rightAutoHiveToRGardenWallOntoTheAllianceWallTurnedEarly = Paths.curve(rightAutoHive, rightAutoHiveToRGardenWallOntoTheAllianceWallTurnedEarlyControl1, rightAutoHiveToRGardenWallOntoTheAllianceWallTurnedEarlyControl2, rGardenWall).heading(Interpolator.piecewise().until(0.6, Interpolator.linear(rightAutoHiveToRGardenWallOntoTheAllianceWallTurnedEarlySegment1Start, rGardenWall)).until(1, Interpolator.constant(rGardenWall)));
-        Path rGardenWallPark = Paths.curve(rGardenWall, rGardenWallParkControl1, rightPark).linear(rGardenWall, rightPark);
-        Path rGardenWallToRNcWaitStraightOffTheWallThenTurn = Paths.line(rGardenWall, rNcWait).heading(Interpolator.piecewise().until(0.35, Interpolator.constant(rGardenWallToRNcWaitStraightOffTheWallThenTurnSegment1Heading)).until(1, Interpolator.linear(rGardenWallToRNcWaitStraightOffTheWallThenTurnSegment2Start, rNcWait)));
-        Path rNcWaitPark = Paths.curve(rNcWait, rNcWaitParkControl1, rightPark).linear(rNcWait, rightPark);
-        Path rNcWaitToWallFlowerStaging = Paths.line(rNcWait, wallFlowerStaging).linear(rNcWait, wallFlowerStaging);
+        Path rightAutoHiveToWallFlowerStaging = Paths.line(rightAutoHive, wallFlowerStaging).linear(rightAutoHive, wallFlowerStaging);
         Path wallFlowerStagingPark = Paths.curve(wallFlowerStaging, wallFlowerStagingParkControl1, rightPark).linear(wallFlowerStaging, rightPark);
-        Path wallFlowerStagingToRNcWait = Paths.line(wallFlowerStaging, rNcWait).linear(wallFlowerStaging, rNcWait);
-        Path toRightPark = Paths.curve(rNcWait, toRightParkControl1, rightPark).linear(rNcWait, rightPark);
-        Path toRightParkPath = Paths.curve(rNcWait, toRightPark_2Control1, rightPark).linear(rNcWait, rightPark);
-        Path toRightParkPath2 = Paths.curve(rNcWait, toRightPark_3Control1, rightPark).linear(rNcWait, rightPark);
-        Path toRightParkPath3 = Paths.curve(rNcWait, toRightPark_4Control1, rightPark).linear(rNcWait, rightPark);
-        Path wallSideToLeftAutoOffset = Paths.curve(rNcWait, wallSideToLeftAutoOffsetControl1, wallSideToLeftAutoOffsetControl2, leftAutoOffset).linear(rNcWait, leftAutoOffset);
+        Path wallFlowerStagingToRightAutoOffset = Paths.line(wallFlowerStaging, rightAutoOffset).linear(wallFlowerStaging, rightAutoOffset);
+        Path rightAutoOffsetPark = Paths.curve(rightAutoOffset, rightAutoOffsetParkControl1, rightPark).linear(rightAutoOffset, rightPark);
+        Path rightAutoOffsetToRGardenWallOntoTheAllianceWallTurnedEarly = Paths.curve(rightAutoOffset, rightAutoOffsetToRGardenWallOntoTheAllianceWallTurnedEarlyControl1, rightAutoOffsetToRGardenWallOntoTheAllianceWallTurnedEarlyControl2, rGardenWall).heading(Interpolator.piecewise().until(0.6, Interpolator.linear(rightAutoOffsetToRGardenWallOntoTheAllianceWallTurnedEarlySegment1Start, rGardenWall)).until(1, Interpolator.constant(rGardenWall)));
+        Path rGardenWallPark = Paths.curve(rGardenWall, rGardenWallParkControl1, rightPark).linear(rGardenWall, rightPark);
+        Path rGardenWallDownOntoTheAudienceWallAndAlongItToGardenSweepEndIntakeOnTheGardenPieceItMissed = Paths.curve(rGardenWall, rGardenWallDownOntoTheAudienceWallAndAlongItToGardenSweepEndIntakeOnTheGardenPieceItMissedControl1, rGardenWallDownOntoTheAudienceWallAndAlongItToGardenSweepEndIntakeOnTheGardenPieceItMissedControl2, rGardenWallDownOntoTheAudienceWallAndAlongItToGardenSweepEndIntakeOnTheGardenPieceItMissedControl3, rGardenWallDownOntoTheAudienceWallAndAlongItToGardenSweepEndIntakeOnTheGardenPieceItMissedControl4, rGardenWallDownOntoTheAudienceWallAndAlongItToGardenSweepEndIntakeOnTheGardenPieceItMissedControl5, gardenSweepEnd).constant(gardenSweepEnd);
+        Path gardenSweepEndToRightAutoOffset = Paths.line(gardenSweepEnd, rightAutoOffset).linear(gardenSweepEnd, rightAutoOffset);
+        Path rightAutoOffsetParkPath = Paths.curve(rightAutoOffset, rightAutoOffsetPark_2Control1, rightPark).linear(rightAutoOffset, rightPark);
+        Path toRightPark = Paths.curve(rightAutoOffset, toRightParkControl1, rightPark).linear(rightAutoOffset, rightPark);
+        Path toRightParkPath = Paths.curve(rightAutoOffset, toRightPark_2Control1, rightPark).linear(rightAutoOffset, rightPark);
+        Path toRightParkPath2 = Paths.curve(rightAutoOffset, toRightPark_3Control1, rightPark).linear(rightAutoOffset, rightPark);
+        Path toRightParkPath3 = Paths.curve(rightAutoOffset, toRightPark_4Control1, rightPark).linear(rightAutoOffset, rightPark);
+        Path wallSideToLeftAutoOffset = Paths.curve(rightAutoOffset, wallSideToLeftAutoOffsetControl1, wallSideToLeftAutoOffsetControl2, leftAutoOffset).linear(rightAutoOffset, leftAutoOffset);
         Path leftAutoOffsetPark = Paths.curve(leftAutoOffset, leftAutoOffsetParkControl1, leftAutoOffsetParkControl2, rightPark).heading(Interpolator.piecewise().until(0.4, Interpolator.linear(leftAutoOffsetParkSegment1Start, rightPark)).until(1, Interpolator.linear(rightPark, rightPark)));
         Path toRightParkPath4 = Paths.curve(leftAutoOffset, toRightPark_5Control1, toRightPark_5Control2, rightPark).heading(Interpolator.piecewise().until(0.4, Interpolator.linear(toRightPark_5Segment1Start, rightPark)).until(1, Interpolator.linear(rightPark, rightPark)));
         Path toRightParkPath5 = Paths.curve(leftAutoOffset, toRightPark_6Control1, toRightPark_6Control2, rightPark).heading(Interpolator.piecewise().until(0.4, Interpolator.linear(toRightPark_6Segment1Start, rightPark)).until(1, Interpolator.linear(rightPark, rightPark)));
@@ -105,16 +112,16 @@ public final class RNoCrossAuto {
                         kit.command("SpinUp"),
                         kit.path("to RIGHT_AUTO_HIVE", toRightAutoHive, 1.1),
                         kit.command("LaunchAll"),
-                        kit.path("RIGHT_AUTO_HIVE to R_GARDEN_WALL (onto the alliance wall, turned early)", rightAutoHiveToRGardenWallOntoTheAllianceWallTurnedEarly, 2.3, rGardenWallPark, 2.6),
-                        kit.command("GardenGather", 8),
-                        kit.path("R_GARDEN_WALL to R_NC_WAIT (straight off the wall, then turn)", rGardenWallToRNcWaitStraightOffTheWallThenTurn, 2, rNcWaitPark, 2.7),
+                        kit.path("RIGHT_AUTO_HIVE to WALL_FLOWER_STAGING", rightAutoHiveToWallFlowerStaging, 1.9, wallFlowerStagingPark, 2.1),
+                        kit.command("PickFlower", 8),
+                        kit.path("WALL_FLOWER_STAGING to RIGHT_AUTO_OFFSET", wallFlowerStagingToRightAutoOffset, 1.7, rightAutoOffsetPark, 2.7),
                         kit.firstOf("Wait for TIP or CELL up",
                                 kit.when("CellUp").then(
                                         kit.guarded("If CellUp", toRightParkPath, 2.7,
                                                 kit.commandAwayFromPark("LaunchAllAimed"),
-                                                kit.path("R_NC_WAIT to WALL_FLOWER_STAGING", rNcWaitToWallFlowerStaging, 1.7, wallFlowerStagingPark, 2.1),
-                                                kit.command("PickFlower", 8),
-                                                kit.path("WALL_FLOWER_STAGING to R_NC_WAIT", wallFlowerStagingToRNcWait, 1.7, rNcWaitPark, 2.7),
+                                                kit.path("RIGHT_AUTO_OFFSET to R_GARDEN_WALL (onto the alliance wall, turned early)", rightAutoOffsetToRGardenWallOntoTheAllianceWallTurnedEarly, 1.8, rGardenWallPark, 2.6),
+                                                kit.command("GardenGather", 5.5),
+                                                kit.path("R_GARDEN_WALL down onto the audience wall and along it to GARDEN_SWEEP_END (intake on: the GARDEN piece it missed) → GARDEN_SWEEP_END to RIGHT_AUTO_OFFSET", Paths.path(rGardenWallDownOntoTheAudienceWallAndAlongItToGardenSweepEndIntakeOnTheGardenPieceItMissed, gardenSweepEndToRightAutoOffset), 2.7),
                                                 kit.firstOf("RIGHT CELL back up?",
                                                         kit.when("CellUp").then(
                                                                 kit.guarded("If CellUp", toRightPark, 2.7,
@@ -133,7 +140,7 @@ public final class RNoCrossAuto {
                                                         kit.atMatchSeconds(23).then(
                                                                 kit.guarded("Timed out", toRightParkPath3, 2.7,
                                                                         kit.path("to RIGHT_PARK", toRightParkPath3, 2.7))))),
-                                                kit.route("if no TIP 2", 1, () -> kit.path("wall side to LEFT_AUTO_OFFSET", wallSideToLeftAutoOffset, 3.1, leftAutoOffsetPark, 1.9)),
+                                                kit.route("if no TIP 2", 1, () -> kit.path("wall side to LEFT_AUTO_OFFSET", wallSideToLeftAutoOffset, 3.2, leftAutoOffsetPark, 1.9)),
                                                 kit.route("if no TIP 2", 1, () -> kit.firstOf("LEFT CELL still up?",
                                                         kit.when("CellUp").then(
                                                                 kit.guarded("If CellUp", toRightParkPath4, 1.9,

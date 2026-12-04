@@ -129,4 +129,32 @@ public class FeederSubsystemTest {
         assertFalse("reversing", FeederSubsystem.stalls(true, true, State.REVERSE, -1.0, 0.0, 150.0));
         assertFalse("barely driven", FeederSubsystem.stalls(true, true, State.FEED, 0.1, 0.0, 150.0));
     }
+
+    @Test
+    public void speedIsHeldOnlyForAFeedWithTheSwitchAndItsEncoder() {
+        assertTrue(FeederSubsystem.holdsSpeed(State.FEED, true, true, false));
+        assertFalse("switch off: on power", FeederSubsystem.holdsSpeed(State.FEED, false, true, false));
+        assertFalse("no encoder: on power", FeederSubsystem.holdsSpeed(State.FEED, true, false, false));
+        assertFalse("a silent encoder: back on power", FeederSubsystem.holdsSpeed(State.FEED, true, true, true));
+        assertFalse("an unjam stays on power", FeederSubsystem.holdsSpeed(State.REVERSE, true, true, false));
+        assertFalse("idle stays on power", FeederSubsystem.holdsSpeed(State.IDLE, true, true, false));
+    }
+
+    @Test
+    public void theSpeedTargetIsClampedAndSignedLikeThePower() {
+        assertEquals(2000.0, FeederSubsystem.speedFor(2000.0, false), EPS);
+        assertEquals("reversed flips it, as it flips a power", -2000.0, FeederSubsystem.speedFor(2000.0, true), EPS);
+        assertEquals("never past the motor's free speed", FeederSubsystem.MAX_TICKS_PER_SECOND,
+                FeederSubsystem.speedFor(9000.0, false), EPS);
+        assertEquals("never backwards", 0.0, FeederSubsystem.speedFor(-500.0, false), EPS);
+        assertEquals("NaN stops it", 0.0, FeederSubsystem.speedFor(Double.NaN, false), EPS);
+        assertEquals("the target and the power point the same way",
+                Math.signum(FeederSubsystem.powerFor(State.FEED, 1.0, 0.0, true)),
+                Math.signum(FeederSubsystem.speedFor(2000.0, true)), EPS);
+    }
+
+    @Test
+    public void speedControlIsOffUntilARobotRunSetsIt() {
+        assertFalse(FeederSubsystem.speedControl);
+    }
 }

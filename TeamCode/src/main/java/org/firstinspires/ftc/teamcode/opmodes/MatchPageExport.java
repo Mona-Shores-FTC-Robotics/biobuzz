@@ -20,7 +20,8 @@ import java.util.Map;
  * the robot's own lines and never a copy typed in by hand.
  *
  * <p>Every sample is the real helper's output ({@code BasicDriveTeleOp.launchTrimLine} and the
- * rest), so it lives beside them in this package; they stay package-private.
+ * rest), so it lives beside them in this package; they stay package-private. The DS draws
+ * {@code <big>} nested: three is huge (about 2x), five giant (about 3x, the trims), two medium.
  *
  * <p>Shared values only, as in {@link ControlsExport}: a robot's {@code RobotDifferences} lines
  * are not applied.
@@ -59,50 +60,57 @@ public final class MatchPageExport {
     /** The rows, in {@code onLoop}'s order. */
     static List<Row> rows() {
         List<Row> rows = new ArrayList<>();
-        rows.add(new Row("arcBlocked", "A fire is refused by the firing arc: TeleOpConfig.enforceFiringArc is on and the"
-                + " turret or its aim is outside the arc.")
-                .add("aim", BasicDriveTeleOp.arcBlockedLine(true))
-                .add("locked", BasicDriveTeleOp.arcBlockedLine(false)));
-        rows.add(new Row("outsideArc", "The turret or its aim is outside the firing arc on a robot whose"
-                + " TeleOpConfig.enforceFiringArc is off (instead of arcBlocked).")
-                .add("outside", BasicDriveTeleOp.outsideArcLine()));
-        rows.add(new Row("wrongNectar", "Wrong NECTAR may be in the lane (colorSensor.wrongNectarMayBeIn()): the feed"
-                + " gate is shut to every fire button.")
-                .add("shut", BasicDriveTeleOp.wrongNectarLine()));
         rows.add(practiceReadout());
-        rows.add(new Row("turretMode", "Always, unless the turret is locked forward (TurretSubsystem.lockedForward).")
-                .add("aim", BasicDriveTeleOp.turretModeLine(true))
-                .add("locked", BasicDriveTeleOp.turretModeLine(false)));
-        Row launchTrim = new Row("launchTrim", "Always: the operator's launch-speed trim, in ticks/s (keys are the trim).");
+        List<Double> aimTrims = aimTrims();
+        Row aimTrim = new Row("aimTrim", "Always, unless the turret is locked forward: the operator's aim trim in"
+                + " degrees, left positive, giant (keys: the trim to 0.1).");
+        for (double d : aimTrims) {
+            aimTrim.add(String.format(Locale.ROOT, "%.1f", d), BasicDriveTeleOp.aimTrimLine(d));
+        }
+        rows.add(aimTrim);
+        Row launchTrim = new Row("launchTrim", "Always: the operator's launch-speed trim, in ticks/s, giant (keys are the trim).");
         for (int t = -LAUNCH_TRIM_SPAN_TPS; t <= LAUNCH_TRIM_SPAN_TPS; t += LAUNCH_TRIM_STEP_TPS) {
             launchTrim.add(String.valueOf(t), BasicDriveTeleOp.launchTrimLine(t));
         }
         rows.add(launchTrim);
-        rows.add(new Row("launchTrimRobot", "In launchTrim's place on a robot with a launch speed offset"
-                + " (LaunchSpeedTable.robotOffsetTicksPerSecond, its RobotDifferences line; 20245's +35): the offset"
-                + " follows the trim (keys are the trim).")
-                .add("0", BasicDriveTeleOp.launchTrimLine(0, 35))
-                .add("10", BasicDriveTeleOp.launchTrimLine(10, 35))
-                .add("-10", BasicDriveTeleOp.launchTrimLine(-10, 35)));
         rows.add(new Row("nectarBoost", "While the operator holds the NECTAR boost (Cross): the boost in the launch"
                 + " speed, ticks/s; \"off\" while LauncherSubsystem.nectarBoostTicksPerSecond is 0.")
                 .add("held", BasicDriveTeleOp.nectarBoostLine(LauncherSubsystem.nectarBoost()))
                 .add("off", BasicDriveTeleOp.nectarBoostLine(0.0)));
-        rows.add(new Row("launcher", "Always: IDLE while nothing spins the launcher, SPIN while it spins up, READY at speed.")
-                .add("IDLE", BasicDriveTeleOp.launcherLine(false, false))
-                .add("SPIN", BasicDriveTeleOp.launcherLine(true, false))
-                .add("READY", BasicDriveTeleOp.launcherLine(true, true)));
-        Row pieces = new Row("pieces", "Always: the lane tracker's count, green while the sensor reads the lane full"
-                + " (keys: the count, \"_full\" while full).");
-        for (int n = 0; n <= 4; n++) {
-            pieces.add(String.valueOf(n), BasicDriveTeleOp.piecesLine(n, false));
-            pieces.add(n + "_full", BasicDriveTeleOp.piecesLine(n, true));
+        Row alert = new Row("alert", "The alert slot: the first of these that holds, at most one (keys in that"
+                + " order). The first six say why a fire button did nothing: the firing arc refused it (AIM, LOCKED),"
+                + " outside the arc on a robot whose drivers make the call, wrong NECTAR may be in the lane,"
+                + " TeleOpConfig.fullLoadGate, TeleOpConfig.holdFireAtDownCell. The last: an aim trim past "
+                + num(BasicDriveTeleOp.AIM_TRIM_LOUD_DEG) + "° either way.");
+        for (String a : BasicDriveTeleOp.MATCH_ALERTS) alert.add(a, BasicDriveTeleOp.matchAlertLine(a));
+        rows.add(alert);
+        Row also = new Row("also", "Under the alert slot while more than one alert holds: the others, in order"
+                + " (keys: the others, joined by \" | \").");
+        for (String a : BasicDriveTeleOp.MATCH_ALERTS) {
+            List<String> two = new ArrayList<>();
+            two.add(BasicDriveTeleOp.MATCH_ALERTS[0]);
+            two.add(a);
+            if (!a.equals(BasicDriveTeleOp.MATCH_ALERTS[0])) also.add(a, BasicDriveTeleOp.alsoLine(two));
         }
-        rows.add(pieces);
-        rows.add(new Row("fullHold", "TeleOpConfig.fullLoadGate holds a fire until the lane reads full.")
-                .add("holding", BasicDriveTeleOp.fullHoldLine()));
-        rows.add(new Row("cellHold", "TeleOpConfig.holdFireAtDownCell holds a fire while the camera sees our CELL down.")
-                .add("holding", BasicDriveTeleOp.cellHoldLine()));
+        rows.add(also);
+        Row status = new Row("status", "Always: the turret mode (AIM or LOCKED; \"-\" on a robot locked forward),"
+                + " the launcher (IDLE, SPIN, READY) and the lane tracker's count, green while the sensor reads the"
+                + " lane full (keys: mode|launcher|count, \"_full\" after the count while full).");
+        String[] modes = {"AIM", "LOCKED", "-"};
+        String[] launchers = {"IDLE", "SPIN", "READY"};
+        for (String mode : modes) {
+            String modePiece = mode.equals("-") ? null : BasicDriveTeleOp.turretModePiece(mode.equals("AIM"));
+            for (int l = 0; l < launchers.length; l++) {
+                String launcher = BasicDriveTeleOp.launcherPiece(l > 0, l == 2);
+                for (int n = 0; n <= 4; n++) {
+                    for (boolean full : new boolean[]{false, true}) {
+                        status.add(mode + "|" + launchers[l] + "|" + n + (full ? "_full" : ""),
+                                BasicDriveTeleOp.statusLine(modePiece, launcher, BasicDriveTeleOp.piecesPiece(n, full)));
+                    }
+                }
+            }
+        }
+        rows.add(status);
         Row cell = new Row("ourCell", "Always: our end's CELL as the camera sees it now, else the last reading within "
                 + num(OurCell.MEMORY_S) + " s and its age, else ? (keys: UP, DOWN, ?, or the last reading and its"
                 + " age in whole seconds, \"UP_3s\").")
@@ -115,35 +123,26 @@ public final class MatchPageExport {
         }
         cell.add("?", OurCell.line(OurCell.Reading.UNKNOWN, OurCell.Reading.UNKNOWN, Double.NaN));
         rows.add(cell);
-        rows.add(new Row("loop", "Always: the last loop's time, which only the robot knows.")
-                .add("--", BasicDriveTeleOp.loopLine(Double.NaN)));
-        rows.add(new Row("pinpoint", "Always: the Pinpoint's state (OK; CHECK while it reads again unconfirmed;"
-                + " LOST; NONE when it is not there; the fault count once it has lost the pose since INIT).")
-                .add("OK", BasicDriveTeleOp.pinpointLine(true, PinpointTrust.State.TRUSTED, 0))
-                .add("CHECK", BasicDriveTeleOp.pinpointLine(true, PinpointTrust.State.CONFIRMING, 0))
-                .add("LOST", BasicDriveTeleOp.pinpointLine(true, PinpointTrust.State.FAULTED, 0))
-                .add("NONE", BasicDriveTeleOp.pinpointLine(false, PinpointTrust.State.TRUSTED, 0))
-                .add("1 FAULT", BasicDriveTeleOp.pinpointLine(true, PinpointTrust.State.TRUSTED, 1)));
-        List<Double> aimTrims = aimTrims();
-        Row aimTrim = new Row("aimTrim", "Always, unless the turret is locked forward: the operator's aim trim in"
-                + " degrees, left positive (keys: the trim to 0.1).");
-        Row aimHint = new Row("aimTrimHint", "Under aimTrim while the aim trim is past "
-                + num(BasicDriveTeleOp.AIM_TRIM_LOUD_DEG) + "° either way (keys as aimTrim's).");
-        for (double d : aimTrims) {
-            String key = String.format(Locale.ROOT, "%.1f", d);
-            aimTrim.add(key, BasicDriveTeleOp.aimTrimLine(d));
-            String hint = BasicDriveTeleOp.aimTrimHint(d);
-            if (hint != null) aimHint.add(key, hint);
+        Row footer = new Row("footer", "Always, small: the Pinpoint's state (OK; CHECK while it reads again"
+                + " unconfirmed; LOST; NONE when it is not there; the fault count once it has lost the pose since"
+                + " INIT), the last loop's time, which only the robot knows, and a robot's own launch speed offset"
+                + " (LaunchSpeedTable.robotOffsetTicksPerSecond, its RobotDifferences line; 20245's +35) (keys: the"
+                + " Pinpoint state, \"_robot+35\" with the offset).");
+        String[] pinKeys = {"OK", "CHECK", "LOST", "NONE", "1 FAULT"};
+        String[] pins = {
+                BasicDriveTeleOp.pinpointPiece(true, PinpointTrust.State.TRUSTED, 0),
+                BasicDriveTeleOp.pinpointPiece(true, PinpointTrust.State.CONFIRMING, 0),
+                BasicDriveTeleOp.pinpointPiece(true, PinpointTrust.State.FAULTED, 0),
+                BasicDriveTeleOp.pinpointPiece(false, PinpointTrust.State.TRUSTED, 0),
+                BasicDriveTeleOp.pinpointPiece(true, PinpointTrust.State.TRUSTED, 1)};
+        for (int i = 0; i < pins.length; i++) {
+            footer.add(pinKeys[i], BasicDriveTeleOp.footerLine(pins[i], Double.NaN, 0.0));
+            footer.add(pinKeys[i] + "_robot+35", BasicDriveTeleOp.footerLine(pins[i], Double.NaN, 35.0));
         }
-        rows.add(aimTrim);
-        rows.add(aimHint);
-        Row alert = new Row("alert", "The one thing that needs doing, at most one, the first of these that holds"
-                + " (keys in that order).");
-        for (String a : BasicDriveTeleOp.MATCH_ALERTS) alert.add(a, BasicDriveTeleOp.matchAlertLine(a));
-        rows.add(alert);
-        rows.add(new Row("keepHolding", "A reset (gyro, camera, corner, turret zero) is held but not yet for "
-                + num(BasicDriveTeleOp.RESET_HOLD_MS / 1000.0) + " s.")
-                .add("holding", BasicDriveTeleOp.KEEP_HOLDING));
+        rows.add(footer);
+        rows.add(new Row("keepHolding", "In the footer's place while a reset (gyro, camera, corner, turret zero) is"
+                + " held but not yet for " + num(BasicDriveTeleOp.RESET_HOLD_MS / 1000.0) + " s.")
+                .add("holding", BasicDriveTeleOp.keepHoldingLine()));
         return rows;
     }
 

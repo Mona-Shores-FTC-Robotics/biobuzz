@@ -4,7 +4,7 @@
     "driveSpeed": {
       "value": 1.0,
       "source": "measured, 20245 full robot, 1-2 Nov 2026",
-      "note": "Logged drive time ÷ the drawing's time; 0.83-1.25 on 2 Nov (1.5 was the light chassis)."
+      "note": "Logged drive time \u00f7 the drawing's time; 0.83-1.25 on 2 Nov (1.5 was the light chassis)."
     },
     "spinUpS": {
       "value": 1.1,
@@ -65,6 +65,57 @@
       "value": 5.5,
       "source": "measured, Belding Qualifier films, 7 Nov 2026 (re-measured 11 Nov)",
       "note": "Partner's last ball leaving to our CellUp, as a give-up limit: catches 11 of 13 at-weight TIPs (median lag 4.1 s; 4.5 caught 9; 6.7 catches all)."
+    }
+  },
+  "robots": {
+    "19429": {
+      "volleyS": {
+        "value": 2.2,
+        "source": "Java simulator, r-no-cross/8715d8860f14471cc1a8e8a091f9d7c5f40ce1da, r-no-cross/22d518b7529b7490e4bf8ac7696d5e4e10c394b2",
+        "note": "LaunchAll / LaunchAllAimed step after the first, launcher at speed; median of 157."
+      },
+      "spinUpS": {
+        "value": 0.95,
+        "source": "Java simulator, r-no-cross/8715d8860f14471cc1a8e8a091f9d7c5f40ce1da, r-no-cross/22d518b7529b7490e4bf8ac7696d5e4e10c394b2",
+        "note": "SpinUp to the first volley's feed: it ended 3.16 s in, after a 0.70 s drive; median."
+      }
+    },
+    "20245": {
+      "volleyS": {
+        "value": 1.75,
+        "source": "Java simulator, r-no-cross/8715d8860f14471cc1a8e8a091f9d7c5f40ce1da, r-no-cross/22d518b7529b7490e4bf8ac7696d5e4e10c394b2",
+        "note": "LaunchAll / LaunchAllAimed step after the first, launcher at speed; median of 162."
+      },
+      "spinUpS": {
+        "value": 0.95,
+        "source": "Java simulator, r-no-cross/8715d8860f14471cc1a8e8a091f9d7c5f40ce1da, r-no-cross/22d518b7529b7490e4bf8ac7696d5e4e10c394b2",
+        "note": "SpinUp to the first volley's feed: it ended 2.68 s in, after a 0.70 s drive; median."
+      }
+    }
+  },
+  "autos": {
+    "r-no-cross": "19429",
+    "l-no-cross": "20245"
+  },
+  "autoFacts": {
+    "l-no-cross": {
+      "pickFlowerS": {
+        "value": 2.8,
+        "source": "Java simulator, r-no-cross/8715d8860f14471cc1a8e8a091f9d7c5f40ce1da, r-no-cross/22d518b7529b7490e4bf8ac7696d5e4e10c394b2, as 20245",
+        "note": "PickFlower step; median of 45."
+      }
+    },
+    "r-no-cross": {
+      "pickFlowerS": {
+        "value": 3.2,
+        "source": "Java simulator, r-no-cross/8715d8860f14471cc1a8e8a091f9d7c5f40ce1da, r-no-cross/22d518b7529b7490e4bf8ac7696d5e4e10c394b2, as 19429",
+        "note": "PickFlower step; median of 35."
+      },
+      "gardenGatherS": {
+        "value": 1.45,
+        "source": "Java simulator, r-no-cross/8715d8860f14471cc1a8e8a091f9d7c5f40ce1da, r-no-cross/22d518b7529b7490e4bf8ac7696d5e4e10c394b2, as 19429",
+        "note": "GardenGather step; median of 60."
+      }
     }
   }
 }
