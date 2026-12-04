@@ -105,6 +105,6 @@
     "NECTAR": "ON"
   },
   "metadata": {
-    "SimNote": "R-RightUnderHive: skips the SCORING FLOWER only after 20.5 s (was 18; a jammed normal volley 2 ended at 18.0 on 19429, 3 Dec 23:40), and sweeps the audience wall after the GARDEN gather to GARDEN_SWEEP_END (34, 9.8) with the intake on, for the piece the gather leaves past the intake's edge (mentor, 3 Dec 2026)"
+    "SimNote": "R-RightUnderHive always takes the SCORING FLOWER load straight down under the HIVE to RIGHT for TIP 3 (fired the moment RIGHT reads up, waiting to 27 s): 'Lane full after the gather?' and its short-gather route back to LEFT are gone (mentor, 3 Dec 2026)"
   }
 }
