@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "timestamp": "2026-12-04T20:32:38.449Z",
+  "timestamp": "2026-12-04T20:36:57.565Z",
   "startPoint": {
     "x": 55.6,
     "y": 7.7,
@@ -94,7 +94,7 @@
     {
       "id": "line-mw0c4s3s-i2nkle",
       "color": "#edc948",
-      "name": "WALL_FLOWER_STAGING to RIGHT_AUTO_OFFSET",
+      "name": "WALL_FLOWER_STAGING to RIGHT_AUTO_HIVE",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
@@ -102,20 +102,20 @@
       "waitAfterName": "",
       "kind": "atomic",
       "endPoint": {
-        "x": 32.1,
-        "y": 16.4
+        "x": 59.2,
+        "y": 20.9
       },
       "controlPoints": [],
       "heading": {
         "type": "linear",
         "startDeg": 180,
-        "endDeg": 61
+        "endDeg": 96.1
       }
     },
     {
       "id": "line-mw0c4s3v-u2xhur",
       "color": "#edc948",
-      "name": "RIGHT_AUTO_OFFSET park",
+      "name": "RIGHT_AUTO_HIVE park",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
@@ -134,7 +134,7 @@
       ],
       "heading": {
         "type": "linear",
-        "startDeg": 61,
+        "startDeg": 96.1,
         "endDeg": 0
       }
     },
@@ -144,19 +144,19 @@
       "color": "#6b7280",
       "kind": "atomic",
       "endPoint": {
-        "x": 32.1,
-        "y": 16.4
+        "x": 59.2,
+        "y": 20.9
       },
       "controlPoints": [],
       "heading": {
         "type": "constant",
-        "degrees": 61
+        "degrees": 96.10000000000002
       }
     },
     {
       "id": "line-rnc-offset-to-flower",
       "color": "#edc948",
-      "name": "RIGHT_AUTO_OFFSET to R_GARDEN_WALL (onto the alliance wall, turned early)",
+      "name": "RIGHT_AUTO_HIVE to R_GARDEN_WALL (onto the alliance wall, turned early)",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
@@ -179,7 +179,7 @@
       ],
       "heading": {
         "type": "piecewise",
-        "startDeg": 61,
+        "startDeg": 96.1,
         "endDeg": 270,
         "degrees": 0,
         "reverse": false,
@@ -192,7 +192,7 @@
               "reversed": false,
               "continueFromPrevious": false,
               "parameters": {
-                "startDeg": 61,
+                "startDeg": 96.1,
                 "endDeg": 270
               }
             },
@@ -427,13 +427,13 @@
       "color": "#6b7280",
       "kind": "atomic",
       "endPoint": {
-        "x": 32.1,
-        "y": 16.4
+        "x": 59.2,
+        "y": 20.9
       },
       "controlPoints": [],
       "heading": {
         "type": "constant",
-        "degrees": 61
+        "degrees": 96.10000000000002
       }
     },
     {
@@ -458,7 +458,7 @@
       ],
       "heading": {
         "type": "linear",
-        "startDeg": 61,
+        "startDeg": 96.1,
         "endDeg": 0
       }
     },
@@ -468,13 +468,13 @@
       "color": "#6b7280",
       "kind": "atomic",
       "endPoint": {
-        "x": 32.1,
-        "y": 16.4
+        "x": 59.2,
+        "y": 20.9
       },
       "controlPoints": [],
       "heading": {
         "type": "constant",
-        "degrees": 61
+        "degrees": 96.10000000000002
       }
     },
     {
@@ -499,7 +499,7 @@
       ],
       "heading": {
         "type": "linear",
-        "startDeg": 61,
+        "startDeg": 96.1,
         "endDeg": 0
       }
     },
@@ -509,13 +509,13 @@
       "color": "#6b7280",
       "kind": "atomic",
       "endPoint": {
-        "x": 32.1,
-        "y": 16.4
+        "x": 59.2,
+        "y": 20.9
       },
       "controlPoints": [],
       "heading": {
         "type": "constant",
-        "degrees": 61
+        "degrees": 96.10000000000002
       }
     },
     {
@@ -544,7 +544,7 @@
       ],
       "heading": {
         "type": "linear",
-        "startDeg": 61,
+        "startDeg": 96.1,
         "endDeg": 298.7
       }
     },
@@ -618,7 +618,7 @@
       "controlPoints": [],
       "heading": {
         "type": "constant",
-        "degrees": -61.299999999999955
+        "degrees": -61.29999999999998
       }
     },
     {
@@ -691,7 +691,7 @@
       "controlPoints": [],
       "heading": {
         "type": "constant",
-        "degrees": -61.299999999999955
+        "degrees": -61.29999999999998
       }
     },
     {
@@ -1133,7 +1133,7 @@
     },
     "pathEnds": {
       "line-mw0c4s3r-aq2td0": "RIGHT_AUTO_OFFSET",
-      "line-mw0c4s3s-i2nkle": "RIGHT_AUTO_OFFSET",
+      "line-mw0c4s3s-i2nkle": "RIGHT_AUTO_HIVE",
       "line-mw0c4s3s-94a0vo": "RIGHT_PARK",
       "line-mw0c4s3v-i79x23": "RIGHT_PARK",
       "line-mw0c4s3v-u2xhur": "RIGHT_PARK",
