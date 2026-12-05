@@ -156,9 +156,19 @@ public class ColorSensorSubsystem implements Subsystem {
      * The hold also lets go once neither colour sensor sees a piece at all (mentor, 3 Dec 2026): 19429's R-Solo of
      * 3 Dec 17:59 re-latched full from a piece stuck at the entrance as a volley ended, then held it with both
      * sensors empty through the whole next FLOWER pick, the intake stopped, and the third volley fired nothing.
+     * "Neither sees a piece" means for {@link #fullReleaseEmptyS} on end, never one reading: 19429's Bench: Lane Full
+     * of 4 Dec 2026 21:01 had the 4th piece rattling under spot 3 with the intake running, its brightness jumping
+     * between 0.5 and 0.02 several times a second, and each dip dropped full for a moment; an emptied lane read a
+     * flat 0.00 for seconds.
      * Off (the shared value): full follows the sensors. Read every loop.
      */
     public static boolean fullHoldsUntilFeed = false;
+
+    /**
+     * {@link #fullHoldsUntilFeed}'s hold lets go on empty sensors only once neither has seen a piece for this long,
+     * seconds (mentor, 4 Dec 2026: FULL flickered on 19429 with 4 in). A rattling piece's dips last about 0.1 s.
+     */
+    public static double fullReleaseEmptyS = 0.5;
 
     /**
      * Run the colour sensors' I2C buses at 400 kHz instead of the SDK's default (mentor, 1 Dec 2026: a read costs about
@@ -366,6 +376,8 @@ public class ColorSensorSubsystem implements Subsystem {
     private BooleanSupplier feeding = () -> false;
     /** The lane called full and has not fed or ejected since ({@link #fullHoldsUntilFeed}). */
     private boolean fullHeld;
+    /** When a colour sensor last saw a piece, ms; {@link Long#MIN_VALUE} before the first ({@link #fullReleaseEmptyS}). */
+    private long pieceLastSeenMs = Long.MIN_VALUE;
     private float spot3Red;
     private float spot3Green;
     private float spot3Blue;
@@ -561,8 +573,11 @@ public class ColorSensorSubsystem implements Subsystem {
                         spot3PresentAbove, spot3LeaveBelow, spot3FullHoldS * 1000.0);
             }
         }
+        long nowMs = now / 1_000_000L;
+        boolean presentNow = anyPiecePresent();
+        if (presentNow) pieceLastSeenMs = nowMs;
         fullHeld = holdFull(fullHeld, sensorsFull(), fullHoldsUntilFeed, ejecting || feeding.getAsBoolean(),
-                anyPiecePresent());
+                seenWithin(presentNow, pieceLastSeenMs, nowMs, fullReleaseEmptyS));
     }
 
     /**
@@ -603,11 +618,21 @@ public class ColorSensorSubsystem implements Subsystem {
      * @param sensorsFull the sensors call full now
      * @param on          the switch
      * @param released    the feed gate is open, or an eject runs, this step
-     * @param anyPresent  a colour sensor sees a piece now; none lets the hold go
+     * @param anyPresent  a colour sensor saw a piece within {@link #fullReleaseEmptyS}; none lets the hold go
      */
     static boolean holdFull(boolean held, boolean sensorsFull, boolean on, boolean released, boolean anyPresent) {
         if (!on || released) return false;
         return sensorsFull || (held && anyPresent);
+    }
+
+    /**
+     * A piece is seen now, or was within {@code windowS} of {@code nowMs}. Never before the first sighting
+     * ({@link Long#MIN_VALUE}); a window that is NaN or not positive is "now" only.
+     */
+    static boolean seenWithin(boolean presentNow, long lastSeenMs, long nowMs, double windowS) {
+        if (presentNow) return true;
+        if (lastSeenMs == Long.MIN_VALUE || !(windowS > 0)) return false;
+        return nowMs - lastSeenMs < windowS * 1000.0;
     }
 
     /** What opens the feed gate, which ends a held full ({@link #fullHoldsUntilFeed}). {@code Robot} wires it once. */

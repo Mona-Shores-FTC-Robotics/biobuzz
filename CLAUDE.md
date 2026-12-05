@@ -69,8 +69,9 @@ Three layers, each written in exactly one place:
   `colorSensor.full()` needs the entrance colour sensor and the beam to agree. With
   `ColorSensorSubsystem.spot3Full` on (a robot's `RobotDifferences` line, 19429's from 1 Dec 2026), the second
   colour sensor at spot 3 of 4 (`DeviceNames.LANE_COLOR_SENSOR`, an optional device) calls full in the entrance
-  sensor's place (with `ColorSensorSubsystem.spot3OrEntranceFull` on, 19429's from 2 Dec 2026, either sensor's held
-  piece is full; with `fullHoldsUntilFeed` on, also 19429's, a full lane stays full until the feed gate opens or an eject); the entrance sensor keeps colours, the lane count and the reject, and its own full is logged beside
+  sensor's place (with `ColorSensorSubsystem.spot3OrEntranceFull` on, either sensor's held
+  piece is full; with `fullHoldsUntilFeed` on, 19429's, a full lane stays full until the feed gate opens, an eject, or neither
+  sensor has seen a piece for `fullReleaseEmptyS`); the entrance sensor keeps colours, the lane count and the reject, and its own full is logged beside
   spot 3's (`/Lane/EntranceFull`, `/Lane/Spot3Full`). Spot 3 also judges each piece's colour as the reject would, log
   only (`/Lane/Spot3WouldReject`): nothing acts on it until a bench with NECTAR at spot 3 shows it separates them.
 - We launch only our own alliance's NECTAR. `NectarReject` treats an uncertain piece as wrong, and

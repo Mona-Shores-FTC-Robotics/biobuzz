@@ -196,13 +196,10 @@ public final class RobotDifferences {
         differs(RobotIdentity.TEAM_19429,
                 "A second colour sensor at spot 3 of 4 (I2C bus 3) calls the lane full, the entrance sensor keeping"
                         + " colours, count and reject: its entrance full was wrong both ways in the 29 Nov Autos;"
-                        + " a trial, to see how often spot 3 is right (mentor, 1 Dec 2026)",
+                        + " a trial, to see how often spot 3 is right (mentor, 1 Dec 2026). Moved over the 4th piece's"
+                        + " resting place on 4 Dec 2026 and the only sensor that calls full: Bench: Lane Full 21:01, FULL"
+                        + " 5 of 5 at 4 in, never at 3 or fewer; the entrance keeps colour and NECTAR only (mentor)",
                 () -> ColorSensorSubsystem.spot3Full = true);
-        differs(RobotIdentity.TEAM_19429,
-                "Full when either colour sensor holds a piece, spot 3 or the entrance: spot 3 alone missed 5 of 8"
-                        + " real 4s after a FLOWER pick in the 1 Dec R-Solos (the 4th rests under the entrance), and"
-                        + " neither was ever full with fewer than 4 (mentor, 2 Dec 2026)",
-                () -> ColorSensorSubsystem.spot3OrEntranceFull = true);
         differs(RobotIdentity.TEAM_19429,
                 "Full holds until the feed gate opens or an eject: in the 1 Dec 22:10 R-Solo the 4th piece rolled off"
                         + " the entrance sensor as the robot drove back, the light went out and the intake ran again"
