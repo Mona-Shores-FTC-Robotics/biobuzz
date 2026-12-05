@@ -239,10 +239,10 @@ public final class RobotDifferences {
                     FlowerPicker.stick.autoRetractAfterBackIn = 16.0;
                 });
         differs(RobotIdentity.TEAM_19429,
-                "Keeps our own NECTAR, as 20245 (mentor, 3 Dec 2026: NECTAR is on for 19429; its R-Solo of 18:28"
-                        + " rejected our own red NECTAR with NECTAR OFF and shut the gate on the third volley): TeleOps"
-                        + " and benches keep it, Autos start the NECTAR row ON; the other alliance's is still rejected",
-                () -> ColorSensorSubsystem.keepOwnNectarByDefault = true);
+                "Rejects all NECTAR, both colours, everywhere, for now (mentor, 4 Dec 2026, after R-RightUnderHive of"
+                        + " 19:11 kept TIP 1's spilled red NECTAR). Was keepOwnNectarByDefault (mentor, 3 Dec 2026); an"
+                        + " Auto's NECTAR row starts OFF again and even ON rejects",
+                () -> ColorSensorSubsystem.rejectAllNectar = true);
         differs(RobotIdentity.TEAM_19429,
                 "No feed jam clear (mentor, 4 Dec 2026): its first run on a robot, R-RightUnderHive 18:46, called a"
                         + " slow two-piece feed after the long corridor drive stuck after 1.2 s and backed the lane"
