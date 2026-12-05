@@ -71,6 +71,8 @@ from z ~132, so POLLEN keeps more of the speed it was fed at: a slower feed shou
       it comes back). Hold Triangle 0.5 s: one buzz, the page says AIM with the CELL and range, and the turret follows
       the CELL as the robot turns slowly on the sticks. Hold it again: two buzzes, back to home. **Stop:** the turret
       drives off or drops its hold (its Robot-page note says why).
+- [ ] **The range line.** At a known spot (RIGHT_START is about 54 in), the page's RANGE says camera and within
+      about 2 in of it, in LOCKED and AIM alike; with the camera covered it says `--` and why, never an old number.
 
 ## The launch guide v5 (4 Dec 2026, printing; `cad/feed-centering/README.md`)
 

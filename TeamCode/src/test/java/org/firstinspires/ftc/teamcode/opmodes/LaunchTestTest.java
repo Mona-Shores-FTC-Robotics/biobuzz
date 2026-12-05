@@ -51,6 +51,14 @@ public class LaunchTestTest {
     }
 
     @Test
+    public void theRangeLineSaysWhereItCameFromAndNeverShowsAStaleRange() {
+        assertEquals("RANGE 55 in (camera)", LaunchTest.rangeLine(-1.2, 54.6, "camera"));
+        assertEquals("RANGE 61 in (odometry)", LaunchTest.rangeLine(3.0, 61.2, "odometry"));
+        assertEquals("RANGE -- (no alliance chosen)", LaunchTest.rangeLine(Double.NaN, 54.6, "no alliance chosen"));
+        assertEquals("RANGE -- (camera)", LaunchTest.rangeLine(0.0, Double.NaN, "camera"));
+    }
+
+    @Test
     public void theTrimStepIsGuardedLikeBasicDrives() {
         assertEquals(25.0, LaunchTest.trimStep(25.0, 200.0), EPS);
         assertEquals(200.0, LaunchTest.trimStep(5000.0, 200.0), EPS);

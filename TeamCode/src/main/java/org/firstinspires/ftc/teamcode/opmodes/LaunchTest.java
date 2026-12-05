@@ -34,7 +34,8 @@ import java.util.Locale;
  * sends it there at PLAY, zeroed as every TeleOp is, {@code TurretZeroPolicy}); AIM follows our
  * CELL with {@link TurretAimer}, the same aim as Basic Drive's: the camera's sighting, or the pose
  * when it is referenced. This OpMode declares no start, so without a carried pose the aim is the
- * camera's alone and holds its last target with no CELL in view. Nothing moves before PLAY: the
+ * camera's alone and holds its last target with no CELL in view. The page leads with the range to
+ * our CELL and where it came from, in either mode, and the turret's angle and target. Nothing moves before PLAY: the
  * mode changes only in {@link #onLoop()}. It replaced the gate, prefeed and step-test setup layer
  * that sat on Triangle (mentor, 5 Dec 2026): gate positions are set in Panels
  * ({@code FeedGateSubsystem}), and a spin-up is timed by the launcher button (the launcher logs
@@ -135,6 +136,9 @@ public class LaunchTest extends RobotOpMode {
         }
         if (turretMode == TurretMode.AIM) {
             aimer.update(setup.alliance(), TurretAimer.SWITCH_BAND_IN);
+        } else {
+            // Where a shot would go, without moving the turret: the page's range in LOCKED too.
+            aimer.solve(setup.alliance(), TurretAimer.SWITCH_BAND_IN);
         }
         boolean unjam = controls.held(Action.UNJAM);
         boolean fire = controls.held(Action.FIRE);
@@ -234,6 +238,9 @@ public class LaunchTest extends RobotOpMode {
                         label(Action.LAUNCHER_TRIM_DOWN), label(Action.LAUNCHER_TRIM_UP),
                         trimStep(TeleOpConfig.launcherTrimStepTps, BasicDriveTeleOp.MAX_LAUNCHER_TRIM_STEP_TPS),
                         !spinning ? "launcher OFF" : robot.launcher.atSpeed() ? "AT SPEED" : "spinning up"));
+        display.line(Display.huge(rangeLine(aimer.aimDeg(), aimer.rangeIn(), aimer.source()), (Display.Level) null));
+        display.line(String.format(Locale.US, "Turret %.1f° · target %.1f°",
+                robot.turret.angleDegrees(), robot.turret.targetDegrees()));
         robot.launcher.describe(display);
         if (TurretSubsystem.lockedForward) {
             display.status("Turret mode", Display.Level.OK, "locked forward by config");
@@ -259,6 +266,16 @@ public class LaunchTest extends RobotOpMode {
         display.status("Interlock", Display.Level.WARN, "none: fire runs whether or not the launcher is at speed or the turret aimed");
         display.line(legend);
         publish();
+    }
+
+    /**
+     * "RANGE 55 in (camera)": the turret's range to our CELL this loop and where it came from (the
+     * camera's sighting, else the pose); "RANGE --" with the reason when there is no fresh answer
+     * ({@code aimDeg} NaN), never a stale range. Pure.
+     */
+    static String rangeLine(double aimDeg, double rangeIn, String source) {
+        if (Double.isNaN(aimDeg) || Double.isNaN(rangeIn)) return "RANGE -- (" + source + ")";
+        return String.format(Locale.US, "RANGE %.0f in (%s)", rangeIn, source);
     }
 
     private static String position(double value) {
@@ -314,7 +331,7 @@ public class LaunchTest extends RobotOpMode {
             panels.addData("turret_mode", turretMode == TurretMode.AIM ? 1 : 0);
             panels.addData("turret_deg", robot.turret.angleDegrees());
             panels.addData("turret_target_deg", robot.turret.targetDegrees());
-            panels.addData("turret_aim_range_in", aimer.rangeIn());
+            panels.addData("turret_aim_range_in", Double.isNaN(aimer.aimDeg()) ? Double.NaN : aimer.rangeIn());
             panels.addData("loop_ms", loopTimer.lastMs());
             panels.update();
         } catch (RuntimeException ignored) {
