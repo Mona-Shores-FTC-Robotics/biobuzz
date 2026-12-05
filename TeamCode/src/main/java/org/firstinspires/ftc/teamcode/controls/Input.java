@@ -14,20 +14,20 @@ import java.util.function.Predicate;
  * bound, because a scheme can only name what is in this enum.
  */
 public enum Input {
-    LEFT_STICK("Left stick", null),
-    RIGHT_STICK_X("Right stick X", null),
-    CROSS("Cross (A)", g -> g.a),
-    CIRCLE("Circle (B)", g -> g.b),
-    SQUARE("Square (X)", g -> g.x),
-    TRIANGLE("Triangle (Y)", g -> g.y),
-    L1("L1 (bumper)", g -> g.left_bumper),
-    R1("R1 (bumper)", g -> g.right_bumper),
-    L2("L2 (trigger)", g -> g.left_trigger > Input.TRIGGER_PRESSED),
-    R2("R2 (trigger)", g -> g.right_trigger > Input.TRIGGER_PRESSED),
-    DPAD_UP("D-pad up", g -> g.dpad_up),
-    DPAD_DOWN("D-pad down", g -> g.dpad_down),
-    DPAD_LEFT("D-pad left", g -> g.dpad_left),
-    DPAD_RIGHT("D-pad right", g -> g.dpad_right);
+    LEFT_STICK("Left stick", "L stick", null),
+    RIGHT_STICK_X("Right stick X", "R stick", null),
+    CROSS("Cross (A)", "Cross", g -> g.a),
+    CIRCLE("Circle (B)", "Circle", g -> g.b),
+    SQUARE("Square (X)", "Square", g -> g.x),
+    TRIANGLE("Triangle (Y)", "Triangle", g -> g.y),
+    L1("L1 (bumper)", "L1", g -> g.left_bumper),
+    R1("R1 (bumper)", "R1", g -> g.right_bumper),
+    L2("L2 (trigger)", "L2", g -> g.left_trigger > Input.TRIGGER_PRESSED),
+    R2("R2 (trigger)", "R2", g -> g.right_trigger > Input.TRIGGER_PRESSED),
+    DPAD_UP("D-pad up", "D\u2191", g -> g.dpad_up),
+    DPAD_DOWN("D-pad down", "D\u2193", g -> g.dpad_down),
+    DPAD_LEFT("D-pad left", "D\u2190", g -> g.dpad_left),
+    DPAD_RIGHT("D-pad right", "D\u2192", g -> g.dpad_right);
 
     /**
      * A trigger pulled past this counts as pressed. Still clear of a resting trigger's drift; 0.3
@@ -36,10 +36,16 @@ public enum Input {
     public static final double TRIGGER_PRESSED = 0.3;
 
     public final String label;
+    /**
+     * The name on the Driver Station's Controls page, where two buttons share a row: the PS5 name
+     * alone, a D-pad direction as an arrow ("D\u2191"; the Driver Station already draws arrows).
+     */
+    public final String shortLabel;
     private final Predicate<Gamepad> reader;
 
-    Input(String label, Predicate<Gamepad> reader) {
+    Input(String label, String shortLabel, Predicate<Gamepad> reader) {
         this.label = label;
+        this.shortLabel = shortLabel;
         this.reader = reader;
     }
 

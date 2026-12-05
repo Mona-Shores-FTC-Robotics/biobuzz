@@ -68,14 +68,15 @@ public final class Controls {
             return new Bindings.Trigger(() -> false);
         }
         Gamepad pad = padFor(action);
-        return bindingsFor(action).when(input.label, action.description, () -> input.read(pad));
+        return bindingsFor(action).when(input.label, action.description, input.shortLabel, action.shortLabel,
+                () -> input.read(pad));
     }
 
     /** List {@code action} on the Controls page, for one the OpMode reads itself with {@link #held}. */
     public void note(Action action) {
         Input input = layout.get(action);
         if (input != null) {
-            bindingsFor(action).note(input.label, action.description);
+            bindingsFor(action).note(input.label, action.description, input.shortLabel, action.shortLabel);
         }
     }
 

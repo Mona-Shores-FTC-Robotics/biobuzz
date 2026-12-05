@@ -245,7 +245,9 @@ public abstract class RobotOpMode extends OpMode {
     /** The drive team chose "start fresh" in this INIT. */
     private boolean startedFresh;
     /** Triangle (Y) on either gamepad, held 1 s in INIT: discard the handoff and start fresh. */
-    private final LongPress startFresh = new LongPress(1000);
+    private final LongPress startFresh = new LongPress(START_FRESH_MS);
+    /** How long Triangle is held in INIT to start fresh; the Controls page says so ({@link #BEFORE_PLAY_LINE}). */
+    static final long START_FRESH_MS = 1000;
 
     private StartPosition declaredStart;
 
@@ -1348,13 +1350,7 @@ public abstract class RobotOpMode extends OpMode {
                     + " TO FIX: see the Match page (Share)</font></b>");
         }
         if (page == Display.Page.CONTROLS) {
-            display.section("BEFORE PLAY — either gamepad");
-            display.line("Square (X) — Blue alliance");
-            display.line("Circle (B) — Red alliance");
-            display.line("Triangle (Y), hold 1 s — start fresh (drop the last run's pose)");
-            display.line("Share (Back) — next page (any time)");
-            describeBindings(driver);
-            describeBindings(operator);
+            describeControls(display, initializing, driver, operator);
         } else {
             describeRobotPage(display);
             display.section("Loop");
@@ -1376,14 +1372,34 @@ public abstract class RobotOpMode extends OpMode {
         }
     }
 
-    private void describeBindings(Bindings bindings) {
-        display.section(bindings.title());
-        List<String> labels = bindings.labels();
-        if (labels.isEmpty()) {
+    /** INIT's buttons on the Controls page, either gamepad: one small row, so a compact page fits the screen. */
+    static final String BEFORE_PLAY_LINE = Display.small("Square Blue \u00b7 Circle Red \u00b7 Triangle "
+            + START_FRESH_MS / 1000 + " s: start fresh", null);
+
+    /**
+     * The Controls page below its header: INIT's buttons while in INIT (the alliance, and start fresh,
+     * {@link #START_FRESH_MS}; Share is in the header), then each gamepad's bindings. A compact
+     * {@link Bindings} ({@link Bindings#compact()}, the match TeleOp's) takes one heading row and packs its
+     * buttons, so the page fits one Driver Hub screen (mentor, 5 Dec 2026; {@code ControlsPageFitsTest}).
+     */
+    static void describeControls(Display display, boolean initializing, Bindings driver, Bindings operator) {
+        if (initializing) display.line(BEFORE_PLAY_LINE);
+        describeBindings(display, driver);
+        describeBindings(display, operator);
+    }
+
+    private static void describeBindings(Display display, Bindings bindings) {
+        if (bindings.isCompact()) {
+            display.line("<b>" + bindings.title() + "</b>");
+        } else {
+            display.section(bindings.title());
+        }
+        List<String> lines = bindings.pageLines();
+        if (lines.isEmpty()) {
             display.line("(nothing bound)");
         }
-        for (int i = 0; i < labels.size(); i++) {
-            display.line(labels.get(i));
+        for (int i = 0; i < lines.size(); i++) {
+            display.line(lines.get(i));
         }
     }
 

@@ -3,56 +3,79 @@ package org.firstinspires.ftc.teamcode.controls;
 /**
  * Everything a person can ask the robot to do in TeleOp, by name. The OpMode asks
  * "is {@link #FIRE} held?", never "is R2 held?"; which input that is lives in one place,
- * {@link ControlScheme}, and so does the text the drivers read for it, on the Driver Station's
- * Controls page and on the printed cheat sheet. A description starting with {@code *} is work in
- * progress: the sheet footnotes it.
+ * {@link ControlScheme}, and so does the text the drivers read for it: {@link #shortLabel} on the
+ * Driver Station's Controls page, {@link #description} on the printed cheat sheet and in the drill.
+ * A description starting with {@code *} is work in progress: the sheet footnotes it.
  */
 public enum Action {
-    // Driver
-    DRIVE(Pad.DRIVER, "Drive"),
-    TURN(Pad.DRIVER, "Turn"),
-    INTAKE(Pad.DRIVER, "Intake (hold, runs past full)"),
-    DRIVER_UNJAM(Pad.DRIVER, "Unjam (hold)"),
-    SLOW(Pad.DRIVER, "Slow (hold)"),
-    FLOWER_PICK(Pad.DRIVER, "Pick FLOWER (hold)"),
-    GARDEN_GATHER(Pad.DRIVER, "*Corner Gather (hold)"),
-    CHASSIS_AIM(Pad.DRIVER, "Fire (hold): turret AIM, fires; LOCKED, turns onto the CELL, then fires"),
-    LAUNCH_SPOT(Pad.DRIVER, "*Go to Launch Spot (hold)"),
-    RESET_HEADING(Pad.DRIVER, "Gyro Reset (hold 0.5\u00a0s)"),
-    RESET_LEFT_CORNER(Pad.DRIVER, "Left Corner + Gyro Reset (hold 0.5\u00a0s; intake toward opponents)"),
-    RESET_RIGHT_CORNER(Pad.DRIVER, "Right Corner + Gyro Reset (hold 0.5\u00a0s; intake toward opponents)"),
-    HEADING_LOCK(Pad.DRIVER, "Heading Lock (hold): turns to the nearest 90\u00b0 and holds it; left stick drives dead straight near an axis"),
-    CAMERA_RELOCALIZE(Pad.DRIVER, "Camera Reset (hold 0.5\u00a0s, robot still)"),
-    AUTO_PARK(Pad.DRIVER, "*Auto-Park (hold)"),
+    // Driver, most used first: the Controls page lists them in this order, two to a row, so each
+    // pair is one pair of buttons (Circle and Cross, R2 and L2, ...).
+    CHASSIS_AIM(Pad.DRIVER, "Shoot",
+            "Shoot (hold; with the turret LOCKED, or the CELL out of the turret's reach, the robot turns to aim first)"),
+    FLOWER_PICK(Pad.DRIVER, "Pick FLOWER", "Pick FLOWER (hold)"),
+    INTAKE(Pad.DRIVER, "Intake past full", "Intake past full (hold; the intake runs by itself until the lane is full)"),
+    DRIVER_UNJAM(Pad.DRIVER, "Unjam", "Unjam (hold)"),
+    HEADING_LOCK(Pad.DRIVER, "Heading lock", "Heading lock (hold; turns to the nearest 90\u00b0 and drives dead straight)"),
+    SLOW(Pad.DRIVER, "Slow", "Slow (hold)"),
+    LAUNCH_SPOT(Pad.DRIVER, "Launch spot", "*Launch spot (hold; drives to the nearest launch spot and shoots)"),
+    GARDEN_GATHER(Pad.DRIVER, "Corner gather", "*Corner gather (hold)"),
+    RESET_HEADING(Pad.DRIVER, "Gyro reset", "Gyro reset (hold 0.5\u00a0s; forward = the way the robot faces)"),
+    CAMERA_RELOCALIZE(Pad.DRIVER, "Camera reset", "Camera reset (hold 0.5\u00a0s, robot still; works in INIT too)"),
+    RESET_LEFT_CORNER(Pad.DRIVER, "Left corner reset",
+            "Left corner + gyro reset (hold 0.5\u00a0s; squared into the corner, intake toward the opponents)"),
+    RESET_RIGHT_CORNER(Pad.DRIVER, "Right corner reset",
+            "Right corner + gyro reset (hold 0.5\u00a0s; squared into the corner, intake toward the opponents)"),
+    DRIVE(Pad.DRIVER, "Drive", "Drive"),
+    TURN(Pad.DRIVER, "Turn", "Turn"),
+    AUTO_PARK(Pad.DRIVER, "Auto-park", "*Auto-park (hold)"),
 
-    // Operator
-    OPERATOR_INTAKE(Pad.OPERATOR, "Intake (hold)"),
-    UNJAM(Pad.OPERATOR, "Unjam (hold)"),
+    // Operator, most used first, as the driver's.
+    LAUNCHER_TRIM_UP(Pad.OPERATOR, "Launch trim up", "Launch trim up"),
+    LAUNCHER_TRIM_DOWN(Pad.OPERATOR, "Launch trim down", "Launch trim down"),
+    TRIM_LEFT(Pad.OPERATOR, "Aim trim left", "Aim trim left"),
+    TRIM_RIGHT(Pad.OPERATOR, "Aim trim right", "Aim trim right"),
+    NECTAR_BOOST(Pad.OPERATOR, "NECTAR boost (hold)", "NECTAR boost (hold while a NECTAR load fires; let go for POLLEN)"),
+    UNJAM(Pad.OPERATOR, "Unjam (hold)", "Unjam (hold)"),
+    /**
+     * Held, it changes the step of the next trim press: the launch trim's bigger
+     * ({@code TeleOpConfig.launcherTrimFineStepTps}, 25 against 5) and the aim trim's finer
+     * ({@code TeleOpConfig.trimFineStepDeg}, 0.5\u00b0 against 1.5\u00b0).
+     */
+    FINE_TRIM(Pad.OPERATOR, "Big launch / fine aim step (hold)",
+            "Trim step (hold: L1/R1 move the launch trim in bigger steps, the D-pad the aim trim in finer)"),
+    TRIM_RESET(Pad.OPERATOR, "Reset both trims", "Reset both trims (aim and launch)"),
+    LAUNCHER_TRIM_RESET(Pad.OPERATOR, "Reset launch trim", "Reset launch trim"),
+    FLOWER_STICK(Pad.OPERATOR, "FLOWER stick", "FLOWER stick out / in"),
+    TURRET_LOCK(Pad.OPERATOR, "Turret mode (hold 0.5\u00a0s)",
+            "Turret mode (hold 0.5\u00a0s: AIM or LOCKED, 1 buzz AIM, 2 LOCKED; LOCKED, the driver's Circle turns the robot)"),
+    /** Changes nothing while {@code TeleOpConfig.intakeAlwaysOn}, so the Controls page and the cheat sheet leave it off then. */
+    OPERATOR_INTAKE(Pad.OPERATOR, "Intake (hold)", "Intake (hold)"),
     /** The bench's spin up / idle (Bench: Launch Test); never in the match layout, where the launcher idles at speed by itself. */
-    LAUNCHER_TOGGLE(Pad.OPERATOR, "Launcher Spin Up / Idle (Toggle)"),
-    LAUNCHER_TRIM_DOWN(Pad.OPERATOR, "Launcher Trim Down"),
-    LAUNCHER_TRIM_UP(Pad.OPERATOR, "Launcher Trim Up"),
-    LAUNCHER_TRIM_RESET(Pad.OPERATOR, "Launcher Trim Reset to 0"),
-    NECTAR_BOOST(Pad.OPERATOR, "NECTAR Boost (hold while the driver fires a NECTAR load; let go for POLLEN)"),
-    FINE_TRIM(Pad.OPERATOR, "Fine trim (hold with L1/R1 or D-pad)"),
+    LAUNCHER_TOGGLE(Pad.OPERATOR, "Spin up / idle", "Launcher Spin Up / Idle (Toggle)"),
     /** The bench's fire (Bench: Launch Test); never in the match layout, where the driver's Circle fires. */
-    FIRE(Pad.OPERATOR, "Fire (hold; spins up first if idle)"),
-    FLOWER_STICK(Pad.OPERATOR, "FLOWER Stick Deploy / Retract (Toggle)"),
-    TRIM_LEFT(Pad.OPERATOR, "Trim aim left"),
-    TRIM_RIGHT(Pad.OPERATOR, "Trim aim right"),
-    TRIM_RESET(Pad.OPERATOR, "Trim reset (aim and launcher)"),
-    TURRET_LOCK(Pad.OPERATOR, "Turret AIM / LOCKED (hold 0.5\u00a0s; sets what the driver's Circle does: 1 buzz AIM, 2 LOCKED)"),
+    FIRE(Pad.OPERATOR, "Fire (hold)", "Fire (hold; spins up first if idle)"),
     /** The bench's setup layer (Bench: Launch Test), held: never in the match layout. */
-    BENCH_SETUP(Pad.OPERATOR, "Setup layer (hold)");
+    BENCH_SETUP(Pad.OPERATOR, "Setup layer (hold)", "Setup layer (hold)");
 
     /** Which person, and so which gamepad. */
     public enum Pad { DRIVER, OPERATOR }
 
     public final Pad pad;
+    /**
+     * What the Driver Station's Controls page shows: a few words, so the page packs two buttons to a
+     * row and fits the Driver Hub's screen (mentor, 5 Dec 2026). Whatever a driver must know to use
+     * the button without the sheet, "(hold)" included, is here.
+     */
+    public final String shortLabel;
+    /**
+     * The full text, for the printed cheat sheet and the Visualizer's drill ({@code controls.json}):
+     * a name, then the detail in brackets. The drill shows the part before " (" as the name.
+     */
     public final String description;
 
-    Action(Pad pad, String description) {
+    Action(Pad pad, String shortLabel, String description) {
         this.pad = pad;
+        this.shortLabel = shortLabel;
         this.description = description;
     }
 }

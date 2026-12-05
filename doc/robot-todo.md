@@ -917,11 +917,14 @@ Each step stands alone: what to run, what good looks like, when to stop. Push th
    pad still discards a handoff (start fresh). **Stop:** it fires before it is on the CELL, or keeps turning
    after Circle is let go → push the log.
 - [ ] Circle LOCKED: turned on and fired 4 from all three spots; AIM unchanged
-8. **Operator fine trim.** Basic Drive: the operator taps R1 (launch trim +25) and D-pad left (aim trim
-   L 1.5°), then holds Circle and taps them again: +10 and 0.5° per press (Match page: LAUNCH +35,
-   AIM L 2.0°), one/two rumble blips as before, and Circle fires nothing. **Stop:** Circle fires,
-   or the step does not change → push the log.
-- [ ] Fine trim: smaller steps with Circle held, no fire
+8. **Operator trim step.** Basic Drive: the operator taps R1 (launch trim +5) and D-pad left (aim trim
+   L 1.5°), then holds Circle and taps them again: +25 (bigger, since #930) and 0.5° (finer) per press
+   (Match page: LAUNCH +30, AIM L 2.0°), one/two rumble blips as before, and Circle fires nothing.
+   **Stop:** Circle fires, or the step does not change → push the log.
+- [ ] Trim step: Circle held makes the launch step bigger and the aim step finer, no fire
+- [ ] Controls page (Share once from the Match page), in INIT and after PLAY, on a Driver Hub: the whole page shows
+      without scrolling, two buttons a row ("R2 Intake past full · L2 Unjam"), and the D-pad arrows (D↑ D↓ D← D→)
+      draw as arrows, not boxes. **Stop:** it scrolls or an arrow is a box → a photo of the screen.
 9. **Backward with a load (bottom plate).** R-Solo's WALL FLOWER leg (`BACKWARD to LEFT_AUTO_HIVE`) drives backward
    since 20 Nov 2026, promoted from R-Solo-Backwards after it ran clean on 20245 with its plate (mentor). The promoted R-Solo
    is master's, with its move up to `RIGHT_AUTO_HIVE` for the preloads, plus that one leg: the combination has not run yet.

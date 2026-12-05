@@ -1,6 +1,6 @@
 package org.firstinspires.ftc.teamcode.controls;
 
-import org.firstinspires.ftc.teamcode.subsystems.TurretSubsystem;
+import org.firstinspires.ftc.teamcode.opmodes.TeleOpConfig;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -42,11 +42,30 @@ public final class CheatSheet {
         }
     }
 
+    /**
+     * Whether the sheet is drawn for a turret locked forward. No: both robots aim their turret
+     * ({@code RobotDifferences}, "Turret unlocked": 20245 from 17 Nov, 19429 from 18 Nov 2026), and
+     * the shared {@code TurretSubsystem.lockedForward} (true) is only the fallback for a robot without
+     * that line. Until 5 Dec 2026 the sheet followed the shared value and printed the locked layout:
+     * no turret mode, no aim trim, and D-pad down as the launch trim reset. {@code CheatSheetTest}
+     * fails if either robot loses its line, so the sheet is changed with it.
+     */
+    static final boolean TURRET_LOCKED = false;
+
+    /**
+     * The layout the sheet draws: the match TeleOp's ({@link ControlScheme#layout(Input, boolean)}) for
+     * {@link #TURRET_LOCKED}, without the operator's R2 while {@code TeleOpConfig.intakeAlwaysOn}, when it
+     * changes nothing (the TeleOp's Controls page leaves it off too).
+     */
+    static Map<Action, Input> layout() {
+        Map<Action, Input> layout = ControlScheme.layout(ControlScheme.DEFAULT_FLOWER_PICK, TURRET_LOCKED);
+        if (TeleOpConfig.intakeAlwaysOn) layout.remove(Action.OPERATOR_INTAKE);
+        return layout;
+    }
+
     /** {@code team}'s sheet, as a standalone HTML page. {@code logoDataUri} may be null. */
     public static String html(Team team, String logoDataUri) {
-        // The layout the match TeleOp runs: no turret controls while the turret is locked.
-        Map<Action, Input> layout = ControlScheme.layout(ControlScheme.DEFAULT_FLOWER_PICK,
-                TurretSubsystem.lockedForward);
+        Map<Action, Input> layout = layout();
         StringBuilder out = new StringBuilder();
         out.append("<!doctype html>\n<html><head><meta charset=\"utf-8\"><title>")
                 .append(team.number).append(' ').append(team.name).append(" controls</title>\n<style>\n")
