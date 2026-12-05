@@ -44,27 +44,29 @@ public class FlowerStickSubsystem implements Subsystem {
 
     /**
      * Servo position with the stick in, 0 to 1. Set on 20245 with its SWYFT servo, which replaced
-     * the goBILDA Torque servo (mechanical problem): in 0.25, out 0.85 (mentor, 20 Nov 2026; was in
-     * 0.6, out 0.0 on the goBILDA, 26 Oct). 19429 has its own line in {@code RobotDifferences}.
+     * the goBILDA Torque servo (mechanical problem): in 0.46, out 1.0 (mentor, 5 Dec 2026; in 0.25,
+     * out 0.85 from 20 Nov; in 0.6, out 0.0 on the goBILDA, 26 Oct). 19429 has its own line in
+     * {@code RobotDifferences}.
      */
-    public static double RETRACTED = 0.25;
+    public static double RETRACTED = 0.46;
 
     /** Servo position with the stick out, 0 to 1. Measured with {@link #RETRACTED}. */
-    public static double EXTENDED = 0.85;
+    public static double EXTENDED = 1.0;
 
     /**
      * Milliseconds the servo is given to finish a swing before the pulse is cut. A goBILDA Torque
-     * servo does 60 degrees in 0.25 s unloaded, so the 162 degree swing takes about 0.7 s; the stick
+     * servo does 60 degrees in 0.25 s unloaded, so the 173 degree swing takes about 0.7 s; the stick
      * on it, more. If the stick is still moving when the servo goes limp it just drops the rest of
      * the way onto the tile.
      */
     public static int SETTLE_MS = 1500;
 
     /**
-     * Degrees the servo turns over its whole 0 to 1 range: the goBILDA Torque servo's 270, which
-     * makes {@link #RETRACTED} to {@link #EXTENDED} the 162 degree swing ({@link #SETTLE_MS}).
+     * Degrees the servo turns over its whole 0 to 1 range: 320, as the servo is programmed (mentor,
+     * 5 Dec 2026; 270 before, the goBILDA Torque servo's), which makes {@link #RETRACTED} to
+     * {@link #EXTENDED} a 173 degree swing ({@link #SETTLE_MS}).
      */
-    public static final double SERVO_RANGE_DEG = 270.0;
+    public static final double SERVO_RANGE_DEG = 320.0;
 
     /**
      * Cut the pulse once the stick is out and settled ({@link #SETTLE_MS}), so the stick rests on
