@@ -55,17 +55,18 @@ public class FlowerStickSubsystem implements Subsystem {
 
     /**
      * Milliseconds the servo is given to finish a swing before the pulse is cut. A goBILDA Torque
-     * servo does 60 degrees in 0.25 s unloaded, so the 146 degree swing takes about 0.6 s; the stick
+     * servo does 60 degrees in 0.25 s unloaded, so the 173 degree swing takes about 0.7 s; the stick
      * on it, more. If the stick is still moving when the servo goes limp it just drops the rest of
      * the way onto the tile.
      */
     public static int SETTLE_MS = 1500;
 
     /**
-     * Degrees the servo turns over its whole 0 to 1 range: the goBILDA Torque servo's 270, which
-     * makes {@link #RETRACTED} to {@link #EXTENDED} a 146 degree swing ({@link #SETTLE_MS}; 162 before 5 Dec 2026).
+     * Degrees the servo turns over its whole 0 to 1 range: 320, as the servo is programmed (mentor,
+     * 5 Dec 2026; 270 before, the goBILDA Torque servo's), which makes {@link #RETRACTED} to
+     * {@link #EXTENDED} a 173 degree swing ({@link #SETTLE_MS}).
      */
-    public static final double SERVO_RANGE_DEG = 270.0;
+    public static final double SERVO_RANGE_DEG = 320.0;
 
     /**
      * Cut the pulse once the stick is out and settled ({@link #SETTLE_MS}), so the stick rests on

@@ -70,7 +70,7 @@ public class FlowerStickSubsystemTest {
     }
 
     @Test
-    public void theTunedPositionsMakeA146DegreeSwing() {
-        assertEquals(145.8, FlowerStickSubsystem.swingDegrees(), 1e-9);   // (1.0 - 0.46) x 270, 5 Dec 2026
+    public void theTunedPositionsMakeA173DegreeSwing() {
+        assertEquals(172.8, FlowerStickSubsystem.swingDegrees(), 1e-9);   // (1.0 - 0.46) x 320, 5 Dec 2026
     }
 }
