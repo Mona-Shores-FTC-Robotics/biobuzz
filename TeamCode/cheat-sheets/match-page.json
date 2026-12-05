@@ -7,7 +7,7 @@
   "bigScale": 1.25,
   "smallScale": 0.8,
   "levels": {"OK": "#4CAF50", "WARN": "#FFB300", "FAULT": "#E53935"},
-  "header": "<b>MATCH</b>  <small>(1/3 \u00b7 Share (Back) for next page)</small>",
+  "header": "<b>MATCH</b>  <small>(1/4 \u00b7 Share (Back) for next page)</small>",
   "rows": [
     {"id": "practiceReadout", "shownWhen": "TeleOpConfig.practiceReadout is on (a practice drill), at the top of the page; each sample is the readout's lines, in order, as an array.", "samples": {
       "start": ["PRACTICE: fire a volley to time a cycle"],

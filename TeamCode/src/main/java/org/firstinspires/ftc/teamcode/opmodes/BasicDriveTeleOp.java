@@ -209,6 +209,14 @@ public class BasicDriveTeleOp extends RobotOpMode {
     /** The last counted shot's launcher target and the feeder's speed then, ticks per second, for the shot line. */
     private double lastShotLauncherTps = Double.NaN;
     private double lastShotFeederTps = Double.NaN;
+    /** The rest of the last counted shot, for the Shot page: as they were the loop it was counted. */
+    private double lastShotDipTps = Double.NaN;
+    private double lastShotRangeIn = Double.NaN;
+    private double lastShotAimErrorDeg = Double.NaN;
+    private double lastShotLaunchTrimTps = Double.NaN;
+    private double lastShotAimTrimDeg = Double.NaN;
+    private double lastShotVolts = Double.NaN;
+    private long lastShotNs;
     private OurCell.Reading loggedOurCell = OurCell.Reading.UNKNOWN;
     private final LongPress headingReset = new LongPress(RESET_HOLD_MS);
     private final LongPress cameraReset = new LongPress(RESET_HOLD_MS);
@@ -722,6 +730,61 @@ public class BasicDriveTeleOp extends RobotOpMode {
         return Double.isNaN(tps) ? "--" : String.format(Locale.US, "%.0f", Math.abs(tps));
     }
 
+    /** Turret error at or under this reads green on the Shot page, degrees. */
+    static final double SHOT_AIM_GOOD_DEG = 1.5;
+    /** Over this, red; between, amber. */
+    static final double SHOT_AIM_BAD_DEG = 3.0;
+
+    /**
+     * The Shot page (mentor, 5 Dec 2026), for tuning: the live range and turret error, huge, then the last
+     * counted shot as it was the loop it was counted. 20245's misses left and right lined up with turret
+     * errors over 3 degrees at release (5 Dec 2026), so the error leads, coloured.
+     */
+    @Override
+    protected void describeShotPage(Display display) {
+        display.line(Display.huge(Double.isNaN(shotRangeIn()) ? "RANGE --"
+                : String.format(Locale.US, "RANGE %.0f in", shotRangeIn()), (Display.Level) null));
+        display.line(turretErrorLine("TURRET", aimErrorDeg, Display.HUGE_NESTING));
+        display.line(String.format(Locale.US, "Turret %.1f° · target %.1f° · %s", robot.turret.angleDegrees(),
+                robot.turret.targetDegrees(), turretMode));
+        int shots = robot.launcher.shots();
+        if (shots == 0) {
+            display.section("LAST SHOT: none yet");
+            return;
+        }
+        display.section(lastShotHeading(shots, (System.nanoTime() - lastShotNs) / 1e9));
+        display.line(turretErrorLine("ERR", lastShotAimErrorDeg, Display.MEDIUM_NESTING));
+        display.line(lastShotDetail(lastShotRangeIn, lastShotLauncherTps, lastShotDipTps, lastShotFeederTps));
+        display.line(lastShotTrims(lastShotLaunchTrimTps, lastShotAimTrimDeg, lastShotVolts));
+    }
+
+    /** "TURRET ERR +1.2°" (aim minus turret), coloured by size: green to 1.5°, amber to 3°, red over; "--" with no aim. Pure. */
+    static String turretErrorLine(String label, double errorDeg, int nesting) {
+        if (Double.isNaN(errorDeg)) return Display.sized(nesting, label + " ERR --");
+        double size = Math.abs(errorDeg);
+        Display.Level level = size <= SHOT_AIM_GOOD_DEG ? Display.Level.OK
+                : size <= SHOT_AIM_BAD_DEG ? Display.Level.WARN : Display.Level.FAULT;
+        String text = String.format(Locale.US, "%s %+.1f°", label.equals("ERR") ? "ERR" : label + " ERR", errorDeg);
+        return Display.sized(nesting, Display.colored(text, level));
+    }
+
+    /** "LAST SHOT #12 · 3 s ago". Pure. */
+    static String lastShotHeading(int shots, double agoS) {
+        return String.format(Locale.US, "LAST SHOT #%d · %.0f s ago", shots, agoS);
+    }
+
+    /** "Range 52 · target 1850 · dip 210 · feeder 2000" (ticks/s; feeder -- without an encoder). Pure. */
+    static String lastShotDetail(double rangeIn, double targetTps, double dipTps, double feederTps) {
+        return "Range " + tps(rangeIn) + " · target " + tps(targetTps) + " · dip " + tps(dipTps)
+                + " · feeder " + tps(feederTps);
+    }
+
+    /** "Trim launch +25 · aim +1.5° · 12.4 V". Pure. */
+    static String lastShotTrims(double launchTrimTps, double aimTrimDeg, double volts) {
+        return String.format(Locale.US, "Trim launch %+.0f · aim %+.1f° · %s", launchTrimTps, aimTrimDeg,
+                Double.isNaN(volts) ? "-- V" : String.format(Locale.US, "%.1f V", volts));
+    }
+
     /** For the log: ", robot offset +35" on a robot with a launch speed offset, else empty. Pure. */
     static String robotOffsetNote(double robotOffsetTps) {
         return robotOffsetTps == 0.0 || Double.isNaN(robotOffsetTps) ? ""
@@ -1096,6 +1159,13 @@ public class BasicDriveTeleOp extends RobotOpMode {
         if (robot.launcher.shotJustDetected()) {
             lastShotLauncherTps = robot.launcher.lastShotTargetTicksPerSecond();
             lastShotFeederTps = FeederSubsystem.encoderFitted ? robot.feeder.ticksPerSecond() : Double.NaN;
+            lastShotDipTps = robot.launcher.lastShotDipTicksPerSecond();
+            lastShotRangeIn = shotRangeIn();
+            lastShotAimErrorDeg = aimErrorDeg;
+            lastShotLaunchTrimTps = launcherTrimTps;
+            lastShotAimTrimDeg = aimer.trimDeg();
+            lastShotVolts = batteryVolts();
+            lastShotNs = now;
         }
         display.line(rangeLine(shotRangeIn(), lastShotLauncherTps, lastShotFeederTps));
         matchAlerts(alerts);

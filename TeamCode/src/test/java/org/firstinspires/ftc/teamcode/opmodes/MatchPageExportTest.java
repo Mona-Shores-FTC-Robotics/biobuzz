@@ -42,7 +42,7 @@ public class MatchPageExportTest {
                 BasicDriveTeleOp.alsoLine(java.util.Arrays.asList("WAITING FOR 4", "INTAKE OFF", "TURRET ZERO OFF?")));
         assertEquals("Keep holding (0.5 s) to reset…", BasicDriveTeleOp.KEEP_HOLDING);
         assertEquals("<small>Keep holding (0.5 s) to reset…</small>", BasicDriveTeleOp.keepHoldingLine());
-        assertEquals("<b>MATCH</b>  <small>(1/3 · Share (Back) for next page)</small>", Display.headerLine(Display.Page.MATCH));
+        assertEquals("<b>MATCH</b>  <small>(1/4 · Share (Back) for next page)</small>", Display.headerLine(Display.Page.MATCH));
     }
 
     @Test
