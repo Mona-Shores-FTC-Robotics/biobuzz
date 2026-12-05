@@ -237,10 +237,12 @@ public final class RobotDifferences {
                 });
         differs(RobotIdentity.TEAM_19429,
                 "Button FLOWER pick MULTI_PUSH too, and every MULTI_PUSH (button and Auto) backs off 2 in between"
-                        + " pushes, not 3: the driver's choice in Panels (mentor, 4 Dec 2026)",
+                        + " pushes, not 3: the driver's choice in Panels; the button pick keeps the stick down 13 in"
+                        + " past the push, not 10 (the Auto's stays 16) (mentor, 4 Dec 2026)",
                 () -> {
                     FlowerPicker.routine = FlowerPicker.Routine.MULTI_PUSH;
                     FlowerPicker.multiPush.multiBackOffIn = 2.0;
+                    FlowerPicker.stick.retractAfterBackIn = 13.0;
                 });
         differs(RobotIdentity.TEAM_19429,
                 "Rejects all NECTAR, both colours, everywhere, for now (mentor, 4 Dec 2026, after R-RightUnderHive of"
