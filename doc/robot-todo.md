@@ -522,6 +522,9 @@ tripod over the GARDEN corner, filming from above. `doc/corner-wheels.md` has th
       INIT shows the alliance colour on both sets, the one on the Expansion Hub's servo port 3 too. With the roller
       servo gone, `flowerRoller` can leave the XML and 19429's device list, which also brings the servo count down
       by one.
+- [ ] **20245, 5 Dec 2026: second lights** on the Expansion Hub's servo port 3, as 19429's. A **full TeamCode
+      install** (the XML changed), then restart the app. Any TeleOp's INIT shows the alliance colour on both sets.
+      **Stop:** the second set dark or a different colour: check the cable on port 3 and run **Check: Hardware**.
 - [ ] **New defaults, 1 Dec 2026, both robots** (a Sloth Load and an app restart): FLOWER pick `routine` FAST, the
       stick lifting at 10 in (`retractAfterBackIn` and `autoRetractAfterBackIn`, button and Auto) with FAST's hand-over
       at 10 in, and `DriveSubsystem.drivePriorityOnPaths` on. **Watch:** R-Solo × 3 per robot, the picks' pieces
