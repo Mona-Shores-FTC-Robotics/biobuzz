@@ -47,13 +47,11 @@ The up CELL switches ends at every TIP, and a CELL is scored only from its own e
 20245 chased it across the field about 4 times a match. Instead, **each robot owns one end** and
 picks up near it:
 
-- **Our CELL up** (Match page `OUR CELL UP`, green): fire 4, reload near this end, fire 4. That is the TIP.
-- **Our CELL down** (`OUR CELL DOWN: LOAD 4`): load to green, sit near your launch spot, and fire the
+- **Our CELL up** (look at it: the Match page no longer shows the CELL): fire 4, reload near this end, fire 4. That is the TIP.
+- **Our CELL down**: load to green, sit near your launch spot, and fire the
   moment it reads up. A volley at the down CELL does nothing toward the next TIP. The TeleOp aims at
   the near CELL whatever its state, so this is your call. `TeleOpConfig.holdFireAtDownCell` (off by
   default) makes a fire wait while the camera sees our CELL down. Held 1 s, it fires anyway.
-- `OUR CELL UP? (3 s ago)` is the last thing the camera saw, kept 8 s. `OUR CELL ?` means it has not
-  seen it lately. Look at the field: a partner's TIP can flip it unseen.
 - **Only with a partner who scores.** If their CELL has been up for 25 s with no TIP, ours never comes
   back up. Cross, fill theirs from their end, and tell them.
 

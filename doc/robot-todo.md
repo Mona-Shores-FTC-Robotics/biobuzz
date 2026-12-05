@@ -153,8 +153,8 @@ operator's seat and from the coach's spot.
       `AIM L 1.5°` amber, `AIM R 6.0°` red, `LAUNCH +25` green, `LAUNCH -25` red. **Stop:** the trims are no
       bigger than the status line (the Driver Station capped the nesting) → photograph it; `Display.GIANT_NESTING`
       is the knob.
-- [ ] **Nothing scrolls.** Under the trims: the status line (`AIM · READY · 4 IN`, medium), the CELL line
-      (`OUR CELL UP`), and the small footer (`Pinpoint OK · loop 21 ms`, and on 20245 `· robot +35`). Then make it
+- [ ] **Nothing scrolls.** Under the trims: the shot line (`RANGE 52 · L1850 · F2000`, medium), the status line
+      (`AIM · READY · 4 IN`, medium), and the small footer (`Pinpoint OK · loop 21 ms`, and on 20245 `· robot +35`). Then make it
       busy: LOCKED (operator Triangle held 0.5 s), Cross held (`NECTAR BOOST +55` under the trims), the intake off,
       aim trim past 5° (`TURRET ZERO OFF?`), and fire outside the arc (`TURN ROBOT TO FIRE`). **Good:** one alert
       in big amber under the trims and the others on a small amber `also:` line, the footer still on screen,
@@ -836,9 +836,9 @@ drill, and after each run `python3 tools/pull-logs/read_logs.py cycles <log>`.
       own lines beside it). **Check:** a fire at an empty lane adds no cycle (the next one says `+1 empty
       feed`); the Match page still fits with the readout on (nothing below the aim trim cut off).
       **Stop:** a loop-time rise on the Match page's `LOOP` line with it on → off, and report it.
-- [ ] **OUR CELL line.** Drive to each end with the CELL there up, then down. **Good:** the Match page
-      reads `OUR CELL UP` (green) and `OUR CELL DOWN: LOAD 4` to match, and, out of the camera's view,
-      `OUR CELL UP? (N s ago)` for 8 s, then `OUR CELL ?`. **Then** try `TeleOpConfig.holdFireAtDownCell`: fire at a down CELL waits 1 s and
+- [ ] **Shot line.** `RANGE` reads the tape-measured distance to our CELL within a few inches, `RANGE --`
+      (amber) with no CELL in view and no pose; after a shot `L` shows the launch target and `F` the feeder's
+      speed (`F--` on 19429, no feeder encoder). **Then** try `TeleOpConfig.holdFireAtDownCell`: fire at a down CELL waits 1 s and
       then fires, and the page's alert says `OUR CELL IS DOWN` meanwhile.
 - [ ] **Turret drop alert.** Hold the turret still by hand while it aims (it drops its hold after 0.7 s).
       **Good:** the Match page's alert reads `TURRET: TOGGLE AIM`, and one AIM / LOCKED toggle

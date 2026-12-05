@@ -1126,6 +1126,11 @@ public abstract class RobotOpMode extends OpMode {
     protected void describeRobotPage(Display display) {
     }
 
+    /** The Shot page: range, turret error and the last shot, for tuning shots. The TeleOp's; others say so. */
+    protected void describeShotPage(Display display) {
+        display.line("Shot page: TeleOp only.");
+    }
+
     /**
      * An OpMode's own marks on the Panels Field view, drawn over the robot each time the view is
      * sent. Override instead of making a second {@code FieldView}: two views sending in turn make
@@ -1349,7 +1354,9 @@ public abstract class RobotOpMode extends OpMode {
             display.line("<b><font color=\"#FFB300\">" + initWarnings.count()
                     + " TO FIX: see the Match page (Share)</font></b>");
         }
-        if (page == Display.Page.CONTROLS) {
+        if (page == Display.Page.SHOT) {
+            describeShotPage(display);
+        } else if (page == Display.Page.CONTROLS) {
             describeControls(display, initializing, driver, operator);
         } else {
             describeRobotPage(display);

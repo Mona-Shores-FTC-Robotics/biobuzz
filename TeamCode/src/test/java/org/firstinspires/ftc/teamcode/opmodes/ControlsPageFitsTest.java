@@ -1,6 +1,5 @@
 package org.firstinspires.ftc.teamcode.opmodes;
 
-import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertTrue;
 
 import org.firstinspires.ftc.teamcode.controls.Action;
@@ -30,8 +29,7 @@ public class ControlsPageFitsTest {
     private double page(boolean turretLocked, boolean launchSpot, boolean initializing) {
         lines.clear();
         Display display = new Display(lines::add);
-        display.nextPage();
-        assertEquals(Display.Page.CONTROLS, display.page());
+        while (display.page() != Display.Page.CONTROLS) display.nextPage();
         Bindings driver = new Bindings("DRIVER").compact();
         Bindings operator = new Bindings("OPERATOR").compact();
         Map<Action, Input> layout = ControlScheme.layout(ControlScheme.DEFAULT_FLOWER_PICK, turretLocked, launchSpot);

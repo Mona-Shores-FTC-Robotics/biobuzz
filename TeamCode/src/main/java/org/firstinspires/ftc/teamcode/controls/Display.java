@@ -5,11 +5,12 @@ import org.firstinspires.ftc.robotcore.external.Telemetry;
 import java.util.function.Consumer;
 
 /**
- * The Driver Station screen: three pages, cycled with gamepad 1's Back/Share button.
+ * The Driver Station screen: four pages, cycled with gamepad 1's Back/Share button.
  *
  * <table>
  *   <caption>Pages</caption>
  *   <tr><td>{@link Page#MATCH}</td><td>What the OpMode writes in {@code onLoop()}. The default.</td></tr>
+ *   <tr><td>{@link Page#SHOT}</td><td>Range, turret error and the last shot, for tuning (TeleOp).</td></tr>
  *   <tr><td>{@link Page#CONTROLS}</td><td>Every binding, generated from {@link Bindings} labels.</td></tr>
  *   <tr><td>{@link Page#ROBOT}</td><td>One block per subsystem, from {@code Subsystem.describe}.</td></tr>
  * </table>
@@ -34,7 +35,7 @@ import java.util.function.Consumer;
 public final class Display {
 
     public enum Page {
-        MATCH("MATCH"), CONTROLS("CONTROLS"), ROBOT("ROBOT");
+        MATCH("MATCH"), SHOT("SHOT"), CONTROLS("CONTROLS"), ROBOT("ROBOT");
 
         final String title;
 
@@ -277,7 +278,8 @@ public final class Display {
     }
 
     /** {@code html} bold inside {@code nesting} {@code <big>}s. */
-    private static String sized(int nesting, String html) {
+    /** {@code html} bold, {@code nesting} {@code <big>}s deep. */
+    public static String sized(int nesting, String html) {
         StringBuilder out = new StringBuilder();
         for (int i = 0; i < nesting; i++) out.append("<big>");
         out.append("<b>").append(html).append("</b>");
