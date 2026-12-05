@@ -74,7 +74,7 @@
     "AutoSource": "r-solo.pp",
     "SavedBy": "dustinhans; the drive to RIGHT_AUTO_HIVE turns clear of the centre line",
     "SavedAt": "2026-11-18T21:08:00+00:00",
-    "SimNote": "R-Solo NECTAR draft 28 Nov 2026: the human player's NECTAR rolled at NECTAR_LEFT_CATCH (the team's LEFT NECTAR receive, LEFT_AUTO_OFFSET's place) during the last LEFT volley (placeholder roll: 24 in/s, released once R faces the zone)"
+    "SimNote": "Re-run on master 1833ef0 for the Auto Playbook (5 Dec 2026): drawing and timing changes of 4 Dec"
   },
   "usual": true,
   "scenario": "best",
