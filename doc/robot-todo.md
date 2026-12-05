@@ -177,6 +177,23 @@ operator's seat and from the coach's spot.
       in big amber under the trims and the others on a small amber `also:` line, the footer still on screen,
       no line wrapped. **Stop:** anything cut off at the bottom or wrapped → photograph the screen.
 
+## Lane FULL and beams (5 Dec 2026; session report: 1–5 Dec logs)
+
+From the logs: 19429's spot 3 called FULL before only 6 of 17 real 4-ball volleys (and before none of 14 short ones),
+because in 11 of the 17 the 4th ball rested under the entrance sensor. With either sensor (`spot3OrEntranceFull`),
+the replay catches 14/17 and calls 2/14 short loads FULL. On 20245, an entrance hold of 0.8 s catches 17/26 instead of
+15/26, with false FULL unchanged at 12/101. Each check below goes with a change the mentor has not yet approved: run it once that change is in.
+
+- [ ] **19429, spot 3 or entrance (`spot3OrEntranceFull` on, entrance `fullHoldS` 0.7): R-Solo ×3 and 5 min of
+      TeleOp intake practice, light watched, then `read_logs.py fullcheck`.** **Good:** green before at least 4 of 5
+      four-ball volleys, and green with 3 in no more than once. **Stop:** green that stops the intake during a pick
+      with fewer than 4 → turn it off in Panels and bring the log.
+- [ ] **20245, entrance hold 0.8 s (`fullHoldS`): Bench: Lane Full, 5 loads, intake running, then one TeleOp
+      practice and `fullcheck`.** **Good:** FULL 5/5 at 4 in, never at 1–3 in.
+- [ ] **20245's gate beam: Bench: Beams, 3 loads 0–4.** **Good:** clear with the lane empty, blocked at 1–4 in, no
+      flicker at rest. Then `throatFitted` + `throatBehindGate` on, and R-Solo ×3 filmed. **Good:** each `LaunchAll fed`
+      ends at the counted shot or "nothing at the gate", with no ball left on the video.
+
 ## Beam breaks, the day they are fitted (Michigan State Championship, from 10 Dec)
 
 Code is ready and off on both robots: `BeamBreakSubsystem` ([PR: beam breaks]), issues #213 and
