@@ -1129,11 +1129,6 @@ public abstract class RobotOpMode extends OpMode {
         display.line("Shot page: TeleOp only.");
     }
 
-    /** The battery's last reading, volts (at INIT, then once a second); NaN with no sensor. */
-    protected double batteryVolts() {
-        return lastBatteryVolts;
-    }
-
     /**
      * An OpMode's own marks on the Panels Field view, drawn over the robot each time the view is
      * sent. Override instead of making a second {@code FieldView}: two views sending in turn make

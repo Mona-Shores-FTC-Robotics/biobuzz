@@ -211,7 +211,7 @@ public class BasicDriveTeleOp extends RobotOpMode {
     private double lastShotFeederTps = Double.NaN;
     /** The rest of the last counted shot, for the Shot page: as they were the loop it was counted. */
     private double lastShotDipTps = Double.NaN;
-    private double lastShotRangeIn = Double.NaN;
+    private double shotPageRangeIn = Double.NaN;
     private double lastShotAimErrorDeg = Double.NaN;
     private double lastShotLaunchTrimTps = Double.NaN;
     private double lastShotAimTrimDeg = Double.NaN;
@@ -754,7 +754,7 @@ public class BasicDriveTeleOp extends RobotOpMode {
         }
         display.section(lastShotHeading(shots, (System.nanoTime() - lastShotNs) / 1e9));
         display.line(turretErrorLine("ERR", lastShotAimErrorDeg, Display.MEDIUM_NESTING));
-        display.line(lastShotDetail(lastShotRangeIn, lastShotLauncherTps, lastShotDipTps, lastShotFeederTps));
+        display.line(lastShotDetail(shotPageRangeIn, lastShotLauncherTps, lastShotDipTps, lastShotFeederTps));
         display.line(lastShotTrims(lastShotLaunchTrimTps, lastShotAimTrimDeg, lastShotVolts));
     }
 
@@ -1160,7 +1160,7 @@ public class BasicDriveTeleOp extends RobotOpMode {
             lastShotLauncherTps = robot.launcher.lastShotTargetTicksPerSecond();
             lastShotFeederTps = FeederSubsystem.encoderFitted ? robot.feeder.ticksPerSecond() : Double.NaN;
             lastShotDipTps = robot.launcher.lastShotDipTicksPerSecond();
-            lastShotRangeIn = shotRangeIn();
+            shotPageRangeIn = shotRangeIn();
             lastShotAimErrorDeg = aimErrorDeg;
             lastShotLaunchTrimTps = launcherTrimTps;
             lastShotAimTrimDeg = aimer.trimDeg();
