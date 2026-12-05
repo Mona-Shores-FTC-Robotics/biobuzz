@@ -179,17 +179,21 @@ operator's seat and from the coach's spot.
 
 ## Lane FULL and beams (5 Dec 2026; session report: 1–5 Dec logs)
 
-From the logs: 19429's spot 3 called FULL before only 6 of 17 real 4-ball volleys (and before none of 14 short ones),
-because in 11 of the 17 the 4th ball rested under the entrance sensor. With either sensor (`spot3OrEntranceFull`),
-the replay catches 14/17 and calls 2/14 short loads FULL. On 20245, an entrance hold of 0.8 s catches 17/26 instead of
-15/26, with false FULL unchanged at 12/101. Each check below goes with a change the mentor has not yet approved: run it once that change is in.
+A false FULL costs far more than a missed one (mentor, 5 Dec 2026: at most 1 false FULL in 6 matches, about 1 in 60
+loads). From the logs, 19429's spot 3 had 0 false FULLs (0 of 14 short volleys, none suspect in 151 loads) and caught
+4 to 6 of 17 real 4-ball loads. 20245's entrance sensor was FULL during 19 of 101 loads that fired 1 to 3 balls.
+No entrance hold or intake-beam rule gets it under 7%. Each check below goes with a change the mentor has not yet approved: run it once that change is in.
 
-- [ ] **19429, spot 3 or entrance (`spot3OrEntranceFull` on, entrance `fullHoldS` 0.7): R-Solo ×3 and 5 min of
-      TeleOp intake practice, light watched, then `read_logs.py fullcheck`.** **Good:** green before at least 4 of 5
-      four-ball volleys, and green with 3 in no more than once. **Stop:** green that stops the intake during a pick
-      with fewer than 4 → turn it off in Panels and bring the log.
-- [ ] **20245, entrance hold 0.8 s (`fullHoldS`): Bench: Lane Full, 5 loads, intake running, then one TeleOp
-      practice and `fullcheck`.** **Good:** FULL 5/5 at 4 in, never at 1–3 in.
+- [ ] **19429, spot 3 alone (no change): `read_logs.py fullcheck` on every practice and match log through States.**
+      **Good:** no FULL before a volley of 1 to 3; keep a running tally (about 180 loads at 0 shows the budget).
+      **Stop:** any such FULL → bring the log. Do not turn `spot3OrEntranceFull` back on (5 of 14 short loads FULL in
+      the replay).
+- [ ] **20245, FULL off (`fullHoldS` NaN) until a spot-3 sensor is fitted: one TeleOp practice with a full lane
+      held 10 s, the intake running, then R-Solo once.** **Good:** no jam and no ball pushed out of the intake; picks
+      end on their timers, volleys unchanged.
+- [ ] **20245, a spot-3 colour sensor over the 4th ball's resting place (as 19429's, `laneColorSensor`):
+      Check: Hardware, then Bench: Lane Full, 6 loads, then an hour of driving practice and `fullcheck`.**
+      **Good:** FULL never at 1 to 3 in on the bench, and never before a volley of 1 to 3 in practice.
 - [ ] **20245's gate beam: Bench: Beams, 3 loads 0–4.** **Good:** clear with the lane empty, blocked at 1–4 in, no
       flicker at rest. Then `throatFitted` + `throatBehindGate` on, and R-Solo ×3 filmed. **Good:** each `LaunchAll fed`
       ends at the counted shot or "nothing at the gate", with no ball left on the video.
