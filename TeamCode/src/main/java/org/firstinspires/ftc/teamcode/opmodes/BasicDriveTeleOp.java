@@ -413,48 +413,46 @@ public class BasicDriveTeleOp extends RobotOpMode {
         log.metadata("Controls/Gamepad1", String.valueOf(gamepad1.type));
         log.metadata("Controls/Gamepad2", String.valueOf(gamepad2.type));
 
-        // Bound in Action order, so the Controls page reads like the cheat sheet.
-        controls.note(Action.DRIVE);
-        controls.note(Action.TURN);
+        // Listed in Action order, most used first: the compact Controls page packs them two to a row,
+        // so each pair is a pair of buttons (Circle and Cross, R2 and L2...) and the page fits the
+        // Driver Hub's screen. The sticks are left off, as on the cheat sheet: everyone knows they drive.
+        driver.compact();
+        operator.compact();
+        controls.note(Action.CHASSIS_AIM);
+        controls.note(Action.FLOWER_PICK);
         controls.note(Action.INTAKE);
         controls.note(Action.DRIVER_UNJAM);
+        controls.note(Action.HEADING_LOCK);
         controls.note(Action.SLOW);
-        controls.note(Action.FLOWER_PICK);
-        controls.note(Action.GARDEN_GATHER);
-        controls.note(Action.CHASSIS_AIM);
         controls.note(Action.LAUNCH_SPOT);
+        controls.note(Action.GARDEN_GATHER);
         controls.note(Action.RESET_HEADING);
+        controls.note(Action.CAMERA_RELOCALIZE);
         controls.note(Action.RESET_LEFT_CORNER);
         controls.note(Action.RESET_RIGHT_CORNER);
-        controls.note(Action.HEADING_LOCK);
-        controls.note(Action.CAMERA_RELOCALIZE);
         controls.on(Action.AUTO_PARK).onPress(() -> {
             autoParkNote = "Auto-park: not built yet (the loading zone is not measured)";
             log.event("auto-park pressed: not built yet");
         });
 
-        controls.note(Action.OPERATOR_INTAKE);
-        controls.note(Action.UNJAM);
-        controls.on(Action.LAUNCHER_TRIM_DOWN).onPress(() -> trimLauncher(-1));
         controls.on(Action.LAUNCHER_TRIM_UP).onPress(() -> trimLauncher(+1));
-        controls.on(Action.LAUNCHER_TRIM_RESET).onPress(this::resetLauncherTrim);
-        controls.note(Action.NECTAR_BOOST);
-        controls.note(Action.FINE_TRIM);
-        controls.on(Action.FLOWER_STICK).onPress(robot.flowerStick::toggle);
+        controls.on(Action.LAUNCHER_TRIM_DOWN).onPress(() -> trimLauncher(-1));
         controls.on(Action.TRIM_LEFT).onPress(() -> trim(+1));
         controls.on(Action.TRIM_RIGHT).onPress(() -> trim(-1));
+        controls.note(Action.NECTAR_BOOST);
+        controls.note(Action.UNJAM);
+        controls.note(Action.FINE_TRIM);
         // An aiming turret has the D-pad, so its trim reset clears the launch trim too.
         controls.on(Action.TRIM_RESET).onPress(() -> {
             trim(0);
             resetLauncherTrim();
         });
+        controls.on(Action.LAUNCHER_TRIM_RESET).onPress(this::resetLauncherTrim);
+        controls.on(Action.FLOWER_STICK).onPress(robot.flowerStick::toggle);
         controls.note(Action.TURRET_LOCK);
-
-        operator.note("Launcher", "it idles at speed by itself and spins up for the driver's Circle and Square; "
-                + "it idles a few seconds after Square is let go. Hold Cross for a NECTAR load. "
-                + "Hold Circle while trimming for smaller steps");
-        driver.note("Angles on the Match page", "degrees; heading is in the field frame; "
-                + "a bearing is from the robot's forward, 0 = ahead, + = left (counter-clockwise), - = right");
+        // The operator's R2 changes nothing while the intake is always on (operatorIn in onLoop), so it is
+        // listed only when it does something.
+        if (!TeleOpConfig.intakeAlwaysOn) controls.note(Action.OPERATOR_INTAKE);
     }
 
     /**
