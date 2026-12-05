@@ -28,6 +28,23 @@ says what it decides. Take a line off here when its item below is done.
    gate shut and loses the NECTAR shot.
 4. **`LaunchOneAimed` feeds and counts one ball** (same group). Every NECTAR shot is this card.
 
+## 20245's turret aims from two tags only, back on kP 0.02 (5 Dec 2026, 20245, Basic Drive, HIVE upright; PR: turret aims from two tags)
+
+On 5 Dec the camera's one-tag aim (-7.8 deg) and its two-tag aim (-1.1, odometry -0.9) took turns
+5 to 11 times a second at RIGHT_START, and the turret chased them (the twitch). kP 0.005 hid it by
+leaving the turret unable to move (330 s at 0.11 to 0.12 power, not a degree). Now a one-tag sighting
+is passed over for odometry, and 20245 is back on the shared kP 0.02, tolerance 2, still 5.
+
+- [ ] **The hold:** AIM, robot still at RIGHT_START 30 s, then a few volleys. **Good:**
+      `read_logs.py hold` shows rms under 2 deg and under 10% outside; `/Turret/TargetDeg` stays within
+      ±0.5 deg while still; at 30 or more of 35 shots the turret is within 2 deg of its target. **Bad**
+      (rocking with a steady target): set kP 0.012 in Panels and say so in the PR.
+- [ ] **Re-trim `aimOffsetDeg` (7):** the turret sat 5.4 deg clockwise of the true aim on 5 Dec, so
+      shots move about 5 deg counter-clockwise now. If they sit to one side, re-trim it in Panels
+      (expect it to come down, by up to about 5) and update 20245's `RobotDifferences` line.
+- [ ] **The floor (Bench: Turret):** a steady +0.09, +0.10 and +0.12, each way. **Good:** it turns at
+      0.09 as on 17 Nov. If it needs more, set `minPower` to the least that turns it steadily.
+
 ## One launcher speed for POLLEN and NECTAR: the feed speed (4 Dec 2026, 20245 first, Bench: Launch Test, Panels open, one launch spot, fresh battery)
 
 At NECTAR's launcher speed POLLEN sails over. NECTAR is squeezed about 24 mm and gripped from z ~103, POLLEN about 4 mm
