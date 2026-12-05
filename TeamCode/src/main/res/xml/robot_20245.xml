@@ -113,6 +113,9 @@
                  the magnet, check where it is plugged in and fix port here
                  (doc/robot-todo.md). -->
             <DigitalDevice name="turretHome" port="1" />
+            <!-- The same connector's other pin, channel 0, for Bench: Turret only: shows whether the
+                 switch's signal is on it instead (mentor, 4 Dec 2026). -->
+            <DigitalDevice name="turretHomeOtherPin" port="0" />
 
             <!-- The intake's back beam (mentor, 3 Dec 2026: wired as 19429's), behind the
                  go-rail channel: the receiver in digital connector 4-5, read on its
