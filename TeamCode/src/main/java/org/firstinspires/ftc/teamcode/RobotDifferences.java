@@ -261,10 +261,6 @@ public final class RobotDifferences {
         // ---------------------------------------------------------------- 20245 (Ultraviolet)
         // The shared values were mostly measured on 20245.
         differs(RobotIdentity.TEAM_20245,
-                "Second indicator lights on the Expansion Hub's servo port 3, as 19429's (mentor,"
-                        + " 5 Dec 2026; its port is in robot_20245.xml)",
-                () -> IndicatorSubsystem.secondLight = true);
-        differs(RobotIdentity.TEAM_20245,
                 "Turret unlocked: the 25-3 Speed servo and the REV Through Bore encoder are fitted,"
                         + " checked on Bench: Turret, and it held and aimed in Basic Drive (17 Nov 2026)",
                 () -> TurretSubsystem.lockedForward = false);
