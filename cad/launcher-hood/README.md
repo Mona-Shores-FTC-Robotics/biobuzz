@@ -90,28 +90,32 @@ with a crease between them 30 mm below the lip (h 416):
   vertical: a NECTAR tilted toward the hood leaves low enough to reach the fixed screw head's radius (a few shots
   of 160 on each), which it does on no flat hood and not on F.
 
-## Hood G: from slow-motion video of hood F (5 Dec 2026)
+## Hood G: one speed table for both pieces (5 Dec 2026)
 
-**Built, not printed.** `print/G_two_zone_13p5_under_18p5deg.stl`, `cad/G_two_zone_13p5_under_18p5deg.step`.
-It is D's and E's NECTAR face (13.5°, through s −49.0 at h 345) under F's POLLEN lean (18.5°), with the same crease
-(h 416). Everything that touches the robot is F's. The lip is 1.65 mm further back than F's.
+**Built and checked, not printed.** `print/G_two_zone_15p5_under_21deg.stl`, `cad/G_two_zone_15p5_under_21deg.step`.
+It is **F with POLLEN's zone leaned 2.5° further**: NECTAR's zone is F's exactly (15.5°), POLLEN's is 21° instead of
+18.5°, from the same crease point (h 416). Everything that touches the robot is F's. The lip is 1.5 mm further
+forward than F's.
 
-![F and G in section, and the 45 in arcs](hood_G_from_video.png)
+![F and G in section; both pieces at one wheel speed from 40 and 55 in](hood_G_from_video.png)
 
-- **What the video showed** (20245, 4 Dec 2026, IMG_2496–2507; the ball's 3D velocity after the hood from its image
-  position and size, `video_shots.py`, the phone's focal length taken as 1500 px):
-  NECTAR (6 shots at 240 fps) leaves about **62°** (60–66) at about 4.85 m/s; POLLEN (7 shots) about **64.5°**
-  (60–69) at about 5.3 m/s. So NECTAR leaves about 2.5° *flatter* and 8% slower than POLLEN, the opposite of the
-  steeper NECTAR F was drawn for: NECTAR behaves as if it meets a face about 5° steeper than 15.5°, which is NECTAR
-  rising tilted toward the hood.
-- **What G does:** NECTAR's face 2° more upright brings NECTAR's exit onto POLLEN's line (about 64.5°, the arc
-  that peaks at 58–60 in from 39 to 52 in). Then what NECTAR lacks is speed alone, and that is the same share at every
-  range: the model, calibrated to the video, puts it at **+6.6% (about +110 ticks/s)**, so
-  `LauncherSubsystem.nectarBoostTicksPerSecond` 55 → about 110 covers every range. On F the same model needs +10%
-  at 52.5 in up to +19% at 34.5 in, which no one boost can match.
-- **What it costs** (`verify.py G F`): a POLLEN far forward and tilted away from the hood misses it more often:
-  at 3° of tilt 14 of 288 clear it untouched (F: 4); at 5°, 52 of 288 (F: 24) and two reach the fixed screw
-  head's radius. Straight up, every POLLEN lands on the face, as on F.
+- **What was wrong with F.** At one wheel speed POLLEN lands middle to high and NECTAR low (20245, 4 Dec 2026).
+  Slow motion of F (`video_shots.py`; the side-on IMG_2508 with no assumed focal length, the front views with
+  one) has NECTAR leaving at about 61–62° and POLLEN at 61–65°, and NECTAR anywhere from as fast as POLLEN
+  (side view) to 8% slower (front views). F was drawn for a NECTAR leaving steeper than POLLEN; it does not.
+- **What G does.** Leaning POLLEN's zone brings POLLEN down to NECTAR's line (about 61°) and takes a little of its
+  speed, so at one wheel speed POLLEN comes down onto NECTAR's arc. In the model calibrated to the video, with the
+  robot's band taken as half the model's (as it was at Fruitport), one wheel speed scores both pieces at every range
+  from 35 to 60 in, with NECTAR from 0 to 4% slower than POLLEN: the narrowest overlap is 3.6% (0%) and 1.3% (4%)
+  across 35–60 in, 3.7% and 1.9% across 40–55 in. On F the same numbers are −4.1% and −8.5%: no one speed scores both.
+  At 8% slower no hood in the search works; that is the case to rule out on the robot.
+- **No NECTAR boost.** G is drawn for one table; the boost stays off.
+- **The table moves up.** POLLEN needs about 3% more wheel speed at 60 in and 15% more at 35 in than on F, so the
+  rows are measured again, with both pieces, on G.
+- **Checked** (`verify.py G`): NECTAR as on F; POLLEN lands on the face more often than on F (tilted 3°: 284 of 288,
+  F 278; tilted 5°: 16 clear it, F 24). Its exit is about 3.5° flatter than on F.
+- **Feed speed** changes how fast a piece leaves the wheels, not the angle it leaves the hood at: it moves the table,
+  not the hood. Measure the table at the feed speed the robot will run (the videos were at 2000).
 
 ## Files
 
@@ -122,7 +126,7 @@ It is D's and E's NECTAR face (13.5°, through s −49.0 at h 345) under F's POL
 | `print/D_two_zone_13p5_under_15p5deg.stl`, `print/E_two_zone_13p5_under_17deg.stl`, `print/F_two_zone_15p5_under_18p5deg.stl` | The two-zone hoods, lying the same way |
 | `print/side_plate_spare_left.stl`, `print/side_plate_spare_right.stl` | The Fruitport hood's two side plates, unchanged, each lying on its inner face: only if a plate on the robot is damaged |
 | `cad/A_balanced_14deg.step`, `cad/B_close_range_12p5deg.step`, `cad/C_capture_15p5deg.step` | Each hood in the Robot assembly's coordinates: insert at the origin and it lands on `Hood 13 deg` |
-| `cad/D_two_zone_13p5_under_15p5deg.step`, `cad/E_two_zone_13p5_under_17deg.step`, `cad/F_two_zone_15p5_under_18p5deg.step`, `cad/G_two_zone_13p5_under_18p5deg.step` | The two-zone hoods, in the same coordinates (`python3 parts.py G` builds G alone) |
+| `cad/D_two_zone_13p5_under_15p5deg.step`, `cad/E_two_zone_13p5_under_17deg.step`, `cad/F_two_zone_15p5_under_18p5deg.step`, `cad/G_two_zone_15p5_under_21deg.step` | The two-zone hoods, in the same coordinates (`python3 parts.py G` builds G alone) |
 | `video_shots.py`, `shot_model.py`, `figure_hood_G.py`, `hood_G_from_video.png` | Hood F's video measured, and G's figure |
 | `cad/fruitport_hood_source.step` | `Hood 13 deg` and its two side plates, the mentor's export of 2 Dec 2026, that the hoods are built from |
 | `parts.py` | Builds the hoods from that source. Every size is a constant at the top |

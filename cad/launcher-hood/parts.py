@@ -71,19 +71,20 @@ TWO_ZONE = {
     # every exit steeper than flight.py has it, and a steeper zone under NECTAR (D, E) then costs speed.
     "F": dict(lower=15.5, upper=18.5, crease=CREASE_H,
               upper_through=(FACE_S_AT_345[15.5] + math.tan(math.radians(15.5)) * (CREASE_H - FACE_H_REF), CREASE_H)),
-    # From slow-motion video of hood F on 20245 (4 Dec 2026, IMG_2496 to 2507): NECTAR left about 2 to 3 degrees
-    # flatter than POLLEN, not steeper as F was drawn for, so NECTAR rises leaning toward the hood. G is D's and
-    # E's NECTAR zone (13.5 degrees, through s -49.0 at h 345) under F's POLLEN lean (18.5 degrees), meeting at the
-    # same crease: both pieces then leave on about the same line, and NECTAR's shortfall becomes one speed boost
-    # that is the same at every range. The lip is 1.65 mm further back than F's.
-    "G": dict(lower=13.5, upper=18.5, crease=CREASE_H,
-              upper_through=(-49.0 + math.tan(math.radians(13.5)) * (CREASE_H - FACE_H_REF), CREASE_H)),
+    # From slow-motion video of hood F on 20245 and its results at the CELL (4-5 Dec 2026): at one wheel speed POLLEN
+    # lands middle to high and NECTAR low, and the video has NECTAR leaving no steeper than POLLEN (about 61 to 62
+    # degrees against POLLEN's 61 to 65). G keeps F's NECTAR zone exactly and leans POLLEN's 2.5 degrees further,
+    # from the same crease point: POLLEN leaves about 3.5 degrees flatter and a little slower, so at one wheel speed
+    # it comes down onto NECTAR's arc, and one speed table can serve both pieces. No NECTAR boost. The lip is 1.5 mm
+    # further forward than F's, so POLLEN has more face, not less.
+    "G": dict(lower=15.5, upper=21.0, crease=CREASE_H,
+              upper_through=(FACE_S_AT_345[15.5] + math.tan(math.radians(15.5)) * (CREASE_H - FACE_H_REF), CREASE_H)),
 }
 REVISIONS = {"G": "5 DEC 2026"}   # a hood added after REVISION was set carries its own date
 NAMES.update({"D": "D_two_zone_13p5_under_15p5deg", "E": "E_two_zone_13p5_under_17deg",
-              "F": "F_two_zone_15p5_under_18p5deg", "G": "G_two_zone_13p5_under_18p5deg"})
+              "F": "F_two_zone_15p5_under_18p5deg", "G": "G_two_zone_15p5_under_21deg"})
 LABELS.update({"D": "D Two-zone, 13.5° under 15.5°", "E": "E Two-zone, 13.5° under 17°",
-               "F": "F Two-zone, 15.5° under 18.5°", "G": "G Two-zone, 13.5° under 18.5°"})
+               "F": "F Two-zone, 15.5° under 18.5°", "G": "G Two-zone, 15.5° under 21°"})
 HOODS = LEANS_DEG + tuple(TWO_ZONE)   # every hood this file builds: a flat hood is named by its lean
 # The lip. The 18 in limit is 457.2 mm and the CAD had the lip 7.3 mm under it at 449.9, but with hood C fitted
 # the robot measured 18.0 to 18.1 in at the lip (mentor, 4 Dec 2026): 7 to 10 mm more than the CAD, cause not
