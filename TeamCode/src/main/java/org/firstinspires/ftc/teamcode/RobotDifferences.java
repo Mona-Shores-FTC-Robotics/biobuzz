@@ -273,6 +273,14 @@ public final class RobotDifferences {
                     TurretSubsystem.homeSweep = true;
                 });
         differs(RobotIdentity.TEAM_20245,
+                "Home switch calibrated on Bench: Turret: band 10.9 deg wide counter-clockwise, 11.0 clockwise, middles"
+                        + " +0.3 and +0.4 deg from the mark, so the mark is -0.4 deg from the band's middle; widest band + 5."
+                        + " Ten sweeps found the mark within 0.51 deg (SD 0.14) (mentor, 4 Dec 2026)",
+                () -> {
+                    TurretSubsystem.homeSwitchOffsetDeg = -0.4;
+                    TurretSubsystem.homeSwitchMaxBandDeg = 16.0;
+                });
+        differs(RobotIdentity.TEAM_20245,
                 "Shots sit to one side: turret aimed 5 degrees round from its mark, set by the mentor"
                         + " with the speed table measured that night (18 Nov 2026; 6 until 20 Nov 2026,"
                         + " when the mentor set it to 5)",
