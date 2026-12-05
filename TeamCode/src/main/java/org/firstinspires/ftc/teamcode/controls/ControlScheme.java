@@ -20,7 +20,7 @@ import java.util.Set;
  * operator has no fire button and no launcher toggle in a match ({@link #BENCH_ONLY}); they keep the
  * launcher's trim, the aim trim and zero (Circle held makes both trims step finer, {@link #MATCH_ONLY}),
  * the turret mode (Triangle held 0.5 s, AIM or LOCKED, which sets what the driver's Circle does;
- * {@link #MATCH_ONLY}), the NECTAR boost (Cross, held: the launch speed plus
+ * the bench's too), the NECTAR boost (Cross, held: the launch speed plus
  * {@code LauncherSubsystem.nectarBoostTicksPerSecond} for a load of NECTAR, since no sensor can say which the
  * lane holds; {@link #MATCH_ONLY}), the FLOWER stick, and the intake and unjam.
  *
@@ -55,23 +55,23 @@ public final class ControlScheme {
 
     /**
      * Bound only on the bench ({@code Bench: Launch Test}, which runs the operator's layout on one
-     * pad, and the base {@link #layout(Input)}): the operator's FIRE (Circle), the bench's setup
-     * modifier (Triangle) and the launcher's spin up / idle toggle (Cross; in a match the launcher idles
-     * at speed by itself and nobody used the toggle: mentor, 4 Dec 2026). The match TeleOp's layout leaves
-     * them out and gives those three inputs to {@link #MATCH_ONLY}, so the cheat sheet never lists a bench
-     * button.
+     * pad, and the base {@link #layout(Input)}): the operator's FIRE (Circle) and the launcher's spin
+     * up / idle toggle (Cross; in a match the launcher idles at speed by itself and nobody used the
+     * toggle: mentor, 4 Dec 2026). The match TeleOp's layout leaves them out and gives those two inputs
+     * to {@link #MATCH_ONLY}, so the cheat sheet never lists a bench button. The turret mode (Triangle
+     * held) is the same on both (mentor, 5 Dec 2026: it replaced the bench's setup layer there).
      */
-    public static final Set<Action> BENCH_ONLY = Collections.unmodifiableSet(EnumSet.of(Action.FIRE, Action.BENCH_SETUP,
+    public static final Set<Action> BENCH_ONLY = Collections.unmodifiableSet(EnumSet.of(Action.FIRE,
             Action.LAUNCHER_TOGGLE));
 
     /**
      * Bound only in the match layout ({@link #layout(Input, boolean, boolean)}), on an input the
      * bench gives to {@link #BENCH_ONLY}: the operator's fine-trim modifier, Circle, held with L1/R1
-     * or the D-pad for smaller trim steps, and the turret mode, Triangle held. The operator's Circle
-     * is never a fire in a match. Also the NECTAR boost, Cross held, the bench's launcher toggle.
+     * or the D-pad for smaller trim steps. The operator's Circle is never a fire in a match. Also the
+     * NECTAR boost, Cross held, the bench's launcher toggle.
      */
     public static final Set<Action> MATCH_ONLY = Collections.unmodifiableSet(EnumSet.of(Action.FINE_TRIM,
-            Action.TURRET_LOCK, Action.NECTAR_BOOST));
+            Action.NECTAR_BOOST));
 
     /**
      * Bound only while the turret is locked forward: the launch trim reset, on D-pad down, the
@@ -103,8 +103,6 @@ public final class ControlScheme {
         for (Action action : BENCH_ONLY) map.remove(action);
         // The operator's Circle, the bench's fire, is the fine-trim modifier in a match.
         map.put(Action.FINE_TRIM, Input.CIRCLE);
-        // The operator's Triangle, the bench's setup layer, is the turret mode in a match.
-        map.put(Action.TURRET_LOCK, Input.TRIANGLE);
         // The operator's Cross, the bench's launcher toggle, held: the NECTAR boost on the launch speed
         // (mentor, 4 Dec 2026). A hold, so letting go is always the POLLEN speed; kept with a locked turret,
         // which launches NECTAR too.
@@ -157,8 +155,8 @@ public final class ControlScheme {
         map.put(Action.LAUNCHER_TRIM_UP, Input.R1);
         // The bench's fire only (BENCH_ONLY): the match layout leaves it out.
         map.put(Action.FIRE, Input.CIRCLE);
-        // The bench's setup modifier only (BENCH_ONLY): in a match, the turret mode (MATCH_ONLY).
-        map.put(Action.BENCH_SETUP, Input.TRIANGLE);
+        // The turret mode, held, on the bench and in a match alike (mentor, 5 Dec 2026).
+        map.put(Action.TURRET_LOCK, Input.TRIANGLE);
         map.put(Action.FLOWER_STICK, Input.SQUARE);
         map.put(Action.TRIM_LEFT, Input.DPAD_LEFT);
         map.put(Action.TRIM_RIGHT, Input.DPAD_RIGHT);

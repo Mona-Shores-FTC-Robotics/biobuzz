@@ -181,10 +181,9 @@ public class ControlSchemeTest {
             assertFalse(locked.containsKey(Action.TURRET_LOCK));
             assertEquals(Input.R1, locked.get(Action.HEADING_LOCK));
         }
-        // The bench's Triangle is its setup layer, never the turret mode.
+        // The bench's Triangle is the turret mode too (Bench: Launch Test, mentor, 5 Dec 2026).
         Map<Action, Input> bench = ControlScheme.layout(ControlScheme.DEFAULT_FLOWER_PICK);
-        assertFalse(bench.containsKey(Action.TURRET_LOCK));
-        assertEquals(Input.TRIANGLE, bench.get(Action.BENCH_SETUP));
+        assertEquals(Input.TRIANGLE, bench.get(Action.TURRET_LOCK));
     }
 
     @Test
