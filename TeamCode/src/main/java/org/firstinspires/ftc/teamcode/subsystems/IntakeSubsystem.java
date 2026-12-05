@@ -213,6 +213,18 @@ public class IntakeSubsystem implements Subsystem {
     public static boolean clearFeedJam = true;
 
     /**
+     * {@link #clearFeedJam} in an Autonomous too. Off, a stuck feed in an Auto feeds on to its set time and
+     * nothing reverses, while the TeleOp keeps the jam clear (19429, mentor, 4 Dec 2026: in its first Auto run
+     * the clear backed a slow feed out twice and spat a ball; in TeleOp it unjams the lane).
+     */
+    public static boolean clearFeedJamInAuto = true;
+
+    /** The jam clear in this OpMode: {@link #clearFeedJam}, and in an Autonomous {@link #clearFeedJamInAuto} too. */
+    public static boolean feedJamClearOn(boolean auto) {
+        return clearFeedJam && (!auto || clearFeedJamInAuto);
+    }
+
+    /**
      * A feed this long with the entry piece still and no shot counted is stuck, ms. Fruitport's
      * firing feeds moved within 1.03 s (the slowest, 19429 Q-17 T 28.6 and Q-39's preloads), its
      * stuck ones never did.
@@ -281,6 +293,13 @@ public class IntakeSubsystem implements Subsystem {
     private boolean unwedging;
     private final WedgeClear wedge = new WedgeClear();
     private boolean feedJamming;
+    /** This OpMode is an Autonomous ({@link #runningAuto}): the jam clear follows {@link #clearFeedJamInAuto}. */
+    private boolean inAuto;
+
+    /** Set once by an Autonomous at INIT: the feed jam clear then follows {@link #clearFeedJamInAuto}. */
+    public void runningAuto(boolean auto) {
+        inAuto = auto;
+    }
     private final FeedJamClear feedJam = new FeedJamClear();
     /** Whether a piece is under the lane's entry sensor; never until {@link #feedJamFrom} is called, so no feed jam is cleared. */
     private BooleanSupplier entryPresent = () -> false;
@@ -634,7 +653,7 @@ public class IntakeSubsystem implements Subsystem {
         }
         // A stuck feed: the gate open, the piece at the entry still and nothing fired. The OpMode's
         // eject and a reject already back out; a stall while taking in is WedgeClear's.
-        feedJamming = feedJam.update(started && clearFeedJam && feed == FeederSubsystem.State.FEED
+        feedJamming = feedJam.update(started && feedJamClearOn(inAuto) && feed == FeederSubsystem.State.FEED
                         && request != State.OUT && !rejecting && !holdingOff && !unwedging,
                 // A ball held in the throat beam is the throat's jam: as if no entry piece, so no
                 // burst, and the quiet timer starts afresh once the ball moves.

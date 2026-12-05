@@ -182,4 +182,20 @@ public class IntakeSubsystemTest {
         assertFalse(IntakeSubsystem.holdsOff(IntakeSubsystem.State.OUT, FeederSubsystem.State.IDLE, true));
         assertFalse(IntakeSubsystem.holdsOff(IntakeSubsystem.State.IN, FeederSubsystem.State.REVERSE, true));
     }
+
+    @Test
+    public void theFeedJamClearCanBeTeleOpOnly() {
+        boolean was = IntakeSubsystem.clearFeedJam, wasAuto = IntakeSubsystem.clearFeedJamInAuto;
+        try {
+            IntakeSubsystem.clearFeedJam = true;
+            IntakeSubsystem.clearFeedJamInAuto = false;
+            org.junit.Assert.assertTrue("TeleOp keeps it", IntakeSubsystem.feedJamClearOn(false));
+            org.junit.Assert.assertFalse("an Auto does not (19429, 4 Dec 2026)", IntakeSubsystem.feedJamClearOn(true));
+            IntakeSubsystem.clearFeedJam = false;
+            org.junit.Assert.assertFalse("off is off everywhere", IntakeSubsystem.feedJamClearOn(false));
+        } finally {
+            IntakeSubsystem.clearFeedJam = was;
+            IntakeSubsystem.clearFeedJamInAuto = wasAuto;
+        }
+    }
 }

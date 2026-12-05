@@ -239,6 +239,7 @@ public abstract class BuiltAuto extends RobotOpMode {
         registry = AutoRegistration.forRobot(robot, setup, settle, line -> log.event(line),
                 () -> startNs == 0L ? Double.NaN : (System.nanoTime() - startNs) / 1e9);
         registry.requireAll(commands, triggers);
+        robot.intake.runningAuto(true);
         // A robot that keeps its own NECTAR by default (20245, RobotDifferences) starts the NECTAR row on ON;
         // the drive team can still turn it OFF in INIT. Others start OFF (POLLEN only).
         if (ColorSensorSubsystem.keepOwnNectarByDefault) {

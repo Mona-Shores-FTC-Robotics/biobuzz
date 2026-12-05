@@ -1024,7 +1024,7 @@ public final class LaunchCards {
                 if (verdict == FeedWatch.Verdict.STUCK && !leftToLane) {
                     leftToLane = true;
                     note.accept(String.format(Locale.US, "%s feed stuck (%s): %s", name, watch.why(),
-                            IntakeSubsystem.clearFeedJam ? "left to the lane's jam clear" : "feeding on to its set time"));
+                            IntakeSubsystem.feedJamClearOn(true) ? "left to the lane's jam clear" : "feeding on to its set time"));
                 }
                 return false;
             }
@@ -1040,7 +1040,7 @@ public final class LaunchCards {
                     // A jam in the lane, the throat clear: the lane entry's jam clear backs it out
                     // (IntakeSubsystem.clearFeedJam, FeedJamClear) while this feed goes on. One jam,
                     // one handler; with that off, the feeder backs it out here instead.
-                    if (IntakeSubsystem.clearFeedJam) {
+                    if (IntakeSubsystem.feedJamClearOn(true)) {
                         if (!leftToLane) {
                             leftToLane = true;
                             note.accept(String.format(Locale.US, "%s feed stuck (%s): left to the lane's jam clear",
