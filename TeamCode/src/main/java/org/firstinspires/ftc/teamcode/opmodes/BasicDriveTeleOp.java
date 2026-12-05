@@ -206,10 +206,10 @@ public class BasicDriveTeleOp extends RobotOpMode {
     private FeedHold.Verdict lastCellVerdict = FeedHold.Verdict.OFF;
     /** Our end's CELL as the camera last saw it settled, this loop ({@link OurCell}). */
     private OurCell.Reading ourCell = OurCell.Reading.UNKNOWN;
+    /** The last counted shot's launcher target and the feeder's speed then, ticks per second, for the shot line. */
+    private double lastShotLauncherTps = Double.NaN;
+    private double lastShotFeederTps = Double.NaN;
     private OurCell.Reading loggedOurCell = OurCell.Reading.UNKNOWN;
-    /** The last UP or DOWN reading of our CELL, and when (s, System.nanoTime), for the Match page's memory. */
-    private OurCell.Reading ourCellLastSeen = OurCell.Reading.UNKNOWN;
-    private double ourCellLastSeenS = Double.NaN;
     private final LongPress headingReset = new LongPress(RESET_HOLD_MS);
     private final LongPress cameraReset = new LongPress(RESET_HOLD_MS);
     private final LongPress leftCornerReset = new LongPress(RESET_HOLD_MS);
@@ -707,13 +707,19 @@ public class BasicDriveTeleOp extends RobotOpMode {
     }
 
     /**
-     * The Match page's range to our CELL, inches, huge, the number the drive team calls a shot by (mentor,
-     * 5 Dec 2026), in the alert slot while no alert holds; "RANGE --" in amber with none (no CELL in view and
-     * no referenced pose). Pure.
+     * The Match page's shot line, medium, always shown (mentor, 5 Dec 2026): the range to our CELL in
+     * inches, the number the drive team calls a shot by, then the last counted shot's launcher target and
+     * the feeder's speed at that shot, ticks per second, for tuning. "--" for a number not known (no CELL in
+     * view and no referenced pose; no shot yet; no feeder encoder); the range amber when unknown. Pure.
      */
-    static String rangeLine(double rangeIn) {
-        if (Double.isNaN(rangeIn)) return Display.huge("RANGE --", Display.Level.WARN);
-        return Display.huge(String.format(Locale.US, "RANGE %.0f in", rangeIn), (Display.Level) null);
+    static String rangeLine(double rangeIn, double lastShotLauncherTps, double lastShotFeederTps) {
+        String range = Double.isNaN(rangeIn) ? Display.colored("RANGE --", Display.Level.WARN)
+                : String.format(Locale.US, "RANGE %.0f", rangeIn);
+        return Display.medium(range + " \u00b7 L" + tps(lastShotLauncherTps) + " \u00b7 F" + tps(lastShotFeederTps));
+    }
+
+    private static String tps(double tps) {
+        return Double.isNaN(tps) ? "--" : String.format(Locale.US, "%.0f", Math.abs(tps));
     }
 
     /** For the log: ", robot offset +35" on a robot with a launch speed offset, else empty. Pure. */
@@ -1065,10 +1071,6 @@ public class BasicDriveTeleOp extends RobotOpMode {
         log.put("/Controls/AimErrorDeg", aimErrorDeg);
 
         ourCell = ourCellNow();
-        if (ourCell != OurCell.Reading.UNKNOWN) {
-            ourCellLastSeen = ourCell;
-            ourCellLastSeenS = now / 1e9;
-        }
         if (ourCell != loggedOurCell) {
             log.event("our CELL: " + ourCell + (aimer.cell() != null ? " (" + aimer.cell() + ")" : ""));
             loggedOurCell = ourCell;
@@ -1082,7 +1084,8 @@ public class BasicDriveTeleOp extends RobotOpMode {
         // The Match page is a glance that fits one screen (mentor, 4 Dec 2026; 7 Nov 2026): the operator
         // and the coach read it from the Driver Station mid-match, so nothing scrolls. The two trims
         // first and largest, the numbers the operator reads most, named apart (AIM L 1.5°, LAUNCH +10);
-        // then the state in one medium line, our CELL, one alert slot, and a small footer.
+        // then the shot line (range, last shot's speeds), one alert slot, the state in one medium line, and a
+        // small footer. Our CELL's line is gone (mentor, 5 Dec 2026: not needed).
         // Everything a person testing wants is on the Robot page (describeRobotPage).
         // TeleOpConfig.practiceReadout: the drill's pick-up and cycle times first, in large type.
         if (TeleOpConfig.practiceReadout) readout.show(display);
@@ -1090,18 +1093,19 @@ public class BasicDriveTeleOp extends RobotOpMode {
         if (!TurretSubsystem.lockedForward) display.line(aimTrimLine(aimer.trimDeg()));
         display.line(launchTrimLine(launcherTrimTps));
         if (nectarBoostHeld) display.line(nectarBoostLine(nectarBoostTps));
+        if (robot.launcher.shotJustDetected()) {
+            lastShotLauncherTps = robot.launcher.lastShotTargetTicksPerSecond();
+            lastShotFeederTps = FeederSubsystem.encoderFitted ? robot.feeder.ticksPerSecond() : Double.NaN;
+        }
+        display.line(rangeLine(shotRangeIn(), lastShotLauncherTps, lastShotFeederTps));
         matchAlerts(alerts);
-        // The alert slot: an alert when one holds, else the range to our CELL (mentor, 5 Dec 2026), so the
-        // page still fits one screen.
         if (!alerts.isEmpty()) display.line(matchAlertLine(alerts.get(0)));
-        else display.line(rangeLine(shotRangeIn()));
         String also = alsoLine(alerts);
         if (also != null) display.line(also);
         // The turret mode decides what Circle does, so it leads the status line.
         display.line(statusLine(TurretSubsystem.lockedForward ? null : turretModePiece(turretMode == TurretMode.AIM),
                 launcherPiece(launcherOwner.spinning(), robot.launcher.atSpeed()),
                 piecesPiece(robot.colorSensor.lane().count(), robot.colorSensor.full())));
-        display.line(OurCell.line(ourCell, ourCellLastSeen, now / 1e9 - ourCellLastSeenS));
         // While a reset button is held, its hint takes the footer's place, so the page still fits.
         if (headingReset.pending() || cameraReset.pending() || leftCornerReset.pending() || rightCornerReset.pending()) {
             display.line(keepHoldingLine());
