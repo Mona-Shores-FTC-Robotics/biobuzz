@@ -60,6 +60,7 @@ FACE_H_REF = 345.0
 # lower/upper: the leans; crease: its height; upper_through: a point (s, h) the upper zone passes through.
 WEAR_OFFSET = 8.0
 CREASE_H = 416.0
+H_CREASE_H = 395.9      # hood H: 50 mm under the lip (TOP_H, 445.9)
 TWO_ZONE = {
     # POLLEN's zone is hood C's face exactly, so POLLEN flies as it does today; NECTAR's is 2 degrees more upright
     "D": dict(lower=13.5, upper=15.5, crease=416.0, upper_through=(-50.0, 345.0)),
@@ -79,12 +80,24 @@ TWO_ZONE = {
     # further forward than F's, so POLLEN has more face, not less.
     "G": dict(lower=15.5, upper=21.0, crease=CREASE_H,
               upper_through=(FACE_S_AT_345[15.5] + math.tan(math.radians(15.5)) * (CREASE_H - FACE_H_REF), CREASE_H)),
+    # F with its crease 20 mm lower, 50 mm under the lip at 445.9 (mentor, 5 Dec 2026, from the slow-motion video of F:
+    # NECTAR comes off low and the same every time, POLLEN comes off near the crease and changes). A POLLEN on the
+    # lane's centre line first touches F about 44 mm under the lip and bounces about 15 mm up the face, so on F its
+    # bounce crosses the crease at 30. NECTAR, which fills the lane, rises in the same place every shot (0.6 mm apart
+    # in IMG_2508) and touches about 50 to 55 mm under the lip. So the crease goes under every POLLEN that is not
+    # leaning back toward the hood by more than about 2 mm; NECTAR's touch stays on C's face, and only the end of its
+    # bounce reaches the upper face, the same way each shot. The leans are F's: the Hood Ballistics model gives the
+    # two pieces one shared wheel setting about 100 ticks/s wide at 40 to 55 in with 18.5, and less with 20 or more.
+    "H": dict(lower=15.5, upper=18.5, crease=H_CREASE_H,
+              upper_through=(FACE_S_AT_345[15.5] + math.tan(math.radians(15.5)) * (H_CREASE_H - FACE_H_REF), H_CREASE_H)),
 }
-REVISIONS = {"G": "5 DEC 2026"}   # a hood added after REVISION was set carries its own date
+REVISIONS = {"G": "5 DEC 2026", "H": "5 DEC 2026"}   # a hood added after REVISION was set carries its own date
 NAMES.update({"D": "D_two_zone_13p5_under_15p5deg", "E": "E_two_zone_13p5_under_17deg",
-              "F": "F_two_zone_15p5_under_18p5deg", "G": "G_two_zone_15p5_under_21deg"})
+              "F": "F_two_zone_15p5_under_18p5deg", "G": "G_two_zone_15p5_under_21deg",
+              "H": "H_two_zone_15p5_under_18p5deg_low_crease"})
 LABELS.update({"D": "D Two-zone, 13.5° under 15.5°", "E": "E Two-zone, 13.5° under 17°",
-               "F": "F Two-zone, 15.5° under 18.5°", "G": "G Two-zone, 15.5° under 21°"})
+               "F": "F Two-zone, 15.5° under 18.5°", "G": "G Two-zone, 15.5° under 21°",
+               "H": "H Two-zone, 15.5° under 18.5°, crease 50 mm under the lip"})
 HOODS = LEANS_DEG + tuple(TWO_ZONE)   # every hood this file builds: a flat hood is named by its lean
 # The lip. The 18 in limit is 457.2 mm and the CAD had the lip 7.3 mm under it at 449.9, but with hood C fitted
 # the robot measured 18.0 to 18.1 in at the lip (mentor, 4 Dec 2026): 7 to 10 mm more than the CAD, cause not
@@ -111,7 +124,7 @@ SWITCH_HOLE_DEPTH = 10.0     # the hood is 18 mm thick there: 8 mm is left to th
 REVISION = "4 DEC 2026"
 TEXT_DEPTH = 1.0
 TEXT_TOLERANCE = 0.02        # how far a letter's flats may stand off its true curve
-LETTER = {14.0: "A", 12.5: "B", 15.5: "C", "D": "D", "E": "E", "F": "F", "G": "G"}
+LETTER = {14.0: "A", 12.5: "B", 15.5: "C", "D": "D", "E": "E", "F": "F", "G": "G", "H": "H"}
 # the top's lines, back one first: the text, its capital height and the widest it may be; and the gap between them
 TOP_NAME = (("MONA SHORES", 9.0, 72.0), ("FTC", 8.0, 30.0))
 TOP_NAME_GAP = 3.0

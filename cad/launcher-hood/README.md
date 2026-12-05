@@ -90,6 +90,19 @@ with a crease between them 30 mm below the lip (h 416):
   vertical: a NECTAR tilted toward the hood leaves low enough to reach the fixed screw head's radius (a few shots
   of 160 on each), which it does on no flat hood and not on F.
 
+## Hood H: F with its crease 50 mm under the lip (5 Dec 2026)
+
+`print/H_two_zone_15p5_under_18p5deg_low_crease.stl`, lettered HOOD H, 15.5°/18.5°, 5 DEC 2026. F's two leans,
+the crease 20 mm lower (h 395.9). Hood F's video: NECTAR comes off low and the same every shot, POLLEN near the
+crease and not the same. A POLLEN bounces about 15 mm up the face from where it first touches, so on F its bounce
+crosses the crease; H puts the crease under it.
+
+**Print it only if NECTAR's wear mark on F is at least 60 mm under the lip** (top of the mark, measured down the
+face from the lip). H's crease is at 50: NECTAR must touch below it. The model puts a NECTAR on the lane's centre
+line at 79 mm, but the wear marks found on hood C put it about 8 mm forward of that line, touching about 48 mm
+under the lip: on H's crease, which would move F's problem from POLLEN to NECTAR. If its mark is 50 to 60 mm down,
+H is a gamble; above 50, do not print H. Upper leans of 20° or more were tried in the model and are worse.
+
 ## Hood G: do not print (5 Dec 2026, later)
 
 **G (15.5° under 21°) is withdrawn.** It rested on a bounce fitted to the front-view clips, which had POLLEN leaving
