@@ -90,7 +90,15 @@ with a crease between them 30 mm below the lip (h 416):
   vertical: a NECTAR tilted toward the hood leaves low enough to reach the fixed screw head's radius (a few shots
   of 160 on each), which it does on no flat hood and not on F.
 
-## Hood G: one speed table for both pieces (5 Dec 2026)
+## Hood G: do not print (5 Dec 2026, later)
+
+**G (15.5° under 21°) is withdrawn.** It rested on a bounce fitted to the front-view clips, which had POLLEN leaving
+F at about 64.5°. The square side view (IMG_2508, no assumed focal length) has POLLEN leaving F at 61–63°, which is
+what `flight.py` and the Hood Ballistics page already give (restitution 0.45, friction 0.35). On that model POLLEN
+leaves G at about 57°, too flat to score from 35–45 in at any wheel speed, and of every lean pair tried F gives the
+widest one-setting band for both pieces from 40 to 55 in (65 ticks/s or more). The files stay below for the record.
+
+### The withdrawn reasoning (kept for the record)
 
 **Built and checked, not printed.** `print/G_two_zone_15p5_under_21deg.stl`, `cad/G_two_zone_15p5_under_21deg.step`.
 It is **F with POLLEN's zone leaned 2.5° further**: NECTAR's zone is F's exactly (15.5°), POLLEN's is 21° instead of
