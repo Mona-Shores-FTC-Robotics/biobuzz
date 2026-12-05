@@ -81,12 +81,8 @@ public class MatchPageExportTest {
             lines.add(BasicDriveTeleOp.footerLine(pin, Double.NaN, 0.0));
             lines.add(BasicDriveTeleOp.footerLine(pin, Double.NaN, 35.0));
         }
-        for (OurCell.Reading now : OurCell.Reading.values()) {
-            for (OurCell.Reading last : OurCell.Reading.values()) {
-                for (int age = 0; age <= 8; age++) lines.add(OurCell.line(now, last, age));
-            }
-        }
-        lines.add(OurCell.line(OurCell.Reading.UNKNOWN, OurCell.Reading.UNKNOWN, Double.NaN));
+        lines.add(BasicDriveTeleOp.rangeLine(Double.NaN, Double.NaN, Double.NaN));
+        for (int in = 30; in <= 80; in += 5) lines.add(BasicDriveTeleOp.rangeLine(in, Double.NaN, Double.NaN));
         for (String line : lines) assertTrue("match-page.json has no sample " + line, samples.contains(line));
     }
 
