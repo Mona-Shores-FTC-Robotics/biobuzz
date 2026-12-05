@@ -246,10 +246,11 @@ public final class RobotDifferences {
                     FlowerPicker.stick.retractAfterBackIn = 13.0;
                 });
         differs(RobotIdentity.TEAM_19429,
-                "Rejects all NECTAR, both colours, everywhere, for now (mentor, 4 Dec 2026, after R-RightUnderHive of"
-                        + " 19:11 kept TIP 1's spilled red NECTAR). Was keepOwnNectarByDefault (mentor, 3 Dec 2026); an"
-                        + " Auto's NECTAR row starts OFF again and even ON rejects",
-                () -> ColorSensorSubsystem.rejectAllNectar = true);
+                "Keeps our own NECTAR when nothing has decided it this run (a TeleOp with no Auto before it, a"
+                        + " bench), as 20245; the other alliance's is still rejected, an Auto's NECTAR row starts ON"
+                        + " and still decides, and an Auto without the row runs POLLEN only (mentor, 5 Dec 2026; was"
+                        + " rejectAllNectar from 4 Dec, after R-RightUnderHive of 19:11 kept TIP 1's spilled red NECTAR)",
+                () -> ColorSensorSubsystem.keepOwnNectarByDefault = true);
         differs(RobotIdentity.TEAM_19429,
                 "No feed jam clear (mentor, 4 Dec 2026): its first run on a robot, R-RightUnderHive 18:46, called a"
                         + " slow two-piece feed after the long corridor drive stuck after 1.2 s and backed the lane"
