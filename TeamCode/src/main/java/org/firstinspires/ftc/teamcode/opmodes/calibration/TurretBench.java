@@ -103,6 +103,8 @@ public class TurretBench extends OpMode {
     /** The home switch, or null on a robot without one ({@link #homeNote} says which). */
     private DigitalChannel homeInput;
     private String homeNote;
+    /** The switch socket's other pin ({@code DeviceNames.TURRET_HOME_OTHER_PIN}), or null where the XML has none. */
+    private DigitalChannel homeOtherPin;
 
     // ------------------------------------------------------------ state
 
@@ -198,6 +200,14 @@ public class TurretBench extends OpMode {
             }
         } else {
             homeNote = "none on this robot";
+        }
+        if (configHas(DeviceNames.TURRET_HOME_OTHER_PIN)) {
+            try {
+                homeOtherPin = hardwareMap.get(DigitalChannel.class, DeviceNames.TURRET_HOME_OTHER_PIN);
+                homeOtherPin.setMode(DigitalChannel.Mode.INPUT);
+            } catch (RuntimeException e) {
+                homeOtherPin = null;
+            }
         }
         try {
             panels = PanelsTelemetry.INSTANCE.getTelemetry();
@@ -544,6 +554,11 @@ public class TurretBench extends OpMode {
     }
 
     private void reportHomeSwitch() {
+        if (homeOtherPin != null) {
+            // Active low, as the switch's own pin: if this one follows the magnet and the line below does not,
+            // the switch is on channel 0 and the XML's turretHome port is the other one.
+            telemetry.addLine("home switch OTHER pin (ch 0): " + (!homeOtherPin.getState() ? "MAGNET" : "no magnet"));
+        }
         if (homeInput == null) {
             telemetry.addLine("home switch: " + homeNote);
             return;

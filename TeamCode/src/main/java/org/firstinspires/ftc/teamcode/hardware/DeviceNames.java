@@ -161,6 +161,13 @@ public final class DeviceNames {
     public static final String TURRET_HOME = "turretHome";
 
     /**
+     * {@link #TURRET_HOME}'s socket's other signal pin, the first channel of the pair where the code reads the
+     * second, as the beams' other pins (mentor, 4 Dec 2026: 20245's switch never read MAGNET). Read only by
+     * Bench: Turret, to show which pin carries the switch; nothing else uses it.
+     */
+    public static final String TURRET_HOME_OTHER_PIN = "turretHomeOtherPin";
+
+    /**
      * The intake roller: one goBILDA 5203 motor (#160's floating roller, #181 counts pieces from
      * its current). Expansion Hub motor port 0; the port itself is in each robot's XML.
      */
@@ -370,8 +377,9 @@ public final class DeviceNames {
      * fails loudly if the XML lacks it. Once both robots have it for good, move it into
      * {@link #COMPETITION_ROBOT}.
      */
-    public static final List<Device> TURRET_HOME_SWITCH = Collections.singletonList(
-            new Device(TURRET_HOME, Kind.DIGITAL));
+    public static final List<Device> TURRET_HOME_SWITCH = Collections.unmodifiableList(Arrays.asList(
+            new Device(TURRET_HOME, Kind.DIGITAL),
+            new Device(TURRET_HOME_OTHER_PIN, Kind.DIGITAL)));
 
     /**
      * The two corner wheels' servos ({@link #CORNER_WHEEL_LEFT}, {@link #CORNER_WHEEL_RIGHT}), optional as
