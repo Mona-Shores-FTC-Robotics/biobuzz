@@ -307,8 +307,17 @@ public final class RobotDifferences {
                         + " +30 to +40, both pieces mostly at +40 to +80, and at +80 to +100 NECTAR went in and POLLEN"
                         + " missed (Brady's shooting, mentor's summary, 3 Dec 2026). The middle of POLLEN's band, so"
                         + " an Auto, which has no operator trim, gets it too; the operator's trim starts at 0 on top"
-                        + " (mentor, 4 Dec 2026). The rows are unchanged",
-                () -> LaunchSpeedTable.robotOffsetTicksPerSecond = 35.0);
+                        + " (mentor, 4 Dec 2026). The rows are unchanged. +115 from 4 Dec 2026 evening: hood F fitted,"
+                        + " POLLEN and NECTAR both going in on video with +80 over the +35 (mentor)",
+                () -> LaunchSpeedTable.robotOffsetTicksPerSecond = 115.0);
+        differs(RobotIdentity.TEAM_20245,
+                "Turret turns all the way round: no firing arc (180 each side), so it takes the shortest way to"
+                        + " any aim, behind the robot included, and nothing holds a fire for the arc. With hood F the"
+                        + " ball clears the robot in every direction (mentor, 4 Dec 2026); the turret has no cables",
+                () -> {
+                    TurretSubsystem.arcLeftDeg = 180.0;
+                    TurretSubsystem.arcRightDeg = 180.0;
+                });
         // Corner wheels: both robots have them (mentor, 26 Nov 2026), so CornerWheelSubsystem.fitted is on in
         // the shared value and no robot has a line here. 19429's, mounted sideways like 20245's since
         // 1 Dec 2026, turn the shared way (left not reversed, right reversed; mentor, bench).
