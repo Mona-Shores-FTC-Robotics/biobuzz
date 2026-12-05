@@ -1,0 +1,109 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Launcher hoods A, B and C</title>
+<style>
+@page { size: 8.5in 11in; margin: 14mm 15mm; }
+* { box-sizing: border-box; }
+body { font: 10.5pt/1.42 "Helvetica Neue", Arial, sans-serif; color: #191919; margin: 0; }
+h1 { font-size: 20pt; margin: 0 0 2pt; }
+.sub { color: #666; margin: 0 0 10pt; }
+h2 { font-size: 12.5pt; margin: 11pt 0 4pt; border-bottom: 1px solid #ddd; padding-bottom: 2pt; break-after: avoid; }
+p { margin: 0 0 6pt; } ul, ol { margin: 0 0 6pt; padding-left: 16pt; } li { margin-bottom: 2.5pt; }
+table { border-collapse: collapse; width: 100%; margin: 4pt 0 8pt; font-size: 9.6pt; break-inside: avoid; }
+th, td { border: 1px solid #d6d6d6; padding: 3pt 6pt; text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+th { background: #f3f4f6; }
+img { display: block; margin: 3pt auto; }
+.box { border: 1.5px solid #f47230; background: #fff6f1; padding: 7pt 9pt; margin: 8pt 0; break-inside: avoid; }
+.box b { color: #b6471a; }
+code { font: 9.3pt Menlo, Consolas, monospace; background: #f3f4f6; padding: 0 2pt; overflow-wrap: anywhere; }
+.small { color: #666; font-size: 9pt; }
+.page { break-before: page; }
+</style></head><body>
+<h1>Launcher hoods A, B and C</h1>
+<p class="sub">BIOBUZZ, teams 19429 and 20245 · released 2 December 2026 · for the mentors printing and fitting them</p>
+
+<p>These replace the hood both robots ran at Fruitport. Each is that hood with a <b>flat face carried 13 mm
+higher</b>, in one of three leans, so both POLLEN and NECTAR meet the same face wherever they come up the column.
+They go on between the same two side plates with the same screws. The design was agreed by two independent
+engineering reviews. <b>None has been on a robot yet.</b></p>
+
+<h2>What to print: one of each</h2>
+<table>
+<tr><th style="width:21%">Hood</th><th style="width:30%">File, in <code>print/</code></th><th style="width:7%">Qty</th><th>Fit it</th></tr>
+<tr><td><b>A Balanced, 14°</b></td><td><code>A_balanced_14deg.stl</code></td><td>1</td><td><b>First.</b></td></tr>
+<tr><td>B Close Range, 12.5°</td><td><code>B_close_range_12p5deg.stl</code></td><td>1</td><td>If shots from the close spots (about 34 in) arrive too flat on A.</td></tr>
+<tr><td>C Capture, 15.5°</td><td><code>C_capture_15p5deg.stl</code></td><td>1</td><td>If a POLLEN still goes straight up past A, or clips its lip.</td></tr>
+</table>
+<p>More copies, for the second robot, come after the robot shows which performs best.</p>
+<p><b>4 Dec 2026:</b> print the two-zone hoods <code>E_two_zone_13p5_under_17deg.stl</code> and <code>F_two_zone_15p5_under_18p5deg.stl</code> now (fit F first). Every hood has a lip 4 mm lower, two holes for the home switch, and its letter and revision engraved on it.</p>
+
+<h2>Printing</h2>
+<ul>
+<li><b>PETG, lying on its side, exactly as the STL loads.</b> About 103 × 41 mm on the bed and 108 mm tall. On its side the layers run along the ball's path and the face prints as a smooth wall.</li>
+<li>0.2 mm layers, 5 walls, 35% gyroid infill. Leave the face bare: no sanding, no coating.</li>
+<li>The rounded back corner starts about 50° from vertical for its first 9 mm. Add support there only if the printer needs it, and nowhere else.</li>
+<li>229 to 247 cm³ each. Reuse the two side plates from the robot; spare plate files are in <code>print/</code> in case one is damaged.</li>
+</ul>
+<img src="views.png" style="width:54%">
+<img src="section.png" style="width:54%">
+
+<h2 class="page">The three hoods</h2>
+<table>
+<tr><th></th><th>A Balanced</th><th>B Close Range</th><th>C Capture</th><th class="small">Fruitport hood</th></tr>
+<tr><td>Face, from vertical</td><td><b>14°</b></td><td>12.5°</td><td>15.5°</td><td class="small">13°, flat only in the middle</td></tr>
+<tr><td>Top, above the floor</td><td colspan="3">445.9 mm by the CAD; measure the robot, which has stood 7 to 10 mm taller than the CAD (the 18 in limit is 457.2 mm)</td><td class="small">432.5 mm</td></tr>
+<tr><td>Lip, behind the turret axis</td><td><b>23.8 mm</b></td><td>26.6 mm</td><td>22.0 mm</td><td class="small">30.3 mm</td></tr>
+<tr><td>A POLLEN stays on the face up to</td><td><b>10.7 mm forward of the axis</b></td><td>8.1 mm</td><td>12.2 mm</td><td class="small">4.3 mm</td></tr>
+<tr><td>Estimated exit angle</td><td><b>69°</b> (66 to 71°)</td><td>71° (69 to 73°)</td><td>66° (63 to 69°)</td><td class="small">70°</td></tr>
+</table>
+<p class="small">A POLLEN can sit up to 11.45 mm off the column's centre. The exit-angle range is for a livelier to a deader bounce off printed PETG, which has not been measured.</p>
+
+<h2>Performance, as calculated</h2>
+<p>The width of the band of flywheel speed that scores <b>both</b> POLLEN and NECTAR at one setting; wider is more
+forgiving. First figure: both pieces leave the wheels at the same speed. Second: a NECTAR leaves 3% slower.</p>
+<table>
+<tr><th>Distance</th><th>A Balanced, 14°</th><th>B Close Range, 12.5°</th><th>C Capture, 15.5°</th></tr>
+<tr><td>30 in</td><td>2.1% / none</td><td>6.5% / 4.6%</td><td>none / none</td></tr>
+<tr><td>34.5 in</td><td>6.6% / 4.4%</td><td>8.4% / 6.7%</td><td>3.2% / 0.5%</td></tr>
+<tr><td>39.2 in</td><td>8.0% / 6.1%</td><td>8.4% / 6.7%</td><td>6.4% / 4.1%</td></tr>
+<tr><td>52.5 in</td><td>7.1% / 5.4%</td><td>6.8% / 5.2%</td><td>7.6% / 5.7%</td></tr>
+<tr><td>55 in</td><td>6.8% / 5.1%</td><td>6.4% / 5.0%</td><td>7.4% / 5.4%</td></tr>
+</table>
+<ul>
+<li><b>A</b> is the balance: good from 34.5 in out, and it catches a POLLEN 2.6 mm further forward than B.</li>
+<li><b>B</b> is the most forgiving at the close spots, and gives up a little reach.</li>
+<li><b>C</b> reaches furthest over the column and is the widest at 52 to 55 in, but has almost nothing at 34.5 in.</li>
+</ul>
+<p class="small">These figures come from a model of one bounce and the flight, and its test of "in the CELL" is generous. They rank
+the three hoods against each other. They do not show that any of them reaches 94%: that is for the robot to show.</p>
+
+<h2>What was checked in CAD</h2>
+<ul>
+<li>Each hood is one solid and prints as one watertight body. Every mounting hole is where the Fruitport hood has it, nothing overlaps the side plates, and nothing overhangs the turret's bore.</li>
+<li>A NECTAR touches the flat face first at every turret angle, even leaving the wheels 5° off vertical, and never touches a side plate.</li>
+<li>Leaving the wheels straight up, both pieces clear everything at every turret angle. <b>Shooting all the way round is not guaranteed</b> if a POLLEN leaves the wheels off vertical: leaning 3° away from the hood it can go past the lip, and at 5° a few shots touch a side plate or leave low. How far off vertical the pieces really leave is not known.</li>
+</ul>
+
+<h2 class="page">Installation</h2>
+<img src="mounting.png" style="width:100%">
+<ol>
+<li>Take the Fruitport hood off together with its two side plates. Keep the plates and every screw.</li>
+<li>Bolt the plates to the new hood: two M4 across each side, 393.8 and 423.8 mm up.</li>
+<li>Bolt the plates' feet to the turret: three M4 each, into the turret gear's own holes, 64 mm either side of the turret axis.</li>
+<li>The holes in the hood's back (four 3.8 mm holes 32 mm apart, two 8 mm bores below them) are kept. If anything on the robot is screwed into them, it goes back in the same holes.</li>
+<li>If the turret's homing magnet is stuck to the old hood, move it to the same spot on the new one. The back, the bottom and the sides are unchanged, so the turret's zero does not move.</li>
+<li>Check the top is under 18 in with the turret at every angle. By the CAD it is 17.7 in, 7 mm under.</li>
+</ol>
+<div class="box"><b>Before fitting:</b> the hoods copy the Fruitport hood's mounting exactly: the two side plates and nothing
+else hold it, as in the 30 Nov launcher assembly. A glance at the robot to confirm that is all it needs.</div>
+
+<h2>On the robot afterwards</h2>
+<ul>
+<li>The launch speed table was measured on the Fruitport hood. Its rows have to be measured again on whichever hood is fitted.</li>
+<li>Then a NECTAR at POLLEN's speed, at 34.5, 39.2 and 52.5 in. The hood treats both pieces alike; it cannot correct a NECTAR that leaves the wheels at a different speed.</li>
+</ul>
+
+<h2>In this folder</h2>
+<p class="small" style="color:#191919"><code>print/</code>: the STLs. <code>cad/</code>: each hood as a STEP that lands on <code>Hood 13 deg</code>
+in the Robot assembly, and the Fruitport STEP they are built from. <code>parts.py</code> builds them, <code>verify.py</code> and
+<code>flight.py</code> check them (results in <code>analysis/</code>), <code>render.py</code> draws the pictures. <code>README.md</code> is
+the engineering detail. The same folder is in the team repository at <code>cad/launcher-hood/</code>.</p>
+</body></html>
