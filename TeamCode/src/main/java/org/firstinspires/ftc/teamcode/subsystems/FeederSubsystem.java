@@ -45,14 +45,13 @@ import java.util.function.BooleanSupplier;
 public class FeederSubsystem implements Subsystem {
     /**
      * Whether the feeder motor's own encoder (a goBILDA 5203's, built in) is plugged into its
-     * socket. The socket held the turret's encoder until 17 Nov 2026 and has been empty since, so
-     * off: {@link #ticksPerSecond()} and {@link #rpm()} then read nothing and nothing decides from
-     * them. A robot whose cable is plugged in gets a {@code RobotDifferences} line turning it on
-     * (doc/robot-todo.md, "Turret encoder to a drive socket"); then a feeder that stops while
-     * feeding is a stuck feed ({@link #stalled()}, {@code FeedJamClear}) and the match log has the
-     * feeder's stall event. Read every loop.
+     * socket, beside the feeder's motor port on the Expansion Hub. On both robots: 20245's from
+     * 4 Dec 2026, 19429's from 5 Dec (mentor). A feeder that stops while feeding is then a stuck
+     * feed ({@link #stalled()}, {@code FeedJamClear}) and the match log has the feeder's stall event.
+     * Off, {@link #ticksPerSecond()} and {@link #rpm()} read nothing and nothing decides from them.
+     * Read every loop.
      */
-    public static boolean encoderFitted = false;
+    public static boolean encoderFitted = true;
 
     /**
      * With {@link #encoderFitted}: below this speed, ticks/s, a feeder driven at {@link #STALL_MIN_POWER}
@@ -135,9 +134,9 @@ public class FeederSubsystem implements Subsystem {
      * <p>If the encoder reads nothing for {@link #ENCODER_SILENT_MS} of a feed before it has ever
      * read the feeder turning in this OpMode (a cable not plugged in), the feeder goes back to
      * {@link #feedPower} for the rest of the OpMode and the Robot page and match log say so, rather
-     * than driving a motor it cannot see. Off until a robot run picks {@link #feedTicksPerSecond}.
+     * than driving a motor it cannot see. On for both robots (mentor, 5 Dec 2026; 20245 from 4 Dec).
      */
-    public static boolean speedControl = false;
+    public static boolean speedControl = true;
 
     /**
      * With {@link #speedControl}: the feeder's speed while feeding and standing by, encoder ticks per

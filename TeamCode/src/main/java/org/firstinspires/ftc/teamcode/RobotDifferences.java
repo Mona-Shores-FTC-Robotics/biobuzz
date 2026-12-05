@@ -9,7 +9,6 @@ import org.firstinspires.ftc.teamcode.opmodes.auto.LaunchCards;
 import org.firstinspires.ftc.teamcode.subsystems.BeamBreakSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.ColorSensorSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.FeedGateSubsystem;
-import org.firstinspires.ftc.teamcode.subsystems.FeederSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.FlowerStickSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.IndicatorSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.IntakeSubsystem;
@@ -285,13 +284,6 @@ public final class RobotDifferences {
                 "Shots sit to one side: turret aimed 7 degrees round from its mark, set by the mentor in Panels with"
                         + " hood F and the home switch's zero (4 Dec 2026; 5 from 20 Nov, 6 before)",
                 () -> TurretSubsystem.aimOffsetDeg = 7.0);
-        differs(RobotIdentity.TEAM_20245,
-                "Feeder encoder fitted and the feed held at a speed (FeederSubsystem.feedTicksPerSecond) instead of a"
-                        + " power, so each ball leaves at the same speed whatever the battery (mentor, 4 Dec 2026, Panels)",
-                () -> {
-                    FeederSubsystem.encoderFitted = true;
-                    FeederSubsystem.speedControl = true;
-                });
         differs(RobotIdentity.TEAM_20245,
                 "Firing arc not enforced in the TeleOp: the driver did not see why a shot was held back"
                         + " and the arc refused shots the driver wanted, so the driver makes the call"
