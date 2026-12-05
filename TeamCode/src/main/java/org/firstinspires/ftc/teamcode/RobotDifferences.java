@@ -286,14 +286,6 @@ public final class RobotDifferences {
                         + " hood F and the home switch's zero (4 Dec 2026; 5 from 20 Nov, 6 before)",
                 () -> TurretSubsystem.aimOffsetDeg = 7.0);
         differs(RobotIdentity.TEAM_20245,
-                "Turret twitched holding: kP 0.005 (was the shared 0.02), hold tolerance 3 deg (2), a target slower"
-                        + " than 8 deg/s still (5): set in Panels by the mentor (4 Dec 2026). Its floor stays 0.09",
-                () -> {
-                    TurretSubsystem.kP = 0.005;
-                    TurretSubsystem.holdToleranceDeg = 3.0;
-                    TurretSubsystem.targetStillDps = 8.0;
-                });
-        differs(RobotIdentity.TEAM_20245,
                 "Feeder encoder fitted and the feed held at a speed (FeederSubsystem.feedTicksPerSecond) instead of a"
                         + " power, so each ball leaves at the same speed whatever the battery (mentor, 4 Dec 2026, Panels)",
                 () -> {
