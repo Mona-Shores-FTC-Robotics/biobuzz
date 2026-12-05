@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "timestamp": "2026-12-05T12:24:49.702Z",
+  "timestamp": "2026-12-05T12:26:18.593Z",
   "startPoint": {
     "x": 55.6,
     "y": 7.7,
@@ -919,8 +919,9 @@
         }
       ],
       "heading": {
-        "type": "constant",
-        "degrees": 95.7
+        "type": "linear",
+        "startDeg": 95.7,
+        "endDeg": 180
       }
     },
     {
@@ -996,8 +997,9 @@
         }
       ],
       "heading": {
-        "type": "constant",
-        "degrees": 95.7
+        "type": "linear",
+        "startDeg": 95.7,
+        "endDeg": 180
       }
     },
     {
@@ -3472,7 +3474,7 @@
       "R_LOW_PARK": [
         14.5,
         110,
-        95.7
+        180
       ]
     },
     "pathEnds": {
