@@ -96,6 +96,16 @@ public class AutoKitTest {
         assertEquals(java.util.Arrays.asList("start a", "end a", "start b", "end b", "start park", "end park"), seen);
     }
 
+    /** A turn in place (19429's L-NoCross, 4 Dec 2026) is a path under an inch long: its card waits for the turn. */
+    @Test
+    public void aPathUnderAnInchOnlyTurnsAndIsDoneOnlyOnItsHeading() {
+        assertFalse("a drive", AutoKit.turnOnly(line(0, 10)));
+        assertTrue("half an inch: a turn in place", AutoKit.turnOnly(line(0, 0.5)));
+        assertTrue("4 degrees off: turned", AutoKit.headingWithin(Math.toRadians(94), Math.toRadians(90), 5));
+        assertFalse("126 degrees off: not turned", AutoKit.headingWithin(Math.toRadians(-36), Math.toRadians(90), 5));
+        assertTrue("across the wrap", AutoKit.headingWithin(Math.toRadians(358), Math.toRadians(2), 5));
+    }
+
     // ------------------------------------------------------------ first of
 
     /** A command that runs for {@code seconds} of simulated time, logging how it ended. */

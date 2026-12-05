@@ -680,6 +680,13 @@ public final class FlowerPicker extends GrabRoutine {
         fullHoldAgain();
     }
 
+    /** Refused before any push: the stick never reached the FLOWER, so it comes in now, not once clear. */
+    @Override
+    protected void refused() {
+        robot.flowerStick.retract();
+        fullHoldAgain();
+    }
+
     /** As a pick that took in past full ends, the intake keeps taking in, with the full hold back. */
     private void fullHoldAgain() {
         if (ignoresFull() && robot.intake.pastFull()) robot.intake.intake();

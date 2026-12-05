@@ -1315,8 +1315,11 @@ public final class AutoKit {
         if (knownPaths.add(path)) allPaths.add(path);
         final Pose endPose = path.endPose();
         final boolean[] refused = new boolean[1];
+        final boolean turnOnly = turnOnly(path);
+        final double[] turnWaitFromS = {Double.NaN};
         return new CommandBuilder()
                 .setStart(() -> {
+                    turnWaitFromS[0] = Double.NaN;
                     refused[0] = guardable && !Double.isNaN(guardParkSeconds)
                             && tooLateToContinue(guardLabel, needed.getAsDouble(), "not starting " + label);
                     if (refused[0]) parkWanted = true;
@@ -1334,7 +1337,7 @@ public final class AutoKit {
                     if (pose == null) return;
                     card.approach.approaching(pose, Math.hypot(endPose.x() - pose.x(), endPose.y() - pose.y()));
                 })
-                .setDone(() -> refused[0] || drive.pathDone())
+                .setDone(() -> refused[0] || (drive.pathDone() && turned(turnOnly, endPose, turnWaitFromS)))
                 .setEnd(end -> {
                     if (refused[0]) return;
                     drivingPath = false;
@@ -1345,6 +1348,48 @@ public final class AutoKit {
                     }
                     if (onArrived != null && end == EndCondition.NATURALLY) onArrived.run();
                 });
+    }
+
+    /** A path shorter than this, inches, only turns the robot ({@link #turnOnly}). */
+    static final double TURN_ONLY_LENGTH_IN = 1.0;
+    /** A turn-only path is done once the heading is within this of its end heading, degrees. */
+    static final double TURN_DONE_DEG = 5.0;
+    /** ... or after this long holding its end pose, seconds, whatever the heading. */
+    static final double TURN_WAIT_MAX_S = 1.5;
+
+    /**
+     * Whether {@code path} only turns the robot where it stands (a Visualizer "turn in place"): its
+     * length is under {@link #TURN_ONLY_LENGTH_IN}. Pedro ends such a path at once, still facing where it
+     * started, so its card waits for the turn ({@link #turned}). 19429's L-NoCross, 4 Dec 2026: the turn
+     * to the SCORING FLOWER ended 126 to 160 degrees short and the pick refused.
+     */
+    static boolean turnOnly(Path path) {
+        try {
+            return path.curve.length() < TURN_ONLY_LENGTH_IN;
+        } catch (RuntimeException e) {
+            return false;
+        }
+    }
+
+    /**
+     * Whether a finished path's card may end: at once for a path that drives; for a turn-only one, once the
+     * heading is within {@link #TURN_DONE_DEG} of the end's, or {@link #TURN_WAIT_MAX_S} after Pedro called it
+     * done (the Follower holds the end pose meanwhile, so it keeps turning). No pose: at once.
+     */
+    private boolean turned(boolean turnOnly, Pose endPose, double[] waitFromS) {
+        if (!turnOnly) return true;
+        double now = secondsSinceStart.getAsDouble();
+        if (Double.isNaN(waitFromS[0])) waitFromS[0] = now;
+        Pose pose = drive.pose();
+        if (pose == null) return true;
+        return headingWithin(pose.heading(), endPose.heading(), TURN_DONE_DEG)
+                || now - waitFromS[0] >= TURN_WAIT_MAX_S;
+    }
+
+    /** Whether two headings, radians, are within {@code deg} degrees of each other. */
+    static boolean headingWithin(double aRad, double bRad, double deg) {
+        double d = aRad - bRad;
+        return Math.abs(Math.toDegrees(Math.atan2(Math.sin(d), Math.cos(d)))) <= deg;
     }
 
     /**
