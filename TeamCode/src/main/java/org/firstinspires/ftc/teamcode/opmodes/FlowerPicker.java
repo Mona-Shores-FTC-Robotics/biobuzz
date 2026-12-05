@@ -8,6 +8,7 @@ import org.firstinspires.ftc.teamcode.Robot;
 import org.firstinspires.ftc.teamcode.autokit.AutoRegistry;
 import org.firstinspires.ftc.teamcode.localization.FlowerFieldPoints;
 import org.firstinspires.ftc.teamcode.localization.FlowerFieldPoints.Flower;
+import org.firstinspires.ftc.teamcode.subsystems.LaneTracker;
 
 import java.util.Locale;
 import java.util.function.Consumer;
@@ -306,8 +307,21 @@ public final class FlowerPicker extends GrabRoutine {
     /** See {@link MultiPush}. */
     public static MultiPush multiPush = new MultiPush();
 
+    /** Only with routine FAST_PLUS. Its push again backs off {@link MultiPush#multiBackOffIn} and dwells at most {@link MultiPush#multiLastDwellMs}. */
+    public static final class FastPlus {
+        /**
+         * FAST_PLUS: what the push again adds to the pick, seconds, asked of an Auto's endgame guard first:
+         * an estimate from 19429's MULTI_PUSH Auto picks of 3-4 Dec 2026 (back-off median 0.40 s, a push
+         * in about 0.8 s, last dwell about 0.25 s). Replace it from the first FAST_PLUS logs.
+         */
+        public double pushAgainExtraS = 1.4;
+    }
+
+    /** See {@link FastPlus}. */
+    public static FastPlus fastPlus = new FastPlus();
+
     /** Which pick runs: see {@link #routine}. */
-    public enum Routine { MASTER, FAST, MULTI_PUSH }
+    public enum Routine { MASTER, FAST, MULTI_PUSH, FAST_PLUS }
 
     /**
      * <b>Which pick runs</b>, on the button and on an Auto's {@code PickFlower} card alike. Change it
@@ -325,6 +339,14 @@ public final class FlowerPicker extends GrabRoutine {
      *       dwell {@link MultiPush#multiFirstDwellMs}, back off {@link MultiPush#multiBackOffIn} with the stick down and
      *       the intake on, push again, dwell at most {@link MultiPush#multiLastDwellMs}. Only the last dwell
      *       ends on a full lane.</li>
+     *   <li>{@link Routine#FAST_PLUS}: FAST, and MULTI_PUSH's second push only when the first took nothing in:
+     *       no piece arrived at the entrance colour sensor ({@code LaneTracker.pieceArrived}) from the pick's
+     *       start to the end of its dwell, and the lane is not full. Then it backs off
+     *       {@link MultiPush#multiBackOffIn}, pushes again and dwells at most {@link MultiPush#multiLastDwellMs}; an
+     *       Auto asks its endgame guard for {@link FastPlus#pushAgainExtraS} first. Why (19429's FAST Auto picks
+     *       of 1 Dec 2026): about one in four came back empty, and every one that fired nothing at its next
+     *       volley had seen no arrival; MULTI_PUSH's second push on every pick cost about 1.1 s (3.6-3.7 s a
+     *       pick on 3-4 Dec against FAST's 2.6 s) for 0.2 to 0.5 more balls a pick.</li>
      * </ul>
      *
      * <p><b>Where a Belding pick's 3.66 s went</b> (median of 25 Auto picks, both robots, the 7 Nov
@@ -370,7 +392,8 @@ public final class FlowerPicker extends GrabRoutine {
 
     /** {@link #autoRoutine}'s choices: the button's routine, or one of {@link Routine}'s. */
     public enum AutoRoutine {
-        SAME_AS_BUTTON(null), MASTER(Routine.MASTER), FAST(Routine.FAST), MULTI_PUSH(Routine.MULTI_PUSH);
+        SAME_AS_BUTTON(null), MASTER(Routine.MASTER), FAST(Routine.FAST), MULTI_PUSH(Routine.MULTI_PUSH),
+        FAST_PLUS(Routine.FAST_PLUS);
 
         final Routine routine;
 
@@ -412,7 +435,8 @@ public final class FlowerPicker extends GrabRoutine {
      */
     public static double atFlowerCapMs() {
         switch (routineFor(true)) {
-            case FAST: return nn(fast.fastDwellMs);
+            case FAST:
+            case FAST_PLUS: return nn(fast.fastDwellMs); // its push again is asked for as it happens
             case MULTI_PUSH: return fullEndsAfterMs() + nn(multiPush.multiLastDwellMs);
             default: return nn(dwell.dwellMs);
         }
@@ -435,6 +459,8 @@ public final class FlowerPicker extends GrabRoutine {
     /** The routine this pick runs, and its pushes: {@link #routine} as it was when the pick started. */
     private Routine running = Routine.MASTER;
     private int runningPushes = 1;
+    /** Pieces seen arriving at the entrance colour sensor since this pick started ({@link #watch}). */
+    private int arrivals;
 
     /** The button's pick: lines up first. */
     public FlowerPicker(Robot robot, Consumer<String> event) {
@@ -581,6 +607,7 @@ public final class FlowerPicker extends GrabRoutine {
     protected String findTarget(Pose pose) {
         running = routineFor(inAuto());
         runningPushes = pushesFor(running);
+        arrivals = 0;
         // The nearest in range; in an Auto, only one on the robot's own half (GrabRoutine).
         flower = nearest(pose.x(), pose.y(), inAuto());
         return flower == null ? null : flower.toString();
@@ -717,7 +744,7 @@ public final class FlowerPicker extends GrabRoutine {
     @Override protected double inTimeoutMs() { return push.pushTimeoutMs; }
     @Override protected double stallProgressIn() { return push.stallProgressIn; }
     @Override protected double stallMs() { return push.stallMs; }
-    @Override protected double dwellMs() { return running == Routine.FAST ? fast.fastDwellMs : dwell.dwellMs; }
+    @Override protected double dwellMs() { return running == Routine.FAST || running == Routine.FAST_PLUS ? fast.fastDwellMs : dwell.dwellMs; }
     // The routine is read once, as the pick starts (findTarget): a Panels change mid-pick waits for the next.
     @Override protected boolean dwellFromContact() { return running != Routine.MASTER; }
     @Override protected double handOverBackIn() { return running == Routine.MASTER ? 0.0 : fast.handOverBackIn; }
@@ -731,6 +758,21 @@ public final class FlowerPicker extends GrabRoutine {
     @Override protected double retryBackOffIn() { return retry.retryBackOffIn; }
     @Override protected double retryExtraS() { return retry.retryExtraS; }
     @Override protected boolean mayTakeMoreTime(double seconds) { return moreTime != null && moreTime.test(seconds); }
+    @Override protected boolean pushAgainIfEmpty() { return running == Routine.FAST_PLUS && stay == null; }
+    @Override protected double pushAgainExtraS() { return fastPlus.pushAgainExtraS; }
+
+    /** Nothing arrived at the entrance sensor since the pick started, and the lane is not full (a full lane needs nothing). */
+    @Override
+    protected boolean tookNothing() {
+        return arrivals == 0 && !(robot.colorSensor != null && robot.colorSensor.full());
+    }
+
+    /** Counts the pieces the entrance sensor sees arrive, counted into the lane or not. */
+    @Override
+    protected void watch() {
+        LaneTracker lane = robot.colorSensor == null ? null : robot.colorSensor.lane();
+        if (lane != null && lane.pieceArrived()) arrivals++;
+    }
     @Override protected boolean dwellStays() { return stay != null; }
     @Override protected String stayOver() { return stay.get(); }
     @Override protected boolean dwellFull() { return dwell.dwellEndsOnFull && !ignoresFull() && robot.colorSensor.full(); }
