@@ -209,4 +209,15 @@ public class ColorSensorSubsystemTest {
         assertFalse("switch off: no hold", ColorSensorSubsystem.holdFull(true, false, false, false, true));
         assertFalse("never full: never held", ColorSensorSubsystem.holdFull(false, false, true, false, true));
     }
+
+    @Test
+    public void aRattlingPieceKeepsTheHoldButASettledEmptyLetsItGo() {
+        // 19429's Bench: Lane Full, 4 Dec 2026 21:01: the 4th piece's dips under spot 3 lasted about 0.1 s.
+        assertTrue("seen now", ColorSensorSubsystem.seenWithin(true, Long.MIN_VALUE, 1000, 0.5));
+        assertTrue("a 0.1 s dip: still seen", ColorSensorSubsystem.seenWithin(false, 1000, 1100, 0.5));
+        assertFalse("0.5 s with nothing: empty", ColorSensorSubsystem.seenWithin(false, 1000, 1500, 0.5));
+        assertFalse("never seen: empty", ColorSensorSubsystem.seenWithin(false, Long.MIN_VALUE, 1500, 0.5));
+        assertFalse("no window: now only", ColorSensorSubsystem.seenWithin(false, 1000, 1001, 0.0));
+        assertFalse("NaN window: now only", ColorSensorSubsystem.seenWithin(false, 1000, 1001, Double.NaN));
+    }
 }
