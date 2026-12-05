@@ -706,6 +706,16 @@ public class BasicDriveTeleOp extends RobotOpMode {
                 trimTps > 0.0 ? Display.Level.OK : Display.Level.FAULT);
     }
 
+    /**
+     * The Match page's range to our CELL, inches, huge, the number the drive team calls a shot by (mentor,
+     * 5 Dec 2026), in the alert slot while no alert holds; "RANGE --" in amber with none (no CELL in view and
+     * no referenced pose). Pure.
+     */
+    static String rangeLine(double rangeIn) {
+        if (Double.isNaN(rangeIn)) return Display.huge("RANGE --", Display.Level.WARN);
+        return Display.huge(String.format(Locale.US, "RANGE %.0f in", rangeIn), (Display.Level) null);
+    }
+
     /** For the log: ", robot offset +35" on a robot with a launch speed offset, else empty. Pure. */
     static String robotOffsetNote(double robotOffsetTps) {
         return robotOffsetTps == 0.0 || Double.isNaN(robotOffsetTps) ? ""
@@ -1081,7 +1091,10 @@ public class BasicDriveTeleOp extends RobotOpMode {
         display.line(launchTrimLine(launcherTrimTps));
         if (nectarBoostHeld) display.line(nectarBoostLine(nectarBoostTps));
         matchAlerts(alerts);
+        // The alert slot: an alert when one holds, else the range to our CELL (mentor, 5 Dec 2026), so the
+        // page still fits one screen.
         if (!alerts.isEmpty()) display.line(matchAlertLine(alerts.get(0)));
+        else display.line(rangeLine(shotRangeIn()));
         String also = alsoLine(alerts);
         if (also != null) display.line(also);
         // The turret mode decides what Circle does, so it leads the status line.

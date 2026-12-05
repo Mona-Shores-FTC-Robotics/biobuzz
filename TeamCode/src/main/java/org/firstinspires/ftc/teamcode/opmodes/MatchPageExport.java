@@ -93,6 +93,11 @@ public final class MatchPageExport {
             if (!a.equals(BasicDriveTeleOp.MATCH_ALERTS[0])) also.add(a, BasicDriveTeleOp.alsoLine(two));
         }
         rows.add(also);
+        Row range = new Row("range", "In the alert slot while no alert holds: the range to our CELL from the turret, inches, huge: the camera's,"
+                + " else the pose's; \"none\" with neither (keys: the range).");
+        range.add("none", BasicDriveTeleOp.rangeLine(Double.NaN));
+        for (int in = 30; in <= 80; in += 5) range.add(String.valueOf(in), BasicDriveTeleOp.rangeLine(in));
+        rows.add(range);
         Row status = new Row("status", "Always: the turret mode (AIM or LOCKED; \"-\" on a robot locked forward),"
                 + " the launcher (IDLE, SPIN, READY) and the lane tracker's count, green while the sensor reads the"
                 + " lane full (keys: mode|launcher|count, \"_full\" after the count while full).");
