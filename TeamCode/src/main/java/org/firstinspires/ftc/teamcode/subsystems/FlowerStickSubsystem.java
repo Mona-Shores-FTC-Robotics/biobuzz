@@ -44,13 +44,14 @@ public class FlowerStickSubsystem implements Subsystem {
 
     /**
      * Servo position with the stick in, 0 to 1. Set on 20245 with its SWYFT servo, which replaced
-     * the goBILDA Torque servo (mechanical problem): in 0.25, out 0.85 (mentor, 20 Nov 2026; was in
-     * 0.6, out 0.0 on the goBILDA, 26 Oct). 19429 has its own line in {@code RobotDifferences}.
+     * the goBILDA Torque servo (mechanical problem): in 0.46, out 1.0 (mentor, 5 Dec 2026; in 0.25,
+     * out 0.85 from 20 Nov; in 0.6, out 0.0 on the goBILDA, 26 Oct). 19429 has its own line in
+     * {@code RobotDifferences}.
      */
-    public static double RETRACTED = 0.25;
+    public static double RETRACTED = 0.46;
 
     /** Servo position with the stick out, 0 to 1. Measured with {@link #RETRACTED}. */
-    public static double EXTENDED = 0.85;
+    public static double EXTENDED = 1.0;
 
     /**
      * Milliseconds the servo is given to finish a swing before the pulse is cut. A goBILDA Torque
