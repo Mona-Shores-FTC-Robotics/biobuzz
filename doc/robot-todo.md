@@ -1057,7 +1057,7 @@ Each step stands alone: what to run, what good looks like, when to stop. Push th
       `() -> TurretSubsystem.homeSweep = true`, with the four times and the date, in a PR.
 
    - [ ] 19429: readout · band · passes · sweep from each side · zero on the mark · time
-   - [ ] 20245: port · readout (then `homeSwitch` line) · band · passes · sweep from each side · zero on the mark · time
+   - [ ] 20245: port · readout · band · passes · sweep from each side · zero on the mark · time (`homeSwitch` and `homeSweep` turned on 4 Dec 2026 at the mentor's word, before this bench; its band and offset are still the shared values until measured)
 
 ## Belding work order (agreed 5 Nov)
 

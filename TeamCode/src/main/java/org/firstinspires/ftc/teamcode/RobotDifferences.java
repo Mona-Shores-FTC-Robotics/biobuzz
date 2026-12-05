@@ -264,6 +264,15 @@ public final class RobotDifferences {
                         + " checked on Bench: Turret, and it held and aimed in Basic Drive (17 Nov 2026)",
                 () -> TurretSubsystem.lockedForward = false);
         differs(RobotIdentity.TEAM_20245,
+                "Turret home switch fitted as 19429's: a REV Magnetic Limit Switch in the Control Hub's digital"
+                        + " connector 0-1 under a magnet on the back of the turret on its mark, and the Auto INIT"
+                        + " sweep on (mentor, 4 Dec 2026: identical to 19429; its port is in robot_20245.xml). Its"
+                        + " band and offset are the shared values until Bench: Turret measures them (doc/robot-todo.md)",
+                () -> {
+                    TurretSubsystem.homeSwitch = true;
+                    TurretSubsystem.homeSweep = true;
+                });
+        differs(RobotIdentity.TEAM_20245,
                 "Shots sit to one side: turret aimed 5 degrees round from its mark, set by the mentor"
                         + " with the speed table measured that night (18 Nov 2026; 6 until 20 Nov 2026,"
                         + " when the mentor set it to 5)",
