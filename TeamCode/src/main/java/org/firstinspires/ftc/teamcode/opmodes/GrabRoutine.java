@@ -958,6 +958,16 @@ public abstract class GrabRoutine {
         phase = Phase.REFUSED;
         result = what() + " refused: " + why;
         event.accept(what() + ": refused, " + why);
+        refused();
+    }
+
+    /**
+     * A refused grab undoes what its approach set up: nothing went into anything, so a mechanism an
+     * approach lowered comes back at once (19429's L-NoCross, 4 Dec 2026: the FLOWER pick refused and
+     * the stick stayed down to the park). The default stops the mechanisms as any end does.
+     */
+    protected void refused() {
+        stopMechanisms();
     }
 
     /** Drive stops (the sticks take the next loop), and the mechanisms stop. */
