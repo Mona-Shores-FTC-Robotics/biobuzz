@@ -233,7 +233,8 @@ public final class RobotDifferences {
                     FlowerPicker.autoRoutine = FlowerPicker.AutoRoutine.MULTI_PUSH;
                     // Mentor, 3 Dec 2026: a false full stopped the intake for a whole Auto pick.
                     FlowerPicker.autoIgnoresFull = true;
-                    FlowerPicker.stick.autoRetractAfterBackIn = 16.0;
+                    // 14, not 16 (mentor, 4 Dec 2026): in L-NoCross the stick nearly reached the wall at 16.
+                    FlowerPicker.stick.autoRetractAfterBackIn = 14.0;
                 });
         differs(RobotIdentity.TEAM_19429,
                 "Button FLOWER pick MULTI_PUSH too, and every MULTI_PUSH (button and Auto) backs off 2 in between"
