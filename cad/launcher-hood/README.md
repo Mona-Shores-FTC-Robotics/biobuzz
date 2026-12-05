@@ -90,7 +90,15 @@ with a crease between them 30 mm below the lip (h 416):
   vertical: a NECTAR tilted toward the hood leaves low enough to reach the fixed screw head's radius (a few shots
   of 160 on each), which it does on no flat hood and not on F.
 
-## Hood H2: print this one, not H (5 Dec 2026, later)
+## Print hood J, not H or H2 (5 Dec 2026, last)
+
+Hood J (crease 55 mm under the lip, lettered HOOD J) is on branch `claude/zealous-meitner-t9k73o`, from the
+game-piece centring session. At H2's 60 mm a NECTAR 1.8 mm off centre (the bore's whole slack) touches 73 mm under
+the lip and its bounce reaches 58 mm, across the crease; at 55 mm every NECTAR's bounce stays below it, and POLLEN
+keeps the upper face from 3 mm toward the hood to 9.5 mm away. Check before fitting J: NECTAR's wear mark on F
+starts at least 70 mm under the lip.
+
+## Hood H2: superseded by J, do not print (5 Dec 2026, later)
 
 `print/H2_two_zone_15p5_under_18p5deg_crease_60.stl`, lettered HOOD H2, 15.5°/18.5°, 5 DEC 2026. H with the crease
 10 mm lower, 60 mm under the lip (h 385.9). H's 50 mm protected a NECTAR riding 8 mm forward, which the turret's
