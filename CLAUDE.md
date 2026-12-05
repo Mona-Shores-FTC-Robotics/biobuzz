@@ -92,7 +92,8 @@ Three layers, each written in exactly one place:
   robot that differs in `RobotDifferences`), centred on the operator's aim trim, which is where the
   robot's real forward reads on a turret zeroed off its mark: an aim behind it is held at the arc's
   edge, the turret never turns through the robot's back, and no fire button feeds while the turret
-  or its aim is outside it, unless the robot's `TeleOpConfig.enforceFiringArc` is off (a
+  or its aim is outside it (a robot whose limits reach 180 each side, a `RobotDifferences` line, has no arc: its turret
+  takes the shortest way round to any aim), unless the robot's `TeleOpConfig.enforceFiringArc` is off (a
   `RobotDifferences` line): then the TeleOp feeds and the driver makes the call. With
   `TeleOpConfig.circleTurnsIntoArc` on, the driver's Circle in AIM never needs either: with the aim
   behind the arc the robot turns just far enough to bring it inside (`ArcTurn`), and the feed waits for
