@@ -157,11 +157,6 @@
             <ContinuousRotationServo name="cornerWheelLeft"  port="1" />
             <ContinuousRotationServo name="cornerWheelRight" port="2" />
 
-            <!-- The second indicator lights (mentor, 5 Dec 2026), as 19429's: on this hub's servo
-                 port 3, shown the same colour as the first (IndicatorSubsystem.secondLight,
-                 RobotDifferences). Not counted as a servo, as the first light is not. -->
-            <Servo name="indicator2" port="3" />
-
             <!-- Intake roller: one goBILDA 5203 motor (#160, #181), on motor
                  port 0, where the build team plugged it in (23 Oct 2026). -->
             <goBILDA5202SeriesMotor name="intake"         port="0" />
