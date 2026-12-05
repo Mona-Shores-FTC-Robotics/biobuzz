@@ -90,7 +90,17 @@ with a crease between them 30 mm below the lip (h 416):
   vertical: a NECTAR tilted toward the hood leaves low enough to reach the fixed screw head's radius (a few shots
   of 160 on each), which it does on no flat hood and not on F.
 
-## Hood H: F with its crease 50 mm under the lip (5 Dec 2026)
+## Hood H2: print this one, not H (5 Dec 2026, later)
+
+`print/H2_two_zone_15p5_under_18p5deg_crease_60.stl`, lettered HOOD H2, 15.5°/18.5°, 5 DEC 2026. H with the crease
+10 mm lower, 60 mm under the lip (h 385.9). H's 50 mm protected a NECTAR riding 8 mm forward, which the turret's
+180° shots rule out; for centred pieces it left a POLLEN only about 1.5 mm of room toward the hood. On the Hood
+Ballistics model H2 keeps POLLEN on the upper face from 4 mm toward the hood to 10 mm away, and NECTAR's first touch
+on the lower face up to 5 mm away, with the same shared setting band as H (about 100 ticks/s at 45 to 55 in).
+`verify.py H2`: no shot touches the hood twice. Check before fitting: NECTAR's wear mark on F at least 65 mm under
+the lip.
+
+## Hood H: superseded by H2, do not print (5 Dec 2026)
 
 `print/H_two_zone_15p5_under_18p5deg_low_crease.stl`, lettered HOOD H, 15.5°/18.5°, 5 DEC 2026. F's two leans,
 the crease 20 mm lower (h 395.9). Hood F's video: NECTAR comes off low and the same every shot, POLLEN near the
