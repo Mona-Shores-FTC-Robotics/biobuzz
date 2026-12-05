@@ -1,0 +1,1452 @@
+{
+ "designs": [
+  "real robot",
+  "real robot, turret locked forward",
+  "real robot, POLLEN only",
+  "real robot, turret locked forward, POLLEN only"
+ ],
+ "scenario": "best",
+ "calibration": "fruitport",
+ "spec": "LClockwiseAuto@50",
+ "design": "real robot",
+ "partnerDesign": null,
+ "alliance": "RED",
+ "entry": {
+  "name": "alone",
+  "folder": "",
+  "spec": "LClockwiseAuto@50",
+  "partner": null,
+  "partnerSource": null,
+  "timing": null,
+  "timingSlug": null,
+  "lastShotS": null,
+  "partnerWaitUntilS": null,
+  "fails": null,
+  "pushable": false,
+  "oursFails": null,
+  "picks": null,
+  "partnerPicks": null,
+  "rows": [
+   {
+    "seed": 1,
+    "log": "seed-1.wpilog",
+    "points": 28,
+    "launched": 4,
+    "partnerLaunched": null,
+    "launchedAtDownCell": 0,
+    "partnerLaunchedAtDownCell": null,
+    "partnerLastShotAt": null,
+    "tipsAt": [
+     20.48
+    ],
+    "autoTips": 1,
+    "wait": {
+     "label": "L1 LEFT up by",
+     "startedAt": 0.7,
+     "outcome": "9.5 s on the match clock",
+     "fired": false,
+     "after": 8.8,
+     "at": 9.5
+    },
+    "firstCellUpAt": null,
+    "hasPartnerWait": true,
+    "waits": [
+     {
+      "label": "L1 LEFT up by",
+      "startedAt": 0.7,
+      "outcome": "9.5 s on the match clock",
+      "fired": false,
+      "after": 8.8,
+      "at": 9.5
+     },
+     {
+      "label": "R has parked from the left spot: park at 22.5 s",
+      "startedAt": 16.1,
+      "outcome": null,
+      "fired": null,
+      "after": null,
+      "at": null
+     }
+    ],
+    "robotsCollidedAt": null,
+    "parked": true,
+    "partnerParked": null,
+    "partnerLeave": null,
+    "autoLeaveParkPoints": 8,
+    "swarm": "needs both end PARKs",
+    "partnerPushedIn": null,
+    "pushingS": null,
+    "finishedAt": 27,
+    "partnerFinishedAt": null,
+    "g409": 0,
+    "tipsBy30": 1,
+    "hitHiveAt": null,
+    "partnerHitHiveAt": null,
+    "crossedAt": null,
+    "partnerCrossedAt": null,
+    "againstLoopAt": null,
+    "againstLoopLane": null,
+    "partnerAgainstLoopAt": null,
+    "partnerAgainstLoopLane": null
+   }
+  ],
+  "runs": 1,
+  "meanPoints": 28
+ },
+ "runs": [
+  {
+   "seed": 1,
+   "log": "seed-1.wpilog",
+   "points": 28,
+   "autoTips": 1,
+   "tipsAt": [
+    20.48
+   ],
+   "launched": 4,
+   "scored": 4,
+   "cellLoad": 0,
+   "held": 1,
+   "robotsCollidedAt": null,
+   "g409": 0,
+   "robots": [
+    {
+     "auto": "l-clockwise",
+     "launched": 4,
+     "finishedAt": 27,
+     "leave": true,
+     "park": true,
+     "illegalStart": null,
+     "crossedAt": null,
+     "hitHiveAt": null,
+     "hitFlowerAt": null,
+     "pushedIn": null,
+     "pushStartedAt": null,
+     "pushEndedAt": null,
+     "pushingS": null,
+     "waits": [
+      {
+       "label": "L1 LEFT up by",
+       "startedAt": 0.7,
+       "outcome": "9.5 s on the match clock",
+       "fired": false,
+       "after": 8.8,
+       "at": 9.5
+      },
+      {
+       "label": "R has parked from the left spot: park at 22.5 s",
+       "startedAt": 16.1,
+       "outcome": null,
+       "fired": null,
+       "after": null,
+       "at": null
+      }
+     ],
+     "timeline": [
+      " 0.00 command SpinUp (holds 4)",
+      " 0.00 path open to LEFT_AUTO_HIVE (holds 4)",
+      " 0.70 wait L1 LEFT up by (holds 4)",
+      " 9.50 L1 LEFT up by: 9.5 s on the match clock after 8.80 s (holds 4)",
+      " 9.50 path under the HIVE to RIGHT_AUTO_FIX_TIP (holds 4)",
+      "11.62 turret: switched to the low-end CELL at y 50.9 (holds 4)",
+      "11.70 turret: on target 0.08 s after the side switch (holds 4)",
+      "13.82 turret: the fire step began 2.2 s after the side switch (holds 4)",
+      "13.82 LaunchAll opened the gate on the approach, 5.9 in from the path end (holds 4)",
+      "13.92 command LaunchAll (holds 4)",
+      "14.70 turret: on target when the fire step began (firing from (55, 26) at the low-end CELL) (holds 3)",
+      "14.72 miss: height POLLEN robot 1",
+      "15.18 miss: height POLLEN robot 1",
+      "15.66 miss: height POLLEN robot 1",
+      "16.10 wait R has parked from the left spot: park at 22.5 s (holds 0)",
+      "16.12 miss: height POLLEN robot 1",
+      "20.98 miss: beside red NECTAR robot 1",
+      "21.00 miss: beside POLLEN robot 1",
+      "21.02 miss: height red NECTAR robot 1",
+      "22.50 R has parked from the left spot: park at 22.5 s: 22.5 s on the match clock after 6.40 s (holds 1)",
+      "22.52 path right catch park to LEFT_AIMED_PARK (holds 1)",
+      "24.72 turret: switched to the high-end CELL at y 90.8 (holds 1)",
+      "24.86 turret: on target 0.14 s after the side switch (holds 1)"
+     ]
+    }
+   ],
+   "summary": "l-clockwise RED: launched 4, scored 4, HIVE tipped at 20.5 s; finished at 27.0 s; LEAVE yes, PARK yes; TELEOP starts with the raised CELL 0% loaded and 1 held"
+  }
+ ],
+ "entries": [
+  {
+   "name": "alone",
+   "folder": "",
+   "spec": "LClockwiseAuto@50",
+   "partner": null,
+   "partnerSource": null,
+   "timing": null,
+   "timingSlug": null,
+   "lastShotS": null,
+   "partnerWaitUntilS": null,
+   "fails": null,
+   "pushable": false,
+   "oursFails": null,
+   "picks": null,
+   "partnerPicks": null,
+   "rows": [
+    {
+     "seed": 1,
+     "log": "seed-1.wpilog",
+     "points": 28,
+     "launched": 4,
+     "partnerLaunched": null,
+     "launchedAtDownCell": 0,
+     "partnerLaunchedAtDownCell": null,
+     "partnerLastShotAt": null,
+     "tipsAt": [
+      20.48
+     ],
+     "autoTips": 1,
+     "wait": {
+      "label": "L1 LEFT up by",
+      "startedAt": 0.7,
+      "outcome": "9.5 s on the match clock",
+      "fired": false,
+      "after": 8.8,
+      "at": 9.5
+     },
+     "firstCellUpAt": null,
+     "hasPartnerWait": true,
+     "waits": [
+      {
+       "label": "L1 LEFT up by",
+       "startedAt": 0.7,
+       "outcome": "9.5 s on the match clock",
+       "fired": false,
+       "after": 8.8,
+       "at": 9.5
+      },
+      {
+       "label": "R has parked from the left spot: park at 22.5 s",
+       "startedAt": 16.1,
+       "outcome": null,
+       "fired": null,
+       "after": null,
+       "at": null
+      }
+     ],
+     "robotsCollidedAt": null,
+     "parked": true,
+     "partnerParked": null,
+     "partnerLeave": null,
+     "autoLeaveParkPoints": 8,
+     "swarm": "needs both end PARKs",
+     "partnerPushedIn": null,
+     "pushingS": null,
+     "finishedAt": 27,
+     "partnerFinishedAt": null,
+     "g409": 0,
+     "tipsBy30": 1,
+     "hitHiveAt": null,
+     "partnerHitHiveAt": null,
+     "crossedAt": null,
+     "partnerCrossedAt": null,
+     "againstLoopAt": null,
+     "againstLoopLane": null,
+     "partnerAgainstLoopAt": null,
+     "partnerAgainstLoopLane": null
+    }
+   ],
+   "runs": 1,
+   "meanPoints": 28
+  },
+  {
+   "name": "RIGHT shoot + park: preloads at RIGHT, last out 2.5 s, hits",
+   "folder": "partner-r-launch-park/right-shoot-park-preloads-at-right-last-out-2-5-s-hits",
+   "spec": "LClockwiseAuto,PartnerRLaunchParkAuto@50",
+   "partner": "PartnerRLaunchParkAuto",
+   "partnerSource": "partner-r-launch-park.pp",
+   "timing": null,
+   "timingSlug": "last2.5s",
+   "lastShotS": 2.5,
+   "partnerWaitUntilS": 8,
+   "fails": null,
+   "pushable": false,
+   "oursFails": null,
+   "picks": null,
+   "partnerPicks": null,
+   "rows": [
+    {
+     "seed": 1,
+     "log": "seed-1.wpilog",
+     "points": 56,
+     "launched": 8,
+     "partnerLaunched": 4,
+     "launchedAtDownCell": 0,
+     "partnerLaunchedAtDownCell": 0,
+     "partnerLastShotAt": 3.36,
+     "tipsAt": [
+      7.0200000000000005,
+      33.46
+     ],
+     "autoTips": 2,
+     "wait": {
+      "label": "L1 LEFT up by",
+      "startedAt": 0.7,
+      "outcome": "LeftCellUp",
+      "fired": true,
+      "after": 6.34,
+      "at": 7.04
+     },
+     "firstCellUpAt": null,
+     "hasPartnerWait": true,
+     "waits": [
+      {
+       "label": "L1 LEFT up by",
+       "startedAt": 0.7,
+       "outcome": "LeftCellUp",
+       "fired": true,
+       "after": 6.34,
+       "at": 7.04
+      },
+      {
+       "label": "L2: RIGHT up by 22 s, otherwise park, then fire at LEFT from the park if it is up",
+       "startedAt": 17.52,
+       "outcome": null,
+       "fired": null,
+       "after": null,
+       "at": null
+      },
+      {
+       "label": "Park for the shot: go at 22.0 s",
+       "startedAt": 22,
+       "outcome": null,
+       "fired": null,
+       "after": null,
+       "at": null
+      },
+      {
+       "label": "LEFT up before 27.5 s, otherwise stay parked",
+       "startedAt": 26.54,
+       "outcome": "LeftCellUp",
+       "fired": true,
+       "after": 0.02,
+       "at": 26.56
+      }
+     ],
+     "robotsCollidedAt": null,
+     "parked": true,
+     "partnerParked": true,
+     "partnerLeave": true,
+     "autoLeaveParkPoints": 16,
+     "swarm": "safe with one end PARK missed",
+     "partnerPushedIn": null,
+     "pushingS": null,
+     "finishedAt": 29.18,
+     "partnerFinishedAt": 6.5,
+     "g409": 0,
+     "tipsBy30": 1,
+     "hitHiveAt": null,
+     "partnerHitHiveAt": null,
+     "crossedAt": null,
+     "partnerCrossedAt": null,
+     "againstLoopAt": null,
+     "againstLoopLane": null,
+     "partnerAgainstLoopAt": null,
+     "partnerAgainstLoopLane": null
+    },
+    {
+     "seed": 2,
+     "log": "seed-2.wpilog",
+     "points": 56,
+     "launched": 8,
+     "partnerLaunched": 4,
+     "launchedAtDownCell": 0,
+     "partnerLaunchedAtDownCell": 0,
+     "partnerLastShotAt": 3.36,
+     "tipsAt": [
+      6.6000000000000005,
+      33.78
+     ],
+     "autoTips": 2,
+     "wait": {
+      "label": "L1 LEFT up by",
+      "startedAt": 0.7,
+      "outcome": "LeftCellUp",
+      "fired": true,
+      "after": 5.92,
+      "at": 6.62
+     },
+     "firstCellUpAt": null,
+     "hasPartnerWait": true,
+     "waits": [
+      {
+       "label": "L1 LEFT up by",
+       "startedAt": 0.7,
+       "outcome": "LeftCellUp",
+       "fired": true,
+       "after": 5.92,
+       "at": 6.62
+      },
+      {
+       "label": "L2: RIGHT up by 22 s, otherwise park, then fire at LEFT from the park if it is up",
+       "startedAt": 17.08,
+       "outcome": null,
+       "fired": null,
+       "after": null,
+       "at": null
+      },
+      {
+       "label": "Park for the shot: go at 22.0 s",
+       "startedAt": 22,
+       "outcome": null,
+       "fired": null,
+       "after": null,
+       "at": null
+      },
+      {
+       "label": "LEFT up before 27.5 s, otherwise stay parked",
+       "startedAt": 26.54,
+       "outcome": "LeftCellUp",
+       "fired": true,
+       "after": 0.02,
+       "at": 26.56
+      }
+     ],
+     "robotsCollidedAt": null,
+     "parked": true,
+     "partnerParked": true,
+     "partnerLeave": true,
+     "autoLeaveParkPoints": 16,
+     "swarm": "safe with one end PARK missed",
+     "partnerPushedIn": null,
+     "pushingS": null,
+     "finishedAt": 29.18,
+     "partnerFinishedAt": 6.5,
+     "g409": 0,
+     "tipsBy30": 1,
+     "hitHiveAt": null,
+     "partnerHitHiveAt": null,
+     "crossedAt": null,
+     "partnerCrossedAt": null,
+     "againstLoopAt": null,
+     "againstLoopLane": null,
+     "partnerAgainstLoopAt": null,
+     "partnerAgainstLoopLane": null
+    },
+    {
+     "seed": 3,
+     "log": "seed-3.wpilog",
+     "points": 56,
+     "launched": 8,
+     "partnerLaunched": 4,
+     "launchedAtDownCell": 0,
+     "partnerLaunchedAtDownCell": 0,
+     "partnerLastShotAt": 3.36,
+     "tipsAt": [
+      5.7,
+      32.18
+     ],
+     "autoTips": 2,
+     "wait": {
+      "label": "L1 LEFT up by",
+      "startedAt": 0.7,
+      "outcome": "LeftCellUp",
+      "fired": true,
+      "after": 5.02,
+      "at": 5.72
+     },
+     "firstCellUpAt": null,
+     "hasPartnerWait": true,
+     "waits": [
+      {
+       "label": "L1 LEFT up by",
+       "startedAt": 0.7,
+       "outcome": "LeftCellUp",
+       "fired": true,
+       "after": 5.02,
+       "at": 5.72
+      },
+      {
+       "label": "L2: RIGHT up by 22 s, otherwise park, then fire at LEFT from the park if it is up",
+       "startedAt": 16.16,
+       "outcome": null,
+       "fired": null,
+       "after": null,
+       "at": null
+      },
+      {
+       "label": "Park for the shot: go at 22.0 s",
+       "startedAt": 22,
+       "outcome": null,
+       "fired": null,
+       "after": null,
+       "at": null
+      },
+      {
+       "label": "LEFT up before 27.5 s, otherwise stay parked",
+       "startedAt": 26.54,
+       "outcome": "LeftCellUp",
+       "fired": true,
+       "after": 0.02,
+       "at": 26.56
+      }
+     ],
+     "robotsCollidedAt": null,
+     "parked": true,
+     "partnerParked": true,
+     "partnerLeave": true,
+     "autoLeaveParkPoints": 16,
+     "swarm": "safe with one end PARK missed",
+     "partnerPushedIn": null,
+     "pushingS": null,
+     "finishedAt": 29.18,
+     "partnerFinishedAt": 6.5,
+     "g409": 0,
+     "tipsBy30": 1,
+     "hitHiveAt": null,
+     "partnerHitHiveAt": null,
+     "crossedAt": null,
+     "partnerCrossedAt": null,
+     "againstLoopAt": null,
+     "againstLoopLane": null,
+     "partnerAgainstLoopAt": null,
+     "partnerAgainstLoopLane": null
+    }
+   ],
+   "partnerDelayS": 0.1200000000000001,
+   "partnerLaunchS": 0.46,
+   "runs": 3,
+   "meanPoints": 56,
+   "typicalSeed": 2,
+   "bestSeed": 3,
+   "logs": {
+    "3": "playbook-l-clockwise-e5030eb-partner-r-launch-park-right-shoot-park-preloads-at-right-last-out-2-5-s-hits-seed-3.wpilog",
+    "2": "playbook-l-clockwise-e5030eb-partner-r-launch-park-right-shoot-park-preloads-at-right-last-out-2-5-s-hits-seed-2.wpilog"
+   }
+  },
+  {
+   "name": "RIGHT shoot + park: misses, leaves at once",
+   "folder": "partner-r-launch-park/right-shoot-park-misses-leaves-at-once",
+   "spec": "LClockwiseAuto,PartnerRLaunchParkAuto@50",
+   "partner": "PartnerRLaunchParkAuto",
+   "partnerSource": "partner-r-launch-park.pp",
+   "timing": null,
+   "timingSlug": "last2.5s-misses",
+   "lastShotS": 2.5,
+   "partnerWaitUntilS": 8,
+   "fails": "misses",
+   "pushable": false,
+   "oursFails": null,
+   "picks": null,
+   "partnerPicks": null,
+   "rows": [
+    {
+     "seed": 1,
+     "log": "seed-1.wpilog",
+     "points": 36,
+     "launched": 4,
+     "partnerLaunched": 4,
+     "launchedAtDownCell": 0,
+     "partnerLaunchedAtDownCell": 0,
+     "partnerLastShotAt": 3.36,
+     "tipsAt": [
+      18.7
+     ],
+     "autoTips": 1,
+     "wait": {
+      "label": "L1 LEFT up by",
+      "startedAt": 0.7,
+      "outcome": "8.0 s on the match clock",
+      "fired": false,
+      "after": 7.3,
+      "at": 8
+     },
+     "firstCellUpAt": null,
+     "hasPartnerWait": true,
+     "waits": [
+      {
+       "label": "L1 LEFT up by",
+       "startedAt": 0.7,
+       "outcome": "8.0 s on the match clock",
+       "fired": false,
+       "after": 7.3,
+       "at": 8
+      },
+      {
+       "label": "R has parked from the left spot: park at 22.5 s",
+       "startedAt": 14.62,
+       "outcome": null,
+       "fired": null,
+       "after": null,
+       "at": null
+      }
+     ],
+     "robotsCollidedAt": null,
+     "parked": true,
+     "partnerParked": true,
+     "partnerLeave": true,
+     "autoLeaveParkPoints": 16,
+     "swarm": "safe with one end PARK missed",
+     "partnerPushedIn": null,
+     "pushingS": null,
+     "finishedAt": 27,
+     "partnerFinishedAt": 6.5,
+     "g409": 0,
+     "tipsBy30": 1,
+     "hitHiveAt": null,
+     "partnerHitHiveAt": null,
+     "crossedAt": null,
+     "partnerCrossedAt": null,
+     "againstLoopAt": null,
+     "againstLoopLane": null,
+     "partnerAgainstLoopAt": null,
+     "partnerAgainstLoopLane": null
+    },
+    {
+     "seed": 2,
+     "log": "seed-2.wpilog",
+     "points": 36,
+     "launched": 4,
+     "partnerLaunched": 4,
+     "launchedAtDownCell": 0,
+     "partnerLaunchedAtDownCell": 0,
+     "partnerLastShotAt": 3.36,
+     "tipsAt": [
+      17.900000000000002
+     ],
+     "autoTips": 1,
+     "wait": {
+      "label": "L1 LEFT up by",
+      "startedAt": 0.7,
+      "outcome": "8.0 s on the match clock",
+      "fired": false,
+      "after": 7.3,
+      "at": 8
+     },
+     "firstCellUpAt": null,
+     "hasPartnerWait": true,
+     "waits": [
+      {
+       "label": "L1 LEFT up by",
+       "startedAt": 0.7,
+       "outcome": "8.0 s on the match clock",
+       "fired": false,
+       "after": 7.3,
+       "at": 8
+      },
+      {
+       "label": "R has parked from the left spot: park at 22.5 s",
+       "startedAt": 14.62,
+       "outcome": null,
+       "fired": null,
+       "after": null,
+       "at": null
+      }
+     ],
+     "robotsCollidedAt": null,
+     "parked": true,
+     "partnerParked": true,
+     "partnerLeave": true,
+     "autoLeaveParkPoints": 16,
+     "swarm": "safe with one end PARK missed",
+     "partnerPushedIn": null,
+     "pushingS": null,
+     "finishedAt": 27,
+     "partnerFinishedAt": 6.5,
+     "g409": 0,
+     "tipsBy30": 1,
+     "hitHiveAt": null,
+     "partnerHitHiveAt": null,
+     "crossedAt": null,
+     "partnerCrossedAt": null,
+     "againstLoopAt": null,
+     "againstLoopLane": null,
+     "partnerAgainstLoopAt": null,
+     "partnerAgainstLoopLane": null
+    },
+    {
+     "seed": 3,
+     "log": "seed-3.wpilog",
+     "points": 36,
+     "launched": 4,
+     "partnerLaunched": 4,
+     "launchedAtDownCell": 0,
+     "partnerLaunchedAtDownCell": 0,
+     "partnerLastShotAt": 3.36,
+     "tipsAt": [
+      16.94
+     ],
+     "autoTips": 1,
+     "wait": {
+      "label": "L1 LEFT up by",
+      "startedAt": 0.7,
+      "outcome": "8.0 s on the match clock",
+      "fired": false,
+      "after": 7.3,
+      "at": 8
+     },
+     "firstCellUpAt": null,
+     "hasPartnerWait": true,
+     "waits": [
+      {
+       "label": "L1 LEFT up by",
+       "startedAt": 0.7,
+       "outcome": "8.0 s on the match clock",
+       "fired": false,
+       "after": 7.3,
+       "at": 8
+      },
+      {
+       "label": "R has parked from the left spot: park at 22.5 s",
+       "startedAt": 14.62,
+       "outcome": null,
+       "fired": null,
+       "after": null,
+       "at": null
+      }
+     ],
+     "robotsCollidedAt": null,
+     "parked": true,
+     "partnerParked": true,
+     "partnerLeave": true,
+     "autoLeaveParkPoints": 16,
+     "swarm": "safe with one end PARK missed",
+     "partnerPushedIn": null,
+     "pushingS": null,
+     "finishedAt": 27,
+     "partnerFinishedAt": 6.5,
+     "g409": 0,
+     "tipsBy30": 1,
+     "hitHiveAt": null,
+     "partnerHitHiveAt": null,
+     "crossedAt": null,
+     "partnerCrossedAt": null,
+     "againstLoopAt": null,
+     "againstLoopLane": null,
+     "partnerAgainstLoopAt": null,
+     "partnerAgainstLoopLane": null
+    }
+   ],
+   "partnerDelayS": 0.1200000000000001,
+   "partnerLaunchS": 0.46,
+   "runs": 3,
+   "meanPoints": 36,
+   "typicalSeed": 2,
+   "bestSeed": 3,
+   "logs": {
+    "3": "playbook-l-clockwise-e5030eb-partner-r-launch-park-right-shoot-park-misses-leaves-at-once-seed-3.wpilog",
+    "2": "playbook-l-clockwise-e5030eb-partner-r-launch-park-right-shoot-park-misses-leaves-at-once-seed-2.wpilog"
+   }
+  },
+  {
+   "name": "RIGHT shoot + park: misses, sits on its start to about 12 s",
+   "folder": "partner-r-launch-park/right-shoot-park-misses-sits-on-its-start-to-about-12-s",
+   "spec": "LClockwiseAuto,PartnerRLaunchParkAuto@50",
+   "partner": "PartnerRLaunchParkAuto",
+   "partnerSource": "partner-r-launch-park.pp",
+   "timing": {
+    "startDelayS": 9
+   },
+   "timingSlug": "misses-start9s",
+   "lastShotS": null,
+   "partnerWaitUntilS": null,
+   "fails": "misses",
+   "pushable": false,
+   "oursFails": null,
+   "picks": null,
+   "partnerPicks": null,
+   "rows": [
+    {
+     "seed": 1,
+     "log": "seed-1.wpilog",
+     "points": 36,
+     "launched": 4,
+     "partnerLaunched": 4,
+     "launchedAtDownCell": 0,
+     "partnerLaunchedAtDownCell": 0,
+     "partnerLastShotAt": 12.280000000000001,
+     "tipsAt": [
+      20.48
+     ],
+     "autoTips": 1,
+     "wait": {
+      "label": "L1 LEFT up by",
+      "startedAt": 0.7,
+      "outcome": "9.5 s on the match clock",
+      "fired": false,
+      "after": 8.8,
+      "at": 9.5
+     },
+     "firstCellUpAt": null,
+     "hasPartnerWait": true,
+     "waits": [
+      {
+       "label": "L1 LEFT up by",
+       "startedAt": 0.7,
+       "outcome": "9.5 s on the match clock",
+       "fired": false,
+       "after": 8.8,
+       "at": 9.5
+      },
+      {
+       "label": "R has parked from the left spot: park at 22.5 s",
+       "startedAt": 16.1,
+       "outcome": null,
+       "fired": null,
+       "after": null,
+       "at": null
+      }
+     ],
+     "robotsCollidedAt": 13.1,
+     "parked": true,
+     "partnerParked": true,
+     "partnerLeave": true,
+     "autoLeaveParkPoints": 16,
+     "swarm": "safe with one end PARK missed",
+     "partnerPushedIn": null,
+     "pushingS": null,
+     "finishedAt": 27,
+     "partnerFinishedAt": 15.42,
+     "g409": 1,
+     "tipsBy30": 1,
+     "hitHiveAt": null,
+     "partnerHitHiveAt": null,
+     "crossedAt": null,
+     "partnerCrossedAt": null,
+     "againstLoopAt": null,
+     "againstLoopLane": null,
+     "partnerAgainstLoopAt": null,
+     "partnerAgainstLoopLane": null
+    },
+    {
+     "seed": 2,
+     "log": "seed-2.wpilog",
+     "points": 36,
+     "launched": 4,
+     "partnerLaunched": 4,
+     "launchedAtDownCell": 0,
+     "partnerLaunchedAtDownCell": 0,
+     "partnerLastShotAt": 12.280000000000001,
+     "tipsAt": [
+      19.38
+     ],
+     "autoTips": 1,
+     "wait": {
+      "label": "L1 LEFT up by",
+      "startedAt": 0.7,
+      "outcome": "9.5 s on the match clock",
+      "fired": false,
+      "after": 8.8,
+      "at": 9.5
+     },
+     "firstCellUpAt": null,
+     "hasPartnerWait": true,
+     "waits": [
+      {
+       "label": "L1 LEFT up by",
+       "startedAt": 0.7,
+       "outcome": "9.5 s on the match clock",
+       "fired": false,
+       "after": 8.8,
+       "at": 9.5
+      },
+      {
+       "label": "R has parked from the left spot: park at 22.5 s",
+       "startedAt": 16.1,
+       "outcome": null,
+       "fired": null,
+       "after": null,
+       "at": null
+      }
+     ],
+     "robotsCollidedAt": 13.1,
+     "parked": true,
+     "partnerParked": true,
+     "partnerLeave": true,
+     "autoLeaveParkPoints": 16,
+     "swarm": "safe with one end PARK missed",
+     "partnerPushedIn": null,
+     "pushingS": null,
+     "finishedAt": 27,
+     "partnerFinishedAt": 15.42,
+     "g409": 0,
+     "tipsBy30": 1,
+     "hitHiveAt": null,
+     "partnerHitHiveAt": null,
+     "crossedAt": null,
+     "partnerCrossedAt": null,
+     "againstLoopAt": null,
+     "againstLoopLane": null,
+     "partnerAgainstLoopAt": null,
+     "partnerAgainstLoopLane": null
+    },
+    {
+     "seed": 3,
+     "log": "seed-3.wpilog",
+     "points": 36,
+     "launched": 4,
+     "partnerLaunched": 4,
+     "launchedAtDownCell": 0,
+     "partnerLaunchedAtDownCell": 0,
+     "partnerLastShotAt": 12.280000000000001,
+     "tipsAt": [
+      18.5
+     ],
+     "autoTips": 1,
+     "wait": {
+      "label": "L1 LEFT up by",
+      "startedAt": 0.7,
+      "outcome": "9.5 s on the match clock",
+      "fired": false,
+      "after": 8.8,
+      "at": 9.5
+     },
+     "firstCellUpAt": null,
+     "hasPartnerWait": true,
+     "waits": [
+      {
+       "label": "L1 LEFT up by",
+       "startedAt": 0.7,
+       "outcome": "9.5 s on the match clock",
+       "fired": false,
+       "after": 8.8,
+       "at": 9.5
+      },
+      {
+       "label": "R has parked from the left spot: park at 22.5 s",
+       "startedAt": 16.1,
+       "outcome": null,
+       "fired": null,
+       "after": null,
+       "at": null
+      }
+     ],
+     "robotsCollidedAt": 13.1,
+     "parked": true,
+     "partnerParked": true,
+     "partnerLeave": true,
+     "autoLeaveParkPoints": 16,
+     "swarm": "safe with one end PARK missed",
+     "partnerPushedIn": null,
+     "pushingS": null,
+     "finishedAt": 27,
+     "partnerFinishedAt": 15.42,
+     "g409": 1,
+     "tipsBy30": 1,
+     "hitHiveAt": null,
+     "partnerHitHiveAt": null,
+     "crossedAt": null,
+     "partnerCrossedAt": null,
+     "againstLoopAt": null,
+     "againstLoopLane": null,
+     "partnerAgainstLoopAt": null,
+     "partnerAgainstLoopLane": null
+    }
+   ],
+   "partnerDelayS": null,
+   "partnerLaunchS": null,
+   "runs": 3,
+   "meanPoints": 36,
+   "typicalSeed": 2,
+   "bestSeed": 3,
+   "logs": {
+    "3": "playbook-l-clockwise-e5030eb-partner-r-launch-park-right-shoot-park-misses-sits-on-its-start-to-about-12-s-seed-3.wpilog",
+    "2": "playbook-l-clockwise-e5030eb-partner-r-launch-park-right-shoot-park-misses-sits-on-its-start-to-about-12-s-seed-2.wpilog"
+   }
+  },
+  {
+   "name": "STILL in the corner past the LOADING ZONE",
+   "folder": "partner-still/still-in-the-corner-past-the-loading-zone",
+   "spec": "LClockwiseAuto,PartnerStillAuto@50",
+   "partner": "PartnerStillAuto",
+   "partnerSource": "partner-still.pp",
+   "timing": null,
+   "timingSlug": "default",
+   "lastShotS": null,
+   "partnerWaitUntilS": null,
+   "fails": null,
+   "pushable": false,
+   "oursFails": null,
+   "picks": null,
+   "partnerPicks": null,
+   "rows": [
+    {
+     "seed": 1,
+     "log": "seed-1.wpilog",
+     "points": 28,
+     "launched": 4,
+     "partnerLaunched": 0,
+     "launchedAtDownCell": 0,
+     "partnerLaunchedAtDownCell": 0,
+     "partnerLastShotAt": null,
+     "tipsAt": [
+      20.48
+     ],
+     "autoTips": 1,
+     "wait": {
+      "label": "L1 LEFT up by",
+      "startedAt": 0.7,
+      "outcome": "9.5 s on the match clock",
+      "fired": false,
+      "after": 8.8,
+      "at": 9.5
+     },
+     "firstCellUpAt": null,
+     "hasPartnerWait": true,
+     "waits": [
+      {
+       "label": "L1 LEFT up by",
+       "startedAt": 0.7,
+       "outcome": "9.5 s on the match clock",
+       "fired": false,
+       "after": 8.8,
+       "at": 9.5
+      },
+      {
+       "label": "R has parked from the left spot: park at 22.5 s",
+       "startedAt": 16.1,
+       "outcome": null,
+       "fired": null,
+       "after": null,
+       "at": null
+      }
+     ],
+     "robotsCollidedAt": 26.44,
+     "parked": true,
+     "partnerParked": false,
+     "partnerLeave": false,
+     "autoLeaveParkPoints": 8,
+     "swarm": "needs both end PARKs",
+     "partnerPushedIn": null,
+     "pushingS": null,
+     "finishedAt": 27,
+     "partnerFinishedAt": null,
+     "g409": 0,
+     "tipsBy30": 1,
+     "hitHiveAt": null,
+     "partnerHitHiveAt": null,
+     "crossedAt": null,
+     "partnerCrossedAt": null,
+     "againstLoopAt": null,
+     "againstLoopLane": null,
+     "partnerAgainstLoopAt": null,
+     "partnerAgainstLoopLane": null
+    },
+    {
+     "seed": 2,
+     "log": "seed-2.wpilog",
+     "points": 28,
+     "launched": 4,
+     "partnerLaunched": 0,
+     "launchedAtDownCell": 0,
+     "partnerLaunchedAtDownCell": 0,
+     "partnerLastShotAt": null,
+     "tipsAt": [
+      19.38
+     ],
+     "autoTips": 1,
+     "wait": {
+      "label": "L1 LEFT up by",
+      "startedAt": 0.7,
+      "outcome": "9.5 s on the match clock",
+      "fired": false,
+      "after": 8.8,
+      "at": 9.5
+     },
+     "firstCellUpAt": null,
+     "hasPartnerWait": true,
+     "waits": [
+      {
+       "label": "L1 LEFT up by",
+       "startedAt": 0.7,
+       "outcome": "9.5 s on the match clock",
+       "fired": false,
+       "after": 8.8,
+       "at": 9.5
+      },
+      {
+       "label": "R has parked from the left spot: park at 22.5 s",
+       "startedAt": 16.1,
+       "outcome": null,
+       "fired": null,
+       "after": null,
+       "at": null
+      }
+     ],
+     "robotsCollidedAt": 26.44,
+     "parked": true,
+     "partnerParked": false,
+     "partnerLeave": false,
+     "autoLeaveParkPoints": 8,
+     "swarm": "needs both end PARKs",
+     "partnerPushedIn": null,
+     "pushingS": null,
+     "finishedAt": 27,
+     "partnerFinishedAt": null,
+     "g409": 0,
+     "tipsBy30": 1,
+     "hitHiveAt": null,
+     "partnerHitHiveAt": null,
+     "crossedAt": null,
+     "partnerCrossedAt": null,
+     "againstLoopAt": null,
+     "againstLoopLane": null,
+     "partnerAgainstLoopAt": null,
+     "partnerAgainstLoopLane": null
+    },
+    {
+     "seed": 3,
+     "log": "seed-3.wpilog",
+     "points": 28,
+     "launched": 4,
+     "partnerLaunched": 0,
+     "launchedAtDownCell": 0,
+     "partnerLaunchedAtDownCell": 0,
+     "partnerLastShotAt": null,
+     "tipsAt": [
+      18.5
+     ],
+     "autoTips": 1,
+     "wait": {
+      "label": "L1 LEFT up by",
+      "startedAt": 0.7,
+      "outcome": "9.5 s on the match clock",
+      "fired": false,
+      "after": 8.8,
+      "at": 9.5
+     },
+     "firstCellUpAt": null,
+     "hasPartnerWait": true,
+     "waits": [
+      {
+       "label": "L1 LEFT up by",
+       "startedAt": 0.7,
+       "outcome": "9.5 s on the match clock",
+       "fired": false,
+       "after": 8.8,
+       "at": 9.5
+      },
+      {
+       "label": "R has parked from the left spot: park at 22.5 s",
+       "startedAt": 16.1,
+       "outcome": null,
+       "fired": null,
+       "after": null,
+       "at": null
+      }
+     ],
+     "robotsCollidedAt": 26.44,
+     "parked": true,
+     "partnerParked": false,
+     "partnerLeave": false,
+     "autoLeaveParkPoints": 8,
+     "swarm": "needs both end PARKs",
+     "partnerPushedIn": null,
+     "pushingS": null,
+     "finishedAt": 27,
+     "partnerFinishedAt": null,
+     "g409": 1,
+     "tipsBy30": 1,
+     "hitHiveAt": null,
+     "partnerHitHiveAt": null,
+     "crossedAt": null,
+     "partnerCrossedAt": null,
+     "againstLoopAt": null,
+     "againstLoopLane": null,
+     "partnerAgainstLoopAt": null,
+     "partnerAgainstLoopLane": null
+    }
+   ],
+   "partnerDelayS": null,
+   "partnerLaunchS": null,
+   "runs": 3,
+   "meanPoints": 28,
+   "typicalSeed": 2,
+   "bestSeed": 3,
+   "logs": {
+    "3": "playbook-l-clockwise-e5030eb-partner-still-still-in-the-corner-past-the-loading-zone-seed-3.wpilog",
+    "2": "playbook-l-clockwise-e5030eb-partner-still-still-in-the-corner-past-the-loading-zone-seed-2.wpilog"
+   }
+  },
+  {
+   "name": "dead on the right start, said 3 s (never seen)",
+   "folder": "partner-r-broken-down/dead-on-the-right-start-said-3-s-never-seen",
+   "spec": "LClockwiseAuto,PartnerRBrokenDownAuto@50",
+   "partner": "PartnerRBrokenDownAuto",
+   "partnerSource": "partner-r-broken-down.pp",
+   "timing": null,
+   "timingSlug": "last3s",
+   "lastShotS": 3,
+   "partnerWaitUntilS": 8.5,
+   "fails": null,
+   "pushable": false,
+   "oursFails": null,
+   "picks": null,
+   "partnerPicks": null,
+   "rows": [
+    {
+     "seed": 1,
+     "log": "seed-1.wpilog",
+     "points": 28,
+     "launched": 4,
+     "partnerLaunched": 0,
+     "launchedAtDownCell": 0,
+     "partnerLaunchedAtDownCell": 0,
+     "partnerLastShotAt": null,
+     "tipsAt": [
+      19.2
+     ],
+     "autoTips": 1,
+     "wait": {
+      "label": "L1 LEFT up by",
+      "startedAt": 0.7,
+      "outcome": "8.5 s on the match clock",
+      "fired": false,
+      "after": 7.8,
+      "at": 8.5
+     },
+     "firstCellUpAt": null,
+     "hasPartnerWait": true,
+     "waits": [
+      {
+       "label": "L1 LEFT up by",
+       "startedAt": 0.7,
+       "outcome": "8.5 s on the match clock",
+       "fired": false,
+       "after": 7.8,
+       "at": 8.5
+      },
+      {
+       "label": "R has parked from the left spot: park at 22.5 s",
+       "startedAt": 15.12,
+       "outcome": null,
+       "fired": null,
+       "after": null,
+       "at": null
+      }
+     ],
+     "robotsCollidedAt": null,
+     "parked": true,
+     "partnerParked": false,
+     "partnerLeave": false,
+     "autoLeaveParkPoints": 8,
+     "swarm": "needs both end PARKs",
+     "partnerPushedIn": null,
+     "pushingS": null,
+     "finishedAt": 27,
+     "partnerFinishedAt": null,
+     "g409": 0,
+     "tipsBy30": 1,
+     "hitHiveAt": null,
+     "partnerHitHiveAt": null,
+     "crossedAt": null,
+     "partnerCrossedAt": null,
+     "againstLoopAt": null,
+     "againstLoopLane": null,
+     "partnerAgainstLoopAt": null,
+     "partnerAgainstLoopLane": null
+    },
+    {
+     "seed": 2,
+     "log": "seed-2.wpilog",
+     "points": 28,
+     "launched": 4,
+     "partnerLaunched": 0,
+     "launchedAtDownCell": 0,
+     "partnerLaunchedAtDownCell": 0,
+     "partnerLastShotAt": null,
+     "tipsAt": [
+      18.400000000000002
+     ],
+     "autoTips": 1,
+     "wait": {
+      "label": "L1 LEFT up by",
+      "startedAt": 0.7,
+      "outcome": "8.5 s on the match clock",
+      "fired": false,
+      "after": 7.8,
+      "at": 8.5
+     },
+     "firstCellUpAt": null,
+     "hasPartnerWait": true,
+     "waits": [
+      {
+       "label": "L1 LEFT up by",
+       "startedAt": 0.7,
+       "outcome": "8.5 s on the match clock",
+       "fired": false,
+       "after": 7.8,
+       "at": 8.5
+      },
+      {
+       "label": "R has parked from the left spot: park at 22.5 s",
+       "startedAt": 15.12,
+       "outcome": null,
+       "fired": null,
+       "after": null,
+       "at": null
+      }
+     ],
+     "robotsCollidedAt": null,
+     "parked": true,
+     "partnerParked": false,
+     "partnerLeave": false,
+     "autoLeaveParkPoints": 8,
+     "swarm": "needs both end PARKs",
+     "partnerPushedIn": null,
+     "pushingS": null,
+     "finishedAt": 27,
+     "partnerFinishedAt": null,
+     "g409": 0,
+     "tipsBy30": 1,
+     "hitHiveAt": null,
+     "partnerHitHiveAt": null,
+     "crossedAt": null,
+     "partnerCrossedAt": null,
+     "againstLoopAt": null,
+     "againstLoopLane": null,
+     "partnerAgainstLoopAt": null,
+     "partnerAgainstLoopLane": null
+    },
+    {
+     "seed": 3,
+     "log": "seed-3.wpilog",
+     "points": 28,
+     "launched": 4,
+     "partnerLaunched": 0,
+     "launchedAtDownCell": 0,
+     "partnerLaunchedAtDownCell": 0,
+     "partnerLastShotAt": null,
+     "tipsAt": [
+      17.44
+     ],
+     "autoTips": 1,
+     "wait": {
+      "label": "L1 LEFT up by",
+      "startedAt": 0.7,
+      "outcome": "8.5 s on the match clock",
+      "fired": false,
+      "after": 7.8,
+      "at": 8.5
+     },
+     "firstCellUpAt": null,
+     "hasPartnerWait": true,
+     "waits": [
+      {
+       "label": "L1 LEFT up by",
+       "startedAt": 0.7,
+       "outcome": "8.5 s on the match clock",
+       "fired": false,
+       "after": 7.8,
+       "at": 8.5
+      },
+      {
+       "label": "R has parked from the left spot: park at 22.5 s",
+       "startedAt": 15.12,
+       "outcome": null,
+       "fired": null,
+       "after": null,
+       "at": null
+      }
+     ],
+     "robotsCollidedAt": null,
+     "parked": true,
+     "partnerParked": false,
+     "partnerLeave": false,
+     "autoLeaveParkPoints": 8,
+     "swarm": "needs both end PARKs",
+     "partnerPushedIn": null,
+     "pushingS": null,
+     "finishedAt": 27,
+     "partnerFinishedAt": null,
+     "g409": 1,
+     "tipsBy30": 1,
+     "hitHiveAt": null,
+     "partnerHitHiveAt": null,
+     "crossedAt": null,
+     "partnerCrossedAt": null,
+     "againstLoopAt": null,
+     "againstLoopLane": null,
+     "partnerAgainstLoopAt": null,
+     "partnerAgainstLoopLane": null
+    }
+   ],
+   "partnerDelayS": null,
+   "partnerLaunchS": null,
+   "runs": 3,
+   "meanPoints": 28,
+   "typicalSeed": 2,
+   "bestSeed": 2,
+   "logs": {
+    "2": "playbook-l-clockwise-e5030eb-partner-r-broken-down-dead-on-the-right-start-said-3-s-never-seen-seed-2.wpilog"
+   }
+  }
+ ],
+ "auto": "playbook-l-clockwise",
+ "commit": "e5030ebcac5653d6e38e6389f4efc7145f85de14",
+ "branch": "claude/partner-playbook-sims",
+ "pp": "TeamCode/autos/l-clockwise.pp",
+ "runUrl": "https://github.com/Mona-Shores-FTC-Robotics/biobuzz/actions/runs/46146899258",
+ "finishedAt": "2026-11-28T12:58:06.393052+00:00",
+ "request": {
+  "pp": "TeamCode/autos/l-clockwise.pp",
+  "spec": "LClockwiseAuto@50",
+  "folder": "playbook-l-clockwise",
+  "design": "real robot",
+  "calibration": "fruitport",
+  "scenario": "best",
+  "seeds": [
+   1
+  ],
+  "partnerSeeds": [
+   1,
+   2,
+   3
+  ],
+  "alliance": "RED",
+  "partners": [
+   {
+    "name": "RIGHT shoot + park: preloads at RIGHT, last out 2.5 s, hits",
+    "partner": "PartnerRLaunchParkAuto",
+    "lastShotS": 2.5
+   },
+   {
+    "name": "RIGHT shoot + park: misses, leaves at once",
+    "partner": "PartnerRLaunchParkAuto",
+    "lastShotS": 2.5,
+    "fails": "misses"
+   },
+   {
+    "name": "RIGHT shoot + park: misses, sits on its start to about 12 s",
+    "partner": "PartnerRLaunchParkAuto",
+    "fails": "misses",
+    "timing": {
+     "startDelayS": 9
+    }
+   },
+   {
+    "name": "STILL in the corner past the LOADING ZONE",
+    "partner": "PartnerStillAuto"
+   },
+   {
+    "name": "dead on the right start, said 3 s (never seen)",
+    "partner": "PartnerRBrokenDownAuto",
+    "lastShotS": 3
+   }
+  ],
+  "metadata": {
+   "AutoSource": "l-clockwise.pp",
+   "SavedBy": "Auto Playbook: our Auto beside each outside-partner archetype (doc/partner-autos-belding-fruitport.md), best case and the archetype's likeliest failure; results under sim-results playbook-l-clockwise",
+   "SavedAt": "2026-11-28T12:00:00Z",
+   "SourceCommit": "e5030ebcac5653d6e38e6389f4efc7145f85de14",
+   "SourceBranch": "claude/partner-playbook-sims",
+   "SourcePath": "TeamCode/autos/l-clockwise.pp",
+   "SimRun": "https://github.com/Mona-Shores-FTC-Robotics/biobuzz/actions/runs/46146899258"
+  }
+ },
+ "typicalSeed": 1,
+ "bestSeed": 1,
+ "logs": {
+  "1": "playbook-l-clockwise-e5030eb-seed-1.wpilog"
+ },
+ "designFolder": "designs/real-robot",
+ "namedLogs": {
+  "best": "playbook-l-clockwise_RealRobot_2026-11-28_best.wpilog",
+  "typical": "playbook-l-clockwise_RealRobot_2026-11-28_typical.wpilog"
+ }
+}

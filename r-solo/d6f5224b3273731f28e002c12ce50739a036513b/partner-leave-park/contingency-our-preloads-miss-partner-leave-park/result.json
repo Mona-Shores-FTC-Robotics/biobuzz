@@ -1,0 +1,1101 @@
+{
+ "designs": [
+  "real robot",
+  "real robot, turret locked forward",
+  "real robot, POLLEN only",
+  "real robot, turret locked forward, POLLEN only",
+  "19429",
+  "20245"
+ ],
+ "spec": "RSoloAuto,PartnerLeaveParkAuto",
+ "design": "real robot",
+ "partnerDesign": null,
+ "alliance": "RED",
+ "entry": {
+  "name": "contingency: our preloads miss, partner LEAVE-PARK",
+  "folder": "partner-leave-park/contingency-our-preloads-miss-partner-leave-park",
+  "spec": "RSoloAuto,PartnerLeaveParkAuto",
+  "partner": "PartnerLeaveParkAuto",
+  "partnerSource": "partner-leave-park.pp",
+  "timing": null,
+  "timingSlug": "default",
+  "lastShotS": null,
+  "partnerWaitUntilS": null,
+  "fails": null,
+  "pushable": false,
+  "oursFails": "misses preloads",
+  "picks": null,
+  "partnerPicks": null,
+  "rows": [
+   {
+    "seed": 1,
+    "log": "seed-1.wpilog",
+    "points": 36,
+    "launched": 8,
+    "partnerLaunched": 0,
+    "launchedAtDownCell": 0,
+    "partnerLaunchedAtDownCell": 0,
+    "partnerLastShotAt": null,
+    "tipsAt": [
+     22.36
+    ],
+    "autoTips": 1,
+    "wait": {
+     "label": "Wait for TIP or CELL up",
+     "startedAt": 10.7,
+     "outcome": "timed out",
+     "fired": false,
+     "after": 0.76,
+     "at": 11.46
+    },
+    "firstCellUpAt": 15.42,
+    "hasPartnerWait": false,
+    "waits": [
+     {
+      "label": "Wait for TIP or CELL up",
+      "startedAt": 10.7,
+      "outcome": "timed out",
+      "fired": false,
+      "after": 0.76,
+      "at": 11.46
+     },
+     {
+      "label": "RIGHT CELL still up?",
+      "startedAt": 15.4,
+      "outcome": "CellUp",
+      "fired": true,
+      "after": 0.02,
+      "at": 15.42
+     }
+    ],
+    "robotsCollidedAt": null,
+    "parked": true,
+    "partnerParked": true,
+    "partnerLeave": true,
+    "autoLeaveParkPoints": 16,
+    "swarm": "safe with one end PARK missed",
+    "partnerPushedIn": null,
+    "pushingS": null,
+    "finishedAt": 21.68,
+    "partnerFinishedAt": 3.12,
+    "g409": 0,
+    "tipsBy30": 1,
+    "hitHiveAt": null,
+    "partnerHitHiveAt": null,
+    "crossedAt": null,
+    "partnerCrossedAt": null,
+    "againstLoopAt": null,
+    "againstLoopLane": null,
+    "partnerAgainstLoopAt": null,
+    "partnerAgainstLoopLane": null
+   },
+   {
+    "seed": 2,
+    "log": "seed-2.wpilog",
+    "points": 36,
+    "launched": 8,
+    "partnerLaunched": 0,
+    "launchedAtDownCell": 0,
+    "partnerLaunchedAtDownCell": 0,
+    "partnerLastShotAt": null,
+    "tipsAt": [
+     21.2
+    ],
+    "autoTips": 1,
+    "wait": {
+     "label": "Wait for TIP or CELL up",
+     "startedAt": 10.7,
+     "outcome": "timed out",
+     "fired": false,
+     "after": 0.76,
+     "at": 11.46
+    },
+    "firstCellUpAt": 15.42,
+    "hasPartnerWait": false,
+    "waits": [
+     {
+      "label": "Wait for TIP or CELL up",
+      "startedAt": 10.7,
+      "outcome": "timed out",
+      "fired": false,
+      "after": 0.76,
+      "at": 11.46
+     },
+     {
+      "label": "RIGHT CELL still up?",
+      "startedAt": 15.4,
+      "outcome": "CellUp",
+      "fired": true,
+      "after": 0.02,
+      "at": 15.42
+     }
+    ],
+    "robotsCollidedAt": null,
+    "parked": true,
+    "partnerParked": true,
+    "partnerLeave": true,
+    "autoLeaveParkPoints": 16,
+    "swarm": "safe with one end PARK missed",
+    "partnerPushedIn": null,
+    "pushingS": null,
+    "finishedAt": 21.68,
+    "partnerFinishedAt": 3.12,
+    "g409": 0,
+    "tipsBy30": 1,
+    "hitHiveAt": null,
+    "partnerHitHiveAt": null,
+    "crossedAt": null,
+    "partnerCrossedAt": null,
+    "againstLoopAt": null,
+    "againstLoopLane": null,
+    "partnerAgainstLoopAt": null,
+    "partnerAgainstLoopLane": null
+   },
+   {
+    "seed": 3,
+    "log": "seed-3.wpilog",
+    "points": 36,
+    "launched": 8,
+    "partnerLaunched": 0,
+    "launchedAtDownCell": 0,
+    "partnerLaunchedAtDownCell": 0,
+    "partnerLastShotAt": null,
+    "tipsAt": [
+     20.68
+    ],
+    "autoTips": 1,
+    "wait": {
+     "label": "Wait for TIP or CELL up",
+     "startedAt": 10.7,
+     "outcome": "timed out",
+     "fired": false,
+     "after": 0.76,
+     "at": 11.46
+    },
+    "firstCellUpAt": 15.42,
+    "hasPartnerWait": false,
+    "waits": [
+     {
+      "label": "Wait for TIP or CELL up",
+      "startedAt": 10.7,
+      "outcome": "timed out",
+      "fired": false,
+      "after": 0.76,
+      "at": 11.46
+     },
+     {
+      "label": "RIGHT CELL still up?",
+      "startedAt": 15.4,
+      "outcome": "CellUp",
+      "fired": true,
+      "after": 0.02,
+      "at": 15.42
+     }
+    ],
+    "robotsCollidedAt": null,
+    "parked": true,
+    "partnerParked": true,
+    "partnerLeave": true,
+    "autoLeaveParkPoints": 16,
+    "swarm": "safe with one end PARK missed",
+    "partnerPushedIn": null,
+    "pushingS": null,
+    "finishedAt": 21.68,
+    "partnerFinishedAt": 3.12,
+    "g409": 0,
+    "tipsBy30": 1,
+    "hitHiveAt": null,
+    "partnerHitHiveAt": null,
+    "crossedAt": null,
+    "partnerCrossedAt": null,
+    "againstLoopAt": null,
+    "againstLoopLane": null,
+    "partnerAgainstLoopAt": null,
+    "partnerAgainstLoopLane": null
+   },
+   {
+    "seed": 4,
+    "log": "seed-4.wpilog",
+    "points": 36,
+    "launched": 8,
+    "partnerLaunched": 0,
+    "launchedAtDownCell": 0,
+    "partnerLaunchedAtDownCell": 0,
+    "partnerLastShotAt": null,
+    "tipsAt": [
+     21.18
+    ],
+    "autoTips": 1,
+    "wait": {
+     "label": "Wait for TIP or CELL up",
+     "startedAt": 10.7,
+     "outcome": "timed out",
+     "fired": false,
+     "after": 0.76,
+     "at": 11.46
+    },
+    "firstCellUpAt": 15.42,
+    "hasPartnerWait": false,
+    "waits": [
+     {
+      "label": "Wait for TIP or CELL up",
+      "startedAt": 10.7,
+      "outcome": "timed out",
+      "fired": false,
+      "after": 0.76,
+      "at": 11.46
+     },
+     {
+      "label": "RIGHT CELL still up?",
+      "startedAt": 15.4,
+      "outcome": "CellUp",
+      "fired": true,
+      "after": 0.02,
+      "at": 15.42
+     }
+    ],
+    "robotsCollidedAt": null,
+    "parked": true,
+    "partnerParked": true,
+    "partnerLeave": true,
+    "autoLeaveParkPoints": 16,
+    "swarm": "safe with one end PARK missed",
+    "partnerPushedIn": null,
+    "pushingS": null,
+    "finishedAt": 21.68,
+    "partnerFinishedAt": 3.12,
+    "g409": 0,
+    "tipsBy30": 1,
+    "hitHiveAt": null,
+    "partnerHitHiveAt": null,
+    "crossedAt": null,
+    "partnerCrossedAt": null,
+    "againstLoopAt": null,
+    "againstLoopLane": null,
+    "partnerAgainstLoopAt": null,
+    "partnerAgainstLoopLane": null
+   },
+   {
+    "seed": 5,
+    "log": "seed-5.wpilog",
+    "points": 36,
+    "launched": 8,
+    "partnerLaunched": 0,
+    "launchedAtDownCell": 0,
+    "partnerLaunchedAtDownCell": 0,
+    "partnerLastShotAt": null,
+    "tipsAt": [
+     20.92
+    ],
+    "autoTips": 1,
+    "wait": {
+     "label": "Wait for TIP or CELL up",
+     "startedAt": 10.7,
+     "outcome": "timed out",
+     "fired": false,
+     "after": 0.76,
+     "at": 11.46
+    },
+    "firstCellUpAt": 15.42,
+    "hasPartnerWait": false,
+    "waits": [
+     {
+      "label": "Wait for TIP or CELL up",
+      "startedAt": 10.7,
+      "outcome": "timed out",
+      "fired": false,
+      "after": 0.76,
+      "at": 11.46
+     },
+     {
+      "label": "RIGHT CELL still up?",
+      "startedAt": 15.4,
+      "outcome": "CellUp",
+      "fired": true,
+      "after": 0.02,
+      "at": 15.42
+     }
+    ],
+    "robotsCollidedAt": null,
+    "parked": true,
+    "partnerParked": true,
+    "partnerLeave": true,
+    "autoLeaveParkPoints": 16,
+    "swarm": "safe with one end PARK missed",
+    "partnerPushedIn": null,
+    "pushingS": null,
+    "finishedAt": 21.68,
+    "partnerFinishedAt": 3.12,
+    "g409": 0,
+    "tipsBy30": 1,
+    "hitHiveAt": null,
+    "partnerHitHiveAt": null,
+    "crossedAt": null,
+    "partnerCrossedAt": null,
+    "againstLoopAt": null,
+    "againstLoopLane": null,
+    "partnerAgainstLoopAt": null,
+    "partnerAgainstLoopLane": null
+   }
+  ],
+  "partnerDelayS": null,
+  "partnerLaunchS": null,
+  "runs": 5,
+  "meanPoints": 36
+ },
+ "runs": [
+  {
+   "seed": 1,
+   "log": "seed-1.wpilog",
+   "points": 36,
+   "autoTips": 1,
+   "tipsAt": [
+    22.36
+   ],
+   "launched": 8,
+   "scored": 4,
+   "cellLoad": 0,
+   "held": 1,
+   "robotsCollidedAt": null,
+   "g409": 0,
+   "robots": [
+    {
+     "auto": "r-solo",
+     "launched": 8,
+     "finishedAt": 21.68,
+     "leave": true,
+     "park": true,
+     "illegalStart": null,
+     "crossedAt": null,
+     "hitHiveAt": null,
+     "hitFlowerAt": 6.04,
+     "pushedIn": null,
+     "pushStartedAt": null,
+     "pushEndedAt": null,
+     "pushingS": null,
+     "waits": [
+      {
+       "label": "Wait for TIP or CELL up",
+       "startedAt": 10.7,
+       "outcome": "timed out",
+       "fired": false,
+       "after": 0.76,
+       "at": 11.46
+      },
+      {
+       "label": "RIGHT CELL still up?",
+       "startedAt": 15.4,
+       "outcome": "CellUp",
+       "fired": true,
+       "after": 0.02,
+       "at": 15.42
+      }
+     ],
+     "timeline": [
+      " 0.00 INIT pick: NECTAR = ON (holds 4)",
+      " 0.00 command SpinUp (holds 4)",
+      " 0.00 path to RIGHT_AUTO_HIVE (holds 4)",
+      " 0.70 command LaunchAll (holds 4)",
+      " 1.88 turret: on target when the fire step began (firing from (59, 21) at the low-end CELL) (holds 3)",
+      " 1.88 misses volley 1: this volley goes wide (forced fallback) (holds 3)",
+      " 1.90 miss: height POLLEN robot 1",
+      " 2.38 miss: height POLLEN robot 1",
+      " 2.84 miss: height POLLEN robot 1",
+      " 2.88 miss: shot-wide POLLEN robot 1",
+      " 3.28 path to WALL_FLOWER_STAGING (holds 0)",
+      " 3.30 miss: height POLLEN robot 1",
+      " 3.36 miss: shot-wide POLLEN robot 1",
+      " 3.82 miss: shot-wide POLLEN robot 1",
+      " 4.28 miss: shot-wide POLLEN robot 1",
+      " 5.06 command PickFlower (holds 0)",
+      " 6.04 drives into a FLOWER at (13.1, 47.4) heading 180",
+      " 6.04 miss: interval POLLEN robot 1",
+      " 6.10 miss: interval POLLEN robot 1",
+      " 6.34 miss: interval POLLEN robot 1",
+      " 6.40 miss: interval POLLEN robot 1",
+      " 6.62 miss: interval POLLEN robot 1",
+      " 6.70 miss: interval POLLEN robot 1",
+      " 6.92 miss: interval POLLEN robot 1",
+      " 7.00 miss: interval POLLEN robot 1",
+      " 7.64 PickFlower: 1 more taken, a full load (best case) (holds 4)",
+      " 7.64 path BACKWARD to LEFT_AUTO_HIVE (holds 4)",
+      " 9.62 turret: switched to the high-end CELL at y 91.2 (holds 4)",
+      " 9.74 turret: on target 0.12 s after the side switch (holds 4)",
+      "10.70 wait Wait for TIP or CELL up (holds 4)",
+      "11.46 Wait for TIP or CELL up: 750 ms passed after 0.76 s (holds 4)",
+      "11.46 path to RIGHT_AUTO_HIVE (holds 4)",
+      "13.52 turret: switched to the low-end CELL at y 50.5 (holds 4)",
+      "14.72 turret: on target 1.20 s after the side switch (holds 4)",
+      "15.40 wait RIGHT CELL still up? (holds 4)",
+      "15.42 RIGHT CELL still up?: CellUp after 0.02 s (holds 4)",
+      "15.42 command LaunchAll (holds 4)",
+      "15.42 turret: the fire step began 1.9 s after the side switch (holds 4)",
+      "16.48 turret: on target when the fire step began (firing from (59, 21) at the low-end CELL) (holds 3)",
+      "16.50 miss: height POLLEN robot 1",
+      "16.96 miss: height POLLEN robot 1",
+      "17.44 miss: height POLLEN robot 1",
+      "17.90 path to RIGHT_PARK_WALL (holds 0)",
+      "17.92 miss: height POLLEN robot 1",
+      "21.72 turret: switched to the high-end CELL at y 90.6 (holds 0)",
+      "21.84 turret: on target 0.12 s after the side switch (holds 0)",
+      "26.30 miss: beside POLLEN robot 1"
+     ]
+    },
+    {
+     "auto": "partner-leave-park",
+     "launched": 0,
+     "finishedAt": 3.12,
+     "leave": true,
+     "park": true,
+     "illegalStart": null,
+     "crossedAt": null,
+     "hitHiveAt": null,
+     "hitFlowerAt": 1.44,
+     "pushedIn": null,
+     "pushStartedAt": null,
+     "pushEndedAt": null,
+     "pushingS": null,
+     "waits": [
+      {
+       "label": "Leaves at 1 s (Belding and Fruitport LEAVE-PARK partners moved at 0.5 to 2 s)",
+       "startedAt": 0,
+       "outcome": "timed out",
+       "fired": false,
+       "after": 1,
+       "at": 1
+      }
+     ],
+     "timeline": [
+      " 0.00 wait Leaves at 1 s (Belding and Fruitport LEAVE-PARK partners moved at 0.5 to 2 s) (holds 0)",
+      " 1.00 Leaves at 1 s (Belding and Fruitport LEAVE-PARK partners moved at 0.5 to 2 s): 1000 ms passed after 1.00 s (holds 0)",
+      " 1.02 path to PARTNER_PARK (holds 0)",
+      " 1.44 drives into a FLOWER at (58.5, 132.6) heading 276"
+     ]
+    }
+   ],
+   "summary": "r-solo + partner-leave-park RED: launched 8, scored 4, HIVE tipped at 22.4 s; r-solo launched 8, finished at 21.7 s, LEAVE yes, PARK yes, DRIVES INTO A FLOWER at 6.0 s; partner-leave-park launched 0, finished at 3.1 s, LEAVE yes, PARK yes, DRIVES INTO A FLOWER at 1.4 s; 36 AUTO points; TELEOP starts with the raised CELL 0% loaded and 1 held"
+  },
+  {
+   "seed": 2,
+   "log": "seed-2.wpilog",
+   "points": 36,
+   "autoTips": 1,
+   "tipsAt": [
+    21.2
+   ],
+   "launched": 8,
+   "scored": 4,
+   "cellLoad": 0,
+   "held": 1,
+   "robotsCollidedAt": null,
+   "g409": 0,
+   "robots": [
+    {
+     "auto": "r-solo",
+     "launched": 8,
+     "finishedAt": 21.68,
+     "leave": true,
+     "park": true,
+     "illegalStart": null,
+     "crossedAt": null,
+     "hitHiveAt": null,
+     "hitFlowerAt": 6.04,
+     "pushedIn": null,
+     "pushStartedAt": null,
+     "pushEndedAt": null,
+     "pushingS": null,
+     "waits": [
+      {
+       "label": "Wait for TIP or CELL up",
+       "startedAt": 10.7,
+       "outcome": "timed out",
+       "fired": false,
+       "after": 0.76,
+       "at": 11.46
+      },
+      {
+       "label": "RIGHT CELL still up?",
+       "startedAt": 15.4,
+       "outcome": "CellUp",
+       "fired": true,
+       "after": 0.02,
+       "at": 15.42
+      }
+     ],
+     "timeline": [
+      " 0.00 INIT pick: NECTAR = ON (holds 4)",
+      " 0.00 command SpinUp (holds 4)",
+      " 0.00 path to RIGHT_AUTO_HIVE (holds 4)",
+      " 0.70 command LaunchAll (holds 4)",
+      " 1.88 turret: on target when the fire step began (firing from (59, 21) at the low-end CELL) (holds 3)",
+      " 1.88 misses volley 1: this volley goes wide (forced fallback) (holds 3)",
+      " 1.90 miss: height POLLEN robot 1",
+      " 2.38 miss: height POLLEN robot 1",
+      " 2.84 miss: height POLLEN robot 1",
+      " 2.88 miss: shot-wide POLLEN robot 1",
+      " 3.28 path to WALL_FLOWER_STAGING (holds 0)",
+      " 3.30 miss: height POLLEN robot 1",
+      " 3.36 miss: shot-wide POLLEN robot 1",
+      " 3.82 miss: shot-wide POLLEN robot 1",
+      " 4.28 miss: shot-wide POLLEN robot 1",
+      " 5.06 command PickFlower (holds 0)",
+      " 6.04 drives into a FLOWER at (13.1, 47.4) heading 180",
+      " 6.04 miss: interval POLLEN robot 1",
+      " 6.10 miss: interval POLLEN robot 1",
+      " 6.34 miss: interval POLLEN robot 1",
+      " 6.40 miss: interval POLLEN robot 1",
+      " 6.62 miss: interval POLLEN robot 1",
+      " 6.70 miss: interval POLLEN robot 1",
+      " 6.92 miss: interval POLLEN robot 1",
+      " 7.00 miss: interval POLLEN robot 1",
+      " 7.64 PickFlower: 1 more taken, a full load (best case) (holds 4)",
+      " 7.64 path BACKWARD to LEFT_AUTO_HIVE (holds 4)",
+      " 9.62 turret: switched to the high-end CELL at y 91.2 (holds 4)",
+      " 9.74 turret: on target 0.12 s after the side switch (holds 4)",
+      "10.70 wait Wait for TIP or CELL up (holds 4)",
+      "11.46 Wait for TIP or CELL up: 750 ms passed after 0.76 s (holds 4)",
+      "11.46 path to RIGHT_AUTO_HIVE (holds 4)",
+      "13.52 turret: switched to the low-end CELL at y 50.5 (holds 4)",
+      "14.72 turret: on target 1.20 s after the side switch (holds 4)",
+      "15.40 wait RIGHT CELL still up? (holds 4)",
+      "15.42 RIGHT CELL still up?: CellUp after 0.02 s (holds 4)",
+      "15.42 command LaunchAll (holds 4)",
+      "15.42 turret: the fire step began 1.9 s after the side switch (holds 4)",
+      "16.48 turret: on target when the fire step began (firing from (59, 21) at the low-end CELL) (holds 3)",
+      "16.50 miss: height POLLEN robot 1",
+      "16.96 miss: height POLLEN robot 1",
+      "17.44 miss: height POLLEN robot 1",
+      "17.90 path to RIGHT_PARK_WALL (holds 0)",
+      "17.92 miss: height POLLEN robot 1",
+      "21.72 turret: switched to the high-end CELL at y 90.6 (holds 0)",
+      "21.82 turret: on target 0.10 s after the side switch (holds 0)",
+      "28.52 miss: beside red NECTAR robot 1"
+     ]
+    },
+    {
+     "auto": "partner-leave-park",
+     "launched": 0,
+     "finishedAt": 3.12,
+     "leave": true,
+     "park": true,
+     "illegalStart": null,
+     "crossedAt": null,
+     "hitHiveAt": null,
+     "hitFlowerAt": 1.44,
+     "pushedIn": null,
+     "pushStartedAt": null,
+     "pushEndedAt": null,
+     "pushingS": null,
+     "waits": [
+      {
+       "label": "Leaves at 1 s (Belding and Fruitport LEAVE-PARK partners moved at 0.5 to 2 s)",
+       "startedAt": 0,
+       "outcome": "timed out",
+       "fired": false,
+       "after": 1,
+       "at": 1
+      }
+     ],
+     "timeline": [
+      " 0.00 wait Leaves at 1 s (Belding and Fruitport LEAVE-PARK partners moved at 0.5 to 2 s) (holds 0)",
+      " 1.00 Leaves at 1 s (Belding and Fruitport LEAVE-PARK partners moved at 0.5 to 2 s): 1000 ms passed after 1.00 s (holds 0)",
+      " 1.02 path to PARTNER_PARK (holds 0)",
+      " 1.44 drives into a FLOWER at (58.5, 132.6) heading 276"
+     ]
+    }
+   ],
+   "summary": "r-solo + partner-leave-park RED: launched 8, scored 4, HIVE tipped at 21.2 s; r-solo launched 8, finished at 21.7 s, LEAVE yes, PARK yes, DRIVES INTO A FLOWER at 6.0 s; partner-leave-park launched 0, finished at 3.1 s, LEAVE yes, PARK yes, DRIVES INTO A FLOWER at 1.4 s; 36 AUTO points; TELEOP starts with the raised CELL 0% loaded and 1 held"
+  },
+  {
+   "seed": 3,
+   "log": "seed-3.wpilog",
+   "points": 36,
+   "autoTips": 1,
+   "tipsAt": [
+    20.68
+   ],
+   "launched": 8,
+   "scored": 4,
+   "cellLoad": 0,
+   "held": 1,
+   "robotsCollidedAt": null,
+   "g409": 0,
+   "robots": [
+    {
+     "auto": "r-solo",
+     "launched": 8,
+     "finishedAt": 21.68,
+     "leave": true,
+     "park": true,
+     "illegalStart": null,
+     "crossedAt": null,
+     "hitHiveAt": null,
+     "hitFlowerAt": 6.04,
+     "pushedIn": null,
+     "pushStartedAt": null,
+     "pushEndedAt": null,
+     "pushingS": null,
+     "waits": [
+      {
+       "label": "Wait for TIP or CELL up",
+       "startedAt": 10.7,
+       "outcome": "timed out",
+       "fired": false,
+       "after": 0.76,
+       "at": 11.46
+      },
+      {
+       "label": "RIGHT CELL still up?",
+       "startedAt": 15.4,
+       "outcome": "CellUp",
+       "fired": true,
+       "after": 0.02,
+       "at": 15.42
+      }
+     ],
+     "timeline": [
+      " 0.00 INIT pick: NECTAR = ON (holds 4)",
+      " 0.00 command SpinUp (holds 4)",
+      " 0.00 path to RIGHT_AUTO_HIVE (holds 4)",
+      " 0.70 command LaunchAll (holds 4)",
+      " 1.88 turret: on target when the fire step began (firing from (59, 21) at the low-end CELL) (holds 3)",
+      " 1.88 misses volley 1: this volley goes wide (forced fallback) (holds 3)",
+      " 1.90 miss: height POLLEN robot 1",
+      " 2.38 miss: height POLLEN robot 1",
+      " 2.84 miss: height POLLEN robot 1",
+      " 2.88 miss: shot-wide POLLEN robot 1",
+      " 3.28 path to WALL_FLOWER_STAGING (holds 0)",
+      " 3.30 miss: height POLLEN robot 1",
+      " 3.36 miss: shot-wide POLLEN robot 1",
+      " 3.82 miss: shot-wide POLLEN robot 1",
+      " 4.28 miss: shot-wide POLLEN robot 1",
+      " 5.06 command PickFlower (holds 0)",
+      " 6.04 drives into a FLOWER at (13.1, 47.4) heading 180",
+      " 6.04 miss: interval POLLEN robot 1",
+      " 6.10 miss: interval POLLEN robot 1",
+      " 6.34 miss: interval POLLEN robot 1",
+      " 6.40 miss: interval POLLEN robot 1",
+      " 6.62 miss: interval POLLEN robot 1",
+      " 6.70 miss: interval POLLEN robot 1",
+      " 6.92 miss: interval POLLEN robot 1",
+      " 7.00 miss: interval POLLEN robot 1",
+      " 7.64 PickFlower: 1 more taken, a full load (best case) (holds 4)",
+      " 7.64 path BACKWARD to LEFT_AUTO_HIVE (holds 4)",
+      " 9.62 turret: switched to the high-end CELL at y 91.2 (holds 4)",
+      " 9.74 turret: on target 0.12 s after the side switch (holds 4)",
+      "10.70 wait Wait for TIP or CELL up (holds 4)",
+      "11.46 Wait for TIP or CELL up: 750 ms passed after 0.76 s (holds 4)",
+      "11.46 path to RIGHT_AUTO_HIVE (holds 4)",
+      "13.52 turret: switched to the low-end CELL at y 50.5 (holds 4)",
+      "14.72 turret: on target 1.20 s after the side switch (holds 4)",
+      "15.40 wait RIGHT CELL still up? (holds 4)",
+      "15.42 RIGHT CELL still up?: CellUp after 0.02 s (holds 4)",
+      "15.42 command LaunchAll (holds 4)",
+      "15.42 turret: the fire step began 1.9 s after the side switch (holds 4)",
+      "16.48 turret: on target when the fire step began (firing from (59, 21) at the low-end CELL) (holds 3)",
+      "16.50 miss: height POLLEN robot 1",
+      "16.96 miss: height POLLEN robot 1",
+      "17.44 miss: height POLLEN robot 1",
+      "17.90 path to RIGHT_PARK_WALL (holds 0)",
+      "17.92 miss: height POLLEN robot 1",
+      "21.72 turret: switched to the high-end CELL at y 90.6 (holds 0)",
+      "21.82 turret: on target 0.10 s after the side switch (holds 0)"
+     ]
+    },
+    {
+     "auto": "partner-leave-park",
+     "launched": 0,
+     "finishedAt": 3.12,
+     "leave": true,
+     "park": true,
+     "illegalStart": null,
+     "crossedAt": null,
+     "hitHiveAt": null,
+     "hitFlowerAt": 1.44,
+     "pushedIn": null,
+     "pushStartedAt": null,
+     "pushEndedAt": null,
+     "pushingS": null,
+     "waits": [
+      {
+       "label": "Leaves at 1 s (Belding and Fruitport LEAVE-PARK partners moved at 0.5 to 2 s)",
+       "startedAt": 0,
+       "outcome": "timed out",
+       "fired": false,
+       "after": 1,
+       "at": 1
+      }
+     ],
+     "timeline": [
+      " 0.00 wait Leaves at 1 s (Belding and Fruitport LEAVE-PARK partners moved at 0.5 to 2 s) (holds 0)",
+      " 1.00 Leaves at 1 s (Belding and Fruitport LEAVE-PARK partners moved at 0.5 to 2 s): 1000 ms passed after 1.00 s (holds 0)",
+      " 1.02 path to PARTNER_PARK (holds 0)",
+      " 1.44 drives into a FLOWER at (58.5, 132.6) heading 276"
+     ]
+    }
+   ],
+   "summary": "r-solo + partner-leave-park RED: launched 8, scored 4, HIVE tipped at 20.7 s; r-solo launched 8, finished at 21.7 s, LEAVE yes, PARK yes, DRIVES INTO A FLOWER at 6.0 s; partner-leave-park launched 0, finished at 3.1 s, LEAVE yes, PARK yes, DRIVES INTO A FLOWER at 1.4 s; 36 AUTO points; TELEOP starts with the raised CELL 0% loaded and 1 held"
+  },
+  {
+   "seed": 4,
+   "log": "seed-4.wpilog",
+   "points": 36,
+   "autoTips": 1,
+   "tipsAt": [
+    21.18
+   ],
+   "launched": 8,
+   "scored": 4,
+   "cellLoad": 0,
+   "held": 0,
+   "robotsCollidedAt": null,
+   "g409": 0,
+   "robots": [
+    {
+     "auto": "r-solo",
+     "launched": 8,
+     "finishedAt": 21.68,
+     "leave": true,
+     "park": true,
+     "illegalStart": null,
+     "crossedAt": null,
+     "hitHiveAt": null,
+     "hitFlowerAt": 6.04,
+     "pushedIn": null,
+     "pushStartedAt": null,
+     "pushEndedAt": null,
+     "pushingS": null,
+     "waits": [
+      {
+       "label": "Wait for TIP or CELL up",
+       "startedAt": 10.7,
+       "outcome": "timed out",
+       "fired": false,
+       "after": 0.76,
+       "at": 11.46
+      },
+      {
+       "label": "RIGHT CELL still up?",
+       "startedAt": 15.4,
+       "outcome": "CellUp",
+       "fired": true,
+       "after": 0.02,
+       "at": 15.42
+      }
+     ],
+     "timeline": [
+      " 0.00 INIT pick: NECTAR = ON (holds 4)",
+      " 0.00 command SpinUp (holds 4)",
+      " 0.00 path to RIGHT_AUTO_HIVE (holds 4)",
+      " 0.70 command LaunchAll (holds 4)",
+      " 1.88 turret: on target when the fire step began (firing from (59, 21) at the low-end CELL) (holds 3)",
+      " 1.88 misses volley 1: this volley goes wide (forced fallback) (holds 3)",
+      " 1.90 miss: height POLLEN robot 1",
+      " 2.38 miss: height POLLEN robot 1",
+      " 2.84 miss: height POLLEN robot 1",
+      " 2.88 miss: shot-wide POLLEN robot 1",
+      " 3.28 path to WALL_FLOWER_STAGING (holds 0)",
+      " 3.30 miss: height POLLEN robot 1",
+      " 3.36 miss: shot-wide POLLEN robot 1",
+      " 3.82 miss: shot-wide POLLEN robot 1",
+      " 4.28 miss: shot-wide POLLEN robot 1",
+      " 5.06 command PickFlower (holds 0)",
+      " 6.04 drives into a FLOWER at (13.1, 47.4) heading 180",
+      " 6.04 miss: interval POLLEN robot 1",
+      " 6.10 miss: interval POLLEN robot 1",
+      " 6.34 miss: interval POLLEN robot 1",
+      " 6.40 miss: interval POLLEN robot 1",
+      " 6.62 miss: interval POLLEN robot 1",
+      " 6.70 miss: interval POLLEN robot 1",
+      " 6.92 miss: interval POLLEN robot 1",
+      " 7.00 miss: interval POLLEN robot 1",
+      " 7.64 PickFlower: 1 more taken, a full load (best case) (holds 4)",
+      " 7.64 path BACKWARD to LEFT_AUTO_HIVE (holds 4)",
+      " 9.62 turret: switched to the high-end CELL at y 91.2 (holds 4)",
+      " 9.74 turret: on target 0.12 s after the side switch (holds 4)",
+      "10.70 wait Wait for TIP or CELL up (holds 4)",
+      "11.46 Wait for TIP or CELL up: 750 ms passed after 0.76 s (holds 4)",
+      "11.46 path to RIGHT_AUTO_HIVE (holds 4)",
+      "13.52 turret: switched to the low-end CELL at y 50.5 (holds 4)",
+      "14.72 turret: on target 1.20 s after the side switch (holds 4)",
+      "15.40 wait RIGHT CELL still up? (holds 4)",
+      "15.42 RIGHT CELL still up?: CellUp after 0.02 s (holds 4)",
+      "15.42 command LaunchAll (holds 4)",
+      "15.42 turret: the fire step began 1.9 s after the side switch (holds 4)",
+      "16.48 turret: on target when the fire step began (firing from (59, 21) at the low-end CELL) (holds 3)",
+      "16.50 miss: height POLLEN robot 1",
+      "16.96 miss: height POLLEN robot 1",
+      "17.44 miss: height POLLEN robot 1",
+      "17.90 path to RIGHT_PARK_WALL (holds 0)",
+      "17.92 miss: height POLLEN robot 1",
+      "21.72 turret: switched to the high-end CELL at y 90.6 (holds 0)",
+      "21.82 turret: on target 0.10 s after the side switch (holds 0)"
+     ]
+    },
+    {
+     "auto": "partner-leave-park",
+     "launched": 0,
+     "finishedAt": 3.12,
+     "leave": true,
+     "park": true,
+     "illegalStart": null,
+     "crossedAt": null,
+     "hitHiveAt": null,
+     "hitFlowerAt": 1.44,
+     "pushedIn": null,
+     "pushStartedAt": null,
+     "pushEndedAt": null,
+     "pushingS": null,
+     "waits": [
+      {
+       "label": "Leaves at 1 s (Belding and Fruitport LEAVE-PARK partners moved at 0.5 to 2 s)",
+       "startedAt": 0,
+       "outcome": "timed out",
+       "fired": false,
+       "after": 1,
+       "at": 1
+      }
+     ],
+     "timeline": [
+      " 0.00 wait Leaves at 1 s (Belding and Fruitport LEAVE-PARK partners moved at 0.5 to 2 s) (holds 0)",
+      " 1.00 Leaves at 1 s (Belding and Fruitport LEAVE-PARK partners moved at 0.5 to 2 s): 1000 ms passed after 1.00 s (holds 0)",
+      " 1.02 path to PARTNER_PARK (holds 0)",
+      " 1.44 drives into a FLOWER at (58.5, 132.6) heading 276"
+     ]
+    }
+   ],
+   "summary": "r-solo + partner-leave-park RED: launched 8, scored 4, HIVE tipped at 21.2 s; r-solo launched 8, finished at 21.7 s, LEAVE yes, PARK yes, DRIVES INTO A FLOWER at 6.0 s; partner-leave-park launched 0, finished at 3.1 s, LEAVE yes, PARK yes, DRIVES INTO A FLOWER at 1.4 s; 36 AUTO points; TELEOP starts with the raised CELL 0% loaded and 0 held"
+  },
+  {
+   "seed": 5,
+   "log": "seed-5.wpilog",
+   "points": 36,
+   "autoTips": 1,
+   "tipsAt": [
+    20.92
+   ],
+   "launched": 8,
+   "scored": 4,
+   "cellLoad": 0,
+   "held": 0,
+   "robotsCollidedAt": null,
+   "g409": 0,
+   "robots": [
+    {
+     "auto": "r-solo",
+     "launched": 8,
+     "finishedAt": 21.68,
+     "leave": true,
+     "park": true,
+     "illegalStart": null,
+     "crossedAt": null,
+     "hitHiveAt": null,
+     "hitFlowerAt": 6.04,
+     "pushedIn": null,
+     "pushStartedAt": null,
+     "pushEndedAt": null,
+     "pushingS": null,
+     "waits": [
+      {
+       "label": "Wait for TIP or CELL up",
+       "startedAt": 10.7,
+       "outcome": "timed out",
+       "fired": false,
+       "after": 0.76,
+       "at": 11.46
+      },
+      {
+       "label": "RIGHT CELL still up?",
+       "startedAt": 15.4,
+       "outcome": "CellUp",
+       "fired": true,
+       "after": 0.02,
+       "at": 15.42
+      }
+     ],
+     "timeline": [
+      " 0.00 INIT pick: NECTAR = ON (holds 4)",
+      " 0.00 command SpinUp (holds 4)",
+      " 0.00 path to RIGHT_AUTO_HIVE (holds 4)",
+      " 0.70 command LaunchAll (holds 4)",
+      " 1.88 turret: on target when the fire step began (firing from (59, 21) at the low-end CELL) (holds 3)",
+      " 1.88 misses volley 1: this volley goes wide (forced fallback) (holds 3)",
+      " 1.90 miss: height POLLEN robot 1",
+      " 2.38 miss: height POLLEN robot 1",
+      " 2.84 miss: height POLLEN robot 1",
+      " 2.88 miss: shot-wide POLLEN robot 1",
+      " 3.28 path to WALL_FLOWER_STAGING (holds 0)",
+      " 3.30 miss: height POLLEN robot 1",
+      " 3.36 miss: shot-wide POLLEN robot 1",
+      " 3.82 miss: shot-wide POLLEN robot 1",
+      " 4.28 miss: shot-wide POLLEN robot 1",
+      " 5.06 command PickFlower (holds 0)",
+      " 6.04 drives into a FLOWER at (13.1, 47.4) heading 180",
+      " 6.04 miss: interval POLLEN robot 1",
+      " 6.10 miss: interval POLLEN robot 1",
+      " 6.34 miss: interval POLLEN robot 1",
+      " 6.40 miss: interval POLLEN robot 1",
+      " 6.62 miss: interval POLLEN robot 1",
+      " 6.70 miss: interval POLLEN robot 1",
+      " 6.92 miss: interval POLLEN robot 1",
+      " 7.00 miss: interval POLLEN robot 1",
+      " 7.64 PickFlower: 1 more taken, a full load (best case) (holds 4)",
+      " 7.64 path BACKWARD to LEFT_AUTO_HIVE (holds 4)",
+      " 9.62 turret: switched to the high-end CELL at y 91.2 (holds 4)",
+      " 9.74 turret: on target 0.12 s after the side switch (holds 4)",
+      "10.70 wait Wait for TIP or CELL up (holds 4)",
+      "11.46 Wait for TIP or CELL up: 750 ms passed after 0.76 s (holds 4)",
+      "11.46 path to RIGHT_AUTO_HIVE (holds 4)",
+      "13.52 turret: switched to the low-end CELL at y 50.5 (holds 4)",
+      "14.72 turret: on target 1.20 s after the side switch (holds 4)",
+      "15.40 wait RIGHT CELL still up? (holds 4)",
+      "15.42 RIGHT CELL still up?: CellUp after 0.02 s (holds 4)",
+      "15.42 command LaunchAll (holds 4)",
+      "15.42 turret: the fire step began 1.9 s after the side switch (holds 4)",
+      "16.48 turret: on target when the fire step began (firing from (59, 21) at the low-end CELL) (holds 3)",
+      "16.50 miss: height POLLEN robot 1",
+      "16.96 miss: height POLLEN robot 1",
+      "17.44 miss: height POLLEN robot 1",
+      "17.90 path to RIGHT_PARK_WALL (holds 0)",
+      "17.92 miss: height POLLEN robot 1",
+      "21.72 turret: switched to the high-end CELL at y 90.6 (holds 0)",
+      "21.82 turret: on target 0.10 s after the side switch (holds 0)"
+     ]
+    },
+    {
+     "auto": "partner-leave-park",
+     "launched": 0,
+     "finishedAt": 3.12,
+     "leave": true,
+     "park": true,
+     "illegalStart": null,
+     "crossedAt": null,
+     "hitHiveAt": null,
+     "hitFlowerAt": 1.44,
+     "pushedIn": null,
+     "pushStartedAt": null,
+     "pushEndedAt": null,
+     "pushingS": null,
+     "waits": [
+      {
+       "label": "Leaves at 1 s (Belding and Fruitport LEAVE-PARK partners moved at 0.5 to 2 s)",
+       "startedAt": 0,
+       "outcome": "timed out",
+       "fired": false,
+       "after": 1,
+       "at": 1
+      }
+     ],
+     "timeline": [
+      " 0.00 wait Leaves at 1 s (Belding and Fruitport LEAVE-PARK partners moved at 0.5 to 2 s) (holds 0)",
+      " 1.00 Leaves at 1 s (Belding and Fruitport LEAVE-PARK partners moved at 0.5 to 2 s): 1000 ms passed after 1.00 s (holds 0)",
+      " 1.02 path to PARTNER_PARK (holds 0)",
+      " 1.44 drives into a FLOWER at (58.5, 132.6) heading 276"
+     ]
+    }
+   ],
+   "summary": "r-solo + partner-leave-park RED: launched 8, scored 4, HIVE tipped at 20.9 s; r-solo launched 8, finished at 21.7 s, LEAVE yes, PARK yes, DRIVES INTO A FLOWER at 6.0 s; partner-leave-park launched 0, finished at 3.1 s, LEAVE yes, PARK yes, DRIVES INTO A FLOWER at 1.4 s; 36 AUTO points; TELEOP starts with the raised CELL 0% loaded and 0 held"
+  }
+ ],
+ "auto": "r-solo",
+ "commit": "d6f5224b3273731f28e002c12ce50739a036513b",
+ "branch": "auto/sim-playbook-2026-12-05",
+ "pp": "TeamCode/autos/r-solo.pp",
+ "runUrl": "https://github.com/Mona-Shores-FTC-Robotics/biobuzz/actions/runs/47495364972",
+ "finishedAt": "2026-12-05T08:16:14.347511+00:00",
+ "request": {
+  "pp": "TeamCode/autos/r-solo.pp",
+  "spec": "RSoloAuto",
+  "design": "real robot",
+  "partnerDesign": null,
+  "partnerSpeed": null,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "partnerSeeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "alliance": "RED",
+  "calibration": "belding",
+  "partners": [
+   {
+    "name": "LEAVE-PARK (seen 11 of 32)",
+    "partner": "PartnerLeaveParkAuto"
+   },
+   {
+    "name": "NECTAR OFF (POLLEN only, the INIT default): LEAVE-PARK (seen 11 of 32)",
+    "partner": "PartnerLeaveParkAuto",
+    "humanAimRolls": "none",
+    "picks": {
+     "NECTAR": "OFF"
+    }
+   },
+   {
+    "name": "STILL in the corner (seen 4 of 32)",
+    "partner": "PartnerStillAuto"
+   },
+   {
+    "name": "parks at the LOADING ZONE's HIVE end by 3 s (the cost: contact at our park, no NECTAR rolled)",
+    "partner": "PartnerLeaveParkHiveEndAuto"
+   },
+   {
+    "name": "dead on its start (never seen)",
+    "partner": "PartnerLBrokenDownAuto"
+   },
+   {
+    "name": "still on its start at 15 s, then parks (never seen; why the ask is off the start by 8 s)",
+    "partner": "PartnerPark1Auto"
+   },
+   {
+    "name": "contingency: our preloads miss, partner LEAVE-PARK",
+    "partner": "PartnerLeaveParkAuto",
+    "oursFails": "misses preloads"
+   },
+   {
+    "name": "contingency: our preloads miss, partner STILL in the corner",
+    "partner": "PartnerStillAuto",
+    "oursFails": "misses preloads"
+   },
+   {
+    "name": "contingency: our preloads miss, partner dead on its start (never seen)",
+    "partner": "PartnerLBrokenDownAuto",
+    "oursFails": "misses preloads"
+   }
+  ],
+  "metadata": {
+   "AutoSource": "r-solo.pp",
+   "SavedBy": "dustinhans; the drive to RIGHT_AUTO_HIVE turns clear of the centre line",
+   "SavedAt": "2026-11-18T21:08:00+00:00",
+   "SimNote": "Re-run on master 1833ef0 for the Auto Playbook (5 Dec 2026): drawing and timing changes of 4 Dec",
+   "SourceCommit": "d6f5224b3273731f28e002c12ce50739a036513b",
+   "SourceBranch": "auto/sim-playbook-2026-12-05",
+   "SourcePath": "TeamCode/autos/r-solo.pp",
+   "SimRun": "https://github.com/Mona-Shores-FTC-Robotics/biobuzz/actions/runs/47495364972"
+  },
+  "usual": true,
+  "scenario": "best",
+  "humanAimRolls": "40.2,120.8,215|8,98.3|24|facing",
+  "picks": {
+   "NECTAR": "ON"
+  }
+ },
+ "typicalSeed": 3,
+ "bestSeed": 3,
+ "logs": {
+  "3": "r-solo-d6f5224-partner-leave-park-contingency-our-preloads-miss-partner-leave-park-seed-3.wpilog"
+ },
+ "folder": "partner-leave-park/contingency-our-preloads-miss-partner-leave-park"
+}

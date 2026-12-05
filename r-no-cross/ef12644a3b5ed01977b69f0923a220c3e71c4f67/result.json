@@ -1,0 +1,4984 @@
+{
+ "designs": [
+  "real robot",
+  "real robot, turret locked forward",
+  "real robot, POLLEN only",
+  "real robot, turret locked forward, POLLEN only",
+  "19429",
+  "20245"
+ ],
+ "robot": "19429",
+ "scenario": "best",
+ "humanAimRolls": "40.2,120.8,215|8,98.3|24|facing",
+ "calibration": "belding",
+ "spec": "RNoCrossAuto",
+ "design": "19429",
+ "partnerDesign": "20245",
+ "alliance": "RED",
+ "entry": {
+  "name": "alone",
+  "folder": "",
+  "spec": "RNoCrossAuto",
+  "partner": null,
+  "partnerSource": null,
+  "timing": null,
+  "timingSlug": null,
+  "lastShotS": null,
+  "partnerWaitUntilS": null,
+  "fails": null,
+  "pushable": false,
+  "oursFails": null,
+  "picks": null,
+  "partnerPicks": null,
+  "rows": [
+   {
+    "seed": 1,
+    "log": "seed-1.wpilog",
+    "points": 28,
+    "launched": 4,
+    "partnerLaunched": null,
+    "launchedAtDownCell": 0,
+    "partnerLaunchedAtDownCell": null,
+    "partnerLastShotAt": null,
+    "tipsAt": [
+     7.62
+    ],
+    "autoTips": 1,
+    "wait": {
+     "label": "Wait for TIP or CELL up",
+     "startedAt": 9.72,
+     "outcome": "20.0 s on the match clock",
+     "fired": false,
+     "after": 10.28,
+     "at": 20
+    },
+    "firstCellUpAt": null,
+    "hasPartnerWait": true,
+    "waits": [
+     {
+      "label": "Wait for TIP or CELL up",
+      "startedAt": 9.72,
+      "outcome": "20.0 s on the match clock",
+      "fired": false,
+      "after": 10.28,
+      "at": 20
+     },
+     {
+      "label": "RIGHT CELL up by 23 s?",
+      "startedAt": 20,
+      "outcome": "23.0 s on the match clock",
+      "fired": false,
+      "after": 3,
+      "at": 23
+     }
+    ],
+    "robotsCollidedAt": null,
+    "parked": true,
+    "partnerParked": null,
+    "partnerLeave": null,
+    "autoLeaveParkPoints": 8,
+    "swarm": "needs both end PARKs",
+    "partnerPushedIn": null,
+    "pushingS": null,
+    "finishedAt": 25.66,
+    "partnerFinishedAt": null,
+    "g409": 0,
+    "tipsBy30": 1,
+    "hitHiveAt": null,
+    "partnerHitHiveAt": null,
+    "crossedAt": null,
+    "partnerCrossedAt": null,
+    "againstLoopAt": null,
+    "againstLoopLane": null,
+    "partnerAgainstLoopAt": null,
+    "partnerAgainstLoopLane": null
+   },
+   {
+    "seed": 2,
+    "log": "seed-2.wpilog",
+    "points": 28,
+    "launched": 4,
+    "partnerLaunched": null,
+    "launchedAtDownCell": 0,
+    "partnerLaunchedAtDownCell": null,
+    "partnerLastShotAt": null,
+    "tipsAt": [
+     6.46
+    ],
+    "autoTips": 1,
+    "wait": {
+     "label": "Wait for TIP or CELL up",
+     "startedAt": 9.72,
+     "outcome": "20.0 s on the match clock",
+     "fired": false,
+     "after": 10.28,
+     "at": 20
+    },
+    "firstCellUpAt": null,
+    "hasPartnerWait": true,
+    "waits": [
+     {
+      "label": "Wait for TIP or CELL up",
+      "startedAt": 9.72,
+      "outcome": "20.0 s on the match clock",
+      "fired": false,
+      "after": 10.28,
+      "at": 20
+     },
+     {
+      "label": "RIGHT CELL up by 23 s?",
+      "startedAt": 20,
+      "outcome": "23.0 s on the match clock",
+      "fired": false,
+      "after": 3,
+      "at": 23
+     }
+    ],
+    "robotsCollidedAt": null,
+    "parked": true,
+    "partnerParked": null,
+    "partnerLeave": null,
+    "autoLeaveParkPoints": 8,
+    "swarm": "needs both end PARKs",
+    "partnerPushedIn": null,
+    "pushingS": null,
+    "finishedAt": 25.66,
+    "partnerFinishedAt": null,
+    "g409": 0,
+    "tipsBy30": 1,
+    "hitHiveAt": null,
+    "partnerHitHiveAt": null,
+    "crossedAt": null,
+    "partnerCrossedAt": null,
+    "againstLoopAt": null,
+    "againstLoopLane": null,
+    "partnerAgainstLoopAt": null,
+    "partnerAgainstLoopLane": null
+   },
+   {
+    "seed": 3,
+    "log": "seed-3.wpilog",
+    "points": 28,
+    "launched": 4,
+    "partnerLaunched": null,
+    "launchedAtDownCell": 0,
+    "partnerLaunchedAtDownCell": null,
+    "partnerLastShotAt": null,
+    "tipsAt": [
+     5.94
+    ],
+    "autoTips": 1,
+    "wait": {
+     "label": "Wait for TIP or CELL up",
+     "startedAt": 9.72,
+     "outcome": "20.0 s on the match clock",
+     "fired": false,
+     "after": 10.28,
+     "at": 20
+    },
+    "firstCellUpAt": null,
+    "hasPartnerWait": true,
+    "waits": [
+     {
+      "label": "Wait for TIP or CELL up",
+      "startedAt": 9.72,
+      "outcome": "20.0 s on the match clock",
+      "fired": false,
+      "after": 10.28,
+      "at": 20
+     },
+     {
+      "label": "RIGHT CELL up by 23 s?",
+      "startedAt": 20,
+      "outcome": "23.0 s on the match clock",
+      "fired": false,
+      "after": 3,
+      "at": 23
+     }
+    ],
+    "robotsCollidedAt": null,
+    "parked": true,
+    "partnerParked": null,
+    "partnerLeave": null,
+    "autoLeaveParkPoints": 8,
+    "swarm": "needs both end PARKs",
+    "partnerPushedIn": null,
+    "pushingS": null,
+    "finishedAt": 25.66,
+    "partnerFinishedAt": null,
+    "g409": 0,
+    "tipsBy30": 1,
+    "hitHiveAt": null,
+    "partnerHitHiveAt": null,
+    "crossedAt": null,
+    "partnerCrossedAt": null,
+    "againstLoopAt": null,
+    "againstLoopLane": null,
+    "partnerAgainstLoopAt": null,
+    "partnerAgainstLoopLane": null
+   },
+   {
+    "seed": 4,
+    "log": "seed-4.wpilog",
+    "points": 28,
+    "launched": 4,
+    "partnerLaunched": null,
+    "launchedAtDownCell": 0,
+    "partnerLaunchedAtDownCell": null,
+    "partnerLastShotAt": null,
+    "tipsAt": [
+     6.44
+    ],
+    "autoTips": 1,
+    "wait": {
+     "label": "Wait for TIP or CELL up",
+     "startedAt": 9.72,
+     "outcome": "20.0 s on the match clock",
+     "fired": false,
+     "after": 10.28,
+     "at": 20
+    },
+    "firstCellUpAt": null,
+    "hasPartnerWait": true,
+    "waits": [
+     {
+      "label": "Wait for TIP or CELL up",
+      "startedAt": 9.72,
+      "outcome": "20.0 s on the match clock",
+      "fired": false,
+      "after": 10.28,
+      "at": 20
+     },
+     {
+      "label": "RIGHT CELL up by 23 s?",
+      "startedAt": 20,
+      "outcome": "23.0 s on the match clock",
+      "fired": false,
+      "after": 3,
+      "at": 23
+     }
+    ],
+    "robotsCollidedAt": null,
+    "parked": true,
+    "partnerParked": null,
+    "partnerLeave": null,
+    "autoLeaveParkPoints": 8,
+    "swarm": "needs both end PARKs",
+    "partnerPushedIn": null,
+    "pushingS": null,
+    "finishedAt": 25.66,
+    "partnerFinishedAt": null,
+    "g409": 0,
+    "tipsBy30": 1,
+    "hitHiveAt": null,
+    "partnerHitHiveAt": null,
+    "crossedAt": null,
+    "partnerCrossedAt": null,
+    "againstLoopAt": null,
+    "againstLoopLane": null,
+    "partnerAgainstLoopAt": null,
+    "partnerAgainstLoopLane": null
+   },
+   {
+    "seed": 5,
+    "log": "seed-5.wpilog",
+    "points": 28,
+    "launched": 4,
+    "partnerLaunched": null,
+    "launchedAtDownCell": 0,
+    "partnerLaunchedAtDownCell": null,
+    "partnerLastShotAt": null,
+    "tipsAt": [
+     6.18
+    ],
+    "autoTips": 1,
+    "wait": {
+     "label": "Wait for TIP or CELL up",
+     "startedAt": 9.72,
+     "outcome": "20.0 s on the match clock",
+     "fired": false,
+     "after": 10.28,
+     "at": 20
+    },
+    "firstCellUpAt": null,
+    "hasPartnerWait": true,
+    "waits": [
+     {
+      "label": "Wait for TIP or CELL up",
+      "startedAt": 9.72,
+      "outcome": "20.0 s on the match clock",
+      "fired": false,
+      "after": 10.28,
+      "at": 20
+     },
+     {
+      "label": "RIGHT CELL up by 23 s?",
+      "startedAt": 20,
+      "outcome": "23.0 s on the match clock",
+      "fired": false,
+      "after": 3,
+      "at": 23
+     }
+    ],
+    "robotsCollidedAt": null,
+    "parked": true,
+    "partnerParked": null,
+    "partnerLeave": null,
+    "autoLeaveParkPoints": 8,
+    "swarm": "needs both end PARKs",
+    "partnerPushedIn": null,
+    "pushingS": null,
+    "finishedAt": 25.66,
+    "partnerFinishedAt": null,
+    "g409": 0,
+    "tipsBy30": 1,
+    "hitHiveAt": null,
+    "partnerHitHiveAt": null,
+    "crossedAt": null,
+    "partnerCrossedAt": null,
+    "againstLoopAt": null,
+    "againstLoopLane": null,
+    "partnerAgainstLoopAt": null,
+    "partnerAgainstLoopLane": null
+   }
+  ],
+  "runs": 5,
+  "meanPoints": 28
+ },
+ "runs": [
+  {
+   "seed": 1,
+   "log": "seed-1.wpilog",
+   "points": 28,
+   "autoTips": 1,
+   "tipsAt": [
+    7.62
+   ],
+   "launched": 4,
+   "scored": 4,
+   "cellLoad": 0,
+   "held": 4,
+   "robotsCollidedAt": null,
+   "g409": 0,
+   "robots": [
+    {
+     "auto": "r-no-cross",
+     "launched": 4,
+     "finishedAt": 25.66,
+     "leave": true,
+     "park": true,
+     "illegalStart": null,
+     "crossedAt": null,
+     "hitHiveAt": null,
+     "hitFlowerAt": 5.92,
+     "pushedIn": null,
+     "pushStartedAt": null,
+     "pushEndedAt": null,
+     "pushingS": null,
+     "waits": [
+      {
+       "label": "Wait for TIP or CELL up",
+       "startedAt": 9.72,
+       "outcome": "20.0 s on the match clock",
+       "fired": false,
+       "after": 10.28,
+       "at": 20
+      },
+      {
+       "label": "RIGHT CELL up by 23 s?",
+       "startedAt": 20,
+       "outcome": "23.0 s on the match clock",
+       "fired": false,
+       "after": 3,
+       "at": 23
+      }
+     ],
+     "timeline": [
+      " 0.00 command SpinUp (holds 4)",
+      " 0.00 path to RIGHT_AUTO_HIVE (holds 4)",
+      " 0.70 command LaunchAll (holds 4)",
+      " 1.84 turret: on target when the fire step began (firing from (59, 21) at the low-end CELL) (holds 3)",
+      " 1.86 miss: height POLLEN robot 1",
+      " 2.30 miss: height POLLEN robot 1",
+      " 2.74 miss: height POLLEN robot 1",
+      " 3.16 path RIGHT_AUTO_HIVE to WALL_FLOWER_STAGING (holds 0)",
+      " 3.18 miss: height POLLEN robot 1",
+      " 4.94 command PickFlower (holds 0)",
+      " 5.92 drives into a FLOWER at (13.1, 47.4) heading 180",
+      " 5.92 miss: interval POLLEN robot 1",
+      " 5.98 miss: interval POLLEN robot 1",
+      " 6.22 miss: interval POLLEN robot 1",
+      " 6.28 miss: interval POLLEN robot 1",
+      " 6.50 miss: interval POLLEN robot 1",
+      " 6.58 miss: interval POLLEN robot 1",
+      " 6.80 miss: interval POLLEN robot 1",
+      " 6.88 miss: interval POLLEN robot 1",
+      " 7.10 miss: interval POLLEN robot 1",
+      " 7.40 miss: interval POLLEN robot 1",
+      " 8.18 path WALL_FLOWER_STAGING to RIGHT_AUTO_OFFSET (holds 4)",
+      " 9.72 wait Wait for TIP or CELL up (holds 4)",
+      "20.00 Wait for TIP or CELL up: 20.0 s on the match clock after 10.28 s (holds 4)",
+      "20.00 wait RIGHT CELL up by 23 s? (holds 4)",
+      "23.00 RIGHT CELL up by 23 s?: 23.0 s on the match clock after 3.00 s (holds 4)",
+      "23.00 path to RIGHT_PARK (holds 4)",
+      "25.52 turret: switched to the high-end CELL at y 90.7 (holds 4)",
+      "25.64 turret: on target 0.12 s after the side switch (holds 4)"
+     ]
+    }
+   ],
+   "summary": "r-no-cross RED: launched 4, scored 4, HIVE tipped at 7.6 s; finished at 25.7 s; LEAVE yes, PARK yes; TELEOP starts with the raised CELL 0% loaded and 4 held"
+  },
+  {
+   "seed": 2,
+   "log": "seed-2.wpilog",
+   "points": 28,
+   "autoTips": 1,
+   "tipsAt": [
+    6.46
+   ],
+   "launched": 4,
+   "scored": 4,
+   "cellLoad": 0,
+   "held": 4,
+   "robotsCollidedAt": null,
+   "g409": 0,
+   "robots": [
+    {
+     "auto": "r-no-cross",
+     "launched": 4,
+     "finishedAt": 25.66,
+     "leave": true,
+     "park": true,
+     "illegalStart": null,
+     "crossedAt": null,
+     "hitHiveAt": null,
+     "hitFlowerAt": 5.92,
+     "pushedIn": null,
+     "pushStartedAt": null,
+     "pushEndedAt": null,
+     "pushingS": null,
+     "waits": [
+      {
+       "label": "Wait for TIP or CELL up",
+       "startedAt": 9.72,
+       "outcome": "20.0 s on the match clock",
+       "fired": false,
+       "after": 10.28,
+       "at": 20
+      },
+      {
+       "label": "RIGHT CELL up by 23 s?",
+       "startedAt": 20,
+       "outcome": "23.0 s on the match clock",
+       "fired": false,
+       "after": 3,
+       "at": 23
+      }
+     ],
+     "timeline": [
+      " 0.00 command SpinUp (holds 4)",
+      " 0.00 path to RIGHT_AUTO_HIVE (holds 4)",
+      " 0.70 command LaunchAll (holds 4)",
+      " 1.84 turret: on target when the fire step began (firing from (59, 21) at the low-end CELL) (holds 3)",
+      " 1.86 miss: height POLLEN robot 1",
+      " 2.30 miss: height POLLEN robot 1",
+      " 2.74 miss: height POLLEN robot 1",
+      " 3.16 path RIGHT_AUTO_HIVE to WALL_FLOWER_STAGING (holds 0)",
+      " 3.18 miss: height POLLEN robot 1",
+      " 4.94 command PickFlower (holds 0)",
+      " 5.92 drives into a FLOWER at (13.1, 47.4) heading 180",
+      " 5.92 miss: interval POLLEN robot 1",
+      " 5.98 miss: interval POLLEN robot 1",
+      " 6.22 miss: interval POLLEN robot 1",
+      " 6.28 miss: interval POLLEN robot 1",
+      " 6.50 miss: interval POLLEN robot 1",
+      " 6.58 miss: interval POLLEN robot 1",
+      " 6.80 miss: interval POLLEN robot 1",
+      " 6.88 miss: interval POLLEN robot 1",
+      " 7.10 miss: interval POLLEN robot 1",
+      " 7.40 miss: interval POLLEN robot 1",
+      " 8.18 path WALL_FLOWER_STAGING to RIGHT_AUTO_OFFSET (holds 4)",
+      " 9.72 wait Wait for TIP or CELL up (holds 4)",
+      "20.00 Wait for TIP or CELL up: 20.0 s on the match clock after 10.28 s (holds 4)",
+      "20.00 wait RIGHT CELL up by 23 s? (holds 4)",
+      "23.00 RIGHT CELL up by 23 s?: 23.0 s on the match clock after 3.00 s (holds 4)",
+      "23.00 path to RIGHT_PARK (holds 4)",
+      "25.52 turret: switched to the high-end CELL at y 90.7 (holds 4)",
+      "25.64 turret: on target 0.12 s after the side switch (holds 4)"
+     ]
+    }
+   ],
+   "summary": "r-no-cross RED: launched 4, scored 4, HIVE tipped at 6.5 s; finished at 25.7 s; LEAVE yes, PARK yes; TELEOP starts with the raised CELL 0% loaded and 4 held"
+  },
+  {
+   "seed": 3,
+   "log": "seed-3.wpilog",
+   "points": 28,
+   "autoTips": 1,
+   "tipsAt": [
+    5.94
+   ],
+   "launched": 4,
+   "scored": 4,
+   "cellLoad": 0,
+   "held": 4,
+   "robotsCollidedAt": null,
+   "g409": 0,
+   "robots": [
+    {
+     "auto": "r-no-cross",
+     "launched": 4,
+     "finishedAt": 25.66,
+     "leave": true,
+     "park": true,
+     "illegalStart": null,
+     "crossedAt": null,
+     "hitHiveAt": null,
+     "hitFlowerAt": 5.92,
+     "pushedIn": null,
+     "pushStartedAt": null,
+     "pushEndedAt": null,
+     "pushingS": null,
+     "waits": [
+      {
+       "label": "Wait for TIP or CELL up",
+       "startedAt": 9.72,
+       "outcome": "20.0 s on the match clock",
+       "fired": false,
+       "after": 10.28,
+       "at": 20
+      },
+      {
+       "label": "RIGHT CELL up by 23 s?",
+       "startedAt": 20,
+       "outcome": "23.0 s on the match clock",
+       "fired": false,
+       "after": 3,
+       "at": 23
+      }
+     ],
+     "timeline": [
+      " 0.00 command SpinUp (holds 4)",
+      " 0.00 path to RIGHT_AUTO_HIVE (holds 4)",
+      " 0.70 command LaunchAll (holds 4)",
+      " 1.84 turret: on target when the fire step began (firing from (59, 21) at the low-end CELL) (holds 3)",
+      " 1.86 miss: height POLLEN robot 1",
+      " 2.30 miss: height POLLEN robot 1",
+      " 2.74 miss: height POLLEN robot 1",
+      " 3.16 path RIGHT_AUTO_HIVE to WALL_FLOWER_STAGING (holds 0)",
+      " 3.18 miss: height POLLEN robot 1",
+      " 4.94 command PickFlower (holds 0)",
+      " 5.92 drives into a FLOWER at (13.1, 47.4) heading 180",
+      " 5.92 miss: interval POLLEN robot 1",
+      " 5.98 miss: interval POLLEN robot 1",
+      " 6.22 miss: interval POLLEN robot 1",
+      " 6.28 miss: interval POLLEN robot 1",
+      " 6.50 miss: interval POLLEN robot 1",
+      " 6.58 miss: interval POLLEN robot 1",
+      " 6.80 miss: interval POLLEN robot 1",
+      " 6.88 miss: interval POLLEN robot 1",
+      " 7.10 miss: interval POLLEN robot 1",
+      " 7.40 miss: interval POLLEN robot 1",
+      " 8.18 path WALL_FLOWER_STAGING to RIGHT_AUTO_OFFSET (holds 4)",
+      " 9.72 wait Wait for TIP or CELL up (holds 4)",
+      "20.00 Wait for TIP or CELL up: 20.0 s on the match clock after 10.28 s (holds 4)",
+      "20.00 wait RIGHT CELL up by 23 s? (holds 4)",
+      "23.00 RIGHT CELL up by 23 s?: 23.0 s on the match clock after 3.00 s (holds 4)",
+      "23.00 path to RIGHT_PARK (holds 4)",
+      "25.52 turret: switched to the high-end CELL at y 90.7 (holds 4)",
+      "25.64 turret: on target 0.12 s after the side switch (holds 4)"
+     ]
+    }
+   ],
+   "summary": "r-no-cross RED: launched 4, scored 4, HIVE tipped at 5.9 s; finished at 25.7 s; LEAVE yes, PARK yes; TELEOP starts with the raised CELL 0% loaded and 4 held"
+  },
+  {
+   "seed": 4,
+   "log": "seed-4.wpilog",
+   "points": 28,
+   "autoTips": 1,
+   "tipsAt": [
+    6.44
+   ],
+   "launched": 4,
+   "scored": 4,
+   "cellLoad": 0,
+   "held": 4,
+   "robotsCollidedAt": null,
+   "g409": 0,
+   "robots": [
+    {
+     "auto": "r-no-cross",
+     "launched": 4,
+     "finishedAt": 25.66,
+     "leave": true,
+     "park": true,
+     "illegalStart": null,
+     "crossedAt": null,
+     "hitHiveAt": null,
+     "hitFlowerAt": 5.92,
+     "pushedIn": null,
+     "pushStartedAt": null,
+     "pushEndedAt": null,
+     "pushingS": null,
+     "waits": [
+      {
+       "label": "Wait for TIP or CELL up",
+       "startedAt": 9.72,
+       "outcome": "20.0 s on the match clock",
+       "fired": false,
+       "after": 10.28,
+       "at": 20
+      },
+      {
+       "label": "RIGHT CELL up by 23 s?",
+       "startedAt": 20,
+       "outcome": "23.0 s on the match clock",
+       "fired": false,
+       "after": 3,
+       "at": 23
+      }
+     ],
+     "timeline": [
+      " 0.00 command SpinUp (holds 4)",
+      " 0.00 path to RIGHT_AUTO_HIVE (holds 4)",
+      " 0.70 command LaunchAll (holds 4)",
+      " 1.84 turret: on target when the fire step began (firing from (59, 21) at the low-end CELL) (holds 3)",
+      " 1.86 miss: height POLLEN robot 1",
+      " 2.30 miss: height POLLEN robot 1",
+      " 2.74 miss: height POLLEN robot 1",
+      " 3.16 path RIGHT_AUTO_HIVE to WALL_FLOWER_STAGING (holds 0)",
+      " 3.18 miss: height POLLEN robot 1",
+      " 4.94 command PickFlower (holds 0)",
+      " 5.92 drives into a FLOWER at (13.1, 47.4) heading 180",
+      " 5.92 miss: interval POLLEN robot 1",
+      " 5.98 miss: interval POLLEN robot 1",
+      " 6.22 miss: interval POLLEN robot 1",
+      " 6.28 miss: interval POLLEN robot 1",
+      " 6.50 miss: interval POLLEN robot 1",
+      " 6.58 miss: interval POLLEN robot 1",
+      " 6.80 miss: interval POLLEN robot 1",
+      " 6.88 miss: interval POLLEN robot 1",
+      " 7.10 miss: interval POLLEN robot 1",
+      " 7.40 miss: interval POLLEN robot 1",
+      " 8.18 path WALL_FLOWER_STAGING to RIGHT_AUTO_OFFSET (holds 4)",
+      " 9.72 wait Wait for TIP or CELL up (holds 4)",
+      "20.00 Wait for TIP or CELL up: 20.0 s on the match clock after 10.28 s (holds 4)",
+      "20.00 wait RIGHT CELL up by 23 s? (holds 4)",
+      "23.00 RIGHT CELL up by 23 s?: 23.0 s on the match clock after 3.00 s (holds 4)",
+      "23.00 path to RIGHT_PARK (holds 4)",
+      "25.52 turret: switched to the high-end CELL at y 90.7 (holds 4)",
+      "25.64 turret: on target 0.12 s after the side switch (holds 4)"
+     ]
+    }
+   ],
+   "summary": "r-no-cross RED: launched 4, scored 4, HIVE tipped at 6.4 s; finished at 25.7 s; LEAVE yes, PARK yes; TELEOP starts with the raised CELL 0% loaded and 4 held"
+  },
+  {
+   "seed": 5,
+   "log": "seed-5.wpilog",
+   "points": 28,
+   "autoTips": 1,
+   "tipsAt": [
+    6.18
+   ],
+   "launched": 4,
+   "scored": 4,
+   "cellLoad": 0,
+   "held": 4,
+   "robotsCollidedAt": null,
+   "g409": 0,
+   "robots": [
+    {
+     "auto": "r-no-cross",
+     "launched": 4,
+     "finishedAt": 25.66,
+     "leave": true,
+     "park": true,
+     "illegalStart": null,
+     "crossedAt": null,
+     "hitHiveAt": null,
+     "hitFlowerAt": 5.92,
+     "pushedIn": null,
+     "pushStartedAt": null,
+     "pushEndedAt": null,
+     "pushingS": null,
+     "waits": [
+      {
+       "label": "Wait for TIP or CELL up",
+       "startedAt": 9.72,
+       "outcome": "20.0 s on the match clock",
+       "fired": false,
+       "after": 10.28,
+       "at": 20
+      },
+      {
+       "label": "RIGHT CELL up by 23 s?",
+       "startedAt": 20,
+       "outcome": "23.0 s on the match clock",
+       "fired": false,
+       "after": 3,
+       "at": 23
+      }
+     ],
+     "timeline": [
+      " 0.00 command SpinUp (holds 4)",
+      " 0.00 path to RIGHT_AUTO_HIVE (holds 4)",
+      " 0.70 command LaunchAll (holds 4)",
+      " 1.84 turret: on target when the fire step began (firing from (59, 21) at the low-end CELL) (holds 3)",
+      " 1.86 miss: height POLLEN robot 1",
+      " 2.30 miss: height POLLEN robot 1",
+      " 2.74 miss: height POLLEN robot 1",
+      " 3.16 path RIGHT_AUTO_HIVE to WALL_FLOWER_STAGING (holds 0)",
+      " 3.18 miss: height POLLEN robot 1",
+      " 4.94 command PickFlower (holds 0)",
+      " 5.92 drives into a FLOWER at (13.1, 47.4) heading 180",
+      " 5.92 miss: interval POLLEN robot 1",
+      " 5.98 miss: interval POLLEN robot 1",
+      " 6.22 miss: interval POLLEN robot 1",
+      " 6.28 miss: interval POLLEN robot 1",
+      " 6.50 miss: interval POLLEN robot 1",
+      " 6.58 miss: interval POLLEN robot 1",
+      " 6.80 miss: interval POLLEN robot 1",
+      " 6.88 miss: interval POLLEN robot 1",
+      " 7.10 miss: interval POLLEN robot 1",
+      " 7.40 miss: interval POLLEN robot 1",
+      " 8.18 path WALL_FLOWER_STAGING to RIGHT_AUTO_OFFSET (holds 4)",
+      " 9.72 wait Wait for TIP or CELL up (holds 4)",
+      "20.00 Wait for TIP or CELL up: 20.0 s on the match clock after 10.28 s (holds 4)",
+      "20.00 wait RIGHT CELL up by 23 s? (holds 4)",
+      "23.00 RIGHT CELL up by 23 s?: 23.0 s on the match clock after 3.00 s (holds 4)",
+      "23.00 path to RIGHT_PARK (holds 4)",
+      "25.52 turret: switched to the high-end CELL at y 90.7 (holds 4)",
+      "25.64 turret: on target 0.12 s after the side switch (holds 4)"
+     ]
+    }
+   ],
+   "summary": "r-no-cross RED: launched 4, scored 4, HIVE tipped at 6.2 s; finished at 25.7 s; LEAVE yes, PARK yes; TELEOP starts with the raised CELL 0% loaded and 4 held"
+  }
+ ],
+ "entries": [
+  {
+   "name": "alone",
+   "folder": "",
+   "spec": "RNoCrossAuto",
+   "partner": null,
+   "partnerSource": null,
+   "timing": null,
+   "timingSlug": null,
+   "lastShotS": null,
+   "partnerWaitUntilS": null,
+   "fails": null,
+   "pushable": false,
+   "oursFails": null,
+   "picks": null,
+   "partnerPicks": null,
+   "rows": [
+    {
+     "seed": 1,
+     "log": "seed-1.wpilog",
+     "points": 28,
+     "launched": 4,
+     "partnerLaunched": null,
+     "launchedAtDownCell": 0,
+     "partnerLaunchedAtDownCell": null,
+     "partnerLastShotAt": null,
+     "tipsAt": [
+      7.62
+     ],
+     "autoTips": 1,
+     "wait": {
+      "label": "Wait for TIP or CELL up",
+      "startedAt": 9.72,
+      "outcome": "20.0 s on the match clock",
+      "fired": false,
+      "after": 10.28,
+      "at": 20
+     },
+     "firstCellUpAt": null,
+     "hasPartnerWait": true,
+     "waits": [
+      {
+       "label": "Wait for TIP or CELL up",
+       "startedAt": 9.72,
+       "outcome": "20.0 s on the match clock",
+       "fired": false,
+       "after": 10.28,
+       "at": 20
+      },
+      {
+       "label": "RIGHT CELL up by 23 s?",
+       "startedAt": 20,
+       "outcome": "23.0 s on the match clock",
+       "fired": false,
+       "after": 3,
+       "at": 23
+      }
+     ],
+     "robotsCollidedAt": null,
+     "parked": true,
+     "partnerParked": null,
+     "partnerLeave": null,
+     "autoLeaveParkPoints": 8,
+     "swarm": "needs both end PARKs",
+     "partnerPushedIn": null,
+     "pushingS": null,
+     "finishedAt": 25.66,
+     "partnerFinishedAt": null,
+     "g409": 0,
+     "tipsBy30": 1,
+     "hitHiveAt": null,
+     "partnerHitHiveAt": null,
+     "crossedAt": null,
+     "partnerCrossedAt": null,
+     "againstLoopAt": null,
+     "againstLoopLane": null,
+     "partnerAgainstLoopAt": null,
+     "partnerAgainstLoopLane": null
+    },
+    {
+     "seed": 2,
+     "log": "seed-2.wpilog",
+     "points": 28,
+     "launched": 4,
+     "partnerLaunched": null,
+     "launchedAtDownCell": 0,
+     "partnerLaunchedAtDownCell": null,
+     "partnerLastShotAt": null,
+     "tipsAt": [
+      6.46
+     ],
+     "autoTips": 1,
+     "wait": {
+      "label": "Wait for TIP or CELL up",
+      "startedAt": 9.72,
+      "outcome": "20.0 s on the match clock",
+      "fired": false,
+      "after": 10.28,
+      "at": 20
+     },
+     "firstCellUpAt": null,
+     "hasPartnerWait": true,
+     "waits": [
+      {
+       "label": "Wait for TIP or CELL up",
+       "startedAt": 9.72,
+       "outcome": "20.0 s on the match clock",
+       "fired": false,
+       "after": 10.28,
+       "at": 20
+      },
+      {
+       "label": "RIGHT CELL up by 23 s?",
+       "startedAt": 20,
+       "outcome": "23.0 s on the match clock",
+       "fired": false,
+       "after": 3,
+       "at": 23
+      }
+     ],
+     "robotsCollidedAt": null,
+     "parked": true,
+     "partnerParked": null,
+     "partnerLeave": null,
+     "autoLeaveParkPoints": 8,
+     "swarm": "needs both end PARKs",
+     "partnerPushedIn": null,
+     "pushingS": null,
+     "finishedAt": 25.66,
+     "partnerFinishedAt": null,
+     "g409": 0,
+     "tipsBy30": 1,
+     "hitHiveAt": null,
+     "partnerHitHiveAt": null,
+     "crossedAt": null,
+     "partnerCrossedAt": null,
+     "againstLoopAt": null,
+     "againstLoopLane": null,
+     "partnerAgainstLoopAt": null,
+     "partnerAgainstLoopLane": null
+    },
+    {
+     "seed": 3,
+     "log": "seed-3.wpilog",
+     "points": 28,
+     "launched": 4,
+     "partnerLaunched": null,
+     "launchedAtDownCell": 0,
+     "partnerLaunchedAtDownCell": null,
+     "partnerLastShotAt": null,
+     "tipsAt": [
+      5.94
+     ],
+     "autoTips": 1,
+     "wait": {
+      "label": "Wait for TIP or CELL up",
+      "startedAt": 9.72,
+      "outcome": "20.0 s on the match clock",
+      "fired": false,
+      "after": 10.28,
+      "at": 20
+     },
+     "firstCellUpAt": null,
+     "hasPartnerWait": true,
+     "waits": [
+      {
+       "label": "Wait for TIP or CELL up",
+       "startedAt": 9.72,
+       "outcome": "20.0 s on the match clock",
+       "fired": false,
+       "after": 10.28,
+       "at": 20
+      },
+      {
+       "label": "RIGHT CELL up by 23 s?",
+       "startedAt": 20,
+       "outcome": "23.0 s on the match clock",
+       "fired": false,
+       "after": 3,
+       "at": 23
+      }
+     ],
+     "robotsCollidedAt": null,
+     "parked": true,
+     "partnerParked": null,
+     "partnerLeave": null,
+     "autoLeaveParkPoints": 8,
+     "swarm": "needs both end PARKs",
+     "partnerPushedIn": null,
+     "pushingS": null,
+     "finishedAt": 25.66,
+     "partnerFinishedAt": null,
+     "g409": 0,
+     "tipsBy30": 1,
+     "hitHiveAt": null,
+     "partnerHitHiveAt": null,
+     "crossedAt": null,
+     "partnerCrossedAt": null,
+     "againstLoopAt": null,
+     "againstLoopLane": null,
+     "partnerAgainstLoopAt": null,
+     "partnerAgainstLoopLane": null
+    },
+    {
+     "seed": 4,
+     "log": "seed-4.wpilog",
+     "points": 28,
+     "launched": 4,
+     "partnerLaunched": null,
+     "launchedAtDownCell": 0,
+     "partnerLaunchedAtDownCell": null,
+     "partnerLastShotAt": null,
+     "tipsAt": [
+      6.44
+     ],
+     "autoTips": 1,
+     "wait": {
+      "label": "Wait for TIP or CELL up",
+      "startedAt": 9.72,
+      "outcome": "20.0 s on the match clock",
+      "fired": false,
+      "after": 10.28,
+      "at": 20
+     },
+     "firstCellUpAt": null,
+     "hasPartnerWait": true,
+     "waits": [
+      {
+       "label": "Wait for TIP or CELL up",
+       "startedAt": 9.72,
+       "outcome": "20.0 s on the match clock",
+       "fired": false,
+       "after": 10.28,
+       "at": 20
+      },
+      {
+       "label": "RIGHT CELL up by 23 s?",
+       "startedAt": 20,
+       "outcome": "23.0 s on the match clock",
+       "fired": false,
+       "after": 3,
+       "at": 23
+      }
+     ],
+     "robotsCollidedAt": null,
+     "parked": true,
+     "partnerParked": null,
+     "partnerLeave": null,
+     "autoLeaveParkPoints": 8,
+     "swarm": "needs both end PARKs",
+     "partnerPushedIn": null,
+     "pushingS": null,
+     "finishedAt": 25.66,
+     "partnerFinishedAt": null,
+     "g409": 0,
+     "tipsBy30": 1,
+     "hitHiveAt": null,
+     "partnerHitHiveAt": null,
+     "crossedAt": null,
+     "partnerCrossedAt": null,
+     "againstLoopAt": null,
+     "againstLoopLane": null,
+     "partnerAgainstLoopAt": null,
+     "partnerAgainstLoopLane": null
+    },
+    {
+     "seed": 5,
+     "log": "seed-5.wpilog",
+     "points": 28,
+     "launched": 4,
+     "partnerLaunched": null,
+     "launchedAtDownCell": 0,
+     "partnerLaunchedAtDownCell": null,
+     "partnerLastShotAt": null,
+     "tipsAt": [
+      6.18
+     ],
+     "autoTips": 1,
+     "wait": {
+      "label": "Wait for TIP or CELL up",
+      "startedAt": 9.72,
+      "outcome": "20.0 s on the match clock",
+      "fired": false,
+      "after": 10.28,
+      "at": 20
+     },
+     "firstCellUpAt": null,
+     "hasPartnerWait": true,
+     "waits": [
+      {
+       "label": "Wait for TIP or CELL up",
+       "startedAt": 9.72,
+       "outcome": "20.0 s on the match clock",
+       "fired": false,
+       "after": 10.28,
+       "at": 20
+      },
+      {
+       "label": "RIGHT CELL up by 23 s?",
+       "startedAt": 20,
+       "outcome": "23.0 s on the match clock",
+       "fired": false,
+       "after": 3,
+       "at": 23
+      }
+     ],
+     "robotsCollidedAt": null,
+     "parked": true,
+     "partnerParked": null,
+     "partnerLeave": null,
+     "autoLeaveParkPoints": 8,
+     "swarm": "needs both end PARKs",
+     "partnerPushedIn": null,
+     "pushingS": null,
+     "finishedAt": 25.66,
+     "partnerFinishedAt": null,
+     "g409": 0,
+     "tipsBy30": 1,
+     "hitHiveAt": null,
+     "partnerHitHiveAt": null,
+     "crossedAt": null,
+     "partnerCrossedAt": null,
+     "againstLoopAt": null,
+     "againstLoopLane": null,
+     "partnerAgainstLoopAt": null,
+     "partnerAgainstLoopLane": null
+    }
+   ],
+   "runs": 5,
+   "meanPoints": 28
+  },
+  {
+   "name": "Everything goes smoothly",
+   "folder": "l-no-cross/everything-goes-smoothly",
+   "spec": "RNoCrossAuto,LNoCrossAuto",
+   "partner": "LNoCrossAuto",
+   "partnerSource": "l-no-cross.pp",
+   "timing": null,
+   "timingSlug": "default",
+   "lastShotS": null,
+   "partnerWaitUntilS": null,
+   "fails": null,
+   "pushable": false,
+   "oursFails": null,
+   "picks": null,
+   "partnerPicks": {
+    "if no TIP 1": "WAIT FOR PARTNER FIX"
+   },
+   "rows": [
+    {
+     "seed": 1,
+     "log": "seed-1.wpilog",
+     "points": 56,
+     "launched": 8,
+     "partnerLaunched": 8,
+     "launchedAtDownCell": 0,
+     "partnerLaunchedAtDownCell": 0,
+     "partnerLastShotAt": 14.94,
+     "tipsAt": [
+      7.62,
+      19.38
+     ],
+     "autoTips": 2,
+     "wait": {
+      "label": "Wait for TIP or CELL up",
+      "startedAt": 9.72,
+      "outcome": "CellUp",
+      "fired": true,
+      "after": 9.68,
+      "at": 19.4
+     },
+     "firstCellUpAt": 19.4,
+     "hasPartnerWait": true,
+     "waits": [
+      {
+       "label": "Wait for TIP or CELL up",
+       "startedAt": 9.72,
+       "outcome": "CellUp",
+       "fired": true,
+       "after": 9.68,
+       "at": 19.4
+      }
+     ],
+     "robotsCollidedAt": null,
+     "parked": true,
+     "partnerParked": true,
+     "partnerLeave": true,
+     "autoLeaveParkPoints": 16,
+     "swarm": "safe with one end PARK missed",
+     "partnerPushedIn": null,
+     "pushingS": null,
+     "finishedAt": 26.38,
+     "partnerFinishedAt": 28.86,
+     "g409": 0,
+     "tipsBy30": 2,
+     "hitHiveAt": null,
+     "partnerHitHiveAt": null,
+     "crossedAt": null,
+     "partnerCrossedAt": null,
+     "againstLoopAt": null,
+     "againstLoopLane": null,
+     "partnerAgainstLoopAt": null,
+     "partnerAgainstLoopLane": null
+    },
+    {
+     "seed": 2,
+     "log": "seed-2.wpilog",
+     "points": 71,
+     "launched": 12,
+     "partnerLaunched": 8,
+     "launchedAtDownCell": 0,
+     "partnerLaunchedAtDownCell": 0,
+     "partnerLastShotAt": 13.780000000000001,
+     "tipsAt": [
+      6.46,
+      18.54,
+      32.62
+     ],
+     "autoTips": 3,
+     "wait": {
+      "label": "Wait for TIP or CELL up",
+      "startedAt": 9.72,
+      "outcome": "CellUp",
+      "fired": true,
+      "after": 8.84,
+      "at": 18.56
+     },
+     "firstCellUpAt": 18.56,
+     "hasPartnerWait": true,
+     "waits": [
+      {
+       "label": "Wait for TIP or CELL up",
+       "startedAt": 9.72,
+       "outcome": "CellUp",
+       "fired": true,
+       "after": 8.84,
+       "at": 18.56
+      },
+      {
+       "label": "RIGHT CELL back up?",
+       "startedAt": 26.66,
+       "outcome": "CellUp",
+       "fired": true,
+       "after": 0.02,
+       "at": 26.68
+      }
+     ],
+     "robotsCollidedAt": null,
+     "parked": false,
+     "partnerParked": true,
+     "partnerLeave": true,
+     "autoLeaveParkPoints": 11,
+     "swarm": "safe with one end PARK missed",
+     "partnerPushedIn": null,
+     "pushingS": null,
+     "finishedAt": null,
+     "partnerFinishedAt": 28.86,
+     "g409": 0,
+     "tipsBy30": 2,
+     "hitHiveAt": null,
+     "partnerHitHiveAt": null,
+     "crossedAt": null,
+     "partnerCrossedAt": null,
+     "againstLoopAt": null,
+     "againstLoopLane": null,
+     "partnerAgainstLoopAt": null,
+     "partnerAgainstLoopLane": null
+    },
+    {
+     "seed": 3,
+     "log": "seed-3.wpilog",
+     "points": 71,
+     "launched": 12,
+     "partnerLaunched": 8,
+     "launchedAtDownCell": 0,
+     "partnerLaunchedAtDownCell": 0,
+     "partnerLastShotAt": 13.280000000000001,
+     "tipsAt": [
+      5.94,
+      18.580000000000002,
+      32.12
+     ],
+     "autoTips": 3,
+     "wait": {
+      "label": "Wait for TIP or CELL up",
+      "startedAt": 9.72,
+      "outcome": "CellUp",
+      "fired": true,
+      "after": 8.88,
+      "at": 18.6
+     },
+     "firstCellUpAt": 18.6,
+     "hasPartnerWait": true,
+     "waits": [
+      {
+       "label": "Wait for TIP or CELL up",
+       "startedAt": 9.72,
+       "outcome": "CellUp",
+       "fired": true,
+       "after": 8.88,
+       "at": 18.6
+      },
+      {
+       "label": "RIGHT CELL back up?",
+       "startedAt": 26.72,
+       "outcome": "CellUp",
+       "fired": true,
+       "after": 0.02,
+       "at": 26.74
+      }
+     ],
+     "robotsCollidedAt": null,
+     "parked": false,
+     "partnerParked": true,
+     "partnerLeave": true,
+     "autoLeaveParkPoints": 11,
+     "swarm": "safe with one end PARK missed",
+     "partnerPushedIn": null,
+     "pushingS": null,
+     "finishedAt": null,
+     "partnerFinishedAt": 28.86,
+     "g409": 0,
+     "tipsBy30": 2,
+     "hitHiveAt": null,
+     "partnerHitHiveAt": null,
+     "crossedAt": null,
+     "partnerCrossedAt": null,
+     "againstLoopAt": null,
+     "againstLoopLane": null,
+     "partnerAgainstLoopAt": null,
+     "partnerAgainstLoopLane": null
+    },
+    {
+     "seed": 4,
+     "log": "seed-4.wpilog",
+     "points": 71,
+     "launched": 12,
+     "partnerLaunched": 8,
+     "launchedAtDownCell": 0,
+     "partnerLaunchedAtDownCell": 0,
+     "partnerLastShotAt": 13.780000000000001,
+     "tipsAt": [
+      6.44,
+      17.38,
+      32.22
+     ],
+     "autoTips": 3,
+     "wait": {
+      "label": "Wait for TIP or CELL up",
+      "startedAt": 9.72,
+      "outcome": "CellUp",
+      "fired": true,
+      "after": 7.68,
+      "at": 17.4
+     },
+     "firstCellUpAt": 17.4,
+     "hasPartnerWait": true,
+     "waits": [
+      {
+       "label": "Wait for TIP or CELL up",
+       "startedAt": 9.72,
+       "outcome": "CellUp",
+       "fired": true,
+       "after": 7.68,
+       "at": 17.4
+      },
+      {
+       "label": "RIGHT CELL back up?",
+       "startedAt": 25.54,
+       "outcome": "CellUp",
+       "fired": true,
+       "after": 0.02,
+       "at": 25.56
+      }
+     ],
+     "robotsCollidedAt": null,
+     "parked": false,
+     "partnerParked": true,
+     "partnerLeave": true,
+     "autoLeaveParkPoints": 11,
+     "swarm": "safe with one end PARK missed",
+     "partnerPushedIn": null,
+     "pushingS": null,
+     "finishedAt": null,
+     "partnerFinishedAt": 28.86,
+     "g409": 0,
+     "tipsBy30": 2,
+     "hitHiveAt": null,
+     "partnerHitHiveAt": null,
+     "crossedAt": null,
+     "partnerCrossedAt": null,
+     "againstLoopAt": null,
+     "againstLoopLane": null,
+     "partnerAgainstLoopAt": null,
+     "partnerAgainstLoopLane": null
+    },
+    {
+     "seed": 5,
+     "log": "seed-5.wpilog",
+     "points": 71,
+     "launched": 12,
+     "partnerLaunched": 8,
+     "launchedAtDownCell": 0,
+     "partnerLaunchedAtDownCell": 0,
+     "partnerLastShotAt": 13.5,
+     "tipsAt": [
+      6.18,
+      17.56,
+      33.58
+     ],
+     "autoTips": 3,
+     "wait": {
+      "label": "Wait for TIP or CELL up",
+      "startedAt": 9.72,
+      "outcome": "CellUp",
+      "fired": true,
+      "after": 7.86,
+      "at": 17.58
+     },
+     "firstCellUpAt": 17.58,
+     "hasPartnerWait": true,
+     "waits": [
+      {
+       "label": "Wait for TIP or CELL up",
+       "startedAt": 9.72,
+       "outcome": "CellUp",
+       "fired": true,
+       "after": 7.86,
+       "at": 17.58
+      },
+      {
+       "label": "RIGHT CELL back up?",
+       "startedAt": 25.68,
+       "outcome": "CellUp",
+       "fired": true,
+       "after": 0.02,
+       "at": 25.7
+      }
+     ],
+     "robotsCollidedAt": null,
+     "parked": false,
+     "partnerParked": true,
+     "partnerLeave": true,
+     "autoLeaveParkPoints": 11,
+     "swarm": "safe with one end PARK missed",
+     "partnerPushedIn": null,
+     "pushingS": null,
+     "finishedAt": null,
+     "partnerFinishedAt": 28.86,
+     "g409": 0,
+     "tipsBy30": 2,
+     "hitHiveAt": null,
+     "partnerHitHiveAt": null,
+     "crossedAt": null,
+     "partnerCrossedAt": null,
+     "againstLoopAt": null,
+     "againstLoopLane": null,
+     "partnerAgainstLoopAt": null,
+     "partnerAgainstLoopLane": null
+    }
+   ],
+   "partnerDelayS": null,
+   "partnerLaunchS": null,
+   "runs": 5,
+   "meanPoints": 68,
+   "typicalSeed": 3,
+   "bestSeed": 3,
+   "logs": {
+    "3": "r-no-cross-ef12644-l-no-cross-everything-goes-smoothly-seed-3.wpilog"
+   }
+  },
+  {
+   "name": "NECTAR OFF (POLLEN only, the INIT default): Everything goes smoothly",
+   "folder": "l-no-cross/nectar-off-pollen-only-the-init-default-everything-goes-smoothly",
+   "spec": "RNoCrossAuto,LNoCrossAuto",
+   "partner": "LNoCrossAuto",
+   "partnerSource": "l-no-cross.pp",
+   "timing": null,
+   "timingSlug": "default",
+   "lastShotS": null,
+   "partnerWaitUntilS": null,
+   "fails": null,
+   "pushable": false,
+   "oursFails": null,
+   "picks": null,
+   "partnerPicks": {
+    "if no TIP 1": "WAIT FOR PARTNER FIX",
+    "NECTAR": "OFF"
+   },
+   "rows": [
+    {
+     "seed": 1,
+     "log": "seed-1.wpilog",
+     "points": 56,
+     "launched": 8,
+     "partnerLaunched": 8,
+     "launchedAtDownCell": 0,
+     "partnerLaunchedAtDownCell": 0,
+     "partnerLastShotAt": 14.94,
+     "tipsAt": [
+      7.62,
+      19.38
+     ],
+     "autoTips": 2,
+     "wait": {
+      "label": "Wait for TIP or CELL up",
+      "startedAt": 9.72,
+      "outcome": "CellUp",
+      "fired": true,
+      "after": 9.68,
+      "at": 19.4
+     },
+     "firstCellUpAt": 19.4,
+     "hasPartnerWait": true,
+     "waits": [
+      {
+       "label": "Wait for TIP or CELL up",
+       "startedAt": 9.72,
+       "outcome": "CellUp",
+       "fired": true,
+       "after": 9.68,
+       "at": 19.4
+      }
+     ],
+     "robotsCollidedAt": null,
+     "parked": true,
+     "partnerParked": true,
+     "partnerLeave": true,
+     "autoLeaveParkPoints": 16,
+     "swarm": "safe with one end PARK missed",
+     "partnerPushedIn": null,
+     "pushingS": null,
+     "finishedAt": 26.38,
+     "partnerFinishedAt": 21.68,
+     "g409": 0,
+     "tipsBy30": 2,
+     "hitHiveAt": null,
+     "partnerHitHiveAt": null,
+     "crossedAt": null,
+     "partnerCrossedAt": null,
+     "againstLoopAt": null,
+     "againstLoopLane": null,
+     "partnerAgainstLoopAt": null,
+     "partnerAgainstLoopLane": null
+    },
+    {
+     "seed": 2,
+     "log": "seed-2.wpilog",
+     "points": 71,
+     "launched": 12,
+     "partnerLaunched": 8,
+     "launchedAtDownCell": 0,
+     "partnerLaunchedAtDownCell": 0,
+     "partnerLastShotAt": 13.780000000000001,
+     "tipsAt": [
+      6.46,
+      18.54,
+      32.62
+     ],
+     "autoTips": 3,
+     "wait": {
+      "label": "Wait for TIP or CELL up",
+      "startedAt": 9.72,
+      "outcome": "CellUp",
+      "fired": true,
+      "after": 8.84,
+      "at": 18.56
+     },
+     "firstCellUpAt": 18.56,
+     "hasPartnerWait": true,
+     "waits": [
+      {
+       "label": "Wait for TIP or CELL up",
+       "startedAt": 9.72,
+       "outcome": "CellUp",
+       "fired": true,
+       "after": 8.84,
+       "at": 18.56
+      },
+      {
+       "label": "RIGHT CELL back up?",
+       "startedAt": 26.66,
+       "outcome": "CellUp",
+       "fired": true,
+       "after": 0.02,
+       "at": 26.68
+      }
+     ],
+     "robotsCollidedAt": null,
+     "parked": false,
+     "partnerParked": true,
+     "partnerLeave": true,
+     "autoLeaveParkPoints": 11,
+     "swarm": "safe with one end PARK missed",
+     "partnerPushedIn": null,
+     "pushingS": null,
+     "finishedAt": null,
+     "partnerFinishedAt": 20.52,
+     "g409": 0,
+     "tipsBy30": 2,
+     "hitHiveAt": null,
+     "partnerHitHiveAt": null,
+     "crossedAt": null,
+     "partnerCrossedAt": null,
+     "againstLoopAt": null,
+     "againstLoopLane": null,
+     "partnerAgainstLoopAt": null,
+     "partnerAgainstLoopLane": null
+    },
+    {
+     "seed": 3,
+     "log": "seed-3.wpilog",
+     "points": 71,
+     "launched": 12,
+     "partnerLaunched": 8,
+     "launchedAtDownCell": 0,
+     "partnerLaunchedAtDownCell": 0,
+     "partnerLastShotAt": 13.280000000000001,
+     "tipsAt": [
+      5.94,
+      18.580000000000002,
+      32.12
+     ],
+     "autoTips": 3,
+     "wait": {
+      "label": "Wait for TIP or CELL up",
+      "startedAt": 9.72,
+      "outcome": "CellUp",
+      "fired": true,
+      "after": 8.88,
+      "at": 18.6
+     },
+     "firstCellUpAt": 18.6,
+     "hasPartnerWait": true,
+     "waits": [
+      {
+       "label": "Wait for TIP or CELL up",
+       "startedAt": 9.72,
+       "outcome": "CellUp",
+       "fired": true,
+       "after": 8.88,
+       "at": 18.6
+      },
+      {
+       "label": "RIGHT CELL back up?",
+       "startedAt": 26.72,
+       "outcome": "CellUp",
+       "fired": true,
+       "after": 0.02,
+       "at": 26.74
+      }
+     ],
+     "robotsCollidedAt": null,
+     "parked": false,
+     "partnerParked": true,
+     "partnerLeave": true,
+     "autoLeaveParkPoints": 11,
+     "swarm": "safe with one end PARK missed",
+     "partnerPushedIn": null,
+     "pushingS": null,
+     "finishedAt": null,
+     "partnerFinishedAt": 20.7,
+     "g409": 0,
+     "tipsBy30": 2,
+     "hitHiveAt": null,
+     "partnerHitHiveAt": null,
+     "crossedAt": null,
+     "partnerCrossedAt": null,
+     "againstLoopAt": null,
+     "againstLoopLane": null,
+     "partnerAgainstLoopAt": null,
+     "partnerAgainstLoopLane": null
+    },
+    {
+     "seed": 4,
+     "log": "seed-4.wpilog",
+     "points": 71,
+     "launched": 12,
+     "partnerLaunched": 8,
+     "launchedAtDownCell": 0,
+     "partnerLaunchedAtDownCell": 0,
+     "partnerLastShotAt": 13.780000000000001,
+     "tipsAt": [
+      6.44,
+      17.38,
+      32.22
+     ],
+     "autoTips": 3,
+     "wait": {
+      "label": "Wait for TIP or CELL up",
+      "startedAt": 9.72,
+      "outcome": "CellUp",
+      "fired": true,
+      "after": 7.68,
+      "at": 17.4
+     },
+     "firstCellUpAt": 17.4,
+     "hasPartnerWait": true,
+     "waits": [
+      {
+       "label": "Wait for TIP or CELL up",
+       "startedAt": 9.72,
+       "outcome": "CellUp",
+       "fired": true,
+       "after": 7.68,
+       "at": 17.4
+      },
+      {
+       "label": "RIGHT CELL back up?",
+       "startedAt": 25.54,
+       "outcome": "CellUp",
+       "fired": true,
+       "after": 0.02,
+       "at": 25.56
+      }
+     ],
+     "robotsCollidedAt": null,
+     "parked": false,
+     "partnerParked": true,
+     "partnerLeave": true,
+     "autoLeaveParkPoints": 11,
+     "swarm": "safe with one end PARK missed",
+     "partnerPushedIn": null,
+     "pushingS": null,
+     "finishedAt": null,
+     "partnerFinishedAt": 19.42,
+     "g409": 0,
+     "tipsBy30": 2,
+     "hitHiveAt": null,
+     "partnerHitHiveAt": null,
+     "crossedAt": null,
+     "partnerCrossedAt": null,
+     "againstLoopAt": null,
+     "againstLoopLane": null,
+     "partnerAgainstLoopAt": null,
+     "partnerAgainstLoopLane": null
+    },
+    {
+     "seed": 5,
+     "log": "seed-5.wpilog",
+     "points": 71,
+     "launched": 12,
+     "partnerLaunched": 8,
+     "launchedAtDownCell": 0,
+     "partnerLaunchedAtDownCell": 0,
+     "partnerLastShotAt": 13.5,
+     "tipsAt": [
+      6.18,
+      17.56,
+      33.58
+     ],
+     "autoTips": 3,
+     "wait": {
+      "label": "Wait for TIP or CELL up",
+      "startedAt": 9.72,
+      "outcome": "CellUp",
+      "fired": true,
+      "after": 7.86,
+      "at": 17.58
+     },
+     "firstCellUpAt": 17.58,
+     "hasPartnerWait": true,
+     "waits": [
+      {
+       "label": "Wait for TIP or CELL up",
+       "startedAt": 9.72,
+       "outcome": "CellUp",
+       "fired": true,
+       "after": 7.86,
+       "at": 17.58
+      },
+      {
+       "label": "RIGHT CELL back up?",
+       "startedAt": 25.68,
+       "outcome": "CellUp",
+       "fired": true,
+       "after": 0.02,
+       "at": 25.7
+      }
+     ],
+     "robotsCollidedAt": null,
+     "parked": false,
+     "partnerParked": true,
+     "partnerLeave": true,
+     "autoLeaveParkPoints": 11,
+     "swarm": "safe with one end PARK missed",
+     "partnerPushedIn": null,
+     "pushingS": null,
+     "finishedAt": null,
+     "partnerFinishedAt": 19.6,
+     "g409": 0,
+     "tipsBy30": 2,
+     "hitHiveAt": null,
+     "partnerHitHiveAt": null,
+     "crossedAt": null,
+     "partnerCrossedAt": null,
+     "againstLoopAt": null,
+     "againstLoopLane": null,
+     "partnerAgainstLoopAt": null,
+     "partnerAgainstLoopLane": null
+    }
+   ],
+   "partnerDelayS": null,
+   "partnerLaunchS": null,
+   "runs": 5,
+   "meanPoints": 68,
+   "typicalSeed": 3,
+   "bestSeed": 3,
+   "logs": {
+    "3": "r-no-cross-ef12644-l-no-cross-nectar-off-pollen-only-the-init-default-everything-goes-smoothly-seed-3.wpilog"
+   }
+  },
+  {
+   "name": "Everything goes smoothly, R on CROSS AND FIX IT",
+   "folder": "l-no-cross/everything-goes-smoothly-r-on-cross-and-fix-it",
+   "spec": "RNoCrossAuto,LNoCrossAuto",
+   "partner": "LNoCrossAuto",
+   "partnerSource": "l-no-cross.pp",
+   "timing": null,
+   "timingSlug": "default",
+   "lastShotS": null,
+   "partnerWaitUntilS": null,
+   "fails": null,
+   "pushable": false,
+   "oursFails": null,
+   "picks": {
+    "if no TIP 2": "CROSS AND FIX IT"
+   },
+   "partnerPicks": {
+    "if no TIP 1": "WAIT FOR PARTNER FIX"
+   },
+   "rows": [
+    {
+     "seed": 1,
+     "log": "seed-1.wpilog",
+     "points": 56,
+     "launched": 8,
+     "partnerLaunched": 8,
+     "launchedAtDownCell": 0,
+     "partnerLaunchedAtDownCell": 0,
+     "partnerLastShotAt": 14.94,
+     "tipsAt": [
+      7.62,
+      19.38
+     ],
+     "autoTips": 2,
+     "wait": {
+      "label": "Wait for TIP or CELL up",
+      "startedAt": 9.72,
+      "outcome": "CellUp",
+      "fired": true,
+      "after": 9.68,
+      "at": 19.4
+     },
+     "firstCellUpAt": 19.4,
+     "hasPartnerWait": true,
+     "waits": [
+      {
+       "label": "Wait for TIP or CELL up",
+       "startedAt": 9.72,
+       "outcome": "CellUp",
+       "fired": true,
+       "after": 9.68,
+       "at": 19.4
+      }
+     ],
+     "robotsCollidedAt": null,
+     "parked": true,
+     "partnerParked": true,
+     "partnerLeave": true,
+     "autoLeaveParkPoints": 16,
+     "swarm": "safe with one end PARK missed",
+     "partnerPushedIn": null,
+     "pushingS": null,
+     "finishedAt": 26.38,
+     "partnerFinishedAt": 28.86,
+     "g409": 0,
+     "tipsBy30": 2,
+     "hitHiveAt": null,
+     "partnerHitHiveAt": null,
+     "crossedAt": null,
+     "partnerCrossedAt": null,
+     "againstLoopAt": null,
+     "againstLoopLane": null,
+     "partnerAgainstLoopAt": null,
+     "partnerAgainstLoopLane": null
+    },
+    {
+     "seed": 2,
+     "log": "seed-2.wpilog",
+     "points": 71,
+     "launched": 12,
+     "partnerLaunched": 8,
+     "launchedAtDownCell": 0,
+     "partnerLaunchedAtDownCell": 0,
+     "partnerLastShotAt": 13.780000000000001,
+     "tipsAt": [
+      6.46,
+      18.54,
+      32.62
+     ],
+     "autoTips": 3,
+     "wait": {
+      "label": "Wait for TIP or CELL up",
+      "startedAt": 9.72,
+      "outcome": "CellUp",
+      "fired": true,
+      "after": 8.84,
+      "at": 18.56
+     },
+     "firstCellUpAt": 18.56,
+     "hasPartnerWait": true,
+     "waits": [
+      {
+       "label": "Wait for TIP or CELL up",
+       "startedAt": 9.72,
+       "outcome": "CellUp",
+       "fired": true,
+       "after": 8.84,
+       "at": 18.56
+      },
+      {
+       "label": "RIGHT CELL back up?",
+       "startedAt": 26.66,
+       "outcome": "CellUp",
+       "fired": true,
+       "after": 0.02,
+       "at": 26.68
+      }
+     ],
+     "robotsCollidedAt": null,
+     "parked": false,
+     "partnerParked": true,
+     "partnerLeave": true,
+     "autoLeaveParkPoints": 11,
+     "swarm": "safe with one end PARK missed",
+     "partnerPushedIn": null,
+     "pushingS": null,
+     "finishedAt": null,
+     "partnerFinishedAt": 28.86,
+     "g409": 0,
+     "tipsBy30": 2,
+     "hitHiveAt": null,
+     "partnerHitHiveAt": null,
+     "crossedAt": null,
+     "partnerCrossedAt": null,
+     "againstLoopAt": null,
+     "againstLoopLane": null,
+     "partnerAgainstLoopAt": null,
+     "partnerAgainstLoopLane": null
+    },
+    {
+     "seed": 3,
+     "log": "seed-3.wpilog",
+     "points": 71,
+     "launched": 12,
+     "partnerLaunched": 8,
+     "launchedAtDownCell": 0,
+     "partnerLaunchedAtDownCell": 0,
+     "partnerLastShotAt": 13.280000000000001,
+     "tipsAt": [
+      5.94,
+      18.580000000000002,
+      32.12
+     ],
+     "autoTips": 3,
+     "wait": {
+      "label": "Wait for TIP or CELL up",
+      "startedAt": 9.72,
+      "outcome": "CellUp",
+      "fired": true,
+      "after": 8.88,
+      "at": 18.6
+     },
+     "firstCellUpAt": 18.6,
+     "hasPartnerWait": true,
+     "waits": [
+      {
+       "label": "Wait for TIP or CELL up",
+       "startedAt": 9.72,
+       "outcome": "CellUp",
+       "fired": true,
+       "after": 8.88,
+       "at": 18.6
+      },
+      {
+       "label": "RIGHT CELL back up?",
+       "startedAt": 26.72,
+       "outcome": "CellUp",
+       "fired": true,
+       "after": 0.02,
+       "at": 26.74
+      }
+     ],
+     "robotsCollidedAt": null,
+     "parked": false,
+     "partnerParked": true,
+     "partnerLeave": true,
+     "autoLeaveParkPoints": 11,
+     "swarm": "safe with one end PARK missed",
+     "partnerPushedIn": null,
+     "pushingS": null,
+     "finishedAt": null,
+     "partnerFinishedAt": 28.86,
+     "g409": 0,
+     "tipsBy30": 2,
+     "hitHiveAt": null,
+     "partnerHitHiveAt": null,
+     "crossedAt": null,
+     "partnerCrossedAt": null,
+     "againstLoopAt": null,
+     "againstLoopLane": null,
+     "partnerAgainstLoopAt": null,
+     "partnerAgainstLoopLane": null
+    },
+    {
+     "seed": 4,
+     "log": "seed-4.wpilog",
+     "points": 71,
+     "launched": 12,
+     "partnerLaunched": 8,
+     "launchedAtDownCell": 0,
+     "partnerLaunchedAtDownCell": 0,
+     "partnerLastShotAt": 13.780000000000001,
+     "tipsAt": [
+      6.44,
+      17.38,
+      32.22
+     ],
+     "autoTips": 3,
+     "wait": {
+      "label": "Wait for TIP or CELL up",
+      "startedAt": 9.72,
+      "outcome": "CellUp",
+      "fired": true,
+      "after": 7.68,
+      "at": 17.4
+     },
+     "firstCellUpAt": 17.4,
+     "hasPartnerWait": true,
+     "waits": [
+      {
+       "label": "Wait for TIP or CELL up",
+       "startedAt": 9.72,
+       "outcome": "CellUp",
+       "fired": true,
+       "after": 7.68,
+       "at": 17.4
+      },
+      {
+       "label": "RIGHT CELL back up?",
+       "startedAt": 25.54,
+       "outcome": "CellUp",
+       "fired": true,
+       "after": 0.02,
+       "at": 25.56
+      }
+     ],
+     "robotsCollidedAt": null,
+     "parked": false,
+     "partnerParked": true,
+     "partnerLeave": true,
+     "autoLeaveParkPoints": 11,
+     "swarm": "safe with one end PARK missed",
+     "partnerPushedIn": null,
+     "pushingS": null,
+     "finishedAt": null,
+     "partnerFinishedAt": 28.86,
+     "g409": 0,
+     "tipsBy30": 2,
+     "hitHiveAt": null,
+     "partnerHitHiveAt": null,
+     "crossedAt": null,
+     "partnerCrossedAt": null,
+     "againstLoopAt": null,
+     "againstLoopLane": null,
+     "partnerAgainstLoopAt": null,
+     "partnerAgainstLoopLane": null
+    },
+    {
+     "seed": 5,
+     "log": "seed-5.wpilog",
+     "points": 71,
+     "launched": 12,
+     "partnerLaunched": 8,
+     "launchedAtDownCell": 0,
+     "partnerLaunchedAtDownCell": 0,
+     "partnerLastShotAt": 13.5,
+     "tipsAt": [
+      6.18,
+      17.56,
+      33.58
+     ],
+     "autoTips": 3,
+     "wait": {
+      "label": "Wait for TIP or CELL up",
+      "startedAt": 9.72,
+      "outcome": "CellUp",
+      "fired": true,
+      "after": 7.86,
+      "at": 17.58
+     },
+     "firstCellUpAt": 17.58,
+     "hasPartnerWait": true,
+     "waits": [
+      {
+       "label": "Wait for TIP or CELL up",
+       "startedAt": 9.72,
+       "outcome": "CellUp",
+       "fired": true,
+       "after": 7.86,
+       "at": 17.58
+      },
+      {
+       "label": "RIGHT CELL back up?",
+       "startedAt": 25.68,
+       "outcome": "CellUp",
+       "fired": true,
+       "after": 0.02,
+       "at": 25.7
+      }
+     ],
+     "robotsCollidedAt": null,
+     "parked": false,
+     "partnerParked": true,
+     "partnerLeave": true,
+     "autoLeaveParkPoints": 11,
+     "swarm": "safe with one end PARK missed",
+     "partnerPushedIn": null,
+     "pushingS": null,
+     "finishedAt": null,
+     "partnerFinishedAt": 28.86,
+     "g409": 0,
+     "tipsBy30": 2,
+     "hitHiveAt": null,
+     "partnerHitHiveAt": null,
+     "crossedAt": null,
+     "partnerCrossedAt": null,
+     "againstLoopAt": null,
+     "againstLoopLane": null,
+     "partnerAgainstLoopAt": null,
+     "partnerAgainstLoopLane": null
+    }
+   ],
+   "partnerDelayS": null,
+   "partnerLaunchS": null,
+   "runs": 5,
+   "meanPoints": 68,
+   "typicalSeed": 3,
+   "bestSeed": 3,
+   "logs": {
+    "3": "r-no-cross-ef12644-l-no-cross-everything-goes-smoothly-r-on-cross-and-fix-it-seed-3.wpilog"
+   }
+  },
+  {
+   "name": "R's preloads miss",
+   "folder": "l-no-cross/r-s-preloads-miss",
+   "spec": "RNoCrossAuto,LNoCrossAuto",
+   "partner": "LNoCrossAuto",
+   "partnerSource": "l-no-cross.pp",
+   "timing": null,
+   "timingSlug": "default",
+   "lastShotS": null,
+   "partnerWaitUntilS": null,
+   "fails": null,
+   "pushable": false,
+   "oursFails": "misses preloads",
+   "picks": null,
+   "partnerPicks": {
+    "if no TIP 1": "WAIT FOR PARTNER FIX"
+   },
+   "rows": [
+    {
+     "seed": 1,
+     "log": "seed-1.wpilog",
+     "points": 56,
+     "launched": 8,
+     "partnerLaunched": 8,
+     "launchedAtDownCell": 0,
+     "partnerLaunchedAtDownCell": 0,
+     "partnerLastShotAt": 23.04,
+     "tipsAt": [
+      15.84,
+      27.48
+     ],
+     "autoTips": 2,
+     "wait": {
+      "label": "Wait for TIP or CELL up",
+      "startedAt": 9.72,
+      "outcome": "CellUp",
+      "fired": true,
+      "after": 0.02,
+      "at": 9.74
+     },
+     "firstCellUpAt": 9.74,
+     "hasPartnerWait": true,
+     "waits": [
+      {
+       "label": "Wait for TIP or CELL up",
+       "startedAt": 9.72,
+       "outcome": "CellUp",
+       "fired": true,
+       "after": 0.02,
+       "at": 9.74
+      },
+      {
+       "label": "RIGHT CELL back up?",
+       "startedAt": 18.06,
+       "outcome": "26.0 s on the match clock",
+       "fired": false,
+       "after": 7.94,
+       "at": 26
+      }
+     ],
+     "robotsCollidedAt": null,
+     "parked": true,
+     "partnerParked": true,
+     "partnerLeave": true,
+     "autoLeaveParkPoints": 16,
+     "swarm": "safe with one end PARK missed",
+     "partnerPushedIn": null,
+     "pushingS": null,
+     "finishedAt": 28.68,
+     "partnerFinishedAt": 25.1,
+     "g409": 0,
+     "tipsBy30": 2,
+     "hitHiveAt": null,
+     "partnerHitHiveAt": null,
+     "crossedAt": null,
+     "partnerCrossedAt": null,
+     "againstLoopAt": null,
+     "againstLoopLane": null,
+     "partnerAgainstLoopAt": null,
+     "partnerAgainstLoopLane": null
+    },
+    {
+     "seed": 2,
+     "log": "seed-2.wpilog",
+     "points": 56,
+     "launched": 8,
+     "partnerLaunched": 8,
+     "launchedAtDownCell": 0,
+     "partnerLaunchedAtDownCell": 0,
+     "partnerLastShotAt": 22.46,
+     "tipsAt": [
+      15.36,
+      27.22
+     ],
+     "autoTips": 2,
+     "wait": {
+      "label": "Wait for TIP or CELL up",
+      "startedAt": 9.72,
+      "outcome": "CellUp",
+      "fired": true,
+      "after": 0.02,
+      "at": 9.74
+     },
+     "firstCellUpAt": 9.74,
+     "hasPartnerWait": true,
+     "waits": [
+      {
+       "label": "Wait for TIP or CELL up",
+       "startedAt": 9.72,
+       "outcome": "CellUp",
+       "fired": true,
+       "after": 0.02,
+       "at": 9.74
+      },
+      {
+       "label": "RIGHT CELL back up?",
+       "startedAt": 18.06,
+       "outcome": "26.0 s on the match clock",
+       "fired": false,
+       "after": 7.94,
+       "at": 26
+      }
+     ],
+     "robotsCollidedAt": null,
+     "parked": true,
+     "partnerParked": true,
+     "partnerLeave": true,
+     "autoLeaveParkPoints": 16,
+     "swarm": "safe with one end PARK missed",
+     "partnerPushedIn": null,
+     "pushingS": null,
+     "finishedAt": 28.68,
+     "partnerFinishedAt": 24.52,
+     "g409": 0,
+     "tipsBy30": 2,
+     "hitHiveAt": null,
+     "partnerHitHiveAt": null,
+     "crossedAt": null,
+     "partnerCrossedAt": null,
+     "againstLoopAt": null,
+     "againstLoopLane": null,
+     "partnerAgainstLoopAt": null,
+     "partnerAgainstLoopLane": null
+    },
+    {
+     "seed": 3,
+     "log": "seed-3.wpilog",
+     "points": 56,
+     "launched": 8,
+     "partnerLaunched": 8,
+     "launchedAtDownCell": 0,
+     "partnerLaunchedAtDownCell": 0,
+     "partnerLastShotAt": 21.78,
+     "tipsAt": [
+      14.48,
+      27.080000000000002
+     ],
+     "autoTips": 2,
+     "wait": {
+      "label": "Wait for TIP or CELL up",
+      "startedAt": 9.72,
+      "outcome": "CellUp",
+      "fired": true,
+      "after": 0.02,
+      "at": 9.74
+     },
+     "firstCellUpAt": 9.74,
+     "hasPartnerWait": true,
+     "waits": [
+      {
+       "label": "Wait for TIP or CELL up",
+       "startedAt": 9.72,
+       "outcome": "CellUp",
+       "fired": true,
+       "after": 0.02,
+       "at": 9.74
+      },
+      {
+       "label": "RIGHT CELL back up?",
+       "startedAt": 18.06,
+       "outcome": "26.0 s on the match clock",
+       "fired": false,
+       "after": 7.94,
+       "at": 26
+      }
+     ],
+     "robotsCollidedAt": null,
+     "parked": true,
+     "partnerParked": true,
+     "partnerLeave": true,
+     "autoLeaveParkPoints": 16,
+     "swarm": "safe with one end PARK missed",
+     "partnerPushedIn": null,
+     "pushingS": null,
+     "finishedAt": 28.68,
+     "partnerFinishedAt": 23.84,
+     "g409": 0,
+     "tipsBy30": 2,
+     "hitHiveAt": null,
+     "partnerHitHiveAt": null,
+     "crossedAt": null,
+     "partnerCrossedAt": null,
+     "againstLoopAt": null,
+     "againstLoopLane": null,
+     "partnerAgainstLoopAt": null,
+     "partnerAgainstLoopLane": null
+    },
+    {
+     "seed": 4,
+     "log": "seed-4.wpilog",
+     "points": 56,
+     "launched": 8,
+     "partnerLaunched": 8,
+     "launchedAtDownCell": 0,
+     "partnerLaunchedAtDownCell": 0,
+     "partnerLastShotAt": 22.54,
+     "tipsAt": [
+      15.38,
+      26.14
+     ],
+     "autoTips": 2,
+     "wait": {
+      "label": "Wait for TIP or CELL up",
+      "startedAt": 9.72,
+      "outcome": "CellUp",
+      "fired": true,
+      "after": 0.02,
+      "at": 9.74
+     },
+     "firstCellUpAt": 9.74,
+     "hasPartnerWait": true,
+     "waits": [
+      {
+       "label": "Wait for TIP or CELL up",
+       "startedAt": 9.72,
+       "outcome": "CellUp",
+       "fired": true,
+       "after": 0.02,
+       "at": 9.74
+      },
+      {
+       "label": "RIGHT CELL back up?",
+       "startedAt": 18.06,
+       "outcome": "26.0 s on the match clock",
+       "fired": false,
+       "after": 7.94,
+       "at": 26
+      }
+     ],
+     "robotsCollidedAt": null,
+     "parked": true,
+     "partnerParked": true,
+     "partnerLeave": true,
+     "autoLeaveParkPoints": 16,
+     "swarm": "safe with one end PARK missed",
+     "partnerPushedIn": null,
+     "pushingS": null,
+     "finishedAt": 28.68,
+     "partnerFinishedAt": 24.6,
+     "g409": 0,
+     "tipsBy30": 2,
+     "hitHiveAt": null,
+     "partnerHitHiveAt": null,
+     "crossedAt": null,
+     "partnerCrossedAt": null,
+     "againstLoopAt": null,
+     "againstLoopLane": null,
+     "partnerAgainstLoopAt": null,
+     "partnerAgainstLoopLane": null
+    },
+    {
+     "seed": 5,
+     "log": "seed-5.wpilog",
+     "points": 51,
+     "launched": 12,
+     "partnerLaunched": 8,
+     "launchedAtDownCell": 0,
+     "partnerLaunchedAtDownCell": 0,
+     "partnerLastShotAt": 21.56,
+     "tipsAt": [
+      14.64,
+      25.62
+     ],
+     "autoTips": 2,
+     "wait": {
+      "label": "Wait for TIP or CELL up",
+      "startedAt": 9.72,
+      "outcome": "CellUp",
+      "fired": true,
+      "after": 0.02,
+      "at": 9.74
+     },
+     "firstCellUpAt": 9.74,
+     "hasPartnerWait": true,
+     "waits": [
+      {
+       "label": "Wait for TIP or CELL up",
+       "startedAt": 9.72,
+       "outcome": "CellUp",
+       "fired": true,
+       "after": 0.02,
+       "at": 9.74
+      },
+      {
+       "label": "RIGHT CELL back up?",
+       "startedAt": 18.06,
+       "outcome": "CellUp",
+       "fired": true,
+       "after": 7.58,
+       "at": 25.64
+      }
+     ],
+     "robotsCollidedAt": null,
+     "parked": false,
+     "partnerParked": true,
+     "partnerLeave": true,
+     "autoLeaveParkPoints": 11,
+     "swarm": "safe with one end PARK missed",
+     "partnerPushedIn": null,
+     "pushingS": null,
+     "finishedAt": null,
+     "partnerFinishedAt": 23.62,
+     "g409": 0,
+     "tipsBy30": 2,
+     "hitHiveAt": null,
+     "partnerHitHiveAt": null,
+     "crossedAt": null,
+     "partnerCrossedAt": null,
+     "againstLoopAt": null,
+     "againstLoopLane": null,
+     "partnerAgainstLoopAt": null,
+     "partnerAgainstLoopLane": null
+    }
+   ],
+   "partnerDelayS": null,
+   "partnerLaunchS": null,
+   "runs": 5,
+   "meanPoints": 55,
+   "typicalSeed": 2,
+   "bestSeed": 4,
+   "logs": {
+    "4": "r-no-cross-ef12644-l-no-cross-r-s-preloads-miss-seed-4.wpilog",
+    "2": "r-no-cross-ef12644-l-no-cross-r-s-preloads-miss-seed-2.wpilog"
+   }
+  },
+  {
+   "name": "Beside L-NoCross, our preloads miss",
+   "folder": "l-no-cross/beside-l-nocross-our-preloads-miss",
+   "spec": "RNoCrossAuto,LNoCrossAuto",
+   "partner": "LNoCrossAuto",
+   "partnerSource": "l-no-cross.pp",
+   "timing": null,
+   "timingSlug": "default",
+   "lastShotS": null,
+   "partnerWaitUntilS": null,
+   "fails": null,
+   "pushable": false,
+   "oursFails": "misses preloads",
+   "picks": null,
+   "partnerPicks": null,
+   "rows": [
+    {
+     "seed": 1,
+     "log": "seed-1.wpilog",
+     "points": 36,
+     "launched": 8,
+     "partnerLaunched": 8,
+     "launchedAtDownCell": 0,
+     "partnerLaunchedAtDownCell": 0,
+     "partnerLastShotAt": 23.66,
+     "tipsAt": [
+      16.38
+     ],
+     "autoTips": 1,
+     "wait": {
+      "label": "Wait for TIP or CELL up",
+      "startedAt": 9.72,
+      "outcome": "CellUp",
+      "fired": true,
+      "after": 0.02,
+      "at": 9.74
+     },
+     "firstCellUpAt": 9.74,
+     "hasPartnerWait": true,
+     "waits": [
+      {
+       "label": "Wait for TIP or CELL up",
+       "startedAt": 9.72,
+       "outcome": "CellUp",
+       "fired": true,
+       "after": 0.02,
+       "at": 9.74
+      },
+      {
+       "label": "RIGHT CELL back up?",
+       "startedAt": 18.06,
+       "outcome": "26.0 s on the match clock",
+       "fired": false,
+       "after": 7.94,
+       "at": 26
+      }
+     ],
+     "robotsCollidedAt": null,
+     "parked": true,
+     "partnerParked": true,
+     "partnerLeave": true,
+     "autoLeaveParkPoints": 16,
+     "swarm": "safe with one end PARK missed",
+     "partnerPushedIn": null,
+     "pushingS": null,
+     "finishedAt": 28.68,
+     "partnerFinishedAt": 25.92,
+     "g409": 0,
+     "tipsBy30": 1,
+     "hitHiveAt": null,
+     "partnerHitHiveAt": null,
+     "crossedAt": null,
+     "partnerCrossedAt": null,
+     "againstLoopAt": null,
+     "againstLoopLane": null,
+     "partnerAgainstLoopAt": null,
+     "partnerAgainstLoopLane": null
+    },
+    {
+     "seed": 2,
+     "log": "seed-2.wpilog",
+     "points": 36,
+     "launched": 8,
+     "partnerLaunched": 8,
+     "launchedAtDownCell": 0,
+     "partnerLaunchedAtDownCell": 0,
+     "partnerLastShotAt": 23.6,
+     "tipsAt": [
+      16.62
+     ],
+     "autoTips": 1,
+     "wait": {
+      "label": "Wait for TIP or CELL up",
+      "startedAt": 9.72,
+      "outcome": "CellUp",
+      "fired": true,
+      "after": 0.02,
+      "at": 9.74
+     },
+     "firstCellUpAt": 9.74,
+     "hasPartnerWait": true,
+     "waits": [
+      {
+       "label": "Wait for TIP or CELL up",
+       "startedAt": 9.72,
+       "outcome": "CellUp",
+       "fired": true,
+       "after": 0.02,
+       "at": 9.74
+      },
+      {
+       "label": "RIGHT CELL back up?",
+       "startedAt": 18.06,
+       "outcome": "26.0 s on the match clock",
+       "fired": false,
+       "after": 7.94,
+       "at": 26
+      }
+     ],
+     "robotsCollidedAt": null,
+     "parked": true,
+     "partnerParked": true,
+     "partnerLeave": true,
+     "autoLeaveParkPoints": 16,
+     "swarm": "safe with one end PARK missed",
+     "partnerPushedIn": null,
+     "pushingS": null,
+     "finishedAt": 28.68,
+     "partnerFinishedAt": 25.86,
+     "g409": 0,
+     "tipsBy30": 1,
+     "hitHiveAt": null,
+     "partnerHitHiveAt": null,
+     "crossedAt": null,
+     "partnerCrossedAt": null,
+     "againstLoopAt": null,
+     "againstLoopLane": null,
+     "partnerAgainstLoopAt": null,
+     "partnerAgainstLoopLane": null
+    },
+    {
+     "seed": 3,
+     "log": "seed-3.wpilog",
+     "points": 36,
+     "launched": 8,
+     "partnerLaunched": 8,
+     "launchedAtDownCell": 0,
+     "partnerLaunchedAtDownCell": 0,
+     "partnerLastShotAt": 23.8,
+     "tipsAt": [
+      16.4
+     ],
+     "autoTips": 1,
+     "wait": {
+      "label": "Wait for TIP or CELL up",
+      "startedAt": 9.72,
+      "outcome": "CellUp",
+      "fired": true,
+      "after": 0.02,
+      "at": 9.74
+     },
+     "firstCellUpAt": 9.74,
+     "hasPartnerWait": true,
+     "waits": [
+      {
+       "label": "Wait for TIP or CELL up",
+       "startedAt": 9.72,
+       "outcome": "CellUp",
+       "fired": true,
+       "after": 0.02,
+       "at": 9.74
+      },
+      {
+       "label": "RIGHT CELL back up?",
+       "startedAt": 18.06,
+       "outcome": "26.0 s on the match clock",
+       "fired": false,
+       "after": 7.94,
+       "at": 26
+      }
+     ],
+     "robotsCollidedAt": null,
+     "parked": true,
+     "partnerParked": true,
+     "partnerLeave": true,
+     "autoLeaveParkPoints": 16,
+     "swarm": "safe with one end PARK missed",
+     "partnerPushedIn": null,
+     "pushingS": null,
+     "finishedAt": 28.68,
+     "partnerFinishedAt": 26.060000000000002,
+     "g409": 0,
+     "tipsBy30": 1,
+     "hitHiveAt": null,
+     "partnerHitHiveAt": null,
+     "crossedAt": null,
+     "partnerCrossedAt": null,
+     "againstLoopAt": null,
+     "againstLoopLane": null,
+     "partnerAgainstLoopAt": null,
+     "partnerAgainstLoopLane": null
+    },
+    {
+     "seed": 4,
+     "log": "seed-4.wpilog",
+     "points": 36,
+     "launched": 8,
+     "partnerLaunched": 8,
+     "launchedAtDownCell": 0,
+     "partnerLaunchedAtDownCell": 0,
+     "partnerLastShotAt": 23.66,
+     "tipsAt": [
+      16.580000000000002
+     ],
+     "autoTips": 1,
+     "wait": {
+      "label": "Wait for TIP or CELL up",
+      "startedAt": 9.72,
+      "outcome": "CellUp",
+      "fired": true,
+      "after": 0.02,
+      "at": 9.74
+     },
+     "firstCellUpAt": 9.74,
+     "hasPartnerWait": true,
+     "waits": [
+      {
+       "label": "Wait for TIP or CELL up",
+       "startedAt": 9.72,
+       "outcome": "CellUp",
+       "fired": true,
+       "after": 0.02,
+       "at": 9.74
+      },
+      {
+       "label": "RIGHT CELL back up?",
+       "startedAt": 18.06,
+       "outcome": "26.0 s on the match clock",
+       "fired": false,
+       "after": 7.94,
+       "at": 26
+      }
+     ],
+     "robotsCollidedAt": null,
+     "parked": true,
+     "partnerParked": true,
+     "partnerLeave": true,
+     "autoLeaveParkPoints": 16,
+     "swarm": "safe with one end PARK missed",
+     "partnerPushedIn": null,
+     "pushingS": null,
+     "finishedAt": 28.68,
+     "partnerFinishedAt": 25.92,
+     "g409": 0,
+     "tipsBy30": 1,
+     "hitHiveAt": null,
+     "partnerHitHiveAt": null,
+     "crossedAt": null,
+     "partnerCrossedAt": null,
+     "againstLoopAt": null,
+     "againstLoopLane": null,
+     "partnerAgainstLoopAt": null,
+     "partnerAgainstLoopLane": null
+    },
+    {
+     "seed": 5,
+     "log": "seed-5.wpilog",
+     "points": 36,
+     "launched": 8,
+     "partnerLaunched": 8,
+     "launchedAtDownCell": 0,
+     "partnerLaunchedAtDownCell": 0,
+     "partnerLastShotAt": 23.7,
+     "tipsAt": [
+      16.42
+     ],
+     "autoTips": 1,
+     "wait": {
+      "label": "Wait for TIP or CELL up",
+      "startedAt": 9.72,
+      "outcome": "CellUp",
+      "fired": true,
+      "after": 0.02,
+      "at": 9.74
+     },
+     "firstCellUpAt": 9.74,
+     "hasPartnerWait": true,
+     "waits": [
+      {
+       "label": "Wait for TIP or CELL up",
+       "startedAt": 9.72,
+       "outcome": "CellUp",
+       "fired": true,
+       "after": 0.02,
+       "at": 9.74
+      },
+      {
+       "label": "RIGHT CELL back up?",
+       "startedAt": 18.06,
+       "outcome": "26.0 s on the match clock",
+       "fired": false,
+       "after": 7.94,
+       "at": 26
+      }
+     ],
+     "robotsCollidedAt": null,
+     "parked": true,
+     "partnerParked": true,
+     "partnerLeave": true,
+     "autoLeaveParkPoints": 16,
+     "swarm": "safe with one end PARK missed",
+     "partnerPushedIn": null,
+     "pushingS": null,
+     "finishedAt": 28.68,
+     "partnerFinishedAt": 25.96,
+     "g409": 0,
+     "tipsBy30": 1,
+     "hitHiveAt": null,
+     "partnerHitHiveAt": null,
+     "crossedAt": null,
+     "partnerCrossedAt": null,
+     "againstLoopAt": null,
+     "againstLoopLane": null,
+     "partnerAgainstLoopAt": null,
+     "partnerAgainstLoopLane": null
+    }
+   ],
+   "partnerDelayS": null,
+   "partnerLaunchS": null,
+   "runs": 5,
+   "meanPoints": 36,
+   "typicalSeed": 3,
+   "bestSeed": 1,
+   "logs": {
+    "1": "r-no-cross-ef12644-l-no-cross-beside-l-nocross-our-preloads-miss-seed-1.wpilog",
+    "3": "r-no-cross-ef12644-l-no-cross-beside-l-nocross-our-preloads-miss-seed-3.wpilog"
+   }
+  },
+  {
+   "name": "L's preloads miss, we CROSS AND FIX IT",
+   "folder": "l-no-cross/l-s-preloads-miss-we-cross-and-fix-it",
+   "spec": "RNoCrossAuto,LNoCrossAuto",
+   "partner": "LNoCrossAuto",
+   "partnerSource": "l-no-cross.pp",
+   "timing": null,
+   "timingSlug": "misses-preloads",
+   "lastShotS": null,
+   "partnerWaitUntilS": null,
+   "fails": "misses preloads",
+   "pushable": false,
+   "oursFails": null,
+   "picks": {
+    "if no TIP 2": "CROSS AND FIX IT"
+   },
+   "partnerPicks": {
+    "if no TIP 1": "WAIT FOR PARTNER FIX"
+   },
+   "rows": [
+    {
+     "seed": 1,
+     "log": "seed-1.wpilog",
+     "points": 56,
+     "launched": 8,
+     "partnerLaunched": 9,
+     "launchedAtDownCell": 0,
+     "partnerLaunchedAtDownCell": 0,
+     "partnerLastShotAt": 21.68,
+     "tipsAt": [
+      7.62,
+      27.86
+     ],
+     "autoTips": 2,
+     "wait": {
+      "label": "Wait for TIP or CELL up",
+      "startedAt": 9.72,
+      "outcome": "20.0 s on the match clock",
+      "fired": false,
+      "after": 10.28,
+      "at": 20
+     },
+     "firstCellUpAt": 23.46,
+     "hasPartnerWait": true,
+     "waits": [
+      {
+       "label": "Wait for TIP or CELL up",
+       "startedAt": 9.72,
+       "outcome": "20.0 s on the match clock",
+       "fired": false,
+       "after": 10.28,
+       "at": 20
+      },
+      {
+       "label": "LEFT CELL still up?",
+       "startedAt": 23.44,
+       "outcome": "CellUp",
+       "fired": true,
+       "after": 0.02,
+       "at": 23.46
+      }
+     ],
+     "robotsCollidedAt": 22.96,
+     "parked": true,
+     "partnerParked": true,
+     "partnerLeave": true,
+     "autoLeaveParkPoints": 16,
+     "swarm": "safe with one end PARK missed",
+     "partnerPushedIn": null,
+     "pushingS": null,
+     "finishedAt": 27.84,
+     "partnerFinishedAt": 29.16,
+     "g409": 0,
+     "tipsBy30": 2,
+     "hitHiveAt": null,
+     "partnerHitHiveAt": null,
+     "crossedAt": null,
+     "partnerCrossedAt": null,
+     "againstLoopAt": null,
+     "againstLoopLane": null,
+     "partnerAgainstLoopAt": null,
+     "partnerAgainstLoopLane": null
+    },
+    {
+     "seed": 2,
+     "log": "seed-2.wpilog",
+     "points": 56,
+     "launched": 8,
+     "partnerLaunched": 9,
+     "launchedAtDownCell": 0,
+     "partnerLaunchedAtDownCell": 0,
+     "partnerLastShotAt": 20.54,
+     "tipsAt": [
+      6.46,
+      29.54
+     ],
+     "autoTips": 2,
+     "wait": {
+      "label": "Wait for TIP or CELL up",
+      "startedAt": 9.72,
+      "outcome": "20.0 s on the match clock",
+      "fired": false,
+      "after": 10.28,
+      "at": 20
+     },
+     "firstCellUpAt": 23.46,
+     "hasPartnerWait": true,
+     "waits": [
+      {
+       "label": "Wait for TIP or CELL up",
+       "startedAt": 9.72,
+       "outcome": "20.0 s on the match clock",
+       "fired": false,
+       "after": 10.28,
+       "at": 20
+      },
+      {
+       "label": "LEFT CELL still up?",
+       "startedAt": 23.44,
+       "outcome": "CellUp",
+       "fired": true,
+       "after": 0.02,
+       "at": 23.46
+      }
+     ],
+     "robotsCollidedAt": 22.96,
+     "parked": true,
+     "partnerParked": true,
+     "partnerLeave": true,
+     "autoLeaveParkPoints": 16,
+     "swarm": "safe with one end PARK missed",
+     "partnerPushedIn": null,
+     "pushingS": null,
+     "finishedAt": 27.84,
+     "partnerFinishedAt": 29.16,
+     "g409": 0,
+     "tipsBy30": 2,
+     "hitHiveAt": null,
+     "partnerHitHiveAt": null,
+     "crossedAt": null,
+     "partnerCrossedAt": null,
+     "againstLoopAt": null,
+     "againstLoopLane": null,
+     "partnerAgainstLoopAt": null,
+     "partnerAgainstLoopLane": null
+    },
+    {
+     "seed": 3,
+     "log": "seed-3.wpilog",
+     "points": 56,
+     "launched": 8,
+     "partnerLaunched": 9,
+     "launchedAtDownCell": 0,
+     "partnerLaunchedAtDownCell": 0,
+     "partnerLastShotAt": 19.900000000000002,
+     "tipsAt": [
+      5.94,
+      27.92
+     ],
+     "autoTips": 2,
+     "wait": {
+      "label": "Wait for TIP or CELL up",
+      "startedAt": 9.72,
+      "outcome": "20.0 s on the match clock",
+      "fired": false,
+      "after": 10.28,
+      "at": 20
+     },
+     "firstCellUpAt": 23.46,
+     "hasPartnerWait": true,
+     "waits": [
+      {
+       "label": "Wait for TIP or CELL up",
+       "startedAt": 9.72,
+       "outcome": "20.0 s on the match clock",
+       "fired": false,
+       "after": 10.28,
+       "at": 20
+      },
+      {
+       "label": "LEFT CELL still up?",
+       "startedAt": 23.44,
+       "outcome": "CellUp",
+       "fired": true,
+       "after": 0.02,
+       "at": 23.46
+      }
+     ],
+     "robotsCollidedAt": 22.96,
+     "parked": true,
+     "partnerParked": true,
+     "partnerLeave": true,
+     "autoLeaveParkPoints": 16,
+     "swarm": "safe with one end PARK missed",
+     "partnerPushedIn": null,
+     "pushingS": null,
+     "finishedAt": 27.84,
+     "partnerFinishedAt": 29.16,
+     "g409": 0,
+     "tipsBy30": 2,
+     "hitHiveAt": null,
+     "partnerHitHiveAt": null,
+     "crossedAt": null,
+     "partnerCrossedAt": null,
+     "againstLoopAt": null,
+     "againstLoopLane": null,
+     "partnerAgainstLoopAt": null,
+     "partnerAgainstLoopLane": null
+    },
+    {
+     "seed": 4,
+     "log": "seed-4.wpilog",
+     "points": 56,
+     "launched": 8,
+     "partnerLaunched": 8,
+     "launchedAtDownCell": 0,
+     "partnerLaunchedAtDownCell": 0,
+     "partnerLastShotAt": 13.780000000000001,
+     "tipsAt": [
+      6.44,
+      29.48
+     ],
+     "autoTips": 2,
+     "wait": {
+      "label": "Wait for TIP or CELL up",
+      "startedAt": 9.72,
+      "outcome": "20.0 s on the match clock",
+      "fired": false,
+      "after": 10.28,
+      "at": 20
+     },
+     "firstCellUpAt": 23.46,
+     "hasPartnerWait": true,
+     "waits": [
+      {
+       "label": "Wait for TIP or CELL up",
+       "startedAt": 9.72,
+       "outcome": "20.0 s on the match clock",
+       "fired": false,
+       "after": 10.28,
+       "at": 20
+      },
+      {
+       "label": "LEFT CELL still up?",
+       "startedAt": 23.44,
+       "outcome": "CellUp",
+       "fired": true,
+       "after": 0.02,
+       "at": 23.46
+      }
+     ],
+     "robotsCollidedAt": 22.96,
+     "parked": true,
+     "partnerParked": true,
+     "partnerLeave": true,
+     "autoLeaveParkPoints": 16,
+     "swarm": "safe with one end PARK missed",
+     "partnerPushedIn": null,
+     "pushingS": null,
+     "finishedAt": 27.84,
+     "partnerFinishedAt": 29.16,
+     "g409": 0,
+     "tipsBy30": 2,
+     "hitHiveAt": null,
+     "partnerHitHiveAt": null,
+     "crossedAt": null,
+     "partnerCrossedAt": null,
+     "againstLoopAt": null,
+     "againstLoopLane": null,
+     "partnerAgainstLoopAt": null,
+     "partnerAgainstLoopLane": null
+    },
+    {
+     "seed": 5,
+     "log": "seed-5.wpilog",
+     "points": 56,
+     "launched": 8,
+     "partnerLaunched": 9,
+     "launchedAtDownCell": 0,
+     "partnerLaunchedAtDownCell": 0,
+     "partnerLastShotAt": 20.22,
+     "tipsAt": [
+      6.18,
+      27.86
+     ],
+     "autoTips": 2,
+     "wait": {
+      "label": "Wait for TIP or CELL up",
+      "startedAt": 9.72,
+      "outcome": "20.0 s on the match clock",
+      "fired": false,
+      "after": 10.28,
+      "at": 20
+     },
+     "firstCellUpAt": 23.46,
+     "hasPartnerWait": true,
+     "waits": [
+      {
+       "label": "Wait for TIP or CELL up",
+       "startedAt": 9.72,
+       "outcome": "20.0 s on the match clock",
+       "fired": false,
+       "after": 10.28,
+       "at": 20
+      },
+      {
+       "label": "LEFT CELL still up?",
+       "startedAt": 23.44,
+       "outcome": "CellUp",
+       "fired": true,
+       "after": 0.02,
+       "at": 23.46
+      }
+     ],
+     "robotsCollidedAt": 22.96,
+     "parked": true,
+     "partnerParked": true,
+     "partnerLeave": true,
+     "autoLeaveParkPoints": 16,
+     "swarm": "safe with one end PARK missed",
+     "partnerPushedIn": null,
+     "pushingS": null,
+     "finishedAt": 27.84,
+     "partnerFinishedAt": 29.16,
+     "g409": 0,
+     "tipsBy30": 2,
+     "hitHiveAt": null,
+     "partnerHitHiveAt": null,
+     "crossedAt": null,
+     "partnerCrossedAt": null,
+     "againstLoopAt": null,
+     "againstLoopLane": null,
+     "partnerAgainstLoopAt": null,
+     "partnerAgainstLoopLane": null
+    }
+   ],
+   "partnerDelayS": null,
+   "partnerLaunchS": null,
+   "runs": 5,
+   "meanPoints": 56,
+   "typicalSeed": 3,
+   "bestSeed": 1,
+   "logs": {
+    "1": "r-no-cross-ef12644-l-no-cross-l-s-preloads-miss-we-cross-and-fix-it-seed-1.wpilog",
+    "3": "r-no-cross-ef12644-l-no-cross-l-s-preloads-miss-we-cross-and-fix-it-seed-3.wpilog"
+   }
+  },
+  {
+   "name": "L's preloads miss, we WAIT FOR PARTNER",
+   "folder": "l-no-cross/l-s-preloads-miss-we-wait-for-partner",
+   "spec": "RNoCrossAuto,LNoCrossAuto",
+   "partner": "LNoCrossAuto",
+   "partnerSource": "l-no-cross.pp",
+   "timing": null,
+   "timingSlug": "misses-preloads",
+   "lastShotS": null,
+   "partnerWaitUntilS": null,
+   "fails": "misses preloads",
+   "pushable": false,
+   "oursFails": null,
+   "picks": null,
+   "partnerPicks": {
+    "if no TIP 1": "WAIT FOR PARTNER FIX"
+   },
+   "rows": [
+    {
+     "seed": 1,
+     "log": "seed-1.wpilog",
+     "points": 36,
+     "launched": 4,
+     "partnerLaunched": 9,
+     "launchedAtDownCell": 0,
+     "partnerLaunchedAtDownCell": 0,
+     "partnerLastShotAt": 21.68,
+     "tipsAt": [
+      7.62
+     ],
+     "autoTips": 1,
+     "wait": {
+      "label": "Wait for TIP or CELL up",
+      "startedAt": 9.72,
+      "outcome": "20.0 s on the match clock",
+      "fired": false,
+      "after": 10.28,
+      "at": 20
+     },
+     "firstCellUpAt": null,
+     "hasPartnerWait": true,
+     "waits": [
+      {
+       "label": "Wait for TIP or CELL up",
+       "startedAt": 9.72,
+       "outcome": "20.0 s on the match clock",
+       "fired": false,
+       "after": 10.28,
+       "at": 20
+      },
+      {
+       "label": "RIGHT CELL up by 23 s?",
+       "startedAt": 20,
+       "outcome": "23.0 s on the match clock",
+       "fired": false,
+       "after": 3,
+       "at": 23
+      }
+     ],
+     "robotsCollidedAt": null,
+     "parked": true,
+     "partnerParked": true,
+     "partnerLeave": true,
+     "autoLeaveParkPoints": 16,
+     "swarm": "safe with one end PARK missed",
+     "partnerPushedIn": null,
+     "pushingS": null,
+     "finishedAt": 25.66,
+     "partnerFinishedAt": 29.16,
+     "g409": 0,
+     "tipsBy30": 1,
+     "hitHiveAt": null,
+     "partnerHitHiveAt": null,
+     "crossedAt": null,
+     "partnerCrossedAt": null,
+     "againstLoopAt": null,
+     "againstLoopLane": null,
+     "partnerAgainstLoopAt": null,
+     "partnerAgainstLoopLane": null
+    },
+    {
+     "seed": 2,
+     "log": "seed-2.wpilog",
+     "points": 36,
+     "launched": 4,
+     "partnerLaunched": 9,
+     "launchedAtDownCell": 0,
+     "partnerLaunchedAtDownCell": 0,
+     "partnerLastShotAt": 20.54,
+     "tipsAt": [
+      6.46
+     ],
+     "autoTips": 1,
+     "wait": {
+      "label": "Wait for TIP or CELL up",
+      "startedAt": 9.72,
+      "outcome": "20.0 s on the match clock",
+      "fired": false,
+      "after": 10.28,
+      "at": 20
+     },
+     "firstCellUpAt": null,
+     "hasPartnerWait": true,
+     "waits": [
+      {
+       "label": "Wait for TIP or CELL up",
+       "startedAt": 9.72,
+       "outcome": "20.0 s on the match clock",
+       "fired": false,
+       "after": 10.28,
+       "at": 20
+      },
+      {
+       "label": "RIGHT CELL up by 23 s?",
+       "startedAt": 20,
+       "outcome": "23.0 s on the match clock",
+       "fired": false,
+       "after": 3,
+       "at": 23
+      }
+     ],
+     "robotsCollidedAt": null,
+     "parked": true,
+     "partnerParked": true,
+     "partnerLeave": true,
+     "autoLeaveParkPoints": 16,
+     "swarm": "safe with one end PARK missed",
+     "partnerPushedIn": null,
+     "pushingS": null,
+     "finishedAt": 25.66,
+     "partnerFinishedAt": 29.16,
+     "g409": 0,
+     "tipsBy30": 1,
+     "hitHiveAt": null,
+     "partnerHitHiveAt": null,
+     "crossedAt": null,
+     "partnerCrossedAt": null,
+     "againstLoopAt": null,
+     "againstLoopLane": null,
+     "partnerAgainstLoopAt": null,
+     "partnerAgainstLoopLane": null
+    },
+    {
+     "seed": 3,
+     "log": "seed-3.wpilog",
+     "points": 36,
+     "launched": 4,
+     "partnerLaunched": 9,
+     "launchedAtDownCell": 0,
+     "partnerLaunchedAtDownCell": 0,
+     "partnerLastShotAt": 19.900000000000002,
+     "tipsAt": [
+      5.94
+     ],
+     "autoTips": 1,
+     "wait": {
+      "label": "Wait for TIP or CELL up",
+      "startedAt": 9.72,
+      "outcome": "20.0 s on the match clock",
+      "fired": false,
+      "after": 10.28,
+      "at": 20
+     },
+     "firstCellUpAt": null,
+     "hasPartnerWait": true,
+     "waits": [
+      {
+       "label": "Wait for TIP or CELL up",
+       "startedAt": 9.72,
+       "outcome": "20.0 s on the match clock",
+       "fired": false,
+       "after": 10.28,
+       "at": 20
+      },
+      {
+       "label": "RIGHT CELL up by 23 s?",
+       "startedAt": 20,
+       "outcome": "23.0 s on the match clock",
+       "fired": false,
+       "after": 3,
+       "at": 23
+      }
+     ],
+     "robotsCollidedAt": null,
+     "parked": true,
+     "partnerParked": true,
+     "partnerLeave": true,
+     "autoLeaveParkPoints": 16,
+     "swarm": "safe with one end PARK missed",
+     "partnerPushedIn": null,
+     "pushingS": null,
+     "finishedAt": 25.66,
+     "partnerFinishedAt": 29.16,
+     "g409": 0,
+     "tipsBy30": 1,
+     "hitHiveAt": null,
+     "partnerHitHiveAt": null,
+     "crossedAt": null,
+     "partnerCrossedAt": null,
+     "againstLoopAt": null,
+     "againstLoopLane": null,
+     "partnerAgainstLoopAt": null,
+     "partnerAgainstLoopLane": null
+    },
+    {
+     "seed": 4,
+     "log": "seed-4.wpilog",
+     "points": 36,
+     "launched": 4,
+     "partnerLaunched": 8,
+     "launchedAtDownCell": 0,
+     "partnerLaunchedAtDownCell": 0,
+     "partnerLastShotAt": 13.780000000000001,
+     "tipsAt": [
+      6.44
+     ],
+     "autoTips": 1,
+     "wait": {
+      "label": "Wait for TIP or CELL up",
+      "startedAt": 9.72,
+      "outcome": "20.0 s on the match clock",
+      "fired": false,
+      "after": 10.28,
+      "at": 20
+     },
+     "firstCellUpAt": null,
+     "hasPartnerWait": true,
+     "waits": [
+      {
+       "label": "Wait for TIP or CELL up",
+       "startedAt": 9.72,
+       "outcome": "20.0 s on the match clock",
+       "fired": false,
+       "after": 10.28,
+       "at": 20
+      },
+      {
+       "label": "RIGHT CELL up by 23 s?",
+       "startedAt": 20,
+       "outcome": "23.0 s on the match clock",
+       "fired": false,
+       "after": 3,
+       "at": 23
+      }
+     ],
+     "robotsCollidedAt": null,
+     "parked": true,
+     "partnerParked": true,
+     "partnerLeave": true,
+     "autoLeaveParkPoints": 16,
+     "swarm": "safe with one end PARK missed",
+     "partnerPushedIn": null,
+     "pushingS": null,
+     "finishedAt": 25.66,
+     "partnerFinishedAt": 29.16,
+     "g409": 0,
+     "tipsBy30": 1,
+     "hitHiveAt": null,
+     "partnerHitHiveAt": null,
+     "crossedAt": null,
+     "partnerCrossedAt": null,
+     "againstLoopAt": null,
+     "againstLoopLane": null,
+     "partnerAgainstLoopAt": null,
+     "partnerAgainstLoopLane": null
+    },
+    {
+     "seed": 5,
+     "log": "seed-5.wpilog",
+     "points": 36,
+     "launched": 4,
+     "partnerLaunched": 9,
+     "launchedAtDownCell": 0,
+     "partnerLaunchedAtDownCell": 0,
+     "partnerLastShotAt": 20.22,
+     "tipsAt": [
+      6.18
+     ],
+     "autoTips": 1,
+     "wait": {
+      "label": "Wait for TIP or CELL up",
+      "startedAt": 9.72,
+      "outcome": "20.0 s on the match clock",
+      "fired": false,
+      "after": 10.28,
+      "at": 20
+     },
+     "firstCellUpAt": null,
+     "hasPartnerWait": true,
+     "waits": [
+      {
+       "label": "Wait for TIP or CELL up",
+       "startedAt": 9.72,
+       "outcome": "20.0 s on the match clock",
+       "fired": false,
+       "after": 10.28,
+       "at": 20
+      },
+      {
+       "label": "RIGHT CELL up by 23 s?",
+       "startedAt": 20,
+       "outcome": "23.0 s on the match clock",
+       "fired": false,
+       "after": 3,
+       "at": 23
+      }
+     ],
+     "robotsCollidedAt": null,
+     "parked": true,
+     "partnerParked": true,
+     "partnerLeave": true,
+     "autoLeaveParkPoints": 16,
+     "swarm": "safe with one end PARK missed",
+     "partnerPushedIn": null,
+     "pushingS": null,
+     "finishedAt": 25.66,
+     "partnerFinishedAt": 29.16,
+     "g409": 0,
+     "tipsBy30": 1,
+     "hitHiveAt": null,
+     "partnerHitHiveAt": null,
+     "crossedAt": null,
+     "partnerCrossedAt": null,
+     "againstLoopAt": null,
+     "againstLoopLane": null,
+     "partnerAgainstLoopAt": null,
+     "partnerAgainstLoopLane": null
+    }
+   ],
+   "partnerDelayS": null,
+   "partnerLaunchS": null,
+   "runs": 5,
+   "meanPoints": 36,
+   "typicalSeed": 3,
+   "bestSeed": 3,
+   "logs": {
+    "3": "r-no-cross-ef12644-l-no-cross-l-s-preloads-miss-we-wait-for-partner-seed-3.wpilog"
+   }
+  },
+  {
+   "name": "NECTAR absent (L gets no roll; the human drops it mid-zone)",
+   "folder": "l-no-cross/nectar-absent-l-gets-no-roll-the-human-drops-it-mid-zone",
+   "spec": "RNoCrossAuto,LNoCrossAuto",
+   "partner": "LNoCrossAuto",
+   "partnerSource": "l-no-cross.pp",
+   "timing": null,
+   "timingSlug": "default",
+   "lastShotS": null,
+   "partnerWaitUntilS": null,
+   "fails": null,
+   "pushable": false,
+   "oursFails": null,
+   "picks": null,
+   "partnerPicks": {
+    "if no TIP 1": "WAIT FOR PARTNER FIX"
+   },
+   "rows": [
+    {
+     "seed": 1,
+     "log": "seed-1.wpilog",
+     "points": 56,
+     "launched": 8,
+     "partnerLaunched": 8,
+     "launchedAtDownCell": 0,
+     "partnerLaunchedAtDownCell": 0,
+     "partnerLastShotAt": 14.94,
+     "tipsAt": [
+      7.62,
+      19.38
+     ],
+     "autoTips": 2,
+     "wait": {
+      "label": "Wait for TIP or CELL up",
+      "startedAt": 9.72,
+      "outcome": "CellUp",
+      "fired": true,
+      "after": 9.68,
+      "at": 19.4
+     },
+     "firstCellUpAt": 19.4,
+     "hasPartnerWait": true,
+     "waits": [
+      {
+       "label": "Wait for TIP or CELL up",
+       "startedAt": 9.72,
+       "outcome": "CellUp",
+       "fired": true,
+       "after": 9.68,
+       "at": 19.4
+      }
+     ],
+     "robotsCollidedAt": null,
+     "parked": true,
+     "partnerParked": true,
+     "partnerLeave": true,
+     "autoLeaveParkPoints": 16,
+     "swarm": "safe with one end PARK missed",
+     "partnerPushedIn": null,
+     "pushingS": null,
+     "finishedAt": 26.38,
+     "partnerFinishedAt": 28.86,
+     "g409": 0,
+     "tipsBy30": 2,
+     "hitHiveAt": null,
+     "partnerHitHiveAt": null,
+     "crossedAt": null,
+     "partnerCrossedAt": null,
+     "againstLoopAt": null,
+     "againstLoopLane": null,
+     "partnerAgainstLoopAt": null,
+     "partnerAgainstLoopLane": null
+    },
+    {
+     "seed": 2,
+     "log": "seed-2.wpilog",
+     "points": 71,
+     "launched": 12,
+     "partnerLaunched": 8,
+     "launchedAtDownCell": 0,
+     "partnerLaunchedAtDownCell": 0,
+     "partnerLastShotAt": 13.780000000000001,
+     "tipsAt": [
+      6.46,
+      18.54,
+      32.62
+     ],
+     "autoTips": 3,
+     "wait": {
+      "label": "Wait for TIP or CELL up",
+      "startedAt": 9.72,
+      "outcome": "CellUp",
+      "fired": true,
+      "after": 8.84,
+      "at": 18.56
+     },
+     "firstCellUpAt": 18.56,
+     "hasPartnerWait": true,
+     "waits": [
+      {
+       "label": "Wait for TIP or CELL up",
+       "startedAt": 9.72,
+       "outcome": "CellUp",
+       "fired": true,
+       "after": 8.84,
+       "at": 18.56
+      },
+      {
+       "label": "RIGHT CELL back up?",
+       "startedAt": 26.66,
+       "outcome": "CellUp",
+       "fired": true,
+       "after": 0.02,
+       "at": 26.68
+      }
+     ],
+     "robotsCollidedAt": null,
+     "parked": false,
+     "partnerParked": true,
+     "partnerLeave": true,
+     "autoLeaveParkPoints": 11,
+     "swarm": "safe with one end PARK missed",
+     "partnerPushedIn": null,
+     "pushingS": null,
+     "finishedAt": null,
+     "partnerFinishedAt": 28.86,
+     "g409": 0,
+     "tipsBy30": 2,
+     "hitHiveAt": null,
+     "partnerHitHiveAt": null,
+     "crossedAt": null,
+     "partnerCrossedAt": null,
+     "againstLoopAt": null,
+     "againstLoopLane": null,
+     "partnerAgainstLoopAt": null,
+     "partnerAgainstLoopLane": null
+    },
+    {
+     "seed": 3,
+     "log": "seed-3.wpilog",
+     "points": 71,
+     "launched": 12,
+     "partnerLaunched": 8,
+     "launchedAtDownCell": 0,
+     "partnerLaunchedAtDownCell": 0,
+     "partnerLastShotAt": 13.280000000000001,
+     "tipsAt": [
+      5.94,
+      18.580000000000002,
+      32.12
+     ],
+     "autoTips": 3,
+     "wait": {
+      "label": "Wait for TIP or CELL up",
+      "startedAt": 9.72,
+      "outcome": "CellUp",
+      "fired": true,
+      "after": 8.88,
+      "at": 18.6
+     },
+     "firstCellUpAt": 18.6,
+     "hasPartnerWait": true,
+     "waits": [
+      {
+       "label": "Wait for TIP or CELL up",
+       "startedAt": 9.72,
+       "outcome": "CellUp",
+       "fired": true,
+       "after": 8.88,
+       "at": 18.6
+      },
+      {
+       "label": "RIGHT CELL back up?",
+       "startedAt": 26.72,
+       "outcome": "CellUp",
+       "fired": true,
+       "after": 0.02,
+       "at": 26.74
+      }
+     ],
+     "robotsCollidedAt": null,
+     "parked": false,
+     "partnerParked": true,
+     "partnerLeave": true,
+     "autoLeaveParkPoints": 11,
+     "swarm": "safe with one end PARK missed",
+     "partnerPushedIn": null,
+     "pushingS": null,
+     "finishedAt": null,
+     "partnerFinishedAt": 28.86,
+     "g409": 0,
+     "tipsBy30": 2,
+     "hitHiveAt": null,
+     "partnerHitHiveAt": null,
+     "crossedAt": null,
+     "partnerCrossedAt": null,
+     "againstLoopAt": null,
+     "againstLoopLane": null,
+     "partnerAgainstLoopAt": null,
+     "partnerAgainstLoopLane": null
+    },
+    {
+     "seed": 4,
+     "log": "seed-4.wpilog",
+     "points": 71,
+     "launched": 12,
+     "partnerLaunched": 8,
+     "launchedAtDownCell": 0,
+     "partnerLaunchedAtDownCell": 0,
+     "partnerLastShotAt": 13.780000000000001,
+     "tipsAt": [
+      6.44,
+      17.38,
+      32.22
+     ],
+     "autoTips": 3,
+     "wait": {
+      "label": "Wait for TIP or CELL up",
+      "startedAt": 9.72,
+      "outcome": "CellUp",
+      "fired": true,
+      "after": 7.68,
+      "at": 17.4
+     },
+     "firstCellUpAt": 17.4,
+     "hasPartnerWait": true,
+     "waits": [
+      {
+       "label": "Wait for TIP or CELL up",
+       "startedAt": 9.72,
+       "outcome": "CellUp",
+       "fired": true,
+       "after": 7.68,
+       "at": 17.4
+      },
+      {
+       "label": "RIGHT CELL back up?",
+       "startedAt": 25.54,
+       "outcome": "CellUp",
+       "fired": true,
+       "after": 0.02,
+       "at": 25.56
+      }
+     ],
+     "robotsCollidedAt": null,
+     "parked": false,
+     "partnerParked": true,
+     "partnerLeave": true,
+     "autoLeaveParkPoints": 11,
+     "swarm": "safe with one end PARK missed",
+     "partnerPushedIn": null,
+     "pushingS": null,
+     "finishedAt": null,
+     "partnerFinishedAt": 28.86,
+     "g409": 0,
+     "tipsBy30": 2,
+     "hitHiveAt": null,
+     "partnerHitHiveAt": null,
+     "crossedAt": null,
+     "partnerCrossedAt": null,
+     "againstLoopAt": null,
+     "againstLoopLane": null,
+     "partnerAgainstLoopAt": null,
+     "partnerAgainstLoopLane": null
+    },
+    {
+     "seed": 5,
+     "log": "seed-5.wpilog",
+     "points": 71,
+     "launched": 12,
+     "partnerLaunched": 8,
+     "launchedAtDownCell": 0,
+     "partnerLaunchedAtDownCell": 0,
+     "partnerLastShotAt": 13.5,
+     "tipsAt": [
+      6.18,
+      17.56,
+      33.58
+     ],
+     "autoTips": 3,
+     "wait": {
+      "label": "Wait for TIP or CELL up",
+      "startedAt": 9.72,
+      "outcome": "CellUp",
+      "fired": true,
+      "after": 7.86,
+      "at": 17.58
+     },
+     "firstCellUpAt": 17.58,
+     "hasPartnerWait": true,
+     "waits": [
+      {
+       "label": "Wait for TIP or CELL up",
+       "startedAt": 9.72,
+       "outcome": "CellUp",
+       "fired": true,
+       "after": 7.86,
+       "at": 17.58
+      },
+      {
+       "label": "RIGHT CELL back up?",
+       "startedAt": 25.68,
+       "outcome": "CellUp",
+       "fired": true,
+       "after": 0.02,
+       "at": 25.7
+      }
+     ],
+     "robotsCollidedAt": null,
+     "parked": false,
+     "partnerParked": true,
+     "partnerLeave": true,
+     "autoLeaveParkPoints": 11,
+     "swarm": "safe with one end PARK missed",
+     "partnerPushedIn": null,
+     "pushingS": null,
+     "finishedAt": null,
+     "partnerFinishedAt": 28.86,
+     "g409": 0,
+     "tipsBy30": 2,
+     "hitHiveAt": null,
+     "partnerHitHiveAt": null,
+     "crossedAt": null,
+     "partnerCrossedAt": null,
+     "againstLoopAt": null,
+     "againstLoopLane": null,
+     "partnerAgainstLoopAt": null,
+     "partnerAgainstLoopLane": null
+    }
+   ],
+   "partnerDelayS": null,
+   "partnerLaunchS": null,
+   "runs": 5,
+   "meanPoints": 68,
+   "typicalSeed": 3,
+   "bestSeed": 3,
+   "logs": {
+    "3": "r-no-cross-ef12644-l-no-cross-nectar-absent-l-gets-no-roll-the-human-drops-it-mid-zone-seed-3.wpilog"
+   }
+  },
+  {
+   "name": "NECTAR late (rolled 4 s after TIP 1, after L's receive ends)",
+   "folder": "l-no-cross/nectar-late-rolled-4-s-after-tip-1-after-l-s-receive-ends",
+   "spec": "RNoCrossAuto,LNoCrossAuto",
+   "partner": "LNoCrossAuto",
+   "partnerSource": "l-no-cross.pp",
+   "timing": null,
+   "timingSlug": "default",
+   "lastShotS": null,
+   "partnerWaitUntilS": null,
+   "fails": null,
+   "pushable": false,
+   "oursFails": null,
+   "picks": null,
+   "partnerPicks": {
+    "if no TIP 1": "WAIT FOR PARTNER FIX"
+   },
+   "rows": [
+    {
+     "seed": 1,
+     "log": "seed-1.wpilog",
+     "points": 56,
+     "launched": 8,
+     "partnerLaunched": 8,
+     "launchedAtDownCell": 0,
+     "partnerLaunchedAtDownCell": 0,
+     "partnerLastShotAt": 14.94,
+     "tipsAt": [
+      7.62,
+      19.38
+     ],
+     "autoTips": 2,
+     "wait": {
+      "label": "Wait for TIP or CELL up",
+      "startedAt": 9.72,
+      "outcome": "CellUp",
+      "fired": true,
+      "after": 9.68,
+      "at": 19.4
+     },
+     "firstCellUpAt": 19.4,
+     "hasPartnerWait": true,
+     "waits": [
+      {
+       "label": "Wait for TIP or CELL up",
+       "startedAt": 9.72,
+       "outcome": "CellUp",
+       "fired": true,
+       "after": 9.68,
+       "at": 19.4
+      }
+     ],
+     "robotsCollidedAt": null,
+     "parked": true,
+     "partnerParked": true,
+     "partnerLeave": true,
+     "autoLeaveParkPoints": 16,
+     "swarm": "safe with one end PARK missed",
+     "partnerPushedIn": null,
+     "pushingS": null,
+     "finishedAt": 26.38,
+     "partnerFinishedAt": 28.86,
+     "g409": 0,
+     "tipsBy30": 2,
+     "hitHiveAt": null,
+     "partnerHitHiveAt": null,
+     "crossedAt": null,
+     "partnerCrossedAt": null,
+     "againstLoopAt": null,
+     "againstLoopLane": null,
+     "partnerAgainstLoopAt": null,
+     "partnerAgainstLoopLane": null
+    },
+    {
+     "seed": 2,
+     "log": "seed-2.wpilog",
+     "points": 71,
+     "launched": 12,
+     "partnerLaunched": 8,
+     "launchedAtDownCell": 0,
+     "partnerLaunchedAtDownCell": 0,
+     "partnerLastShotAt": 13.780000000000001,
+     "tipsAt": [
+      6.46,
+      18.54,
+      32.62
+     ],
+     "autoTips": 3,
+     "wait": {
+      "label": "Wait for TIP or CELL up",
+      "startedAt": 9.72,
+      "outcome": "CellUp",
+      "fired": true,
+      "after": 8.84,
+      "at": 18.56
+     },
+     "firstCellUpAt": 18.56,
+     "hasPartnerWait": true,
+     "waits": [
+      {
+       "label": "Wait for TIP or CELL up",
+       "startedAt": 9.72,
+       "outcome": "CellUp",
+       "fired": true,
+       "after": 8.84,
+       "at": 18.56
+      },
+      {
+       "label": "RIGHT CELL back up?",
+       "startedAt": 26.66,
+       "outcome": "CellUp",
+       "fired": true,
+       "after": 0.02,
+       "at": 26.68
+      }
+     ],
+     "robotsCollidedAt": null,
+     "parked": false,
+     "partnerParked": true,
+     "partnerLeave": true,
+     "autoLeaveParkPoints": 11,
+     "swarm": "safe with one end PARK missed",
+     "partnerPushedIn": null,
+     "pushingS": null,
+     "finishedAt": null,
+     "partnerFinishedAt": 28.86,
+     "g409": 0,
+     "tipsBy30": 2,
+     "hitHiveAt": null,
+     "partnerHitHiveAt": null,
+     "crossedAt": null,
+     "partnerCrossedAt": null,
+     "againstLoopAt": null,
+     "againstLoopLane": null,
+     "partnerAgainstLoopAt": null,
+     "partnerAgainstLoopLane": null
+    },
+    {
+     "seed": 3,
+     "log": "seed-3.wpilog",
+     "points": 71,
+     "launched": 12,
+     "partnerLaunched": 8,
+     "launchedAtDownCell": 0,
+     "partnerLaunchedAtDownCell": 0,
+     "partnerLastShotAt": 13.280000000000001,
+     "tipsAt": [
+      5.94,
+      18.580000000000002,
+      32.12
+     ],
+     "autoTips": 3,
+     "wait": {
+      "label": "Wait for TIP or CELL up",
+      "startedAt": 9.72,
+      "outcome": "CellUp",
+      "fired": true,
+      "after": 8.88,
+      "at": 18.6
+     },
+     "firstCellUpAt": 18.6,
+     "hasPartnerWait": true,
+     "waits": [
+      {
+       "label": "Wait for TIP or CELL up",
+       "startedAt": 9.72,
+       "outcome": "CellUp",
+       "fired": true,
+       "after": 8.88,
+       "at": 18.6
+      },
+      {
+       "label": "RIGHT CELL back up?",
+       "startedAt": 26.72,
+       "outcome": "CellUp",
+       "fired": true,
+       "after": 0.02,
+       "at": 26.74
+      }
+     ],
+     "robotsCollidedAt": null,
+     "parked": false,
+     "partnerParked": true,
+     "partnerLeave": true,
+     "autoLeaveParkPoints": 11,
+     "swarm": "safe with one end PARK missed",
+     "partnerPushedIn": null,
+     "pushingS": null,
+     "finishedAt": null,
+     "partnerFinishedAt": 28.86,
+     "g409": 0,
+     "tipsBy30": 2,
+     "hitHiveAt": null,
+     "partnerHitHiveAt": null,
+     "crossedAt": null,
+     "partnerCrossedAt": null,
+     "againstLoopAt": null,
+     "againstLoopLane": null,
+     "partnerAgainstLoopAt": null,
+     "partnerAgainstLoopLane": null
+    },
+    {
+     "seed": 4,
+     "log": "seed-4.wpilog",
+     "points": 71,
+     "launched": 12,
+     "partnerLaunched": 8,
+     "launchedAtDownCell": 0,
+     "partnerLaunchedAtDownCell": 0,
+     "partnerLastShotAt": 13.780000000000001,
+     "tipsAt": [
+      6.44,
+      17.38,
+      32.22
+     ],
+     "autoTips": 3,
+     "wait": {
+      "label": "Wait for TIP or CELL up",
+      "startedAt": 9.72,
+      "outcome": "CellUp",
+      "fired": true,
+      "after": 7.68,
+      "at": 17.4
+     },
+     "firstCellUpAt": 17.4,
+     "hasPartnerWait": true,
+     "waits": [
+      {
+       "label": "Wait for TIP or CELL up",
+       "startedAt": 9.72,
+       "outcome": "CellUp",
+       "fired": true,
+       "after": 7.68,
+       "at": 17.4
+      },
+      {
+       "label": "RIGHT CELL back up?",
+       "startedAt": 25.54,
+       "outcome": "CellUp",
+       "fired": true,
+       "after": 0.02,
+       "at": 25.56
+      }
+     ],
+     "robotsCollidedAt": null,
+     "parked": false,
+     "partnerParked": true,
+     "partnerLeave": true,
+     "autoLeaveParkPoints": 11,
+     "swarm": "safe with one end PARK missed",
+     "partnerPushedIn": null,
+     "pushingS": null,
+     "finishedAt": null,
+     "partnerFinishedAt": 28.86,
+     "g409": 0,
+     "tipsBy30": 2,
+     "hitHiveAt": null,
+     "partnerHitHiveAt": null,
+     "crossedAt": null,
+     "partnerCrossedAt": null,
+     "againstLoopAt": null,
+     "againstLoopLane": null,
+     "partnerAgainstLoopAt": null,
+     "partnerAgainstLoopLane": null
+    },
+    {
+     "seed": 5,
+     "log": "seed-5.wpilog",
+     "points": 71,
+     "launched": 12,
+     "partnerLaunched": 8,
+     "launchedAtDownCell": 0,
+     "partnerLaunchedAtDownCell": 0,
+     "partnerLastShotAt": 13.5,
+     "tipsAt": [
+      6.18,
+      17.56,
+      33.58
+     ],
+     "autoTips": 3,
+     "wait": {
+      "label": "Wait for TIP or CELL up",
+      "startedAt": 9.72,
+      "outcome": "CellUp",
+      "fired": true,
+      "after": 7.86,
+      "at": 17.58
+     },
+     "firstCellUpAt": 17.58,
+     "hasPartnerWait": true,
+     "waits": [
+      {
+       "label": "Wait for TIP or CELL up",
+       "startedAt": 9.72,
+       "outcome": "CellUp",
+       "fired": true,
+       "after": 7.86,
+       "at": 17.58
+      },
+      {
+       "label": "RIGHT CELL back up?",
+       "startedAt": 25.68,
+       "outcome": "CellUp",
+       "fired": true,
+       "after": 0.02,
+       "at": 25.7
+      }
+     ],
+     "robotsCollidedAt": null,
+     "parked": false,
+     "partnerParked": true,
+     "partnerLeave": true,
+     "autoLeaveParkPoints": 11,
+     "swarm": "safe with one end PARK missed",
+     "partnerPushedIn": null,
+     "pushingS": null,
+     "finishedAt": null,
+     "partnerFinishedAt": 28.86,
+     "g409": 0,
+     "tipsBy30": 2,
+     "hitHiveAt": null,
+     "partnerHitHiveAt": null,
+     "crossedAt": null,
+     "partnerCrossedAt": null,
+     "againstLoopAt": null,
+     "againstLoopLane": null,
+     "partnerAgainstLoopAt": null,
+     "partnerAgainstLoopLane": null
+    }
+   ],
+   "partnerDelayS": null,
+   "partnerLaunchS": null,
+   "runs": 5,
+   "meanPoints": 68,
+   "typicalSeed": 3,
+   "bestSeed": 3,
+   "logs": {
+    "3": "r-no-cross-ef12644-l-no-cross-nectar-late-rolled-4-s-after-tip-1-after-l-s-receive-ends-seed-3.wpilog"
+   }
+  },
+  {
+   "name": "L dead on LEFT_START, we CROSS AND FIX IT",
+   "folder": "partner-l-broken-down/l-dead-on-left-start-we-cross-and-fix-it",
+   "spec": "RNoCrossAuto,PartnerLBrokenDownAuto",
+   "partner": "PartnerLBrokenDownAuto",
+   "partnerSource": "partner-l-broken-down.pp",
+   "timing": null,
+   "timingSlug": "default",
+   "lastShotS": null,
+   "partnerWaitUntilS": null,
+   "fails": null,
+   "pushable": false,
+   "oursFails": null,
+   "picks": {
+    "if no TIP 2": "CROSS AND FIX IT"
+   },
+   "partnerPicks": null,
+   "rows": [
+    {
+     "seed": 1,
+     "log": "seed-1.wpilog",
+     "points": 28,
+     "launched": 8,
+     "partnerLaunched": 0,
+     "launchedAtDownCell": 0,
+     "partnerLaunchedAtDownCell": 0,
+     "partnerLastShotAt": null,
+     "tipsAt": [
+      7.62
+     ],
+     "autoTips": 1,
+     "wait": {
+      "label": "Wait for TIP or CELL up",
+      "startedAt": 9.72,
+      "outcome": "20.0 s on the match clock",
+      "fired": false,
+      "after": 10.28,
+      "at": 20
+     },
+     "firstCellUpAt": 23.46,
+     "hasPartnerWait": true,
+     "waits": [
+      {
+       "label": "Wait for TIP or CELL up",
+       "startedAt": 9.72,
+       "outcome": "20.0 s on the match clock",
+       "fired": false,
+       "after": 10.28,
+       "at": 20
+      },
+      {
+       "label": "LEFT CELL still up?",
+       "startedAt": 23.44,
+       "outcome": "CellUp",
+       "fired": true,
+       "after": 0.02,
+       "at": 23.46
+      }
+     ],
+     "robotsCollidedAt": null,
+     "parked": true,
+     "partnerParked": false,
+     "partnerLeave": false,
+     "autoLeaveParkPoints": 8,
+     "swarm": "needs both end PARKs",
+     "partnerPushedIn": null,
+     "pushingS": null,
+     "finishedAt": 27.84,
+     "partnerFinishedAt": null,
+     "g409": 0,
+     "tipsBy30": 1,
+     "hitHiveAt": null,
+     "partnerHitHiveAt": null,
+     "crossedAt": null,
+     "partnerCrossedAt": null,
+     "againstLoopAt": null,
+     "againstLoopLane": null,
+     "partnerAgainstLoopAt": null,
+     "partnerAgainstLoopLane": null
+    },
+    {
+     "seed": 2,
+     "log": "seed-2.wpilog",
+     "points": 28,
+     "launched": 8,
+     "partnerLaunched": 0,
+     "launchedAtDownCell": 0,
+     "partnerLaunchedAtDownCell": 0,
+     "partnerLastShotAt": null,
+     "tipsAt": [
+      6.46
+     ],
+     "autoTips": 1,
+     "wait": {
+      "label": "Wait for TIP or CELL up",
+      "startedAt": 9.72,
+      "outcome": "20.0 s on the match clock",
+      "fired": false,
+      "after": 10.28,
+      "at": 20
+     },
+     "firstCellUpAt": 23.46,
+     "hasPartnerWait": true,
+     "waits": [
+      {
+       "label": "Wait for TIP or CELL up",
+       "startedAt": 9.72,
+       "outcome": "20.0 s on the match clock",
+       "fired": false,
+       "after": 10.28,
+       "at": 20
+      },
+      {
+       "label": "LEFT CELL still up?",
+       "startedAt": 23.44,
+       "outcome": "CellUp",
+       "fired": true,
+       "after": 0.02,
+       "at": 23.46
+      }
+     ],
+     "robotsCollidedAt": null,
+     "parked": true,
+     "partnerParked": false,
+     "partnerLeave": false,
+     "autoLeaveParkPoints": 8,
+     "swarm": "needs both end PARKs",
+     "partnerPushedIn": null,
+     "pushingS": null,
+     "finishedAt": 27.84,
+     "partnerFinishedAt": null,
+     "g409": 0,
+     "tipsBy30": 1,
+     "hitHiveAt": null,
+     "partnerHitHiveAt": null,
+     "crossedAt": null,
+     "partnerCrossedAt": null,
+     "againstLoopAt": null,
+     "againstLoopLane": null,
+     "partnerAgainstLoopAt": null,
+     "partnerAgainstLoopLane": null
+    },
+    {
+     "seed": 3,
+     "log": "seed-3.wpilog",
+     "points": 28,
+     "launched": 8,
+     "partnerLaunched": 0,
+     "launchedAtDownCell": 0,
+     "partnerLaunchedAtDownCell": 0,
+     "partnerLastShotAt": null,
+     "tipsAt": [
+      5.94
+     ],
+     "autoTips": 1,
+     "wait": {
+      "label": "Wait for TIP or CELL up",
+      "startedAt": 9.72,
+      "outcome": "20.0 s on the match clock",
+      "fired": false,
+      "after": 10.28,
+      "at": 20
+     },
+     "firstCellUpAt": 23.46,
+     "hasPartnerWait": true,
+     "waits": [
+      {
+       "label": "Wait for TIP or CELL up",
+       "startedAt": 9.72,
+       "outcome": "20.0 s on the match clock",
+       "fired": false,
+       "after": 10.28,
+       "at": 20
+      },
+      {
+       "label": "LEFT CELL still up?",
+       "startedAt": 23.44,
+       "outcome": "CellUp",
+       "fired": true,
+       "after": 0.02,
+       "at": 23.46
+      }
+     ],
+     "robotsCollidedAt": null,
+     "parked": true,
+     "partnerParked": false,
+     "partnerLeave": false,
+     "autoLeaveParkPoints": 8,
+     "swarm": "needs both end PARKs",
+     "partnerPushedIn": null,
+     "pushingS": null,
+     "finishedAt": 27.84,
+     "partnerFinishedAt": null,
+     "g409": 0,
+     "tipsBy30": 1,
+     "hitHiveAt": null,
+     "partnerHitHiveAt": null,
+     "crossedAt": null,
+     "partnerCrossedAt": null,
+     "againstLoopAt": null,
+     "againstLoopLane": null,
+     "partnerAgainstLoopAt": null,
+     "partnerAgainstLoopLane": null
+    },
+    {
+     "seed": 4,
+     "log": "seed-4.wpilog",
+     "points": 28,
+     "launched": 8,
+     "partnerLaunched": 0,
+     "launchedAtDownCell": 0,
+     "partnerLaunchedAtDownCell": 0,
+     "partnerLastShotAt": null,
+     "tipsAt": [
+      6.44
+     ],
+     "autoTips": 1,
+     "wait": {
+      "label": "Wait for TIP or CELL up",
+      "startedAt": 9.72,
+      "outcome": "20.0 s on the match clock",
+      "fired": false,
+      "after": 10.28,
+      "at": 20
+     },
+     "firstCellUpAt": 23.46,
+     "hasPartnerWait": true,
+     "waits": [
+      {
+       "label": "Wait for TIP or CELL up",
+       "startedAt": 9.72,
+       "outcome": "20.0 s on the match clock",
+       "fired": false,
+       "after": 10.28,
+       "at": 20
+      },
+      {
+       "label": "LEFT CELL still up?",
+       "startedAt": 23.44,
+       "outcome": "CellUp",
+       "fired": true,
+       "after": 0.02,
+       "at": 23.46
+      }
+     ],
+     "robotsCollidedAt": null,
+     "parked": true,
+     "partnerParked": false,
+     "partnerLeave": false,
+     "autoLeaveParkPoints": 8,
+     "swarm": "needs both end PARKs",
+     "partnerPushedIn": null,
+     "pushingS": null,
+     "finishedAt": 27.84,
+     "partnerFinishedAt": null,
+     "g409": 0,
+     "tipsBy30": 1,
+     "hitHiveAt": null,
+     "partnerHitHiveAt": null,
+     "crossedAt": null,
+     "partnerCrossedAt": null,
+     "againstLoopAt": null,
+     "againstLoopLane": null,
+     "partnerAgainstLoopAt": null,
+     "partnerAgainstLoopLane": null
+    },
+    {
+     "seed": 5,
+     "log": "seed-5.wpilog",
+     "points": 28,
+     "launched": 8,
+     "partnerLaunched": 0,
+     "launchedAtDownCell": 0,
+     "partnerLaunchedAtDownCell": 0,
+     "partnerLastShotAt": null,
+     "tipsAt": [
+      6.18
+     ],
+     "autoTips": 1,
+     "wait": {
+      "label": "Wait for TIP or CELL up",
+      "startedAt": 9.72,
+      "outcome": "20.0 s on the match clock",
+      "fired": false,
+      "after": 10.28,
+      "at": 20
+     },
+     "firstCellUpAt": 23.46,
+     "hasPartnerWait": true,
+     "waits": [
+      {
+       "label": "Wait for TIP or CELL up",
+       "startedAt": 9.72,
+       "outcome": "20.0 s on the match clock",
+       "fired": false,
+       "after": 10.28,
+       "at": 20
+      },
+      {
+       "label": "LEFT CELL still up?",
+       "startedAt": 23.44,
+       "outcome": "CellUp",
+       "fired": true,
+       "after": 0.02,
+       "at": 23.46
+      }
+     ],
+     "robotsCollidedAt": null,
+     "parked": true,
+     "partnerParked": false,
+     "partnerLeave": false,
+     "autoLeaveParkPoints": 8,
+     "swarm": "needs both end PARKs",
+     "partnerPushedIn": null,
+     "pushingS": null,
+     "finishedAt": 27.84,
+     "partnerFinishedAt": null,
+     "g409": 0,
+     "tipsBy30": 1,
+     "hitHiveAt": null,
+     "partnerHitHiveAt": null,
+     "crossedAt": null,
+     "partnerCrossedAt": null,
+     "againstLoopAt": null,
+     "againstLoopLane": null,
+     "partnerAgainstLoopAt": null,
+     "partnerAgainstLoopLane": null
+    }
+   ],
+   "partnerDelayS": null,
+   "partnerLaunchS": null,
+   "runs": 5,
+   "meanPoints": 28,
+   "typicalSeed": 3,
+   "bestSeed": 3,
+   "logs": {
+    "3": "r-no-cross-ef12644-partner-l-broken-down-l-dead-on-left-start-we-cross-and-fix-it-seed-3.wpilog"
+   }
+  },
+  {
+   "name": "L dead on LEFT_START, we WAIT FOR PARTNER",
+   "folder": "partner-l-broken-down/l-dead-on-left-start-we-wait-for-partner",
+   "spec": "RNoCrossAuto,PartnerLBrokenDownAuto",
+   "partner": "PartnerLBrokenDownAuto",
+   "partnerSource": "partner-l-broken-down.pp",
+   "timing": null,
+   "timingSlug": "default",
+   "lastShotS": null,
+   "partnerWaitUntilS": null,
+   "fails": null,
+   "pushable": false,
+   "oursFails": null,
+   "picks": null,
+   "partnerPicks": null,
+   "rows": [
+    {
+     "seed": 1,
+     "log": "seed-1.wpilog",
+     "points": 28,
+     "launched": 4,
+     "partnerLaunched": 0,
+     "launchedAtDownCell": 0,
+     "partnerLaunchedAtDownCell": 0,
+     "partnerLastShotAt": null,
+     "tipsAt": [
+      7.62
+     ],
+     "autoTips": 1,
+     "wait": {
+      "label": "Wait for TIP or CELL up",
+      "startedAt": 9.72,
+      "outcome": "20.0 s on the match clock",
+      "fired": false,
+      "after": 10.28,
+      "at": 20
+     },
+     "firstCellUpAt": null,
+     "hasPartnerWait": true,
+     "waits": [
+      {
+       "label": "Wait for TIP or CELL up",
+       "startedAt": 9.72,
+       "outcome": "20.0 s on the match clock",
+       "fired": false,
+       "after": 10.28,
+       "at": 20
+      },
+      {
+       "label": "RIGHT CELL up by 23 s?",
+       "startedAt": 20,
+       "outcome": "23.0 s on the match clock",
+       "fired": false,
+       "after": 3,
+       "at": 23
+      }
+     ],
+     "robotsCollidedAt": null,
+     "parked": true,
+     "partnerParked": false,
+     "partnerLeave": false,
+     "autoLeaveParkPoints": 8,
+     "swarm": "needs both end PARKs",
+     "partnerPushedIn": null,
+     "pushingS": null,
+     "finishedAt": 25.66,
+     "partnerFinishedAt": null,
+     "g409": 0,
+     "tipsBy30": 1,
+     "hitHiveAt": null,
+     "partnerHitHiveAt": null,
+     "crossedAt": null,
+     "partnerCrossedAt": null,
+     "againstLoopAt": null,
+     "againstLoopLane": null,
+     "partnerAgainstLoopAt": null,
+     "partnerAgainstLoopLane": null
+    },
+    {
+     "seed": 2,
+     "log": "seed-2.wpilog",
+     "points": 28,
+     "launched": 4,
+     "partnerLaunched": 0,
+     "launchedAtDownCell": 0,
+     "partnerLaunchedAtDownCell": 0,
+     "partnerLastShotAt": null,
+     "tipsAt": [
+      6.46
+     ],
+     "autoTips": 1,
+     "wait": {
+      "label": "Wait for TIP or CELL up",
+      "startedAt": 9.72,
+      "outcome": "20.0 s on the match clock",
+      "fired": false,
+      "after": 10.28,
+      "at": 20
+     },
+     "firstCellUpAt": null,
+     "hasPartnerWait": true,
+     "waits": [
+      {
+       "label": "Wait for TIP or CELL up",
+       "startedAt": 9.72,
+       "outcome": "20.0 s on the match clock",
+       "fired": false,
+       "after": 10.28,
+       "at": 20
+      },
+      {
+       "label": "RIGHT CELL up by 23 s?",
+       "startedAt": 20,
+       "outcome": "23.0 s on the match clock",
+       "fired": false,
+       "after": 3,
+       "at": 23
+      }
+     ],
+     "robotsCollidedAt": null,
+     "parked": true,
+     "partnerParked": false,
+     "partnerLeave": false,
+     "autoLeaveParkPoints": 8,
+     "swarm": "needs both end PARKs",
+     "partnerPushedIn": null,
+     "pushingS": null,
+     "finishedAt": 25.66,
+     "partnerFinishedAt": null,
+     "g409": 0,
+     "tipsBy30": 1,
+     "hitHiveAt": null,
+     "partnerHitHiveAt": null,
+     "crossedAt": null,
+     "partnerCrossedAt": null,
+     "againstLoopAt": null,
+     "againstLoopLane": null,
+     "partnerAgainstLoopAt": null,
+     "partnerAgainstLoopLane": null
+    },
+    {
+     "seed": 3,
+     "log": "seed-3.wpilog",
+     "points": 28,
+     "launched": 4,
+     "partnerLaunched": 0,
+     "launchedAtDownCell": 0,
+     "partnerLaunchedAtDownCell": 0,
+     "partnerLastShotAt": null,
+     "tipsAt": [
+      5.94
+     ],
+     "autoTips": 1,
+     "wait": {
+      "label": "Wait for TIP or CELL up",
+      "startedAt": 9.72,
+      "outcome": "20.0 s on the match clock",
+      "fired": false,
+      "after": 10.28,
+      "at": 20
+     },
+     "firstCellUpAt": null,
+     "hasPartnerWait": true,
+     "waits": [
+      {
+       "label": "Wait for TIP or CELL up",
+       "startedAt": 9.72,
+       "outcome": "20.0 s on the match clock",
+       "fired": false,
+       "after": 10.28,
+       "at": 20
+      },
+      {
+       "label": "RIGHT CELL up by 23 s?",
+       "startedAt": 20,
+       "outcome": "23.0 s on the match clock",
+       "fired": false,
+       "after": 3,
+       "at": 23
+      }
+     ],
+     "robotsCollidedAt": null,
+     "parked": true,
+     "partnerParked": false,
+     "partnerLeave": false,
+     "autoLeaveParkPoints": 8,
+     "swarm": "needs both end PARKs",
+     "partnerPushedIn": null,
+     "pushingS": null,
+     "finishedAt": 25.66,
+     "partnerFinishedAt": null,
+     "g409": 0,
+     "tipsBy30": 1,
+     "hitHiveAt": null,
+     "partnerHitHiveAt": null,
+     "crossedAt": null,
+     "partnerCrossedAt": null,
+     "againstLoopAt": null,
+     "againstLoopLane": null,
+     "partnerAgainstLoopAt": null,
+     "partnerAgainstLoopLane": null
+    },
+    {
+     "seed": 4,
+     "log": "seed-4.wpilog",
+     "points": 28,
+     "launched": 4,
+     "partnerLaunched": 0,
+     "launchedAtDownCell": 0,
+     "partnerLaunchedAtDownCell": 0,
+     "partnerLastShotAt": null,
+     "tipsAt": [
+      6.44
+     ],
+     "autoTips": 1,
+     "wait": {
+      "label": "Wait for TIP or CELL up",
+      "startedAt": 9.72,
+      "outcome": "20.0 s on the match clock",
+      "fired": false,
+      "after": 10.28,
+      "at": 20
+     },
+     "firstCellUpAt": null,
+     "hasPartnerWait": true,
+     "waits": [
+      {
+       "label": "Wait for TIP or CELL up",
+       "startedAt": 9.72,
+       "outcome": "20.0 s on the match clock",
+       "fired": false,
+       "after": 10.28,
+       "at": 20
+      },
+      {
+       "label": "RIGHT CELL up by 23 s?",
+       "startedAt": 20,
+       "outcome": "23.0 s on the match clock",
+       "fired": false,
+       "after": 3,
+       "at": 23
+      }
+     ],
+     "robotsCollidedAt": null,
+     "parked": true,
+     "partnerParked": false,
+     "partnerLeave": false,
+     "autoLeaveParkPoints": 8,
+     "swarm": "needs both end PARKs",
+     "partnerPushedIn": null,
+     "pushingS": null,
+     "finishedAt": 25.66,
+     "partnerFinishedAt": null,
+     "g409": 0,
+     "tipsBy30": 1,
+     "hitHiveAt": null,
+     "partnerHitHiveAt": null,
+     "crossedAt": null,
+     "partnerCrossedAt": null,
+     "againstLoopAt": null,
+     "againstLoopLane": null,
+     "partnerAgainstLoopAt": null,
+     "partnerAgainstLoopLane": null
+    },
+    {
+     "seed": 5,
+     "log": "seed-5.wpilog",
+     "points": 28,
+     "launched": 4,
+     "partnerLaunched": 0,
+     "launchedAtDownCell": 0,
+     "partnerLaunchedAtDownCell": 0,
+     "partnerLastShotAt": null,
+     "tipsAt": [
+      6.18
+     ],
+     "autoTips": 1,
+     "wait": {
+      "label": "Wait for TIP or CELL up",
+      "startedAt": 9.72,
+      "outcome": "20.0 s on the match clock",
+      "fired": false,
+      "after": 10.28,
+      "at": 20
+     },
+     "firstCellUpAt": null,
+     "hasPartnerWait": true,
+     "waits": [
+      {
+       "label": "Wait for TIP or CELL up",
+       "startedAt": 9.72,
+       "outcome": "20.0 s on the match clock",
+       "fired": false,
+       "after": 10.28,
+       "at": 20
+      },
+      {
+       "label": "RIGHT CELL up by 23 s?",
+       "startedAt": 20,
+       "outcome": "23.0 s on the match clock",
+       "fired": false,
+       "after": 3,
+       "at": 23
+      }
+     ],
+     "robotsCollidedAt": null,
+     "parked": true,
+     "partnerParked": false,
+     "partnerLeave": false,
+     "autoLeaveParkPoints": 8,
+     "swarm": "needs both end PARKs",
+     "partnerPushedIn": null,
+     "pushingS": null,
+     "finishedAt": 25.66,
+     "partnerFinishedAt": null,
+     "g409": 0,
+     "tipsBy30": 1,
+     "hitHiveAt": null,
+     "partnerHitHiveAt": null,
+     "crossedAt": null,
+     "partnerCrossedAt": null,
+     "againstLoopAt": null,
+     "againstLoopLane": null,
+     "partnerAgainstLoopAt": null,
+     "partnerAgainstLoopLane": null
+    }
+   ],
+   "partnerDelayS": null,
+   "partnerLaunchS": null,
+   "runs": 5,
+   "meanPoints": 28,
+   "typicalSeed": 3,
+   "bestSeed": 3,
+   "logs": {
+    "3": "r-no-cross-ef12644-partner-l-broken-down-l-dead-on-left-start-we-wait-for-partner-seed-3.wpilog"
+   }
+  }
+ ],
+ "auto": "r-no-cross",
+ "commit": "ef12644a3b5ed01977b69f0923a220c3e71c4f67",
+ "branch": "claude/sim-check-late-parks",
+ "pp": "TeamCode/autos/r-no-cross.pp",
+ "runUrl": "https://github.com/Mona-Shores-FTC-Robotics/biobuzz/actions/runs/47494810743",
+ "finishedAt": "2026-12-05T07:43:48.006420+00:00",
+ "request": {
+  "pp": "TeamCode/autos/r-no-cross.pp",
+  "spec": "RNoCrossAuto",
+  "design": "19429",
+  "robot": "19429",
+  "partnerDesign": "20245",
+  "partnerSpeed": null,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "partnerSeeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "alliance": "RED",
+  "calibration": "belding",
+  "partners": [
+   {
+    "name": "Everything goes smoothly",
+    "partner": "LNoCrossAuto",
+    "partnerPicks": {
+     "if no TIP 1": "WAIT FOR PARTNER FIX"
+    }
+   },
+   {
+    "name": "NECTAR OFF (POLLEN only, the INIT default): Everything goes smoothly",
+    "partner": "LNoCrossAuto",
+    "partnerPicks": {
+     "if no TIP 1": "WAIT FOR PARTNER FIX",
+     "NECTAR": "OFF"
+    },
+    "humanAimRolls": "none"
+   },
+   {
+    "name": "Everything goes smoothly, R on CROSS AND FIX IT",
+    "partner": "LNoCrossAuto",
+    "partnerPicks": {
+     "if no TIP 1": "WAIT FOR PARTNER FIX"
+    },
+    "picks": {
+     "if no TIP 2": "CROSS AND FIX IT"
+    }
+   },
+   {
+    "name": "R's preloads miss",
+    "partner": "LNoCrossAuto",
+    "oursFails": "misses preloads",
+    "partnerPicks": {
+     "if no TIP 1": "WAIT FOR PARTNER FIX"
+    }
+   },
+   {
+    "name": "Beside L-NoCross, our preloads miss",
+    "partner": "LNoCrossAuto",
+    "oursFails": "misses preloads"
+   },
+   {
+    "name": "L's preloads miss, we CROSS AND FIX IT",
+    "partner": "LNoCrossAuto",
+    "fails": "misses preloads",
+    "partnerPicks": {
+     "if no TIP 1": "WAIT FOR PARTNER FIX"
+    },
+    "picks": {
+     "if no TIP 2": "CROSS AND FIX IT"
+    }
+   },
+   {
+    "name": "L's preloads miss, we WAIT FOR PARTNER",
+    "partner": "LNoCrossAuto",
+    "fails": "misses preloads",
+    "partnerPicks": {
+     "if no TIP 1": "WAIT FOR PARTNER FIX"
+    }
+   },
+   {
+    "name": "NECTAR absent (L gets no roll; the human drops it mid-zone)",
+    "partner": "LNoCrossAuto",
+    "partnerPicks": {
+     "if no TIP 1": "WAIT FOR PARTNER FIX"
+    },
+    "humanAimRolls": "none"
+   },
+   {
+    "name": "NECTAR late (rolled 4 s after TIP 1, after L's receive ends)",
+    "partner": "LNoCrossAuto",
+    "partnerPicks": {
+     "if no TIP 1": "WAIT FOR PARTNER FIX"
+    },
+    "humanAimRolls": "40.2,120.8,215|8,98.3|24||4"
+   },
+   {
+    "name": "L dead on LEFT_START, we CROSS AND FIX IT",
+    "partner": "PartnerLBrokenDownAuto",
+    "picks": {
+     "if no TIP 2": "CROSS AND FIX IT"
+    }
+   },
+   {
+    "name": "L dead on LEFT_START, we WAIT FOR PARTNER",
+    "partner": "PartnerLBrokenDownAuto"
+   }
+  ],
+  "humanAimRolls": "40.2,120.8,215|8,98.3|24|facing",
+  "metadata": {
+   "AutoSource": "r-no-cross.pp",
+   "SavedBy": "dustinhans; LEFT_AUTO_HIVE 0.5 in off the centre line",
+   "SavedAt": "2026-11-18T19:45:00+00:00",
+   "SimNote": "late-park check on master (Hub, 5 Dec): not for merge",
+   "ParkNote": "4 Dec 2026: parks moved off the LOADING ZONE's centre, RIGHT_PARK y 98.7 to 96, LEFT_PARK y 117.4 to 120; park approaches come in square on them",
+   "SourceCommit": "ef12644a3b5ed01977b69f0923a220c3e71c4f67",
+   "SourceBranch": "claude/sim-check-late-parks",
+   "SourcePath": "TeamCode/autos/r-no-cross.pp",
+   "SimRun": "https://github.com/Mona-Shores-FTC-Robotics/biobuzz/actions/runs/47494810743"
+  },
+  "usual": true,
+  "scenario": "best",
+  "partnerPicks": {
+   "NECTAR": "ON"
+  }
+ },
+ "typicalSeed": 3,
+ "bestSeed": 3,
+ "logs": {
+  "3": "r-no-cross-ef12644-seed-3.wpilog"
+ },
+ "designFolder": "designs/19429",
+ "namedLogs": {
+  "best": "r-no-cross_19429_2026-12-05_best.wpilog",
+  "typical": "r-no-cross_19429_2026-12-05_typical.wpilog"
+ }
+}

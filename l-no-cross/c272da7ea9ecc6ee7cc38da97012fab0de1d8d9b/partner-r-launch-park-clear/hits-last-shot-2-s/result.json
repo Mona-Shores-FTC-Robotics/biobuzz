@@ -1,0 +1,1611 @@
+{
+ "designs": [
+  "real robot",
+  "real robot, turret locked forward",
+  "real robot, POLLEN only",
+  "real robot, turret locked forward, POLLEN only",
+  "19429",
+  "20245"
+ ],
+ "spec": "LNoCrossAuto,PartnerRLaunchParkClearAuto",
+ "design": "real robot",
+ "partnerDesign": null,
+ "alliance": "RED",
+ "entry": {
+  "name": "Hits, last shot 2 s",
+  "folder": "partner-r-launch-park-clear/hits-last-shot-2-s",
+  "spec": "LNoCrossAuto,PartnerRLaunchParkClearAuto",
+  "partner": "PartnerRLaunchParkClearAuto",
+  "partnerSource": "partner-r-launch-park-clear.pp",
+  "timing": null,
+  "timingSlug": "last2s",
+  "lastShotS": 2,
+  "partnerWaitUntilS": 7.5,
+  "fails": null,
+  "pushable": false,
+  "oursFails": null,
+  "picks": null,
+  "partnerPicks": null,
+  "rows": [
+   {
+    "seed": 1,
+    "log": "seed-1.wpilog",
+    "points": 56,
+    "launched": 8,
+    "partnerLaunched": 4,
+    "launchedAtDownCell": 0,
+    "partnerLaunchedAtDownCell": 0,
+    "partnerLastShotAt": 2.88,
+    "tipsAt": [
+     6.54,
+     20.22
+    ],
+    "autoTips": 2,
+    "wait": {
+     "label": "Wait for TIP or CELL up",
+     "startedAt": 0.96,
+     "outcome": "CellUp",
+     "fired": true,
+     "after": 5.6,
+     "at": 6.56
+    },
+    "firstCellUpAt": 6.56,
+    "hasPartnerWait": true,
+    "waits": [
+     {
+      "label": "Wait for TIP or CELL up",
+      "startedAt": 0.96,
+      "outcome": "CellUp",
+      "fired": true,
+      "after": 5.6,
+      "at": 6.56
+     },
+     {
+      "label": "LEFT CELL up?",
+      "startedAt": 6.56,
+      "outcome": "CellUp",
+      "fired": true,
+      "after": 0.02,
+      "at": 6.58
+     },
+     {
+      "label": "LEFT still up by 23 s? (the SCORING FLOWER's four)",
+      "startedAt": 13.52,
+      "outcome": "CellUp",
+      "fired": true,
+      "after": 0.02,
+      "at": 13.54
+     },
+     {
+      "label": "NECTAR 1 in? (caught right after the FLOWER volley, at most 5 s)",
+      "startedAt": 16.5,
+      "outcome": "timed out",
+      "fired": false,
+      "after": 5,
+      "at": 21.5
+     },
+     {
+      "label": "LEFT still up? (no TIP 2 yet: NECTAR 1 goes in; else keep it and get NECTAR 2)",
+      "startedAt": 22.12,
+      "outcome": null,
+      "fired": null,
+      "after": null,
+      "at": null
+     },
+     {
+      "label": "NECTAR 2 (TIP 2 came): receive until 28.3 s, keep it for TeleOp",
+      "startedAt": 23.04,
+      "outcome": null,
+      "fired": null,
+      "after": null,
+      "at": null
+     }
+    ],
+    "robotsCollidedAt": null,
+    "parked": true,
+    "partnerParked": true,
+    "partnerLeave": true,
+    "autoLeaveParkPoints": 16,
+    "swarm": "safe with one end PARK missed",
+    "partnerPushedIn": null,
+    "pushingS": null,
+    "finishedAt": 29.34,
+    "partnerFinishedAt": 13.1,
+    "g409": 0,
+    "tipsBy30": 2,
+    "hitHiveAt": null,
+    "partnerHitHiveAt": null,
+    "crossedAt": null,
+    "partnerCrossedAt": null,
+    "againstLoopAt": null,
+    "againstLoopLane": null,
+    "partnerAgainstLoopAt": null,
+    "partnerAgainstLoopLane": null
+   },
+   {
+    "seed": 2,
+    "log": "seed-2.wpilog",
+    "points": 56,
+    "launched": 8,
+    "partnerLaunched": 4,
+    "launchedAtDownCell": 0,
+    "partnerLaunchedAtDownCell": 0,
+    "partnerLastShotAt": 2.88,
+    "tipsAt": [
+     6.12,
+     19.080000000000002
+    ],
+    "autoTips": 2,
+    "wait": {
+     "label": "Wait for TIP or CELL up",
+     "startedAt": 0.96,
+     "outcome": "CellUp",
+     "fired": true,
+     "after": 5.18,
+     "at": 6.14
+    },
+    "firstCellUpAt": 6.14,
+    "hasPartnerWait": true,
+    "waits": [
+     {
+      "label": "Wait for TIP or CELL up",
+      "startedAt": 0.96,
+      "outcome": "CellUp",
+      "fired": true,
+      "after": 5.18,
+      "at": 6.14
+     },
+     {
+      "label": "LEFT CELL up?",
+      "startedAt": 6.14,
+      "outcome": "CellUp",
+      "fired": true,
+      "after": 0.02,
+      "at": 6.16
+     },
+     {
+      "label": "LEFT still up by 23 s? (the SCORING FLOWER's four)",
+      "startedAt": 13.08,
+      "outcome": "CellUp",
+      "fired": true,
+      "after": 0.02,
+      "at": 13.1
+     },
+     {
+      "label": "NECTAR 1 in? (caught right after the FLOWER volley, at most 5 s)",
+      "startedAt": 16.04,
+      "outcome": "timed out",
+      "fired": false,
+      "after": 5,
+      "at": 21.04
+     },
+     {
+      "label": "LEFT still up? (no TIP 2 yet: NECTAR 1 goes in; else keep it and get NECTAR 2)",
+      "startedAt": 21.66,
+      "outcome": null,
+      "fired": null,
+      "after": null,
+      "at": null
+     },
+     {
+      "label": "NECTAR 2 (TIP 2 came): receive until 28.3 s, keep it for TeleOp",
+      "startedAt": 22.58,
+      "outcome": null,
+      "fired": null,
+      "after": null,
+      "at": null
+     }
+    ],
+    "robotsCollidedAt": null,
+    "parked": true,
+    "partnerParked": true,
+    "partnerLeave": true,
+    "autoLeaveParkPoints": 16,
+    "swarm": "safe with one end PARK missed",
+    "partnerPushedIn": null,
+    "pushingS": null,
+    "finishedAt": 29.34,
+    "partnerFinishedAt": 13.1,
+    "g409": 0,
+    "tipsBy30": 2,
+    "hitHiveAt": null,
+    "partnerHitHiveAt": null,
+    "crossedAt": null,
+    "partnerCrossedAt": null,
+    "againstLoopAt": null,
+    "againstLoopLane": null,
+    "partnerAgainstLoopAt": null,
+    "partnerAgainstLoopLane": null
+   },
+   {
+    "seed": 3,
+    "log": "seed-3.wpilog",
+    "points": 56,
+    "launched": 8,
+    "partnerLaunched": 4,
+    "launchedAtDownCell": 0,
+    "partnerLaunchedAtDownCell": 0,
+    "partnerLastShotAt": 2.88,
+    "tipsAt": [
+     5.22,
+     18.06
+    ],
+    "autoTips": 2,
+    "wait": {
+     "label": "Wait for TIP or CELL up",
+     "startedAt": 0.96,
+     "outcome": "CellUp",
+     "fired": true,
+     "after": 4.28,
+     "at": 5.24
+    },
+    "firstCellUpAt": 5.24,
+    "hasPartnerWait": true,
+    "waits": [
+     {
+      "label": "Wait for TIP or CELL up",
+      "startedAt": 0.96,
+      "outcome": "CellUp",
+      "fired": true,
+      "after": 4.28,
+      "at": 5.24
+     },
+     {
+      "label": "LEFT CELL up?",
+      "startedAt": 5.24,
+      "outcome": "CellUp",
+      "fired": true,
+      "after": 0.02,
+      "at": 5.26
+     },
+     {
+      "label": "LEFT still up by 23 s? (the SCORING FLOWER's four)",
+      "startedAt": 12.58,
+      "outcome": "CellUp",
+      "fired": true,
+      "after": 0.02,
+      "at": 12.6
+     },
+     {
+      "label": "NECTAR 1 in? (caught right after the FLOWER volley, at most 5 s)",
+      "startedAt": 15.54,
+      "outcome": "timed out",
+      "fired": false,
+      "after": 5.02,
+      "at": 20.56
+     },
+     {
+      "label": "LEFT still up? (no TIP 2 yet: NECTAR 1 goes in; else keep it and get NECTAR 2)",
+      "startedAt": 21.18,
+      "outcome": null,
+      "fired": null,
+      "after": null,
+      "at": null
+     },
+     {
+      "label": "NECTAR 2 (TIP 2 came): receive until 28.3 s, keep it for TeleOp",
+      "startedAt": 22.1,
+      "outcome": null,
+      "fired": null,
+      "after": null,
+      "at": null
+     }
+    ],
+    "robotsCollidedAt": null,
+    "parked": true,
+    "partnerParked": true,
+    "partnerLeave": true,
+    "autoLeaveParkPoints": 16,
+    "swarm": "safe with one end PARK missed",
+    "partnerPushedIn": null,
+    "pushingS": null,
+    "finishedAt": 29.34,
+    "partnerFinishedAt": 13.1,
+    "g409": 0,
+    "tipsBy30": 2,
+    "hitHiveAt": null,
+    "partnerHitHiveAt": null,
+    "crossedAt": null,
+    "partnerCrossedAt": null,
+    "againstLoopAt": null,
+    "againstLoopLane": null,
+    "partnerAgainstLoopAt": null,
+    "partnerAgainstLoopLane": null
+   },
+   {
+    "seed": 4,
+    "log": "seed-4.wpilog",
+    "points": 56,
+    "launched": 9,
+    "partnerLaunched": 4,
+    "launchedAtDownCell": 0,
+    "partnerLaunchedAtDownCell": 0,
+    "partnerLastShotAt": 2.88,
+    "tipsAt": [
+     6.1000000000000005,
+     18.64
+    ],
+    "autoTips": 2,
+    "wait": {
+     "label": "Wait for TIP or CELL up",
+     "startedAt": 0.96,
+     "outcome": "CellUp",
+     "fired": true,
+     "after": 5.16,
+     "at": 6.12
+    },
+    "firstCellUpAt": 6.12,
+    "hasPartnerWait": true,
+    "waits": [
+     {
+      "label": "Wait for TIP or CELL up",
+      "startedAt": 0.96,
+      "outcome": "CellUp",
+      "fired": true,
+      "after": 5.16,
+      "at": 6.12
+     },
+     {
+      "label": "LEFT CELL up?",
+      "startedAt": 6.12,
+      "outcome": "CellUp",
+      "fired": true,
+      "after": 0.02,
+      "at": 6.14
+     },
+     {
+      "label": "LEFT still up by 23 s? (the SCORING FLOWER's four)",
+      "startedAt": 13.06,
+      "outcome": "CellUp",
+      "fired": true,
+      "after": 0.02,
+      "at": 13.08
+     },
+     {
+      "label": "NECTAR 1 in? (caught right after the FLOWER volley, at most 5 s)",
+      "startedAt": 16.04,
+      "outcome": "NectarIn",
+      "fired": true,
+      "after": 0.02,
+      "at": 16.06
+     },
+     {
+      "label": "LEFT still up? (no TIP 2 yet: NECTAR 1 goes in; else keep it and get NECTAR 2)",
+      "startedAt": 16.78,
+      "outcome": null,
+      "fired": null,
+      "after": null,
+      "at": null
+     },
+     {
+      "label": "TIP 2 seen by 27 s? (watching LEFT after NECTAR 1)",
+      "startedAt": 17.86,
+      "outcome": "RightCellUp",
+      "fired": true,
+      "after": 0.8,
+      "at": 18.66
+     },
+     {
+      "label": "NECTAR 2 (TIP 2 came): receive until 28.3 s, keep it for TeleOp",
+      "startedAt": 19.28,
+      "outcome": null,
+      "fired": null,
+      "after": null,
+      "at": null
+     }
+    ],
+    "robotsCollidedAt": null,
+    "parked": true,
+    "partnerParked": true,
+    "partnerLeave": true,
+    "autoLeaveParkPoints": 16,
+    "swarm": "safe with one end PARK missed",
+    "partnerPushedIn": null,
+    "pushingS": null,
+    "finishedAt": 29.38,
+    "partnerFinishedAt": 13.1,
+    "g409": 0,
+    "tipsBy30": 2,
+    "hitHiveAt": null,
+    "partnerHitHiveAt": null,
+    "crossedAt": null,
+    "partnerCrossedAt": null,
+    "againstLoopAt": null,
+    "againstLoopLane": null,
+    "partnerAgainstLoopAt": null,
+    "partnerAgainstLoopLane": null
+   },
+   {
+    "seed": 5,
+    "log": "seed-5.wpilog",
+    "points": 56,
+    "launched": 8,
+    "partnerLaunched": 4,
+    "launchedAtDownCell": 0,
+    "partnerLaunchedAtDownCell": 0,
+    "partnerLastShotAt": 2.88,
+    "tipsAt": [
+     5.36,
+     20.76
+    ],
+    "autoTips": 2,
+    "wait": {
+     "label": "Wait for TIP or CELL up",
+     "startedAt": 0.96,
+     "outcome": "CellUp",
+     "fired": true,
+     "after": 4.42,
+     "at": 5.38
+    },
+    "firstCellUpAt": 5.38,
+    "hasPartnerWait": true,
+    "waits": [
+     {
+      "label": "Wait for TIP or CELL up",
+      "startedAt": 0.96,
+      "outcome": "CellUp",
+      "fired": true,
+      "after": 4.42,
+      "at": 5.38
+     },
+     {
+      "label": "LEFT CELL up?",
+      "startedAt": 5.38,
+      "outcome": "CellUp",
+      "fired": true,
+      "after": 0.02,
+      "at": 5.4
+     },
+     {
+      "label": "LEFT still up by 23 s? (the SCORING FLOWER's four)",
+      "startedAt": 12.7,
+      "outcome": "CellUp",
+      "fired": true,
+      "after": 0.02,
+      "at": 12.72
+     },
+     {
+      "label": "NECTAR 1 in? (caught right after the FLOWER volley, at most 5 s)",
+      "startedAt": 15.68,
+      "outcome": "timed out",
+      "fired": false,
+      "after": 5,
+      "at": 20.68
+     },
+     {
+      "label": "LEFT still up? (no TIP 2 yet: NECTAR 1 goes in; else keep it and get NECTAR 2)",
+      "startedAt": 21.3,
+      "outcome": null,
+      "fired": null,
+      "after": null,
+      "at": null
+     },
+     {
+      "label": "NECTAR 2 (TIP 2 came): receive until 28.3 s, keep it for TeleOp",
+      "startedAt": 22.22,
+      "outcome": null,
+      "fired": null,
+      "after": null,
+      "at": null
+     }
+    ],
+    "robotsCollidedAt": null,
+    "parked": true,
+    "partnerParked": true,
+    "partnerLeave": true,
+    "autoLeaveParkPoints": 16,
+    "swarm": "safe with one end PARK missed",
+    "partnerPushedIn": null,
+    "pushingS": null,
+    "finishedAt": 29.34,
+    "partnerFinishedAt": 13.1,
+    "g409": 0,
+    "tipsBy30": 2,
+    "hitHiveAt": null,
+    "partnerHitHiveAt": null,
+    "crossedAt": null,
+    "partnerCrossedAt": null,
+    "againstLoopAt": null,
+    "againstLoopLane": null,
+    "partnerAgainstLoopAt": null,
+    "partnerAgainstLoopLane": null
+   }
+  ],
+  "partnerDelayS": 0,
+  "partnerLaunchS": 0.3333333333333333,
+  "runs": 5,
+  "meanPoints": 56
+ },
+ "runs": [
+  {
+   "seed": 1,
+   "log": "seed-1.wpilog",
+   "points": 56,
+   "autoTips": 2,
+   "tipsAt": [
+    6.54,
+    20.22
+   ],
+   "launched": 12,
+   "scored": 12,
+   "cellLoad": 0,
+   "held": 0,
+   "robotsCollidedAt": null,
+   "g409": 0,
+   "robots": [
+    {
+     "auto": "l-no-cross",
+     "launched": 8,
+     "finishedAt": 29.34,
+     "leave": true,
+     "park": true,
+     "illegalStart": null,
+     "crossedAt": null,
+     "hitHiveAt": null,
+     "hitFlowerAt": 11.16,
+     "pushedIn": null,
+     "pushStartedAt": null,
+     "pushEndedAt": null,
+     "pushingS": null,
+     "waits": [
+      {
+       "label": "Wait for TIP or CELL up",
+       "startedAt": 0.96,
+       "outcome": "CellUp",
+       "fired": true,
+       "after": 5.6,
+       "at": 6.56
+      },
+      {
+       "label": "LEFT CELL up?",
+       "startedAt": 6.56,
+       "outcome": "CellUp",
+       "fired": true,
+       "after": 0.02,
+       "at": 6.58
+      },
+      {
+       "label": "LEFT still up by 23 s? (the SCORING FLOWER's four)",
+       "startedAt": 13.52,
+       "outcome": "CellUp",
+       "fired": true,
+       "after": 0.02,
+       "at": 13.54
+      },
+      {
+       "label": "NECTAR 1 in? (caught right after the FLOWER volley, at most 5 s)",
+       "startedAt": 16.5,
+       "outcome": "timed out",
+       "fired": false,
+       "after": 5,
+       "at": 21.5
+      },
+      {
+       "label": "LEFT still up? (no TIP 2 yet: NECTAR 1 goes in; else keep it and get NECTAR 2)",
+       "startedAt": 22.12,
+       "outcome": null,
+       "fired": null,
+       "after": null,
+       "at": null
+      },
+      {
+       "label": "NECTAR 2 (TIP 2 came): receive until 28.3 s, keep it for TeleOp",
+       "startedAt": 23.04,
+       "outcome": null,
+       "fired": null,
+       "after": null,
+       "at": null
+      }
+     ],
+     "timeline": [
+      " 0.00 partner wait \"Wait for TIP or CELL up\" set in INIT to 7.5 s on the match clock (holds 4)",
+      " 0.00 command SpinUp (holds 4)",
+      " 0.00 path LEFT_START to L_NOCROSS_OBSERVE: camera toward LEFT (holds 4)",
+      " 0.96 wait Wait for TIP or CELL up (holds 4)",
+      " 0.96 command SpinUp (holds 4)",
+      " 6.56 Wait for TIP or CELL up: CellUp after 5.60 s (holds 4)",
+      " 6.56 wait LEFT CELL up? (holds 4)",
+      " 6.58 LEFT CELL up?: CellUp after 0.02 s (holds 4)",
+      " 6.58 path TIP 1 seen: turn to NECTAR_LEFT_CATCH for the roll (holds 4)",
+      " 7.18 command LaunchAllAimed (holds 4)",
+      " 8.04 human: NECTAR rolled from (8.0, 98.3) at 26 in/s toward 40.2,120.8,215's intake (31 in), 1.2 deg off",
+      " 8.24 turret: the fire step waited 0.02 s for the turret (firing from (40, 121) at the high-end CELL) (holds 3)",
+      " 9.66 path Turn to the SCORING FLOWER from NECTAR_LEFT_CATCH (holds 1)",
+      "10.46 command PickFlower (holds 1)",
+      "11.16 drives into a FLOWER at (47.2, 128.5) heading 90",
+      "11.16 miss: interval POLLEN robot 1",
+      "11.22 miss: interval POLLEN robot 1",
+      "11.46 miss: interval POLLEN robot 1",
+      "11.52 miss: interval POLLEN robot 1",
+      "11.72 miss: interval POLLEN robot 1",
+      "11.82 miss: interval POLLEN robot 1",
+      "12.02 miss: interval POLLEN robot 1",
+      "12.12 miss: interval POLLEN robot 1",
+      "12.84 path After the pick: turn camera toward LEFT at L_NOCROSS_OBSERVE (holds 4)",
+      "13.52 wait LEFT still up by 23 s? (the SCORING FLOWER's four) (holds 4)",
+      "13.54 LEFT still up by 23 s? (the SCORING FLOWER's four): CellUp after 0.02 s (holds 4)",
+      "13.54 command LaunchAllAimed (holds 4)",
+      "14.46 turret: the fire step waited 0.04 s for the turret (firing from (47, 119) at the high-end CELL) (holds 3)",
+      "14.48 miss: height red NECTAR robot 1",
+      "14.94 miss: height POLLEN robot 1",
+      "15.42 miss: height POLLEN robot 1",
+      "15.88 path TIP 1 seen: turn to NECTAR_LEFT_CATCH for the roll (holds 0)",
+      "15.90 miss: height POLLEN robot 1",
+      "16.48 command CallNectar (holds 0)",
+      "16.50 wait NECTAR 1 in? (caught right after the FLOWER volley, at most 5 s) (holds 0)",
+      "16.50 command CatchNectar (holds 0)",
+      "21.50 command CatchNectar timed out after 5.0 s (holds 0)",
+      "21.50 NECTAR 1 in? (caught right after the FLOWER volley, at most 5 s): 5000 ms passed after 5.00 s (holds 0)",
+      "21.52 path NECTAR_LEFT_CATCH back to L_NOCROSS_OBSERVE: camera toward LEFT (holds 0)",
+      "22.12 wait LEFT still up? (no TIP 2 yet: NECTAR 1 goes in; else keep it and get NECTAR 2) (holds 0)",
+      "22.42 LEFT still up? (no TIP 2 yet: NECTAR 1 goes in; else keep it and get NECTAR 2): 300 ms passed after 0.30 s (holds 0)",
+      "22.42 path TIP 1 seen: turn to NECTAR_LEFT_CATCH for the roll (holds 0)",
+      "23.02 command CallNectar (holds 0)",
+      "23.04 wait NECTAR 2 (TIP 2 came): receive until 28.3 s, keep it for TeleOp (holds 0)",
+      "23.04 command CatchNectar (holds 0)",
+      "27.52 Timed out: 2.5 s left, park needs 2.5 s: cutting card short (holds 0)",
+      "27.52 parking from the spot the robot is on (holds 0)",
+      "27.52 path TIP 1 seen: turn to NECTAR_LEFT_CATCH for the roll park (holds 0)"
+     ]
+    },
+    {
+     "auto": "partner-r-launch-park-clear",
+     "launched": 4,
+     "finishedAt": 13.1,
+     "leave": true,
+     "park": true,
+     "illegalStart": null,
+     "crossedAt": null,
+     "hitHiveAt": null,
+     "hitFlowerAt": null,
+     "pushedIn": null,
+     "pushStartedAt": null,
+     "pushEndedAt": null,
+     "pushingS": null,
+     "waits": [
+      {
+       "label": "Wait for its CELL up",
+       "startedAt": 0,
+       "outcome": "CellUp",
+       "fired": true,
+       "after": 0.02,
+       "at": 0.02
+      },
+      {
+       "label": "Hold clear of our human player's release mark until 12 s",
+       "startedAt": 5.52,
+       "outcome": "12.0 s on the match clock",
+       "fired": false,
+       "after": 6.48,
+       "at": 12
+      }
+     ],
+     "timeline": [
+      " 0.00 command SpinUp (holds 4)",
+      " 0.00 wait Wait for its CELL up (holds 4)",
+      " 0.02 Wait for its CELL up: CellUp after 0.02 s (holds 4)",
+      " 0.04 command LaunchAll (holds 4)",
+      " 1.88 turret: on target when the fire step began (firing from (56, 8) at the low-end CELL) (holds 3)",
+      " 1.88 miss: height POLLEN robot 2",
+      " 2.22 miss: height POLLEN robot 2",
+      " 2.56 miss: height POLLEN robot 2",
+      " 2.90 path to PARTNER_HOLD, clear of the release mark (holds 0)",
+      " 2.90 miss: height POLLEN robot 2",
+      " 5.52 wait Hold clear of our human player's release mark until 12 s (holds 0)",
+      " 8.04 human: NECTAR rolled from (8.0, 98.3) at 26 in/s toward 40.2,120.8,215's intake (31 in), 1.2 deg off",
+      "12.00 Hold clear of our human player's release mark until 12 s: 12.0 s on the match clock after 6.48 s (holds 0)",
+      "12.02 path to PARTNER_PARK (holds 0)",
+      "13.04 turret: switched to the high-end CELL at y 90.8 (holds 0)",
+      "13.14 turret: on target 0.10 s after the side switch (holds 0)"
+     ]
+    }
+   ],
+   "summary": "l-no-cross + partner-r-launch-park-clear RED: launched 12, scored 12, HIVE tipped at 6.5 s 20.2 s; l-no-cross launched 8, finished at 29.3 s, LEAVE yes, PARK yes, DRIVES INTO A FLOWER at 11.2 s; partner-r-launch-park-clear launched 4, finished at 13.1 s, LEAVE yes, PARK yes; 56 AUTO points; TELEOP starts with the raised CELL 0% loaded and 0 held"
+  },
+  {
+   "seed": 2,
+   "log": "seed-2.wpilog",
+   "points": 56,
+   "autoTips": 2,
+   "tipsAt": [
+    6.12,
+    19.080000000000002
+   ],
+   "launched": 12,
+   "scored": 12,
+   "cellLoad": 0,
+   "held": 0,
+   "robotsCollidedAt": null,
+   "g409": 0,
+   "robots": [
+    {
+     "auto": "l-no-cross",
+     "launched": 8,
+     "finishedAt": 29.34,
+     "leave": true,
+     "park": true,
+     "illegalStart": null,
+     "crossedAt": null,
+     "hitHiveAt": null,
+     "hitFlowerAt": 10.72,
+     "pushedIn": null,
+     "pushStartedAt": null,
+     "pushEndedAt": null,
+     "pushingS": null,
+     "waits": [
+      {
+       "label": "Wait for TIP or CELL up",
+       "startedAt": 0.96,
+       "outcome": "CellUp",
+       "fired": true,
+       "after": 5.18,
+       "at": 6.14
+      },
+      {
+       "label": "LEFT CELL up?",
+       "startedAt": 6.14,
+       "outcome": "CellUp",
+       "fired": true,
+       "after": 0.02,
+       "at": 6.16
+      },
+      {
+       "label": "LEFT still up by 23 s? (the SCORING FLOWER's four)",
+       "startedAt": 13.08,
+       "outcome": "CellUp",
+       "fired": true,
+       "after": 0.02,
+       "at": 13.1
+      },
+      {
+       "label": "NECTAR 1 in? (caught right after the FLOWER volley, at most 5 s)",
+       "startedAt": 16.04,
+       "outcome": "timed out",
+       "fired": false,
+       "after": 5,
+       "at": 21.04
+      },
+      {
+       "label": "LEFT still up? (no TIP 2 yet: NECTAR 1 goes in; else keep it and get NECTAR 2)",
+       "startedAt": 21.66,
+       "outcome": null,
+       "fired": null,
+       "after": null,
+       "at": null
+      },
+      {
+       "label": "NECTAR 2 (TIP 2 came): receive until 28.3 s, keep it for TeleOp",
+       "startedAt": 22.58,
+       "outcome": null,
+       "fired": null,
+       "after": null,
+       "at": null
+      }
+     ],
+     "timeline": [
+      " 0.00 partner wait \"Wait for TIP or CELL up\" set in INIT to 7.5 s on the match clock (holds 4)",
+      " 0.00 command SpinUp (holds 4)",
+      " 0.00 path LEFT_START to L_NOCROSS_OBSERVE: camera toward LEFT (holds 4)",
+      " 0.96 wait Wait for TIP or CELL up (holds 4)",
+      " 0.96 command SpinUp (holds 4)",
+      " 6.14 Wait for TIP or CELL up: CellUp after 5.18 s (holds 4)",
+      " 6.14 wait LEFT CELL up? (holds 4)",
+      " 6.16 LEFT CELL up?: CellUp after 0.02 s (holds 4)",
+      " 6.16 path TIP 1 seen: turn to NECTAR_LEFT_CATCH for the roll (holds 4)",
+      " 6.76 command LaunchAllAimed (holds 4)",
+      " 7.62 human: NECTAR rolled from (8.0, 98.3) at 27 in/s toward 40.2,120.8,215's intake (31 in), 3.1 deg off",
+      " 7.82 turret: the fire step waited 0.02 s for the turret (firing from (40, 121) at the high-end CELL) (holds 3)",
+      " 9.22 path Turn to the SCORING FLOWER from NECTAR_LEFT_CATCH (holds 1)",
+      "10.02 command PickFlower (holds 1)",
+      "10.72 drives into a FLOWER at (47.2, 128.5) heading 90",
+      "10.72 miss: interval POLLEN robot 1",
+      "10.78 miss: interval POLLEN robot 1",
+      "11.02 miss: interval POLLEN robot 1",
+      "11.08 miss: interval POLLEN robot 1",
+      "11.28 miss: interval POLLEN robot 1",
+      "11.38 miss: interval POLLEN robot 1",
+      "11.58 miss: interval POLLEN robot 1",
+      "11.68 miss: interval POLLEN robot 1",
+      "12.40 path After the pick: turn camera toward LEFT at L_NOCROSS_OBSERVE (holds 4)",
+      "13.08 wait LEFT still up by 23 s? (the SCORING FLOWER's four) (holds 4)",
+      "13.10 LEFT still up by 23 s? (the SCORING FLOWER's four): CellUp after 0.02 s (holds 4)",
+      "13.10 command LaunchAllAimed (holds 4)",
+      "14.02 turret: the fire step waited 0.04 s for the turret (firing from (47, 119) at the high-end CELL) (holds 3)",
+      "14.04 miss: height red NECTAR robot 1",
+      "14.50 miss: height POLLEN robot 1",
+      "14.98 miss: height POLLEN robot 1",
+      "15.42 path TIP 1 seen: turn to NECTAR_LEFT_CATCH for the roll (holds 0)",
+      "15.44 miss: height POLLEN robot 1",
+      "16.02 command CallNectar (holds 0)",
+      "16.04 wait NECTAR 1 in? (caught right after the FLOWER volley, at most 5 s) (holds 0)",
+      "16.04 command CatchNectar (holds 0)",
+      "21.04 command CatchNectar timed out after 5.0 s (holds 0)",
+      "21.04 NECTAR 1 in? (caught right after the FLOWER volley, at most 5 s): 5000 ms passed after 5.00 s (holds 0)",
+      "21.06 path NECTAR_LEFT_CATCH back to L_NOCROSS_OBSERVE: camera toward LEFT (holds 0)",
+      "21.66 wait LEFT still up? (no TIP 2 yet: NECTAR 1 goes in; else keep it and get NECTAR 2) (holds 0)",
+      "21.96 LEFT still up? (no TIP 2 yet: NECTAR 1 goes in; else keep it and get NECTAR 2): 300 ms passed after 0.30 s (holds 0)",
+      "21.96 path TIP 1 seen: turn to NECTAR_LEFT_CATCH for the roll (holds 0)",
+      "22.56 command CallNectar (holds 0)",
+      "22.58 wait NECTAR 2 (TIP 2 came): receive until 28.3 s, keep it for TeleOp (holds 0)",
+      "22.58 command CatchNectar (holds 0)",
+      "27.52 Timed out: 2.5 s left, park needs 2.5 s: cutting card short (holds 0)",
+      "27.52 parking from the spot the robot is on (holds 0)",
+      "27.52 path TIP 1 seen: turn to NECTAR_LEFT_CATCH for the roll park (holds 0)"
+     ]
+    },
+    {
+     "auto": "partner-r-launch-park-clear",
+     "launched": 4,
+     "finishedAt": 13.1,
+     "leave": true,
+     "park": true,
+     "illegalStart": null,
+     "crossedAt": null,
+     "hitHiveAt": null,
+     "hitFlowerAt": null,
+     "pushedIn": null,
+     "pushStartedAt": null,
+     "pushEndedAt": null,
+     "pushingS": null,
+     "waits": [
+      {
+       "label": "Wait for its CELL up",
+       "startedAt": 0,
+       "outcome": "CellUp",
+       "fired": true,
+       "after": 0.02,
+       "at": 0.02
+      },
+      {
+       "label": "Hold clear of our human player's release mark until 12 s",
+       "startedAt": 5.52,
+       "outcome": "12.0 s on the match clock",
+       "fired": false,
+       "after": 6.48,
+       "at": 12
+      }
+     ],
+     "timeline": [
+      " 0.00 command SpinUp (holds 4)",
+      " 0.00 wait Wait for its CELL up (holds 4)",
+      " 0.02 Wait for its CELL up: CellUp after 0.02 s (holds 4)",
+      " 0.04 command LaunchAll (holds 4)",
+      " 1.88 turret: on target when the fire step began (firing from (56, 8) at the low-end CELL) (holds 3)",
+      " 1.88 miss: height POLLEN robot 2",
+      " 2.22 miss: height POLLEN robot 2",
+      " 2.56 miss: height POLLEN robot 2",
+      " 2.90 path to PARTNER_HOLD, clear of the release mark (holds 0)",
+      " 2.90 miss: height POLLEN robot 2",
+      " 5.52 wait Hold clear of our human player's release mark until 12 s (holds 0)",
+      " 7.62 human: NECTAR rolled from (8.0, 98.3) at 27 in/s toward 40.2,120.8,215's intake (31 in), 3.1 deg off",
+      "12.00 Hold clear of our human player's release mark until 12 s: 12.0 s on the match clock after 6.48 s (holds 0)",
+      "12.02 path to PARTNER_PARK (holds 0)",
+      "13.04 turret: switched to the high-end CELL at y 90.8 (holds 0)",
+      "13.14 turret: on target 0.10 s after the side switch (holds 0)"
+     ]
+    }
+   ],
+   "summary": "l-no-cross + partner-r-launch-park-clear RED: launched 12, scored 12, HIVE tipped at 6.1 s 19.1 s; l-no-cross launched 8, finished at 29.3 s, LEAVE yes, PARK yes, DRIVES INTO A FLOWER at 10.7 s; partner-r-launch-park-clear launched 4, finished at 13.1 s, LEAVE yes, PARK yes; 56 AUTO points; TELEOP starts with the raised CELL 0% loaded and 0 held"
+  },
+  {
+   "seed": 3,
+   "log": "seed-3.wpilog",
+   "points": 56,
+   "autoTips": 2,
+   "tipsAt": [
+    5.22,
+    18.06
+   ],
+   "launched": 12,
+   "scored": 12,
+   "cellLoad": 0,
+   "held": 1,
+   "robotsCollidedAt": null,
+   "g409": 0,
+   "robots": [
+    {
+     "auto": "l-no-cross",
+     "launched": 8,
+     "finishedAt": 29.34,
+     "leave": true,
+     "park": true,
+     "illegalStart": null,
+     "crossedAt": null,
+     "hitHiveAt": null,
+     "hitFlowerAt": 9.82,
+     "pushedIn": null,
+     "pushStartedAt": null,
+     "pushEndedAt": null,
+     "pushingS": null,
+     "waits": [
+      {
+       "label": "Wait for TIP or CELL up",
+       "startedAt": 0.96,
+       "outcome": "CellUp",
+       "fired": true,
+       "after": 4.28,
+       "at": 5.24
+      },
+      {
+       "label": "LEFT CELL up?",
+       "startedAt": 5.24,
+       "outcome": "CellUp",
+       "fired": true,
+       "after": 0.02,
+       "at": 5.26
+      },
+      {
+       "label": "LEFT still up by 23 s? (the SCORING FLOWER's four)",
+       "startedAt": 12.58,
+       "outcome": "CellUp",
+       "fired": true,
+       "after": 0.02,
+       "at": 12.6
+      },
+      {
+       "label": "NECTAR 1 in? (caught right after the FLOWER volley, at most 5 s)",
+       "startedAt": 15.54,
+       "outcome": "timed out",
+       "fired": false,
+       "after": 5.02,
+       "at": 20.56
+      },
+      {
+       "label": "LEFT still up? (no TIP 2 yet: NECTAR 1 goes in; else keep it and get NECTAR 2)",
+       "startedAt": 21.18,
+       "outcome": null,
+       "fired": null,
+       "after": null,
+       "at": null
+      },
+      {
+       "label": "NECTAR 2 (TIP 2 came): receive until 28.3 s, keep it for TeleOp",
+       "startedAt": 22.1,
+       "outcome": null,
+       "fired": null,
+       "after": null,
+       "at": null
+      }
+     ],
+     "timeline": [
+      " 0.00 partner wait \"Wait for TIP or CELL up\" set in INIT to 7.5 s on the match clock (holds 4)",
+      " 0.00 command SpinUp (holds 4)",
+      " 0.00 path LEFT_START to L_NOCROSS_OBSERVE: camera toward LEFT (holds 4)",
+      " 0.96 wait Wait for TIP or CELL up (holds 4)",
+      " 0.96 command SpinUp (holds 4)",
+      " 5.24 Wait for TIP or CELL up: CellUp after 4.28 s (holds 4)",
+      " 5.24 wait LEFT CELL up? (holds 4)",
+      " 5.26 LEFT CELL up?: CellUp after 0.02 s (holds 4)",
+      " 5.26 path TIP 1 seen: turn to NECTAR_LEFT_CATCH for the roll (holds 4)",
+      " 5.86 command LaunchAllAimed (holds 4)",
+      " 6.72 human: NECTAR rolled from (8.0, 98.3) at 21 in/s toward 40.2,120.8,215's intake (31 in), 0.9 deg off",
+      " 6.92 turret: the fire step waited 0.02 s for the turret (firing from (40, 121) at the high-end CELL) (holds 3)",
+      " 8.22 miss: chance red NECTAR robot 1",
+      " 8.32 path Turn to the SCORING FLOWER from NECTAR_LEFT_CATCH (holds 0)",
+      " 9.12 command PickFlower (holds 0)",
+      " 9.82 drives into a FLOWER at (47.2, 128.5) heading 90",
+      " 9.82 miss: interval POLLEN robot 1",
+      " 9.88 miss: interval POLLEN robot 1",
+      "10.12 miss: interval POLLEN robot 1",
+      "10.18 miss: interval POLLEN robot 1",
+      "10.38 miss: interval POLLEN robot 1",
+      "10.48 miss: interval POLLEN robot 1",
+      "10.68 miss: interval POLLEN robot 1",
+      "10.78 miss: interval POLLEN robot 1",
+      "10.98 miss: interval POLLEN robot 1",
+      "11.28 miss: interval POLLEN robot 1",
+      "11.90 path After the pick: turn camera toward LEFT at L_NOCROSS_OBSERVE (holds 4)",
+      "12.58 wait LEFT still up by 23 s? (the SCORING FLOWER's four) (holds 4)",
+      "12.60 LEFT still up by 23 s? (the SCORING FLOWER's four): CellUp after 0.02 s (holds 4)",
+      "12.60 command LaunchAllAimed (holds 4)",
+      "13.52 turret: the fire step waited 0.04 s for the turret (firing from (47, 119) at the high-end CELL) (holds 3)",
+      "13.54 miss: height POLLEN robot 1",
+      "14.00 miss: height POLLEN robot 1",
+      "14.48 miss: height POLLEN robot 1",
+      "14.92 path TIP 1 seen: turn to NECTAR_LEFT_CATCH for the roll (holds 0)",
+      "14.94 miss: height POLLEN robot 1",
+      "15.52 command CallNectar (holds 0)",
+      "15.54 wait NECTAR 1 in? (caught right after the FLOWER volley, at most 5 s) (holds 0)",
+      "15.54 command CatchNectar (holds 0)",
+      "20.56 command CatchNectar timed out after 5.0 s (holds 0)",
+      "20.56 NECTAR 1 in? (caught right after the FLOWER volley, at most 5 s): 5000 ms passed after 5.02 s (holds 0)",
+      "20.58 path NECTAR_LEFT_CATCH back to L_NOCROSS_OBSERVE: camera toward LEFT (holds 0)",
+      "21.18 wait LEFT still up? (no TIP 2 yet: NECTAR 1 goes in; else keep it and get NECTAR 2) (holds 0)",
+      "21.48 LEFT still up? (no TIP 2 yet: NECTAR 1 goes in; else keep it and get NECTAR 2): 300 ms passed after 0.30 s (holds 0)",
+      "21.48 path TIP 1 seen: turn to NECTAR_LEFT_CATCH for the roll (holds 0)",
+      "22.08 command CallNectar (holds 0)",
+      "22.10 wait NECTAR 2 (TIP 2 came): receive until 28.3 s, keep it for TeleOp (holds 0)",
+      "22.10 command CatchNectar (holds 0)",
+      "27.10 command CatchNectar timed out after 5.0 s (holds 0)",
+      "27.52 Timed out: 2.5 s left, park needs 2.5 s: cutting card short (holds 0)",
+      "27.52 parking from the spot the robot is on (holds 0)",
+      "27.52 path TIP 1 seen: turn to NECTAR_LEFT_CATCH for the roll park (holds 0)"
+     ]
+    },
+    {
+     "auto": "partner-r-launch-park-clear",
+     "launched": 4,
+     "finishedAt": 13.1,
+     "leave": true,
+     "park": true,
+     "illegalStart": null,
+     "crossedAt": null,
+     "hitHiveAt": null,
+     "hitFlowerAt": null,
+     "pushedIn": null,
+     "pushStartedAt": null,
+     "pushEndedAt": null,
+     "pushingS": null,
+     "waits": [
+      {
+       "label": "Wait for its CELL up",
+       "startedAt": 0,
+       "outcome": "CellUp",
+       "fired": true,
+       "after": 0.02,
+       "at": 0.02
+      },
+      {
+       "label": "Hold clear of our human player's release mark until 12 s",
+       "startedAt": 5.52,
+       "outcome": "12.0 s on the match clock",
+       "fired": false,
+       "after": 6.48,
+       "at": 12
+      }
+     ],
+     "timeline": [
+      " 0.00 command SpinUp (holds 4)",
+      " 0.00 wait Wait for its CELL up (holds 4)",
+      " 0.02 Wait for its CELL up: CellUp after 0.02 s (holds 4)",
+      " 0.04 command LaunchAll (holds 4)",
+      " 1.88 turret: on target when the fire step began (firing from (56, 8) at the low-end CELL) (holds 3)",
+      " 1.88 miss: height POLLEN robot 2",
+      " 2.22 miss: height POLLEN robot 2",
+      " 2.56 miss: height POLLEN robot 2",
+      " 2.90 path to PARTNER_HOLD, clear of the release mark (holds 0)",
+      " 2.90 miss: height POLLEN robot 2",
+      " 5.52 wait Hold clear of our human player's release mark until 12 s (holds 0)",
+      " 6.72 human: NECTAR rolled from (8.0, 98.3) at 21 in/s toward 40.2,120.8,215's intake (31 in), 0.9 deg off",
+      " 8.92 miss: beside POLLEN robot 2",
+      "12.00 Hold clear of our human player's release mark until 12 s: 12.0 s on the match clock after 6.48 s (holds 1)",
+      "12.02 path to PARTNER_PARK (holds 1)",
+      "13.04 turret: switched to the high-end CELL at y 90.8 (holds 1)",
+      "13.14 turret: on target 0.10 s after the side switch (holds 1)"
+     ]
+    }
+   ],
+   "summary": "l-no-cross + partner-r-launch-park-clear RED: launched 12, scored 12, HIVE tipped at 5.2 s 18.1 s; l-no-cross launched 8, finished at 29.3 s, LEAVE yes, PARK yes, DRIVES INTO A FLOWER at 9.8 s; partner-r-launch-park-clear launched 4, finished at 13.1 s, LEAVE yes, PARK yes; 56 AUTO points; TELEOP starts with the raised CELL 0% loaded and 1 held"
+  },
+  {
+   "seed": 4,
+   "log": "seed-4.wpilog",
+   "points": 56,
+   "autoTips": 2,
+   "tipsAt": [
+    6.1000000000000005,
+    18.64
+   ],
+   "launched": 13,
+   "scored": 13,
+   "cellLoad": 0,
+   "held": 0,
+   "robotsCollidedAt": null,
+   "g409": 0,
+   "robots": [
+    {
+     "auto": "l-no-cross",
+     "launched": 9,
+     "finishedAt": 29.38,
+     "leave": true,
+     "park": true,
+     "illegalStart": null,
+     "crossedAt": null,
+     "hitHiveAt": null,
+     "hitFlowerAt": 10.700000000000001,
+     "pushedIn": null,
+     "pushStartedAt": null,
+     "pushEndedAt": null,
+     "pushingS": null,
+     "waits": [
+      {
+       "label": "Wait for TIP or CELL up",
+       "startedAt": 0.96,
+       "outcome": "CellUp",
+       "fired": true,
+       "after": 5.16,
+       "at": 6.12
+      },
+      {
+       "label": "LEFT CELL up?",
+       "startedAt": 6.12,
+       "outcome": "CellUp",
+       "fired": true,
+       "after": 0.02,
+       "at": 6.14
+      },
+      {
+       "label": "LEFT still up by 23 s? (the SCORING FLOWER's four)",
+       "startedAt": 13.06,
+       "outcome": "CellUp",
+       "fired": true,
+       "after": 0.02,
+       "at": 13.08
+      },
+      {
+       "label": "NECTAR 1 in? (caught right after the FLOWER volley, at most 5 s)",
+       "startedAt": 16.04,
+       "outcome": "NectarIn",
+       "fired": true,
+       "after": 0.02,
+       "at": 16.06
+      },
+      {
+       "label": "LEFT still up? (no TIP 2 yet: NECTAR 1 goes in; else keep it and get NECTAR 2)",
+       "startedAt": 16.78,
+       "outcome": null,
+       "fired": null,
+       "after": null,
+       "at": null
+      },
+      {
+       "label": "TIP 2 seen by 27 s? (watching LEFT after NECTAR 1)",
+       "startedAt": 17.86,
+       "outcome": "RightCellUp",
+       "fired": true,
+       "after": 0.8,
+       "at": 18.66
+      },
+      {
+       "label": "NECTAR 2 (TIP 2 came): receive until 28.3 s, keep it for TeleOp",
+       "startedAt": 19.28,
+       "outcome": null,
+       "fired": null,
+       "after": null,
+       "at": null
+      }
+     ],
+     "timeline": [
+      " 0.00 partner wait \"Wait for TIP or CELL up\" set in INIT to 7.5 s on the match clock (holds 4)",
+      " 0.00 command SpinUp (holds 4)",
+      " 0.00 path LEFT_START to L_NOCROSS_OBSERVE: camera toward LEFT (holds 4)",
+      " 0.96 wait Wait for TIP or CELL up (holds 4)",
+      " 0.96 command SpinUp (holds 4)",
+      " 6.12 Wait for TIP or CELL up: CellUp after 5.16 s (holds 4)",
+      " 6.12 wait LEFT CELL up? (holds 4)",
+      " 6.14 LEFT CELL up?: CellUp after 0.02 s (holds 4)",
+      " 6.14 path TIP 1 seen: turn to NECTAR_LEFT_CATCH for the roll (holds 4)",
+      " 6.74 command LaunchAllAimed (holds 4)",
+      " 7.60 human: NECTAR rolled from (8.0, 98.3) at 23 in/s toward 40.2,120.8,215's intake (31 in), 0.1 deg off",
+      " 7.80 turret: the fire step waited 0.02 s for the turret (firing from (40, 121) at the high-end CELL) (holds 3)",
+      " 9.20 path Turn to the SCORING FLOWER from NECTAR_LEFT_CATCH (holds 1)",
+      "10.00 command PickFlower (holds 1)",
+      "10.70 drives into a FLOWER at (47.2, 128.5) heading 90",
+      "10.70 miss: interval POLLEN robot 1",
+      "10.76 miss: interval POLLEN robot 1",
+      "11.00 miss: interval POLLEN robot 1",
+      "11.06 miss: interval POLLEN robot 1",
+      "11.26 miss: interval POLLEN robot 1",
+      "11.36 miss: interval POLLEN robot 1",
+      "11.56 miss: interval POLLEN robot 1",
+      "11.66 miss: interval POLLEN robot 1",
+      "12.38 path After the pick: turn camera toward LEFT at L_NOCROSS_OBSERVE (holds 4)",
+      "13.06 wait LEFT still up by 23 s? (the SCORING FLOWER's four) (holds 4)",
+      "13.08 LEFT still up by 23 s? (the SCORING FLOWER's four): CellUp after 0.02 s (holds 4)",
+      "13.08 command LaunchAllAimed (holds 4)",
+      "14.00 turret: the fire step waited 0.04 s for the turret (firing from (47, 119) at the high-end CELL) (holds 3)",
+      "14.02 miss: height red NECTAR robot 1",
+      "14.50 miss: height POLLEN robot 1",
+      "14.98 miss: height POLLEN robot 1",
+      "15.42 path TIP 1 seen: turn to NECTAR_LEFT_CATCH for the roll (holds 0)",
+      "15.44 miss: height POLLEN robot 1",
+      "15.54 miss: beside red NECTAR robot 1",
+      "16.02 command CallNectar (holds 1)",
+      "16.04 wait NECTAR 1 in? (caught right after the FLOWER volley, at most 5 s) (holds 1)",
+      "16.04 command CatchNectar (holds 1)",
+      "16.06 NECTAR 1 in? (caught right after the FLOWER volley, at most 5 s): NectarIn after 0.02 s (holds 1)",
+      "16.08 path NECTAR_LEFT_CATCH back to L_NOCROSS_OBSERVE: camera toward LEFT (holds 1)",
+      "16.78 wait LEFT still up? (no TIP 2 yet: NECTAR 1 goes in; else keep it and get NECTAR 2) (holds 1)",
+      "16.80 LEFT still up? (no TIP 2 yet: NECTAR 1 goes in; else keep it and get NECTAR 2): CellUp after 0.02 s (holds 1)",
+      "16.80 command LaunchOneAimed (holds 1)",
+      "17.86 turret: the fire step waited 0.02 s for the turret (firing from (47, 119) at the high-end CELL) (holds 0)",
+      "17.86 wait TIP 2 seen by 27 s? (watching LEFT after NECTAR 1) (holds 0)",
+      "17.88 miss: height red NECTAR robot 1",
+      "18.66 TIP 2 seen by 27 s? (watching LEFT after NECTAR 1): RightCellUp after 0.80 s (holds 0)",
+      "18.66 path TIP 1 seen: turn to NECTAR_LEFT_CATCH for the roll (holds 0)",
+      "19.26 command CallNectar (holds 0)",
+      "19.28 wait NECTAR 2 (TIP 2 came): receive until 28.3 s, keep it for TeleOp (holds 0)",
+      "19.28 command CatchNectar (holds 0)",
+      "24.28 command CatchNectar timed out after 5.0 s (holds 0)",
+      "27.52 If RightCellUp: 2.5 s left, park needs 2.5 s: cutting card short (holds 0)",
+      "27.52 parking from the spot the robot is on (holds 0)",
+      "27.52 path TIP 1 seen: turn to NECTAR_LEFT_CATCH for the roll park (holds 0)"
+     ]
+    },
+    {
+     "auto": "partner-r-launch-park-clear",
+     "launched": 4,
+     "finishedAt": 13.1,
+     "leave": true,
+     "park": true,
+     "illegalStart": null,
+     "crossedAt": null,
+     "hitHiveAt": null,
+     "hitFlowerAt": null,
+     "pushedIn": null,
+     "pushStartedAt": null,
+     "pushEndedAt": null,
+     "pushingS": null,
+     "waits": [
+      {
+       "label": "Wait for its CELL up",
+       "startedAt": 0,
+       "outcome": "CellUp",
+       "fired": true,
+       "after": 0.02,
+       "at": 0.02
+      },
+      {
+       "label": "Hold clear of our human player's release mark until 12 s",
+       "startedAt": 5.52,
+       "outcome": "12.0 s on the match clock",
+       "fired": false,
+       "after": 6.48,
+       "at": 12
+      }
+     ],
+     "timeline": [
+      " 0.00 command SpinUp (holds 4)",
+      " 0.00 wait Wait for its CELL up (holds 4)",
+      " 0.02 Wait for its CELL up: CellUp after 0.02 s (holds 4)",
+      " 0.04 command LaunchAll (holds 4)",
+      " 1.88 turret: on target when the fire step began (firing from (56, 8) at the low-end CELL) (holds 3)",
+      " 1.88 miss: height POLLEN robot 2",
+      " 2.22 miss: height POLLEN robot 2",
+      " 2.56 miss: height POLLEN robot 2",
+      " 2.90 path to PARTNER_HOLD, clear of the release mark (holds 0)",
+      " 2.90 miss: height POLLEN robot 2",
+      " 5.52 wait Hold clear of our human player's release mark until 12 s (holds 0)",
+      " 7.60 human: NECTAR rolled from (8.0, 98.3) at 23 in/s toward 40.2,120.8,215's intake (31 in), 0.1 deg off",
+      "12.00 Hold clear of our human player's release mark until 12 s: 12.0 s on the match clock after 6.48 s (holds 0)",
+      "12.02 path to PARTNER_PARK (holds 0)",
+      "13.04 turret: switched to the high-end CELL at y 90.8 (holds 0)",
+      "13.14 turret: on target 0.10 s after the side switch (holds 0)"
+     ]
+    }
+   ],
+   "summary": "l-no-cross + partner-r-launch-park-clear RED: launched 13, scored 13, HIVE tipped at 6.1 s 18.6 s; l-no-cross launched 9, finished at 29.4 s, LEAVE yes, PARK yes, DRIVES INTO A FLOWER at 10.7 s; partner-r-launch-park-clear launched 4, finished at 13.1 s, LEAVE yes, PARK yes; 56 AUTO points; TELEOP starts with the raised CELL 0% loaded and 0 held"
+  },
+  {
+   "seed": 5,
+   "log": "seed-5.wpilog",
+   "points": 56,
+   "autoTips": 2,
+   "tipsAt": [
+    5.36,
+    20.76
+   ],
+   "launched": 12,
+   "scored": 12,
+   "cellLoad": 0,
+   "held": 5,
+   "robotsCollidedAt": null,
+   "g409": 0,
+   "robots": [
+    {
+     "auto": "l-no-cross",
+     "launched": 8,
+     "finishedAt": 29.34,
+     "leave": true,
+     "park": true,
+     "illegalStart": null,
+     "crossedAt": null,
+     "hitHiveAt": null,
+     "hitFlowerAt": 9.94,
+     "pushedIn": null,
+     "pushStartedAt": null,
+     "pushEndedAt": null,
+     "pushingS": null,
+     "waits": [
+      {
+       "label": "Wait for TIP or CELL up",
+       "startedAt": 0.96,
+       "outcome": "CellUp",
+       "fired": true,
+       "after": 4.42,
+       "at": 5.38
+      },
+      {
+       "label": "LEFT CELL up?",
+       "startedAt": 5.38,
+       "outcome": "CellUp",
+       "fired": true,
+       "after": 0.02,
+       "at": 5.4
+      },
+      {
+       "label": "LEFT still up by 23 s? (the SCORING FLOWER's four)",
+       "startedAt": 12.7,
+       "outcome": "CellUp",
+       "fired": true,
+       "after": 0.02,
+       "at": 12.72
+      },
+      {
+       "label": "NECTAR 1 in? (caught right after the FLOWER volley, at most 5 s)",
+       "startedAt": 15.68,
+       "outcome": "timed out",
+       "fired": false,
+       "after": 5,
+       "at": 20.68
+      },
+      {
+       "label": "LEFT still up? (no TIP 2 yet: NECTAR 1 goes in; else keep it and get NECTAR 2)",
+       "startedAt": 21.3,
+       "outcome": null,
+       "fired": null,
+       "after": null,
+       "at": null
+      },
+      {
+       "label": "NECTAR 2 (TIP 2 came): receive until 28.3 s, keep it for TeleOp",
+       "startedAt": 22.22,
+       "outcome": null,
+       "fired": null,
+       "after": null,
+       "at": null
+      }
+     ],
+     "timeline": [
+      " 0.00 partner wait \"Wait for TIP or CELL up\" set in INIT to 7.5 s on the match clock (holds 4)",
+      " 0.00 command SpinUp (holds 4)",
+      " 0.00 path LEFT_START to L_NOCROSS_OBSERVE: camera toward LEFT (holds 4)",
+      " 0.96 wait Wait for TIP or CELL up (holds 4)",
+      " 0.96 command SpinUp (holds 4)",
+      " 5.38 Wait for TIP or CELL up: CellUp after 4.42 s (holds 4)",
+      " 5.38 wait LEFT CELL up? (holds 4)",
+      " 5.40 LEFT CELL up?: CellUp after 0.02 s (holds 4)",
+      " 5.40 path TIP 1 seen: turn to NECTAR_LEFT_CATCH for the roll (holds 4)",
+      " 6.00 command LaunchAllAimed (holds 4)",
+      " 6.86 human: NECTAR rolled from (8.0, 98.3) at 25 in/s toward 40.2,120.8,215's intake (31 in), -3.0 deg off",
+      " 7.06 turret: the fire step waited 0.02 s for the turret (firing from (40, 121) at the high-end CELL) (holds 3)",
+      " 8.06 miss: chance red NECTAR robot 1",
+      " 8.44 path Turn to the SCORING FLOWER from NECTAR_LEFT_CATCH (holds 0)",
+      " 9.24 command PickFlower (holds 0)",
+      " 9.94 drives into a FLOWER at (47.2, 128.5) heading 90",
+      " 9.94 miss: interval POLLEN robot 1",
+      "10.00 miss: interval POLLEN robot 1",
+      "10.24 miss: interval POLLEN robot 1",
+      "10.30 miss: interval POLLEN robot 1",
+      "10.50 miss: interval POLLEN robot 1",
+      "10.60 miss: interval POLLEN robot 1",
+      "10.80 miss: interval POLLEN robot 1",
+      "10.90 miss: interval POLLEN robot 1",
+      "11.10 miss: interval POLLEN robot 1",
+      "11.40 miss: interval POLLEN robot 1",
+      "12.02 path After the pick: turn camera toward LEFT at L_NOCROSS_OBSERVE (holds 4)",
+      "12.70 wait LEFT still up by 23 s? (the SCORING FLOWER's four) (holds 4)",
+      "12.72 LEFT still up by 23 s? (the SCORING FLOWER's four): CellUp after 0.02 s (holds 4)",
+      "12.72 command LaunchAllAimed (holds 4)",
+      "13.64 turret: the fire step waited 0.04 s for the turret (firing from (47, 119) at the high-end CELL) (holds 3)",
+      "13.66 miss: height POLLEN robot 1",
+      "14.14 miss: height POLLEN robot 1",
+      "14.60 miss: height POLLEN robot 1",
+      "15.06 path TIP 1 seen: turn to NECTAR_LEFT_CATCH for the roll (holds 0)",
+      "15.08 miss: height POLLEN robot 1",
+      "15.66 command CallNectar (holds 0)",
+      "15.68 wait NECTAR 1 in? (caught right after the FLOWER volley, at most 5 s) (holds 0)",
+      "15.68 command CatchNectar (holds 0)",
+      "20.68 command CatchNectar timed out after 5.0 s (holds 0)",
+      "20.68 NECTAR 1 in? (caught right after the FLOWER volley, at most 5 s): 5000 ms passed after 5.00 s (holds 0)",
+      "20.70 path NECTAR_LEFT_CATCH back to L_NOCROSS_OBSERVE: camera toward LEFT (holds 0)",
+      "21.30 wait LEFT still up? (no TIP 2 yet: NECTAR 1 goes in; else keep it and get NECTAR 2) (holds 0)",
+      "21.42 miss: height POLLEN robot 1",
+      "21.60 LEFT still up? (no TIP 2 yet: NECTAR 1 goes in; else keep it and get NECTAR 2): 300 ms passed after 0.30 s (holds 1)",
+      "21.60 path TIP 1 seen: turn to NECTAR_LEFT_CATCH for the roll (holds 1)",
+      "21.70 miss: beside POLLEN robot 1",
+      "21.80 miss: interval POLLEN robot 1",
+      "22.20 command CallNectar (holds 2)",
+      "22.22 wait NECTAR 2 (TIP 2 came): receive until 28.3 s, keep it for TeleOp (holds 2)",
+      "22.22 command CatchNectar (holds 2)",
+      "27.22 command CatchNectar timed out after 5.0 s (holds 4)",
+      "27.52 Timed out: 2.5 s left, park needs 2.5 s: cutting card short (holds 4)",
+      "27.52 parking from the spot the robot is on (holds 4)",
+      "27.52 path TIP 1 seen: turn to NECTAR_LEFT_CATCH for the roll park (holds 4)"
+     ]
+    },
+    {
+     "auto": "partner-r-launch-park-clear",
+     "launched": 4,
+     "finishedAt": 13.1,
+     "leave": true,
+     "park": true,
+     "illegalStart": null,
+     "crossedAt": null,
+     "hitHiveAt": null,
+     "hitFlowerAt": null,
+     "pushedIn": null,
+     "pushStartedAt": null,
+     "pushEndedAt": null,
+     "pushingS": null,
+     "waits": [
+      {
+       "label": "Wait for its CELL up",
+       "startedAt": 0,
+       "outcome": "CellUp",
+       "fired": true,
+       "after": 0.02,
+       "at": 0.02
+      },
+      {
+       "label": "Hold clear of our human player's release mark until 12 s",
+       "startedAt": 5.52,
+       "outcome": "12.0 s on the match clock",
+       "fired": false,
+       "after": 6.48,
+       "at": 12
+      }
+     ],
+     "timeline": [
+      " 0.00 command SpinUp (holds 4)",
+      " 0.00 wait Wait for its CELL up (holds 4)",
+      " 0.02 Wait for its CELL up: CellUp after 0.02 s (holds 4)",
+      " 0.04 command LaunchAll (holds 4)",
+      " 1.88 turret: on target when the fire step began (firing from (56, 8) at the low-end CELL) (holds 3)",
+      " 1.88 miss: height POLLEN robot 2",
+      " 2.22 miss: height POLLEN robot 2",
+      " 2.56 miss: height POLLEN robot 2",
+      " 2.90 path to PARTNER_HOLD, clear of the release mark (holds 0)",
+      " 2.90 miss: height POLLEN robot 2",
+      " 5.52 wait Hold clear of our human player's release mark until 12 s (holds 0)",
+      " 6.86 human: NECTAR rolled from (8.0, 98.3) at 25 in/s toward 40.2,120.8,215's intake (31 in), -3.0 deg off",
+      "12.00 Hold clear of our human player's release mark until 12 s: 12.0 s on the match clock after 6.48 s (holds 1)",
+      "12.02 path to PARTNER_PARK (holds 1)",
+      "13.04 turret: switched to the high-end CELL at y 90.8 (holds 1)",
+      "13.14 turret: on target 0.10 s after the side switch (holds 1)",
+      "16.82 miss: beside red NECTAR robot 2"
+     ]
+    }
+   ],
+   "summary": "l-no-cross + partner-r-launch-park-clear RED: launched 12, scored 12, HIVE tipped at 5.4 s 20.8 s; l-no-cross launched 8, finished at 29.3 s, LEAVE yes, PARK yes, DRIVES INTO A FLOWER at 9.9 s; partner-r-launch-park-clear launched 4, finished at 13.1 s, LEAVE yes, PARK yes; 56 AUTO points; TELEOP starts with the raised CELL 0% loaded and 5 held"
+  }
+ ],
+ "auto": "l-no-cross",
+ "commit": "c272da7ea9ecc6ee7cc38da97012fab0de1d8d9b",
+ "branch": "auto/l-no-cross-nectar-cleanup",
+ "pp": "TeamCode/autos/l-no-cross.pp",
+ "runUrl": "https://github.com/Mona-Shores-FTC-Robotics/biobuzz/actions/runs/47369683213",
+ "finishedAt": "2026-12-04T15:54:58.879611+00:00",
+ "request": {
+  "pp": "TeamCode/autos/l-no-cross.pp",
+  "spec": "LNoCrossAuto",
+  "design": "real robot",
+  "robot": "19429",
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "partnerSeeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "alliance": "RED",
+  "calibration": "belding",
+  "partners": [
+   {
+    "name": "R dead on RIGHT_START, L waits",
+    "partner": "PartnerRBrokenDownAuto",
+    "lastShotS": 8,
+    "picks": {
+     "if no TIP 1": "WAIT FOR PARTNER FIX"
+    }
+   },
+   {
+    "name": "NECTAR OFF (POLLEN only, the INIT default): R dead on RIGHT_START, L waits",
+    "partner": "PartnerRBrokenDownAuto",
+    "lastShotS": 8,
+    "picks": {
+     "if no TIP 1": "WAIT FOR PARTNER FIX",
+     "NECTAR": "OFF"
+    },
+    "humanAimRolls": "none"
+   },
+   {
+    "name": "R dead on RIGHT_START, L crosses",
+    "partner": "PartnerRBrokenDownAuto",
+    "lastShotS": 8
+   },
+   {
+    "name": "Hits, last shot 2 s",
+    "partner": "PartnerRLaunchParkClearAuto",
+    "lastShotS": 2
+   },
+   {
+    "name": "Hits, last shot 5 s",
+    "partner": "PartnerRLaunchParkClearAuto",
+    "lastShotS": 5
+   },
+   {
+    "name": "Partner parks on our release mark (the cost: no NECTAR rolled), last shot 2 s",
+    "partner": "PartnerRLaunchParkAuto",
+    "lastShotS": 2
+   },
+   {
+    "name": "Partner parks on our release mark (the cost: no NECTAR rolled), last shot 5 s",
+    "partner": "PartnerRLaunchParkAuto",
+    "lastShotS": 5
+   },
+   {
+    "name": "Misses (said 5 s), L crosses",
+    "partner": "PartnerRLaunchParkClearAuto",
+    "lastShotS": 5,
+    "fails": "misses"
+   },
+   {
+    "name": "Misses (said 5 s), L waits",
+    "partner": "PartnerRLaunchParkClearAuto",
+    "lastShotS": 5,
+    "fails": "misses",
+    "picks": {
+     "if no TIP 1": "WAIT FOR PARTNER FIX"
+    }
+   },
+   {
+    "name": "Misses, leaves its start at 10.3 s, L crosses",
+    "partner": "PartnerRLaunchParkClearAuto",
+    "fails": "misses",
+    "timing": {
+     "startDelayS": 7
+    }
+   },
+   {
+    "name": "Misses, leaves its start at 12.3 s, L crosses",
+    "partner": "PartnerRLaunchParkClearAuto",
+    "fails": "misses",
+    "timing": {
+     "startDelayS": 9
+    }
+   },
+   {
+    "name": "Hits, last shot 5 s, NECTAR absent (dropped mid-zone)",
+    "partner": "PartnerRLaunchParkClearAuto",
+    "lastShotS": 5,
+    "humanAimRolls": "none"
+   },
+   {
+    "name": "Hits, last shot 5 s, NECTAR late (rolled 4 s after TIP 1)",
+    "partner": "PartnerRLaunchParkClearAuto",
+    "lastShotS": 5,
+    "humanAimRolls": "40.2,120.8,215|8,98.3|24||4"
+   }
+  ],
+  "humanAimRolls": "40.2,120.8,215|8,98.3|24|facing",
+  "metadata": {
+   "AutoSource": "l-no-cross.pp",
+   "SavedBy": "dustinhans",
+   "SavedAt": "2026-11-25T14:41:03.550Z",
+   "SimNote": "NECTAR 1 right after the FLOWER volley, then check TIP 2, then NECTAR 2 (12-04 10:52AM)",
+   "SourceCommit": "c272da7ea9ecc6ee7cc38da97012fab0de1d8d9b",
+   "SourceBranch": "auto/l-no-cross-nectar-cleanup",
+   "SourcePath": "TeamCode/autos/l-no-cross.pp",
+   "SimRun": "https://github.com/Mona-Shores-FTC-Robotics/biobuzz/actions/runs/47369683213"
+  },
+  "usual": true,
+  "scenario": "best",
+  "picks": {
+   "NECTAR": "ON"
+  }
+ },
+ "typicalSeed": 3,
+ "bestSeed": 3,
+ "logs": {
+  "3": "l-no-cross-c272da7-partner-r-launch-park-clear-hits-last-shot-2-s-seed-3.wpilog"
+ },
+ "folder": "partner-r-launch-park-clear/hits-last-shot-2-s"
+}

@@ -1,0 +1,926 @@
+{
+ "designs": [
+  "real robot",
+  "real robot, turret locked forward",
+  "real robot, POLLEN only",
+  "real robot, turret locked forward, POLLEN only",
+  "19429",
+  "20245"
+ ],
+ "spec": "LNoCrossAuto,PartnerRBrokenDownAuto",
+ "design": "real robot",
+ "partnerDesign": null,
+ "alliance": "RED",
+ "entry": {
+  "name": "NECTAR OFF (POLLEN only, the INIT default): R dead on RIGHT_START, L waits",
+  "folder": "partner-r-broken-down/nectar-off-pollen-only-the-init-default-r-dead-on-right-start-l-waits",
+  "spec": "LNoCrossAuto,PartnerRBrokenDownAuto",
+  "partner": "PartnerRBrokenDownAuto",
+  "partnerSource": "partner-r-broken-down.pp",
+  "timing": null,
+  "timingSlug": "last8s",
+  "lastShotS": 8,
+  "partnerWaitUntilS": 13.5,
+  "fails": null,
+  "pushable": false,
+  "oursFails": null,
+  "picks": {
+   "if no TIP 1": "WAIT FOR PARTNER FIX",
+   "NECTAR": "OFF"
+  },
+  "partnerPicks": null,
+  "rows": [
+   {
+    "seed": 1,
+    "log": "seed-1.wpilog",
+    "points": 8,
+    "launched": 0,
+    "partnerLaunched": 0,
+    "launchedAtDownCell": 0,
+    "partnerLaunchedAtDownCell": 0,
+    "partnerLastShotAt": null,
+    "tipsAt": [],
+    "autoTips": 0,
+    "wait": {
+     "label": "Wait for TIP or CELL up",
+     "startedAt": 1.08,
+     "outcome": "13.5 s on the match clock",
+     "fired": false,
+     "after": 12.42,
+     "at": 13.5
+    },
+    "firstCellUpAt": null,
+    "hasPartnerWait": true,
+    "waits": [
+     {
+      "label": "Wait for TIP or CELL up",
+      "startedAt": 1.08,
+      "outcome": "13.5 s on the match clock",
+      "fired": false,
+      "after": 12.42,
+      "at": 13.5
+     },
+     {
+      "label": "LEFT CELL up? (TIP 1 came late: the same cycle from here, no NECTAR hold)",
+      "startedAt": 13.5,
+      "outcome": null,
+      "fired": null,
+      "after": null,
+      "at": null
+     }
+    ],
+    "robotsCollidedAt": null,
+    "parked": true,
+    "partnerParked": false,
+    "partnerLeave": false,
+    "autoLeaveParkPoints": 8,
+    "swarm": "needs both end PARKs",
+    "partnerPushedIn": null,
+    "pushingS": null,
+    "finishedAt": 25,
+    "partnerFinishedAt": null,
+    "g409": 0,
+    "tipsBy30": 0,
+    "hitHiveAt": null,
+    "partnerHitHiveAt": null,
+    "crossedAt": null,
+    "partnerCrossedAt": null,
+    "againstLoopAt": null,
+    "againstLoopLane": null,
+    "partnerAgainstLoopAt": null,
+    "partnerAgainstLoopLane": null
+   },
+   {
+    "seed": 2,
+    "log": "seed-2.wpilog",
+    "points": 8,
+    "launched": 0,
+    "partnerLaunched": 0,
+    "launchedAtDownCell": 0,
+    "partnerLaunchedAtDownCell": 0,
+    "partnerLastShotAt": null,
+    "tipsAt": [],
+    "autoTips": 0,
+    "wait": {
+     "label": "Wait for TIP or CELL up",
+     "startedAt": 1.08,
+     "outcome": "13.5 s on the match clock",
+     "fired": false,
+     "after": 12.42,
+     "at": 13.5
+    },
+    "firstCellUpAt": null,
+    "hasPartnerWait": true,
+    "waits": [
+     {
+      "label": "Wait for TIP or CELL up",
+      "startedAt": 1.08,
+      "outcome": "13.5 s on the match clock",
+      "fired": false,
+      "after": 12.42,
+      "at": 13.5
+     },
+     {
+      "label": "LEFT CELL up? (TIP 1 came late: the same cycle from here, no NECTAR hold)",
+      "startedAt": 13.5,
+      "outcome": null,
+      "fired": null,
+      "after": null,
+      "at": null
+     }
+    ],
+    "robotsCollidedAt": null,
+    "parked": true,
+    "partnerParked": false,
+    "partnerLeave": false,
+    "autoLeaveParkPoints": 8,
+    "swarm": "needs both end PARKs",
+    "partnerPushedIn": null,
+    "pushingS": null,
+    "finishedAt": 25,
+    "partnerFinishedAt": null,
+    "g409": 0,
+    "tipsBy30": 0,
+    "hitHiveAt": null,
+    "partnerHitHiveAt": null,
+    "crossedAt": null,
+    "partnerCrossedAt": null,
+    "againstLoopAt": null,
+    "againstLoopLane": null,
+    "partnerAgainstLoopAt": null,
+    "partnerAgainstLoopLane": null
+   },
+   {
+    "seed": 3,
+    "log": "seed-3.wpilog",
+    "points": 8,
+    "launched": 0,
+    "partnerLaunched": 0,
+    "launchedAtDownCell": 0,
+    "partnerLaunchedAtDownCell": 0,
+    "partnerLastShotAt": null,
+    "tipsAt": [],
+    "autoTips": 0,
+    "wait": {
+     "label": "Wait for TIP or CELL up",
+     "startedAt": 1.08,
+     "outcome": "13.5 s on the match clock",
+     "fired": false,
+     "after": 12.42,
+     "at": 13.5
+    },
+    "firstCellUpAt": null,
+    "hasPartnerWait": true,
+    "waits": [
+     {
+      "label": "Wait for TIP or CELL up",
+      "startedAt": 1.08,
+      "outcome": "13.5 s on the match clock",
+      "fired": false,
+      "after": 12.42,
+      "at": 13.5
+     },
+     {
+      "label": "LEFT CELL up? (TIP 1 came late: the same cycle from here, no NECTAR hold)",
+      "startedAt": 13.5,
+      "outcome": null,
+      "fired": null,
+      "after": null,
+      "at": null
+     }
+    ],
+    "robotsCollidedAt": null,
+    "parked": true,
+    "partnerParked": false,
+    "partnerLeave": false,
+    "autoLeaveParkPoints": 8,
+    "swarm": "needs both end PARKs",
+    "partnerPushedIn": null,
+    "pushingS": null,
+    "finishedAt": 25,
+    "partnerFinishedAt": null,
+    "g409": 0,
+    "tipsBy30": 0,
+    "hitHiveAt": null,
+    "partnerHitHiveAt": null,
+    "crossedAt": null,
+    "partnerCrossedAt": null,
+    "againstLoopAt": null,
+    "againstLoopLane": null,
+    "partnerAgainstLoopAt": null,
+    "partnerAgainstLoopLane": null
+   },
+   {
+    "seed": 4,
+    "log": "seed-4.wpilog",
+    "points": 8,
+    "launched": 0,
+    "partnerLaunched": 0,
+    "launchedAtDownCell": 0,
+    "partnerLaunchedAtDownCell": 0,
+    "partnerLastShotAt": null,
+    "tipsAt": [],
+    "autoTips": 0,
+    "wait": {
+     "label": "Wait for TIP or CELL up",
+     "startedAt": 1.08,
+     "outcome": "13.5 s on the match clock",
+     "fired": false,
+     "after": 12.42,
+     "at": 13.5
+    },
+    "firstCellUpAt": null,
+    "hasPartnerWait": true,
+    "waits": [
+     {
+      "label": "Wait for TIP or CELL up",
+      "startedAt": 1.08,
+      "outcome": "13.5 s on the match clock",
+      "fired": false,
+      "after": 12.42,
+      "at": 13.5
+     },
+     {
+      "label": "LEFT CELL up? (TIP 1 came late: the same cycle from here, no NECTAR hold)",
+      "startedAt": 13.5,
+      "outcome": null,
+      "fired": null,
+      "after": null,
+      "at": null
+     }
+    ],
+    "robotsCollidedAt": null,
+    "parked": true,
+    "partnerParked": false,
+    "partnerLeave": false,
+    "autoLeaveParkPoints": 8,
+    "swarm": "needs both end PARKs",
+    "partnerPushedIn": null,
+    "pushingS": null,
+    "finishedAt": 25,
+    "partnerFinishedAt": null,
+    "g409": 0,
+    "tipsBy30": 0,
+    "hitHiveAt": null,
+    "partnerHitHiveAt": null,
+    "crossedAt": null,
+    "partnerCrossedAt": null,
+    "againstLoopAt": null,
+    "againstLoopLane": null,
+    "partnerAgainstLoopAt": null,
+    "partnerAgainstLoopLane": null
+   },
+   {
+    "seed": 5,
+    "log": "seed-5.wpilog",
+    "points": 8,
+    "launched": 0,
+    "partnerLaunched": 0,
+    "launchedAtDownCell": 0,
+    "partnerLaunchedAtDownCell": 0,
+    "partnerLastShotAt": null,
+    "tipsAt": [],
+    "autoTips": 0,
+    "wait": {
+     "label": "Wait for TIP or CELL up",
+     "startedAt": 1.08,
+     "outcome": "13.5 s on the match clock",
+     "fired": false,
+     "after": 12.42,
+     "at": 13.5
+    },
+    "firstCellUpAt": null,
+    "hasPartnerWait": true,
+    "waits": [
+     {
+      "label": "Wait for TIP or CELL up",
+      "startedAt": 1.08,
+      "outcome": "13.5 s on the match clock",
+      "fired": false,
+      "after": 12.42,
+      "at": 13.5
+     },
+     {
+      "label": "LEFT CELL up? (TIP 1 came late: the same cycle from here, no NECTAR hold)",
+      "startedAt": 13.5,
+      "outcome": null,
+      "fired": null,
+      "after": null,
+      "at": null
+     }
+    ],
+    "robotsCollidedAt": null,
+    "parked": true,
+    "partnerParked": false,
+    "partnerLeave": false,
+    "autoLeaveParkPoints": 8,
+    "swarm": "needs both end PARKs",
+    "partnerPushedIn": null,
+    "pushingS": null,
+    "finishedAt": 25,
+    "partnerFinishedAt": null,
+    "g409": 0,
+    "tipsBy30": 0,
+    "hitHiveAt": null,
+    "partnerHitHiveAt": null,
+    "crossedAt": null,
+    "partnerCrossedAt": null,
+    "againstLoopAt": null,
+    "againstLoopLane": null,
+    "partnerAgainstLoopAt": null,
+    "partnerAgainstLoopLane": null
+   }
+  ],
+  "partnerDelayS": null,
+  "partnerLaunchS": null,
+  "runs": 5,
+  "meanPoints": 8
+ },
+ "runs": [
+  {
+   "seed": 1,
+   "log": "seed-1.wpilog",
+   "points": 8,
+   "autoTips": 0,
+   "tipsAt": [],
+   "launched": 0,
+   "scored": 0,
+   "cellLoad": 0.7176452904792319,
+   "held": 8,
+   "robotsCollidedAt": null,
+   "g409": 0,
+   "robots": [
+    {
+     "auto": "l-no-cross",
+     "launched": 0,
+     "finishedAt": 25,
+     "leave": true,
+     "park": true,
+     "illegalStart": null,
+     "crossedAt": null,
+     "hitHiveAt": null,
+     "hitFlowerAt": null,
+     "pushedIn": null,
+     "pushStartedAt": null,
+     "pushEndedAt": null,
+     "pushingS": null,
+     "waits": [
+      {
+       "label": "Wait for TIP or CELL up",
+       "startedAt": 1.08,
+       "outcome": "13.5 s on the match clock",
+       "fired": false,
+       "after": 12.42,
+       "at": 13.5
+      },
+      {
+       "label": "LEFT CELL up? (TIP 1 came late: the same cycle from here, no NECTAR hold)",
+       "startedAt": 13.5,
+       "outcome": null,
+       "fired": null,
+       "after": null,
+       "at": null
+      }
+     ],
+     "timeline": [
+      " 0.00 INIT pick: if no TIP 1 = WAIT FOR PARTNER FIX (holds 4)",
+      " 0.00 partner wait \"Wait for TIP or CELL up\" set in INIT to 13.5 s on the match clock (holds 4)",
+      " 0.00 command SpinUp (holds 4)",
+      " 0.00 path LEFT_START straight down, then to L_NOCROSS_OBSERVE: camera toward LEFT (clear of the SCORING FLOWER) (holds 4)",
+      " 1.08 wait Wait for TIP or CELL up (holds 4)",
+      " 1.08 command SpinUp (holds 4)",
+      "13.50 Wait for TIP or CELL up: 13.5 s on the match clock after 12.42 s (holds 4)",
+      "13.50 wait LEFT CELL up? (TIP 1 came late: the same cycle from here, no NECTAR hold) (holds 4)",
+      "23.00 LEFT CELL up? (TIP 1 came late: the same cycle from here, no NECTAR hold): 23.0 s on the match clock after 9.50 s (holds 4)",
+      "23.00 path L_NOCROSS_OBSERVE to LEFT_PARK (nose first) (holds 4)"
+     ]
+    },
+    {
+     "auto": "partner-r-broken-down",
+     "launched": 0,
+     "finishedAt": null,
+     "leave": false,
+     "park": false,
+     "illegalStart": null,
+     "crossedAt": null,
+     "hitHiveAt": null,
+     "hitFlowerAt": null,
+     "pushedIn": null,
+     "pushStartedAt": null,
+     "pushEndedAt": null,
+     "pushingS": null,
+     "waits": [
+      {
+       "label": "Broken down on the start",
+       "startedAt": 0,
+       "outcome": null,
+       "fired": null,
+       "after": null,
+       "at": null
+      }
+     ],
+     "timeline": [
+      " 0.00 wait Broken down on the start (holds 4)"
+     ]
+    }
+   ],
+   "summary": "l-no-cross + partner-r-broken-down RED: launched 0, scored 0, HIVE tipped at (never); l-no-cross launched 0, finished at 25.0 s, LEAVE yes, PARK yes; partner-r-broken-down launched 0, still running at 30 s, LEAVE no, PARK no; 8 AUTO points; TELEOP starts with the raised CELL 72% loaded and 8 held"
+  },
+  {
+   "seed": 2,
+   "log": "seed-2.wpilog",
+   "points": 8,
+   "autoTips": 0,
+   "tipsAt": [],
+   "launched": 0,
+   "scored": 0,
+   "cellLoad": 0.6589695069903116,
+   "held": 8,
+   "robotsCollidedAt": null,
+   "g409": 0,
+   "robots": [
+    {
+     "auto": "l-no-cross",
+     "launched": 0,
+     "finishedAt": 25,
+     "leave": true,
+     "park": true,
+     "illegalStart": null,
+     "crossedAt": null,
+     "hitHiveAt": null,
+     "hitFlowerAt": null,
+     "pushedIn": null,
+     "pushStartedAt": null,
+     "pushEndedAt": null,
+     "pushingS": null,
+     "waits": [
+      {
+       "label": "Wait for TIP or CELL up",
+       "startedAt": 1.08,
+       "outcome": "13.5 s on the match clock",
+       "fired": false,
+       "after": 12.42,
+       "at": 13.5
+      },
+      {
+       "label": "LEFT CELL up? (TIP 1 came late: the same cycle from here, no NECTAR hold)",
+       "startedAt": 13.5,
+       "outcome": null,
+       "fired": null,
+       "after": null,
+       "at": null
+      }
+     ],
+     "timeline": [
+      " 0.00 INIT pick: if no TIP 1 = WAIT FOR PARTNER FIX (holds 4)",
+      " 0.00 partner wait \"Wait for TIP or CELL up\" set in INIT to 13.5 s on the match clock (holds 4)",
+      " 0.00 command SpinUp (holds 4)",
+      " 0.00 path LEFT_START straight down, then to L_NOCROSS_OBSERVE: camera toward LEFT (clear of the SCORING FLOWER) (holds 4)",
+      " 1.08 wait Wait for TIP or CELL up (holds 4)",
+      " 1.08 command SpinUp (holds 4)",
+      "13.50 Wait for TIP or CELL up: 13.5 s on the match clock after 12.42 s (holds 4)",
+      "13.50 wait LEFT CELL up? (TIP 1 came late: the same cycle from here, no NECTAR hold) (holds 4)",
+      "23.00 LEFT CELL up? (TIP 1 came late: the same cycle from here, no NECTAR hold): 23.0 s on the match clock after 9.50 s (holds 4)",
+      "23.00 path L_NOCROSS_OBSERVE to LEFT_PARK (nose first) (holds 4)"
+     ]
+    },
+    {
+     "auto": "partner-r-broken-down",
+     "launched": 0,
+     "finishedAt": null,
+     "leave": false,
+     "park": false,
+     "illegalStart": null,
+     "crossedAt": null,
+     "hitHiveAt": null,
+     "hitFlowerAt": null,
+     "pushedIn": null,
+     "pushStartedAt": null,
+     "pushEndedAt": null,
+     "pushingS": null,
+     "waits": [
+      {
+       "label": "Broken down on the start",
+       "startedAt": 0,
+       "outcome": null,
+       "fired": null,
+       "after": null,
+       "at": null
+      }
+     ],
+     "timeline": [
+      " 0.00 wait Broken down on the start (holds 4)"
+     ]
+    }
+   ],
+   "summary": "l-no-cross + partner-r-broken-down RED: launched 0, scored 0, HIVE tipped at (never); l-no-cross launched 0, finished at 25.0 s, LEAVE yes, PARK yes; partner-r-broken-down launched 0, still running at 30 s, LEAVE no, PARK no; 8 AUTO points; TELEOP starts with the raised CELL 66% loaded and 8 held"
+  },
+  {
+   "seed": 3,
+   "log": "seed-3.wpilog",
+   "points": 8,
+   "autoTips": 0,
+   "tipsAt": [],
+   "launched": 0,
+   "scored": 0,
+   "cellLoad": 0.7298300394290065,
+   "held": 8,
+   "robotsCollidedAt": null,
+   "g409": 0,
+   "robots": [
+    {
+     "auto": "l-no-cross",
+     "launched": 0,
+     "finishedAt": 25,
+     "leave": true,
+     "park": true,
+     "illegalStart": null,
+     "crossedAt": null,
+     "hitHiveAt": null,
+     "hitFlowerAt": null,
+     "pushedIn": null,
+     "pushStartedAt": null,
+     "pushEndedAt": null,
+     "pushingS": null,
+     "waits": [
+      {
+       "label": "Wait for TIP or CELL up",
+       "startedAt": 1.08,
+       "outcome": "13.5 s on the match clock",
+       "fired": false,
+       "after": 12.42,
+       "at": 13.5
+      },
+      {
+       "label": "LEFT CELL up? (TIP 1 came late: the same cycle from here, no NECTAR hold)",
+       "startedAt": 13.5,
+       "outcome": null,
+       "fired": null,
+       "after": null,
+       "at": null
+      }
+     ],
+     "timeline": [
+      " 0.00 INIT pick: if no TIP 1 = WAIT FOR PARTNER FIX (holds 4)",
+      " 0.00 partner wait \"Wait for TIP or CELL up\" set in INIT to 13.5 s on the match clock (holds 4)",
+      " 0.00 command SpinUp (holds 4)",
+      " 0.00 path LEFT_START straight down, then to L_NOCROSS_OBSERVE: camera toward LEFT (clear of the SCORING FLOWER) (holds 4)",
+      " 1.08 wait Wait for TIP or CELL up (holds 4)",
+      " 1.08 command SpinUp (holds 4)",
+      "13.50 Wait for TIP or CELL up: 13.5 s on the match clock after 12.42 s (holds 4)",
+      "13.50 wait LEFT CELL up? (TIP 1 came late: the same cycle from here, no NECTAR hold) (holds 4)",
+      "23.00 LEFT CELL up? (TIP 1 came late: the same cycle from here, no NECTAR hold): 23.0 s on the match clock after 9.50 s (holds 4)",
+      "23.00 path L_NOCROSS_OBSERVE to LEFT_PARK (nose first) (holds 4)"
+     ]
+    },
+    {
+     "auto": "partner-r-broken-down",
+     "launched": 0,
+     "finishedAt": null,
+     "leave": false,
+     "park": false,
+     "illegalStart": null,
+     "crossedAt": null,
+     "hitHiveAt": null,
+     "hitFlowerAt": null,
+     "pushedIn": null,
+     "pushStartedAt": null,
+     "pushEndedAt": null,
+     "pushingS": null,
+     "waits": [
+      {
+       "label": "Broken down on the start",
+       "startedAt": 0,
+       "outcome": null,
+       "fired": null,
+       "after": null,
+       "at": null
+      }
+     ],
+     "timeline": [
+      " 0.00 wait Broken down on the start (holds 4)"
+     ]
+    }
+   ],
+   "summary": "l-no-cross + partner-r-broken-down RED: launched 0, scored 0, HIVE tipped at (never); l-no-cross launched 0, finished at 25.0 s, LEAVE yes, PARK yes; partner-r-broken-down launched 0, still running at 30 s, LEAVE no, PARK no; 8 AUTO points; TELEOP starts with the raised CELL 73% loaded and 8 held"
+  },
+  {
+   "seed": 4,
+   "log": "seed-4.wpilog",
+   "points": 8,
+   "autoTips": 0,
+   "tipsAt": [],
+   "launched": 0,
+   "scored": 0,
+   "cellLoad": 0.6589695069903116,
+   "held": 8,
+   "robotsCollidedAt": null,
+   "g409": 0,
+   "robots": [
+    {
+     "auto": "l-no-cross",
+     "launched": 0,
+     "finishedAt": 25,
+     "leave": true,
+     "park": true,
+     "illegalStart": null,
+     "crossedAt": null,
+     "hitHiveAt": null,
+     "hitFlowerAt": null,
+     "pushedIn": null,
+     "pushStartedAt": null,
+     "pushEndedAt": null,
+     "pushingS": null,
+     "waits": [
+      {
+       "label": "Wait for TIP or CELL up",
+       "startedAt": 1.08,
+       "outcome": "13.5 s on the match clock",
+       "fired": false,
+       "after": 12.42,
+       "at": 13.5
+      },
+      {
+       "label": "LEFT CELL up? (TIP 1 came late: the same cycle from here, no NECTAR hold)",
+       "startedAt": 13.5,
+       "outcome": null,
+       "fired": null,
+       "after": null,
+       "at": null
+      }
+     ],
+     "timeline": [
+      " 0.00 INIT pick: if no TIP 1 = WAIT FOR PARTNER FIX (holds 4)",
+      " 0.00 partner wait \"Wait for TIP or CELL up\" set in INIT to 13.5 s on the match clock (holds 4)",
+      " 0.00 command SpinUp (holds 4)",
+      " 0.00 path LEFT_START straight down, then to L_NOCROSS_OBSERVE: camera toward LEFT (clear of the SCORING FLOWER) (holds 4)",
+      " 1.08 wait Wait for TIP or CELL up (holds 4)",
+      " 1.08 command SpinUp (holds 4)",
+      "13.50 Wait for TIP or CELL up: 13.5 s on the match clock after 12.42 s (holds 4)",
+      "13.50 wait LEFT CELL up? (TIP 1 came late: the same cycle from here, no NECTAR hold) (holds 4)",
+      "23.00 LEFT CELL up? (TIP 1 came late: the same cycle from here, no NECTAR hold): 23.0 s on the match clock after 9.50 s (holds 4)",
+      "23.00 path L_NOCROSS_OBSERVE to LEFT_PARK (nose first) (holds 4)"
+     ]
+    },
+    {
+     "auto": "partner-r-broken-down",
+     "launched": 0,
+     "finishedAt": null,
+     "leave": false,
+     "park": false,
+     "illegalStart": null,
+     "crossedAt": null,
+     "hitHiveAt": null,
+     "hitFlowerAt": null,
+     "pushedIn": null,
+     "pushStartedAt": null,
+     "pushEndedAt": null,
+     "pushingS": null,
+     "waits": [
+      {
+       "label": "Broken down on the start",
+       "startedAt": 0,
+       "outcome": null,
+       "fired": null,
+       "after": null,
+       "at": null
+      }
+     ],
+     "timeline": [
+      " 0.00 wait Broken down on the start (holds 4)"
+     ]
+    }
+   ],
+   "summary": "l-no-cross + partner-r-broken-down RED: launched 0, scored 0, HIVE tipped at (never); l-no-cross launched 0, finished at 25.0 s, LEAVE yes, PARK yes; partner-r-broken-down launched 0, still running at 30 s, LEAVE no, PARK no; 8 AUTO points; TELEOP starts with the raised CELL 66% loaded and 8 held"
+  },
+  {
+   "seed": 5,
+   "log": "seed-5.wpilog",
+   "points": 8,
+   "autoTips": 0,
+   "tipsAt": [],
+   "launched": 0,
+   "scored": 0,
+   "cellLoad": 0.7298300394290065,
+   "held": 8,
+   "robotsCollidedAt": null,
+   "g409": 0,
+   "robots": [
+    {
+     "auto": "l-no-cross",
+     "launched": 0,
+     "finishedAt": 25,
+     "leave": true,
+     "park": true,
+     "illegalStart": null,
+     "crossedAt": null,
+     "hitHiveAt": null,
+     "hitFlowerAt": null,
+     "pushedIn": null,
+     "pushStartedAt": null,
+     "pushEndedAt": null,
+     "pushingS": null,
+     "waits": [
+      {
+       "label": "Wait for TIP or CELL up",
+       "startedAt": 1.08,
+       "outcome": "13.5 s on the match clock",
+       "fired": false,
+       "after": 12.42,
+       "at": 13.5
+      },
+      {
+       "label": "LEFT CELL up? (TIP 1 came late: the same cycle from here, no NECTAR hold)",
+       "startedAt": 13.5,
+       "outcome": null,
+       "fired": null,
+       "after": null,
+       "at": null
+      }
+     ],
+     "timeline": [
+      " 0.00 INIT pick: if no TIP 1 = WAIT FOR PARTNER FIX (holds 4)",
+      " 0.00 partner wait \"Wait for TIP or CELL up\" set in INIT to 13.5 s on the match clock (holds 4)",
+      " 0.00 command SpinUp (holds 4)",
+      " 0.00 path LEFT_START straight down, then to L_NOCROSS_OBSERVE: camera toward LEFT (clear of the SCORING FLOWER) (holds 4)",
+      " 1.08 wait Wait for TIP or CELL up (holds 4)",
+      " 1.08 command SpinUp (holds 4)",
+      "13.50 Wait for TIP or CELL up: 13.5 s on the match clock after 12.42 s (holds 4)",
+      "13.50 wait LEFT CELL up? (TIP 1 came late: the same cycle from here, no NECTAR hold) (holds 4)",
+      "23.00 LEFT CELL up? (TIP 1 came late: the same cycle from here, no NECTAR hold): 23.0 s on the match clock after 9.50 s (holds 4)",
+      "23.00 path L_NOCROSS_OBSERVE to LEFT_PARK (nose first) (holds 4)"
+     ]
+    },
+    {
+     "auto": "partner-r-broken-down",
+     "launched": 0,
+     "finishedAt": null,
+     "leave": false,
+     "park": false,
+     "illegalStart": null,
+     "crossedAt": null,
+     "hitHiveAt": null,
+     "hitFlowerAt": null,
+     "pushedIn": null,
+     "pushStartedAt": null,
+     "pushEndedAt": null,
+     "pushingS": null,
+     "waits": [
+      {
+       "label": "Broken down on the start",
+       "startedAt": 0,
+       "outcome": null,
+       "fired": null,
+       "after": null,
+       "at": null
+      }
+     ],
+     "timeline": [
+      " 0.00 wait Broken down on the start (holds 4)"
+     ]
+    }
+   ],
+   "summary": "l-no-cross + partner-r-broken-down RED: launched 0, scored 0, HIVE tipped at (never); l-no-cross launched 0, finished at 25.0 s, LEAVE yes, PARK yes; partner-r-broken-down launched 0, still running at 30 s, LEAVE no, PARK no; 8 AUTO points; TELEOP starts with the raised CELL 73% loaded and 8 held"
+  }
+ ],
+ "auto": "l-no-cross",
+ "commit": "d6f5224b3273731f28e002c12ce50739a036513b",
+ "branch": "auto/sim-playbook-2026-12-05",
+ "pp": "TeamCode/autos/l-no-cross.pp",
+ "runUrl": "https://github.com/Mona-Shores-FTC-Robotics/biobuzz/actions/runs/47495364972",
+ "finishedAt": "2026-12-05T07:54:36.941803+00:00",
+ "request": {
+  "pp": "TeamCode/autos/l-no-cross.pp",
+  "spec": "LNoCrossAuto",
+  "design": "real robot",
+  "robot": "19429",
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "partnerSeeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "alliance": "RED",
+  "calibration": "belding",
+  "partners": [
+   {
+    "name": "R dead on RIGHT_START, L waits",
+    "partner": "PartnerRBrokenDownAuto",
+    "lastShotS": 8,
+    "picks": {
+     "if no TIP 1": "WAIT FOR PARTNER FIX"
+    }
+   },
+   {
+    "name": "NECTAR OFF (POLLEN only, the INIT default): R dead on RIGHT_START, L waits",
+    "partner": "PartnerRBrokenDownAuto",
+    "lastShotS": 8,
+    "picks": {
+     "if no TIP 1": "WAIT FOR PARTNER FIX",
+     "NECTAR": "OFF"
+    },
+    "humanAimRolls": "none"
+   },
+   {
+    "name": "R dead on RIGHT_START, L crosses",
+    "partner": "PartnerRBrokenDownAuto",
+    "lastShotS": 8
+   },
+   {
+    "name": "Hits, last shot 2 s",
+    "partner": "PartnerRLaunchParkClearAuto",
+    "lastShotS": 2
+   },
+   {
+    "name": "Hits, last shot 5 s",
+    "partner": "PartnerRLaunchParkClearAuto",
+    "lastShotS": 5
+   },
+   {
+    "name": "Partner parks on our release mark (the cost: no NECTAR rolled), last shot 2 s",
+    "partner": "PartnerRLaunchParkAuto",
+    "lastShotS": 2
+   },
+   {
+    "name": "Partner parks on our release mark (the cost: no NECTAR rolled), last shot 5 s",
+    "partner": "PartnerRLaunchParkAuto",
+    "lastShotS": 5
+   },
+   {
+    "name": "Misses (said 5 s), L crosses",
+    "partner": "PartnerRLaunchParkClearAuto",
+    "lastShotS": 5,
+    "fails": "misses"
+   },
+   {
+    "name": "Misses (said 5 s), L waits",
+    "partner": "PartnerRLaunchParkClearAuto",
+    "lastShotS": 5,
+    "fails": "misses",
+    "picks": {
+     "if no TIP 1": "WAIT FOR PARTNER FIX"
+    }
+   },
+   {
+    "name": "Misses, leaves its start at 10.3 s, L crosses",
+    "partner": "PartnerRLaunchParkClearAuto",
+    "fails": "misses",
+    "timing": {
+     "startDelayS": 7
+    }
+   },
+   {
+    "name": "Misses, leaves its start at 12.3 s, L crosses",
+    "partner": "PartnerRLaunchParkClearAuto",
+    "fails": "misses",
+    "timing": {
+     "startDelayS": 9
+    }
+   },
+   {
+    "name": "Hits, last shot 5 s, NECTAR absent (dropped mid-zone)",
+    "partner": "PartnerRLaunchParkClearAuto",
+    "lastShotS": 5,
+    "humanAimRolls": "none"
+   },
+   {
+    "name": "Hits, last shot 5 s, NECTAR late (rolled 4 s after TIP 1)",
+    "partner": "PartnerRLaunchParkClearAuto",
+    "lastShotS": 5,
+    "humanAimRolls": "40.2,120.8,215|8,98.3|24||4"
+   }
+  ],
+  "humanAimRolls": "40.2,120.8,215|8,98.3|24|facing",
+  "metadata": {
+   "AutoSource": "l-no-cross.pp",
+   "SavedBy": "dustinhans",
+   "SavedAt": "2026-11-25T14:41:03.550Z",
+   "SimNote": "Re-run on master 1833ef0 for the Auto Playbook (5 Dec 2026): drawing and timing changes of 4 Dec",
+   "ParkNote": "4 Dec 2026: parks moved off the LOADING ZONE's centre, RIGHT_PARK y 98.7 to 96, LEFT_PARK y 117.4 to 120; park approaches come in square on them",
+   "SourceCommit": "d6f5224b3273731f28e002c12ce50739a036513b",
+   "SourceBranch": "auto/sim-playbook-2026-12-05",
+   "SourcePath": "TeamCode/autos/l-no-cross.pp",
+   "SimRun": "https://github.com/Mona-Shores-FTC-Robotics/biobuzz/actions/runs/47495364972"
+  },
+  "usual": true,
+  "scenario": "best",
+  "picks": {
+   "NECTAR": "ON"
+  }
+ },
+ "typicalSeed": 3,
+ "bestSeed": 1,
+ "logs": {
+  "1": "l-no-cross-d6f5224-partner-r-broken-down-nectar-off-pollen-only-the-init-default-r-dead-on-right-start-l-waits-seed-1.wpilog",
+  "3": "l-no-cross-d6f5224-partner-r-broken-down-nectar-off-pollen-only-the-init-default-r-dead-on-right-start-l-waits-seed-3.wpilog"
+ },
+ "folder": "partner-r-broken-down/nectar-off-pollen-only-the-init-default-r-dead-on-right-start-l-waits"
+}
