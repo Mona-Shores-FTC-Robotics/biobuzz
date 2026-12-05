@@ -438,6 +438,20 @@ hold dragged the robot 2 in after it, and the first ball left while it moved.
       pieces and dwells as before. **Stop:** a loaded FLOWER's pick ends at 1.3 s with pieces left in it →
       `FlowerPicker.dwell.dwellEmptyMs` 0 (off, as before) and bring the logs. [PR #724]
 
+## 19429's FLOWER pick: FAST_PLUS, a second push only when nothing came in (5 Dec 2026, 19429)
+
+- [ ] **R-Solo on 19429, at least 5 runs (10 picks, both FLOWERs), phone filming the intake.** Panels should read
+      `FlowerPicker.routine` and `autoRoutine` FAST_PLUS with nothing typed (19429's `RobotDifferences` lines).
+      In the match log each pick's line says how it went: no "nothing came in on the push" line for a pick that
+      took pieces, and one, then a second push, for a pick that took none. **Good:** picks about 2.6 s when the
+      first push takes pieces, about 4 s when it pushes again; at least 3 balls in the volley after in 8 of 10.
+      **Stop:** it pushes again with pieces in (the entrance sensor missed them: film shows them going in) →
+      push the logs and say so; balls per pick fall below MULTI_PUSH's (about 3.2) → `routine` and `autoRoutine`
+      MULTI_PUSH in Panels. Push the logs either way, so `fastPlus.pushAgainExtraS` (1.4 s, an estimate) can be
+      measured. [PR: FAST_PLUS]
+- [ ] **The button pick on 19429 (Cross at a FLOWER, Basic Drive), 5 picks:** a pick that takes pieces backs out
+      after one push; one that takes none pushes again; letting go during the second push backs out at once.
+
 ## 19429's FLOWER pick: two pushes, the stick down longer in an Auto (30 Nov 2026, 19429)
 
 - [ ] **R-Solo on 19429, at least 5 runs (10 picks, both FLOWERs), filmed from the side through the back-out

@@ -226,23 +226,23 @@ public final class RobotDifferences {
                 });
 
         differs(RobotIdentity.TEAM_19429,
-                "Auto FLOWER picks: MULTI_PUSH (two pushes; 19429's logs since 29 Nov: 3.5 balls a pick and 8 of"
-                        + " 13 full, against MASTER's 3.0 and 6 of 13; mentor, 3 Dec 2026, was MASTER from 2 Dec), and the"
-                        + " stick down until 16 in past the nearest the push got; the button pick keeps the shared"
-                        + " routine and 10 in",
+                "Auto FLOWER picks: FAST_PLUS (mentor, 5 Dec 2026: FAST's one push, and a second only when nothing"
+                        + " came in; MULTI_PUSH's two pushes took 3.6-3.7 s a pick on 3-4 Dec against FAST's 2.6 s on"
+                        + " 1 Dec, for 0.2-0.5 more balls; was MULTI_PUSH from 3 Dec, MASTER from 2 Dec), and the"
+                        + " stick down until 14 in past the nearest the push got; the button pick keeps 13 in",
                 () -> {
-                    FlowerPicker.autoRoutine = FlowerPicker.AutoRoutine.MULTI_PUSH;
+                    FlowerPicker.autoRoutine = FlowerPicker.AutoRoutine.FAST_PLUS;
                     // Mentor, 3 Dec 2026: a false full stopped the intake for a whole Auto pick.
                     FlowerPicker.autoIgnoresFull = true;
                     // 14, not 16 (mentor, 4 Dec 2026): in L-NoCross the stick nearly reached the wall at 16.
                     FlowerPicker.stick.autoRetractAfterBackIn = 14.0;
                 });
         differs(RobotIdentity.TEAM_19429,
-                "Button FLOWER pick MULTI_PUSH too, and every MULTI_PUSH (button and Auto) backs off 2 in between"
-                        + " pushes, not 3: the driver's choice in Panels; the button pick keeps the stick down 13 in"
-                        + " past the push, not 10 (the Auto's stays 16) (mentor, 4 Dec 2026)",
+                "Button FLOWER pick FAST_PLUS too (mentor, 5 Dec 2026; MULTI_PUSH from 4 Dec), and a second push"
+                        + " (FAST_PLUS's or MULTI_PUSH's) backs off 2 in, not 3: the driver's choice in Panels (4 Dec);"
+                        + " the button pick keeps the stick down 13 in past the push, not 10 (4 Dec)",
                 () -> {
-                    FlowerPicker.routine = FlowerPicker.Routine.MULTI_PUSH;
+                    FlowerPicker.routine = FlowerPicker.Routine.FAST_PLUS;
                     FlowerPicker.multiPush.multiBackOffIn = 2.0;
                     FlowerPicker.stick.retractAfterBackIn = 13.0;
                 });

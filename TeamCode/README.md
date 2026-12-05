@@ -1154,7 +1154,13 @@ after the drive in, a 1.0 s dwell counted from contact (not from the stall call 
 the pick ends 6 in into the back-out, still rolling, the stick lifting on its own once clear; about
 2.2 s expected against Belding's 3.66. `MULTI_PUSH` is FAST with two pushes and a 3 in back-off
 between them, stick down and intake on (`GrabRoutine.Phase.BACK_OFF`), because at Belding the last
-piece came in as the robot backed off, not during the dwell; about 3.0 s expected. Neither is
+piece came in as the robot backed off, not during the dwell; about 3.0 s expected. `FAST_PLUS` is
+FAST that pushes a second time, as MULTI_PUSH does, only when no piece arrived at the entrance colour
+sensor during the first push and its dwell (`GrabRoutine.pushAgain`, an Auto asking its endgame guard
+for `fastPlus.pushAgainExtraS` first): 19429's FAST Auto picks of 1 Dec came back empty about one
+time in four, every one that fired nothing having seen no arrival, while MULTI_PUSH's second push on
+every pick cost about 1.1 s (3.6-3.7 s a pick on 3-4 Dec) for 0.2 to 0.5 more balls. 19429 runs it on
+the button and in Autos from 5 Dec 2026. Neither is
 measured: `doc/robot-todo.md` §4 has the 20 picks per FLOWER per robot that decide the default. The
 measured breakdown of a Belding pick is on `FlowerPicker.routine`; the simulator reads the pick's
 length from `FlowerPicker.atFlowerCapMs()` for whichever routine is set.

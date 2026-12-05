@@ -231,6 +231,25 @@ public class FlowerPickerTest {
     }
 
     @Test
+    public void fastPlusPlansAsFastAndAsksForItsPushAgainAsItHappens() {
+        FlowerPicker.Routine was = FlowerPicker.routine;
+        FlowerPicker.routine = FlowerPicker.Routine.FAST_PLUS;
+        try {
+            assertEquals("planned as FAST: one push, FAST's dwell", FlowerPicker.fast.fastDwellMs,
+                    FlowerPicker.atFlowerCapMs(), EPS);
+            assertEquals(1, FlowerPicker.pushesInUse());
+            assertEquals("a full lane ends the one dwell at once", 0.0, FlowerPicker.fullEndsAfterMs(), EPS);
+            assertEquals("the push again asks the guard for real seconds", true,
+                    FlowerPicker.fastPlus.pushAgainExtraS > 0.5 && FlowerPicker.fastPlus.pushAgainExtraS < 3.0);
+            assertEquals("its back-off is a real move", true, FlowerPicker.multiPush.multiBackOffIn >= 1.0);
+        } finally {
+            FlowerPicker.routine = was;
+        }
+        assertEquals("an Auto may run it on its own", FlowerPicker.Routine.FAST_PLUS,
+                FlowerPicker.AutoRoutine.FAST_PLUS.routine);
+    }
+
+    @Test
     public void anAutoKeepsTheStickDownToItsOwnDistanceAndTheButtonKeepsItsOwn() {
         double button = FlowerPicker.stick.retractAfterBackIn;
         double auto = FlowerPicker.stick.autoRetractAfterBackIn;
