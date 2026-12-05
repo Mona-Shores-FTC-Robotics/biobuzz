@@ -323,16 +323,18 @@ public final class GardenGather extends GrabRoutine {
          * blue's gathers reached the side wall and worked, red's sat 1 to 2 in off it and missed). Not
          * much more: an end the robot can never reach sideways keeps Pedro's strafe correction
          * saturated, which leaves less power for the drive along the wall (19429 tried 6 in Panels on
-         * 18 Nov and the drive in was slow).
+         * 18 Nov and the drive in was slow). 1.0 since 4 Dec 2026 (mentor, on 19429 in Panels, with inSpeed 0.6 and
+         * intoCornerDeg 1: two R-RightUnderHive runs gathered perfectly, where 5 in had taken 2 and 3 that evening).
          */
-        public double laneTowardWallIn = 5.0;
+        public double laneTowardWallIn = 1.0;
         /**
          * The drive in's speed cap, a fraction of the robot's top path speed (0 to 1]. 1.0 since 14 Nov
          * 2026 (mentor, at the field): at 0.5 the curve over to the side wall, mostly a strafe, was very
          * slow. 0.7 since 20 Nov 2026 (mentor, on 20245 with the corner gather: at 1.0 it came in too fast);
-         * 0.5 later that day (mentor, on 20245: about 40 in/s at its peak).
+         * 0.5 later that day (mentor, on 20245: about 40 in/s at its peak). 0.6 since 4 Dec 2026 (mentor, on 19429,
+         * with laneTowardWallIn 1 and intoCornerDeg 1: two perfect gathers).
          */
-        public double inSpeed = 0.5;
+        public double inSpeed = 0.6;
         /**
          * How far the drive in, the push and the dwell turn the robot toward the side wall, degrees, so
          * the intake angles into the corner and takes the corner piece: red's 270° becomes 270 minus this
@@ -344,9 +346,10 @@ public final class GardenGather extends GrabRoutine {
          * 1 since 20 Nov 2026 (mentor, on 20245 with the corner gather, both ways in: 15 was too severe;
          * facing the side wall the robot turned only 4° of it before it stalled, and facing the audience wall
          * it swung away from the side wall and came in at the angle). 4 later that day (mentor, on 20245, with
-         * the drive in ending short of the wall: "perfect").
+         * the drive in ending short of the wall: "perfect"). 1 since 4 Dec 2026 (mentor, on 19429 with the corner
+         * wheels, inSpeed 0.6 and laneTowardWallIn 1: two perfect gathers, where 4 had taken 2 and 3 that evening).
          */
-        public double intoCornerDeg = 4.0;
+        public double intoCornerDeg = 1.0;
         /** The drive in gives up after this long, ms. */
         public double inTimeoutMs = 4000;
         /** Less progress than this, inches, in {@link DriveIn#stallMs} means the robot is against something. */
