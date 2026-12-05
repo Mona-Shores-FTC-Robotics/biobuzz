@@ -322,14 +322,17 @@ public abstract class BuiltAuto extends RobotOpMode {
         robot.drive.setStartCandidates();
         options.lock();
         // The NECTAR row decides the intake too: ON keeps our own NECTAR, OFF spits out both colours (POLLEN only),
-        // in this Auto and the TeleOp after it. An Auto without the row keeps the robot's default.
+        // in this Auto and the TeleOp after it. An Auto without the row takes no NECTAR on purpose, so it runs
+        // POLLEN only whatever the robot's default (mentor, 4 Dec 2026: 19429's R-RightUnderHive took TIP 1's
+        // spilled red NECTAR through keepOwnNectarByDefault); the TeleOp after it keeps the robot's default.
         if (AutoOption.usesNectar(commands)) {
             boolean keep = options.choice(AutoOption.NECTAR) == AutoOption.NECTAR_ON_INDEX;
             robot.colorSensor.keepOwnNectar(keep);
             Handoff.recordNectar(keep);
             log.event(keep ? "NECTAR ON: our own NECTAR is kept" : "NECTAR OFF: POLLEN only, both NECTAR colours rejected");
         } else {
-            robot.colorSensor.keepOwnNectar(ColorSensorSubsystem.keepOwnNectarByDefault);
+            robot.colorSensor.keepOwnNectar(false);
+            log.event("no NECTAR row: POLLEN only, both NECTAR colours rejected");
         }
         if (!options.isEmpty()) {
             // An event too: PLAY writes every tunable as metadata in this same loop, and the
