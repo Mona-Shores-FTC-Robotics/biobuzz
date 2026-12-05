@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "timestamp": "2026-12-04T21:02:58.000Z",
+  "timestamp": "2026-12-05T03:24:19.964Z",
   "startPoint": {
     "x": 62.3,
     "y": 133.8,
@@ -11,7 +11,7 @@
     {
       "id": "line-mw0c4s2s-i6yeu6",
       "color": "#76b7b2",
-      "name": "LEFT_START to L_NOCROSS_OBSERVE: camera toward LEFT",
+      "name": "LEFT_START straight down, then to L_NOCROSS_OBSERVE: camera toward LEFT (clear of the SCORING FLOWER)",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
@@ -22,11 +22,47 @@
         "x": 47.4,
         "y": 119.3
       },
-      "controlPoints": [],
+      "controlPoints": [
+        {
+          "x": 62.3,
+          "y": 117.8
+        },
+        {
+          "x": 52,
+          "y": 119.3
+        }
+      ],
       "heading": {
-        "type": "linear",
+        "type": "piecewise",
         "startDeg": 270,
-        "endDeg": 290
+        "endDeg": 290,
+        "degrees": 0,
+        "reverse": false,
+        "piecewiseHeading": {
+          "segments": [
+            {
+              "startProgress": 0,
+              "endProgress": 0.35,
+              "interpolationType": "constant",
+              "reversed": false,
+              "continueFromPrevious": false,
+              "parameters": {
+                "degrees": 270
+              }
+            },
+            {
+              "startProgress": 0.35,
+              "endProgress": 1,
+              "interpolationType": "linear",
+              "reversed": false,
+              "continueFromPrevious": false,
+              "parameters": {
+                "startDeg": 270,
+                "endDeg": 290
+              }
+            }
+          ]
+        }
       }
     },
     {

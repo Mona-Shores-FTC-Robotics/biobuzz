@@ -21,7 +21,7 @@ public final class LNoCrossAuto {
     public static final String SOURCE = "l-no-cross.pp";
 
     /** When the .pp was saved, Michigan time (empty if unknown); the OpMode's name on the Driver Station ends with it. */
-    public static final String SAVED = "12-04|4:02PM";
+    public static final String SAVED = "12-04|10:24PM";
 
     /** Registered robot commands this Auto uses; checked when the OpMode initialises. */
     public static final String[] COMMANDS = {"CallNectar", "CatchNectar", "LaunchAll", "LaunchAllAimed", "LaunchOneAimed", "PickFlower", "SpinUp"};
@@ -58,6 +58,10 @@ public final class LNoCrossAuto {
         Pose nectarLeftCatch = p.of(40.2, 120.8, 215);
 
         // Other poses the paths need (control points, unnamed endpoints).
+        Pose leftStartStraightDownThenToLNocrossObserveCameraTowardLeftClearOfTheScoringFlowerControl1 = p.of(62.3, 117.8, 0);
+        Pose leftStartStraightDownThenToLNocrossObserveCameraTowardLeftClearOfTheScoringFlowerControl2 = p.of(52, 119.3, 0);
+        Pose leftStartStraightDownThenToLNocrossObserveCameraTowardLeftClearOfTheScoringFlowerSegment1Heading = p.of(47.4, 119.3, 270);
+        Pose leftStartStraightDownThenToLNocrossObserveCameraTowardLeftClearOfTheScoringFlowerSegment2Start = p.of(47.4, 119.3, 270);
         Pose lNocrossObserveToLeftParkNoseFirstSegment1Start = p.of(14.5, 120, 290);
         Pose lNocrossObserveToLeftParkNoseFirstSegment1End = p.of(14.5, 120, 185);
         Pose lNocrossObserveToLeftParkNoseFirstSegment2Heading = p.of(14.5, 120, 185);
@@ -110,7 +114,7 @@ public final class LNoCrossAuto {
         Pose toLeftParkNoseFirst_5Segment2Heading = p.of(14.5, 120, 185);
 
         // Paths, written as the stock Visualizer export writes them.
-        Path leftStartToLNocrossObserveCameraTowardLeft = Paths.line(leftStart, lNocrossObserve).linear(leftStart, lNocrossObserve);
+        Path leftStartStraightDownThenToLNocrossObserveCameraTowardLeftClearOfTheScoringFlower = Paths.curve(leftStart, leftStartStraightDownThenToLNocrossObserveCameraTowardLeftClearOfTheScoringFlowerControl1, leftStartStraightDownThenToLNocrossObserveCameraTowardLeftClearOfTheScoringFlowerControl2, lNocrossObserve).heading(Interpolator.piecewise().until(0.35, Interpolator.constant(leftStartStraightDownThenToLNocrossObserveCameraTowardLeftClearOfTheScoringFlowerSegment1Heading)).until(1, Interpolator.linear(leftStartStraightDownThenToLNocrossObserveCameraTowardLeftClearOfTheScoringFlowerSegment2Start, lNocrossObserve)));
         Path lNocrossObserveToLeftParkNoseFirst = Paths.line(lNocrossObserve, leftPark).heading(Interpolator.piecewise().until(0.4, Interpolator.linear(lNocrossObserveToLeftParkNoseFirstSegment1Start, lNocrossObserveToLeftParkNoseFirstSegment1End)).until(1, Interpolator.constant(lNocrossObserveToLeftParkNoseFirstSegment2Heading)));
         Path turnInPlaceToTheScoringFlowerAtLNocrossObserve = Paths.line(lNocrossObserve, scoringFlowerStaging).linear(lNocrossObserve, scoringFlowerStaging);
         Path scoringFlowerStagingParkNoseFirst = Paths.line(scoringFlowerStaging, leftPark).heading(Interpolator.piecewise().until(0.4, Interpolator.linear(scoringFlowerStagingParkNoseFirstSegment1Start, scoringFlowerStagingParkNoseFirstSegment1End)).until(1, Interpolator.constant(scoringFlowerStagingParkNoseFirstSegment2Heading)));
@@ -134,7 +138,7 @@ public final class LNoCrossAuto {
         return kit.sequence(
                 kit.guarded("Auto", lNocrossObserveToLeftParkNoseFirst, 1.7,
                         kit.command("SpinUp"),
-                        kit.path("LEFT_START to L_NOCROSS_OBSERVE: camera toward LEFT", leftStartToLNocrossObserveCameraTowardLeft, 1.3, lNocrossObserveToLeftParkNoseFirst, 1.7),
+                        kit.path("LEFT_START straight down, then to L_NOCROSS_OBSERVE: camera toward LEFT (clear of the SCORING FLOWER)", leftStartStraightDownThenToLNocrossObserveCameraTowardLeftClearOfTheScoringFlower, 1.5, lNocrossObserveToLeftParkNoseFirst, 1.7),
                         kit.firstOf("Wait for TIP or CELL up", kit.command("SpinUp"),
                                 kit.when("CellUp").then(
                                         kit.guarded("If CellUp", lNocrossObserveToLeftParkNoseFirst, 1.7,
