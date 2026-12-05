@@ -330,7 +330,7 @@ reject. Full TeamCode install (an XML changed), Activate.
 - [ ] **Full holds until a feed (`fullHoldsUntilFeed`, 19429's line, 2 Dec 2026):** in the same runs, the light
       stays green from the first green to the volley, never dropping out on the drive back from a FLOWER. **Stop:**
       green that never clears after a volley or an eject → bring the log.
-- [ ] **Feed gate at 0.5** (19429's line, mentor 5 Dec; 0.75 from 1 Dec): Launch Test, gate shut holds a ball, opens cleanly.
+- [ ] **Feed gate at 0.35** (19429's line, mentor 5 Dec; 0.75 from 1 Dec): Launch Test, gate shut holds a ball, opens cleanly.
 - [ ] **Spot 3's colour, NECTAR (log only so far):** Bench: Lane Full, a few red and a few blue NECTARs each parked at
       spot 3 (the last ball of a load), POLLEN between; pull the log. **Good:** `/Lane/Spot3WouldReject` is 1 under
       every wrong NECTAR and never under a POLLEN or our own NECTAR (`/ColorSensor3/HueDeg`: POLLEN read 84° to 90°

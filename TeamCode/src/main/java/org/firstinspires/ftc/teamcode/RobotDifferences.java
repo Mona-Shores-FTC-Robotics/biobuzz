@@ -191,8 +191,8 @@ public final class RobotDifferences {
 
 
         differs(RobotIdentity.TEAM_19429,
-                "Feed gate blocks at 0.5, not the shared 0.82 (mentor, 5 Dec 2026; 0.75 from 1 Dec)",
-                () -> FeedGateSubsystem.blockingPosition = 0.5);
+                "Feed gate blocks at 0.35, not the shared 0.82 (mentor, 5 Dec 2026; 0.5 earlier that day, 0.75 from 1 Dec)",
+                () -> FeedGateSubsystem.blockingPosition = 0.35);
         differs(RobotIdentity.TEAM_19429,
                 "A second colour sensor at spot 3 of 4 (I2C bus 3) calls the lane full, the entrance sensor keeping"
                         + " colours, count and reject: its entrance full was wrong both ways in the 29 Nov Autos;"
