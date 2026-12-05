@@ -37,6 +37,26 @@ public class MatchPageFitsTest {
                 page.linesUsed() <= Display.SCREEN_LINES);
     }
 
+    /** With no alert, the range takes the alert slot (mentor, 5 Dec 2026): that page fits too. */
+    @Test
+    public void theRangeInTheAlertSlotFitsOneScreen() {
+        Display page = new Display(line -> { });
+        page.header();
+        page.line(BasicDriveTeleOp.aimTrimLine(-12.5));
+        page.line(BasicDriveTeleOp.launchTrimLine(-150));
+        page.line(BasicDriveTeleOp.nectarBoostLine(0.0));
+        page.line(BasicDriveTeleOp.rangeLine(80.0));
+        page.line(BasicDriveTeleOp.statusLine(BasicDriveTeleOp.turretModePiece(false),
+                BasicDriveTeleOp.launcherPiece(true, true), BasicDriveTeleOp.piecesPiece(4, true)));
+        page.line(OurCell.line(OurCell.Reading.DOWN, OurCell.Reading.DOWN, 0.0));
+        page.line(BasicDriveTeleOp.footerLine(BasicDriveTeleOp.pinpointPiece(true, PinpointTrust.State.TRUSTED, 12),
+                999.0, 35.0));
+        assertTrue("the Match page with the range takes " + page.linesUsed() + " of " + Display.SCREEN_LINES + " rows",
+                page.linesUsed() <= Display.SCREEN_LINES);
+        assertTrue("the range is one row", Display.rows(BasicDriveTeleOp.rangeLine(80.0)) <= Display.HUGE_SCALE + 1e-9);
+        assertTrue("so is none", Display.rows(BasicDriveTeleOp.rangeLine(Double.NaN)) <= Display.HUGE_SCALE + 1e-9);
+    }
+
     @Test
     public void eachStateLineIsOneRow() {
         for (OurCell.Reading now : OurCell.Reading.values()) {

@@ -223,6 +223,20 @@
       "FLOWER STICK OUT": "<small><b><font color=\"#FFB300\">also: FLOWER STICK OUT</font></b></small>",
       "TURRET ZERO OFF?": "<small><b><font color=\"#FFB300\">also: TURRET ZERO OFF?</font></b></small>"
     }},
+    {"id": "range", "shownWhen": "In the alert slot while no alert holds: the range to our CELL from the turret, inches, huge: the camera's, else the pose's; \"none\" with neither (keys: the range).", "samples": {
+      "none": "<big><big><big><b><font color=\"#FFB300\">RANGE --</font></b></big></big></big>",
+      "30": "<big><big><big><b>RANGE 30 in</b></big></big></big>",
+      "35": "<big><big><big><b>RANGE 35 in</b></big></big></big>",
+      "40": "<big><big><big><b>RANGE 40 in</b></big></big></big>",
+      "45": "<big><big><big><b>RANGE 45 in</b></big></big></big>",
+      "50": "<big><big><big><b>RANGE 50 in</b></big></big></big>",
+      "55": "<big><big><big><b>RANGE 55 in</b></big></big></big>",
+      "60": "<big><big><big><b>RANGE 60 in</b></big></big></big>",
+      "65": "<big><big><big><b>RANGE 65 in</b></big></big></big>",
+      "70": "<big><big><big><b>RANGE 70 in</b></big></big></big>",
+      "75": "<big><big><big><b>RANGE 75 in</b></big></big></big>",
+      "80": "<big><big><big><b>RANGE 80 in</b></big></big></big>"
+    }},
     {"id": "status", "shownWhen": "Always: the turret mode (AIM or LOCKED; \"-\" on a robot locked forward), the launcher (IDLE, SPIN, READY) and the lane tracker's count, green while the sensor reads the lane full (keys: mode|launcher|count, \"_full\" after the count while full).", "samples": {
       "AIM|IDLE|0": "<big><big><b><font color=\"#4CAF50\">AIM</font> \u00b7 IDLE \u00b7 0 IN</b></big></big>",
       "AIM|IDLE|0_full": "<big><big><b><font color=\"#4CAF50\">AIM</font> \u00b7 IDLE \u00b7 <font color=\"#4CAF50\">0 IN</font></b></big></big>",
