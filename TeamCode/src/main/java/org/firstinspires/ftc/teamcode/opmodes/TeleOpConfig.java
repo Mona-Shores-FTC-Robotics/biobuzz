@@ -102,9 +102,10 @@ public final class TeleOpConfig {
 
     /**
      * Ticks per second one launcher trim press moves the launch speed while the operator holds the
-     * fine-trim button (Circle). Clamped to [0, 200], as {@link #launcherTrimStepTps}.
+     * fine-trim button (Circle). Clamped to [0, 200], as {@link #launcherTrimStepTps}. 25, bigger than the plain
+     * step (5), so Circle held is the quick way to move the launch speed a lot (mentor, 4 Dec 2026).
      */
-    public static double launcherTrimFineStepTps = 10.0;
+    public static double launcherTrimFineStepTps = 25.0;
 
     /**
      * The most launch speed trim the D-pad can set, ticks per second either way (mentor, 18 Nov
