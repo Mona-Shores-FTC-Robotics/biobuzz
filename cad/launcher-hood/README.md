@@ -90,6 +90,29 @@ with a crease between them 30 mm below the lip (h 416):
   vertical: a NECTAR tilted toward the hood leaves low enough to reach the fixed screw head's radius (a few shots
   of 160 on each), which it does on no flat hood and not on F.
 
+## Hood G: from slow-motion video of hood F (5 Dec 2026)
+
+**Built, not printed.** `print/G_two_zone_13p5_under_18p5deg.stl`, `cad/G_two_zone_13p5_under_18p5deg.step`.
+It is D's and E's NECTAR face (13.5°, through s −49.0 at h 345) under F's POLLEN lean (18.5°), with the same crease
+(h 416). Everything that touches the robot is F's. The lip is 1.65 mm further back than F's.
+
+![F and G in section, and the 45 in arcs](hood_G_from_video.png)
+
+- **What the video showed** (20245, 4 Dec 2026, IMG_2496–2507; the ball's 3D velocity after the hood from its image
+  position and size, `video_shots.py`, the phone's focal length taken as 1500 px):
+  NECTAR (6 shots at 240 fps) leaves about **62°** (60–66) at about 4.85 m/s; POLLEN (7 shots) about **64.5°**
+  (60–69) at about 5.3 m/s. So NECTAR leaves about 2.5° *flatter* and 8% slower than POLLEN, the opposite of the
+  steeper NECTAR F was drawn for: NECTAR behaves as if it meets a face about 5° steeper than 15.5°, which is NECTAR
+  rising tilted toward the hood.
+- **What G does:** NECTAR's face 2° more upright brings NECTAR's exit onto POLLEN's line (about 64.5°, the arc
+  that peaks at 58–60 in from 39 to 52 in). Then what NECTAR lacks is speed alone, and that is the same share at every
+  range: the model, calibrated to the video, puts it at **+6.6% (about +110 ticks/s)**, so
+  `LauncherSubsystem.nectarBoostTicksPerSecond` 55 → about 110 covers every range. On F the same model needs +10%
+  at 52.5 in up to +19% at 34.5 in, which no one boost can match.
+- **What it costs** (`verify.py G F`): a POLLEN far forward and tilted away from the hood misses it more often:
+  at 3° of tilt 14 of 288 clear it untouched (F: 4); at 5°, 52 of 288 (F: 24) and two reach the fixed screw
+  head's radius. Straight up, every POLLEN lands on the face, as on F.
+
 ## Files
 
 | File | What it is |
@@ -99,7 +122,8 @@ with a crease between them 30 mm below the lip (h 416):
 | `print/D_two_zone_13p5_under_15p5deg.stl`, `print/E_two_zone_13p5_under_17deg.stl`, `print/F_two_zone_15p5_under_18p5deg.stl` | The two-zone hoods, lying the same way |
 | `print/side_plate_spare_left.stl`, `print/side_plate_spare_right.stl` | The Fruitport hood's two side plates, unchanged, each lying on its inner face: only if a plate on the robot is damaged |
 | `cad/A_balanced_14deg.step`, `cad/B_close_range_12p5deg.step`, `cad/C_capture_15p5deg.step` | Each hood in the Robot assembly's coordinates: insert at the origin and it lands on `Hood 13 deg` |
-| `cad/D_two_zone_13p5_under_15p5deg.step`, `cad/E_two_zone_13p5_under_17deg.step`, `cad/F_two_zone_15p5_under_18p5deg.step` | The two-zone hoods, in the same coordinates |
+| `cad/D_two_zone_13p5_under_15p5deg.step`, `cad/E_two_zone_13p5_under_17deg.step`, `cad/F_two_zone_15p5_under_18p5deg.step`, `cad/G_two_zone_13p5_under_18p5deg.step` | The two-zone hoods, in the same coordinates (`python3 parts.py G` builds G alone) |
+| `video_shots.py`, `shot_model.py`, `figure_hood_G.py`, `hood_G_from_video.png` | Hood F's video measured, and G's figure |
 | `cad/fruitport_hood_source.step` | `Hood 13 deg` and its two side plates, the mentor's export of 2 Dec 2026, that the hoods are built from |
 | `parts.py` | Builds the hoods from that source. Every size is a constant at the top |
 | `verify.py`, `analysis/verification.json` | Checks the released files: the solids, the mounting, and both pieces swept through as spheres |

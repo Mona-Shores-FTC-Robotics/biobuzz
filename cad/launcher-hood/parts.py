@@ -15,6 +15,7 @@ bottom sits on the turret gear at 342.8 (cad/feed-centering/README.md has the sa
 """
 import math
 import os
+import sys
 
 import numpy as np
 from OCP.BRep import BRep_Builder, BRep_Tool
@@ -70,11 +71,19 @@ TWO_ZONE = {
     # every exit steeper than flight.py has it, and a steeper zone under NECTAR (D, E) then costs speed.
     "F": dict(lower=15.5, upper=18.5, crease=CREASE_H,
               upper_through=(FACE_S_AT_345[15.5] + math.tan(math.radians(15.5)) * (CREASE_H - FACE_H_REF), CREASE_H)),
+    # From slow-motion video of hood F on 20245 (4 Dec 2026, IMG_2496 to 2507): NECTAR left about 2 to 3 degrees
+    # flatter than POLLEN, not steeper as F was drawn for, so NECTAR rises leaning toward the hood. G is D's and
+    # E's NECTAR zone (13.5 degrees, through s -49.0 at h 345) under F's POLLEN lean (18.5 degrees), meeting at the
+    # same crease: both pieces then leave on about the same line, and NECTAR's shortfall becomes one speed boost
+    # that is the same at every range. The lip is 1.65 mm further back than F's.
+    "G": dict(lower=13.5, upper=18.5, crease=CREASE_H,
+              upper_through=(-49.0 + math.tan(math.radians(13.5)) * (CREASE_H - FACE_H_REF), CREASE_H)),
 }
+REVISIONS = {"G": "5 DEC 2026"}   # a hood added after REVISION was set carries its own date
 NAMES.update({"D": "D_two_zone_13p5_under_15p5deg", "E": "E_two_zone_13p5_under_17deg",
-              "F": "F_two_zone_15p5_under_18p5deg"})
+              "F": "F_two_zone_15p5_under_18p5deg", "G": "G_two_zone_13p5_under_18p5deg"})
 LABELS.update({"D": "D Two-zone, 13.5° under 15.5°", "E": "E Two-zone, 13.5° under 17°",
-               "F": "F Two-zone, 15.5° under 18.5°"})
+               "F": "F Two-zone, 15.5° under 18.5°", "G": "G Two-zone, 13.5° under 18.5°"})
 HOODS = LEANS_DEG + tuple(TWO_ZONE)   # every hood this file builds: a flat hood is named by its lean
 # The lip. The 18 in limit is 457.2 mm and the CAD had the lip 7.3 mm under it at 449.9, but with hood C fitted
 # the robot measured 18.0 to 18.1 in at the lip (mentor, 4 Dec 2026): 7 to 10 mm more than the CAD, cause not
@@ -101,7 +110,7 @@ SWITCH_HOLE_DEPTH = 10.0     # the hood is 18 mm thick there: 8 mm is left to th
 REVISION = "4 DEC 2026"
 TEXT_DEPTH = 1.0
 TEXT_TOLERANCE = 0.02        # how far a letter's flats may stand off its true curve
-LETTER = {14.0: "A", 12.5: "B", 15.5: "C", "D": "D", "E": "E", "F": "F"}
+LETTER = {14.0: "A", 12.5: "B", 15.5: "C", "D": "D", "E": "E", "F": "F", "G": "G"}
 # the top's lines, back one first: the text, its capital height and the widest it may be; and the gap between them
 TOP_NAME = (("MONA SHORES", 9.0, 72.0), ("FTC", 8.0, 30.0))
 TOP_NAME_GAP = 3.0
@@ -247,7 +256,7 @@ def prism(fr, profile, l0, l1):
 def revision_lines(lean):
     """Which hood, its lean and its revision, as the back's three lines: "HOOD F", "15.5°/18.5°", "4 DEC 2026"."""
     z = TWO_ZONE.get(lean)
-    return ("HOOD " + LETTER[lean], "%g°/%g°" % (z["lower"], z["upper"]) if z else "%g°" % lean, REVISION)
+    return ("HOOD " + LETTER[lean], "%g°/%g°" % (z["lower"], z["upper"]) if z else "%g°" % lean, REVISIONS.get(lean, REVISION))
 
 
 def fewer_points(loop, tolerance):
@@ -483,8 +492,10 @@ def write_spare_side_plates():
 
 if __name__ == "__main__":
     os.makedirs(os.path.join(HERE, "print"), exist_ok=True)
-    write_spare_side_plates()
-    for lean in HOODS:
+    only = [a for a in sys.argv[1:]]          # e.g. "python3 parts.py G" builds only hood G
+    if not only:
+        write_spare_side_plates()
+    for lean in (HOODS if not only else [h for h in HOODS if str(h) in only]):
         old, hood, fr = build(lean)
         write(hood, fr, lean)
         pts = np.array([fr.to_hood(p) for p in mesh_points(hood)])
