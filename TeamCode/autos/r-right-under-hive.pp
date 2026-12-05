@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "timestamp": "2026-12-04T16:12:51.000Z",
+  "timestamp": "2026-12-05T12:24:49.702Z",
   "startPoint": {
     "x": 55.6,
     "y": 7.7,
@@ -873,7 +873,7 @@
       "kind": "atomic",
       "endPoint": {
         "x": 61.5,
-        "y": 117.4
+        "y": 102
       },
       "controlPoints": [
         {
@@ -882,11 +882,11 @@
         },
         {
           "x": 61.5,
-          "y": 70
+          "y": 65
         },
         {
           "x": 61.5,
-          "y": 100
+          "y": 90
         }
       ],
       "heading": {
@@ -897,7 +897,7 @@
     {
       "id": "right-left-park-late",
       "color": "#9c755f",
-      "name": "TIP 3 fired late: R_LEFT_EXIT straight across to LEFT_PARK (no turn, above where missed balls land)",
+      "name": "TIP 3 fired late: R_LEFT_EXIT curving across to R_LOW_PARK (no turn, rounded corner, parked lower)",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
@@ -906,9 +906,18 @@
       "kind": "atomic",
       "endPoint": {
         "x": 14.5,
-        "y": 120
+        "y": 110
       },
-      "controlPoints": [],
+      "controlPoints": [
+        {
+          "x": 61.5,
+          "y": 110
+        },
+        {
+          "x": 40,
+          "y": 110
+        }
+      ],
       "heading": {
         "type": "constant",
         "degrees": 95.7
@@ -941,7 +950,7 @@
       "kind": "atomic",
       "endPoint": {
         "x": 61.5,
-        "y": 117.4
+        "y": 102
       },
       "controlPoints": [
         {
@@ -950,11 +959,11 @@
         },
         {
           "x": 61.5,
-          "y": 70
+          "y": 65
         },
         {
           "x": 61.5,
-          "y": 100
+          "y": 90
         }
       ],
       "heading": {
@@ -965,7 +974,7 @@
     {
       "id": "right-left-park",
       "color": "#9c755f",
-      "name": "NECTAR 2 lane clear: R_LEFT_EXIT straight across to LEFT_PARK (no turn, above where missed balls land)",
+      "name": "NECTAR 2 lane clear: R_LEFT_EXIT curving across to R_LOW_PARK (no turn, rounded corner, parked lower)",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
@@ -974,9 +983,18 @@
       "kind": "atomic",
       "endPoint": {
         "x": 14.5,
-        "y": 120
+        "y": 110
       },
-      "controlPoints": [],
+      "controlPoints": [
+        {
+          "x": 61.5,
+          "y": 110
+        },
+        {
+          "x": 40,
+          "y": 110
+        }
+      ],
       "heading": {
         "type": "constant",
         "degrees": 95.7
@@ -3448,7 +3466,12 @@
       ],
       "R_LEFT_EXIT": [
         61.5,
-        117.4,
+        102,
+        95.7
+      ],
+      "R_LOW_PARK": [
+        14.5,
+        110,
         95.7
       ]
     },
@@ -3504,9 +3527,9 @@
       "exit-park-19": "RIGHT_PARK_WALL",
       "exit-park-20": "RIGHT_PARK_WALL",
       "start-hive": "RIGHT_AUTO_HIVE",
-      "right-left-park": "LEFT_PARK",
+      "right-left-park": "R_LOW_PARK",
       "tip2-left-park": "LEFT_PARK",
-      "right-left-park-late": "LEFT_PARK",
+      "right-left-park-late": "R_LOW_PARK",
       "garden-sweep": "GARDEN_SWEEP_END",
       "garden-sweep-2": "GARDEN_SWEEP_END",
       "right-left-park-up": "R_LEFT_EXIT",
