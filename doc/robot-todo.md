@@ -93,6 +93,9 @@ replaces the robot offset (+115) for those volleys only. It is NaN (not measured
       60 ticks/s (the Match page shows the trim), 5 volleys each. Mark every ball M (made), U (over), D (short), L, R.
       **Good:** the setting with the most made, the over-the-top misses gone. Write its total offset (+115 plus the trim)
       on that robot's `RobotDifferences` line as `LaunchSpeedTable.pollenOnlyOffsetTicksPerSecond`.
+- [ ] **20245 (6 Dec 2026):** TeleOp now starts at +195 (mixed volleys, 15 of 16 in) and its POLLEN-only Autos hold
+      +115, the speed they ran at before. In Basic Drive the trim sits on +195, so 4-POLLEN volleys at trim −80 are
+      +115; also try −100, −60 and −40. Change its `pollenOnlyOffsetTicksPerSecond` only if one beats −80.
 - [ ] **Then an Auto with NECTAR OFF** (R-Solo): the match log's launcher line says "POLLEN-only offset …".
       TeleOp and every Auto with NECTAR ON keep +115.
 
