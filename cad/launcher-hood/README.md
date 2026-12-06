@@ -1,4 +1,4 @@
-# Launcher hoods A, B and C, and the two-zone hoods D, E and F (and H and J)
+# Launcher hoods A, B and C, and the two-zone hoods D, E and F
 
 The competition hoods for the launcher as it is since the NECTAR launch guide v3 (`cad/feed-centering/`). Each is the
 hood both robots ran at Fruitport (`Hood 13 deg`) with a **flat face carried up to 445.9 mm**, in one of three
@@ -102,24 +102,6 @@ face from the lip). H's crease is at 50: NECTAR must touch below it. The model p
 line at 79 mm, but the wear marks found on hood C put it about 8 mm forward of that line, touching about 48 mm
 under the lip: on H's crease, which would move F's problem from POLLEN to NECTAR. If its mark is 50 to 60 mm down,
 H is a gamble; above 50, do not print H. Upper leans of 20° or more were tried in the model and are worse.
-
-## Hood J: H with its crease 55 mm under the lip (5 Dec 2026, later)
-
-`print/J_two_zone_15p5_under_18p5deg_crease_55mm.stl`, lettered HOOD J, 15.5°/18.5°, 5 DEC 2026. H's leans, the
-crease 5 mm lower again (h 390.9). On H a POLLEN on the lane's centre line first touches about 43.5 mm under the lip
-(`verify.py`: h 402), so it is only 1.5 to 2 mm of offset toward the hood from dropping under the crease, while it
-has about 9 mm the other way before it runs off the lip: the centre is at the edge of H's POLLEN zone, and a
-centred POLLEN with any scatter lands on either face. On J POLLEN stays on the upper face from about 3 mm toward the
-hood to 9.5 mm away. In the Hood Ballistics model, with POLLEN anywhere within ±3 mm of the centre line and NECTAR on
-it, the shared setting is about 45 / 90 / 110 / 105 ticks/s wide at 40 / 45 / 50 / 55 in; on H the same spread gives
-0 / 20 / 50 / 45. This is what the launch guide's POLLEN leaves would hold it to.
-
-**The cost is on NECTAR's side. Print J instead of H only if NECTAR first touches F at least 70 mm under the lip**
-(push a NECTAR up the bore by hand until it touches, or the top of its wear mark), so its whole bounce, about 15 mm
-up the face, stays under J's crease. The model puts a centred NECTAR at 79 mm and one 1.8 mm out (the edge of the
-launch guide v5's bore) at 73. From 60 to 70 mm, H is the better print; under 60, neither (the note in `parts.py`
-from the 4 Dec video has NECTAR at 50 to 55 mm, which would rule out both). `verify.py J` passes: one valid solid,
-watertight, mounting and side plates as H.
 
 ## Hood G: do not print (5 Dec 2026, later)
 
