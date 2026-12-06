@@ -93,9 +93,11 @@ public final class FlowerPicker extends GrabRoutine {
          * than the nearest the push got, on the back-out and into the Auto's next drive, so a piece
          * shaken loose late still reaches the intake. The button pick keeps {@link #retractAfterBackIn}.
          * 14 (was 10): 19429's from 4 Dec 2026, not 16, at which the stick nearly reached the wall in
-         * L-NoCross; on both robots from 6 Dec 2026 (mentor). NaN or negative: {@link #retractAfterBackIn}.
+         * L-NoCross; on both robots from 6 Dec 2026 (mentor); 16 from 6 Dec 2026 night (mentor: the 4th
+         * FLOWER piece needs the help), with L-NoCross's wall clearance to recheck. NaN or negative:
+         * {@link #retractAfterBackIn}.
          */
-        public double autoRetractAfterBackIn = 14.0;
+        public double autoRetractAfterBackIn = 16.0;
     }
 
     /** See {@link Stick}. */

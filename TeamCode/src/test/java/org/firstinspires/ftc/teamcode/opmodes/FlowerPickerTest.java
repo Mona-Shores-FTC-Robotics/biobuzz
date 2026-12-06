@@ -175,7 +175,7 @@ public class FlowerPickerTest {
         assertEquals("FAST_PLUS on both robots (mentor, 6 Dec 2026)", FlowerPicker.Routine.FAST_PLUS,
                 FlowerPicker.routine);
         assertEquals(13.0, FlowerPicker.stick.retractAfterBackIn, EPS);
-        assertEquals(14.0, FlowerPicker.retractAfterBackInFor(true), EPS);
+        assertEquals(16.0, FlowerPicker.retractAfterBackInFor(true), EPS);
         assertEquals(2.0, FlowerPicker.multiPush.multiBackOffIn, EPS);
         assertEquals("an Auto's pick keeps taking in past full", true, FlowerPicker.autoIgnoresFull);
         FlowerPicker.Routine was = FlowerPicker.routine;
