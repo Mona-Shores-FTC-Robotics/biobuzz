@@ -246,4 +246,35 @@ public class LaunchSpeedTableTest {
             LaunchSpeedTable.robotOffsetTicksPerSecond = old;
         }
     }
+
+    @Test
+    public void aPollenOnlyVolleyTakesItsOwnOffsetOnlyOnceMeasured() {
+        LaunchSpeedTable.enabled = true;
+        LaunchSpeedTable.row1RangeIn = 40;
+        LaunchSpeedTable.row1TicksPerSecond = 1400;
+        LaunchSpeedTable.row2RangeIn = 60;
+        LaunchSpeedTable.row2TicksPerSecond = 1600;
+        LaunchSpeedTable.extendIn = 5;
+        LaunchSpeedTable.trustBeyondIn = 10;
+        LaunchSpeedTable.robotOffsetTicksPerSecond = 115.0;
+
+        LaunchSpeedTable.pollenOnlyOffsetTicksPerSecond = NaN;
+        org.junit.Assert.assertFalse(LaunchSpeedTable.pollenOnlyMeasured());
+        org.junit.Assert.assertEquals("not measured: the robot offset, as before",
+                1615.0, LaunchSpeedTable.launchSpeed(50, 1595, true), EPS);
+
+        LaunchSpeedTable.pollenOnlyOffsetTicksPerSecond = 75.0;
+        org.junit.Assert.assertTrue(LaunchSpeedTable.pollenOnlyMeasured());
+        org.junit.Assert.assertEquals("POLLEN only: its own offset in place of the robot's",
+                1575.0, LaunchSpeedTable.launchSpeed(50, 1595, true), EPS);
+        org.junit.Assert.assertEquals("any other launch keeps the robot offset",
+                1615.0, LaunchSpeedTable.launchSpeed(50, 1595, false), EPS);
+        org.junit.Assert.assertEquals("and the two-argument call is the other launch",
+                1615.0, LaunchSpeedTable.launchSpeed(50, 1595), EPS);
+        org.junit.Assert.assertEquals("the configured fallback moves too",
+                1670.0, LaunchSpeedTable.launchSpeed(NaN, 1595, true), EPS);
+
+        LaunchSpeedTable.pollenOnlyOffsetTicksPerSecond = 5000.0;
+        org.junit.Assert.assertEquals(300.0, LaunchSpeedTable.offset(true), 0.0);
+    }
 }

@@ -95,6 +95,19 @@ public final class LaunchSpeedTable {
     public static double robotOffsetTicksPerSecond = 0.0;
 
     /**
+     * Used in place of {@link #robotOffsetTicksPerSecond}, ticks per second over the rows, for an Auto
+     * volley that can only be POLLEN: a {@code LaunchAll} (not {@code LaunchOneAimed}'s NECTAR) in an
+     * Auto whose intake rejects every NECTAR (its NECTAR row OFF, or no row). The robot offset is a
+     * compromise that puts POLLEN and NECTAR both in, and at it POLLEN goes over (LAUNCHING DATA,
+     * 5 Dec 2026: at +10 ticks/s, 8 of 15 POLLEN misses were over), so a load known to be four POLLEN
+     * takes POLLEN's own speed (mentor, 6 Dec 2026). NaN, the default: not measured yet, and such a
+     * volley keeps the robot offset, exactly as before. A robot's number comes from a POLLEN-only
+     * launch test (doc/robot-todo.md) and goes on its {@code RobotDifferences} line. Never in TeleOp,
+     * where no sensor can say which pieces are in.
+     */
+    public static double pollenOnlyOffsetTicksPerSecond = Double.NaN;
+
+    /**
      * How far past the first and last rows, inches, the table keeps their slope before it holds:
      * a shot a little closer or farther than any measured spot still gets a speed on the trend
      * (at 4 Nov's rows, about 12 ticks/s per inch at the close end and 13 at the far end) rather
@@ -169,9 +182,30 @@ public final class LaunchSpeedTable {
      * the caller falls back to the configured speed.
      */
     public static double ticksPerSecondFor(double rangeIn) {
+        return ticksPerSecondFor(rangeIn, false);
+    }
+
+    /** {@link #ticksPerSecondFor(double)}, with {@link #offset(boolean)}'s offset for a POLLEN-only volley. */
+    public static double ticksPerSecondFor(double rangeIn, boolean pollenOnly) {
         loadRows();
         if (!trusted(RANGES, SPEEDS, rangeIn, extendIn, trustBeyondIn)) return Double.NaN;
-        return Math.max(0.0, interpolate(RANGES, SPEEDS, rangeIn) + robotOffset());
+        return Math.max(0.0, interpolate(RANGES, SPEEDS, rangeIn) + offset(pollenOnly));
+    }
+
+    /**
+     * The offset a launch takes, ticks/s: {@link #pollenOnlyOffsetTicksPerSecond} for a POLLEN-only
+     * Auto volley once it is measured (not NaN), guarded as {@link #robotOffset()} is; else
+     * {@link #robotOffset()}.
+     */
+    public static double offset(boolean pollenOnly) {
+        double pollen = pollenOnlyOffsetTicksPerSecond;
+        if (!pollenOnly || Double.isNaN(pollen)) return robotOffset();
+        return Math.max(-300.0, Math.min(300.0, pollen));
+    }
+
+    /** Whether a POLLEN-only volley gets a speed of its own ({@link #pollenOnlyOffsetTicksPerSecond} measured). */
+    public static boolean pollenOnlyMeasured() {
+        return !Double.isNaN(pollenOnlyOffsetTicksPerSecond);
     }
 
     /**
@@ -191,9 +225,14 @@ public final class LaunchSpeedTable {
      * {@link LauncherSubsystem#targetTicksPerSecond}). Trim is the caller's, added on top.
      */
     public static double launchSpeed(double rangeIn, double configured) {
-        double fallback = Math.max(0.0, configured + robotOffset());
+        return launchSpeed(rangeIn, configured, false);
+    }
+
+    /** {@link #launchSpeed(double, double)} for a POLLEN-only Auto volley when {@code pollenOnly} ({@link #offset(boolean)}). */
+    public static double launchSpeed(double rangeIn, double configured, boolean pollenOnly) {
+        double fallback = Math.max(0.0, configured + offset(pollenOnly));
         if (!enabled) return fallback;
-        double tps = ticksPerSecondFor(rangeIn);
+        double tps = ticksPerSecondFor(rangeIn, pollenOnly);
         return Double.isNaN(tps) ? fallback : tps;
     }
 
