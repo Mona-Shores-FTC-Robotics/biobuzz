@@ -338,10 +338,15 @@ public final class RobotDifferences {
                         + " (about 1665; PPNP 26 of 28, both misses the NECTAR, low) and went in at trim +10 (about"
                         + " 1685; PPNP 24 of 24), and POLLEN alone held at 1685 (38 of 40, 2 high); +150 is that"
                         + " +10 with trim 0, about 1685 at 53 in (mentor, Basic Drive; LAUNCHING DATA Tests 5 to 7)."
-                        + " An Auto's 4-POLLEN volley keeps +115 (below)",
+                        + " +65 from 6 Dec 2026 night, hood K fitted (J could not make 40 in at any trim), no leaves,"
+                        + " feed 2600: POLLEN 36 of 36 at 53 in and 32 of 32 at 40 in, both at trim -85 over +150 (about"
+                        + " 1600 and 1560); at +150 K's POLLEN went high at 40 in (34 of 40). The table's rise from 40 to"
+                        + " 53 in fits K as it is (mentor, Basic Drive, on the battery; LAUNCHING DATA Tests 9, 15, 16)."
+                        + " An Auto's 4-POLLEN volley takes the same +65 (it kept +115 on J). NECTAR on K at +65 is"
+                        + " still to be measured (doc/robot-todo.md)",
                 () -> {
-                    LaunchSpeedTable.robotOffsetTicksPerSecond = 150.0;
-                    LaunchSpeedTable.pollenOnlyOffsetTicksPerSecond = 115.0;
+                    LaunchSpeedTable.robotOffsetTicksPerSecond = 65.0;
+                    LaunchSpeedTable.pollenOnlyOffsetTicksPerSecond = 65.0;
                 });
         differs(RobotIdentity.TEAM_20245,
                 "Turret turns all the way round: no firing arc (180 each side), so it takes the shortest way to"

@@ -18,10 +18,18 @@ Take a line off when its section is done. Every launch test goes in LAUNCHING DA
 1. **Done (6 Dec, LAUNCHING DATA Tests 4–8):** the leaves stay, the feed is 2600 for both robots (#953) and 20245 runs
    robot offset +150 (about 1685 at 53 in, trim 0) and aim offset +2.0. At feed 2400 a NECTAR in the middle of a volley crawled
    through the throat (0.37–0.57 s on slow-mo, a POLLEN about 0.25 s) and the POLLEN behind caught it (PPNP 24 of 32);
-   at 2600 and about 1685, PPNP 24 of 24 and POLLEN alone 38 of 40. **Next:** the same at 40 in, as its own Test #:
-   whether the offset holds across the table or one row needs its own number.
+   at 2600 and about 1685, PPNP 24 of 24 and POLLEN alone 38 of 40.
+   **Then hood K (6 Dec night, Tests 9–16):** J could not make 40 in at any trim (its POLLEN arrives still rising and
+   hits the front lip); K, J with both faces 1° more upright, did. No leaves: they changed nothing measurable (Tests
+   9 and 11). K needs less speed: POLLEN 36 of 36 at 53 in and 32 of 32 at 40 in at about 1600 and 1560, so 20245
+   runs robot offset **+65**, its 4-POLLEN Auto volleys too, the table's rows unchanged (they already rise 40 from
+   40 to 53 in). A (flat 14°) could not score both pieces at one speed (Test 14). The Fruitport hood was a flat 13°
+   ("Hood 13 deg"), not the two-zone F of the hood package.
+   **Next:** PPNP on K at trim 0 (+65), 7 volleys at 53 in and at 40 in, fresh battery. If NECTAR falls short, trim up
+   in 20s to the first trim where NECTAR goes in and POLLEN holds; that total becomes `robotOffsetTicksPerSecond`,
+   and `pollenOnlyOffsetTicksPerSecond` stays +65.
 2. **The POLLEN-only Auto offset**, trim −40 to 0 over the 4-POLLEN volleys ([An Auto's 4-POLLEN volley](#an-autos-4-pollen-volley-takes-its-own-speed-6-dec-2026-each-robot-basic-drive-at-the-autos-launch-spot-about-52-in-fresh-battery-pr-pollen-only-auto-launch-speed)).
-   Decides `pollenOnlyOffsetTicksPerSecond` (+115 until then).
+   Decides `pollenOnlyOffsetTicksPerSecond` (+65 on K from 6 Dec night, from Basic Drive; this checks it in an Auto).
 3. **The feeder on a real battery:** 5 volleys at 2600, the voltage logged ([One launcher speed](#one-launcher-speed-for-pollen-and-nectar-the-feed-speed-4-dec-2026-20245-first-bench-launch-test-panels-open-one-launch-spot-fresh-battery)).
    Decides whether 2600 holds in a match (on 5 Dec it held to about 10.6 V under load). 19429's first volleys at
    2600 too: it ran 2000 before #953.
