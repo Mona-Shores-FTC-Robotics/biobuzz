@@ -33,11 +33,14 @@ import org.firstinspires.ftc.teamcode.logging.MotionWatch;
 import org.firstinspires.ftc.teamcode.logging.Tunables;
 import org.firstinspires.ftc.teamcode.subsystems.IndicatorSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.BeamBreak;
+import org.firstinspires.ftc.teamcode.subsystems.BeamBreakSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.ColorSensorSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.FeedGateSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.FeederSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.IntakeSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.LaneFull;
+import org.firstinspires.ftc.teamcode.subsystems.LaneShadow;
+import org.firstinspires.ftc.teamcode.subsystems.PrefeedSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.LaneTracker;
 import org.firstinspires.ftc.teamcode.subsystems.NectarReject;
 import org.firstinspires.ftc.teamcode.subsystems.LauncherResponse;
@@ -295,6 +298,9 @@ public abstract class RobotOpMode extends OpMode {
     private String loggedWarnings;
     private boolean loggedLaneFull;
     private boolean loggedSpot3Full;
+    /** The log-only shadow FULL and 5th guard ({@link LaneShadow}); nothing acts on them. */
+    private final LaneShadow laneShadow = new LaneShadow();
+    private boolean loggedShadowUnavailable;
     private boolean loggedSpot3Wrong;
     /** Last logged: the colour sensor read FULL and the lane beam refused it. */
     private boolean loggedBeamRefused;
@@ -825,6 +831,51 @@ public abstract class RobotOpMode extends OpMode {
      * log too, which keeps the stack after the Driver Station has forgotten it, then rethrows so
      * nothing about the crash changes. Never throws itself.
      */
+    /**
+     * The log-only shadow FULL and 5th guard ({@link LaneShadow}), one step a loop from readings already taken this loop.
+     * Nothing reads them to act. Without its parts (the gate beam behind the gate, the spot-3 colour sensor, and for the
+     * 5th the intake's front beam) a key is logged -1, unavailable, never a guess.
+     */
+    private void logLaneShadow() {
+        BeamBreak gate = robot.beams.throat();
+        boolean fullParts = gate != null && BeamBreakSubsystem.throatBehindGate && robot.colorSensor.usesSpot3();
+        BeamBreak front = robot.beams.intakeFront();
+        if (!fullParts) {
+            log.put("/Lane/FullV2", -1);
+            log.put("/Lane/FifthV2", -1);
+            if (!loggedShadowUnavailable) {
+                loggedShadowUnavailable = true;
+                log.event("Lane: shadow FULL and 5th guard unavailable (log only): they need the gate beam behind the gate"
+                        + " and the spot-3 colour sensor");
+            }
+            return;
+        }
+        boolean released = robot.feedGate.state() == FeedGateSubsystem.State.FEEDING
+                || robot.intake.requested() == IntakeSubsystem.State.OUT;
+        boolean prefeedIn = robot.prefeed.state() == PrefeedSubsystem.State.IN && !robot.prefeed.stoppedForFull()
+                && !robot.prefeed.clearingGate();
+        laneShadow.step(System.nanoTime() / 1_000_000L, gate.blocked(), robot.colorSensor.spot3LaneFull().present(),
+                front != null && front.blocked(), prefeedIn, released, robot.laneEmptyByBeam(),
+                ColorSensorSubsystem.shadowSteadyS, ColorSensorSubsystem.shadowPrefeedRunS,
+                ColorSensorSubsystem.shadowFifthSteadyS, ColorSensorSubsystem.shadowFifthOutS);
+        log.put("/Lane/FullV2", laneShadow.full() ? 1 : 0);
+        if (laneShadow.fullRose()) {
+            log.event(String.format(Locale.US, "Lane: shadow FULL (log only), gate beam and spot 3 steady; today's FULL %s,"
+                    + " tracker counts %d", robot.colorSensor.full() ? "FULL" : "not full", robot.colorSensor.lane().count()));
+        }
+        if (front == null) {
+            log.put("/Lane/FifthV2", -1);
+            return;
+        }
+        log.put("/Lane/FifthV2", laneShadow.fifth() ? 1 : 0);
+        log.put("/Lane/FifthV2WouldOut", laneShadow.wouldRunOut() ? 1 : 0);
+        if (laneShadow.fifthRose()) {
+            log.event(String.format(Locale.US, "Lane: 5th piece (log only): would run the intake out %.1f s; today's FULL %s,"
+                            + " tracker counts %d", ColorSensorSubsystem.shadowFifthOutS,
+                    robot.colorSensor.full() ? "FULL" : "not full", robot.colorSensor.lane().count()));
+        }
+    }
+
     private void logCrash(String where, Throwable e) {
         try {
             StringBuilder text = new StringBuilder("CRASH in ").append(where).append(": ").append(e);
@@ -1962,6 +2013,7 @@ public abstract class RobotOpMode extends OpMode {
                             : "full cleared",
                     robot.colorSensor.entranceFull() ? "FULL" : "not full", robot.colorSensor.lane().count()));
         }
+        logLaneShadow();
         log.put("/Lane/HeldWhileIntakingMs", full.heldWhileIntakingMs());
         // Full on and off as events, with the tracker's count: full then three or four shots means it was.
         // With the lane beam the robot's full needs the beam too: say when the two disagree.

@@ -214,6 +214,22 @@ public class ColorSensorSubsystem implements Subsystem {
     public static double laneBeamHoldS = 0.3;
 
     /**
+     * The log-only shadow FULL ({@link LaneShadow}, {@code /Lane/FullV2}): the gate beam and the full spot both seeing a
+     * piece without a break this long, seconds. Longer than a piece rolling past (about 0.1 s at lane speed) and the
+     * beams' one-loop blips (39 to 49 % of their gaps under 40 ms, 4 Dec 2026). Nothing acts on it.
+     */
+    public static double shadowSteadyS = 0.3;
+
+    /** The shadow FULL also needs the prefeed running in this long, seconds: the lane packed before it is judged. */
+    public static double shadowPrefeedRunS = 0.5;
+
+    /** The log-only 5th guard ({@code /Lane/FifthV2}): gate beam, full spot and the intake's front beam together, seconds. */
+    public static double shadowFifthSteadyS = 0.2;
+
+    /** How long the 5th guard would run the intake out, seconds; logged ({@code /Lane/FifthV2WouldOut}), never done. */
+    public static double shadowFifthOutS = 0.3;
+
+    /**
      * Red NECTAR's hue range, degrees; it wraps through 0. Bench, 2 Nov 2026: 9° to 22°, saturation
      * 0.76. In the Belding matches it read mostly 10° to 24°, and 33° to 39° for a piece the lane
      * logged as red NECTAR (19429, the 16:39 playoff; a second run of 35° to 40° readings in its

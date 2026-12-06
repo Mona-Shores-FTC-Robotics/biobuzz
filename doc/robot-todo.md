@@ -182,6 +182,23 @@ operator's seat and from the coach's spot.
       in big amber under the trims and the others on a small amber `also:` line, the footer still on screen,
       no line wrapped. **Stop:** anything cut off at the bottom or wrapped → photograph the screen.
 
+## Shadow lane FULL and 5th guard, log only (6 Dec 2026; PR: lane FULL shadow)
+
+`LaneShadow` logs a second FULL (`/Lane/FullV2`) and a 5th-piece guard (`/Lane/FifthV2`, `/Lane/FifthV2WouldOut`)
+beside today's FULL; nothing acts on them. FullV2 is the gate beam and spot 3 both steady 0.3 s with the prefeed
+running in 0.5 s, held until a feed, an eject or an empty lane. FifthV2 is those two and the intake front beam steady
+0.2 s. On 20245 both read -1, unavailable (no spot-3 sensor; its gate beam is off). Design: the lane FULL placement
+report of 6 Dec 2026. Sloth Load is enough (no XML or gradle change).
+
+- [ ] **19429, Bench: Lane Full with the log on: 1 to 6 POLLEN, three loads each, intake running.** **Good:**
+      `/Lane/FullV2` never 1 at 1 to 3 in, 1 at 4; `/Lane/FifthV2` never 1 at 4 or fewer, 1 at 5 and 6 (each "5th piece
+      (log only)" event at a real 5th). Note each ball's front edge through the top plate with a ruler for the
+      placement report. **Stop:** FullV2 at 3, or FifthV2 at 4 → bring the log; the spots, not the times, are wrong.
+- [ ] **19429, every practice and match log through States: `read_logs.py fullcheck`.** **Good:** "full v2" never on
+      before a volley of 1 to 3 (budget: 1 false FULL in 6 matches, about 1 in 60 loads; 0 over about 180 loads shows
+      it) and "fifth v2" never on before a volley of 1 to 4. Keep the running tally; only then does a switch let either act.
+- [ ] **20245:** the log's "shadow FULL and 5th guard unavailable" event at INIT, and nothing else changed.
+
 ## Beam breaks, the day they are fitted (Michigan State Championship, from 10 Dec)
 
 Code is ready and off on both robots: `BeamBreakSubsystem` ([PR: beam breaks]), issues #213 and
