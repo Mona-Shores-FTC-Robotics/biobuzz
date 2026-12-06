@@ -26,7 +26,7 @@ import java.util.Locale;
  *       the sensor (the Autos' FLOWER picks rock the robot back and forth).</li>
  * </ol>
  *
- * <p>With the spot-3 sensor calling full ({@code ColorSensorSubsystem.spot3Full}, 19429), FULL is spot 3's and each
+ * <p>With the full-spot sensor calling full ({@code ColorSensorSubsystem.fullSpotCallsFull}, 19429), FULL is the full spot's and each
  * count also tallies what the entrance sensor alone said, so one session compares the two.
  *
  * <p>Every count, with what the rule said, goes to the match log as a "lane bench" event, beside the
@@ -47,7 +47,7 @@ public class LaneFullBench extends RobotOpMode {
     /** Per count 1..4: samples taken, and of those how many the rule said FULL. */
     private final int[] samples = new int[MAX_IN + 1];
     private final int[] fullSeen = new int[MAX_IN + 1];
-    /** Of those, how many the entrance sensor alone said FULL: with the spot-3 sensor calling full, to compare. */
+    /** Of those, how many the entrance sensor alone said FULL: with the full-spot sensor calling full, to compare. */
     private final int[] entranceSeen = new int[MAX_IN + 1];
     /** Per count, the longest a ball sat under the sensor while taking in, ms, over all samples. */
     private final double[] longestHoldMs = new double[MAX_IN + 1];
@@ -137,7 +137,7 @@ public class LaneFullBench extends RobotOpMode {
         if (entranceNow) entranceSeen[n]++;
         longestHoldMs[n] = Math.max(longestHoldMs[n], holdNowMs);
         lastSample = String.format(Locale.US, "%d in: %s, longest hold %.0f ms%s", n, fullNow ? "FULL" : "not full", holdNowMs,
-                robot.colorSensor.usesSpot3() ? " (spot 3 calls it; entrance alone: " + (entranceNow ? "FULL" : "not full") + ")" : "");
+                robot.colorSensor.usesFullSpot() ? " (the full spot calls it; entrance alone: " + (entranceNow ? "FULL" : "not full") + ")" : "");
         log.event("lane bench: " + lastSample + (verdictRight(n, fullNow) ? "" : " (WRONG)"));
     }
 
@@ -173,7 +173,7 @@ public class LaneFullBench extends RobotOpMode {
             int right = n >= MAX_IN ? fullSeen[n] : samples[n] - fullSeen[n];
             display.status(n + " in", right == samples[n] ? Display.Level.OK : Display.Level.WARN,
                     String.format(Locale.US, "FULL %d of %d · longest hold %.0f ms%s", fullSeen[n], samples[n], longestHoldMs[n],
-                            robot.colorSensor.usesSpot3()
+                            robot.colorSensor.usesFullSpot()
                                     ? String.format(Locale.US, " · entrance alone %d of %d", entranceSeen[n], samples[n]) : ""));
         }
         display.line("Last: " + lastSample);

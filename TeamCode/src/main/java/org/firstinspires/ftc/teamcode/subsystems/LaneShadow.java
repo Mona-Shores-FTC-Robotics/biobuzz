@@ -9,7 +9,7 @@ package org.firstinspires.ftc.teamcode.subsystems;
  *
  * <ul>
  *   <li><b>Full</b> rises once the gate beam (behind the feed gate: the lead piece is there) and the full-spot sensor
- *   (19429's spot-3 colour sensor, over the 4th piece's place) have both seen a piece without a break for
+ *   (19429's full-spot colour sensor, over the 4th piece's place) have both seen a piece without a break for
  *   {@code steadyS}, while the prefeed has been running in for {@code prefeedRunS}. It holds until the feed gate opens,
  *   an eject runs, or the lane reads empty.</li>
  *   <li><b>Fifth</b> is the gate beam, the full spot and the fifth spot (the intake's front beam, past where four

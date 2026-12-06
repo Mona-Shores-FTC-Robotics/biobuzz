@@ -69,10 +69,10 @@
                  (ColorSensorSubsystem). Added 2 Nov 2026. -->
             <RevColorSensorV3 name="colorSensor" port="2" bus="2" />
 
-            <!-- Second colour sensor, a REV Color Sensor V3 at spot 3 of 4 (the one
+            <!-- Second colour sensor, a REV Color Sensor V3 over the 4th ball's resting place, the full spot (the one
                  above is at spot 4, the entrance), on I2C bus 3: two V3s share an
                  address, so each has its own bus. It calls the lane full with
-                 ColorSensorSubsystem.spot3Full on, 19429's RobotDifferences line
+                 ColorSensorSubsystem.fullSpotCallsFull on, 19429's RobotDifferences line
                  (mentor, 1 Dec 2026). -->
             <RevColorSensorV3 name="laneColorSensor" port="3" bus="3" />
 

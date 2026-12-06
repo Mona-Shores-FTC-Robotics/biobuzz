@@ -46,14 +46,14 @@ with Python. Standard library only.
                                                                    clear-then-blocked flicker of a ball sitting there
   python3 tools/pull-logs/read_logs.py loopcost LOG.wpilog [...]  loop time (median, 90th, 99th, worst) and what the
                                                                    colour sensors cost: their subsystem's ms on loops
-                                                                   that read the entrance sensor, spot 3's
-                                                                   (spot3Full), or neither, and the whole loop on each;
+                                                                   that read the entrance sensor, the full spot's
+                                                                   (fullSpotCallsFull), or neither, and the whole loop on each;
                                                                    to decide whether the second sensor is worth it
   python3 tools/pull-logs/read_logs.py fullcheck LOG.wpilog [...] is the lane's "full" right? Every volley (a feed gate
                                                                    opening, Auto or TeleOp) is a check: the balls it
                                                                    fired (the wheels' dips) against what each full
                                                                    signal said just before the gate opened (the rule
-                                                                   in use, the entrance sensor's, spot 3's, the lane
+                                                                   in use, the entrance sensor's, the full spot's, the lane
                                                                    beam), then a table per signal over every log; plus
                                                                    any Bench: Lane Full counts
   python3 tools/pull-logs/read_logs.py dsbattery FILE [...]       each Driver Hub's own battery over the day,
@@ -79,6 +79,23 @@ import struct
 import sys
 
 
+# Keys renamed since older logs were written: old prefix -> new. read() gives every log the new names, so a log from
+# before the rename (19429's spot-3 sensor became the full-spot sensor, 6 Dec 2026) reads like a new one.
+RENAMED_KEYS = (
+    ('/ColorSensor3/', '/FullSpotSensor/'),
+    ('/Lane/Spot3Full', '/Lane/FullSpotFull'),
+    ('/Lane/Spot3WouldReject', '/Lane/FullSpotWouldReject'),
+)
+
+
+def renamed_key(name):
+    """A log key as it is named now (RENAMED_KEYS)."""
+    for old, new in RENAMED_KEYS:
+        if name.startswith(old):
+            return new + name[len(old):]
+    return name
+
+
 def read(path):
     """{key: [(seconds, value), ...]} for every entry in a .wpilog (format: WPILib DataLog v1.0)."""
     b = (gzip.open if path.endswith('.gz') else open)(path, 'rb').read()
@@ -102,6 +119,7 @@ def read(path):
                 name = p[o:o + n].decode(errors='replace'); o += n
                 n = struct.unpack_from('<I', p, o)[0]; o += 4
                 typ = p[o:o + n].decode(errors='replace')
+                name = renamed_key(name)
                 entries[e] = (name, typ)
                 data.setdefault(name, [])
             continue
@@ -1446,9 +1464,9 @@ def _pct(xs, q):
 
 
 def loopcost_rows(d):
-    """Per loop kind ('entrance', 'spot 3', 'neither', 'all'): (loops, colour ms median, p90, worst, loop ms median,
+    """Per loop kind ('entrance', 'full spot', 'neither', 'all'): (loops, colour ms median, p90, worst, loop ms median,
     p90). A loop's kind is which colour sensor wrote a reading in that loop's frame: /ColorSensor/Alpha (the entrance)
-    or /ColorSensor3/Alpha (spot 3, only with spot3Full on), each written only on a loop that read it. The loop's own
+    or /FullSpotSensor/Alpha (the full spot, only with fullSpotCallsFull on), each written only on a loop that read it. The loop's own
     costs (/Loop/Subsystem/*Ms, RobotOpMode.LoopCosts) and its period (/Robot/LoopMs, the loop timer's last) are
     written into the next frame, so each is counted against the frame before the one it is stamped in."""
     frames = sorted({t for t, _ in d.get('/ColorSensor/Watching', [])} | {t for t, _ in d.get('/Robot/LoopMs', [])})
@@ -1459,14 +1477,14 @@ def loopcost_rows(d):
 
     def stamps(key):
         return {round(t, 4) for t, _ in d.get(key, [])}
-    entrance, spot3 = stamps('/ColorSensor/Alpha'), stamps('/ColorSensor3/Alpha')
+    entrance, fullSpot = stamps('/ColorSensor/Alpha'), stamps('/FullSpotSensor/Alpha')
     loop = {previous(t): v for t, v in d.get('/Robot/LoopMs', [])}
-    kinds = {'entrance': ([], []), 'spot 3': ([], []), 'neither': ([], []), 'all': ([], [])}
+    kinds = {'entrance': ([], []), 'full spot': ([], []), 'neither': ([], []), 'all': ([], [])}
     for t, ms in d.get('/Loop/Subsystem/ColorSensorSubsystemMs', []):
         f = previous(t)
         if f is None:
             continue
-        kind = 'spot 3' if f in spot3 else 'entrance' if f in entrance else 'neither'
+        kind = 'full spot' if f in fullSpot else 'entrance' if f in entrance else 'neither'
         for k in (kind, 'all'):
             kinds[k][0].append(ms)
             if f in loop:
@@ -1481,9 +1499,9 @@ def loopcost(paths):
     for path in paths:
         d = read(path)
         loops = [v for _, v in d.get('/Robot/LoopMs', [])]
-        spot3_on = bool(d.get('/ColorSensor3/Alpha'))
+        full_spot_on = bool(d.get('/FullSpotSensor/Alpha'))
         print('=' * 96)
-        print('%s | spot 3 sensor %s' % (path.split('/')[-1], 'ON (spot3Full)' if spot3_on else 'off'))
+        print('%s | full-spot sensor %s' % (path.split('/')[-1], 'ON (fullSpotCallsFull)' if full_spot_on else 'off'))
         if loops:
             print('  loop ms: median %.1f  90th %.1f  99th %.1f  worst %.1f  (%d loops logged)' % (
                 _pct(loops, 0.5), _pct(loops, 0.9), _pct(loops, 0.99), max(loops), len(loops)))
@@ -1495,8 +1513,8 @@ def loopcost(paths):
 
 FULL_SIGNALS = [  # (column, log key): what each full signal said; a key a log lacks is left out
     ('rule', '/Lane/Full'),               # the full the robot acted on (colorSensor.full())
-    ('entrance', '/Lane/EntranceFull'),   # the entrance colour sensor's own (with spot3Full on)
-    ('spot 3', '/Lane/Spot3Full'),        # the spot-3 colour sensor's own (spot3Full)
+    ('entrance', '/Lane/EntranceFull'),   # the entrance colour sensor's own (with fullSpotCallsFull on)
+    ('full spot', '/Lane/FullSpotFull'),        # the full-spot colour sensor's own (fullSpotCallsFull)
     ('lane beam', '/Beam/LaneBlocked'),   # the lane beam broken (laneFitted)
     ('gate beam', '/Beam/ThroatBlocked'),  # a ball in the throat or gate beam: not empty
     ('intake front', '/Beam/IntakeFrontBlocked'),  # the intake's front beam (intakeFrontFitted)

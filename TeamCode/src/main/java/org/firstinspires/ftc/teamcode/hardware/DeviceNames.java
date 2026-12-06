@@ -181,8 +181,8 @@ public final class DeviceNames {
     public static final String COLOR_SENSOR = "colorSensor";
 
     /**
-     * A second REV Color Sensor V3 in the transfer, at spot 3 of 4 (the entrance sensor, {@link #COLOR_SENSOR},
-     * is at spot 4): with {@code ColorSensorSubsystem.spot3Full} on, it calls the lane full. Its own I2C bus (two
+     * A second REV Color Sensor V3 in the transfer, over the 4th ball's resting place, the full spot (the entrance sensor, {@link #COLOR_SENSOR},
+     * is at spot 4): with {@code ColorSensorSubsystem.fullSpotCallsFull} on, it calls the lane full. Its own I2C bus (two
      * V3s share an address): Control Hub bus 3 on 19429. <b>Optional</b> ({@link #SPOT3_COLOR_SENSOR}).
      */
     public static final String LANE_COLOR_SENSOR = "laneColorSensor";
@@ -392,9 +392,9 @@ public final class DeviceNames {
             new Device(CORNER_WHEEL_RIGHT, Kind.CR_SERVO)));
 
     /**
-     * The second colour sensor, at spot 3 ({@link #LANE_COLOR_SENSOR}), optional as the {@link #BEAM_BREAKS} are:
+     * The second colour sensor, at the full spot ({@link #LANE_COLOR_SENSOR}), optional as the {@link #BEAM_BREAKS} are:
      * fitted to 19429 for a trial (mentor, 1 Dec 2026). The code looks it up only with
-     * {@code ColorSensorSubsystem.spot3Full} on (a {@code RobotDifferences} line), and then fails loudly if the XML
+     * {@code ColorSensorSubsystem.fullSpotCallsFull} on (a {@code RobotDifferences} line), and then fails loudly if the XML
      * lacks it.
      */
     public static final List<Device> SPOT3_COLOR_SENSOR = Collections.singletonList(

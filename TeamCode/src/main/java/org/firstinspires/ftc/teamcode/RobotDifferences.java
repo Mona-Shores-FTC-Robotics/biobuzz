@@ -199,16 +199,16 @@ public final class RobotDifferences {
                         + " in the 15:07 to 15:33 Basic Drive logs), as 20245's +115 with hood F",
                 () -> LaunchSpeedTable.robotOffsetTicksPerSecond = 115.0);
         differs(RobotIdentity.TEAM_19429,
-                "A second colour sensor at spot 3 of 4 (I2C bus 3) calls the lane full, the entrance sensor keeping"
+                "A second colour sensor over the 4th ball's resting place, the full spot (I2C bus 3), calls the lane full, the entrance sensor keeping"
                         + " colours, count and reject: its entrance full was wrong both ways in the 29 Nov Autos;"
-                        + " a trial, to see how often spot 3 is right (mentor, 1 Dec 2026). Moved over the 4th piece's"
+                        + " a trial, to see how often the full spot is right (mentor, 1 Dec 2026). Moved over the 4th piece's"
                         + " resting place on 4 Dec 2026 and the only sensor that calls full: Bench: Lane Full 21:01, FULL"
                         + " 5 of 5 at 4 in, never at 3 or fewer; the entrance keeps colour and NECTAR only (mentor)",
-                () -> ColorSensorSubsystem.spot3Full = true);
+                () -> ColorSensorSubsystem.fullSpotCallsFull = true);
         differs(RobotIdentity.TEAM_19429,
                 "Full holds until the feed gate opens or an eject: in the 1 Dec 22:10 R-Solo the 4th piece rolled off"
                         + " the entrance sensor as the robot drove back, the light went out and the intake ran again"
-                        + " for 1.1 s until spot 3 called it (mentor, 2 Dec 2026)",
+                        + " for 1.1 s until the full spot called it (mentor, 2 Dec 2026)",
                 () -> ColorSensorSubsystem.fullHoldsUntilFeed = true);
         differs(RobotIdentity.TEAM_19429,
                 "Gate beam fitted behind the feed gate, under the ball that waits there (Expansion Hub digital 5):"
