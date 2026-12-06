@@ -197,7 +197,7 @@ public final class RobotDifferences {
         differs(RobotIdentity.TEAM_19429,
                 "Launch speed +115 ticks/s over the table, on every launch, TeleOp and Auto: hood F fitted, POLLEN and"
                         + " NECTAR both about 90% in at +115 (Chad, 5 Dec 2026; the operator's trim climbed to +115 to +135"
-                        + " in the 15:07 to 15:33 Basic Drive logs), as 20245's +115 with hood F",
+                        + " in the 15:07 to 15:33 Basic Drive logs), as 20245's +115 with its hood J (6 Dec 2026: 20245's hood is J, not F)",
                 () -> LaunchSpeedTable.robotOffsetTicksPerSecond = 115.0);
         differs(RobotIdentity.TEAM_19429,
                 "A second colour sensor over the 4th ball's resting place, the full spot (I2C bus 3), calls the lane full, the entrance sensor keeping"
@@ -348,9 +348,9 @@ public final class RobotDifferences {
                         + " +30 to +40, both pieces mostly at +40 to +80, and at +80 to +100 NECTAR went in and POLLEN"
                         + " missed (Brady's shooting, mentor's summary, 3 Dec 2026). The middle of POLLEN's band, so"
                         + " an Auto, which has no operator trim, gets it too; the operator's trim starts at 0 on top"
-                        + " (mentor, 4 Dec 2026). The rows are unchanged. +115 from 4 Dec 2026 evening: hood F fitted,"
+                        + " (mentor, 4 Dec 2026). The rows are unchanged. +115 from 4 Dec 2026 evening: hood J fitted (first logged as F),"
                         + " POLLEN and NECTAR both going in on video with +80 over the +35 (mentor). +195 from 6 Dec"
-                        + " 2026: Basic Drive at RIGHT_START, 51 to 52 in, 3 POLLEN and 1 NECTAR a volley, feed 2600,"
+                        + " 2026, hood J: Basic Drive at RIGHT_START, 51 to 52 in, 3 POLLEN and 1 NECTAR a volley, feed 2600,"
                         + " about 15 of 16 in with the operator's trim at +80 over the +115, by far the best of +0 to"
                         + " +80 (mentor; logs/2026-12-06-20245-RC, Basic Drive 4). An Auto's 4-POLLEN volley keeps"
                         + " +115 (below) until a POLLEN-only test measures its own",
@@ -360,7 +360,7 @@ public final class RobotDifferences {
                 });
         differs(RobotIdentity.TEAM_20245,
                 "Turret turns all the way round: no firing arc (180 each side), so it takes the shortest way to"
-                        + " any aim, behind the robot included, and nothing holds a fire for the arc. With hood F the"
+                        + " any aim, behind the robot included, and nothing holds a fire for the arc. With hood J the"
                         + " ball clears the robot in every direction (mentor, 4 Dec 2026); the turret has no cables",
                 () -> {
                     TurretSubsystem.arcLeftDeg = 180.0;

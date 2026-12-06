@@ -211,12 +211,15 @@ public class BasicDriveTeleOp extends RobotOpMode {
     private double lastShotFeederTps = Double.NaN;
     /** The rest of the last counted shot, for the Shot page: as they were the loop it was counted. */
     private double lastShotDipTps = Double.NaN;
-    private double shotPageRangeIn = Double.NaN;
+    /** The last volley's shots, one row each, for the Shot page (mentor, 6 Dec 2026). */
+    private final VolleyShots volley = new VolleyShots();
+    /** Each launcher wheel's speed in the last loop out of a dip: what the next ball meets, ticks/s. */
+    private double preDipLeftTps = Double.NaN;
+    private double preDipRightTps = Double.NaN;
     private double lastShotAimErrorDeg = Double.NaN;
     private double lastShotLaunchTrimTps = Double.NaN;
     private double lastShotAimTrimDeg = Double.NaN;
     private double lastShotVolts = Double.NaN;
-    private long lastShotNs;
     private OurCell.Reading loggedOurCell = OurCell.Reading.UNKNOWN;
     private final LongPress headingReset = new LongPress(RESET_HOLD_MS);
     private final LongPress cameraReset = new LongPress(RESET_HOLD_MS);
@@ -743,16 +746,16 @@ public class BasicDriveTeleOp extends RobotOpMode {
         display.line(Display.huge(Double.isNaN(shotRangeIn()) ? "RANGE --"
                 : String.format(Locale.US, "RANGE %.0f in", shotRangeIn()), (Display.Level) null));
         display.line(turretErrorLine("TURRET", aimErrorDeg, Display.HUGE_NESTING));
-        display.line(String.format(Locale.US, "Turret %.1f° · target %.1f° · %s", robot.turret.angleDegrees(),
-                robot.turret.targetDegrees(), turretMode));
+        // The turret's angle and target line gave its rows to the volley (the Robot page has the turret).
         int shots = robot.launcher.shots();
         if (shots == 0) {
             display.section("LAST SHOT: none yet");
             return;
         }
-        display.section(lastShotHeading(shots, (System.nanoTime() - lastShotNs) / 1e9));
-        display.line(turretErrorLine("ERR", lastShotAimErrorDeg, Display.MEDIUM_NESTING));
-        display.line(lastShotDetail(shotPageRangeIn, lastShotLauncherTps, lastShotDipTps, lastShotFeederTps));
+        // The last volley, a row a ball (mentor, 6 Dec 2026): range, each wheel as the ball met it, the feeder.
+        display.section(VolleyShots.heading(volley.count(), volley.agoS(secondsSincePlay())));
+        for (int i = 0; i < volley.rows(); i++) display.line(volley.row(i));
+        display.line(lastShotSummary(lastShotAimErrorDeg, lastShotLauncherTps, lastShotDipTps));
         display.line(lastShotTrims(lastShotLaunchTrimTps, lastShotAimTrimDeg, lastShotVolts));
     }
 
@@ -769,6 +772,14 @@ public class BasicDriveTeleOp extends RobotOpMode {
     /** "LAST SHOT #12 · 3 s ago". Pure. */
     static String lastShotHeading(int shots, double agoS) {
         return String.format(Locale.US, "LAST SHOT #%d · %.0f s ago", shots, agoS);
+    }
+
+    /** "Last: ERR +0.8° · target 1732 · dip 210" (one row), the error coloured as {@link #turretErrorLine}'s. Pure. */
+    static String lastShotSummary(double errorDeg, double targetTps, double dipTps) {
+        String err = Double.isNaN(errorDeg) ? "ERR --" : Display.colored(String.format(Locale.US, "ERR %+.1f°", errorDeg),
+                Math.abs(errorDeg) <= SHOT_AIM_GOOD_DEG ? Display.Level.OK
+                        : Math.abs(errorDeg) <= SHOT_AIM_BAD_DEG ? Display.Level.WARN : Display.Level.FAULT);
+        return "Last: " + err + " · target " + tps(targetTps) + " · dip " + tps(dipTps);
     }
 
     /** "Range 52 · target 1850 · dip 210 · feeder 2000" (ticks/s; feeder -- without an encoder). Pure. */
@@ -1155,15 +1166,20 @@ public class BasicDriveTeleOp extends RobotOpMode {
         display.line(launchTrimLine(launcherTrimTps));
         if (nectarBoostHeld) display.line(nectarBoostLine(nectarBoostTps));
         if (robot.launcher.shotJustDetected()) {
+            volley.shot(secondsSincePlay(), shotRangeIn(), preDipLeftTps, preDipRightTps,
+                    FeederSubsystem.encoderFitted ? robot.feeder.ticksPerSecond() : Double.NaN);
             lastShotLauncherTps = robot.launcher.lastShotTargetTicksPerSecond();
             lastShotFeederTps = FeederSubsystem.encoderFitted ? robot.feeder.ticksPerSecond() : Double.NaN;
             lastShotDipTps = robot.launcher.lastShotDipTicksPerSecond();
-            shotPageRangeIn = shotRangeIn();
             lastShotAimErrorDeg = aimErrorDeg;
             lastShotLaunchTrimTps = launcherTrimTps;
             lastShotAimTrimDeg = aimer.trimDeg();
             lastShotVolts = batteryVolts();
-            lastShotNs = now;
+        }
+        // After the shot's capture, so a shot counted this loop keeps the speeds from before its dip.
+        if (!robot.launcher.inDip()) {
+            preDipLeftTps = robot.launcher.leftTicksPerSecond();
+            preDipRightTps = robot.launcher.rightTicksPerSecond();
         }
         display.line(rangeLine(shotRangeIn(), lastShotLauncherTps, lastShotFeederTps));
         matchAlerts(alerts);
