@@ -88,7 +88,7 @@ LAUNCHING DATA (6 Dec): POLLEN and NECTAR want different speeds. An Auto with NE
 every NECTAR, so its `LaunchAll` volleys are 4 POLLEN for certain; `LaunchSpeedTable.pollenOnlyOffsetTicksPerSecond`
 replaces the robot offset (+115) for those volleys only. It is NaN (not measured: the +115 stays) until this test.
 
-- [ ] **Step the speed down with 4 POLLEN.** Basic Drive, not Launch Test (Launch Test skips the table and the +115).
+- [ ] **Step the speed down with 4 POLLEN.** Basic Drive or Bench: Launch Test (both start at the table's speed with the robot's offset; Launch Test takes the range when the launcher is switched on).
       Park on the Auto's launch spot (about 52 in), 4 POLLEN a volley, 5 volleys at trim 0, then trim down 20, 40 and
       60 ticks/s (the Match page shows the trim), 5 volleys each. Mark every ball M (made), U (over), D (short), L, R.
       **Good:** the setting with the most made, the over-the-top misses gone. Write its total offset (+115 plus the trim)
