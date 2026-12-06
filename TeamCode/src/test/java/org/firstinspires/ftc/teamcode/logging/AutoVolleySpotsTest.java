@@ -29,7 +29,8 @@ import java.util.Map;
  * <p>One exception, narrow (mentor, 19 Nov 2026): {@code LaunchAllAimed}, the turret aimed from where the robot stands at the
  * CELL at its end ({@code AimedVolley}), is fired from a park spot (a team spot or the Auto's own, named {@code …_PARK}) right
  * after the park card that drove there, and nowhere else. The park comes first; the aim is the TeleOp's, at the near
- * CELL only. A second exception is {@code LaunchOneAimed} (mentor, 28 Nov 2026): one piece, turret-aimed, from a
+ * CELL only. An aimed volley may also be fired from the Auto's start, a named spot too (mentor, 6 Dec 2026:
+ * R-Solo's preloads from RIGHT_START), its aim inside the arc with margin. A second exception is {@code LaunchOneAimed} (mentor, 28 Nov 2026): one piece, turret-aimed, from a
  * named spot whose heading need not aim a locked turret, as long as the aim is inside the firing arc with margin
  * ({@code AutoLaunchSpots.aimedShotProblem}).
  */
@@ -86,7 +87,8 @@ public class AutoVolleySpotsTest {
             x = ((Number) start.get("x")).doubleValue();
             y = ((Number) start.get("y")).doubleValue();
             name = auto.get("startAt") == null ? "the start" : (String) auto.get("startAt");
-            spot = null;
+            // A start is a named team spot (its …_START), so an aimed volley may be fired where the robot starts.
+            spot = auto.get("startAt") == null ? null : (String) auto.get("startAt");
         }
 
         @SuppressWarnings("unchecked")
