@@ -320,6 +320,13 @@ public final class FlowerPicker extends GrabRoutine {
          * in about 0.8 s, last dwell about 0.25 s). Replace it from the first FAST_PLUS logs.
          */
         public double pushAgainExtraS = 1.4;
+        /**
+         * FAST_PLUS in an Auto: it pushes again while fewer than this many pieces arrived at the entrance colour
+         * sensor and the lane is not full. 4 (mentor, 6 Dec 2026: 20245's R-Solo WALL FLOWER picks took 1 and 2,
+         * each one push and back out, and 20245's entrance sensor never calls full with 4 in, so the lane count of
+         * arrivals is what stops it). 1 is the button's rule, a second push only when nothing came in.
+         */
+        public int autoPushAgainBelowPieces = 4;
     }
 
     /** See {@link FastPlus}. */
@@ -344,7 +351,8 @@ public final class FlowerPicker extends GrabRoutine {
      *       dwell {@link MultiPush#multiFirstDwellMs}, back off {@link MultiPush#multiBackOffIn} with the stick down and
      *       the intake on, push again, dwell at most {@link MultiPush#multiLastDwellMs}. Only the last dwell
      *       ends on a full lane.</li>
-     *   <li>{@link Routine#FAST_PLUS}: FAST, and MULTI_PUSH's second push only when the first took nothing in:
+     *   <li>{@link Routine#FAST_PLUS}: FAST, and MULTI_PUSH's second push only when the first took nothing in
+     *       (in an Auto, fewer than {@link FastPlus#autoPushAgainBelowPieces}):
      *       no piece arrived at the entrance colour sensor ({@code LaneTracker.pieceArrived}) from the pick's
      *       start to the end of its dwell, and the lane is not full. Then it backs off
      *       {@link MultiPush#multiBackOffIn}, pushes again and dwells at most {@link MultiPush#multiLastDwellMs}; an
@@ -767,10 +775,18 @@ public final class FlowerPicker extends GrabRoutine {
     @Override protected boolean pushAgainIfEmpty() { return running == Routine.FAST_PLUS && stay == null; }
     @Override protected double pushAgainExtraS() { return fastPlus.pushAgainExtraS; }
 
-    /** Nothing arrived at the entrance sensor since the pick started, and the lane is not full (a full lane needs nothing). */
+    /**
+     * Too few pieces arrived at the entrance sensor since the pick started (none on the button; under
+     * {@link FastPlus#autoPushAgainBelowPieces} in an Auto), and the lane is not full (a full lane needs nothing).
+     */
     @Override
     protected boolean tookNothing() {
-        return arrivals == 0 && !(robot.colorSensor != null && robot.colorSensor.full());
+        return arrivals < pushAgainBelowFor(inAuto()) && !(robot.colorSensor != null && robot.colorSensor.full());
+    }
+
+    /** Arrivals under which FAST_PLUS pushes again: {@link FastPlus#autoPushAgainBelowPieces} in an Auto (at least 1), else 1. */
+    static int pushAgainBelowFor(boolean auto) {
+        return auto ? Math.max(1, fastPlus.autoPushAgainBelowPieces) : 1;
     }
 
     /** Counts the pieces the entrance sensor sees arrive, counted into the lane or not. */
