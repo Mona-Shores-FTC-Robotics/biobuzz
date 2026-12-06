@@ -713,10 +713,10 @@ public abstract class GrabRoutine {
                     // Nothing came in: go in once more rather than leave empty, if there is the time.
                     if (lineUp || mayTakeMoreTime(nn(pushAgainExtraS()))) {
                         pushedAgain = true;
-                        dwellEndWhy = why + ", nothing in: going in again";
+                        dwellEndWhy = why + ", too few in: going in again";
                         next(now, Phase.BACK_OFF);
                         event.accept(String.format(Locale.US,
-                                "%s: nothing came in on the push: backing off %.1f in to push once more",
+                                "%s: too few came in on the push: backing off %.1f in to push once more",
                                 what(), nn(backOffIn())));
                         drivePath(pose, backOffPose(pose, home, nn(backOffIn())), backSpeed());
                         break;

@@ -295,4 +295,17 @@ public class FlowerPickerTest {
             FlowerPicker.multiPush.multiPushCount = count;
         }
     }
+
+    @Test
+    public void anAutosFastPlusPushesAgainUntilFourArrivedTheButtonOnlyWhenNoneDid() {
+        int saved = FlowerPicker.fastPlus.autoPushAgainBelowPieces;
+        try {
+            assertEquals("the button: only when nothing came in", 1, FlowerPicker.pushAgainBelowFor(false));
+            assertEquals("an Auto: until 4 arrived (mentor, 6 Dec 2026)", 4, FlowerPicker.pushAgainBelowFor(true));
+            FlowerPicker.fastPlus.autoPushAgainBelowPieces = 0;
+            assertEquals("a Panels typo never turns the push again off", 1, FlowerPicker.pushAgainBelowFor(true));
+        } finally {
+            FlowerPicker.fastPlus.autoPushAgainBelowPieces = saved;
+        }
+    }
 }
