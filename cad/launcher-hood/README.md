@@ -90,6 +90,17 @@ with a crease between them 30 mm below the lip (h 416):
   vertical: a NECTAR tilted toward the hood leaves low enough to reach the fixed screw head's radius (a few shots
   of 160 on each), which it does on no flat hood and not on F.
 
+## Hood K: the "shoot slightly higher" backup to J (6 Dec 2026)
+
+`print/K_two_zone_14p5_under_17p5deg_crease_55mm.stl`, lettered HOOD K, 14.5°/17.5°, 6 DEC 2026. A new letter; J is
+unchanged. J with both faces 1° more upright, same crease (55 mm under the lip), for the mentor team's "Hood F is too
+aggressive of an angle, maybe make it shoot slightly higher" (5 Dec, after F on 19429 needed about +115 ticks/s). In
+the Hood Ballistics model K leaves about 1.7° steeper (POLLEN 62.9°, NECTAR 67.9°), needs about 20 to 50 ticks/s less
+than J at 40 to 55 in, and shares a setting band of about 85 / 105 / 100 / 85 ticks/s at 40 / 45 / 50 / 55 in. A
+NECTAR 1.8 mm out bounces to 57 mm under the lip, under the crease; POLLEN keeps the upper face from 3 mm toward the
+hood to 8 mm away. `verify.py K`: one valid solid, no shot touches the hood twice. Same check as J before fitting:
+NECTAR's mark at least 70 mm under the lip.
+
 ## Print hood J, not H or H2 (5 Dec 2026, last)
 
 Hood J (crease 55 mm under the lip, lettered HOOD J) is on branch `claude/zealous-meitner-t9k73o`, from the
