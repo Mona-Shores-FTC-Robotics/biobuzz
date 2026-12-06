@@ -746,8 +746,7 @@ public class BasicDriveTeleOp extends RobotOpMode {
         display.line(Display.huge(Double.isNaN(shotRangeIn()) ? "RANGE --"
                 : String.format(Locale.US, "RANGE %.0f in", shotRangeIn()), (Display.Level) null));
         display.line(turretErrorLine("TURRET", aimErrorDeg, Display.HUGE_NESTING));
-        display.line(String.format(Locale.US, "Turret %.1f° · target %.1f° · %s", robot.turret.angleDegrees(),
-                robot.turret.targetDegrees(), turretMode));
+        // The turret's angle and target line gave its rows to the volley (the Robot page has the turret).
         int shots = robot.launcher.shots();
         if (shots == 0) {
             display.section("LAST SHOT: none yet");
@@ -775,12 +774,12 @@ public class BasicDriveTeleOp extends RobotOpMode {
         return String.format(Locale.US, "LAST SHOT #%d · %.0f s ago", shots, agoS);
     }
 
-    /** "Last shot: ERR +0.8° · target 1732 · dip 210", the error coloured as {@link #turretErrorLine}'s. Pure. */
+    /** "Last: ERR +0.8° · target 1732 · dip 210" (one row), the error coloured as {@link #turretErrorLine}'s. Pure. */
     static String lastShotSummary(double errorDeg, double targetTps, double dipTps) {
         String err = Double.isNaN(errorDeg) ? "ERR --" : Display.colored(String.format(Locale.US, "ERR %+.1f°", errorDeg),
                 Math.abs(errorDeg) <= SHOT_AIM_GOOD_DEG ? Display.Level.OK
                         : Math.abs(errorDeg) <= SHOT_AIM_BAD_DEG ? Display.Level.WARN : Display.Level.FAULT);
-        return "Last shot: " + err + " · target " + tps(targetTps) + " · dip " + tps(dipTps);
+        return "Last: " + err + " · target " + tps(targetTps) + " · dip " + tps(dipTps);
     }
 
     /** "Range 52 · target 1850 · dip 210 · feeder 2000" (ticks/s; feeder -- without an encoder). Pure. */
