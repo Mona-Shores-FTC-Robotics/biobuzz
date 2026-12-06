@@ -194,6 +194,11 @@ public final class RobotDifferences {
                 "Feed gate blocks at 0.35, not the shared 0.82 (mentor, 5 Dec 2026; 0.5 earlier that day, 0.75 from 1 Dec)",
                 () -> FeedGateSubsystem.blockingPosition = 0.35);
         differs(RobotIdentity.TEAM_19429,
+                "Launch speed +115 ticks/s over the table, on every launch, TeleOp and Auto: hood F fitted, POLLEN and"
+                        + " NECTAR both about 90% in at +115 (Chad, 5 Dec 2026; the operator's trim climbed to +115 to +135"
+                        + " in the 15:07 to 15:33 Basic Drive logs), as 20245's +115 with hood F",
+                () -> LaunchSpeedTable.robotOffsetTicksPerSecond = 115.0);
+        differs(RobotIdentity.TEAM_19429,
                 "A second colour sensor at spot 3 of 4 (I2C bus 3) calls the lane full, the entrance sensor keeping"
                         + " colours, count and reject: its entrance full was wrong both ways in the 29 Nov Autos;"
                         + " a trial, to see how often spot 3 is right (mentor, 1 Dec 2026). Moved over the 4th piece's"
