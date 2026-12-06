@@ -120,20 +120,33 @@ TWO_ZONE = {
     # 3 mm toward the hood to 8 mm away. The backup to J if J's POLLEN is steady but needs too much speed.
     "K": dict(lower=14.5, upper=17.5, crease=J_CREASE_H,
               upper_through=(FACE_S_AT_345[15.5] + math.tan(math.radians(14.5)) * (J_CREASE_H - FACE_H_REF), J_CREASE_H)),
+    # J with NECTAR's face 2 degrees more upright and POLLEN's 0.5 degrees more upright, same crease (6 Dec 2026). From the
+    # Hood Ballistics model fitted to 20245's 5 Dec sheet on J at 52 in (LAUNCHING DATA: POLLEN 88%, NECTAR 86% at 1665;
+    # POLLEN's top edge about 1695; NECTAR's misses low whatever the speed): NECTAR carries about 0 to 1% over POLLEN,
+    # not the 3% the model had, POLLEN's ranges sit about 20 ticks/s above the model's, and the piece after a NECTAR meets
+    # wheels about 35 ticks/s fast. Fitted, the model gives J about 91-95% POLLEN and 82-88% NECTAR at 52 in (the sheet:
+    # 88/86 with side misses) and flat C almost no NECTAR (as seen). Searched for 40 to 52 in, Q gives about 86/95, 97/90,
+    # 95/81, 91/81 % (POLLEN/NECTAR) at 40/45/50/52 in with carry 0, and 86/94, 98/93, 97/88, 95/87 with carry 1%; J gives
+    # 67/86, 95/81, 91/82, 91/82 and 67/88, 95/90, 95/88, 95/88. K (both faces up) comes out below J. Letters N, O and P
+    # are skipped: N and P mean NECTAR and POLLEN in the team's sheets, and O reads as 0.
+    "Q": dict(lower=13.5, upper=18.0, crease=J_CREASE_H,
+              upper_through=(FACE_S_AT_345[15.5] + math.tan(math.radians(13.5)) * (J_CREASE_H - FACE_H_REF), J_CREASE_H)),
 }
-REVISIONS = {"G": "5 DEC 2026", "H": "5 DEC 2026", "H2": "5 DEC 2026", "J": "5 DEC 2026", "K": "6 DEC 2026"}   # a hood added after REVISION was set carries its own date
+REVISIONS = {"G": "5 DEC 2026", "H": "5 DEC 2026", "H2": "5 DEC 2026", "J": "5 DEC 2026", "K": "6 DEC 2026", "Q": "6 DEC 2026"}   # a hood added after REVISION was set carries its own date
 NAMES.update({"D": "D_two_zone_13p5_under_15p5deg", "E": "E_two_zone_13p5_under_17deg",
               "F": "F_two_zone_15p5_under_18p5deg", "G": "G_two_zone_15p5_under_21deg",
               "H": "H_two_zone_15p5_under_18p5deg_low_crease",
               "H2": "H2_two_zone_15p5_under_18p5deg_crease_60",
               "J": "J_two_zone_15p5_under_18p5deg_crease_55mm",
-              "K": "K_two_zone_14p5_under_17p5deg_crease_55mm"})
+              "K": "K_two_zone_14p5_under_17p5deg_crease_55mm",
+              "Q": "Q_two_zone_13p5_under_18deg_crease_55mm"})
 LABELS.update({"D": "D Two-zone, 13.5° under 15.5°", "E": "E Two-zone, 13.5° under 17°",
                "F": "F Two-zone, 15.5° under 18.5°", "G": "G Two-zone, 15.5° under 21°",
                "H": "H Two-zone, 15.5° under 18.5°, crease 50 mm under the lip",
                "H2": "H2 Two-zone, 15.5° under 18.5°, crease 60 mm under the lip",
                "J": "J Two-zone, 15.5° under 18.5°, crease 55 mm under the lip",
-               "K": "K Two-zone, 14.5° under 17.5°, crease 55 mm under the lip"})
+               "K": "K Two-zone, 14.5° under 17.5°, crease 55 mm under the lip",
+               "Q": "Q Two-zone, 13.5° under 18°, crease 55 mm under the lip"})
 HOODS = LEANS_DEG + tuple(TWO_ZONE)   # every hood this file builds: a flat hood is named by its lean
 # The lip. The 18 in limit is 457.2 mm and the CAD had the lip 7.3 mm under it at 449.9, but with hood C fitted
 # the robot measured 18.0 to 18.1 in at the lip (mentor, 4 Dec 2026): 7 to 10 mm more than the CAD, cause not
@@ -160,7 +173,7 @@ SWITCH_HOLE_DEPTH = 10.0     # the hood is 18 mm thick there: 8 mm is left to th
 REVISION = "4 DEC 2026"
 TEXT_DEPTH = 1.0
 TEXT_TOLERANCE = 0.02        # how far a letter's flats may stand off its true curve
-LETTER = {14.0: "A", 12.5: "B", 15.5: "C", "D": "D", "E": "E", "F": "F", "G": "G", "H": "H", "H2": "H2", "J": "J", "K": "K"}
+LETTER = {14.0: "A", 12.5: "B", 15.5: "C", "D": "D", "E": "E", "F": "F", "G": "G", "H": "H", "H2": "H2", "J": "J", "K": "K", "Q": "Q"}
 # the top's lines, back one first: the text, its capital height and the widest it may be; and the gap between them
 TOP_NAME = (("MONA SHORES", 9.0, 72.0), ("FTC", 8.0, 30.0))
 TOP_NAME_GAP = 3.0

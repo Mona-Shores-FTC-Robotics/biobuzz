@@ -90,6 +90,18 @@ with a crease between them 30 mm below the lip (h 416):
   vertical: a NECTAR tilted toward the hood leaves low enough to reach the fixed screw head's radius (a few shots
   of 160 on each), which it does on no flat hood and not on F.
 
+## Hood Q: J with NECTAR's face 2° more upright, from the model fitted to the 5 Dec sheet (6 Dec 2026)
+
+`print/Q_two_zone_13p5_under_18deg_crease_55mm.stl`, lettered HOOD Q, 13.5°/18°, 6 DEC 2026. J is unchanged. Same
+crease as J (55 mm under the lip); NECTAR's face 13.5° (J 15.5°), POLLEN's 18° (J 18.5°). Picked by the Hood Ballistics
+model refitted to 20245's LAUNCHING DATA sheet on J at 52 in: NECTAR carrying about 0 to 1% over POLLEN (not 3%),
+POLLEN's ranges about 20 ticks/s above the model's, the piece after a NECTAR meeting wheels about 35 ticks/s fast, and
+the shot-to-shot spread. Fitted, the model reproduces J at 52 in (about 91-95% POLLEN, 82-88% NECTAR, against the
+sheet's 88/86 with side misses) and flat C's missing NECTAR. Predicted POLLEN/NECTAR %: Q 86/95, 97/90, 95/81, 91/81
+at 40/45/50/52 in (carry 0); J 67/86, 95/81, 91/82, 91/82. The gain is mostly at 40 and 45 in. K comes out below J
+once fitted. `verify.py Q`: one valid solid, no shot touches the hood twice. Letters N, O and P are skipped (NECTAR,
+POLLEN and zero in the team's sheets).
+
 ## Hood K: the "shoot slightly higher" backup to J (6 Dec 2026)
 
 `print/K_two_zone_14p5_under_17p5deg_crease_55mm.stl`, lettered HOOD K, 14.5°/17.5°, 6 DEC 2026. A new letter; J is
