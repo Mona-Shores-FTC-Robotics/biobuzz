@@ -463,5 +463,15 @@ class FullCheck(unittest.TestCase):
         self.assertEqual({'rule': 1, 'lane beam': 1}, rows[0]['said'])
         self.assertEqual([(3, False), (4, True)], read_logs.bench_counts(d))
 
+    def test_shadow_signals_are_read_and_unavailable_ones_left_out(self):
+        d = {
+            '/FeedGate/Feeding': [(0.0, 0), (10.0, 1), (11.5, 0), (20.0, 1), (21.0, 0)],
+            '/Lane/FullV2': [(0.0, 0), (9.0, 1), (11.0, 0), (15.0, -1)],
+            '/Lane/FifthV2': [(0.0, 0), (9.5, 1), (10.5, 0)],
+        }
+        rows = read_logs.fullcheck_rows(d)
+        self.assertEqual({'full v2': 1, 'fifth v2': 1}, rows[0]['said'])
+        self.assertEqual({'fifth v2': 0}, rows[1]['said'], 'FullV2 -1 is unavailable, not FULL')
+
 if __name__ == '__main__':
     unittest.main()
