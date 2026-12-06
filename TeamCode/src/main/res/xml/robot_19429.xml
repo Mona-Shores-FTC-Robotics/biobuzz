@@ -206,13 +206,10 @@
             <goBILDA5202SeriesMotor name="launcher_left"  port="1" />
             <goBILDA5202SeriesMotor name="launcher_right" port="2" />
             <goBILDA5202SeriesMotor name="feeder"         port="3" />
-            <!-- The ENCODER socket beside motor port 3 is empty: the feeder
-                 runs without an encoder. It held the turret's Cypher Max until
-                 the turret's encoder moved to the intake's socket (above). The
-                 feeder's own encoder cable (a goBILDA 5203's, built in) goes in
-                 here with this robot's RobotDifferences line turning
-                 FeederSubsystem.encoderFitted on: its speed is then logged and
-                 a feeder stopped while feeding is a stuck feed. -->
+            <!-- The ENCODER socket beside motor port 3 holds the feeder's own encoder
+                 (a goBILDA 5203's, built in): FeederSubsystem.encoderFitted and
+                 speedControl, on for both robots (mentor, 5 Dec 2026), so the feed is
+                 held at FeederSubsystem.feedTicksPerSecond and a stopped feeder is a stuck feed. -->
 
         </LynxModule>
     </LynxUsbDevice>

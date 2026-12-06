@@ -74,6 +74,13 @@ import java.util.function.Consumer;
  *       backs off {@link #retryBackOffIn} with the mechanisms still out and goes in once more,
  *       without dwelling first, if the Auto has the time ({@link #mayTakeMoreTime}); else it dwells
  *       where it stopped, as before.</li>
+ *   <li><b>One more push when the first took nothing in</b> ({@link #pushAgainIfEmpty}), with one push
+ *       planned: when the dwell ends (but not on a full lane, nor on the button let go) and
+ *       {@link #tookNothing} says nothing came in, the robot backs off {@link #backOffIn}, mechanisms
+ *       still out, goes in again and dwells at most {@link #lastDwellMs}, then the Back as above. An
+ *       Auto's card asks {@link #mayTakeMoreTime} for {@link #pushAgainExtraS} first; the button
+ *       always may, and letting go stops it as in a grab of several pushes. Once a grab, and never
+ *       after the stalled-short retry.</li>
  * </ul>
  *
  * <p><b>Its contract: it ends where its In started.</b> On the button that is the line-up pose. On an
@@ -160,6 +167,8 @@ public abstract class GrabRoutine {
     private int pushes;
     /** This grab has backed off for one more push after stalling short ({@link #retryShortIn}); only once. */
     private boolean retried;
+    /** This grab has gone in again because its push took nothing in ({@link #pushAgainIfEmpty}); only once. */
+    private boolean pushedAgain;
     /** The back-off now running is that retry's, not a grab of several pushes': it starts no new count. */
     private boolean retryBackingOff;
     /** When the dwell now running counts from: its start, or the In's contact ({@link #dwellFromContact}). */
@@ -418,6 +427,32 @@ public abstract class GrabRoutine {
     }
 
     /**
+     * One more push when the dwell of a one-push grab ends with nothing taken in ({@link #tookNothing});
+     * see the class comment. Off by default.
+     */
+    protected boolean pushAgainIfEmpty() {
+        return false;
+    }
+
+    /** With {@link #pushAgainIfEmpty}: nothing has come in on this grab so far. Read as the dwell ends. */
+    protected boolean tookNothing() {
+        return false;
+    }
+
+    /** That push again: the seconds it adds, which an Auto must have ({@link #mayTakeMoreTime}). */
+    protected double pushAgainExtraS() {
+        return 0.0;
+    }
+
+    /**
+     * Called every loop while the grab runs, after the intake's current is read: a subclass's own
+     * watch of what is coming in (a FLOWER pick counts the pieces the colour sensor sees arrive).
+     * Reads state its subsystems already keep current, never hardware.
+     */
+    protected void watch() {
+    }
+
+    /**
      * Whether the Auto can give this running grab {@code seconds} more: its endgame guard's answer
      * ({@code AutoKit.grantGrabSeconds}), which also extends the card's timeout by that much when
      * it says yes. Never, by default (the button, and a grab with nobody to ask).
@@ -519,6 +554,7 @@ public abstract class GrabRoutine {
         // A reject burst reverses the roller, and its spike is not a piece coming in; the hold-off
         // stops it. Neither is read, and the dwell keeps its own clock (dwellMs still caps it).
         if (prepped && !robot.intake.rejectActive()) dwell.observe(ms(now, startNs), robot.intake.currentAmps(), nn(spikeAboveAmps()));
+        watch();
         switch (phase) {
             case LINE_UP:
                 if (Math.abs(Math.toDegrees(wrapRad(in.heading() - pose.heading()))) <= nn(prepWithinDeg())
@@ -668,9 +704,26 @@ public abstract class GrabRoutine {
                 // A grab that stays for something else (a volley fired from the FLOWER) ends its last
                 // dwell on that alone; its own cap, the full lane and the current do not.
                 String why = dwellStays() ? stayOver()
-                        : dwellEnd(ms(now, dwellFromNs) >= nn(pushCount() >= 2 && pushes >= 2 ? lastDwellMs() : dwellMs()), dwellFull(),
+                        : dwellEnd(ms(now, dwellFromNs) >= nn((pushCount() >= 2 || pushedAgain) && pushes >= 2 ? lastDwellMs() : dwellMs()), dwellFull(),
                         dwell.done(ms(now, startNs), ms(phaseStartNs, startNs), dwellQuietMs(), dwellEmptyMs()),
                         dwell.sawSpike());
+                if (why != null && !dwellStays() && pushAgain(pushAgainIfEmpty(), pushCount(), pushes,
+                        retried || pushedAgain, why, tookNothing(), nn(backOffIn()),
+                        Math.hypot(home.x() - pose.x(), home.y() - pose.y()))) {
+                    // Nothing came in: go in once more rather than leave empty, if there is the time.
+                    if (lineUp || mayTakeMoreTime(nn(pushAgainExtraS()))) {
+                        pushedAgain = true;
+                        dwellEndWhy = why + ", nothing in: going in again";
+                        next(now, Phase.BACK_OFF);
+                        event.accept(String.format(Locale.US,
+                                "%s: nothing came in on the push: backing off %.1f in to push once more",
+                                what(), nn(backOffIn())));
+                        drivePath(pose, backOffPose(pose, home, nn(backOffIn())), backSpeed());
+                        break;
+                    }
+                    event.accept(String.format(Locale.US,
+                            "%s: nothing came in on the push, but there is no time to push again", what()));
+                }
                 if (why != null) {
                     dwellEndWhy = why;
                     endDwell(now, pose);
@@ -764,6 +817,20 @@ public abstract class GrabRoutine {
     }
 
     /**
+     * Whether the dwell that just ended ({@code why}) earns one more push because nothing came in: it is
+     * on, the grab plans one push and this is it, it has not pushed again or retried already, the
+     * dwell did not end on a full lane or the button let go, {@code tookNothing}, and the back-off is a
+     * real move (1 in or more) with that much room behind the robot. Whether an Auto has the time is
+     * asked after ({@link #mayTakeMoreTime}).
+     */
+    static boolean pushAgain(boolean on, int pushCount, int pushes, boolean already, String why,
+                             boolean tookNothing, double backOffIn, double roomIn) {
+        return on && pushCount == 1 && pushes == 1 && !already && tookNothing
+                && !"full".equals(why) && !"let go".equals(why)
+                && backOffIn >= 1.0 && roomIn >= 1.0;
+    }
+
+    /**
      * Whether the Back has stalled short of where the In started: {@code backStallMs} is on (over 0),
      * the Back is past its first moments (a path ramps up from rest), and the robot has not got
      * {@code stallProgressIn} closer for {@code backStallMs}. The grab is then done where it is.
@@ -810,6 +877,7 @@ public abstract class GrabRoutine {
         unprepped = false;
         pushes = 0;
         retried = false;
+        pushedAgain = false;
         retryBackingOff = false;
         finishing = false;
         lineUpDoneNs = -1;

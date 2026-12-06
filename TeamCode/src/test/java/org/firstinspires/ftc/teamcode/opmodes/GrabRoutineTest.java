@@ -103,4 +103,28 @@ public class GrabRoutineTest {
         assertEquals("an Auto's card only lets go when cut short", false,
                 GrabRoutine.releaseFinishes(GrabRoutine.Phase.BACK_OFF, false));
     }
+
+    /** FAST_PLUS (5 Dec 2026): a one-push grab goes in again only when its push took nothing in. */
+    @Test
+    public void aOnePushGrabPushesAgainOnlyWhenNothingCameIn() {
+        assertEquals("nothing came, the cap ended the dwell", true,
+                GrabRoutine.pushAgain(true, 1, 1, false, "dwellMs", true, 2.0, 9.0));
+        assertEquals("the current said nothing came", true,
+                GrabRoutine.pushAgain(true, 1, 1, false, "nothing came", true, 2.0, 9.0));
+        assertEquals("off", false, GrabRoutine.pushAgain(false, 1, 1, false, "dwellMs", true, 2.0, 9.0));
+        assertEquals("something came in", false, GrabRoutine.pushAgain(true, 1, 1, false, "dwellMs", false, 2.0, 9.0));
+        assertEquals("a full lane needs nothing", false, GrabRoutine.pushAgain(true, 1, 1, false, "full", true, 2.0, 9.0));
+        assertEquals("let go: the driver is done", false, GrabRoutine.pushAgain(true, 1, 1, false, "let go", true, 2.0, 9.0));
+        assertEquals("only once", false, GrabRoutine.pushAgain(true, 1, 2, false, "dwellMs", true, 2.0, 9.0));
+        assertEquals("not after it went in again already", false,
+                GrabRoutine.pushAgain(true, 1, 1, true, "dwellMs", true, 2.0, 9.0));
+        assertEquals("a grab of several pushes already goes in again", false,
+                GrabRoutine.pushAgain(true, 2, 1, false, "dwellMs", true, 2.0, 9.0));
+        assertEquals("a back-off under an inch is no back-off", false,
+                GrabRoutine.pushAgain(true, 1, 1, false, "dwellMs", true, 0.5, 9.0));
+        assertEquals("a typo (NaN) is no back-off", false,
+                GrabRoutine.pushAgain(true, 1, 1, false, "dwellMs", true, Double.NaN, 9.0));
+        assertEquals("no room behind: the In started here", false,
+                GrabRoutine.pushAgain(true, 1, 1, false, "dwellMs", true, 2.0, 0.2));
+    }
 }

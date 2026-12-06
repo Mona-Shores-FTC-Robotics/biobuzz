@@ -28,6 +28,23 @@ says what it decides. Take a line off here when its item below is done.
    gate shut and loses the NECTAR shot.
 4. **`LaunchOneAimed` feeds and counts one ball** (same group). Every NECTAR shot is this card.
 
+## 20245's turret aims from two tags only, back on kP 0.02 (5 Dec 2026, 20245, Basic Drive, HIVE upright; PR: turret aims from two tags)
+
+On 5 Dec the camera's one-tag aim (-7.8 deg) and its two-tag aim (-1.1, odometry -0.9) took turns
+5 to 11 times a second at RIGHT_START, and the turret chased them (the twitch). kP 0.005 hid it by
+leaving the turret unable to move (330 s at 0.11 to 0.12 power, not a degree). Now a one-tag sighting
+is passed over for odometry, and 20245 is back on the shared kP 0.02, tolerance 2, still 5.
+
+- [ ] **The hold:** AIM, robot still at RIGHT_START 30 s, then a few volleys. **Good:**
+      `read_logs.py hold` shows rms under 2 deg and under 10% outside; `/Turret/TargetDeg` stays within
+      ±0.5 deg while still; at 30 or more of 35 shots the turret is within 2 deg of its target. **Bad**
+      (rocking with a steady target): set kP 0.012 in Panels and say so in the PR.
+- [ ] **Re-trim `aimOffsetDeg` (7):** the turret sat 5.4 deg clockwise of the true aim on 5 Dec, so
+      shots move about 5 deg counter-clockwise now. If they sit to one side, re-trim it in Panels
+      (expect it to come down, by up to about 5) and update 20245's `RobotDifferences` line.
+- [ ] **The floor (Bench: Turret):** a steady +0.09, +0.10 and +0.12, each way. **Good:** it turns at
+      0.09 as on 17 Nov. If it needs more, set `minPower` to the least that turns it steadily.
+
 ## One launcher speed for POLLEN and NECTAR: the feed speed (4 Dec 2026, 20245 first, Bench: Launch Test, Panels open, one launch spot, fresh battery)
 
 At NECTAR's launcher speed POLLEN sails over. NECTAR is squeezed about 24 mm and gripped from z ~103, POLLEN about 4 mm
@@ -40,13 +57,32 @@ from z ~132, so POLLEN keeps more of the speed it was fed at: a slower feed shou
       5 NECTAR again and nudge the speed if NECTAR dropped. Restart Launch Test after each change so the log carries it.
       Write down power, speed and in/over/short. **Stop going lower** at the first POLLEN that pauses in the column or
       a stutter in the shot rhythm: POLLEN must leave the feeders at about 1.2 m/s or more just to climb to the flywheels.
+- [ ] **19429, 5 Dec 2026: feeder encoder fitted.** Its cable in the encoder socket beside the Expansion Hub's motor port 3;
+      `FeederSubsystem.encoderFitted` and `speedControl` are now on in the shared values, for both robots. Sloth Load, restart
+      the app, Basic Drive: the Robot page says "Feeder speed control: 2000 ticks/s (now …)" while feeding, and the Shot page's
+      last shot shows an F number. **Stop:** the Robot page says speed control gave up (cable not seated, or the encoder reads
+      backwards): check the cable, or turn `speedControl` off in Panels and tell a mentor.
 - [ ] **Then hold it as a speed.** Both robots' feeder encoder cables in the feeder motor's own socket (the turret's encoder
-      stays in the intake's); a `RobotDifferences` line turning `FeederSubsystem.encoderFitted` on for each. Read the feeder's
+      stays in the intake's); `FeederSubsystem.encoderFitted` on for both (the shared value since 5 Dec 2026). Read the feeder's
       ticks/s at the chosen power off 20245's log (`/Feeder/TicksPerSecond`), set `FeederSubsystem.feedTicksPerSecond` to
       it, turn `FeederSubsystem.speedControl` on, and repeat the 5 + 5. **Good:** the same in/over/short as on power, and
       the feeder's speed during a volley (`/Feeder/TicksPerSecond` against `/Feeder/TargetTicksPerSecond`) within about
       100 ticks/s, fresh battery and tired. **Stop:** the Robot page says speed control gave up (cable), or the target is
       above about 2,000 ticks/s (no headroom on a tired battery: full power reads about 2,060 at 10.6 V).
+
+## An Auto's 4-POLLEN volley takes its own speed (6 Dec 2026, each robot, Basic Drive at the Auto's launch spot, about 52 in, fresh battery; PR: POLLEN-only Auto launch speed)
+
+LAUNCHING DATA (6 Dec): POLLEN and NECTAR want different speeds. An Auto with NECTAR OFF (or no NECTAR row) rejects
+every NECTAR, so its `LaunchAll` volleys are 4 POLLEN for certain; `LaunchSpeedTable.pollenOnlyOffsetTicksPerSecond`
+replaces the robot offset (+115) for those volleys only. It is NaN (not measured: the +115 stays) until this test.
+
+- [ ] **Step the speed down with 4 POLLEN.** Basic Drive, not Launch Test (Launch Test skips the table and the +115).
+      Park on the Auto's launch spot (about 52 in), 4 POLLEN a volley, 5 volleys at trim 0, then trim down 20, 40 and
+      60 ticks/s (the Match page shows the trim), 5 volleys each. Mark every ball M (made), U (over), D (short), L, R.
+      **Good:** the setting with the most made, the over-the-top misses gone. Write its total offset (+115 plus the trim)
+      on that robot's `RobotDifferences` line as `LaunchSpeedTable.pollenOnlyOffsetTicksPerSecond`.
+- [ ] **Then an Auto with NECTAR OFF** (R-Solo): the match log's launcher line says "POLLEN-only offset …".
+      TeleOp and every Auto with NECTAR ON keep +115.
 
 ## The launch guide v5 (4 Dec 2026, printing; `cad/feed-centering/README.md`)
 
@@ -187,12 +223,29 @@ operator's seat and from the coach's spot.
       `AIM L 1.5°` amber, `AIM R 6.0°` red, `LAUNCH +25` green, `LAUNCH -25` red. **Stop:** the trims are no
       bigger than the status line (the Driver Station capped the nesting) → photograph it; `Display.GIANT_NESTING`
       is the knob.
-- [ ] **Nothing scrolls.** Under the trims: the status line (`AIM · READY · 4 IN`, medium), the CELL line
-      (`OUR CELL UP`), and the small footer (`Pinpoint OK · loop 21 ms`, and on 20245 `· robot +35`). Then make it
+- [ ] **Nothing scrolls.** Under the trims: the shot line (`RANGE 52 · L1850 · F2000`, medium), the status line
+      (`AIM · READY · 4 IN`, medium), and the small footer (`Pinpoint OK · loop 21 ms`, and on 20245 `· robot +35`). Then make it
       busy: LOCKED (operator Triangle held 0.5 s), Cross held (`NECTAR BOOST +55` under the trims), the intake off,
       aim trim past 5° (`TURRET ZERO OFF?`), and fire outside the arc (`TURN ROBOT TO FIRE`). **Good:** one alert
       in big amber under the trims and the others on a small amber `also:` line, the footer still on screen,
       no line wrapped. **Stop:** anything cut off at the bottom or wrapped → photograph the screen.
+
+## Shadow lane FULL and 5th guard, log only (6 Dec 2026; PR: lane FULL shadow)
+
+`LaneShadow` logs a second FULL (`/Lane/FullV2`) and a 5th-piece guard (`/Lane/FifthV2`, `/Lane/FifthV2WouldOut`)
+beside today's FULL; nothing acts on them. FullV2 is the gate beam and spot 3 both steady 0.3 s with the prefeed
+running in 0.5 s, held until a feed, an eject or an empty lane. FifthV2 is those two and the intake front beam steady
+0.2 s. On 20245 both read -1, unavailable (no spot-3 sensor; its gate beam is off). Design: the lane FULL placement
+report of 6 Dec 2026. Sloth Load is enough (no XML or gradle change).
+
+- [ ] **19429, Bench: Lane Full with the log on: 1 to 6 POLLEN, three loads each, intake running.** **Good:**
+      `/Lane/FullV2` never 1 at 1 to 3 in, 1 at 4; `/Lane/FifthV2` never 1 at 4 or fewer, 1 at 5 and 6 (each "5th piece
+      (log only)" event at a real 5th). Note each ball's front edge through the top plate with a ruler for the
+      placement report. **Stop:** FullV2 at 3, or FifthV2 at 4 → bring the log; the spots, not the times, are wrong.
+- [ ] **19429, every practice and match log through States: `read_logs.py fullcheck`.** **Good:** "full v2" never on
+      before a volley of 1 to 3 (budget: 1 false FULL in 6 matches, about 1 in 60 loads; 0 over about 180 loads shows
+      it) and "fifth v2" never on before a volley of 1 to 4. Keep the running tally; only then does a switch let either act.
+- [ ] **20245:** the log's "shadow FULL and 5th guard unavailable" event at INIT, and nothing else changed.
 
 ## Beam breaks, the day they are fitted (Michigan State Championship, from 10 Dec)
 
@@ -342,7 +395,7 @@ reject. Full TeamCode install (an XML changed), Activate.
 - [ ] **Full holds until a feed (`fullHoldsUntilFeed`, 19429's line, 2 Dec 2026):** in the same runs, the light
       stays green from the first green to the volley, never dropping out on the drive back from a FLOWER. **Stop:**
       green that never clears after a volley or an eject → bring the log.
-- [ ] **Feed gate at 0.75** (19429's line, mentor 1 Dec): Launch Test, gate shut holds a ball, opens cleanly.
+- [ ] **Feed gate at 0.35** (19429's line, mentor 5 Dec; 0.75 from 1 Dec): Launch Test, gate shut holds a ball, opens cleanly.
 - [ ] **Spot 3's colour, NECTAR (log only so far):** Bench: Lane Full, a few red and a few blue NECTARs each parked at
       spot 3 (the last ball of a load), POLLEN between; pull the log. **Good:** `/Lane/Spot3WouldReject` is 1 under
       every wrong NECTAR and never under a POLLEN or our own NECTAR (`/ColorSensor3/HueDeg`: POLLEN read 84° to 90°
@@ -471,6 +524,20 @@ hold dragged the robot 2 in after it, and the first ball left while it moved.
       `DWELL 1.3x s (nothing came)` (not `2.0x s (dwellMs)`), and a pick at a loaded FLOWER still takes its
       pieces and dwells as before. **Stop:** a loaded FLOWER's pick ends at 1.3 s with pieces left in it →
       `FlowerPicker.dwell.dwellEmptyMs` 0 (off, as before) and bring the logs. [PR #724]
+
+## 19429's FLOWER pick: FAST_PLUS, a second push only when nothing came in (5 Dec 2026, 19429)
+
+- [ ] **R-Solo on 19429, at least 5 runs (10 picks, both FLOWERs), phone filming the intake.** Panels should read
+      `FlowerPicker.routine` and `autoRoutine` FAST_PLUS with nothing typed (19429's `RobotDifferences` lines).
+      In the match log each pick's line says how it went: no "nothing came in on the push" line for a pick that
+      took pieces, and one, then a second push, for a pick that took none. **Good:** picks about 2.6 s when the
+      first push takes pieces, about 4 s when it pushes again; at least 3 balls in the volley after in 8 of 10.
+      **Stop:** it pushes again with pieces in (the entrance sensor missed them: film shows them going in) →
+      push the logs and say so; balls per pick fall below MULTI_PUSH's (about 3.2) → `routine` and `autoRoutine`
+      MULTI_PUSH in Panels. Push the logs either way, so `fastPlus.pushAgainExtraS` (1.4 s, an estimate) can be
+      measured. [PR: FAST_PLUS]
+- [ ] **The button pick on 19429 (Cross at a FLOWER, Basic Drive), 5 picks:** a pick that takes pieces backs out
+      after one push; one that takes none pushes again; letting go during the second push backs out at once.
 
 ## 19429's FLOWER pick: two pushes, the stick down longer in an Auto (30 Nov 2026, 19429)
 
@@ -870,9 +937,9 @@ drill, and after each run `python3 tools/pull-logs/read_logs.py cycles <log>`.
       own lines beside it). **Check:** a fire at an empty lane adds no cycle (the next one says `+1 empty
       feed`); the Match page still fits with the readout on (nothing below the aim trim cut off).
       **Stop:** a loop-time rise on the Match page's `LOOP` line with it on → off, and report it.
-- [ ] **OUR CELL line.** Drive to each end with the CELL there up, then down. **Good:** the Match page
-      reads `OUR CELL UP` (green) and `OUR CELL DOWN: LOAD 4` to match, and, out of the camera's view,
-      `OUR CELL UP? (N s ago)` for 8 s, then `OUR CELL ?`. **Then** try `TeleOpConfig.holdFireAtDownCell`: fire at a down CELL waits 1 s and
+- [ ] **Shot line.** `RANGE` reads the tape-measured distance to our CELL within a few inches, `RANGE --`
+      (amber) with no CELL in view and no pose; after a shot `L` shows the launch target and `F` the feeder's
+      speed (`F--` on 19429, no feeder encoder). **Then** try `TeleOpConfig.holdFireAtDownCell`: fire at a down CELL waits 1 s and
       then fires, and the page's alert says `OUR CELL IS DOWN` meanwhile.
 - [ ] **Turret drop alert.** Hold the turret still by hand while it aims (it drops its hold after 0.7 s).
       **Good:** the Match page's alert reads `TURRET: TOGGLE AIM`, and one AIM / LOCKED toggle
@@ -951,11 +1018,14 @@ Each step stands alone: what to run, what good looks like, when to stop. Push th
    pad still discards a handoff (start fresh). **Stop:** it fires before it is on the CELL, or keeps turning
    after Circle is let go → push the log.
 - [ ] Circle LOCKED: turned on and fired 4 from all three spots; AIM unchanged
-8. **Operator fine trim.** Basic Drive: the operator taps R1 (launch trim +25) and D-pad left (aim trim
-   L 1.5°), then holds Circle and taps them again: +10 and 0.5° per press (Match page: LAUNCH +35,
-   AIM L 2.0°), one/two rumble blips as before, and Circle fires nothing. **Stop:** Circle fires,
-   or the step does not change → push the log.
-- [ ] Fine trim: smaller steps with Circle held, no fire
+8. **Operator trim step.** Basic Drive: the operator taps R1 (launch trim +5) and D-pad left (aim trim
+   L 1.5°), then holds Circle and taps them again: +25 (bigger, since #930) and 0.5° (finer) per press
+   (Match page: LAUNCH +30, AIM L 2.0°), one/two rumble blips as before, and Circle fires nothing.
+   **Stop:** Circle fires, or the step does not change → push the log.
+- [ ] Trim step: Circle held makes the launch step bigger and the aim step finer, no fire
+- [ ] Controls page (Share once from the Match page), in INIT and after PLAY, on a Driver Hub: the whole page shows
+      without scrolling, two buttons a row ("R2 Intake past full · L2 Unjam"), and the D-pad arrows (D↑ D↓ D← D→)
+      draw as arrows, not boxes. **Stop:** it scrolls or an arrow is a box → a photo of the screen.
 9. **Backward with a load (bottom plate).** R-Solo's WALL FLOWER leg (`BACKWARD to LEFT_AUTO_HIVE`) drives backward
    since 20 Nov 2026, promoted from R-Solo-Backwards after it ran clean on 20245 with its plate (mentor). The promoted R-Solo
    is master's, with its move up to `RIGHT_AUTO_HIVE` for the preloads, plus that one leg: the combination has not run yet.

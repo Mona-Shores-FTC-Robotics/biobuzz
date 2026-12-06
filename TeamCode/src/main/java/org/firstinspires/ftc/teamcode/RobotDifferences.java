@@ -9,7 +9,6 @@ import org.firstinspires.ftc.teamcode.opmodes.auto.LaunchCards;
 import org.firstinspires.ftc.teamcode.subsystems.BeamBreakSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.ColorSensorSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.FeedGateSubsystem;
-import org.firstinspires.ftc.teamcode.subsystems.FeederSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.FlowerStickSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.IndicatorSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.IntakeSubsystem;
@@ -192,8 +191,13 @@ public final class RobotDifferences {
 
 
         differs(RobotIdentity.TEAM_19429,
-                "Feed gate blocks at 0.75, not the shared 0.82 (mentor, 1 Dec 2026)",
-                () -> FeedGateSubsystem.blockingPosition = 0.75);
+                "Feed gate blocks at 0.35, not the shared 0.82 (mentor, 5 Dec 2026; 0.5 earlier that day, 0.75 from 1 Dec)",
+                () -> FeedGateSubsystem.blockingPosition = 0.35);
+        differs(RobotIdentity.TEAM_19429,
+                "Launch speed +115 ticks/s over the table, on every launch, TeleOp and Auto: hood F fitted, POLLEN and"
+                        + " NECTAR both about 90% in at +115 (Chad, 5 Dec 2026; the operator's trim climbed to +115 to +135"
+                        + " in the 15:07 to 15:33 Basic Drive logs), as 20245's +115 with hood F",
+                () -> LaunchSpeedTable.robotOffsetTicksPerSecond = 115.0);
         differs(RobotIdentity.TEAM_19429,
                 "A second colour sensor at spot 3 of 4 (I2C bus 3) calls the lane full, the entrance sensor keeping"
                         + " colours, count and reject: its entrance full was wrong both ways in the 29 Nov Autos;"
@@ -226,31 +230,32 @@ public final class RobotDifferences {
                 });
 
         differs(RobotIdentity.TEAM_19429,
-                "Auto FLOWER picks: MULTI_PUSH (two pushes; 19429's logs since 29 Nov: 3.5 balls a pick and 8 of"
-                        + " 13 full, against MASTER's 3.0 and 6 of 13; mentor, 3 Dec 2026, was MASTER from 2 Dec), and the"
-                        + " stick down until 16 in past the nearest the push got; the button pick keeps the shared"
-                        + " routine and 10 in",
+                "Auto FLOWER picks: FAST_PLUS (mentor, 5 Dec 2026: FAST's one push, and a second only when nothing"
+                        + " came in; MULTI_PUSH's two pushes took 3.6-3.7 s a pick on 3-4 Dec against FAST's 2.6 s on"
+                        + " 1 Dec, for 0.2-0.5 more balls; was MULTI_PUSH from 3 Dec, MASTER from 2 Dec), and the"
+                        + " stick down until 14 in past the nearest the push got; the button pick keeps 13 in",
                 () -> {
-                    FlowerPicker.autoRoutine = FlowerPicker.AutoRoutine.MULTI_PUSH;
+                    FlowerPicker.autoRoutine = FlowerPicker.AutoRoutine.FAST_PLUS;
                     // Mentor, 3 Dec 2026: a false full stopped the intake for a whole Auto pick.
                     FlowerPicker.autoIgnoresFull = true;
                     // 14, not 16 (mentor, 4 Dec 2026): in L-NoCross the stick nearly reached the wall at 16.
                     FlowerPicker.stick.autoRetractAfterBackIn = 14.0;
                 });
         differs(RobotIdentity.TEAM_19429,
-                "Button FLOWER pick MULTI_PUSH too, and every MULTI_PUSH (button and Auto) backs off 2 in between"
-                        + " pushes, not 3: the driver's choice in Panels; the button pick keeps the stick down 13 in"
-                        + " past the push, not 10 (the Auto's stays 16) (mentor, 4 Dec 2026)",
+                "Button FLOWER pick FAST_PLUS too (mentor, 5 Dec 2026; MULTI_PUSH from 4 Dec), and a second push"
+                        + " (FAST_PLUS's or MULTI_PUSH's) backs off 2 in, not 3: the driver's choice in Panels (4 Dec);"
+                        + " the button pick keeps the stick down 13 in past the push, not 10 (4 Dec)",
                 () -> {
-                    FlowerPicker.routine = FlowerPicker.Routine.MULTI_PUSH;
+                    FlowerPicker.routine = FlowerPicker.Routine.FAST_PLUS;
                     FlowerPicker.multiPush.multiBackOffIn = 2.0;
                     FlowerPicker.stick.retractAfterBackIn = 13.0;
                 });
         differs(RobotIdentity.TEAM_19429,
-                "Rejects all NECTAR, both colours, everywhere, for now (mentor, 4 Dec 2026, after R-RightUnderHive of"
-                        + " 19:11 kept TIP 1's spilled red NECTAR). Was keepOwnNectarByDefault (mentor, 3 Dec 2026); an"
-                        + " Auto's NECTAR row starts OFF again and even ON rejects",
-                () -> ColorSensorSubsystem.rejectAllNectar = true);
+                "Keeps our own NECTAR when nothing has decided it this run (a TeleOp with no Auto before it, a"
+                        + " bench), as 20245; the other alliance's is still rejected, an Auto's NECTAR row starts ON"
+                        + " and still decides, and an Auto without the row runs POLLEN only (mentor, 5 Dec 2026; was"
+                        + " rejectAllNectar from 4 Dec, after R-RightUnderHive of 19:11 kept TIP 1's spilled red NECTAR)",
+                () -> ColorSensorSubsystem.keepOwnNectarByDefault = true);
         differs(RobotIdentity.TEAM_19429,
                 "No feed jam clear (mentor, 4 Dec 2026): its first run on a robot, R-RightUnderHive 18:46, called a"
                         + " slow two-piece feed after the long corridor drive stuck after 1.2 s and backed the lane"
@@ -285,21 +290,6 @@ public final class RobotDifferences {
                 "Shots sit to one side: turret aimed 7 degrees round from its mark, set by the mentor in Panels with"
                         + " hood F and the home switch's zero (4 Dec 2026; 5 from 20 Nov, 6 before)",
                 () -> TurretSubsystem.aimOffsetDeg = 7.0);
-        differs(RobotIdentity.TEAM_20245,
-                "Turret twitched holding: kP 0.005 (was the shared 0.02), hold tolerance 3 deg (2), a target slower"
-                        + " than 8 deg/s still (5): set in Panels by the mentor (4 Dec 2026). Its floor stays 0.09",
-                () -> {
-                    TurretSubsystem.kP = 0.005;
-                    TurretSubsystem.holdToleranceDeg = 3.0;
-                    TurretSubsystem.targetStillDps = 8.0;
-                });
-        differs(RobotIdentity.TEAM_20245,
-                "Feeder encoder fitted and the feed held at a speed (FeederSubsystem.feedTicksPerSecond) instead of a"
-                        + " power, so each ball leaves at the same speed whatever the battery (mentor, 4 Dec 2026, Panels)",
-                () -> {
-                    FeederSubsystem.encoderFitted = true;
-                    FeederSubsystem.speedControl = true;
-                });
         differs(RobotIdentity.TEAM_20245,
                 "Firing arc not enforced in the TeleOp: the driver did not see why a shot was held back"
                         + " and the arc refused shots the driver wanted, so the driver makes the call"

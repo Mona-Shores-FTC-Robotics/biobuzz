@@ -1,10 +1,12 @@
 package org.firstinspires.ftc.teamcode.controls;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 
 import org.firstinspires.ftc.teamcode.opmodes.MatchPageExport;
-import org.firstinspires.ftc.teamcode.subsystems.TurretSubsystem;
+import org.firstinspires.ftc.teamcode.RobotDifferences;
+import org.firstinspires.ftc.teamcode.hardware.RobotIdentity;
 import org.junit.Test;
 
 import java.io.File;
@@ -37,8 +39,7 @@ public class CheatSheetTest {
         for (CheatSheet.Team team : CheatSheet.Team.values()) {
             String logo = logo(new File(teamCode, "cheat-sheets"), team.number);
             String html = CheatSheet.html(team, logo);
-            for (Map.Entry<Action, Input> entry : ControlScheme.layout(ControlScheme.DEFAULT_FLOWER_PICK,
-                    TurretSubsystem.lockedForward).entrySet()) {
+            for (Map.Entry<Action, Input> entry : CheatSheet.layout().entrySet()) {
                 if (entry.getValue().isStick()) continue; // the sheet leaves the sticks off
                 assertTrue(team + " sheet is missing " + entry.getKey(),
                         html.contains(entry.getKey().description.replace("&", "&amp;")));
@@ -47,6 +48,24 @@ public class CheatSheetTest {
             String name = "controls-" + team.number + "-" + team.name.toLowerCase() + ".html";
             Files.write(new File(dir, name).toPath(), html.getBytes(StandardCharsets.UTF_8));
         }
+    }
+
+    /**
+     * The sheet is drawn for an aiming turret ({@link CheatSheet#TURRET_LOCKED}) because both robots
+     * unlock theirs in {@code RobotDifferences}: if either line goes, the sheet must change with it.
+     */
+    @Test
+    public void theSheetsTurretIsTheOneBothRobotsRun() {
+        assertFalse(CheatSheet.TURRET_LOCKED);
+        for (RobotIdentity robot : new RobotIdentity[] {RobotIdentity.TEAM_19429, RobotIdentity.TEAM_20245}) {
+            boolean unlocked = false;
+            for (String why : RobotDifferences.of(robot)) unlocked |= why.startsWith("Turret unlocked");
+            assertTrue(robot + " no longer unlocks its turret: draw the sheet for a locked one (CheatSheet.TURRET_LOCKED)",
+                    unlocked);
+        }
+        Map<Action, Input> layout = CheatSheet.layout();
+        assertTrue("the turret mode is on the sheet", layout.containsKey(Action.TURRET_LOCK));
+        assertTrue("the aim trim is on the sheet", layout.containsKey(Action.TRIM_LEFT));
     }
 
     @Test

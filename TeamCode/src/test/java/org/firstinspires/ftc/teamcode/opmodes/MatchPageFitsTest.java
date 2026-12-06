@@ -10,8 +10,8 @@ import java.util.Arrays;
 
 /**
  * The TeleOp's Match page fits one Driver Hub screen with nothing to scroll (mentor, 4 Dec 2026), in
- * its worst case: both trims, the NECTAR boost held, an alert with another under it, the longest status
- * and CELL lines, and the footer. Built from the same helpers {@code onLoop} writes, in its order, and
+ * its worst case: both trims, the NECTAR boost held, the shot line, an alert with another under it, the longest status
+ * line, and the footer. Built from the same helpers {@code onLoop} writes, in its order, and
  * measured with the same counter ({@link Display#rows}) that holds the INIT page to one screen.
  */
 public class MatchPageFitsTest {
@@ -23,6 +23,7 @@ public class MatchPageFitsTest {
         page.line(BasicDriveTeleOp.aimTrimLine(-12.5));
         page.line(BasicDriveTeleOp.launchTrimLine(-150));
         page.line(BasicDriveTeleOp.nectarBoostLine(0.0));
+        page.line(BasicDriveTeleOp.rangeLine(120.0, 2400, 2600));
         String longest = "";
         for (String a : BasicDriveTeleOp.MATCH_ALERTS) if (a.length() > longest.length()) longest = a;
         page.line(BasicDriveTeleOp.matchAlertLine(longest));
@@ -30,11 +31,18 @@ public class MatchPageFitsTest {
                 BasicDriveTeleOp.ALERT_TURRET_ZERO)));
         page.line(BasicDriveTeleOp.statusLine(BasicDriveTeleOp.turretModePiece(false),
                 BasicDriveTeleOp.launcherPiece(true, true), BasicDriveTeleOp.piecesPiece(4, true)));
-        page.line(OurCell.line(OurCell.Reading.DOWN, OurCell.Reading.DOWN, 0.0));
         page.line(BasicDriveTeleOp.footerLine(BasicDriveTeleOp.pinpointPiece(true, PinpointTrust.State.TRUSTED, 12),
                 999.0, 35.0));
         assertTrue("the Match page's worst case takes " + page.linesUsed() + " of " + Display.SCREEN_LINES + " rows",
                 page.linesUsed() <= Display.SCREEN_LINES);
+    }
+
+    /** The shot line is one medium row at its longest: a three-digit range and four-digit speeds. */
+    @Test
+    public void theShotLineIsOneRow() {
+        assertTrue(Display.rows(BasicDriveTeleOp.rangeLine(120.0, 2400, 2600)) <= Display.BIG_SCALE * Display.BIG_SCALE + 1e-9);
+        assertTrue(Display.rows(BasicDriveTeleOp.rangeLine(Double.NaN, Double.NaN, Double.NaN))
+                <= Display.BIG_SCALE * Display.BIG_SCALE + 1e-9);
     }
 
     @Test

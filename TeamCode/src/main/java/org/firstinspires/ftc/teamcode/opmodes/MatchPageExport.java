@@ -77,6 +77,16 @@ public final class MatchPageExport {
                 + " speed, ticks/s; \"off\" while LauncherSubsystem.nectarBoostTicksPerSecond is 0.")
                 .add("held", BasicDriveTeleOp.nectarBoostLine(LauncherSubsystem.nectarBoost()))
                 .add("off", BasicDriveTeleOp.nectarBoostLine(0.0)));
+        Row range = new Row("range", "Always, medium: the range to our CELL from the turret, inches (the camera's,"
+                + " else the pose's; amber -- with neither), then the last counted shot's launcher target (L) and the"
+                + " feeder's speed at that shot (F), ticks/s; -- before a shot or without a feeder encoder (keys: the"
+                + " range, \"none\" with neither; \"_shot\" after it with a sample shot).");
+        range.add("none", BasicDriveTeleOp.rangeLine(Double.NaN, Double.NaN, Double.NaN));
+        for (int in = 30; in <= 80; in += 5) {
+            range.add(String.valueOf(in), BasicDriveTeleOp.rangeLine(in, Double.NaN, Double.NaN));
+            range.add(in + "_shot", BasicDriveTeleOp.rangeLine(in, 1850, 2000));
+        }
+        rows.add(range);
         Row alert = new Row("alert", "The alert slot: the first of these that holds, at most one (keys in that"
                 + " order). The first six say why a fire button did nothing: the firing arc refused it (AIM, LOCKED),"
                 + " outside the arc on a robot whose drivers make the call, wrong NECTAR may be in the lane,"
@@ -111,18 +121,6 @@ public final class MatchPageExport {
             }
         }
         rows.add(status);
-        Row cell = new Row("ourCell", "Always: our end's CELL as the camera sees it now, else the last reading within "
-                + num(OurCell.MEMORY_S) + " s and its age, else ? (keys: UP, DOWN, ?, or the last reading and its"
-                + " age in whole seconds, \"UP_3s\").")
-                .add("UP", OurCell.line(OurCell.Reading.UP, OurCell.Reading.UP, 0.0))
-                .add("DOWN", OurCell.line(OurCell.Reading.DOWN, OurCell.Reading.DOWN, 0.0));
-        for (OurCell.Reading last : new OurCell.Reading[]{OurCell.Reading.UP, OurCell.Reading.DOWN}) {
-            for (int age = 0; age <= (int) OurCell.MEMORY_S; age++) {
-                cell.add(last + "_" + age + "s", OurCell.line(OurCell.Reading.UNKNOWN, last, age));
-            }
-        }
-        cell.add("?", OurCell.line(OurCell.Reading.UNKNOWN, OurCell.Reading.UNKNOWN, Double.NaN));
-        rows.add(cell);
         Row footer = new Row("footer", "Always, small: the Pinpoint's state (OK; CHECK while it reads again"
                 + " unconfirmed; LOST; NONE when it is not there; the fault count once it has lost the pose since"
                 + " INIT), the last loop's time, which only the robot knows, and a robot's own launch speed offset"

@@ -154,7 +154,8 @@ public class FeederSubsystemTest {
     }
 
     @Test
-    public void speedControlIsOffUntilARobotRunSetsIt() {
-        assertFalse(FeederSubsystem.speedControl);
+    public void bothRobotsHoldTheFeedAtASpeedOnTheirOwnEncoder() {
+        assertTrue(FeederSubsystem.speedControl);
+        assertTrue(FeederSubsystem.encoderFitted);
     }
 }

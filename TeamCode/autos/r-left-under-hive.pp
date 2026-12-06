@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "timestamp": "2026-12-04T16:12:51.000Z",
+  "timestamp": "2026-12-05T12:24:40.377Z",
   "startPoint": {
     "x": 55.6,
     "y": 7.7,
@@ -1083,10 +1083,10 @@
               {
                 "id": "R-time-for-third",
                 "kind": "firstOf",
-                "label": "LEFT volley done before 16 s, otherwise park",
+                "label": "LEFT volley done before 17 s, otherwise park",
                 "rows": [
                   {
-                    "afterMs": 16000,
+                    "afterMs": 17000,
                     "matchClock": true,
                     "cards": [
                       {

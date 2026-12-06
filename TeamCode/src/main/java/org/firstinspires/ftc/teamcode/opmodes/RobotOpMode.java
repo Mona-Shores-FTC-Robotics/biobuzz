@@ -33,11 +33,14 @@ import org.firstinspires.ftc.teamcode.logging.MotionWatch;
 import org.firstinspires.ftc.teamcode.logging.Tunables;
 import org.firstinspires.ftc.teamcode.subsystems.IndicatorSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.BeamBreak;
+import org.firstinspires.ftc.teamcode.subsystems.BeamBreakSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.ColorSensorSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.FeedGateSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.FeederSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.IntakeSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.LaneFull;
+import org.firstinspires.ftc.teamcode.subsystems.LaneShadow;
+import org.firstinspires.ftc.teamcode.subsystems.PrefeedSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.LaneTracker;
 import org.firstinspires.ftc.teamcode.subsystems.NectarReject;
 import org.firstinspires.ftc.teamcode.subsystems.LauncherResponse;
@@ -245,7 +248,9 @@ public abstract class RobotOpMode extends OpMode {
     /** The drive team chose "start fresh" in this INIT. */
     private boolean startedFresh;
     /** Triangle (Y) on either gamepad, held 1 s in INIT: discard the handoff and start fresh. */
-    private final LongPress startFresh = new LongPress(1000);
+    private final LongPress startFresh = new LongPress(START_FRESH_MS);
+    /** How long Triangle is held in INIT to start fresh; the Controls page says so ({@link #BEFORE_PLAY_LINE}). */
+    static final long START_FRESH_MS = 1000;
 
     private StartPosition declaredStart;
 
@@ -293,6 +298,9 @@ public abstract class RobotOpMode extends OpMode {
     private String loggedWarnings;
     private boolean loggedLaneFull;
     private boolean loggedSpot3Full;
+    /** The log-only shadow FULL and 5th guard ({@link LaneShadow}); nothing acts on them. */
+    private final LaneShadow laneShadow = new LaneShadow();
+    private boolean loggedShadowUnavailable;
     private boolean loggedSpot3Wrong;
     /** Last logged: the colour sensor read FULL and the lane beam refused it. */
     private boolean loggedBeamRefused;
@@ -823,6 +831,51 @@ public abstract class RobotOpMode extends OpMode {
      * log too, which keeps the stack after the Driver Station has forgotten it, then rethrows so
      * nothing about the crash changes. Never throws itself.
      */
+    /**
+     * The log-only shadow FULL and 5th guard ({@link LaneShadow}), one step a loop from readings already taken this loop.
+     * Nothing reads them to act. Without its parts (the gate beam behind the gate, the spot-3 colour sensor, and for the
+     * 5th the intake's front beam) a key is logged -1, unavailable, never a guess.
+     */
+    private void logLaneShadow() {
+        BeamBreak gate = robot.beams.throat();
+        boolean fullParts = gate != null && BeamBreakSubsystem.throatBehindGate && robot.colorSensor.usesSpot3();
+        BeamBreak front = robot.beams.intakeFront();
+        if (!fullParts) {
+            log.put("/Lane/FullV2", -1);
+            log.put("/Lane/FifthV2", -1);
+            if (!loggedShadowUnavailable) {
+                loggedShadowUnavailable = true;
+                log.event("Lane: shadow FULL and 5th guard unavailable (log only): they need the gate beam behind the gate"
+                        + " and the spot-3 colour sensor");
+            }
+            return;
+        }
+        boolean released = robot.feedGate.state() == FeedGateSubsystem.State.FEEDING
+                || robot.intake.requested() == IntakeSubsystem.State.OUT;
+        boolean prefeedIn = robot.prefeed.state() == PrefeedSubsystem.State.IN && !robot.prefeed.stoppedForFull()
+                && !robot.prefeed.clearingGate();
+        laneShadow.step(System.nanoTime() / 1_000_000L, gate.blocked(), robot.colorSensor.spot3LaneFull().present(),
+                front != null && front.blocked(), prefeedIn, released, robot.laneEmptyByBeam(),
+                ColorSensorSubsystem.shadowSteadyS, ColorSensorSubsystem.shadowPrefeedRunS,
+                ColorSensorSubsystem.shadowFifthSteadyS, ColorSensorSubsystem.shadowFifthOutS);
+        log.put("/Lane/FullV2", laneShadow.full() ? 1 : 0);
+        if (laneShadow.fullRose()) {
+            log.event(String.format(Locale.US, "Lane: shadow FULL (log only), gate beam and spot 3 steady; today's FULL %s,"
+                    + " tracker counts %d", robot.colorSensor.full() ? "FULL" : "not full", robot.colorSensor.lane().count()));
+        }
+        if (front == null) {
+            log.put("/Lane/FifthV2", -1);
+            return;
+        }
+        log.put("/Lane/FifthV2", laneShadow.fifth() ? 1 : 0);
+        log.put("/Lane/FifthV2WouldOut", laneShadow.wouldRunOut() ? 1 : 0);
+        if (laneShadow.fifthRose()) {
+            log.event(String.format(Locale.US, "Lane: 5th piece (log only): would run the intake out %.1f s; today's FULL %s,"
+                            + " tracker counts %d", ColorSensorSubsystem.shadowFifthOutS,
+                    robot.colorSensor.full() ? "FULL" : "not full", robot.colorSensor.lane().count()));
+        }
+    }
+
     private void logCrash(String where, Throwable e) {
         try {
             StringBuilder text = new StringBuilder("CRASH in ").append(where).append(": ").append(e);
@@ -1124,6 +1177,11 @@ public abstract class RobotOpMode extends OpMode {
     protected void describeRobotPage(Display display) {
     }
 
+    /** The Shot page: range, turret error and the last shot, for tuning shots. The TeleOp's; others say so. */
+    protected void describeShotPage(Display display) {
+        display.line("Shot page: TeleOp only.");
+    }
+
     /**
      * An OpMode's own marks on the Panels Field view, drawn over the robot each time the view is
      * sent. Override instead of making a second {@code FieldView}: two views sending in turn make
@@ -1347,14 +1405,10 @@ public abstract class RobotOpMode extends OpMode {
             display.line("<b><font color=\"#FFB300\">" + initWarnings.count()
                     + " TO FIX: see the Match page (Share)</font></b>");
         }
-        if (page == Display.Page.CONTROLS) {
-            display.section("BEFORE PLAY — either gamepad");
-            display.line("Square (X) — Blue alliance");
-            display.line("Circle (B) — Red alliance");
-            display.line("Triangle (Y), hold 1 s — start fresh (drop the last run's pose)");
-            display.line("Share (Back) — next page (any time)");
-            describeBindings(driver);
-            describeBindings(operator);
+        if (page == Display.Page.SHOT) {
+            describeShotPage(display);
+        } else if (page == Display.Page.CONTROLS) {
+            describeControls(display, initializing, driver, operator);
         } else {
             describeRobotPage(display);
             display.section("Loop");
@@ -1376,14 +1430,34 @@ public abstract class RobotOpMode extends OpMode {
         }
     }
 
-    private void describeBindings(Bindings bindings) {
-        display.section(bindings.title());
-        List<String> labels = bindings.labels();
-        if (labels.isEmpty()) {
+    /** INIT's buttons on the Controls page, either gamepad: one small row, so a compact page fits the screen. */
+    static final String BEFORE_PLAY_LINE = Display.small("Square Blue \u00b7 Circle Red \u00b7 Triangle "
+            + START_FRESH_MS / 1000 + " s: start fresh", null);
+
+    /**
+     * The Controls page below its header: INIT's buttons while in INIT (the alliance, and start fresh,
+     * {@link #START_FRESH_MS}; Share is in the header), then each gamepad's bindings. A compact
+     * {@link Bindings} ({@link Bindings#compact()}, the match TeleOp's) takes one heading row and packs its
+     * buttons, so the page fits one Driver Hub screen (mentor, 5 Dec 2026; {@code ControlsPageFitsTest}).
+     */
+    static void describeControls(Display display, boolean initializing, Bindings driver, Bindings operator) {
+        if (initializing) display.line(BEFORE_PLAY_LINE);
+        describeBindings(display, driver);
+        describeBindings(display, operator);
+    }
+
+    private static void describeBindings(Display display, Bindings bindings) {
+        if (bindings.isCompact()) {
+            display.line("<b>" + bindings.title() + "</b>");
+        } else {
+            display.section(bindings.title());
+        }
+        List<String> lines = bindings.pageLines();
+        if (lines.isEmpty()) {
             display.line("(nothing bound)");
         }
-        for (int i = 0; i < labels.size(); i++) {
-            display.line(labels.get(i));
+        for (int i = 0; i < lines.size(); i++) {
+            display.line(lines.get(i));
         }
     }
 
@@ -1939,6 +2013,7 @@ public abstract class RobotOpMode extends OpMode {
                             : "full cleared",
                     robot.colorSensor.entranceFull() ? "FULL" : "not full", robot.colorSensor.lane().count()));
         }
+        logLaneShadow();
         log.put("/Lane/HeldWhileIntakingMs", full.heldWhileIntakingMs());
         // Full on and off as events, with the tracker's count: full then three or four shots means it was.
         // With the lane beam the robot's full needs the beam too: say when the two disagree.

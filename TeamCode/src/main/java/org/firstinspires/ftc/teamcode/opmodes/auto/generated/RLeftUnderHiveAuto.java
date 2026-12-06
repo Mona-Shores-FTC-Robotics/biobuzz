@@ -21,7 +21,7 @@ public final class RLeftUnderHiveAuto {
     public static final String SOURCE = "r-left-under-hive.pp";
 
     /** When the .pp was saved, Michigan time (empty if unknown); the OpMode's name on the Driver Station ends with it. */
-    public static final String SAVED = "12-04|11:12AM";
+    public static final String SAVED = "12-05|7:24AM";
 
     /** Registered robot commands this Auto uses; checked when the OpMode initialises. */
     public static final String[] COMMANDS = {"CallNectar", "CatchNectar", "LaunchAll", "LaunchAllAimed", "LaunchOneAimed", "PickFlower", "SpinUp"};
@@ -141,8 +141,8 @@ public final class RLeftUnderHiveAuto {
                                                                                         kit.when("CellLastSeenUp").then(
                                                                                                 kit.command("LaunchOneAimed")))),
                                                                         kit.atMatchSeconds(14.8)))),
-                                                kit.firstOf("LEFT volley done before 16 s, otherwise park",
-                                                        kit.atMatchSeconds(16).then(
+                                                kit.firstOf("LEFT volley done before 17 s, otherwise park",
+                                                        kit.atMatchSeconds(17).then(
                                                                 kit.guarded("Timed out", nectarLeftCatchParkToRightPark, 2.1,
                                                                         kit.path("NECTAR_LEFT_CATCH park to RIGHT_PARK", nectarLeftCatchParkToRightPark, 2.1))),
                                                         kit.when("CellLastSeenUp").then(

@@ -30,6 +30,10 @@ public final class Bindings {
     private final String title;
     private final List<Trigger> triggers = new ArrayList<>();
     private final List<String> labels = new ArrayList<>();
+    /** Each label's input and action as the compact page shows them ({@link #compact()}). */
+    private final List<String> shortInputs = new ArrayList<>();
+    private final List<String> shortActions = new ArrayList<>();
+    private boolean compact;
 
     public Bindings(String title) {
         this.title = title;
@@ -37,9 +41,17 @@ public final class Bindings {
 
     /** Bind {@code condition}, shown on the Controls page as "{@code input} — {@code action}". */
     public Trigger when(String input, String action, BooleanSupplier condition) {
+        return when(input, action, input, action, condition);
+    }
+
+    /**
+     * As {@link #when(String, String, BooleanSupplier)}, with the shorter words the compact page
+     * shows ({@link Controls}: {@code Input.shortLabel}, {@code Action.shortLabel}).
+     */
+    Trigger when(String input, String action, String shortInput, String shortAction, BooleanSupplier condition) {
         Trigger trigger = new Trigger(condition);
         triggers.add(trigger);
-        labels.add(input + " — " + action);
+        add(input, action, shortInput, shortAction);
         return trigger;
     }
 
@@ -48,7 +60,54 @@ public final class Bindings {
      * on the Controls page. Adds nothing to poll.
      */
     public void note(String input, String action) {
+        add(input, action, input, action);
+    }
+
+    /** As {@link #note(String, String)}, with the compact page's shorter words. */
+    void note(String input, String action, String shortInput, String shortAction) {
+        add(input, action, shortInput, shortAction);
+    }
+
+    private void add(String input, String action, String shortInput, String shortAction) {
         labels.add(input + " — " + action);
+        shortInputs.add(shortInput);
+        shortActions.add(shortAction);
+    }
+
+    /**
+     * Show these bindings on the Controls page in their short words, as many to a row as fit
+     * ({@link #pageLines()}): the match TeleOp's, so the whole page fits the Driver Hub's screen.
+     */
+    public Bindings compact() {
+        compact = true;
+        return this;
+    }
+
+    /**
+     * The Controls page's lines for these bindings, in the order bound. Compact: "<b>R2</b> Intake ·
+     * <b>L2</b> Unjam", each row as many bindings as fit one screen row ({@link Display#rows}), so
+     * binding in pairs (R2 then L2) keeps a pair on its row. Otherwise one "input — action" a row.
+     */
+    public List<String> pageLines() {
+        if (!compact) return labels;
+        List<String> lines = new ArrayList<>();
+        String row = null;
+        for (int i = 0; i < shortInputs.size(); i++) {
+            String entry = "<b>" + shortInputs.get(i) + "</b> " + shortActions.get(i);
+            if (row != null && Display.rows(row + " · " + entry) <= 1.0) {
+                row = row + " · " + entry;
+            } else {
+                if (row != null) lines.add(row);
+                row = entry;
+            }
+        }
+        if (row != null) lines.add(row);
+        return lines;
+    }
+
+    /** Whether {@link #compact()} was asked for. */
+    public boolean isCompact() {
+        return compact;
     }
 
     /** Called once per loop by {@code RobotOpMode}. Index loop: no iterator per loop. */

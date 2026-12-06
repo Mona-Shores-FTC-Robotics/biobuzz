@@ -25,7 +25,8 @@ import java.util.Locale;
  * which CELL that is; the operator decides whether it is up. Only with no pose on the field, when
  * there is no half to go by, is it the CELL already chosen, else the nearest of ours in view.
  *
- * <p>The angle comes from the camera when it sees the chosen CELL now, else from odometry and the
+ * <p>The angle comes from the camera when it sees two or more of the chosen CELL's tags now (one tag
+ * only with no pose: {@link #aimsFromCamera}), else from odometry and the
  * CELL's field point (its raised point: the two differ by an inch and a half and the turret aims
  * the same way at either). With no pose on the field and nothing in view, the turret holds its
  * last target.
@@ -125,7 +126,7 @@ public final class TurretAimer {
         double fwd = TurretSubsystem.turretForwardIn;
         double left = TurretSubsystem.turretLeftIn;
         CellSighting sighting = robot.vision.sighting(chosen);
-        if (sighting != null && sighting.ageMs() <= SIGHTING_FRESH_MS) {
+        if (aimsFromCamera(sighting, pose != null)) {
             Vec3 row = sighting.rowCentreRobot();
             targetDeg = TurretAim.fromRobotFrameDeg(row, fwd, left);
             rangeIn = Math.hypot(row.x() - fwd, row.y() - left);
@@ -145,6 +146,22 @@ public final class TurretAimer {
         }
         aimDeg = targetDeg + trimDeg;
         return true;
+    }
+
+    /**
+     * Whether this loop's aim comes from the camera's {@code sighting}: a fresh one that saw two or
+     * more of the CELL's tags. One tag cannot say where along the row it sits
+     * ({@link CellSighting#lateralCorrectionApplied()}), up to 6.5 in, so with a pose on the field a
+     * one-tag sighting is passed over for odometry. 20245 on 5 Dec 2026, still at RIGHT_START (54 in):
+     * one tag aimed at -7.8 deg, two tags at -1.1, odometry at -0.9, and the camera dropping and
+     * finding the second tag 5 to 11 times a second flipped the turret's target 7 deg back and forth,
+     * the twitch. With no pose, a one-tag sighting is still better than none.
+     */
+    public static boolean aimsFromCamera(CellSighting sighting, boolean poseOnField) {
+        if (sighting == null || sighting.ageMs() > SIGHTING_FRESH_MS) {
+            return false;
+        }
+        return sighting.lateralCorrectionApplied() || !poseOnField;
     }
 
     /** This loop's aim from {@link #solve}, degrees from the robot's forward, + left; NaN when there is none. */
