@@ -70,6 +70,20 @@ from z ~132, so POLLEN keeps more of the speed it was fed at: a slower feed shou
       100 ticks/s, fresh battery and tired. **Stop:** the Robot page says speed control gave up (cable), or the target is
       above about 2,000 ticks/s (no headroom on a tired battery: full power reads about 2,060 at 10.6 V).
 
+## An Auto's 4-POLLEN volley takes its own speed (6 Dec 2026, each robot, Basic Drive at the Auto's launch spot, about 52 in, fresh battery; PR: POLLEN-only Auto launch speed)
+
+LAUNCHING DATA (6 Dec): POLLEN and NECTAR want different speeds. An Auto with NECTAR OFF (or no NECTAR row) rejects
+every NECTAR, so its `LaunchAll` volleys are 4 POLLEN for certain; `LaunchSpeedTable.pollenOnlyOffsetTicksPerSecond`
+replaces the robot offset (+115) for those volleys only. It is NaN (not measured: the +115 stays) until this test.
+
+- [ ] **Step the speed down with 4 POLLEN.** Basic Drive, not Launch Test (Launch Test skips the table and the +115).
+      Park on the Auto's launch spot (about 52 in), 4 POLLEN a volley, 5 volleys at trim 0, then trim down 20, 40 and
+      60 ticks/s (the Match page shows the trim), 5 volleys each. Mark every ball M (made), U (over), D (short), L, R.
+      **Good:** the setting with the most made, the over-the-top misses gone. Write its total offset (+115 plus the trim)
+      on that robot's `RobotDifferences` line as `LaunchSpeedTable.pollenOnlyOffsetTicksPerSecond`.
+- [ ] **Then an Auto with NECTAR OFF** (R-Solo): the match log's launcher line says "POLLEN-only offset …".
+      TeleOp and every Auto with NECTAR ON keep +115.
+
 ## The launch guide v5 (4 Dec 2026, printing; `cad/feed-centering/README.md`)
 
 - [ ] **Fit `launch_guide_v5_leaf_test` on both sides with the pockets empty**, the 3-hole channel's two screws as
