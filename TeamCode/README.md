@@ -1160,7 +1160,7 @@ sensor during the first push and its dwell (`GrabRoutine.pushAgain`, an Auto ask
 for `fastPlus.pushAgainExtraS` first): 19429's FAST Auto picks of 1 Dec came back empty about one
 time in four, every one that fired nothing having seen no arrival, while MULTI_PUSH's second push on
 every pick cost about 1.1 s (3.6-3.7 s a pick on 3-4 Dec) for 0.2 to 0.5 more balls. It is the
-shared default, on the button and in Autos, with 19429's stick and back-off numbers (13 in, 14 in an
+shared default, on the button and in Autos, with 19429's stick and back-off numbers (13 in, 16 in an
 Auto, a 2 in back-off) and an Auto's pick taking in past full: 19429 from 5 Dec 2026, both robots
 from 6 Dec 2026 (mentor). Neither is
 measured: `doc/robot-todo.md` §4 has the 20 picks per FLOWER per robot that decide the default. The

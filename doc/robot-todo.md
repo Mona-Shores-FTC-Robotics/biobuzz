@@ -564,11 +564,13 @@ hold dragged the robot 2 in after it, and the first ball left while it moved.
 ## FLOWER pick: FAST_PLUS on both robots, a second push only when nothing came in (5 Dec 2026, 19429; 6 Dec 2026, 20245)
 
 - [ ] **20245 picks with 19429's settings, now the shared values (6 Dec 2026):** Panels should read
-      `FlowerPicker.routine` FAST_PLUS, `stick.retractAfterBackIn` 13, `stick.autoRetractAfterBackIn` 14,
+      `FlowerPicker.routine` FAST_PLUS, `stick.retractAfterBackIn` 13, `stick.autoRetractAfterBackIn` 16,
       `multiPush.multiBackOffIn` 2 and `autoIgnoresFull` on, with nothing typed. Button picks in Basic Drive
       (5 per FLOWER), then R-Solo: a pick that takes pieces backs out after one push, one that takes none pushes
-      again, and the stick, down to 14 in in an Auto, clears the wall and the HIVE frame on 20245's drive away.
-      **Stop:** the stick catches anything → `stick.autoRetractAfterBackIn` 10 in Panels and push the logs; an
+      again, and the stick, down to 16 in in an Auto (14 until 6 Dec 2026 night: the 4th FLOWER piece needed
+      the help), clears the wall and the HIVE frame on both robots' drive away, L-NoCross's above all (at 16 the
+      stick nearly reached the wall there on 19429, 4 Dec 2026).
+      **Stop:** the stick catches anything → `stick.autoRetractAfterBackIn` 14 in Panels and push the logs; an
       Auto pick runs the intake past a full lane and jams the lane → `autoIgnoresFull` off in Panels and say so.
       [PR: FLOWER pick on both robots]
 
