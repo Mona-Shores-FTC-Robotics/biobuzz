@@ -369,9 +369,14 @@ public final class AutoRegistration {
                 .command("CatchNectar", 2.0, () -> catchNectar(robot, launch))
                 // ---- real: the indicator light calls for the human player's NECTAR (flashing the alliance's
                 // colour) from now until the CatchNectar hold ends; drawn as the robot starts its turn to the
-                // LOADING ZONE, so the human player sees it early (mentor, 28 Nov 2026).
+                // LOADING ZONE, so the human player sees it early (mentor, 28 Nov 2026). It also brings the FLOWER
+                // stick in, whatever a pick before it left waiting (mentor, 6 Dec 2026: R-Solo turned to the LOADING
+                // ZONE with the stick still down, the drive from its pick too short to clear autoRetractAfterBackIn).
                 .command("CallNectar", 0.1, () -> Commands.instant(() -> {
-                    if (robot != null) robot.indicator.nectarCue(true);
+                    if (robot != null) {
+                        robot.flowerStick.retract();
+                        robot.indicator.nectarCue(true);
+                    }
                 }))
                 .triggerSince("Empty", () -> launch == null ? () -> false : launch.emptySince())
                 // ---- real: a piece held under the colour sensor (LaneFull), as the full hold and the light.
@@ -426,6 +431,7 @@ public final class AutoRegistration {
     private static Command catchNectar(Robot robot, LaunchCards launch) {
         return new CommandBuilder()
                 .setStart(() -> {
+                    robot.flowerStick.retract(); // never a NECTAR catch with the FLOWER stick down (as CallNectar)
                     robot.intake.intake();
                     robot.indicator.nectarHold();
                     launch.spinUpForNectar();
