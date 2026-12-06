@@ -30,7 +30,7 @@ import java.util.Map;
  * CELL at its end ({@code AimedVolley}), is fired from a park spot (a team spot or the Auto's own, named {@code …_PARK}) right
  * after the park card that drove there, and nowhere else. The park comes first; the aim is the TeleOp's, at the near
  * CELL only. An aimed volley may also be fired from the Auto's start, a named spot too (mentor, 6 Dec 2026:
- * R-Solo's preloads from RIGHT_START), its aim inside the arc with margin. A second exception is {@code LaunchOneAimed} (mentor, 28 Nov 2026): one piece, turret-aimed, from a
+ * R-Solo's preloads from RIGHT_START), its aim inside the arc with margin; the frame check does not apply there. A second exception is {@code LaunchOneAimed} (mentor, 28 Nov 2026): one piece, turret-aimed, from a
  * named spot whose heading need not aim a locked turret, as long as the aim is inside the firing arc with margin
  * ({@code AutoLaunchSpots.aimedShotProblem}).
  */
@@ -154,6 +154,11 @@ public class AutoVolleySpotsTest {
             List<Object> pose = spot == null ? null : (List<Object>) points.get(spot);
             if (pose == null || pose.size() < 3) return "is not fired from a named spot with a heading";
             double h = Math.toRadians(((Number) pose.get(2)).doubleValue() + (blue ? 180 : 0));
+            // At the start the robot stands where the drive team placed it, against the wall: only the aim is checked.
+            if (atStart(rx, ry)) {
+                return AutoLaunchSpots.aimedArcProblem(rx, ry, h, TurretSubsystem.turretForwardIn,
+                        TurretSubsystem.turretLeftIn, TurretSubsystem.arcLeftDeg, TurretSubsystem.arcRightDeg);
+            }
             return AutoLaunchSpots.aimedShotProblem(rx, ry, h, TurretSubsystem.turretForwardIn, TurretSubsystem.turretLeftIn,
                     TurretSubsystem.arcLeftDeg, TurretSubsystem.arcRightDeg);
         }
