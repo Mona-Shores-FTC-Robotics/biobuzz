@@ -553,10 +553,19 @@ hold dragged the robot 2 in after it, and the first ball left while it moved.
       pieces and dwells as before. **Stop:** a loaded FLOWER's pick ends at 1.3 s with pieces left in it →
       `FlowerPicker.dwell.dwellEmptyMs` 0 (off, as before) and bring the logs. [PR #724]
 
-## 19429's FLOWER pick: FAST_PLUS, a second push only when nothing came in (5 Dec 2026, 19429)
+## FLOWER pick: FAST_PLUS on both robots, a second push only when nothing came in (5 Dec 2026, 19429; 6 Dec 2026, 20245)
+
+- [ ] **20245 picks with 19429's settings, now the shared values (6 Dec 2026):** Panels should read
+      `FlowerPicker.routine` FAST_PLUS, `stick.retractAfterBackIn` 13, `stick.autoRetractAfterBackIn` 14,
+      `multiPush.multiBackOffIn` 2 and `autoIgnoresFull` on, with nothing typed. Button picks in Basic Drive
+      (5 per FLOWER), then R-Solo: a pick that takes pieces backs out after one push, one that takes none pushes
+      again, and the stick, down to 14 in in an Auto, clears the wall and the HIVE frame on 20245's drive away.
+      **Stop:** the stick catches anything → `stick.autoRetractAfterBackIn` 10 in Panels and push the logs; an
+      Auto pick runs the intake past a full lane and jams the lane → `autoIgnoresFull` off in Panels and say so.
+      [PR: FLOWER pick on both robots]
 
 - [ ] **R-Solo on 19429, at least 5 runs (10 picks, both FLOWERs), phone filming the intake.** Panels should read
-      `FlowerPicker.routine` and `autoRoutine` FAST_PLUS with nothing typed (19429's `RobotDifferences` lines).
+      `FlowerPicker.routine` FAST_PLUS and `autoRoutine` SAME_AS_BUTTON with nothing typed (the shared values).
       In the match log each pick's line says how it went: no "nothing came in on the push" line for a pick that
       took pieces, and one, then a second push, for a pick that took none. **Good:** picks about 2.6 s when the
       first push takes pieces, about 4 s when it pushes again; at least 3 balls in the volley after in 8 of 10.

@@ -1148,7 +1148,7 @@ facing rule is what keeps the stick off the wall: lowered early in the corner wi
 swinging, it came down on the wall (30 Oct 2026). A drive that turns all the way in leaves the
 stick to the card, standing, as before; draw the turn finished early to gain the time.
 
-`FlowerPicker.routine` (Panels) picks which pick runs. `MASTER`, the default, is the pick as it ran
+`FlowerPicker.routine` (Panels) picks which pick runs. `MASTER` is the pick as it ran
 at the Belding Qualifier. `FAST` is the same one push with the waiting taken out: no wait to slow
 after the drive in, a 1.0 s dwell counted from contact (not from the stall call 0.27 s later), and
 the pick ends 6 in into the back-out, still rolling, the stick lifting on its own once clear; about
@@ -1159,8 +1159,10 @@ FAST that pushes a second time, as MULTI_PUSH does, only when no piece arrived a
 sensor during the first push and its dwell (`GrabRoutine.pushAgain`, an Auto asking its endgame guard
 for `fastPlus.pushAgainExtraS` first): 19429's FAST Auto picks of 1 Dec came back empty about one
 time in four, every one that fired nothing having seen no arrival, while MULTI_PUSH's second push on
-every pick cost about 1.1 s (3.6-3.7 s a pick on 3-4 Dec) for 0.2 to 0.5 more balls. 19429 runs it on
-the button and in Autos from 5 Dec 2026. Neither is
+every pick cost about 1.1 s (3.6-3.7 s a pick on 3-4 Dec) for 0.2 to 0.5 more balls. It is the
+shared default, on the button and in Autos, with 19429's stick and back-off numbers (13 in, 14 in an
+Auto, a 2 in back-off) and an Auto's pick taking in past full: 19429 from 5 Dec 2026, both robots
+from 6 Dec 2026 (mentor). Neither is
 measured: `doc/robot-todo.md` §4 has the 20 picks per FLOWER per robot that decide the default. The
 measured breakdown of a Belding pick is on `FlowerPicker.routine`; the simulator reads the pick's
 length from `FlowerPicker.atFlowerCapMs()` for whichever routine is set.

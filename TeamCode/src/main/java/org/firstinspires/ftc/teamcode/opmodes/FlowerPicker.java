@@ -85,16 +85,17 @@ public final class FlowerPicker extends GrabRoutine {
          * Either way it waits until the robot's centre is this much further from the FLOWER's centre
          * than the nearest the push got (never nearer than {@link Push#contactStandoffIn}), so it never
          * swings up while still in the FLOWER, however deep the push aimed or how short it stopped.
+         * 13, 19429's from 4 Dec 2026 (was 10), on both robots from 6 Dec 2026 (mentor).
          */
-        public double retractAfterBackIn = 10.0;
+        public double retractAfterBackIn = 13.0;
         /**
          * The same in an Auto's {@code PickFlower}, inches: the stick stays down this much further out
          * than the nearest the push got, on the back-out and into the Auto's next drive, so a piece
          * shaken loose late still reaches the intake. The button pick keeps {@link #retractAfterBackIn}.
-         * 10, as the button's (mentor, 1 Dec 2026: 10 in on both robots, button and Auto alike).
-         * NaN or negative: {@link #retractAfterBackIn}.
+         * 14 (was 10): 19429's from 4 Dec 2026, not 16, at which the stick nearly reached the wall in
+         * L-NoCross; on both robots from 6 Dec 2026 (mentor). NaN or negative: {@link #retractAfterBackIn}.
          */
-        public double autoRetractAfterBackIn = 10.0;
+        public double autoRetractAfterBackIn = 14.0;
     }
 
     /** See {@link Stick}. */
@@ -276,9 +277,10 @@ public final class FlowerPicker extends GrabRoutine {
         /**
          * FAST and MULTI_PUSH: the pick ends once the robot has backed this far from where the push
          * ended, inches, still rolling; the Auto's next drive or the driver has it from there. 10 is
-         * {@link Stick#retractAfterBackIn}, where the stick is clear to lift, so the robot is never handed
-         * over with the stick still in the FLOWER (it was 6 with the stick lifting at 6, until 1 Dec 2026);
-         * go lower only once the stick's reach is measured.
+         * where the stick is clear of the FLOWER, so the robot is never handed over with the stick still in
+         * it (it was 6 with the stick lifting at 6, until 1 Dec 2026); the stick may stay down further
+         * ({@link Stick#retractAfterBackIn} 13, 14 in an Auto, from 6 Dec 2026) to catch a late piece, and
+         * lifts on its own in the next drive. Go lower only once the stick's reach is measured.
          * 0 backs all the way, as MASTER does.
          */
         public double handOverBackIn = 10.0;
@@ -295,9 +297,10 @@ public final class FlowerPicker extends GrabRoutine {
         public double multiFirstDwellMs = 600;
         /**
          * MULTI_PUSH: how far the robot backs off between pushes, inches, the stick still down: under
-         * {@link Stick#retractAfterBackIn}. 3 in took 0.29 s of a Belding back-out. A starting point.
+         * {@link Stick#retractAfterBackIn}. 3 in took 0.29 s of a Belding back-out; 2, the driver's choice
+         * on 19429 (4 Dec 2026), on both robots from 6 Dec 2026 (mentor).
          */
-        public double multiBackOffIn = 3.0;
+        public double multiBackOffIn = 2.0;
         /** MULTI_PUSH: a back-off gives up after this long, ms, and the next push starts from there. */
         public double multiBackOffTimeoutMs = 600;
         /** MULTI_PUSH: the last dwell's cap, ms from contact; a full lane ends it sooner ({@link Dwell#dwellEndsOnFull}). */
@@ -368,10 +371,11 @@ public final class FlowerPicker extends GrabRoutine {
      * (20245: 0.1 to 0.4 s into the back-out in 6 of its 10 match Auto picks; 19429: nothing arrived
      * in the dwell in 7 of 13, a piece 0.6 to 0.7 s into the back-out in 11), and on 12 Nov both picks'
      * dwells ended on "full" with 2 and 1 counted. None of the expected times or loads has been run
-     * on a robot: doc/robot-todo.md, "FLOWER pick: three routines". FAST on both robots since 1 Dec
-     * 2026 (the mentor).
+     * on a robot: doc/robot-todo.md, "FLOWER pick: three routines". FAST on both robots from 1 Dec
+     * 2026; FAST_PLUS on 19429 from 5 Dec 2026 and on both robots from 6 Dec 2026 (mentor), button and
+     * Auto alike ({@link #autoRoutine} SAME_AS_BUTTON).
      */
-    public static Routine routine = Routine.FAST;
+    public static Routine routine = Routine.FAST_PLUS;
 
     /**
      * The routine an Auto's {@code PickFlower} runs: {@link AutoRoutine#SAME_AS_BUTTON} (the shared value)
@@ -385,10 +389,10 @@ public final class FlowerPicker extends GrabRoutine {
      * An Auto's FLOWER pick ignores a full lane: the intake keeps taking in (as the driver's R2,
      * {@code IntakeSubsystem.intakePastFull}) and the dwell never ends on full, so the pick runs its whole routine;
      * the full hold is back as the pick ends. Pieces come in on the back-out, and a false full had a whole pick run
-     * with the intake stopped (19429, 3 Dec 2026 17:59). The button pick keeps stopping on full. Off (shared); a
-     * robot's {@code RobotDifferences} line turns it on.
+     * with the intake stopped (19429, 3 Dec 2026 17:59). The button pick keeps stopping on full. On, 19429's
+     * from 3 Dec 2026, on both robots from 6 Dec 2026 (mentor).
      */
-    public static boolean autoIgnoresFull = false;
+    public static boolean autoIgnoresFull = true;
 
     /** {@link #autoRoutine}'s choices: the button's routine, or one of {@link Routine}'s. */
     public enum AutoRoutine {
