@@ -298,22 +298,16 @@ public final class RobotDifferences {
                         + " sweep's zero stands (mentor, 6 Dec 2026)",
                 () -> TurretSubsystem.homeSwitchMaxCorrectionDeg = 1.0);
         differs(RobotIdentity.TEAM_20245,
-                "Aim offset 1.25 degrees left, held to 1.2 degrees: on the zero calibrated 6 Dec (home switch offset"
-                        + " +3.3, slow sweep), the turret held its target but shots went 1 to 2 degrees right of straight;"
-                        + " +0.75 was close and +1.25 straight, with the hold band tightened from 2 to 1.2 so the turret"
-                        + " settles nearer it (mentor, Bench: Launch Test, 6 Dec 2026). Before: 0 from 5 Dec, while the"
-                        + " magnet was not centred",
+                "Aim offset 2 degrees left, held to 1.2 degrees: on the zero calibrated 6 Dec (home switch offset"
+                        + " +3.3, slow sweep), the turret held its target but shots went right of straight. At +1.25 12"
+                        + " POLLEN volleys made 46 of 48, both misses right and the group on the HIVE's right side; at"
+                        + " +2.0 the volleys after it were centred (mentor, Basic Drive at 53 in, LAUNCHING DATA Tests 4"
+                        + " to 7, 6 Dec 2026). The hold band is tightened from 2 to 1.2 so the turret settles nearer it."
+                        + " Before: +1.25 earlier on 6 Dec; 0 from 5 Dec, while the magnet was not centred",
                 () -> {
-                    TurretSubsystem.aimOffsetDeg = 1.25;
+                    TurretSubsystem.aimOffsetDeg = 2.0;
                     TurretSubsystem.holdToleranceDeg = 1.2;
                 });
-        differs(RobotIdentity.TEAM_20245,
-                "Feeder held at 2400 ticks/s: a speed it can hold on a tired battery. 2600 held only down to about"
-                        + " 10.6 V under load and fell to about 1800 below 10 V (6 Dec 2026 logs), so 2400 holds to about"
-                        + " 9.8 V (mentor, 6 Dec 2026). Before that 2600: Bench: Launch Test at 1665, 52 in, its best sets"
-                        + " (86.7% of 128 made), on the wall supply; 1600 to 1800 stalled more balls in the column than"
-                        + " 2000 or 2600 (Brady, 5 Dec 2026)",
-                () -> FeederSubsystem.feedTicksPerSecond = 2400.0);
         differs(RobotIdentity.TEAM_20245,
                 "Firing arc not enforced in the TeleOp: the driver did not see why a shot was held back"
                         + " and the arc refused shots the driver wanted, so the driver makes the call"
@@ -361,10 +355,14 @@ public final class RobotDifferences {
                         + " +80 (mentor; logs/2026-12-06-20245-RC, Basic Drive 4). +140 from 6 Dec 2026 afternoon:"
                         + " with the launch guide's leaves fitted, 52 in at +195 (about 1720) shot high and the mentor"
                         + " trimmed to about -50 (L1678 at 53 in); +140 gives about 1668 at 52 in, Brady's best 1665"
-                        + " (5 Dec, Launch Test), with trim 0 (mentor; LAUNCHING DATA Test 4). An Auto's 4-POLLEN volley keeps"
-                        + " +115 (below) until a POLLEN-only test measures its own",
+                        + " (5 Dec, Launch Test), with trim 0 (mentor; LAUNCHING DATA Test 4). +150 from 6 Dec 2026 evening,"
+                        + " with the feed at 2600: a NECTAR in the middle of a volley went low at +140 with trim -10"
+                        + " (about 1665; PPNP 26 of 28, both misses the NECTAR, low) and went in at trim +10 (about"
+                        + " 1685; PPNP 24 of 24), and POLLEN alone held at 1685 (38 of 40, 2 high); +150 is that"
+                        + " +10 with trim 0, about 1685 at 53 in (mentor, Basic Drive; LAUNCHING DATA Tests 5 to 7)."
+                        + " An Auto's 4-POLLEN volley keeps +115 (below)",
                 () -> {
-                    LaunchSpeedTable.robotOffsetTicksPerSecond = 140.0;
+                    LaunchSpeedTable.robotOffsetTicksPerSecond = 150.0;
                     LaunchSpeedTable.pollenOnlyOffsetTicksPerSecond = 115.0;
                 });
         differs(RobotIdentity.TEAM_20245,

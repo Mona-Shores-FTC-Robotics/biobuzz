@@ -15,13 +15,16 @@ is still open. The November work order is gone (git has it); its open items that
 Take a line off when its section is done. Every launch test goes in LAUNCHING DATA as its own Test #.
 
 **A. 20245 launch (6 Dec).**
-1. **Test 4 with the leaves:** 28 volleys (12 PPPP, then 4 each of PPPN, PPNP, PNPP, NPPP), Bench: Launch Test at
-   trim 0 (about 1668 at 52 in: robot offset +140, feed 2400, both from 6 Dec afternoon), aim offset 0. Decides whether the leaves stay; the slow-mo already
-   shows a 2–5× tighter exit ([the launch guide v5](#the-launch-guide-v5-4-dec-2026-printing-cadfeed-centeringreadmemd)).
+1. **Done (6 Dec, LAUNCHING DATA Tests 4–8):** the leaves stay, the feed is 2600 for both robots (#953) and 20245 runs
+   robot offset +150 (about 1685 at 53 in, trim 0) and aim offset +2.0. At feed 2400 a NECTAR in the middle of a volley crawled
+   through the throat (0.37–0.57 s on slow-mo, a POLLEN about 0.25 s) and the POLLEN behind caught it (PPNP 24 of 32);
+   at 2600 and about 1685, PPNP 24 of 24 and POLLEN alone 38 of 40. **Next:** the same at 40 in, as its own Test #:
+   whether the offset holds across the table or one row needs its own number.
 2. **The POLLEN-only Auto offset**, trim −40 to 0 over the 4-POLLEN volleys ([An Auto's 4-POLLEN volley](#an-autos-4-pollen-volley-takes-its-own-speed-6-dec-2026-each-robot-basic-drive-at-the-autos-launch-spot-about-52-in-fresh-battery-pr-pollen-only-auto-launch-speed)).
    Decides `pollenOnlyOffsetTicksPerSecond` (+115 until then).
-3. **The feeder on a real battery:** 5 volleys at 2400, the voltage logged ([One launcher speed](#one-launcher-speed-for-pollen-and-nectar-the-feed-speed-4-dec-2026-20245-first-bench-launch-test-panels-open-one-launch-spot-fresh-battery)).
-   Decides whether 2400 holds in a match (it should to about 9.8 V).
+3. **The feeder on a real battery:** 5 volleys at 2600, the voltage logged ([One launcher speed](#one-launcher-speed-for-pollen-and-nectar-the-feed-speed-4-dec-2026-20245-first-bench-launch-test-panels-open-one-launch-spot-fresh-battery)).
+   Decides whether 2600 holds in a match (on 5 Dec it held to about 10.6 V under load). 19429's first volleys at
+   2600 too: it ran 2000 before #953.
 
 **B. 20245 turret: 360 aim.** Circle in AIM turns only the turret ([20245's turret with no firing arc](#20245s-turret-with-no-firing-arc-6-dec-2026-20245-basic-drive-hive-upright)).
    Decides whether the no-arc turret is safe to drive in a match. Also [the hold and the aim offset](#20245s-turret-aims-from-two-tags-only-back-on-kp-002-5-dec-2026-20245-basic-drive-hive-upright-pr-turret-aims-from-two-tags).
@@ -102,11 +105,12 @@ from z ~132, so POLLEN keeps more of the speed it was fed at: a slower feed shou
       the feeder's speed during a volley (`/Feeder/TicksPerSecond` against `/Feeder/TargetTicksPerSecond`) within about
       100 ticks/s, fresh battery and tired. **Stop:** the Robot page says speed control gave up (cable), or the target is
       above about 2,000 ticks/s (no headroom on a tired battery: full power reads about 2,060 at 10.6 V).
-- [ ] **20245 runs 2400 (its `RobotDifferences` line, 6 Dec), not yet checked on a battery.** 2600 held about 2,580
-      ticks/s on the wall supply (Brady's 5 Dec sets) but on a battery only down to about 10.6 V under load, falling to
-      about 1,800 below 10 V; 2400 should hold to about 9.8 V. **The battery check:** a charged battery, Bench: Launch Test, 5 volleys,
-      `read_logs.py series` on `/Feeder/TicksPerSecond` and `/Robot/BatteryVolts`. **Good:** within about 100 of
-      2400 through all 5. **Else:** a fresh battery every match, or a lower `feedTicksPerSecond` with its own Test #.
+- [ ] **Both robots run 2600 (#953, 6 Dec), not yet checked on a battery.** 2600 held about 2,580 ticks/s on the
+      wall supply but on a battery only down to about 10.6 V under load, falling to about 1,800 below 10 V. It cannot
+      go lower: at 2400 a NECTAR in the middle of a volley paired with the POLLEN behind it (LAUNCHING DATA Test 4).
+      **The battery check:** a charged battery, Bench: Launch Test, 5 volleys, `read_logs.py series` on
+      `/Feeder/TicksPerSecond` and `/Robot/BatteryVolts`. **Good:** within about 100 of 2600 through all 5. **Else:**
+      a fresh battery every match.
 
 ## Bench: Launch Test's turret mode (5 Dec 2026, 20245 first, a CELL in view)
 
@@ -115,8 +119,8 @@ from z ~132, so POLLEN keeps more of the speed it was fed at: a slower feed shou
       the CELL as the robot turns slowly on the sticks. Hold it again: two buzzes, back to home. **Stop:** the turret
       drives off or drops its hold (its Robot-page note says why).
 - [ ] **The launch speed is the match's (#959).** Park, wait for RANGE, switch the launcher on: the speed line says
-      "table at N in, robot +140" on 20245 and about 1668 at 52 in, at trim 0 (the table gives about 1528 at 52 in). With no RANGE it says "no range" and
-      takes the configured speed plus the robot offset (1735 on 20245): switch it off and on once RANGE shows a number.
+      "table at N in, robot +150" on 20245 and about 1678 at 52 in, at trim 0 (the table gives about 1528 at 52 in). With no RANGE it says "no range" and
+      takes the configured speed plus the robot offset (1745 on 20245): switch it off and on once RANGE shows a number.
 - [ ] **The range line.** At a known spot (RIGHT_START is about 54 in), the page's RANGE says camera and within
       about 2 in of it, in LOCKED and AIM alike; with the camera covered it says `--` and why, never an old number.
 
@@ -147,7 +151,7 @@ replaces the robot offset (+115) for those volleys only. It is NaN (not measured
 - [ ] **Before and after on the same robot:** 5 NECTAR and 5 POLLEN at the chosen feed power and launcher speed, with
       the old guide and with v5. **Good:** the same or better; the shot spacing in the log unchanged (19429, 3 Dec: median
       446 ms, 90 % within 366 to 515). **Stop:** a ball pausing in the column or longer gaps between shots.
-- [ ] **20245 has the leaves (6 Dec 2026), feed 2400.** In slow-mo the four balls of a volley leave 2 to 5 times
+- [x] **20245 has the leaves (6 Dec 2026); they stay, with the feed at 2600** (LAUNCHING DATA Tests 4–7). In slow-mo the four balls of a volley leave 2 to 5 times
       tighter side to side than without them (report: https://claude.ai/artifact/66nyoCvyubQQWfPv23iCsT; 2 volleys
       each way, so a direction, not proof). LAUNCHING DATA Test 4 (with leaves) against Tests 1–3 (without) gives the
       numbers. **Good:** Made % up, or the same with fewer left and right misses. **Then** fit them on 19429.
