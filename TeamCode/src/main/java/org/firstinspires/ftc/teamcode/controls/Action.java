@@ -53,9 +53,7 @@ public enum Action {
     /** The bench's spin up / idle (Bench: Launch Test); never in the match layout, where the launcher idles at speed by itself. */
     LAUNCHER_TOGGLE(Pad.OPERATOR, "Spin up / idle", "Launcher Spin Up / Idle (Toggle)"),
     /** The bench's fire (Bench: Launch Test); never in the match layout, where the driver's Circle fires. */
-    FIRE(Pad.OPERATOR, "Fire (hold)", "Fire (hold; spins up first if idle)"),
-    /** The bench's setup layer (Bench: Launch Test), held: never in the match layout. */
-    BENCH_SETUP(Pad.OPERATOR, "Setup layer (hold)", "Setup layer (hold)");
+    FIRE(Pad.OPERATOR, "Fire (hold)", "Fire (hold; spins up first if idle)");
 
     /** Which person, and so which gamepad. */
     public enum Pad { DRIVER, OPERATOR }

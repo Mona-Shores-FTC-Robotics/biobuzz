@@ -70,6 +70,15 @@ from z ~132, so POLLEN keeps more of the speed it was fed at: a slower feed shou
       100 ticks/s, fresh battery and tired. **Stop:** the Robot page says speed control gave up (cable), or the target is
       above about 2,000 ticks/s (no headroom on a tired battery: full power reads about 2,060 at 10.6 V).
 
+## Bench: Launch Test's turret mode (5 Dec 2026, 20245 first, a CELL in view)
+
+- [ ] **LOCKED, then AIM.** PLAY: the page says LOCKED and the Robot page's turret block holds home (push it gently,
+      it comes back). Hold Triangle 0.5 s: one buzz, the page says AIM with the CELL and range, and the turret follows
+      the CELL as the robot turns slowly on the sticks. Hold it again: two buzzes, back to home. **Stop:** the turret
+      drives off or drops its hold (its Robot-page note says why).
+- [ ] **The range line.** At a known spot (RIGHT_START is about 54 in), the page's RANGE says camera and within
+      about 2 in of it, in LOCKED and AIM alike; with the camera covered it says `--` and why, never an old number.
+
 ## An Auto's 4-POLLEN volley takes its own speed (6 Dec 2026, each robot, Basic Drive at the Auto's launch spot, about 52 in, fresh battery; PR: POLLEN-only Auto launch speed)
 
 LAUNCHING DATA (6 Dec): POLLEN and NECTAR want different speeds. An Auto with NECTAR OFF (or no NECTAR row) rejects
@@ -2367,7 +2376,7 @@ of 3 and 4 Nov (20245) showed the hub's default velocity loop, untuned: after ea
 wheels overshot to ~1680 of 1595 (±60) and "at speed" stayed false ~0.7 s; a spin-up from rest took
 0.9–2.1 s, slowest on a tired battery. The knobs are `LauncherSubsystem.velocityP/I/D/F` (NaN = the
 hub's own), `compensateF` and `nominalVolts`; `FeederSubsystem.compensateVoltage` and `nominalVolts`.
-The Launch Test page shows the gains, every spin-up's and dip's timing and the step test; Panels has
+The Launch Test page shows the gains and every spin-up's and dip's timing (its step test was removed on 5 Dec 2026 for the turret mode: time a spin-up from rest by spinning down with the launcher button, waiting until both wheels read 0, and spinning up again); Panels has
 the same as `launcher_*` (graph `left_tps`, `right_tps`, `launch_target_tps`); the match log has
 each spin-up and dip as an event, with the battery. Panels edits are lost on restart: write each
 number down as it is found. [branch claude/launcher-tuning]
@@ -2435,7 +2444,7 @@ a difference is one `RobotDifferences` line.
       before it, with the best hits per 12 (count on video). Too slow: balls hit the turret walls
       (0.5 on 1 Nov). **Stop:** per power, record hits / 12, mean gap, mean recover and the battery;
       write the winner into `feedPower` with the robot and date.
-- [ ] **On a tired battery** (≤ 11.5 V resting): run the step test 5 times with `compensateF` off,
+- [ ] **On a tired battery** (≤ 11.5 V resting): time 5 spin-ups from rest (launcher button off, wheels at 0, on) with `compensateF` off,
       then 5 with it on (`nominalVolts` = the battery F was tuned at, rounded). **Good:** with it on,
       the mean matches the fresh-battery one within ~0.1 s. **Stop:** record both means and the
       battery; leave it off if it does not help.
