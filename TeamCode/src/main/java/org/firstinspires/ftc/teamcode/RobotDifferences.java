@@ -291,6 +291,13 @@ public final class RobotDifferences {
                     TurretSubsystem.homeSweepFineDps = 8.0;
                 });
         differs(RobotIdentity.TEAM_20245,
+                "A switch pass outside the sweep moves the zero 1 deg at most: on 6 Dec 2026 (Auto: Hold Still, then the"
+                        + " TeleOp) the turret, holding near its mark, crossed the band's edges slowly and the passes it"
+                        + " took, bands 2.3 to 3.7 deg, put the mark anywhere from -1.2 to +2.5 deg, and one right after"
+                        + " the INIT sweep restarted the zero 3.6 deg off it; ten sweeps agree within 0.30 deg, so the"
+                        + " sweep's zero stands (mentor, 6 Dec 2026)",
+                () -> TurretSubsystem.homeSwitchMaxCorrectionDeg = 1.0);
+        differs(RobotIdentity.TEAM_20245,
                 "No aim offset until the turret's zero can be trusted again: the home switch's magnet was found not"
                         + " centred (Brady, 5 Dec 2026), so the zeros the 7 (4 Dec) and Launch Test's 6 (5 Dec: 1 left /"
                         + " 4 right, 86.7% at 1665, 52 in) were measured on are suspect. Re-measured once the magnet is"
