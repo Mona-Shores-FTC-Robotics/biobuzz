@@ -171,10 +171,13 @@ public class FlowerPickerTest {
     }
 
     @Test
-    public void fastIsTheDefaultAndMasterStaysOneDwellLong() {
-        assertEquals("FAST on both robots (mentor, 1 Dec 2026)", FlowerPicker.Routine.FAST, FlowerPicker.routine);
-        assertEquals(10.0, FlowerPicker.stick.retractAfterBackIn, EPS);
-        assertEquals(10.0, FlowerPicker.retractAfterBackInFor(true), EPS);
+    public void fastPlusIsTheDefaultAndMasterStaysOneDwellLong() {
+        assertEquals("FAST_PLUS on both robots (mentor, 6 Dec 2026)", FlowerPicker.Routine.FAST_PLUS,
+                FlowerPicker.routine);
+        assertEquals(13.0, FlowerPicker.stick.retractAfterBackIn, EPS);
+        assertEquals(14.0, FlowerPicker.retractAfterBackInFor(true), EPS);
+        assertEquals(2.0, FlowerPicker.multiPush.multiBackOffIn, EPS);
+        assertEquals("an Auto's pick keeps taking in past full", true, FlowerPicker.autoIgnoresFull);
         FlowerPicker.Routine was = FlowerPicker.routine;
         FlowerPicker.routine = FlowerPicker.Routine.MASTER;
         try {
@@ -223,8 +226,9 @@ public class FlowerPickerTest {
             assertEquals(FlowerPicker.fast.fastDwellMs, FlowerPicker.atFlowerCapMs(), EPS);
             assertEquals(true, FlowerPicker.fast.fastDwellMs < FlowerPicker.dwell.dwellMs);
             assertEquals(1, FlowerPicker.pushesInUse());
+            // The stick is clear of the FLOWER 10 in back (1 Dec 2026); it may stay down further to catch a late piece.
             assertEquals("never handed over with the stick still in the FLOWER", true,
-                    FlowerPicker.fast.handOverBackIn >= FlowerPicker.stick.retractAfterBackIn);
+                    FlowerPicker.fast.handOverBackIn >= 10.0);
         } finally {
             FlowerPicker.routine = was;
         }

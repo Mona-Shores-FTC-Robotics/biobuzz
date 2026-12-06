@@ -2,7 +2,6 @@ package org.firstinspires.ftc.teamcode;
 
 import org.firstinspires.ftc.teamcode.hardware.ActiveConfig;
 import org.firstinspires.ftc.teamcode.hardware.RobotIdentity;
-import org.firstinspires.ftc.teamcode.opmodes.FlowerPicker;
 import org.firstinspires.ftc.teamcode.opmodes.GardenGather;
 import org.firstinspires.ftc.teamcode.opmodes.TeleOpConfig;
 import org.firstinspires.ftc.teamcode.opmodes.auto.LaunchCards;
@@ -230,27 +229,6 @@ public final class RobotDifferences {
                     LaunchCards.firstLaunchAllFeedS = 4.0;
                 });
 
-        differs(RobotIdentity.TEAM_19429,
-                "Auto FLOWER picks: FAST_PLUS (mentor, 5 Dec 2026: FAST's one push, and a second only when nothing"
-                        + " came in; MULTI_PUSH's two pushes took 3.6-3.7 s a pick on 3-4 Dec against FAST's 2.6 s on"
-                        + " 1 Dec, for 0.2-0.5 more balls; was MULTI_PUSH from 3 Dec, MASTER from 2 Dec), and the"
-                        + " stick down until 14 in past the nearest the push got; the button pick keeps 13 in",
-                () -> {
-                    FlowerPicker.autoRoutine = FlowerPicker.AutoRoutine.FAST_PLUS;
-                    // Mentor, 3 Dec 2026: a false full stopped the intake for a whole Auto pick.
-                    FlowerPicker.autoIgnoresFull = true;
-                    // 14, not 16 (mentor, 4 Dec 2026): in L-NoCross the stick nearly reached the wall at 16.
-                    FlowerPicker.stick.autoRetractAfterBackIn = 14.0;
-                });
-        differs(RobotIdentity.TEAM_19429,
-                "Button FLOWER pick FAST_PLUS too (mentor, 5 Dec 2026; MULTI_PUSH from 4 Dec), and a second push"
-                        + " (FAST_PLUS's or MULTI_PUSH's) backs off 2 in, not 3: the driver's choice in Panels (4 Dec);"
-                        + " the button pick keeps the stick down 13 in past the push, not 10 (4 Dec)",
-                () -> {
-                    FlowerPicker.routine = FlowerPicker.Routine.FAST_PLUS;
-                    FlowerPicker.multiPush.multiBackOffIn = 2.0;
-                    FlowerPicker.stick.retractAfterBackIn = 13.0;
-                });
         differs(RobotIdentity.TEAM_19429,
                 "Keeps our own NECTAR when nothing has decided it this run (a TeleOp with no Auto before it, a"
                         + " bench), as 20245; the other alliance's is still rejected, an Auto's NECTAR row starts ON"
