@@ -39,9 +39,9 @@ is passed over for odometry, and 20245 is back on the shared kP 0.02, tolerance 
       `read_logs.py hold` shows rms under 2 deg and under 10% outside; `/Turret/TargetDeg` stays within
       ±0.5 deg while still; at 30 or more of 35 shots the turret is within 2 deg of its target. **Bad**
       (rocking with a steady target): set kP 0.012 in Panels and say so in the PR.
-- [ ] **Re-measure `aimOffsetDeg` (0 since 5 Dec, the magnet not centred):** first centre the home switch's
-      magnet and re-calibrate the switch (Bench: Turret: band width, `homeSwitchOffsetDeg`), then zero by an
-      Auto's INIT sweep with no "off its mark" warning. Bench: Launch Test, 1665, feed 2600, RANGE about 52 in,
+- [ ] **Re-measure `aimOffsetDeg` (0 since 5 Dec):** the switch is re-calibrated (6 Dec: `homeSwitchOffsetDeg` +3.3,
+      slow pass 8 deg/s, ten sweeps within 0.30 deg); first check an Auto's INIT now holds the turret straight,
+      with no "off its mark" warning. Bench: Launch Test, 1665, feed 2600, RANGE about 52 in,
       8 POLLEN volleys per setting, counting lefts and rights; lower `aimOffsetDeg` moves shots right. On 5 Dec,
       on the suspect zero, 6 gave 1 left / 4 right and 5 gave 8 left / 0 right (Brady's LAUNCHING DATA sheet).
       Expect left misses at 0 until then. Write the even one into 20245's `RobotDifferences` line.

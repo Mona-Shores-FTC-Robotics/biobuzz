@@ -280,12 +280,15 @@ public final class RobotDifferences {
                     TurretSubsystem.homeSweep = true;
                 });
         differs(RobotIdentity.TEAM_20245,
-                "Home switch calibrated on Bench: Turret: band 10.9 deg wide counter-clockwise, 11.0 clockwise, middles"
-                        + " +0.3 and +0.4 deg from the mark, so the mark is -0.4 deg from the band's middle; widest band + 5."
-                        + " Ten sweeps found the mark within 0.51 deg (SD 0.14) (mentor, 4 Dec 2026)",
+                "Home switch re-calibrated on Bench: Turret after the magnet moved (mentor, 6 Dec 2026): at -0.4 (4 Dec)"
+                        + " the Auto's INIT held the turret 5 to 6 deg clockwise of its mark. Zeroed on the mark, the sweep's"
+                        + " own passes put the mark +3.3 deg from the band's middle; band 4.2 to 10.5 deg by hand, so 16"
+                        + " stays. The slow pass at 8 deg/s, not 15: at 15 ten sweeps spread 2.92 deg (SD 0.88), at 8"
+                        + " 0.30 deg (SD 0.10)",
                 () -> {
-                    TurretSubsystem.homeSwitchOffsetDeg = -0.4;
+                    TurretSubsystem.homeSwitchOffsetDeg = 3.3;
                     TurretSubsystem.homeSwitchMaxBandDeg = 16.0;
+                    TurretSubsystem.homeSweepFineDps = 8.0;
                 });
         differs(RobotIdentity.TEAM_20245,
                 "No aim offset until the turret's zero can be trusted again: the home switch's magnet was found not"
