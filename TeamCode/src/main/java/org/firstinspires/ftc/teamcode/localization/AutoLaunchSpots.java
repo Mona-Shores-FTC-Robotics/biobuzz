@@ -150,6 +150,17 @@ public final class AutoLaunchSpots {
      */
     public static String aimedShotProblem(double x, double y, double headingRad, double turretForwardIn,
                                           double turretLeftIn, double arcLeftDeg, double arcRightDeg) {
+        String aim = aimedArcProblem(x, y, headingRad, turretForwardIn, turretLeftIn, arcLeftDeg, arcRightDeg);
+        return aim != null ? aim : frameProblem(x, y, headingRad);
+    }
+
+    /**
+     * {@link #aimedShotProblem} without its frame check: why the turret's aim at the CELL at its end is not inside the
+     * firing arc by {@link #AIMED_SHOT_ARC_MARGIN_DEG}, or null. For a volley at the Auto's start, which is where the
+     * drive team places the robot against the wall, so the frame check does not apply to it.
+     */
+    public static String aimedArcProblem(double x, double y, double headingRad, double turretForwardIn,
+                                         double turretLeftIn, double arcLeftDeg, double arcRightDeg) {
         Vec3 row = cellRowFor(y, Alliance.RED);
         if (row == null) return "has no CELL at its end";
         double aimed = LaunchSpots.aimTurret(x, y, row.x(), row.y(), turretForwardIn, turretLeftIn);
@@ -160,7 +171,7 @@ public final class AutoLaunchSpots {
                             + " outside the firing arc less %.0f deg (%.0f left, %.0f right)", degrees(headingRad),
                     Math.abs(turretDeg), turretDeg >= 0 ? "left" : "right", m, arcLeftDeg, arcRightDeg);
         }
-        return frameProblem(x, y, headingRad);
+        return null;
     }
 
     /** A heading in degrees, [0, 360). */
