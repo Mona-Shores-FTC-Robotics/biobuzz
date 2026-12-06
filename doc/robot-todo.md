@@ -97,40 +97,6 @@ replaces the robot offset (+115) for those volleys only. It is NaN (not measured
       a slowed feed (above) they stay in the bag. If ever fitted: drop each down its slot 3 mm toward +U, slide it back,
       it drops 1 mm into the lock; pull them if any ball stops in the column.
 
-## The launcher hood (2 Dec 2026, the robot it is fitted on, HIVE upright; `cad/launcher-hood/`, hood A first)
-
-- [ ] **Hood A fits where the Fruitport hood was.** Same side plates, same screws. **Good:** the plates bolt to the
-      hood and their feet to the turret, the homing switch still finds its magnet at the same angle, and the top is
-      under 18 in with the turret at every angle of its INIT sweep (17.7 in by the CAD). **Stop:** a hole does not
-      line up, or the top is over 17.9 in → say which on the PR; the part is built from the 2 Dec export.
-- [ ] **The speed table's rows on the hood that is fitted.** `LaunchSpeedTable`'s rows were measured on the Fruitport
-      hood. With the table off, re-measure each row as its Javadoc says (Square, trim until it scores, the middle
-      of the speeds that score), POLLEN first, then a NECTAR at POLLEN's speed at 34.5, 39.2 and 52.5 in.
-      **Good:** new rows from 34 to 55 in, written into `LaunchSpeedTable` in their own PR, and a NECTAR in at each.
-      **Stop:** shots from 34 in arrive too flat → hood B; a POLLEN clears or clips the lip → hood C; a NECTAR is
-      short or long at POLLEN's speed → say by how many ticks/s on the PR.
-
-## The two-zone hoods E and F, the lower lip and the switch holes (4 Dec 2026, 20245, HIVE upright; `cad/launcher-hood/`, hood F first)
-
-- [ ] **The old hood C's wear marks, before it comes off.** Measure down the face from the lip to the top and bottom
-      of each mark. **Good:** the upper (POLLEN) mark ends above 31 mm and its top stops 4 mm or more short of the
-      lip; the lower (NECTAR) mark starts below 39 mm. **Stop:** a mark crosses 35 mm, or POLLEN's reaches the lip
-      → say the four numbers on the PR; the crease (`CREASE_H`) or the lip (`TOP_H`) in `parts.py` moves.
-- [ ] **Under 18 in with the new lip.** Every hood's lip is 4 mm lower than the hood C that measured 18.0 to
-      18.1 in. **Good:** 17.95 in or less at the lip, turret at every angle of its INIT sweep. **Stop:** more →
-      sand the top flat until it is, and say how much came off.
-- [ ] **The home switch on its two screws.** Two M3 screws into the 2.7 mm holes in the hood's back. **Good:** the
-      switch sits flat, and **Check: Hardware** and an Auto's INIT sweep find the magnet as before. **Stop:** the
-      holes do not match the switch → say its hole spacing; a zero that moved → `TurretSubsystem.homeSwitchOffsetDeg`.
-- [ ] **Hood F: one setting for both pieces.** From the 45 in mark, NECTAR **without** the Cross boost. Raise
-      `LaunchSpeedTable.robotOffsetTicksPerSecond` on Panels from 35 in steps of 10 until POLLEN stops falling
-      short, then fire 10 of each at that setting, and again from 51 in. **Good:** both pieces in at one offset
-      (the model puts it 20 to 45 above today's), written into `RobotDifferences` in its own PR. **Stop:** POLLEN
-      wants more than 80 above today's, or NECTAR goes long before POLLEN is in → fit hood E and repeat at today's
-      offset; say both results on the PR.
-- [ ] **How a NECTAR leaves the wheels.** Film one from the side in slow motion, turret straight. **Good:** it rises
-      straight, or leans forward, and by about how much: that picks the column of the README's table for D, E and F.
-
 ## R-Solo's third volley: the gate waits for the aim, and NECTAR OFF faces the HIVE (29 Nov 2026, either robot, HIVE upright, LEFT CELL up)
 
 Branch `claude/aimed-gate-r-solo-nectar-off`. Logs 2026-11-29 17-10-54 and 17-32-25 (19429): `LaunchAllAimed` opened the gate
