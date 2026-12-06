@@ -298,11 +298,15 @@ public final class RobotDifferences {
                         + " sweep's zero stands (mentor, 6 Dec 2026)",
                 () -> TurretSubsystem.homeSwitchMaxCorrectionDeg = 1.0);
         differs(RobotIdentity.TEAM_20245,
-                "No aim offset until the turret's zero can be trusted again: the home switch's magnet was found not"
-                        + " centred (Brady, 5 Dec 2026), so the zeros the 7 (4 Dec) and Launch Test's 6 (5 Dec: 1 left /"
-                        + " 4 right, 86.7% at 1665, 52 in) were measured on are suspect. Re-measured once the magnet is"
-                        + " centred and the switch re-calibrated (doc/robot-todo.md; mentor's call, 5 Dec 2026)",
-                () -> TurretSubsystem.aimOffsetDeg = 0.0);
+                "Aim offset 1.25 degrees left, held to 1.2 degrees: on the zero calibrated 6 Dec (home switch offset"
+                        + " +3.3, slow sweep), the turret held its target but shots went 1 to 2 degrees right of straight;"
+                        + " +0.75 was close and +1.25 straight, with the hold band tightened from 2 to 1.2 so the turret"
+                        + " settles nearer it (mentor, Bench: Launch Test, 6 Dec 2026). Before: 0 from 5 Dec, while the"
+                        + " magnet was not centred",
+                () -> {
+                    TurretSubsystem.aimOffsetDeg = 1.25;
+                    TurretSubsystem.holdToleranceDeg = 1.2;
+                });
         differs(RobotIdentity.TEAM_20245,
                 "Feeder held at 2400 ticks/s: a speed it can hold on a tired battery. 2600 held only down to about"
                         + " 10.6 V under load and fell to about 1800 below 10 V (6 Dec 2026 logs), so 2400 holds to about"
