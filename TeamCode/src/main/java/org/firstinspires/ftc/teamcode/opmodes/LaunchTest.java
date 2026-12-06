@@ -10,6 +10,7 @@ import org.firstinspires.ftc.teamcode.controls.IntakeToggle;
 import org.firstinspires.ftc.teamcode.controls.LongPress;
 import org.firstinspires.ftc.teamcode.subsystems.FeedGateSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.LauncherResponse;
+import org.firstinspires.ftc.teamcode.subsystems.LaunchSpeedTable;
 import org.firstinspires.ftc.teamcode.subsystems.LauncherSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.TurretSubsystem;
 
@@ -41,10 +42,17 @@ import java.util.Locale;
  * ({@code FeedGateSubsystem}), and a spin-up is timed by the launcher button (the launcher logs
  * every spin-up's rise, overshoot and time to at speed).
  *
+ * <p><b>The launch speed is the match's</b> (mentor, 6 Dec 2026: no trim to set before a test):
+ * when the launcher is switched on it takes the speed Basic Drive would fire at from that range,
+ * the speed table's with this robot's offset ({@link LaunchSpeedTable#launchSpeed(double, double)}),
+ * and holds it until the launcher is switched on again, so the range seen at that moment is the
+ * range of the whole set; with no range, the table's own fallback (the configured speed plus the
+ * robot's offset), named as such on the page. The trim is added on top, for this run only.
+ *
  * <p><b>There is no interlock:</b> fire runs the feeder whether or not the launcher is at speed
  * or the turret is aimed. The trim uses {@code TeleOpConfig.launcherTrimStepTps}, the same Panels
- * knob as Basic Drive, and is this run's only: {@code LauncherSubsystem.targetTicksPerSecond} is
- * not changed, so write a speed that works back into that file.
+ * knob as Basic Drive, and is this run's only: nothing configured is changed, so write a speed
+ * that works back into {@code RobotDifferences}.
  *
  * <p>Nothing moves before PLAY, as everywhere ({@code Subsystem}): the bindings are polled only
  * after PLAY and the sticks are read only in {@link #onLoop()}.
@@ -71,8 +79,12 @@ public class LaunchTest extends RobotOpMode {
     private TelemetryManager panels;
     private Controls controls;
     private final IntakeToggle intakeToggle = new IntakeToggle();
-    /** Added to {@code LauncherSubsystem.targetTicksPerSecond} for this run, ticks per second. */
+    /** Added to the base speed for this run, ticks per second. */
     private double trimTps;
+    /** The speed the launcher took when switched on, before trim: the match's for that range. */
+    private double baseTps = Double.NaN;
+    /** The range {@link #baseTps} was taken at, inches; NaN when there was none. */
+    private double baseRangeIn = Double.NaN;
     /** Where the turret points: LOCKED holds home, AIM follows our CELL. */
     enum TurretMode { LOCKED, AIM }
 
@@ -162,24 +174,55 @@ public class LaunchTest extends RobotOpMode {
             robot.launcher.spinDown();
             log.event("launcher: off");
         } else {
+            takeBase();
             robot.launcher.spinUp(launchSpeed());
-            log.event(String.format(Locale.US, "launcher: on at %.0f ticks/s", launchSpeed()));
+            log.event(String.format(Locale.US, "launcher: on at %.0f ticks/s (%s, trim %+.0f)", launchSpeed(),
+                    baseNote(baseRangeIn, LaunchSpeedTable.robotOffset()), trimTps));
         }
     }
 
     /** One trim press: the trim moves a step and a spinning launcher takes the new speed at once. */
     private void trim(int direction) {
         double step = trimStep(TeleOpConfig.launcherTrimStepTps, BasicDriveTeleOp.MAX_LAUNCHER_TRIM_STEP_TPS);
-        trimTps = trimmed(trimTps, direction * step, LauncherSubsystem.targetTicksPerSecond);
+        trimTps = trimmed(trimTps, direction * step, base());
         if (robot.launcher.isSpinning()) {
             robot.launcher.spinUp(launchSpeed());
         }
         log.event(String.format(Locale.US, "launcher: trim %+.0f, launch speed %.0f ticks/s", trimTps, launchSpeed()));
     }
 
-    /** The launch speed in force: the configured speed plus this run's trim, never below zero. */
+    /** The launch speed in force: the base plus this run's trim, never below zero. */
     private double launchSpeed() {
-        return launchSpeedFor(LauncherSubsystem.targetTicksPerSecond, trimTps);
+        return launchSpeedFor(base(), trimTps);
+    }
+
+    /** Takes the base speed from the range seen now, as Basic Drive would fire from it. */
+    private void takeBase() {
+        baseRangeIn = Double.isNaN(aimer.aimDeg()) ? Double.NaN : aimer.rangeIn();
+        baseTps = baseSpeed(baseRangeIn, LauncherSubsystem.targetTicksPerSecond);
+    }
+
+    /** The base taken at the last switch-on; before one, the speed from the range seen now. */
+    private double base() {
+        if (!Double.isNaN(baseTps)) return baseTps;
+        double range = Double.isNaN(aimer.aimDeg()) ? Double.NaN : aimer.rangeIn();
+        return baseSpeed(range, LauncherSubsystem.targetTicksPerSecond);
+    }
+
+    /**
+     * The match's launch speed from {@code rangeIn}, before trim: the speed table's, which carries the
+     * robot's offset, else {@code configured} plus that offset, as Basic Drive's. Pure but for the
+     * table's statics.
+     */
+    static double baseSpeed(double rangeIn, double configured) {
+        return LaunchSpeedTable.launchSpeed(rangeIn, configured);
+    }
+
+    /** Where the base came from, for the page and the log: "table at 52 in, robot +195" or "no range: configured, robot +195". Pure. */
+    static String baseNote(double rangeIn, double robotOffset) {
+        return Double.isNaN(rangeIn)
+                ? String.format(Locale.US, "no range: configured, robot %+.0f", robotOffset)
+                : String.format(Locale.US, "table at %.0f in, robot %+.0f", rangeIn, robotOffset);
     }
 
     /** The Panels trim step, guarded as Basic Drive guards it: NaN or negative is no step, and never past {@code max}. Pure. */
@@ -233,8 +276,10 @@ public class LaunchTest extends RobotOpMode {
         display.section("Bench: Launch Test");
         boolean spinning = robot.launcher.isSpinning();
         display.status("Launch speed", spinning && !robot.launcher.atSpeed() ? Display.Level.WARN : Display.Level.OK,
-                String.format(Locale.US, "%.0f ticks/s (%.0f %+.0f) · %s / %s ±%.0f · %s",
-                        launchSpeed(), LauncherSubsystem.targetTicksPerSecond, trimTps,
+                String.format(Locale.US, "%.0f ticks/s (%.0f %+.0f, %s) · %s / %s ±%.0f · %s",
+                        launchSpeed(), base(), trimTps,
+                        baseNote(Double.isNaN(baseTps) ? (Double.isNaN(aimer.aimDeg()) ? Double.NaN : aimer.rangeIn())
+                                : baseRangeIn, LaunchSpeedTable.robotOffset()),
                         label(Action.LAUNCHER_TRIM_DOWN), label(Action.LAUNCHER_TRIM_UP),
                         trimStep(TeleOpConfig.launcherTrimStepTps, BasicDriveTeleOp.MAX_LAUNCHER_TRIM_STEP_TPS),
                         !spinning ? "launcher OFF" : robot.launcher.atSpeed() ? "AT SPEED" : "spinning up"));

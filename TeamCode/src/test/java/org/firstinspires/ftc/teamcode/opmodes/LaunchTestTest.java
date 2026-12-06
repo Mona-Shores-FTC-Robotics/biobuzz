@@ -7,6 +7,7 @@ import static org.junit.Assert.assertTrue;
 import org.firstinspires.ftc.teamcode.controls.Action;
 import org.firstinspires.ftc.teamcode.controls.ControlScheme;
 import org.firstinspires.ftc.teamcode.controls.Input;
+import org.firstinspires.ftc.teamcode.subsystems.LaunchSpeedTable;
 import org.junit.Test;
 
 import java.util.HashMap;
@@ -86,5 +87,25 @@ public class LaunchTestTest {
         assertEquals(1575.0, LaunchTest.launchSpeedFor(1525.0, 50.0), EPS);
         assertEquals(1475.0, LaunchTest.launchSpeedFor(1525.0, -50.0), EPS);
         assertEquals(50.0, LaunchTest.launchSpeedFor(Double.NaN, 50.0), EPS);
+    }
+
+    @Test
+    public void theBaseIsTheMatchSpeedForTheRange() {
+        double offset = LaunchSpeedTable.robotOffsetTicksPerSecond;
+        try {
+            LaunchSpeedTable.robotOffsetTicksPerSecond = 195.0;
+            // The same speed Basic Drive fires at from that range, robot offset and all.
+            assertEquals(LaunchSpeedTable.launchSpeed(52.0, 1595.0), LaunchTest.baseSpeed(52.0, 1595.0), EPS);
+            // No range: the configured speed plus the robot's offset, as in a match.
+            assertEquals(1595.0 + 195.0, LaunchTest.baseSpeed(Double.NaN, 1595.0), EPS);
+        } finally {
+            LaunchSpeedTable.robotOffsetTicksPerSecond = offset;
+        }
+    }
+
+    @Test
+    public void theBaseSaysWhereItCameFrom() {
+        assertEquals("table at 52 in, robot +195", LaunchTest.baseNote(52.0, 195.0));
+        assertEquals("no range: configured, robot +195", LaunchTest.baseNote(Double.NaN, 195.0));
     }
 }
