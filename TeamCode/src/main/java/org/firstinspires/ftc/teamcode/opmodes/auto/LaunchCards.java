@@ -471,7 +471,10 @@ public final class LaunchCards {
 
             /** {@code boost}: {@code LaunchOneAimed}'s, added on top of the table's speed; 0 for every other launch. */
             private void spinUpAtRange(double range, String where, double boost) {
-                double answer = LaunchSpeedTable.launchSpeed(range, LauncherSubsystem.targetTicksPerSecond);
+                // A volley that can only be POLLEN (the intake rejects every NECTAR this Auto, and this
+                // is not LaunchOneAimed's NECTAR) takes POLLEN's own speed once a robot has measured it.
+                boolean pollenOnly = boost == 0.0 && !robot.colorSensor.keepsOwnNectar();
+                double answer = LaunchSpeedTable.launchSpeed(range, LauncherSubsystem.targetTicksPerSecond, pollenOnly);
                 double tps = LaunchSpeedTable.held(heldTps, answer, LauncherSubsystem.toleranceTicksPerSecond / 2.0);
                 boolean boostChanged = Double.compare(boost, boostTps) != 0;
                 boolean changed = Double.compare(tps, heldTps) != 0 || boostChanged;
@@ -489,10 +492,12 @@ public final class LaunchCards {
                             "launcher: %.0f in (%s) is past the speed table, not believed: configured %.0f ticks/s%s",
                             range, where, tps, boostNote(tps, boost)));
                 } else {
-                    double offset = LaunchSpeedTable.robotOffset();
+                    double offset = LaunchSpeedTable.offset(pollenOnly);
+                    boolean ownPollen = pollenOnly && LaunchSpeedTable.pollenOnlyMeasured();
                     log.accept(String.format(Locale.US, "launcher: speed table %.0f ticks/s for %.0f in (%s)%s%s",
                             tps, range, where,
-                            offset == 0.0 ? "" : String.format(Locale.US, ", robot offset %+.0f in it", offset),
+                            ownPollen ? String.format(Locale.US, ", POLLEN-only offset %+.0f in it", offset)
+                                    : offset == 0.0 ? "" : String.format(Locale.US, ", robot offset %+.0f in it", offset),
                             boostNote(tps, boost)));
                 }
             }

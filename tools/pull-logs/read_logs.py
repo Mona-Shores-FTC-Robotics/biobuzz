@@ -1501,7 +1501,12 @@ FULL_SIGNALS = [  # (column, log key): what each full signal said; a key a log l
     ('gate beam', '/Beam/ThroatBlocked'),  # a ball in the throat or gate beam: not empty
     ('intake front', '/Beam/IntakeFrontBlocked'),  # the intake's front beam (intakeFrontFitted)
     ('intake back', '/Beam/IntakeBackBlocked'),    # the intake's back beam (intakeBackFitted)
+    ('full v2', '/Lane/FullV2'),          # the log-only shadow FULL (LaneShadow); -1 (unavailable) is left out
 ]
+FIFTH_SIGNALS = [  # the log-only 5th guard, scored against volleys of 5 or more
+    ('fifth v2', '/Lane/FifthV2'),
+]
+FIFTH_NAMES = {name for name, _ in FIFTH_SIGNALS}
 _BENCH = re.compile(r'lane bench: (\d) in: (FULL|not full)')
 
 
@@ -1530,10 +1535,10 @@ def fullcheck_rows(d, before_s=0.05):
             if level and sorted(level)[len(level) // 2] >= tgt * 0.988:
                 fired = len([t for t in wheel_dips(speeds, tgt) if ga - 0.05 <= t <= gb + 0.5])
         said = {}
-        for name, key in FULL_SIGNALS:
+        for name, key in FULL_SIGNALS + FIFTH_SIGNALS:
             if d.get(key):
                 v = at(d[key], ga - before_s)
-                if v is not None:
+                if v is not None and v >= 0:   # -1: the signal is unavailable on this robot
                     said[name] = 1 if v else 0
         rows.append({'t': ga, 'fired': fired, 'said': said})
     return rows
@@ -1551,6 +1556,7 @@ def bench_counts(d):
 
 def fullcheck(paths):
     tally = {}   # signal -> [full said at 4, volleys at 4, full said at 1-3, volleys at 1-3]
+    fifths = {}  # 5th signal -> [said before 5+, volleys of 5+, said before 1-4, volleys of 1-4]
     bench = {}   # balls in -> [FULL said, samples]
     for path in paths:
         d = read(path)
@@ -1566,6 +1572,15 @@ def fullcheck(paths):
             words = '  '.join('%s %s' % (k, 'FULL' if v else '-') for k, v in r['said'].items())
             print('  %7.1f s  fired %d   %s' % (r['t'], r['fired'], words))
             for k, v in r['said'].items():
+                if k in FIFTH_NAMES:
+                    f = fifths.setdefault(k, [0, 0, 0, 0])   # said before 5+, volleys of 5+, said before 1-4, volleys 1-4
+                    if r['fired'] >= 5:
+                        f[0] += v
+                        f[1] += 1
+                    else:
+                        f[2] += v
+                        f[3] += 1
+                    continue
                 t = tally.setdefault(k, [0, 0, 0, 0])
                 if r['fired'] >= 4:
                     t[0] += v
@@ -1583,6 +1598,10 @@ def fullcheck(paths):
     for k, (f4, n4, f13, n13) in tally.items():
         right = f4 + (n13 - f13)
         print('  %-10s %4d of %-15d %4d of %-15d %d of %d' % (k, f4, n4, f13, n13, right, n4 + n13))
+    if fifths:
+        print('5th guard (log only): right means on before a volley of 5 or more, and off before one of 1 to 4.')
+        for k, (f5, n5, f14, n14) in fifths.items():
+            print('  %-10s on before 5+: %d of %d   on before 1-4: %d of %d' % (k, f5, n5, f14, n14))
     if bench:
         print('Bench: Lane Full (balls in, as the person said): the rule FULL at 4 and never under is right.')
         for n in sorted(bench):
