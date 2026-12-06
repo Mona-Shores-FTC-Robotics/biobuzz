@@ -304,10 +304,12 @@ public final class RobotDifferences {
                         + " centred and the switch re-calibrated (doc/robot-todo.md; mentor's call, 5 Dec 2026)",
                 () -> TurretSubsystem.aimOffsetDeg = 0.0);
         differs(RobotIdentity.TEAM_20245,
-                "Feeder held at 2600 ticks/s: Bench: Launch Test at 1665, 52 in, its best sets ran at 2600 (86.7% of 128"
-                        + " made), and 1600 to 1800 stalled more balls in the column than 2000 or 2600 (Brady, 5 Dec 2026;"
-                        + " mentor's call). About full power on a fresh battery, so a tired one runs it as full power",
-                () -> FeederSubsystem.feedTicksPerSecond = 2600.0);
+                "Feeder held at 2400 ticks/s: a speed it can hold on a tired battery. 2600 held only down to about"
+                        + " 10.6 V under load and fell to about 1800 below 10 V (6 Dec 2026 logs), so 2400 holds to about"
+                        + " 9.8 V (mentor, 6 Dec 2026). Before that 2600: Bench: Launch Test at 1665, 52 in, its best sets"
+                        + " (86.7% of 128 made), on the wall supply; 1600 to 1800 stalled more balls in the column than"
+                        + " 2000 or 2600 (Brady, 5 Dec 2026)",
+                () -> FeederSubsystem.feedTicksPerSecond = 2400.0);
         differs(RobotIdentity.TEAM_20245,
                 "Firing arc not enforced in the TeleOp: the driver did not see why a shot was held back"
                         + " and the arc refused shots the driver wanted, so the driver makes the call"
@@ -352,10 +354,12 @@ public final class RobotDifferences {
                         + " POLLEN and NECTAR both going in on video with +80 over the +35 (mentor). +195 from 6 Dec"
                         + " 2026, hood J: Basic Drive at RIGHT_START, 51 to 52 in, 3 POLLEN and 1 NECTAR a volley, feed 2600,"
                         + " about 15 of 16 in with the operator's trim at +80 over the +115, by far the best of +0 to"
-                        + " +80 (mentor; logs/2026-12-06-20245-RC, Basic Drive 4). An Auto's 4-POLLEN volley keeps"
+                        + " +80 (mentor; logs/2026-12-06-20245-RC, Basic Drive 4). +185 from 6 Dec 2026 afternoon:"
+                        + " with the launch guide's leaves fitted, Launch Test at 52 in (1675) shot slightly high, so"
+                        + " 1665, Brady's best speed (mentor; LAUNCHING DATA Test 4). An Auto's 4-POLLEN volley keeps"
                         + " +115 (below) until a POLLEN-only test measures its own",
                 () -> {
-                    LaunchSpeedTable.robotOffsetTicksPerSecond = 195.0;
+                    LaunchSpeedTable.robotOffsetTicksPerSecond = 185.0;
                     LaunchSpeedTable.pollenOnlyOffsetTicksPerSecond = 115.0;
                 });
         differs(RobotIdentity.TEAM_20245,

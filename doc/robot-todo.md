@@ -16,12 +16,12 @@ Take a line off when its section is done. Every launch test goes in LAUNCHING DA
 
 **A. 20245 launch (6 Dec).**
 1. **Test 4 with the leaves:** 28 volleys (12 PPPP, then 4 each of PPPN, PPNP, PNPP, NPPP), Bench: Launch Test at
-   trim 0 (1675 at 52 in since #959), feed 2600, aim offset 0. Decides whether the leaves stay; the slow-mo already
+   trim 0 (1665 at 52 in: robot offset +185, feed 2400, both from 6 Dec afternoon), aim offset 0. Decides whether the leaves stay; the slow-mo already
    shows a 2–5× tighter exit ([the launch guide v5](#the-launch-guide-v5-4-dec-2026-printing-cadfeed-centeringreadmemd)).
 2. **The POLLEN-only Auto offset**, trim −40 to 0 over the 4-POLLEN volleys ([An Auto's 4-POLLEN volley](#an-autos-4-pollen-volley-takes-its-own-speed-6-dec-2026-each-robot-basic-drive-at-the-autos-launch-spot-about-52-in-fresh-battery-pr-pollen-only-auto-launch-speed)).
    Decides `pollenOnlyOffsetTicksPerSecond` (+115 until then).
-3. **The feeder on a real battery:** 5 volleys at 2600, the voltage logged ([One launcher speed](#one-launcher-speed-for-pollen-and-nectar-the-feed-speed-4-dec-2026-20245-first-bench-launch-test-panels-open-one-launch-spot-fresh-battery)).
-   Decides whether 2600 holds in a match or needs a fresh battery every match.
+3. **The feeder on a real battery:** 5 volleys at 2400, the voltage logged ([One launcher speed](#one-launcher-speed-for-pollen-and-nectar-the-feed-speed-4-dec-2026-20245-first-bench-launch-test-panels-open-one-launch-spot-fresh-battery)).
+   Decides whether 2400 holds in a match (it should to about 9.8 V).
 
 **B. 20245 turret: 360 aim.** Circle in AIM turns only the turret ([20245's turret with no firing arc](#20245s-turret-with-no-firing-arc-6-dec-2026-20245-basic-drive-hive-upright)).
    Decides whether the no-arc turret is safe to drive in a match. Also [the hold and the aim offset](#20245s-turret-aims-from-two-tags-only-back-on-kp-002-5-dec-2026-20245-basic-drive-hive-upright-pr-turret-aims-from-two-tags).
@@ -102,11 +102,11 @@ from z ~132, so POLLEN keeps more of the speed it was fed at: a slower feed shou
       the feeder's speed during a volley (`/Feeder/TicksPerSecond` against `/Feeder/TargetTicksPerSecond`) within about
       100 ticks/s, fresh battery and tired. **Stop:** the Robot page says speed control gave up (cable), or the target is
       above about 2,000 ticks/s (no headroom on a tired battery: full power reads about 2,060 at 10.6 V).
-- [ ] **20245 runs 2600 (its `RobotDifferences` line, 5 Dec), checked only on the wall supply.** Brady's 5 Dec sets
-      held about 2,580 ticks/s at a steady 11.6 V; on a battery the feeder holds 2600 down to about 10.6 V under load
-      and falls to about 1,800 below 10 V. **The battery check:** a charged battery, Bench: Launch Test, 5 volleys,
+- [ ] **20245 runs 2400 (its `RobotDifferences` line, 6 Dec), not yet checked on a battery.** 2600 held about 2,580
+      ticks/s on the wall supply (Brady's 5 Dec sets) but on a battery only down to about 10.6 V under load, falling to
+      about 1,800 below 10 V; 2400 should hold to about 9.8 V. **The battery check:** a charged battery, Bench: Launch Test, 5 volleys,
       `read_logs.py series` on `/Feeder/TicksPerSecond` and `/Robot/BatteryVolts`. **Good:** within about 100 of
-      2600 through all 5. **Else:** a fresh battery every match, or a lower `feedTicksPerSecond` with its own Test #.
+      2400 through all 5. **Else:** a fresh battery every match, or a lower `feedTicksPerSecond` with its own Test #.
 
 ## Bench: Launch Test's turret mode (5 Dec 2026, 20245 first, a CELL in view)
 
@@ -115,8 +115,8 @@ from z ~132, so POLLEN keeps more of the speed it was fed at: a slower feed shou
       the CELL as the robot turns slowly on the sticks. Hold it again: two buzzes, back to home. **Stop:** the turret
       drives off or drops its hold (its Robot-page note says why).
 - [ ] **The launch speed is the match's (#959).** Park, wait for RANGE, switch the launcher on: the speed line says
-      "table at N in, robot +195" on 20245 and about 1675 at 52 in, at trim 0. With no RANGE it says "no range" and
-      takes the configured speed plus the robot offset (1790 on 20245): switch it off and on once RANGE shows a number.
+      "table at N in, robot +185" on 20245 and about 1665 at 52 in, at trim 0. With no RANGE it says "no range" and
+      takes the configured speed plus the robot offset (1780 on 20245): switch it off and on once RANGE shows a number.
 - [ ] **The range line.** At a known spot (RIGHT_START is about 54 in), the page's RANGE says camera and within
       about 2 in of it, in LOCKED and AIM alike; with the camera covered it says `--` and why, never an old number.
 
@@ -131,10 +131,10 @@ replaces the robot offset (+115) for those volleys only. It is NaN (not measured
       60 ticks/s (the Match page shows the trim), 5 volleys each. Mark every ball M (made), U (over), D (short), L, R.
       **Good:** the setting with the most made, the over-the-top misses gone. Write its total offset (+115 plus the trim)
       on that robot's `RobotDifferences` line as `LaunchSpeedTable.pollenOnlyOffsetTicksPerSecond`.
-- [ ] **20245 (6 Dec 2026):** TeleOp now starts at +195 (mixed volleys, 15 of 16 in) and its POLLEN-only Autos hold
-      +115, the speed they ran at before. In Basic Drive the trim sits on +195, so 4-POLLEN volleys at trim −80 are
-      +115; also try −100, −60 and −40. Change its `pollenOnlyOffsetTicksPerSecond` only if one beats −80.
-      Test 4's 12 PPPP volleys at trim 0 (+195) are the first POLLEN-only numbers; start from them.
+- [ ] **20245 (6 Dec 2026):** TeleOp now starts at +185 (+195 gave 15 of 16 mixed; 1675 then shot slightly high with the leaves) and its POLLEN-only Autos hold
+      +115, the speed they ran at before. In Basic Drive the trim sits on +185, so 4-POLLEN volleys at trim −70 are
+      +115; also try −90, −50 and −30. Change its `pollenOnlyOffsetTicksPerSecond` only if one beats −70.
+      Test 4's 12 PPPP volleys at trim 0 (+185) are the first POLLEN-only numbers; start from them.
 - [ ] **Then an Auto with NECTAR OFF** (R-Solo): the match log's launcher line says "POLLEN-only offset …".
       TeleOp and every Auto with NECTAR ON keep +115.
 
@@ -147,7 +147,7 @@ replaces the robot offset (+115) for those volleys only. It is NaN (not measured
 - [ ] **Before and after on the same robot:** 5 NECTAR and 5 POLLEN at the chosen feed power and launcher speed, with
       the old guide and with v5. **Good:** the same or better; the shot spacing in the log unchanged (19429, 3 Dec: median
       446 ms, 90 % within 366 to 515). **Stop:** a ball pausing in the column or longer gaps between shots.
-- [ ] **20245 has the leaves (6 Dec 2026), feed 2600.** In slow-mo the four balls of a volley leave 2 to 5 times
+- [ ] **20245 has the leaves (6 Dec 2026), feed 2400.** In slow-mo the four balls of a volley leave 2 to 5 times
       tighter side to side than without them (report: https://claude.ai/artifact/66nyoCvyubQQWfPv23iCsT; 2 volleys
       each way, so a direction, not proof). LAUNCHING DATA Test 4 (with leaves) against Tests 1–3 (without) gives the
       numbers. **Good:** Made % up, or the same with fewer left and right misses. **Then** fit them on 19429.
