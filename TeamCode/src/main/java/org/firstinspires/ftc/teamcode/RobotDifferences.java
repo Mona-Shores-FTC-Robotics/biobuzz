@@ -349,8 +349,15 @@ public final class RobotDifferences {
                         + " missed (Brady's shooting, mentor's summary, 3 Dec 2026). The middle of POLLEN's band, so"
                         + " an Auto, which has no operator trim, gets it too; the operator's trim starts at 0 on top"
                         + " (mentor, 4 Dec 2026). The rows are unchanged. +115 from 4 Dec 2026 evening: hood F fitted,"
-                        + " POLLEN and NECTAR both going in on video with +80 over the +35 (mentor)",
-                () -> LaunchSpeedTable.robotOffsetTicksPerSecond = 115.0);
+                        + " POLLEN and NECTAR both going in on video with +80 over the +35 (mentor). +195 from 6 Dec"
+                        + " 2026: Basic Drive at RIGHT_START, 51 to 52 in, 3 POLLEN and 1 NECTAR a volley, feed 2600,"
+                        + " about 15 of 16 in with the operator's trim at +80 over the +115, by far the best of +0 to"
+                        + " +80 (mentor; logs/2026-12-06-20245-RC, Basic Drive 4). An Auto's 4-POLLEN volley keeps"
+                        + " +115 (below) until a POLLEN-only test measures its own",
+                () -> {
+                    LaunchSpeedTable.robotOffsetTicksPerSecond = 195.0;
+                    LaunchSpeedTable.pollenOnlyOffsetTicksPerSecond = 115.0;
+                });
         differs(RobotIdentity.TEAM_20245,
                 "Turret turns all the way round: no firing arc (180 each side), so it takes the shortest way to"
                         + " any aim, behind the robot included, and nothing holds a fire for the arc. With hood F the"
