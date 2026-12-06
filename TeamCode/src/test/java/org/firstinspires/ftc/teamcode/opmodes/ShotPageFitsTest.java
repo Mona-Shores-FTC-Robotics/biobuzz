@@ -15,9 +15,14 @@ public class ShotPageFitsTest {
         page.line(Display.huge("RANGE 120 in", (Display.Level) null));
         page.line(BasicDriveTeleOp.turretErrorLine("TURRET", -12.5, Display.HUGE_NESTING));
         page.line("Turret -179.5° · target -179.5° · LOCKED");
-        page.section(BasicDriveTeleOp.lastShotHeading(120, 125.0));
-        page.line(BasicDriveTeleOp.turretErrorLine("ERR", -12.5, Display.MEDIUM_NESTING));
-        page.line(BasicDriveTeleOp.lastShotDetail(120.0, 2400, 400, 2600));
+        VolleyShots volley = new VolleyShots();
+        for (int i = 0; i < 5; i++) volley.shot(i * 0.3, 120.0, 2400, 2400, 2600);
+        page.section(VolleyShots.heading(volley.count(), 125.0));
+        for (int i = 0; i < volley.rows(); i++) {
+            assertTrue("a volley row wraps: " + volley.row(i), Display.rows(volley.row(i)) <= Display.MEDIUM_SCALE + 1e-9);
+            page.line(volley.row(i));
+        }
+        page.line(BasicDriveTeleOp.lastShotSummary(-12.5, 2400, 400));
         page.line(BasicDriveTeleOp.lastShotTrims(-150, -12.5, 12.4));
         assertTrue("the Shot page takes " + page.linesUsed() + " of " + Display.SCREEN_LINES + " rows",
                 page.linesUsed() <= Display.SCREEN_LINES);
