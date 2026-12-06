@@ -354,12 +354,13 @@ public final class RobotDifferences {
                         + " POLLEN and NECTAR both going in on video with +80 over the +35 (mentor). +195 from 6 Dec"
                         + " 2026, hood J: Basic Drive at RIGHT_START, 51 to 52 in, 3 POLLEN and 1 NECTAR a volley, feed 2600,"
                         + " about 15 of 16 in with the operator's trim at +80 over the +115, by far the best of +0 to"
-                        + " +80 (mentor; logs/2026-12-06-20245-RC, Basic Drive 4). +185 from 6 Dec 2026 afternoon:"
-                        + " with the launch guide's leaves fitted, Launch Test at 52 in (1675) shot slightly high, so"
-                        + " 1665, Brady's best speed (mentor; LAUNCHING DATA Test 4). An Auto's 4-POLLEN volley keeps"
+                        + " +80 (mentor; logs/2026-12-06-20245-RC, Basic Drive 4). +140 from 6 Dec 2026 afternoon:"
+                        + " with the launch guide's leaves fitted, 52 in at +195 (about 1720) shot high and the mentor"
+                        + " trimmed to about -50 (L1678 at 53 in); +140 gives about 1668 at 52 in, Brady's best 1665"
+                        + " (5 Dec, Launch Test), with trim 0 (mentor; LAUNCHING DATA Test 4). An Auto's 4-POLLEN volley keeps"
                         + " +115 (below) until a POLLEN-only test measures its own",
                 () -> {
-                    LaunchSpeedTable.robotOffsetTicksPerSecond = 185.0;
+                    LaunchSpeedTable.robotOffsetTicksPerSecond = 140.0;
                     LaunchSpeedTable.pollenOnlyOffsetTicksPerSecond = 115.0;
                 });
         differs(RobotIdentity.TEAM_20245,
