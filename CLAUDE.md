@@ -67,13 +67,13 @@ Three layers, each written in exactly one place:
   (`beams.countingThroat()`), else the wheels' dip count, a beam behind the gate included. Anything that ends on, or subtracts, a launch reads that; `launcher.shots()` is the dip
   detector's own measurement (dip depth for the speed table, PIDF timing). With the lane beam fitted,
   `colorSensor.full()` needs the entrance colour sensor and the beam to agree. With
-  `ColorSensorSubsystem.spot3Full` on (a robot's `RobotDifferences` line, 19429's from 1 Dec 2026), the second
-  colour sensor at spot 3 of 4 (`DeviceNames.LANE_COLOR_SENSOR`, an optional device) calls full in the entrance
-  sensor's place (with `ColorSensorSubsystem.spot3OrEntranceFull` on, either sensor's held
+  `ColorSensorSubsystem.fullSpotCallsFull` on (a robot's `RobotDifferences` line, 19429's from 1 Dec 2026), the second
+  colour sensor over the 4th ball's resting place, the full spot (`DeviceNames.LANE_COLOR_SENSOR`, an optional device) calls full in the entrance
+  sensor's place (with `ColorSensorSubsystem.fullSpotOrEntranceFull` on, either sensor's held
   piece is full; with `fullHoldsUntilFeed` on, 19429's, a full lane stays full until the feed gate opens, an eject, or neither
   sensor has seen a piece for `fullReleaseEmptyS`); the entrance sensor keeps colours, the lane count and the reject, and its own full is logged beside
-  spot 3's (`/Lane/EntranceFull`, `/Lane/Spot3Full`). Spot 3 also judges each piece's colour as the reject would, log
-  only (`/Lane/Spot3WouldReject`): nothing acts on it until a bench with NECTAR at spot 3 shows it separates them.
+  the full spot's (`/Lane/EntranceFull`, `/Lane/FullSpotFull`). The full spot also judges each piece's colour as the reject would, log
+  only (`/Lane/FullSpotWouldReject`): nothing acts on it until a bench with NECTAR at the full spot shows it separates them.
 - We launch only our own alliance's NECTAR. `NectarReject` treats an uncertain piece as wrong, and
   while `colorSensor.wrongNectarMayBeIn()` the feed gate stays shut to every feed (TeleOp and Auto)
   until the piece is seen leaving outward or an eject runs; never add a feed path around the gate.

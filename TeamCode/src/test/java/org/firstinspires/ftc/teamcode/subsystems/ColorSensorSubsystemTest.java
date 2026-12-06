@@ -212,7 +212,7 @@ public class ColorSensorSubsystemTest {
 
     @Test
     public void aRattlingPieceKeepsTheHoldButASettledEmptyLetsItGo() {
-        // 19429's Bench: Lane Full, 4 Dec 2026 21:01: the 4th piece's dips under spot 3 lasted about 0.1 s.
+        // 19429's Bench: Lane Full, 4 Dec 2026 21:01: the 4th piece's dips under the full spot lasted about 0.1 s.
         assertTrue("seen now", ColorSensorSubsystem.seenWithin(true, Long.MIN_VALUE, 1000, 0.5));
         assertTrue("a 0.1 s dip: still seen", ColorSensorSubsystem.seenWithin(false, 1000, 1100, 0.5));
         assertFalse("0.5 s with nothing: empty", ColorSensorSubsystem.seenWithin(false, 1000, 1500, 0.5));

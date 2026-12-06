@@ -340,7 +340,7 @@ with a session once it reads clean.
 ## Spot-3 colour sensor calls full (19429, from 1 Dec 2026; PR: spot-3 colour sensor)
 
 A second REV Color Sensor V3 at spot 3 of 4, `laneColorSensor` on the Control Hub's I2C bus 3, calls the lane full
-(`ColorSensorSubsystem.spot3Full`, 19429's `RobotDifferences` line); the entrance sensor keeps colours, count and
+(`ColorSensorSubsystem.fullSpotCallsFull`, 19429's `RobotDifferences` line); the entrance sensor keeps colours, count and
 reject. Full TeamCode install (an XML changed), Activate.
 
 - [ ] **Check: Hardware** lists `laneColorSensor` answering; INIT's Robot page shows "Spot 3 sensor" with a
@@ -349,12 +349,12 @@ reject. Full TeamCode install (an XML changed), Activate.
       3 ms.
 - [ ] **Bench: Lane Full, 6 loads, POLLEN and NECTAR:** each count's line reads `FULL n of n` at 4 and `0 of n` at
       1 to 3, beside the entrance's own tally. **Stop:** FULL at 3 (a third piece resting at spot 3, the layering) →
-      note how often, and the spot-3 empty and parked brightness from the log (`/ColorSensor3/Alpha`), to set
-      `spot3FullHoldS` or `spot3PresentAbove`.
-- [ ] **Either sensor calls full (`spot3OrEntranceFull`, 19429's line, 2 Dec 2026): R-Solo ×3 and a TeleOp intake
+      note how often, and the spot-3 empty and parked brightness from the log (`/FullSpotSensor/Alpha`), to set
+      `fullSpotFullHoldS` or `fullSpotPresentAbove`.
+- [ ] **Either sensor calls full (`fullSpotOrEntranceFull`, 19429's line, 2 Dec 2026): R-Solo ×3 and a TeleOp intake
       practice, watching the light.** **Good:** green before every volley of 4 after a FLOWER pick, never green with
       fewer (the drivers say so, or `read_logs.py fullcheck` on the logs). **Stop:** green with 3 in → note which
-      volley; the log says which sensor called it (`/Lane/EntranceFull`, `/Lane/Spot3Full`).
+      volley; the log says which sensor called it (`/Lane/EntranceFull`, `/Lane/FullSpotFull`).
 - [ ] **A late ball gets out (`BeamBreakSubsystem.lateBallGraceS`, 2 Dec 2026):** when a volley's log has "a ball
       reached the gate late", the next dip comes before the feed ends and the robot parks empty (the light white).
       **Stop:** a ball still in after "(+0.6 s for a late ball)" → raise `lateBallGraceS`.
@@ -363,8 +363,8 @@ reject. Full TeamCode install (an XML changed), Activate.
       green that never clears after a volley or an eject → bring the log.
 - [ ] **Feed gate at 0.35** (19429's line, mentor 5 Dec; 0.75 from 1 Dec): Launch Test, gate shut holds a ball, opens cleanly.
 - [ ] **Spot 3's colour, NECTAR (log only so far):** Bench: Lane Full, a few red and a few blue NECTARs each parked at
-      spot 3 (the last ball of a load), POLLEN between; pull the log. **Good:** `/Lane/Spot3WouldReject` is 1 under
-      every wrong NECTAR and never under a POLLEN or our own NECTAR (`/ColorSensor3/HueDeg`: POLLEN read 84° to 90°
+      spot 3 (the last ball of a load), POLLEN between; pull the log. **Good:** `/Lane/FullSpotWouldReject` is 1 under
+      every wrong NECTAR and never under a POLLEN or our own NECTAR (`/FullSpotSensor/HueDeg`: POLLEN read 84° to 90°
       there on 1 Dec). Then a session lets spot 3 hold the feed gate shut on a wrong NECTAR.
 
 ## Turret encoder to a drive socket (both robots, before the State Championship from 10 Dec)

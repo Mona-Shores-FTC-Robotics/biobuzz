@@ -429,7 +429,7 @@ class LoopCost(unittest.TestCase):
         d = {
             '/ColorSensor/Watching': [(t, True) for t in frames],
             '/ColorSensor/Alpha': [(0.00, 0.05)],     # the entrance read at frame 0
-            '/ColorSensor3/Alpha': [(0.04, 0.05)],    # spot 3 read at frame 2
+            '/FullSpotSensor/Alpha': [(0.04, 0.05)],    # the full spot read at frame 2
             # Each loop's costs land in the next frame: frame 0's 6 ms at 0.02, frame 2's 7 ms at 0.06.
             '/Loop/Subsystem/ColorSensorSubsystemMs': [(0.02, 6.0), (0.04, 0.01), (0.06, 7.0)],
             '/Robot/LoopMs': [(0.02, 30.0), (0.04, 20.0), (0.06, 31.0)],
@@ -438,8 +438,8 @@ class LoopCost(unittest.TestCase):
         self.assertEqual(1, rows['entrance'][0])
         self.assertEqual(6.0, rows['entrance'][1])
         self.assertEqual(30.0, rows['entrance'][4])
-        self.assertEqual(1, rows['spot 3'][0])
-        self.assertEqual(7.0, rows['spot 3'][1])
+        self.assertEqual(1, rows['full spot'][0])
+        self.assertEqual(7.0, rows['full spot'][1])
         self.assertEqual(1, rows['neither'][0])
         self.assertEqual(20.0, rows['neither'][4])
         self.assertEqual(3, rows['all'][0])
@@ -472,6 +472,16 @@ class FullCheck(unittest.TestCase):
         rows = read_logs.fullcheck_rows(d)
         self.assertEqual({'full v2': 1, 'fifth v2': 1}, rows[0]['said'])
         self.assertEqual({'fifth v2': 0}, rows[1]['said'], 'FullV2 -1 is unavailable, not FULL')
+
+class RenamedKeys(unittest.TestCase):
+    """Logs from before the full-spot rename read with the new key names."""
+
+    def test_old_spot3_keys_read_as_full_spot(self):
+        self.assertEqual('/FullSpotSensor/Alpha', read_logs.renamed_key('/ColorSensor3/Alpha'))
+        self.assertEqual('/Lane/FullSpotFull', read_logs.renamed_key('/Lane/Spot3Full'))
+        self.assertEqual('/Lane/FullSpotWouldReject', read_logs.renamed_key('/Lane/Spot3WouldReject'))
+        self.assertEqual('/Lane/Full', read_logs.renamed_key('/Lane/Full'))
+
 
 if __name__ == '__main__':
     unittest.main()
