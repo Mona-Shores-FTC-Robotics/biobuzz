@@ -282,9 +282,11 @@ public final class RobotDifferences {
                     TurretSubsystem.homeSwitchMaxBandDeg = 16.0;
                 });
         differs(RobotIdentity.TEAM_20245,
-                "Shots sit to one side: turret aimed 7 degrees round from its mark, set by the mentor in Panels with"
-                        + " hood F and the home switch's zero (4 Dec 2026; 5 from 20 Nov, 6 before)",
-                () -> TurretSubsystem.aimOffsetDeg = 7.0);
+                "No aim offset until the turret's zero can be trusted again: the home switch's magnet was found not"
+                        + " centred (Brady, 5 Dec 2026), so the zeros the 7 (4 Dec) and Launch Test's 6 (5 Dec: 1 left /"
+                        + " 4 right, 86.7% at 1665, 52 in) were measured on are suspect. Re-measured once the magnet is"
+                        + " centred and the switch re-calibrated (doc/robot-todo.md; mentor's call, 5 Dec 2026)",
+                () -> TurretSubsystem.aimOffsetDeg = 0.0);
         differs(RobotIdentity.TEAM_20245,
                 "Firing arc not enforced in the TeleOp: the driver did not see why a shot was held back"
                         + " and the arc refused shots the driver wanted, so the driver makes the call"
