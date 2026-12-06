@@ -57,8 +57,13 @@ from z ~132, so POLLEN keeps more of the speed it was fed at: a slower feed shou
       5 NECTAR again and nudge the speed if NECTAR dropped. Restart Launch Test after each change so the log carries it.
       Write down power, speed and in/over/short. **Stop going lower** at the first POLLEN that pauses in the column or
       a stutter in the shot rhythm: POLLEN must leave the feeders at about 1.2 m/s or more just to climb to the flywheels.
+- [ ] **19429, 5 Dec 2026: feeder encoder fitted.** Its cable in the encoder socket beside the Expansion Hub's motor port 3;
+      `FeederSubsystem.encoderFitted` and `speedControl` are now on in the shared values, for both robots. Sloth Load, restart
+      the app, Basic Drive: the Robot page says "Feeder speed control: 2000 ticks/s (now …)" while feeding, and the Shot page's
+      last shot shows an F number. **Stop:** the Robot page says speed control gave up (cable not seated, or the encoder reads
+      backwards): check the cable, or turn `speedControl` off in Panels and tell a mentor.
 - [ ] **Then hold it as a speed.** Both robots' feeder encoder cables in the feeder motor's own socket (the turret's encoder
-      stays in the intake's); a `RobotDifferences` line turning `FeederSubsystem.encoderFitted` on for each. Read the feeder's
+      stays in the intake's); `FeederSubsystem.encoderFitted` on for both (the shared value since 5 Dec 2026). Read the feeder's
       ticks/s at the chosen power off 20245's log (`/Feeder/TicksPerSecond`), set `FeederSubsystem.feedTicksPerSecond` to
       it, turn `FeederSubsystem.speedControl` on, and repeat the 5 + 5. **Good:** the same in/over/short as on power, and
       the feeder's speed during a volley (`/Feeder/TicksPerSecond` against `/Feeder/TargetTicksPerSecond`) within about
@@ -334,7 +339,7 @@ reject. Full TeamCode install (an XML changed), Activate.
 - [ ] **Full holds until a feed (`fullHoldsUntilFeed`, 19429's line, 2 Dec 2026):** in the same runs, the light
       stays green from the first green to the volley, never dropping out on the drive back from a FLOWER. **Stop:**
       green that never clears after a volley or an eject → bring the log.
-- [ ] **Feed gate at 0.75** (19429's line, mentor 1 Dec): Launch Test, gate shut holds a ball, opens cleanly.
+- [ ] **Feed gate at 0.35** (19429's line, mentor 5 Dec; 0.75 from 1 Dec): Launch Test, gate shut holds a ball, opens cleanly.
 - [ ] **Spot 3's colour, NECTAR (log only so far):** Bench: Lane Full, a few red and a few blue NECTARs each parked at
       spot 3 (the last ball of a load), POLLEN between; pull the log. **Good:** `/Lane/Spot3WouldReject` is 1 under
       every wrong NECTAR and never under a POLLEN or our own NECTAR (`/ColorSensor3/HueDeg`: POLLEN read 84° to 90°

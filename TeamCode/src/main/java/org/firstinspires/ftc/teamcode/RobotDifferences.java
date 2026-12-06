@@ -9,7 +9,6 @@ import org.firstinspires.ftc.teamcode.opmodes.auto.LaunchCards;
 import org.firstinspires.ftc.teamcode.subsystems.BeamBreakSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.ColorSensorSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.FeedGateSubsystem;
-import org.firstinspires.ftc.teamcode.subsystems.FeederSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.FlowerStickSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.IndicatorSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.IntakeSubsystem;
@@ -192,8 +191,8 @@ public final class RobotDifferences {
 
 
         differs(RobotIdentity.TEAM_19429,
-                "Feed gate blocks at 0.75, not the shared 0.82 (mentor, 1 Dec 2026)",
-                () -> FeedGateSubsystem.blockingPosition = 0.75);
+                "Feed gate blocks at 0.35, not the shared 0.82 (mentor, 5 Dec 2026; 0.5 earlier that day, 0.75 from 1 Dec)",
+                () -> FeedGateSubsystem.blockingPosition = 0.35);
         differs(RobotIdentity.TEAM_19429,
                 "A second colour sensor at spot 3 of 4 (I2C bus 3) calls the lane full, the entrance sensor keeping"
                         + " colours, count and reject: its entrance full was wrong both ways in the 29 Nov Autos;"
@@ -247,10 +246,11 @@ public final class RobotDifferences {
                     FlowerPicker.stick.retractAfterBackIn = 13.0;
                 });
         differs(RobotIdentity.TEAM_19429,
-                "Rejects all NECTAR, both colours, everywhere, for now (mentor, 4 Dec 2026, after R-RightUnderHive of"
-                        + " 19:11 kept TIP 1's spilled red NECTAR). Was keepOwnNectarByDefault (mentor, 3 Dec 2026); an"
-                        + " Auto's NECTAR row starts OFF again and even ON rejects",
-                () -> ColorSensorSubsystem.rejectAllNectar = true);
+                "Keeps our own NECTAR when nothing has decided it this run (a TeleOp with no Auto before it, a"
+                        + " bench), as 20245; the other alliance's is still rejected, an Auto's NECTAR row starts ON"
+                        + " and still decides, and an Auto without the row runs POLLEN only (mentor, 5 Dec 2026; was"
+                        + " rejectAllNectar from 4 Dec, after R-RightUnderHive of 19:11 kept TIP 1's spilled red NECTAR)",
+                () -> ColorSensorSubsystem.keepOwnNectarByDefault = true);
         differs(RobotIdentity.TEAM_19429,
                 "No feed jam clear (mentor, 4 Dec 2026): its first run on a robot, R-RightUnderHive 18:46, called a"
                         + " slow two-piece feed after the long corridor drive stuck after 1.2 s and backed the lane"
@@ -285,13 +285,6 @@ public final class RobotDifferences {
                 "Shots sit to one side: turret aimed 7 degrees round from its mark, set by the mentor in Panels with"
                         + " hood F and the home switch's zero (4 Dec 2026; 5 from 20 Nov, 6 before)",
                 () -> TurretSubsystem.aimOffsetDeg = 7.0);
-        differs(RobotIdentity.TEAM_20245,
-                "Feeder encoder fitted and the feed held at a speed (FeederSubsystem.feedTicksPerSecond) instead of a"
-                        + " power, so each ball leaves at the same speed whatever the battery (mentor, 4 Dec 2026, Panels)",
-                () -> {
-                    FeederSubsystem.encoderFitted = true;
-                    FeederSubsystem.speedControl = true;
-                });
         differs(RobotIdentity.TEAM_20245,
                 "Firing arc not enforced in the TeleOp: the driver did not see why a shot was held back"
                         + " and the arc refused shots the driver wanted, so the driver makes the call"
