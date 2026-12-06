@@ -140,12 +140,14 @@ public class FeederSubsystem implements Subsystem {
 
     /**
      * With {@link #speedControl}: the feeder's speed while feeding and standing by, encoder ticks per
-     * second (384.5 a turn). Toward the launcher whatever {@link #reversed} says. Full power ran 20245's
-     * feeder at 2,500 to 2,600 ticks/s on a fresh battery (3 Dec 2026) and about 2,060 at 10.6 V
-     * (4 Nov), so a speed loop can hold up to about 2,000 to the end of a match. 2,000 is where to
-     * start, not a measurement: the launch test that finds the speed both balls go in at sets it.
+     * second (384.5 a turn). Toward the launcher whatever {@link #reversed} says. 2,600 for States
+     * (mentor, 6 Dec 2026): 20245's speed sweep on 4-5 Dec counted few shots below about 1,400 and its
+     * cleanest volleys at 2,300 to 2,600, a faster feed needed less trim, and at 2,600 the loop held
+     * 2,560 to 2,620 across about 70 feeds of 5 Dec (batteries 11.2 to 11.8 V; on a battery sagging
+     * under 10 V it fell to about 1,800 to 2,100). At 2,000 a POLLEN stalled short of the flywheels in
+     * the launch guide v5's leaves (5 Dec video).
      */
-    public static double feedTicksPerSecond = 2000.0;
+    public static double feedTicksPerSecond = 2600.0;
 
     /** Speed mode's encoder check: this long driven with the encoder reading under {@link #MOVING_TICKS_PER_SECOND}, ms. */
     static final double ENCODER_SILENT_MS = 500.0;
