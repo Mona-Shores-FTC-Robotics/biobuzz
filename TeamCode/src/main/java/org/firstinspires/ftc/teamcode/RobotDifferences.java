@@ -345,6 +345,11 @@ public final class RobotDifferences {
                         + " the 6 Dec 2026 logs, and on 19429's bench the same beam held the 4th steady (mentor, 6 Dec 2026)",
                 () -> ColorSensorSubsystem.intakeBackCallsFull = true);
         differs(RobotIdentity.TEAM_20245,
+                "Full holds until the feed gate opens or an eject, as 19429's does: on 19429's bench of 6 Dec 2026 20:42"
+                        + " the back beam dropped and came back about 60 times under a still 4th ball, and without the hold"
+                        + " 20245's light and intake would follow each dropout (mentor, 7 Dec 2026)",
+                () -> ColorSensorSubsystem.fullHoldsUntilFeed = true);
+        differs(RobotIdentity.TEAM_20245,
                 "New transfer's feed gate: blocks at 0, open to feed at 0.4 (mentor, 2 Dec 2026; 0.2 blocked at first)",
                 () -> {
                     FeedGateSubsystem.blockingPosition = 0.0;
