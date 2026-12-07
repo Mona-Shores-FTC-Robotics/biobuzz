@@ -70,7 +70,7 @@ Three layers, each written in exactly one place:
   `ColorSensorSubsystem.fullSpotCallsFull` on (a robot's `RobotDifferences` line, 19429's from 1 Dec 2026), the second
   colour sensor over the 4th ball's resting place, the full spot (`DeviceNames.LANE_COLOR_SENSOR`, an optional device) calls full in the entrance
   sensor's place (with `ColorSensorSubsystem.fullSpotOrEntranceFull` on, either sensor's held
-  piece is full; with `fullHoldsUntilFeed` on, 19429's, a full lane stays full until the feed gate opens, an eject, or neither
+  piece is full; with `fullHoldsUntilFeed` on (both robots; 20245's from 7 Dec 2026), a full lane stays full until the feed gate opens, an eject, or neither
   sensor has seen a piece for `fullReleaseEmptyS`); the entrance sensor keeps colours, the lane count and the reject, and its own full is logged beside
   the full spot's (`/Lane/EntranceFull`, `/Lane/FullSpotFull`). The full spot also judges each piece's colour as the reject would, log
   only (`/Lane/FullSpotWouldReject`): nothing acts on it until a bench with NECTAR at the full spot shows it separates them. With `ColorSensorSubsystem.intakeBackCallsFull` on (a robot's `RobotDifferences` line; both robots from 6 Dec 2026),
