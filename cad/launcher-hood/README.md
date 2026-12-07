@@ -38,7 +38,9 @@ twice. Every other hood here keeps its one row (`SWITCH_HOLE_ROWS` in `parts.py`
 
 ## Hood T: F one degree more upright, for 40 to 62 in (7 Dec 2026)
 
-**Print T.** `print/T_two_zone_14p5_under_17p5deg_crease_30mm.stl`, lettered HOOD T, 14.5°/17.5°, 7 DEC 2026: 14.5°
+**An experiment: K stays on the robots until T has beaten it there.** On T a POLLEN crosses the crease, which it
+does not on K, where POLLEN is 32 of 32 and 36 of 36; `doc/robot-todo.md` has the check on 19429's F that comes
+before fitting T. `print/T_two_zone_14p5_under_17p5deg_crease_30mm.stl`, lettered HOOD T, 14.5°/17.5°, 7 DEC 2026: 14.5°
 under NECTAR, 17.5° under POLLEN, the crease where F has it, 30 mm under the lip. It has not been on a robot.
 
 What it is built on, all from 20245's LAUNCHING DATA sheet of 5 and 6 Dec 2026 and the logs of those nights

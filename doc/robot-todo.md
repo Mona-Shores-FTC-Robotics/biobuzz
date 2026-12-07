@@ -64,6 +64,10 @@ says what it decides. Take a line off here when its item below is done.
 
 ## Hood T (7 Dec 2026, 20245 first, HIVE upright, feed 2600, no leaves; `cad/launcher-hood/`; every test a row in LAUNCHING DATA)
 
+- [ ] **Before T goes on any robot: POLLEN across a crease, on 19429's hood F.** F's crease is where T's is, and a
+      POLLEN crosses it. POLLEN only, 8 volleys of 4 at about 53 in, at F's usual speed (not 40 in: F's 18.5° face
+      does not score from there). **Good:** 30 of 32 or better → crossing the crease is fine, go on to T.
+      **Stop:** misses both high and low → T is not fitted; K and the NECTAR boost stay. Say the count on the PR.
 - [ ] **Before T is printed, or while it prints: where NECTAR's scuff ends on K.** Measure down K's face from the
       lip to the top of NECTAR's mark. **Good (T's case holds):** the mark reaches the bend, 55 mm under the lip,
       or passes it. **Stop:** it ends clearly below the bend → say the number on the PR; something other than the
