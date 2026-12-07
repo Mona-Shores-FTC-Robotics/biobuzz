@@ -190,9 +190,9 @@
 
             <!-- The gate beam (mentor, 3 Dec 2026: wired as 19429's): the receiver in this
                  hub's digital connector 4-5, read on 5; its emitter powered from 6-7.
-                 Bench: Beams shows it; the robot uses it only once 20245's
-                 RobotDifferences line turns BeamBreakSubsystem.throatFitted (and
-                 throatBehindGate) on, after the bench check. If it never changes, try port="4". -->
+                 Bench: Beams shows it; 20245's RobotDifferences line turns
+                 BeamBreakSubsystem.throatFitted and throatBehindGate on (7 Dec 2026).
+                 If it never changes in Bench: Beams, try port="4". -->
             <DigitalDevice name="gateBeam" port="5" />
 
         </LynxModule>
