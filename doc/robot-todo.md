@@ -266,6 +266,12 @@ operator's seat and from the coach's spot.
       in big amber under the trims and the others on a small amber `also:` line, the footer still on screen,
       no line wrapped. **Stop:** anything cut off at the bottom or wrapped → photograph the screen.
 
+## An Auto's FLOWER stick comes in on a turn (6 Dec 2026, either robot, R-Solo; PR: stick up on a turn)
+
+- [ ] R-Solo: after the SCORING FLOWER pick the stick is up before the robot faces the LOADING ZONE, and stays up through
+      the catch-spot volley; the NECTAR light comes on only after that volley.
+- [ ] The WALL FLOWER pick's straight back-out still keeps the stick down to 16 in (the 4th piece still gets in).
+
 ## The back beam calls full, a 5th by the intake beams, the gate beam latched (6 Dec 2026, both robots, Basic Drive; PR: intake back beam calls full)
 
 - [ ] 19429 and 20245: feed one ball at a time, 5 s apart, up to 4. The light goes green only at the 4th

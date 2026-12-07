@@ -98,6 +98,13 @@ public final class FlowerPicker extends GrabRoutine {
          * {@link #retractAfterBackIn}.
          */
         public double autoRetractAfterBackIn = 16.0;
+        /**
+         * In an Auto's {@code PickFlower}, degrees: the stick also comes in once the robot has turned this far from its
+         * heading as the pick ended, either way, whatever {@link #autoRetractAfterBackIn} says (mentor, 6 Dec 2026: R-Solo
+         * turned to the LOADING ZONE with the stick down, its drive from the SCORING FLOWER too short to clear 16 in).
+         * A straight back-out keeps the full distance. NaN or not positive: distance only. The button pick never turns it in.
+         */
+        public double autoRetractAfterTurnDeg = 45.0;
     }
 
     /** See {@link Stick}. */
@@ -744,7 +751,8 @@ public final class FlowerPicker extends GrabRoutine {
     private void retractWhenClear() {
         double contact = nn(push.contactStandoffIn);
         double nearest = Math.max(contact, closestOnInIn(flower.x, flower.y, contact));
-        robot.flowerStick.retractWhenClear(flower.x, flower.y, nearest + retractAfterBackInUse());
+        robot.flowerStick.retractWhenClear(flower.x, flower.y, nearest + retractAfterBackInUse(),
+                inAuto() ? stick.autoRetractAfterTurnDeg : Double.NaN);
     }
 
     @Override protected double prepMs() { return stick.stickDownMs; }

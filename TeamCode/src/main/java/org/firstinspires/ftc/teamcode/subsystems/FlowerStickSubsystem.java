@@ -117,6 +117,9 @@ public class FlowerStickSubsystem implements Subsystem {
     private double clearX;
     private double clearY;
     private double clearIn;
+    // ... or once the robot has turned clearTurnRad from clearHeadingRad (NaN: no turn rule).
+    private double clearHeadingRad = Double.NaN;
+    private double clearTurnRad = Double.NaN;
     // A pending retractAfter: the stick comes in at this System.currentTimeMillis, or -1 for none.
     private long retractAtMs = -1;
 
@@ -161,12 +164,25 @@ public class FlowerStickSubsystem implements Subsystem {
      * {@link #toggle}) replaces it, so the operator's button always wins.
      */
     public void retractWhenClear(double x, double y, double inches) {
+        retractWhenClear(x, y, inches, Double.NaN);
+    }
+
+    /**
+     * {@link #retractWhenClear(double, double, double)}, or sooner, once the robot has turned {@code turnDeg} from its
+     * heading now, either way (NaN or not positive: no turn rule; no pose: none either). An Auto's FLOWER pick: the
+     * stick stays down on a straight back-out to help the 4th piece in, but never swings round with the robot (mentor,
+     * 6 Dec 2026: R-Solo turned to the LOADING ZONE with the stick still down, its drive too short to clear the distance).
+     */
+    public void retractWhenClear(double x, double y, double inches, double turnDeg) {
         if (!out) return;
         retractAtMs = -1;
         waitingToClear = true;
         clearX = x;
         clearY = y;
         clearIn = inches;
+        Pose pose = drive.pose();
+        clearHeadingRad = pose == null ? Double.NaN : pose.heading();
+        clearTurnRad = turnDeg > 0 ? Math.toRadians(turnDeg) : Double.NaN;
     }
 
     /**
@@ -291,7 +307,8 @@ public class FlowerStickSubsystem implements Subsystem {
             return;
         }
         long now = System.currentTimeMillis();
-        if (waitingToClear && clearOf(drive.pose(), clearX, clearY, clearIn)) {
+        if (waitingToClear && (clearOf(drive.pose(), clearX, clearY, clearIn)
+                || turnedPast(drive.pose(), clearHeadingRad, clearTurnRad))) {
             waitingToClear = false;
             askOut(false);
         }
@@ -370,6 +387,17 @@ public class FlowerStickSubsystem implements Subsystem {
      */
     static boolean clearOf(Pose pose, double x, double y, double inches) {
         return pose == null || Math.hypot(pose.x() - x, pose.y() - y) >= inches;
+    }
+
+    /**
+     * Whether {@code pose}'s heading is at least {@code turnRad} from {@code fromRad}, either way, wrapped. NaN for
+     * either, or no pose: never (the distance rule still brings the stick in). Pure, so the test can pin it down.
+     */
+    static boolean turnedPast(Pose pose, double fromRad, double turnRad) {
+        if (pose == null || Double.isNaN(fromRad) || Double.isNaN(turnRad)) return false;
+        double d = pose.heading() - fromRad;
+        d = Math.atan2(Math.sin(d), Math.cos(d));
+        return Math.abs(d) >= turnRad;
     }
 
     /**
