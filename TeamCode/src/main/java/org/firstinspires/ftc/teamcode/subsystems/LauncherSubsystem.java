@@ -205,6 +205,8 @@ public class LauncherSubsystem implements Subsystem {
      * bench before a robot's {@code RobotDifferences} line keeps it (mentor, 7 Dec 2026: "automate as much as we can";
      * tonight's 20245 logs never called a POLLEN a NECTAR, while a real NECTAR is labelled only about half the time,
      * which is the safe way to be wrong). NaN or below 0 counts as 0, capped at {@link #MAX_NECTAR_BOOST_TPS}.
+     * Above 0 it is the switch, and the boost itself comes from the range rows below
+     * ({@link #nectarInLaneBoost(double)}); this number is used only where they give none.
      */
     public static double nectarInLaneBoostTicksPerSecond = 0.0;
 
@@ -212,6 +214,59 @@ public class LauncherSubsystem implements Subsystem {
     public static double nectarInLaneBoost() {
         double boost = nectarInLaneBoostTicksPerSecond;
         if (!(boost > 0.0)) return 0.0;
+        return Math.min(boost, MAX_NECTAR_BOOST_TPS);
+    }
+
+    /*
+     * The automatic boost by range: rows of (range from the turret axis, boost), read as the speed table's rows are
+     * (straight lines between rows, the end rows held past the ends). A NECTAR on hood K needs more over POLLEN's
+     * speed close in than far out (LAUNCHING DATA, 20245, 6 Dec 2026: at 40 in POLLEN scored 32 of 32 at about
+     * 1560 and NECTAR fell short twice in 7 at 1645, so over +85; at 53 in POLLEN 36 of 36 at about 1600 and
+     * NECTAR in at about 1640, +40; R-Solo's lone NECTAR at about 45 in needed +100; in the 62 in corner one speed
+     * scored both). First guesses from those, to be refit from PPNP volleys at each range (doc/robot-todo.md).
+     * A row's boost must be above 0; NaN on either number: no row.
+     */
+    /** Boost row 1: range from the turret axis, inches. */
+    public static double nectarBoostRow1RangeIn = 40.0;
+    /** Boost row 1: the automatic boost there, ticks per second. */
+    public static double nectarBoostRow1TicksPerSecond = 100.0;
+    /** As row 1. */
+    public static double nectarBoostRow2RangeIn = 45.0;
+    /** As row 1. */
+    public static double nectarBoostRow2TicksPerSecond = 100.0;
+    /** As row 1. */
+    public static double nectarBoostRow3RangeIn = 50.0;
+    /** As row 1. */
+    public static double nectarBoostRow3TicksPerSecond = 60.0;
+    /** As row 1. */
+    public static double nectarBoostRow4RangeIn = 62.0;
+    /** As row 1. */
+    public static double nectarBoostRow4TicksPerSecond = 20.0;
+
+    /** The boost rows copied out of the fields, so a lookup allocates nothing. Loop thread only. */
+    private static final double[] BOOST_RANGES = new double[4];
+    private static final double[] BOOSTS = new double[4];
+
+    /**
+     * The automatic NECTAR boost at {@code rangeIn}, ticks per second: 0 while {@link #nectarInLaneBoost()} is 0
+     * (that number is the on switch); else the boost rows' answer for the range, held at the end rows, capped at
+     * {@link #MAX_NECTAR_BOOST_TPS}; and {@link #nectarInLaneBoost()} itself where the rows give none (no range, no
+     * usable row, or a range further than {@link LaunchSpeedTable#trustBeyondIn} past them). Pure.
+     */
+    public static double nectarInLaneBoost(double rangeIn) {
+        double flat = nectarInLaneBoost();
+        if (!(flat > 0.0)) return 0.0;
+        BOOST_RANGES[0] = nectarBoostRow1RangeIn;
+        BOOSTS[0] = nectarBoostRow1TicksPerSecond;
+        BOOST_RANGES[1] = nectarBoostRow2RangeIn;
+        BOOSTS[1] = nectarBoostRow2TicksPerSecond;
+        BOOST_RANGES[2] = nectarBoostRow3RangeIn;
+        BOOSTS[2] = nectarBoostRow3TicksPerSecond;
+        BOOST_RANGES[3] = nectarBoostRow4RangeIn;
+        BOOSTS[3] = nectarBoostRow4TicksPerSecond;
+        if (!LaunchSpeedTable.trusted(BOOST_RANGES, BOOSTS, rangeIn, 0.0, LaunchSpeedTable.trustBeyondIn)) return flat;
+        double boost = LaunchSpeedTable.interpolate(BOOST_RANGES, BOOSTS, rangeIn, 0.0);
+        if (!(boost > 0.0)) return flat;
         return Math.min(boost, MAX_NECTAR_BOOST_TPS);
     }
 

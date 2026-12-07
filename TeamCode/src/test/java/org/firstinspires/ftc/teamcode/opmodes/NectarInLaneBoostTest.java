@@ -12,9 +12,57 @@ public class NectarInLaneBoostTest {
     private static final double EPS = 1e-9;
     private final double saved = LauncherSubsystem.nectarInLaneBoostTicksPerSecond;
 
+    private final double[] savedRows = {
+            LauncherSubsystem.nectarBoostRow1RangeIn, LauncherSubsystem.nectarBoostRow1TicksPerSecond,
+            LauncherSubsystem.nectarBoostRow2RangeIn, LauncherSubsystem.nectarBoostRow2TicksPerSecond,
+            LauncherSubsystem.nectarBoostRow3RangeIn, LauncherSubsystem.nectarBoostRow3TicksPerSecond,
+            LauncherSubsystem.nectarBoostRow4RangeIn, LauncherSubsystem.nectarBoostRow4TicksPerSecond};
+
     @After
     public void restore() {
         LauncherSubsystem.nectarInLaneBoostTicksPerSecond = saved;
+        LauncherSubsystem.nectarBoostRow1RangeIn = savedRows[0];
+        LauncherSubsystem.nectarBoostRow1TicksPerSecond = savedRows[1];
+        LauncherSubsystem.nectarBoostRow2RangeIn = savedRows[2];
+        LauncherSubsystem.nectarBoostRow2TicksPerSecond = savedRows[3];
+        LauncherSubsystem.nectarBoostRow3RangeIn = savedRows[4];
+        LauncherSubsystem.nectarBoostRow3TicksPerSecond = savedRows[5];
+        LauncherSubsystem.nectarBoostRow4RangeIn = savedRows[6];
+        LauncherSubsystem.nectarBoostRow4TicksPerSecond = savedRows[7];
+    }
+
+    private static void rows(double r1, double b1, double r2, double b2, double r3, double b3, double r4, double b4) {
+        LauncherSubsystem.nectarBoostRow1RangeIn = r1;
+        LauncherSubsystem.nectarBoostRow1TicksPerSecond = b1;
+        LauncherSubsystem.nectarBoostRow2RangeIn = r2;
+        LauncherSubsystem.nectarBoostRow2TicksPerSecond = b2;
+        LauncherSubsystem.nectarBoostRow3RangeIn = r3;
+        LauncherSubsystem.nectarBoostRow3TicksPerSecond = b3;
+        LauncherSubsystem.nectarBoostRow4RangeIn = r4;
+        LauncherSubsystem.nectarBoostRow4TicksPerSecond = b4;
+    }
+
+    @Test
+    public void byRangeStraightLinesBetweenRowsAndHeldPastTheEnds() {
+        LauncherSubsystem.nectarInLaneBoostTicksPerSecond = 100.0;
+        rows(40, 100, 45, 100, 50, 60, 62, 20);
+        assertEquals(100.0, LauncherSubsystem.nectarInLaneBoost(42.0), EPS);
+        assertEquals(80.0, LauncherSubsystem.nectarInLaneBoost(47.5), EPS);
+        assertEquals(40.0, LauncherSubsystem.nectarInLaneBoost(56.0), EPS);
+        assertEquals(100.0, LauncherSubsystem.nectarInLaneBoost(36.0), EPS);
+        assertEquals(20.0, LauncherSubsystem.nectarInLaneBoost(66.0), EPS);
+    }
+
+    @Test
+    public void offStaysOffAndTheFlatNumberCoversNoRange() {
+        rows(40, 100, 45, 100, 50, 60, 62, 20);
+        LauncherSubsystem.nectarInLaneBoostTicksPerSecond = 0.0;
+        assertEquals(0.0, LauncherSubsystem.nectarInLaneBoost(50.0), EPS);
+        LauncherSubsystem.nectarInLaneBoostTicksPerSecond = 70.0;
+        assertEquals(70.0, LauncherSubsystem.nectarInLaneBoost(Double.NaN), EPS);
+        assertEquals(70.0, LauncherSubsystem.nectarInLaneBoost(200.0), EPS);
+        rows(Double.NaN, 100, Double.NaN, 100, Double.NaN, 60, Double.NaN, 20);
+        assertEquals(70.0, LauncherSubsystem.nectarInLaneBoost(50.0), EPS);
     }
 
     @Test
