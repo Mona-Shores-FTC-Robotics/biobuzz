@@ -39,6 +39,8 @@ lane and on the operator's Cross). 19429 starts from it on its own K hood; a rob
    on the camera's range; Circle is unchanged. Check the turn, the tag-view offset, and that a pose gone wrong finds
    the tags; its PR lists the numbers to set.
 
+**B. Turret: 360 aim (20245, then 19429).** 19429's checks: [19429's turret with no firing arc](#19429s-turret-with-no-firing-arc-7-dec-2026-19429-basic-drive-hive-upright), cables first.
+
 **B. 20245 turret: 360 aim.** Circle in AIM turns only the turret ([20245's turret with no firing arc](#20245s-turret-with-no-firing-arc-6-dec-2026-20245-basic-drive-hive-upright)).
    Decides whether the no-arc turret is safe to drive in a match. Also [the hold and the aim offset](#20245s-turret-aims-from-two-tags-only-back-on-kp-002-5-dec-2026-20245-basic-drive-hive-upright-pr-turret-aims-from-two-tags).
 
@@ -100,6 +102,22 @@ turret, the shortest way round, and LOCKED turns the chassis.
       no jump as the aim passes 180 deg.
 - [ ] **A home-switch pass mid-match:** in AIM, turn so the magnet crosses the switch several times. **Good:** the
       aim does not jump; the log's `/Turret/SwitchCorrectionDeg` stays within 1 deg (#956).
+
+## 19429's turret with no firing arc (7 Dec 2026, 19429, Basic Drive, HIVE upright)
+
+19429 now has 20245's 180 deg limits each side (its `RobotDifferences` line, set before a bench check), so Circle in
+AIM turns only the turret, the shortest way round. **Stop** on any of these: remove the line, and 19429 is back on the
+shared 90 deg arc.
+
+- [ ] **Cables first:** by hand, power off, turn the turret a full turn each way from its mark. **Good:** nothing
+      pulls, snags or winds up. **Stop:** a cable tightens.
+- [ ] **Aim behind:** AIM, drive so the CELL is behind the robot, hold Circle. **Good:** the turret turns the short
+      way, holds on the CELL, and the volley goes in, clear of the robot. **Stop:** it turns the long way, or a ball
+      hits the robot.
+- [ ] **Across the back:** turn the robot slowly through a full turn with AIM on. **Good:** the turret follows, with
+      no jump as the aim passes 180 deg.
+- [ ] **A home-switch pass mid-match:** in AIM, turn so the magnet crosses the switch several times. **Good:** the
+      aim does not jump; the log's `/Turret/SwitchCorrectionDeg` stays within 1 deg.
 
 ## Square faces the HIVE and shoots (7 Dec 2026, 20245 first, Basic Drive, HIVE upright; PR: Square faces the HIVE)
 
