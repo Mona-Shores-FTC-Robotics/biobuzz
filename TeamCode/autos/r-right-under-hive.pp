@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "timestamp": "2026-12-05T12:24:49.702Z",
+  "timestamp": "2026-12-07T17:23:38.172Z",
   "startPoint": {
     "x": 55.6,
     "y": 7.7,
@@ -897,7 +897,7 @@
     {
       "id": "right-left-park-late",
       "color": "#9c755f",
-      "name": "TIP 3 fired late: R_LEFT_EXIT curving across to R_LOW_PARK (no turn, rounded corner, parked lower)",
+      "name": "TIP 3 fired late: R_LEFT_EXIT curving across to R_HIGH_PARK (no turn, rounded corner, up at LEFT_PARK: L parks by the wall)",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
@@ -906,16 +906,16 @@
       "kind": "atomic",
       "endPoint": {
         "x": 14.5,
-        "y": 110
+        "y": 120
       },
       "controlPoints": [
         {
           "x": 61.5,
-          "y": 110
+          "y": 114
         },
         {
           "x": 40,
-          "y": 110
+          "y": 120
         }
       ],
       "heading": {
@@ -974,7 +974,7 @@
     {
       "id": "right-left-park",
       "color": "#9c755f",
-      "name": "NECTAR 2 lane clear: R_LEFT_EXIT curving across to R_LOW_PARK (no turn, rounded corner, parked lower)",
+      "name": "NECTAR 2 lane clear: R_LEFT_EXIT curving across to R_HIGH_PARK (no turn, rounded corner, up at LEFT_PARK: L parks by the wall)",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
@@ -983,16 +983,16 @@
       "kind": "atomic",
       "endPoint": {
         "x": 14.5,
-        "y": 110
+        "y": 120
       },
       "controlPoints": [
         {
           "x": 61.5,
-          "y": 110
+          "y": 114
         },
         {
           "x": 40,
-          "y": 110
+          "y": 120
         }
       ],
       "heading": {
@@ -3469,9 +3469,9 @@
         102,
         95.7
       ],
-      "R_LOW_PARK": [
+      "R_HIGH_PARK": [
         14.5,
-        110,
+        120,
         95.7
       ]
     },
@@ -3527,9 +3527,9 @@
       "exit-park-19": "RIGHT_PARK_WALL",
       "exit-park-20": "RIGHT_PARK_WALL",
       "start-hive": "RIGHT_AUTO_HIVE",
-      "right-left-park": "R_LOW_PARK",
+      "right-left-park": "R_HIGH_PARK",
       "tip2-left-park": "LEFT_PARK",
-      "right-left-park-late": "R_LOW_PARK",
+      "right-left-park-late": "R_HIGH_PARK",
       "garden-sweep": "GARDEN_SWEEP_END",
       "garden-sweep-2": "GARDEN_SWEEP_END",
       "right-left-park-up": "R_LEFT_EXIT",
