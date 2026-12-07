@@ -2676,6 +2676,8 @@ public final class AutoSim {
             boolean wholeFeed = BeldingCalibration.on && count == Integer.MAX_VALUE
                     && launchAllsStarted++ > 0 && !BeamBreakSubsystem.throatFitted && BeldingCalibration.wholeFeed(feedLuck);
             shotsAtStep = shotsFired;
+            // LaunchOneAimed adds master's NECTAR boost for its range, as LaunchCards does.
+            body.boostNectar = aimedOne;
             spinUp();
             fireStepBegins();
             firing = true;
@@ -2740,6 +2742,7 @@ public final class AutoSim {
                     .setEnd(end -> {
                         firing = false;
                         gateOpenAt = Double.NaN;
+                        body.boostNectar = false;
                     });
         }
 
