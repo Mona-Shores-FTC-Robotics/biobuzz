@@ -280,7 +280,7 @@ public class LaunchCardsTest {
         assertEquals(0.4, timeOf(first("feed")), 0.05);
         assertTrue("the boost comes off after the feed ends: " + log, log.indexOf("endBoost") > log.indexOf(first("idle")));
         assertTrue(notes.toString(), notes.stream().anyMatch(n -> n.startsWith("LaunchOneAimed opened the gate")
-                && n.endsWith("NECTAR boost 110 ticks/s")));
+                && n.endsWith("NECTAR boost by range on (the launcher line has it)")));
     }
 
     @Test
@@ -292,7 +292,7 @@ public class LaunchCardsTest {
         run(cards.launchOneAimed(shot), 5);
         assertEquals("spinUp", log.get(0));
         assertTrue(log.toString(), log.stream().noneMatch(e -> e.startsWith("spinUpBoosted")));
-        assertTrue(notes.toString(), notes.stream().anyMatch(n -> n.endsWith("NECTAR boost 0 ticks/s")));
+        assertTrue(notes.toString(), notes.stream().anyMatch(n -> n.endsWith("no NECTAR boost")));
         cards.spinUpForNectar();
         assertTrue("no pre-spin either: " + log, log.stream().noneMatch(e -> e.startsWith("spinUpBoosted")));
     }

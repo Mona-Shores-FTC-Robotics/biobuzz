@@ -261,8 +261,8 @@ public class LauncherSubsystem implements Subsystem {
      * The operator's held NECTAR boost at {@code rangeIn}, ticks per second: the same as the automatic one would be
      * there (mentor, 7 Dec 2026: the button acts as a NECTAR in the lane, so holding it on a volley the tracker
      * already boosts changes nothing), the boost rows' answer, with {@link #nectarBoost()} where they give none.
-     * 0 while {@link #nectarBoost()} is 0 (the button does nothing). An Auto's {@code LaunchOneAimed} keeps the flat
-     * {@link #nectarBoost()}. Pure.
+     * 0 while {@link #nectarBoost()} is 0 (the button does nothing). An Auto's {@code LaunchOneAimed} takes the same by its
+     * range. Pure.
      */
     public static double nectarBoost(double rangeIn) {
         return byRange(rangeIn, nectarBoost());

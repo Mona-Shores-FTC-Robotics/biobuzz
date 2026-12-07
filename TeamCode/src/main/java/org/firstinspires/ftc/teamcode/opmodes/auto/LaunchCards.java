@@ -469,8 +469,13 @@ public final class LaunchCards {
                 }
             }
 
-            /** {@code boost}: {@code LaunchOneAimed}'s, added on top of the table's speed; 0 for every other launch. */
-            private void spinUpAtRange(double range, String where, double boost) {
+            /**
+             * {@code boost}: {@code LaunchOneAimed}'s, added on top of the table's speed; 0 for every other launch.
+             * Above 0 it becomes the NECTAR boost for this range ({@code LauncherSubsystem.nectarBoost(range)}, the
+             * TeleOp's by-range boost; the flat number where the rows give none).
+             */
+            private void spinUpAtRange(double range, String where, double requestedBoost) {
+                double boost = requestedBoost > 0.0 ? LauncherSubsystem.nectarBoost(range) : 0.0;
                 // A volley that can only be POLLEN (the intake rejects every NECTAR this Auto, and this
                 // is not LaunchOneAimed's NECTAR) takes POLLEN's own speed once a robot has measured it.
                 boolean pollenOnly = boost == 0.0 && !robot.colorSensor.keepsOwnNectar();
@@ -687,8 +692,9 @@ public final class LaunchCards {
      * from home only where home points at the CELL; anywhere else, as for any other {@link AimedShot#refusal()}, the
      * card ends with nothing fed and the piece still in the lane, and it says why. Does not count toward {@code Empty}.
      *
-     * <p>Its speed is the launch speed plus {@link LauncherSubsystem#nectarBoostTicksPerSecond} (the piece is the human
-     * player's NECTAR, which leaves slower than a POLLEN): asked for as the card starts, so "at speed" is the boosted
+     * <p>Its speed is the launch speed plus the NECTAR boost for its range ({@link LauncherSubsystem#nectarBoost(double)},
+     * the TeleOp's by-range boost; {@link LauncherSubsystem#nectarBoostTicksPerSecond} its on switch and the boost where
+     * the rows give none; the piece is the human player's NECTAR, which leaves slower than a POLLEN): asked for as the card starts, so "at speed" is the boosted
      * speed and the gate never opens at the plain one, and taken off as the card ends, however it ends, so the next
      * volley gets the plain speed. The gate's log line states the boost.
      */
@@ -727,9 +733,10 @@ public final class LaunchCards {
                         return;
                     }
                     if (!speedReady() || (aiming && !shot.onTarget())) return;
-                    note.accept(String.format(Locale.US, "LaunchOneAimed opened the gate, %s, %.2f s after it started%s, NECTAR boost %.0f ticks/s",
+                    note.accept(String.format(Locale.US, "LaunchOneAimed opened the gate, %s, %.2f s after it started%s, %s",
                             aiming ? "the turret on target" : "the turret at home, which points at the CELL",
-                            secondsNow.getAsDouble() - startedAt[0], aheadOfSpeed(), boost[0]));
+                            secondsNow.getAsDouble() - startedAt[0], aheadOfSpeed(),
+                            boost[0] > 0.0 ? "NECTAR boost by range on (the launcher line has it)" : "no NECTAR boost"));
                     volley.begin(secondsNow.getAsDouble(), false);
                 })
                 .setDone(() -> refused[0] || volley.done(secondsNow.getAsDouble()))
