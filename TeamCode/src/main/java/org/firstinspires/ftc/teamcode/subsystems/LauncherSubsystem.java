@@ -287,10 +287,32 @@ public class LauncherSubsystem implements Subsystem {
         BOOSTS[3] = nectarBoostRow4TicksPerSecond;
         BOOST_RANGES[4] = nectarBoostRow5RangeIn;
         BOOSTS[4] = nectarBoostRow5TicksPerSecond;
-        if (!LaunchSpeedTable.trusted(BOOST_RANGES, BOOSTS, rangeIn, 0.0, LaunchSpeedTable.trustBeyondIn)) return flat;
+        if (!boostRangeTrusted(rangeIn)) return flat;
         double boost = LaunchSpeedTable.interpolate(BOOST_RANGES, BOOSTS, rangeIn, 0.0);
         if (!(boost > 0.0)) return flat;
         return Math.min(boost, MAX_NECTAR_BOOST_TPS);
+    }
+
+    /**
+     * Whether the boost rows answer for {@code rangeIn} (already capped): within {@link LaunchSpeedTable#trustBeyondIn}
+     * of the first and last rows, except that with a range cap ({@link LaunchSpeedTable#capRangeIn}) every range past
+     * the last row is answered by it, held: the cap has already dealt with a far bad pose, and rows that end short of
+     * the cap (20245's, which stop at 45 in) hold their last boost out to it. NaN range or no row: false.
+     */
+    private static boolean boostRangeTrusted(double rangeIn) {
+        if (Double.isNaN(rangeIn)) return false;
+        double lo = Double.NaN;
+        double hi = Double.NaN;
+        for (int i = 0; i < BOOST_RANGES.length; i++) {
+            if (!LaunchSpeedTable.usable(BOOST_RANGES[i], BOOSTS[i])) continue;
+            if (Double.isNaN(lo) || BOOST_RANGES[i] < lo) lo = BOOST_RANGES[i];
+            if (Double.isNaN(hi) || BOOST_RANGES[i] > hi) hi = BOOST_RANGES[i];
+        }
+        if (Double.isNaN(lo)) return false;
+        double beyond = LaunchSpeedTable.trustBeyondIn;
+        if (!(beyond >= 0.0) || Double.isInfinite(beyond)) beyond = 0.0;
+        if (rangeIn < lo - beyond) return false;
+        return !Double.isNaN(LaunchSpeedTable.capRangeIn) || rangeIn <= hi + beyond;
     }
 
     /** How close each wheel must be to its own target, ticks per second, to count as at speed. */
