@@ -107,12 +107,12 @@ the CELL at speed. The left stick still drives. Every number below is a starting
       swinging past and stops within about 1.5°; the left stick still drives while it turns. **Bad** (swings past):
       lower `chassisAimMaxTurn`; (stalls short): raise `chassisAimMinTurn` (Square uses the chassis aim's gains).
 - [ ] **The search:** a pose that is off (drive a while without a reset, or start TeleOp with "start fresh") and
-      Square facing away. **Good:** the Match page's shot line reads `NO TAGS YET`, the robot sweeps
+      Square facing away. **Good:** the Match page's shot line reads `NO TAGS`, the robot sweeps
       (`squareSearchSpanDeg` 45, `squareSearchTurn` 0.3) and locks on the first tag it sees, then reads
-      `CAMERA nn`. **Bad** (sweeps past tags): lower `squareSearchTurn`; (gives up the odometry turn too soon or
+      `CAM nn`. **Bad** (sweeps past tags): lower `squareSearchTurn`; (gives up the odometry turn too soon or
       too late): `squareSearchAfterS` 0.5.
 - [ ] **The shot:** 5 volleys each at 35 in straight on and at 35 in turned 90° left (the 7 Dec miss), with
-      Square. **Good:** each volley waits for `CAMERA nn` and fires on its own; the turned shots score as the
+      Square. **Good:** each volley waits for `CAM nn` and fires on its own; the turned shots score as the
       straight ones do; each fire line reads `driver's Square, facing the HIVE`. Then 5 volleys with Circle from
       the same places, to compare.
 - [ ] **With the turret LOCKED:** Square faces the HIVE and does not shoot; the Match page's alert reads

@@ -17,7 +17,7 @@ public enum Action {
     DRIVER_UNJAM(Pad.DRIVER, "Unjam", "Unjam (hold)"),
     HEADING_LOCK(Pad.DRIVER, "Heading lock", "Heading lock (hold; turns to the nearest 90\u00b0 and drives dead straight)"),
     SLOW(Pad.DRIVER, "Slow", "Slow (hold)"),
-    FACE_HIVE(Pad.DRIVER, "Face HIVE",
+    FACE_HIVE(Pad.DRIVER, "Face + shoot",
             "*Face HIVE + shoot (hold; turns until the camera sees the CELL, shoots from here)"),
     GARDEN_GATHER(Pad.DRIVER, "Corner gather", "*Corner gather (hold)"),
     RESET_HEADING(Pad.DRIVER, "Gyro reset", "Gyro reset (hold 0.5\u00a0s; forward = the way the robot faces)"),

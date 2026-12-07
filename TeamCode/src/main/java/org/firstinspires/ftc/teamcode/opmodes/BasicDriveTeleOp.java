@@ -745,13 +745,13 @@ public class BasicDriveTeleOp extends RobotOpMode {
 
     /**
      * The shot line while Square is held: the range, green, once it is the camera's from two or more
-     * of the CELL's tags ("CAMERA 42"), else amber "NO TAGS YET" (Square does not shoot without it),
+     * of the CELL's tags ("CAM 42"), else amber "NO TAGS" (Square does not shoot without it),
      * then the last shot's speeds as {@link #rangeLine}. One medium row.
      */
     static String squareRangeLine(boolean cameraRange, double rangeIn, double lastShotLauncherTps, double lastShotFeederTps) {
         String range = cameraRange && !Double.isNaN(rangeIn)
-                ? Display.colored(String.format(Locale.US, "CAMERA %.0f", rangeIn), Display.Level.OK)
-                : Display.colored("NO TAGS YET", Display.Level.WARN);
+                ? Display.colored(String.format(Locale.US, "CAM %.0f", rangeIn), Display.Level.OK)
+                : Display.colored("NO TAGS", Display.Level.WARN);
         return Display.medium(range + " \u00b7 L" + tps(lastShotLauncherTps) + " \u00b7 F" + tps(lastShotFeederTps));
     }
 

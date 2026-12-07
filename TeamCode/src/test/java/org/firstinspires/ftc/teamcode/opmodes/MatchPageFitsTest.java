@@ -43,7 +43,7 @@ public class MatchPageFitsTest {
         assertTrue(Display.rows(BasicDriveTeleOp.rangeLine(120.0, 2400, 2600)) <= Display.BIG_SCALE * Display.BIG_SCALE + 1e-9);
         assertTrue(Display.rows(BasicDriveTeleOp.rangeLine(Double.NaN, Double.NaN, Double.NaN))
                 <= Display.BIG_SCALE * Display.BIG_SCALE + 1e-9);
-        // Square's, in its place: the camera's range or NO TAGS YET.
+        // Square's, in its place: the camera's range or NO TAGS.
         assertTrue(Display.rows(BasicDriveTeleOp.squareRangeLine(true, 120.0, 2400, 2600))
                 <= Display.BIG_SCALE * Display.BIG_SCALE + 1e-9);
         assertTrue(Display.rows(BasicDriveTeleOp.squareRangeLine(false, Double.NaN, 2400, 2600))
