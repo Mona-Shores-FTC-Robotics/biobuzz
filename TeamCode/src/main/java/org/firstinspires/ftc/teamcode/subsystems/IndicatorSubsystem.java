@@ -42,8 +42,7 @@ import org.firstinspires.ftc.teamcode.util.Throttle;
  *   <tr><td>After PLAY, on a robot with the gate beam ({@code BeamBreakSubsystem.throatBehindGate}), a feed
  *       or an eject has emptied the lane: the beam clear {@code BeamBreakSubsystem.gateClearEmptyS} and no piece at
  *       the entrance sensor for {@code entranceToGateS} ({@code Robot.laneEmptyByBeam}) while the gate was open or
- *       just after ({@code EmptyLight}); it stays white until the front beam or the entrance sensor sees a piece
- *       come in</td><td>white</td><td>goes to collect, or leaves the launch
+ *       just after ({@code EmptyLight}); it stays white until any beam or the entrance sensor sees a piece</td><td>white</td><td>goes to collect, or leaves the launch
  *       spot: the volley's last ball is out (mentor, 29 Nov 2026; only after a feed, 7 Dec 2026)</td></tr>
  *   <tr><td>After PLAY otherwise (some pieces in, or no gate beam)</td><td>off</td><td>keeps intaking, or
  *       shoots if it is time</td></tr>

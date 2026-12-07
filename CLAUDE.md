@@ -112,8 +112,8 @@ Three layers, each written in exactly one place:
   gate beam (`BeamBreakSubsystem.throatBehindGate`) the light is white once a feed or an eject has emptied the lane
   (`EmptyLight`: `Robot.laneEmptyByBeam`, the beam clear `gateClearEmptyS` and no piece at the entrance sensor for
   `entranceToGateS`, while the gate is open or up to `IndicatorSubsystem.emptyArmAfterFeedS` after; never the lane count,
-  which is slow and misses pieces, and never the gate beam alone with the gate shut), and stays white until the front beam
-  or the entrance sensor sees a piece come in; off with some pieces in, green when full; white is the
+  which is slow and misses pieces, and never the gate beam alone with the gate shut), and stays white until any beam (the
+  intake's front or back, the gate) or the entrance sensor sees a piece; off with some pieces in, green when full; white is the
   lowest signal, under every other. The light never stops the intake or moves the gate. Nothing signals on the gamepad's
   light, which nobody watches. An Auto always enforces the arc.
   → README § "The turret: a servo on a servo port, an encoder on a motor's encoder socket"

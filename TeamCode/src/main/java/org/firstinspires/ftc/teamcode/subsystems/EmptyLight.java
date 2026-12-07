@@ -7,8 +7,9 @@ package org.firstinspires.ftc.teamcode.subsystems;
  * turn the light white with balls in. So the gate beam's empty ({@code Robot.laneEmptyByBeam}) turns the light white
  * only while the lane is being let out (the feed gate open, or an eject) or for {@link IndicatorSubsystem#emptyArmAfterFeedS}
  * after, the time the beam and the entrance sensor need to settle once the driver lets go of Circle. The light then
- * stays white, gate shut or not, until any sign of a new piece: the intake's front beam blocked or a piece under the
- * entrance colour sensor. Nothing here stops the intake or moves the gate: it is the light alone. Pure: no hardware,
+ * stays white, gate shut or not, until any sign of a piece in the robot: any beam blocked (the intake's front and
+ * back beams, the gate beam) or a piece under the entrance colour sensor. A beam that blocks falsely only puts the
+ * light out, the safe way. Nothing here stops the intake or moves the gate: it is the light alone. Pure: no hardware,
  * no allocation.
  */
 public final class EmptyLight {
@@ -23,7 +24,7 @@ public final class EmptyLight {
      * @param nowMs       the loop's clock, ms
      * @param released    the lane is being let out now: the feed gate open, or an eject
      * @param emptyByBeam the gate beam's empty ({@code Robot.laneEmptyByBeam}): its beam clear and the entrance quiet
-     * @param newPiece    any sign of a piece coming in: the intake's front beam blocked, or a piece at the entrance sensor
+     * @param newPiece    any sign of a piece in the robot: any beam blocked, or a piece at the entrance sensor
      * @param armAfterS   how long after the lane stops being let out an empty may still turn the light white, s
      */
     public void step(long nowMs, boolean released, boolean emptyByBeam, boolean newPiece, double armAfterS) {

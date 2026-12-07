@@ -739,13 +739,17 @@ public abstract class RobotOpMode extends OpMode {
 
     /**
      * One loop of {@link EmptyLight}: the lane let out (the feed gate open or an eject), the gate beam's empty, and any
-     * sign of a piece coming in (the intake's front beam blocked, a piece at the entrance colour sensor).
+     * sign of a piece in the robot (any beam blocked: the intake's front and back beams, the gate beam; a piece at the
+     * entrance colour sensor).
      */
     private void stepEmptyLight() {
         boolean released = robot.feedGate.state() == FeedGateSubsystem.State.FEEDING
                 || robot.intake.requested() == IntakeSubsystem.State.OUT;
         BeamBreak front = robot.beams.intakeFront();
-        boolean newPiece = (front != null && front.blocked()) || robot.colorSensor.lane().present();
+        BeamBreak back = robot.beams.intakeBack();
+        BeamBreak gate = BeamBreakSubsystem.throatBehindGate ? robot.beams.throat() : null;
+        boolean newPiece = (front != null && front.blocked()) || (back != null && back.blocked())
+                || (gate != null && gate.blocked()) || robot.colorSensor.lane().present();
         emptyLight.step(System.nanoTime() / 1_000_000L, released, robot.laneEmptyByBeam(), newPiece,
                 IndicatorSubsystem.emptyArmAfterFeedS);
     }
