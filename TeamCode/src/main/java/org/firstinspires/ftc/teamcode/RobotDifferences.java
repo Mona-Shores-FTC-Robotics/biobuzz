@@ -400,11 +400,12 @@ public final class RobotDifferences {
                         + " as the operator's Cross (mentor, 7 Dec 2026)",
                 () -> LauncherSubsystem.nectarInLaneBoostTicksPerSecond = 100.0);
         differs(RobotIdentity.TEAM_20245,
-                "NECTAR boost rows, hood K, by range (40/45/50/62 in): +100, +70, +60, +20. 45 in from +100 to +70: the"
-                        + " drive team's PPNP at 45 in needed trim -30 on +100 (mentor, 7 Dec 2026); 40, 50 and 62 from"
-                        + " LAUNCHING DATA Tests 10, 15-20 and the corner (6 Dec 2026)",
+                "NECTAR boost rows, hood K, by range (35/40/45/50/62 in): +100, +80, +70, +60, +20. 35 in +100 checked"
+                        + " (mentor, 7 Dec 2026, POLLEN and NECTAR in); 40 in +100 to +80 and 45 in +100 to +70 from the"
+                        + " drive team's PPNP trims (7 Dec 2026); 50 and 62 from LAUNCHING DATA (6 Dec 2026)",
                 () -> {
-                    LauncherSubsystem.nectarBoostRow1TicksPerSecond = 100.0;
+                    LauncherSubsystem.nectarBoostRow5TicksPerSecond = 100.0;
+                    LauncherSubsystem.nectarBoostRow1TicksPerSecond = 80.0;
                     LauncherSubsystem.nectarBoostRow2TicksPerSecond = 70.0;
                     LauncherSubsystem.nectarBoostRow3TicksPerSecond = 60.0;
                     LauncherSubsystem.nectarBoostRow4TicksPerSecond = 20.0;

@@ -17,7 +17,8 @@ public class NectarInLaneBoostTest {
             LauncherSubsystem.nectarBoostRow1RangeIn, LauncherSubsystem.nectarBoostRow1TicksPerSecond,
             LauncherSubsystem.nectarBoostRow2RangeIn, LauncherSubsystem.nectarBoostRow2TicksPerSecond,
             LauncherSubsystem.nectarBoostRow3RangeIn, LauncherSubsystem.nectarBoostRow3TicksPerSecond,
-            LauncherSubsystem.nectarBoostRow4RangeIn, LauncherSubsystem.nectarBoostRow4TicksPerSecond};
+            LauncherSubsystem.nectarBoostRow4RangeIn, LauncherSubsystem.nectarBoostRow4TicksPerSecond,
+            LauncherSubsystem.nectarBoostRow5RangeIn, LauncherSubsystem.nectarBoostRow5TicksPerSecond};
 
     @After
     public void restore() {
@@ -31,6 +32,8 @@ public class NectarInLaneBoostTest {
         LauncherSubsystem.nectarBoostRow3TicksPerSecond = savedRows[5];
         LauncherSubsystem.nectarBoostRow4RangeIn = savedRows[6];
         LauncherSubsystem.nectarBoostRow4TicksPerSecond = savedRows[7];
+        LauncherSubsystem.nectarBoostRow5RangeIn = savedRows[8];
+        LauncherSubsystem.nectarBoostRow5TicksPerSecond = savedRows[9];
     }
 
     private static void rows(double r1, double b1, double r2, double b2, double r3, double b3, double r4, double b4) {
@@ -42,6 +45,7 @@ public class NectarInLaneBoostTest {
         LauncherSubsystem.nectarBoostRow3TicksPerSecond = b3;
         LauncherSubsystem.nectarBoostRow4RangeIn = r4;
         LauncherSubsystem.nectarBoostRow4TicksPerSecond = b4;
+        LauncherSubsystem.nectarBoostRow5TicksPerSecond = Double.NaN;
     }
 
     @Test
@@ -105,5 +109,17 @@ public class NectarInLaneBoostTest {
         assertEquals(100.0, LauncherSubsystem.nectarBoost(Double.NaN), EPS);
         LauncherSubsystem.nectarBoostTicksPerSecond = 0.0;
         assertEquals(0.0, LauncherSubsystem.nectarBoost(50.0), EPS);
+    }
+
+    @Test
+    public void aFifthRowMayGoBeforeTheFirst() {
+        LauncherSubsystem.nectarInLaneBoostTicksPerSecond = 100.0;
+        rows(40, 80, 45, 70, 50, 60, 62, 20);
+        LauncherSubsystem.nectarBoostRow5RangeIn = 35.0;
+        LauncherSubsystem.nectarBoostRow5TicksPerSecond = 100.0;
+        assertEquals(100.0, LauncherSubsystem.nectarInLaneBoost(35.0), EPS);
+        assertEquals(90.0, LauncherSubsystem.nectarInLaneBoost(37.5), EPS);
+        assertEquals(80.0, LauncherSubsystem.nectarInLaneBoost(40.0), EPS);
+        assertEquals(100.0, LauncherSubsystem.nectarInLaneBoost(30.0), EPS);
     }
 }
