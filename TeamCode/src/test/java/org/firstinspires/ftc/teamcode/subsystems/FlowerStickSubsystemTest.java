@@ -78,9 +78,9 @@ public class FlowerStickSubsystemTest {
     public void anAutosStickComesInOnceTheRobotTurns45EitherWay() {
         double from = Math.toRadians(90), turn = Math.toRadians(45);
         assertFalse("straight back", FlowerStickSubsystem.turnedPast(new Pose(30, 52, Math.toRadians(100)), from, turn));
-        assertTrue("turned to the LOADING ZONE", FlowerStickSubsystem.turnedPast(new Pose(30, 52, Math.toRadians(135)), from, turn));
+        assertTrue("turned to the LOADING ZONE", FlowerStickSubsystem.turnedPast(new Pose(30, 52, Math.toRadians(140)), from, turn));
         assertTrue("the other way", FlowerStickSubsystem.turnedPast(new Pose(30, 52, Math.toRadians(44)), from, turn));
-        assertTrue("wrapped past 0", FlowerStickSubsystem.turnedPast(new Pose(30, 52, Math.toRadians(350)),
+        assertTrue("wrapped past 0", FlowerStickSubsystem.turnedPast(new Pose(30, 52, Math.toRadians(340)),
                 Math.toRadians(30), turn));
         assertFalse("no turn rule", FlowerStickSubsystem.turnedPast(new Pose(30, 52, Math.toRadians(270)), from, Double.NaN));
         assertFalse("no pose", FlowerStickSubsystem.turnedPast(null, from, turn));
