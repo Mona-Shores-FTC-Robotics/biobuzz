@@ -266,6 +266,25 @@ operator's seat and from the coach's spot.
       in big amber under the trims and the others on a small amber `also:` line, the footer still on screen,
       no line wrapped. **Stop:** anything cut off at the bottom or wrapped → photograph the screen.
 
+## An Auto's FLOWER stick comes in on a turn (6 Dec 2026, either robot, R-Solo; PR: stick up on a turn)
+
+- [ ] R-Solo: after the SCORING FLOWER pick the stick is up before the robot faces the LOADING ZONE, and stays up through
+      the catch-spot volley; the NECTAR light comes on only after that volley.
+- [ ] The WALL FLOWER pick's straight back-out still keeps the stick down to 16 in (the 4th piece still gets in).
+
+## The back beam calls full, a 5th by the intake beams, the gate beam latched (6 Dec 2026, both robots, Basic Drive; PR: intake back beam calls full)
+
+- [ ] 19429 and 20245: feed one ball at a time, 5 s apart, up to 4. The light goes green only at the 4th
+      (`/Lane/BackBeamFull`, `/Lane/Full`), and stays green until the gate opens.
+- [ ] 3 balls in, wait 10 s: never green. Drive intake-first into a ball at the wall with 3 in: note whether it goes green.
+- [ ] A 5th fed in by hand with 4 held: the log says "5th piece by the intake beams (log only)". Film it; the back-out
+      (`/Lane/FifthBeamsWouldOut`) is turned on only once every such event in a filmed log is a real 5th.
+- [ ] 19429: realign the gate beam behind the gate (it read clear up to 15 s with balls behind it). With 4 behind the
+      shut gate the light is never white (`/Beam/GateBallLatched` 1), and a volley still ends once the lane is empty.
+- [ ] 19429: unplug the back beam, feed 4: the full spot still calls full (`colourBacksUpBeam`).
+- [ ] 19429: the match log's "Gate beam latch" events: every "latched" a real ball, and no "released: ... (escape)" with
+      balls behind the gate. Unplug the gate beam, feed 4: full still comes, 2 s after the 4th (`fullNeedsGateBall`).
+
 ## Shadow lane FULL and 5th guard, log only (6 Dec 2026; PR: lane FULL shadow)
 
 `LaneShadow` logs a second FULL (`/Lane/FullV2`) and a 5th-piece guard (`/Lane/FifthV2`, `/Lane/FifthV2WouldOut`)

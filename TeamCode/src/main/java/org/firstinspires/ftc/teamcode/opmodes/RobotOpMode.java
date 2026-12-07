@@ -39,6 +39,7 @@ import org.firstinspires.ftc.teamcode.subsystems.FeedGateSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.FeederSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.IntakeSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.LaneFull;
+import org.firstinspires.ftc.teamcode.subsystems.FifthByBeams;
 import org.firstinspires.ftc.teamcode.subsystems.LaneShadow;
 import org.firstinspires.ftc.teamcode.subsystems.PrefeedSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.LaneTracker;
@@ -300,6 +301,7 @@ public abstract class RobotOpMode extends OpMode {
     private boolean loggedFullSpotFull;
     /** The log-only shadow FULL and 5th guard ({@link LaneShadow}); nothing acts on them. */
     private final LaneShadow laneShadow = new LaneShadow();
+    private final FifthByBeams fifthByBeams = new FifthByBeams();
     private boolean loggedShadowUnavailable;
     private boolean loggedFullSpotWrong;
     /** Last logged: the colour sensor read FULL and the lane beam refused it. */
@@ -837,6 +839,7 @@ public abstract class RobotOpMode extends OpMode {
      * 5th the intake's front beam) a key is logged -1, unavailable, never a guess.
      */
     private void logLaneShadow() {
+        logFifthByBeams();
         BeamBreak gate = robot.beams.throat();
         boolean fullParts = gate != null && BeamBreakSubsystem.throatBehindGate && robot.colorSensor.usesFullSpot();
         BeamBreak front = robot.beams.intakeFront();
@@ -872,6 +875,33 @@ public abstract class RobotOpMode extends OpMode {
         if (laneShadow.fifthRose()) {
             log.event(String.format(Locale.US, "Lane: 5th piece (log only): would run the intake out %.1f s; today's FULL %s,"
                             + " tracker counts %d", ColorSensorSubsystem.shadowFifthOutS,
+                    robot.colorSensor.full() ? "FULL" : "not full", robot.colorSensor.lane().count()));
+        }
+    }
+
+    /**
+     * The log-only 5th by the intake's two beams ({@link FifthByBeams}), and the gate beam's latch
+     * ({@code BeamBreakSubsystem.latchGateBall}). Without both intake beams the 5th is logged -1, unavailable.
+     */
+    private void logFifthByBeams() {
+        log.put("/Beam/GateBallLatched", robot.beams.gateBallLatched() ? 1 : 0);
+        String latchChange = robot.beams.takeGateLatchChange();
+        if (latchChange != null) log.event("Gate beam latch " + latchChange);
+        BeamBreak back = robot.beams.intakeBack();
+        BeamBreak front = robot.beams.intakeFront();
+        if (back == null || front == null) {
+            log.put("/Lane/FifthBeams", -1);
+            return;
+        }
+        boolean backFull = ColorSensorSubsystem.beamFull(back, ColorSensorSubsystem.intakeBackFullHoldS);
+        fifthByBeams.step(System.nanoTime() / 1_000_000L, backFull, front.blocked(),
+                ColorSensorSubsystem.fifthFrontHoldS, ColorSensorSubsystem.shadowFifthOutS);
+        log.put("/Lane/BackBeamFull", backFull ? 1 : 0);
+        log.put("/Lane/FifthBeams", fifthByBeams.fifth() ? 1 : 0);
+        log.put("/Lane/FifthBeamsWouldOut", fifthByBeams.wouldRunOut() ? 1 : 0);
+        if (fifthByBeams.fifthRose()) {
+            log.event(String.format(Locale.US, "Lane: 5th piece by the intake beams (log only): would run the intake out"
+                    + " %.1f s; FULL %s, tracker counts %d", ColorSensorSubsystem.shadowFifthOutS,
                     robot.colorSensor.full() ? "FULL" : "not full", robot.colorSensor.lane().count()));
         }
     }

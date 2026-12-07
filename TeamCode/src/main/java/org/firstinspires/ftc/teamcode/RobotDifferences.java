@@ -192,8 +192,12 @@ public final class RobotDifferences {
 
 
         differs(RobotIdentity.TEAM_19429,
-                "Feed gate blocks at 0.35, not the shared 0.82 (mentor, 5 Dec 2026; 0.5 earlier that day, 0.75 from 1 Dec)",
-                () -> FeedGateSubsystem.blockingPosition = 0.35);
+                "Feed gate blocks at 0.34 and opens to feed at 0.8, not the shared 0.82 and 1.0 (mentor, 6 Dec 2026: set"
+                        + " on Panels in the Basic Drive bench of 20:42; 0.35 from 5 Dec, 0.5 earlier that day, 0.75 from 1 Dec)",
+                () -> {
+                    FeedGateSubsystem.blockingPosition = 0.34;
+                    FeedGateSubsystem.feedingPosition = 0.8;
+                });
         differs(RobotIdentity.TEAM_19429,
                 "Launch speed +115 ticks/s over the table, on every launch, TeleOp and Auto: hood F fitted, POLLEN and"
                         + " NECTAR both about 90% in at +115 (Chad, 5 Dec 2026; the operator's trim climbed to +115 to +135"
@@ -212,6 +216,16 @@ public final class RobotDifferences {
                         + " for 1.1 s until the full spot called it (mentor, 2 Dec 2026)",
                 () -> ColorSensorSubsystem.fullHoldsUntilFeed = true);
         differs(RobotIdentity.TEAM_19429,
+                "The intake's back beam, where the 4th ball rests, calls full in the full-spot sensor's place (which stays"
+                        + " logged): on the Basic Drive bench of 6 Dec 2026 20:42 balls 1 to 3 blipped it 0.15 to 0.4 s, the 4th"
+                        + " held it 2 to 18 s until the gate opened, while the full spot dropped FULL about 8 times in 30 s with"
+                        + " the ball still (mentor, 6 Dec 2026)",
+                () -> {
+                    ColorSensorSubsystem.intakeBackCallsFull = true;
+                    // Backup: on that bench the full spot called full only with a 4th already holding the beam.
+                    ColorSensorSubsystem.colourBacksUpBeam = true;
+                });
+        differs(RobotIdentity.TEAM_19429,
                 "Gate beam fitted behind the feed gate, under the ball that waits there (Expansion Hub digital 5):"
                         + " an Auto volley also ends once it has stayed clear gateClearEmptyS with nothing at the"
                         + " entrance sensor, instead of feeding an empty lane to its set time (mentor, 2 Dec 2026)",
@@ -219,6 +233,16 @@ public final class RobotDifferences {
                     BeamBreakSubsystem.throatFitted = true;
                     BeamBreakSubsystem.throatBehindGate = true;
                 });
+        differs(RobotIdentity.TEAM_19429,
+                "The gate beam latches a ball until the gate opens or an eject: it is slightly misaligned, and on the"
+                        + " Basic Drive bench of 6 Dec 2026 20:42 it read clear up to 15 s at a time with 2 to 4 balls behind"
+                        + " the shut gate, the lane called empty (white) with 4 in (mentor, 6 Dec 2026). Realign it too",
+                () -> BeamBreakSubsystem.latchGateBall = true);
+        differs(RobotIdentity.TEAM_19429,
+                "A quick full (the back beam 0.5 s) needs a ball latched at the gate, else the back beam must hold 2 s: a"
+                        + " ball at the back with nothing at the gate is a jam (mentor, 6 Dec 2026; the latch was set at 62 of"
+                        + " 62 back-beam fulls on the 20:42 bench)",
+                () -> ColorSensorSubsystem.fullNeedsGateBall = true);
         differs(RobotIdentity.TEAM_19429,
                 "Auto volleys feed until the gate beam says the lane is empty, the set time only a 4 s backstop"
                         + " (was 2.4, the preloads' 2.8): the beam already ends a volley whose lane is empty, so the"
@@ -315,6 +339,11 @@ public final class RobotDifferences {
                     BeamBreakSubsystem.intakeFrontFitted = true;
                     BeamBreakSubsystem.intakeBackFitted = true;
                 });
+        differs(RobotIdentity.TEAM_20245,
+                "The intake's back beam, where the 4th ball rests, calls full: the entrance colour sensor never holds the"
+                        + " 4th ball, so 20245 almost never called full; the back beam read FULL before 26 of 31 volleys of 4 in"
+                        + " the 6 Dec 2026 logs, and on 19429's bench the same beam held the 4th steady (mentor, 6 Dec 2026)",
+                () -> ColorSensorSubsystem.intakeBackCallsFull = true);
         differs(RobotIdentity.TEAM_20245,
                 "New transfer's feed gate: blocks at 0, open to feed at 0.4 (mentor, 2 Dec 2026; 0.2 blocked at first)",
                 () -> {

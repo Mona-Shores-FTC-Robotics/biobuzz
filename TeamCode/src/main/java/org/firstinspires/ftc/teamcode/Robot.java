@@ -4,6 +4,7 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 
 import org.firstinspires.ftc.teamcode.subsystems.BeamBreak;
 import org.firstinspires.ftc.teamcode.subsystems.BeamBreakSubsystem;
+import org.firstinspires.ftc.teamcode.hardware.DeviceNames;
 import org.firstinspires.ftc.teamcode.subsystems.ColorSensorSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.CornerWheelSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.FeedWatch;
@@ -179,6 +180,19 @@ public class Robot {
         // count stays); a fitted lane beam must agree before the lane is full.
         launcher.countLaunchesBy(beams.countingThroat());
         colorSensor.laneBeam(beams.lane());
+        // The intake's back beam, where the 4th ball rests, calls full on a robot whose RobotDifferences line says so.
+        if (ColorSensorSubsystem.intakeBackCallsFull && beams.intakeBack() == null) {
+            throw new IllegalStateException("ColorSensorSubsystem.intakeBackCallsFull is on, but the intake's back beam is not"
+                    + " fitted (BeamBreakSubsystem.intakeBackFitted, and " + DeviceNames.INTAKE_BACK_BEAM + " in the XML)");
+        }
+        colorSensor.intakeBackBeam(ColorSensorSubsystem.intakeBackCallsFull ? beams.intakeBack() : null);
+        beams.releaseGateLatchWhile(() -> intake.requested() == IntakeSubsystem.State.OUT);
+        // And, on a robot whose line says so, a quick full needs a ball latched at the gate (a slow one does not).
+        if (ColorSensorSubsystem.fullNeedsGateBall && !BeamBreakSubsystem.latchGateBall) {
+            throw new IllegalStateException("ColorSensorSubsystem.fullNeedsGateBall is on, but BeamBreakSubsystem.latchGateBall"
+                    + " is off: turn both on in the robot's RobotDifferences line");
+        }
+        colorSensor.ballAtGate(ColorSensorSubsystem.fullNeedsGateBall ? beams::gateBallLatched : null);
         beams.watchFeeds(() -> feedGate.state() == FeedGateSubsystem.State.FEEDING, launcher::atSpeed, this::laneHolds);
         // After the colour sensor, so its stop rules read this loop's lane: they rake only while the
         // OpMode's intake takes in, the lane does not read full, no wrong NECTAR is in or going out, and
