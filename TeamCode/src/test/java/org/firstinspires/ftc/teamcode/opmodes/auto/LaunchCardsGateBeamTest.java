@@ -40,6 +40,9 @@ public class LaunchCardsGateBeamTest {
     /** A late ball in the beam over [lateFrom, lateUntil) (NaN: none). */
     private double lateFrom = Double.NaN, lateUntil = Double.NaN;
     private FeedWatch.Lane lane;
+    /** The gate beam has not seen a ball this OpMode (unplugged, wrong pin): it reports no clear time. */
+    private boolean deadBeam;
+    private boolean behindGateBefore;
     private LaunchCards cards;
 
     private double gapBefore, emptyBefore, feedBefore, firstFeedBefore, countedEndBefore;
@@ -53,6 +56,8 @@ public class LaunchCardsGateBeamTest {
         now = 0;
         blockedUntil = 0;
         lane = FeedWatch.Lane.EMPTY;
+        deadBeam = false;
+        behindGateBefore = BeamBreakSubsystem.throatBehindGate;
         fourShotsAt = Double.NaN;
         oneShotAt = Double.NaN;
         lateFrom = Double.NaN;
@@ -90,6 +95,7 @@ public class LaunchCardsGateBeamTest {
                     // No throatBalls(): a beam behind the gate counts nothing (-1, the default).
                     @Override public FeedWatch.Lane lane() { return lane; }
                     @Override public double gateClearS() {
+                        if (deadBeam) return -1.0;
                         if (now < blockedUntil) return 0.0;
                         if (!Double.isNaN(lateFrom) && now >= lateFrom - 1e-9) {
                             return now < lateUntil ? 0.0 : now - lateUntil;
@@ -123,6 +129,59 @@ public class LaunchCardsGateBeamTest {
         IntakeSubsystem.clearFeedJam = laneClearBefore;
         LaunchCards.callNectarAtShot = callAtShotBefore;
         LaunchCards.boostPastCount = boostPastCountBefore;
+        BeamBreakSubsystem.throatBehindGate = behindGateBefore;
+    }
+
+    /** 7 Dec 2026: a dead gate beam keeps a robot's 4 s backstop from becoming every volley's length. */
+    @Test
+    public void aGateBeamThatNeverSawABallFeedsForTheThinTimesNotTheBackstop() {
+        BeamBreakSubsystem.throatBehindGate = true;
+        LaunchCards.launchAllFeedS = 4.0;
+        LaunchCards.firstLaunchAllFeedS = 4.0;
+        deadBeam = true;
+        Command first = cards.launchAll();
+        double startFirst = now;
+        double endFirst = runToEnd(first, 8);
+        assertEquals("the preloads: withoutGateBeamFirstFeedS", 2.8, feedLength(startFirst), 2 * LOOP_S + 1e-6);
+        log.clear();
+        double startLater = now;
+        runToEnd(cards.launchAll(), 8);
+        assertEquals("a later volley: withoutGateBeamFeedS", 2.4, feedLength(startLater), 2 * LOOP_S + 1e-6);
+        assertEquals(true, endFirst > startFirst);
+    }
+
+    @Test
+    public void aWorkingGateBeamKeepsTheRobotsOwnBackstop() {
+        BeamBreakSubsystem.throatBehindGate = true;
+        LaunchCards.launchAllFeedS = 4.0;
+        LaunchCards.firstLaunchAllFeedS = 4.0;
+        blockedUntil = 100;            // a ball held at the gate the whole time: nothing ends it but the set time
+        runToEnd(cards.launchAll(), 8);
+        assertEquals(4.0, feedLength(0), 2 * LOOP_S + 1e-6);
+    }
+
+    @Test
+    public void withoutTheBeamSwitchTheCapNeverApplies() {
+        BeamBreakSubsystem.throatBehindGate = false;
+        LaunchCards.launchAllFeedS = 4.0;
+        LaunchCards.firstLaunchAllFeedS = 4.0;
+        assertEquals(4.0, LaunchCards.volleyFeedS(false, false), 1e-9);
+        assertEquals(2.4, LaunchCards.volleyFeedS(false, true), 1e-9);
+        LaunchCards.launchAllFeedS = 2.0;
+        assertEquals("never raises a shorter set time", 2.0, LaunchCards.volleyFeedS(false, true), 1e-9);
+    }
+
+    /** From the first "feed" at or after {@code from} to the first "idle" after it, s. */
+    private double feedLength(double from) {
+        double fed = Double.NaN, idled = Double.NaN;
+        for (String e : log) {
+            double t = Double.parseDouble(e.substring(e.indexOf('@') + 1));
+            if (t < from - 1e-9) continue;
+            if (Double.isNaN(fed) && e.startsWith("feed@")) fed = t;
+            else if (!Double.isNaN(fed) && e.startsWith("idle@")) { idled = t; break; }
+        }
+        if (Double.isNaN(fed) || Double.isNaN(idled)) fail("no feed then idle after " + from + ": " + log);
+        return idled - fed;
     }
 
     private String at(String what) {
