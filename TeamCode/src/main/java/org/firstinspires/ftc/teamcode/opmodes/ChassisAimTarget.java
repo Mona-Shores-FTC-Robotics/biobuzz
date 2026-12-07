@@ -9,9 +9,7 @@ import java.util.function.ToDoubleFunction;
 
 /**
  * Where the driver's chassis aim (Circle, turret LOCKED) points the robot: <b>camera first</b>, so it
- * still aims when the odometry is off. The go-to-launch-spot button (Square) trusts the odometry;
- * this trusts the camera, and that is the drive team's choice between them: pose good, Square; pose
- * off, a gyro reset and Circle, with the operator's FIRE deciding the moment (mentor, 7 Nov 2026).
+ * still aims when the odometry is off (mentor, 7 Nov 2026).
  *
  * <p><b>The anchor.</b> Every fresh camera frame of our CELL, in a press or not, stores where that
  * CELL is as a point in the Pinpoint's own frame: the robot's pose plus the camera's bearing and

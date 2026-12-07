@@ -6,9 +6,8 @@ package org.firstinspires.ftc.teamcode.opmodes;
  *
  * <p>The rules, in the words a drive team uses:
  * <ul>
- *   <li><b>Letting go of Square means "done shooting", a few seconds later.</b> A launch-spot
- *       press that fires ({@code TeleOpConfig.goToSpotAlsoFires}) spins the launcher up if it is
- *       idle, and when the press ends the launcher idles, whoever spun it up (mentor, 7 Nov 2026:
+ *   <li><b>Letting go of Square means "done shooting", a few seconds later.</b> A Square press
+ *       with the turret aiming ({@code HiveFace}) spins the launcher up if it is idle, and when the press ends the launcher idles, whoever spun it up (mentor, 7 Nov 2026:
  *       the release is the driver saying the volley is over). It idles
  *       {@code TeleOpConfig.launcherKeepSpinningAfterSquareS} after the press ends, not at once
  *       (#497): at Belding Ultraviolet stopped and restarted the launcher within a second 48
@@ -18,14 +17,13 @@ package org.firstinspires.ftc.teamcode.opmodes;
  *   <li><b>A Fire from idle spins it up, and it stays up.</b> Nothing idles a launcher that a Fire
  *       spun up but a Square press ending: the match layout has no spin up / idle toggle (mentor,
  *       4 Dec 2026; with the idle speed nobody used it). A Fire during a Square volley changes
- *       nothing, and the OpMode holds its feed back, so the volley still waits for the spot, aim and
- *       speed.</li>
+ *       nothing to the launcher.</li>
  * </ul>
  */
 final class LauncherOwner {
 
     /** {@code LINGER}: a Square press has ended and the launcher is still spinning for a moment. */
-    enum Owner { NONE, SPOT, OPERATOR, LINGER }
+    enum Owner { NONE, SQUARE, OPERATOR, LINGER }
 
     /** What the OpMode does to the launcher after a press. */
     enum Effect { SPIN_UP, SPIN_DOWN, KEEP }
@@ -53,22 +51,22 @@ final class LauncherOwner {
         return Effect.SPIN_UP;
     }
 
-    /** A Square press that fires has started: the launcher is the press's until it ends. */
-    Effect spotPressStarted() {
+    /** A Square press that shoots has started: the launcher is the press's until it ends. */
+    Effect squarePressStarted() {
         boolean wasIdle = owner == Owner.NONE;
-        owner = Owner.SPOT;
+        owner = Owner.SQUARE;
         return wasIdle ? Effect.SPIN_UP : Effect.KEEP;
     }
 
     /**
-     * That press has ended (let go, sticks moved, timed out, pose lost): done shooting. It idles
+     * That press has ended (let go, or a grab took over): done shooting. It idles
      * now, or with {@code keepSpinningS} above zero it keeps spinning that long ({@link #tick}).
      *
      * @param nowS          a clock, seconds
      * @param keepSpinningS how long the launcher stays at speed after the press; 0, negative or
      *                      NaN idles it at once
      */
-    Effect spotPressEnded(double nowS, double keepSpinningS) {
+    Effect squarePressEnded(double nowS, double keepSpinningS) {
         if (owner == Owner.NONE) return Effect.KEEP;
         if (keepSpinningS > 0.0) {
             owner = Owner.LINGER;

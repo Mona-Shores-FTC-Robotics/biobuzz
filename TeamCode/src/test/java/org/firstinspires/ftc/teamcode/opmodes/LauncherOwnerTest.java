@@ -21,9 +21,9 @@ public class LauncherOwnerTest {
     @Test
     public void squareAloneSpinsUpAndDownWithThePress() {
         LauncherOwner o = new LauncherOwner();
-        assertEquals(Effect.SPIN_UP, o.spotPressStarted());
+        assertEquals(Effect.SPIN_UP, o.squarePressStarted());
         assertTrue(o.spinning());
-        assertEquals(Effect.SPIN_DOWN, o.spotPressEnded(0.0, 0.0));
+        assertEquals(Effect.SPIN_DOWN, o.squarePressEnded(0.0, 0.0));
         assertFalse(o.spinning());
     }
 
@@ -31,9 +31,9 @@ public class LauncherOwnerTest {
     public void preSpunLauncherStaysOnThroughSquareAndIdlesWhenItIsLetGo() {
         LauncherOwner o = new LauncherOwner();
         o.operatorFire(false);
-        assertEquals(Effect.KEEP, o.spotPressStarted()); // already at speed: no spin-up wait
+        assertEquals(Effect.KEEP, o.squarePressStarted()); // already at speed: no spin-up wait
         assertTrue(o.spinning());
-        assertEquals(Effect.SPIN_DOWN, o.spotPressEnded(0.0, 0.0)); // let go: done shooting
+        assertEquals(Effect.SPIN_DOWN, o.squarePressEnded(0.0, 0.0)); // let go: done shooting
         assertFalse(o.spinning());
     }
 
@@ -57,17 +57,17 @@ public class LauncherOwnerTest {
     @Test
     public void fireDuringSquareChangesNothingAndLettingGoStillIdles() {
         LauncherOwner o = new LauncherOwner();
-        o.spotPressStarted();
+        o.squarePressStarted();
         assertEquals(Effect.KEEP, o.operatorFire(false));
-        assertEquals(Owner.SPOT, o.owner());
-        assertEquals(Effect.SPIN_DOWN, o.spotPressEnded(0.0, 0.0));
+        assertEquals(Owner.SQUARE, o.owner());
+        assertEquals(Effect.SPIN_DOWN, o.squarePressEnded(0.0, 0.0));
     }
 
     @Test
     public void squareLetGoKeepsSpinningForAWhileThenIdles() {
         LauncherOwner o = new LauncherOwner();
-        o.spotPressStarted();
-        assertEquals(Effect.KEEP, o.spotPressEnded(10.0, 3.0));
+        o.squarePressStarted();
+        assertEquals(Effect.KEEP, o.squarePressEnded(10.0, 3.0));
         assertTrue(o.spinning());
         assertEquals(Owner.LINGER, o.owner());
         assertEquals(Effect.KEEP, o.tick(12.9));
@@ -79,20 +79,20 @@ public class LauncherOwnerTest {
     @Test
     public void squareAgainWhileStillSpinningNeedsNoSpinUp() {
         LauncherOwner o = new LauncherOwner();
-        o.spotPressStarted();
-        o.spotPressEnded(10.0, 3.0);
-        assertEquals(Effect.KEEP, o.spotPressStarted());
-        assertEquals(Owner.SPOT, o.owner());
+        o.squarePressStarted();
+        o.squarePressEnded(10.0, 3.0);
+        assertEquals(Effect.KEEP, o.squarePressStarted());
+        assertEquals(Owner.SQUARE, o.owner());
         assertEquals(Effect.KEEP, o.tick(20.0)); // the old deadline does not idle a new press
-        assertEquals(Effect.KEEP, o.spotPressEnded(21.0, 3.0));
+        assertEquals(Effect.KEEP, o.squarePressEnded(21.0, 3.0));
         assertEquals(Effect.SPIN_DOWN, o.tick(24.0));
     }
 
     @Test
     public void operatorFireWhileStillSpinningTakesItOver() {
         LauncherOwner o = new LauncherOwner();
-        o.spotPressStarted();
-        o.spotPressEnded(10.0, 3.0);
+        o.squarePressStarted();
+        o.squarePressEnded(10.0, 3.0);
         assertEquals(Effect.KEEP, o.operatorFire(false));
         assertEquals(Owner.OPERATOR, o.owner());
         assertEquals(Effect.KEEP, o.tick(20.0)); // the Fire's now: it stays at launch speed
@@ -102,8 +102,8 @@ public class LauncherOwnerTest {
     @Test
     public void unjamFireWhileStillSpinningDoesNotTakeItOver() {
         LauncherOwner o = new LauncherOwner();
-        o.spotPressStarted();
-        o.spotPressEnded(10.0, 3.0);
+        o.squarePressStarted();
+        o.squarePressEnded(10.0, 3.0);
         assertEquals(Effect.KEEP, o.operatorFire(true));
         assertEquals(Effect.SPIN_DOWN, o.tick(13.0));
     }

@@ -32,17 +32,6 @@ public final class Controls {
         this(ControlScheme.layout(flowerPick), driverPad, operatorPad, driver, operator);
     }
 
-    /**
-     * As above, leaving the turret's controls out when {@code turretLocked} and the go-to-launch-spot
-     * button out unless {@code launchSpot} ({@link ControlScheme#layout(Input, boolean, boolean)}):
-     * the match TeleOp's layout.
-     */
-    public Controls(Input flowerPick, boolean turretLocked, boolean launchSpot,
-                    Gamepad driverPad, Gamepad operatorPad, Bindings driver, Bindings operator) {
-        this(ControlScheme.layout(flowerPick, turretLocked, launchSpot), driverPad, operatorPad,
-                driver, operator);
-    }
-
     /** With a layout the caller made: one of {@link ControlScheme}'s. */
     public Controls(Map<Action, Input> layout, Gamepad driverPad, Gamepad operatorPad,
                     Bindings driver, Bindings operator) {
