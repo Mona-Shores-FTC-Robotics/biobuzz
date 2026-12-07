@@ -48,6 +48,9 @@ import com.bylazar.configurables.annotations.Configurable;
  * history; both robots' offsets went to 0 with them, since 19429's −25 against the old rows is the
  * new rows within about 5 ticks/s from 42 to 55 in.
  *
+ * <p>Hood K (20245, 7 Dec 2026, mentor): 35 in checked good as it stands; 40 in wanted +10, so rows 39 and 42 went
+ * 1495 → 1505 (shared: 19429 checks whether it needs its own). 45 in and up are not yet checked on K.
+ *
  * <p><b>Lowered on 19 Nov 2026</b> (mentor, after R-Solo on 20245 shot high): 48 → 1505 (was
  * 1515), 51 → 1520 (was 1540), 55 → 1550 (was 1570). The other rows are unchanged.
  *
@@ -134,11 +137,11 @@ public final class LaunchSpeedTable {
     /** As row 1. */
     public static double row3RangeIn = 39.0;
     /** As row 1. */
-    public static double row3TicksPerSecond = 1495.0;
+    public static double row3TicksPerSecond = 1505.0;
     /** As row 1. */
     public static double row4RangeIn = 42.0;
     /** As row 1. */
-    public static double row4TicksPerSecond = 1495.0;
+    public static double row4TicksPerSecond = 1505.0;
     /** As row 1. */
     public static double row5RangeIn = 45.0;
     /** As row 1. */
