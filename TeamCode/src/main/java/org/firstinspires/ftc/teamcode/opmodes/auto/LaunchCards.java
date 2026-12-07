@@ -498,7 +498,7 @@ public final class LaunchCards {
              */
             private void spinUpAtRange(double range, String where, double requestedBoost) {
                 double boost = requestedBoost > 0.0 ? LauncherSubsystem.nectarBoost(range) : 0.0;
-                // A volley that can only be POLLEN (the intake rejects every NECTAR this Auto, and this
+                // A volley that can only be POLLEN (the intake rejects every NECTAR, rejectAllNectar, and this
                 // is not LaunchOneAimed's NECTAR) takes POLLEN's own speed once a robot has measured it.
                 boolean pollenOnly = boost == 0.0 && !robot.colorSensor.keepsOwnNectar();
                 double answer = LaunchSpeedTable.launchSpeed(range, LauncherSubsystem.targetTicksPerSecond, pollenOnly);

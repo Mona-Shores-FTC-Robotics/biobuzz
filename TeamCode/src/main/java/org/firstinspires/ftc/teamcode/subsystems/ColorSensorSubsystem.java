@@ -308,19 +308,11 @@ public class ColorSensorSubsystem implements Subsystem {
 
     /**
      * Whether the reject spits out <b>both</b> NECTAR colours, ours too, so the robot keeps only
-     * POLLEN. Off: only the other alliance's NECTAR. Needs {@link #rejectEnemyNectar} on. A robot
-     * locked out of NECTAR flips it in {@code RobotDifferences}. Read every loop.
+     * POLLEN. Off, shared (mentor, 7 Dec 2026: both robots always do NECTAR): only the other alliance's
+     * NECTAR. Needs {@link #rejectEnemyNectar} on. A robot locked out of NECTAR flips it in
+     * {@code RobotDifferences}. Read every loop.
      */
     public static boolean rejectAllNectar = false;
-
-    /**
-     * Whether an OpMode keeps our own NECTAR when nothing has decided it this run: a TeleOp with no Auto before
-     * it, a bench, or an Auto with no NECTAR row. Off (mentor, 29 Nov 2026: until the NECTAR transfer works on the
-     * robot): the reject spits out both NECTAR colours and the robot keeps only POLLEN. An Auto with the NECTAR row
-     * decides it there ({@code AutoOption.NECTAR}: ON keeps ours, OFF rejects both) and hands it to the TeleOp
-     * after it ({@code Handoff}). A robot that can shoot NECTAR flips this in {@code RobotDifferences}.
-     */
-    public static boolean keepOwnNectarByDefault = false;
 
     /**
      * How long one reject burst runs, seconds. <b>Not yet measured:</b> 0.5 is a guess at long
@@ -470,8 +462,6 @@ public class ColorSensorSubsystem implements Subsystem {
     private LaneTracker.Piece lastPiece = LaneTracker.Piece.UNKNOWN;
     /** Whether the latest reading could be of a real piece ({@link #maxPlausibleChannel}). */
     private boolean plausible = true;
-    /** This run's NECTAR choice ({@link #keepOwnNectar}): false rejects both colours, as {@link #rejectAllNectar}. */
-    private boolean keepOwnNectar = keepOwnNectarByDefault;
     /** Readings dropped as implausible since init. */
     private long implausible;
 
@@ -604,7 +594,7 @@ public class ColorSensorSubsystem implements Subsystem {
         // Seen above leaveBelow, not presentAbove: a NECTAR at the edge of the spot still counts.
         double seenAbove = Double.isNaN(leaveBelow) ? presentAbove : Math.min(leaveBelow, presentAbove);
         NectarReject.Sighting sighting = usable
-                ? NectarReject.judge(hueDeg, saturation, alpha, alliance, rejectAllNectar || !keepOwnNectar, seenAbove,
+                ? NectarReject.judge(hueDeg, saturation, alpha, alliance, rejectAllNectar, seenAbove,
                         rejectFaintAbove, rejectFaintMinSaturation, rejectDoubtDeg, pollenHueMin, pollenHueMax,
                         redNectarHueMin, redNectarHueMax, blueNectarHueMin, blueNectarHueMax)
                 : NectarReject.Sighting.NOTHING;
@@ -630,7 +620,7 @@ public class ColorSensorSubsystem implements Subsystem {
             // Read the loop after the entrance sensor, at its rate: a piece that can move under one can under the other.
             if (fullSpotFresh) {
                 fullSpotSighting = fullSpotPlausible
-                        ? NectarReject.judge(fullSpotHue, fullSpotSaturation, fullSpotAlpha, alliance, rejectAllNectar || !keepOwnNectar,
+                        ? NectarReject.judge(fullSpotHue, fullSpotSaturation, fullSpotAlpha, alliance, rejectAllNectar,
                                 fullSpotPresentAbove, Double.NaN, Double.NaN, rejectDoubtDeg, pollenHueMin, pollenHueMax,
                                 redNectarHueMin, redNectarHueMax, blueNectarHueMin, blueNectarHueMax)
                         : NectarReject.Sighting.NOTHING;
@@ -1041,17 +1031,11 @@ public class ColorSensorSubsystem implements Subsystem {
     }
 
     /**
-     * This run's NECTAR choice: {@code true} keeps our own NECTAR (only the other alliance's is rejected), {@code false}
-     * spits out both colours so the robot keeps only POLLEN. Set by {@code RobotOpMode} from the Auto's NECTAR row or
-     * the handoff; {@link #keepOwnNectarByDefault} until then. {@link #rejectAllNectar} still rejects both either way.
+     * Whether the robot keeps our own NECTAR: always, on both robots and in every OpMode (mentor, 7 Dec 2026), unless
+     * {@link #rejectAllNectar} is on. The other alliance's is rejected either way.
      */
-    public void keepOwnNectar(boolean keep) {
-        keepOwnNectar = keep;
-    }
-
-    /** Whether this run keeps our own NECTAR ({@link #keepOwnNectar}, and {@link #rejectAllNectar} off). */
     public boolean keepsOwnNectar() {
-        return keepOwnNectar && !rejectAllNectar;
+        return !rejectAllNectar;
     }
 
     @Override

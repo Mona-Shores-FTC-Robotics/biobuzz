@@ -28,12 +28,12 @@ Controls page and the printed cheat sheet are the only place for those.
       slowest honest answer. It is the one number we ask a partner.
 - [ ] **Agree who parks where**: R- Autos end on `RIGHT_PARK`, L-NoCross on `LEFT_PARK`. If the
       partner's Auto parks on ours, ask them to take the other.
-- [ ] **L-NoCross with the NECTAR row ON: keep the partner off our human player's release mark until 12 s.**
+- [ ] **L-NoCross: keep the partner off our human player's release mark until 12 s.**
       Ask: "Our human player rolls a NECTAR from the LOADING ZONE's HIVE end until 12 s. After your shot, wait
       along the wall beside the HIVE, a tile short of the LOADING ZONE, and park in the zone only after 12 s."
       (In the simulator a partner parked on the mark by 5 s means no roll: 2+ TIPs in 78 of 120 instead of 99
       when its last shot leaves at 2 s. Entering at 10 s or later costs nothing.) If they won't, L-NoCross still
-      runs, POLLEN only, as it would with NECTAR OFF.
+      runs; no NECTAR comes, and it fires the SCORING FLOWER's four without it.
 - [ ] **Plan on 8 POLLEN weights to TIP a CELL, not 7.** Belding's Field 1 tipped at about 7 and
       Field 2 at about 8.
 

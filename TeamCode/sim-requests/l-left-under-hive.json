@@ -59,17 +59,6 @@
       }
     },
     {
-      "name": "NECTAR OFF (POLLEN only, the INIT default): matching R-LeftUnderHive",
-      "partner": "RLeftUnderHiveAuto",
-      "timing": {
-        "speed": 50
-      },
-      "humanAimRolls": "none",
-      "partnerPicks": {
-        "NECTAR": "OFF"
-      }
-    },
-    {
       "name": "R-LeftUnderHive drives 20 percent slower",
       "partner": "RLeftUnderHiveAuto",
       "timing": {
@@ -120,8 +109,5 @@
   "usual": true,
   "scenario": "best",
   "humanAimRolls": "40.2,120.8,215|8,98.3|24|facing",
-  "partnerPicks": {
-    "NECTAR": "ON"
-  },
   "robot": "19429"
 }

@@ -1259,9 +1259,6 @@ public abstract class RobotOpMode extends OpMode {
         if (isAutonomous()) {
             return;
         }
-        // The match's NECTAR choice, from the Auto's NECTAR row; with none, the robot's default (POLLEN only).
-        Boolean nectar = Handoff.lastNectarKept();
-        robot.colorSensor.keepOwnNectar(nectar != null ? nectar : ColorSensorSubsystem.keepOwnNectarByDefault);
         long now = System.currentTimeMillis();
         Handoff.Snapshot handoff = Handoff.last();
         if (handoff == null) {
@@ -1307,8 +1304,6 @@ public abstract class RobotOpMode extends OpMode {
         handoffPose = false;
         setup.forgetAuto();
         robot.turret.forgetCarriedZero();
-        Handoff.forgetNectar();
-        robot.colorSensor.keepOwnNectar(ColorSensorSubsystem.keepOwnNectarByDefault);
         declaredStart = null; // the next INIT loop declares the start afresh and moves the pose there
         cameraStart.reset();
         cameraStartNote = null;

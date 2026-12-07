@@ -404,13 +404,6 @@ public final class AutoKit {
     private boolean[] lastBuiltVolleyCallsNectar;
 
     /**
-     * What a NECTAR card ({@link AutoOption#NECTAR_COMMANDS}) becomes with the drive team's
-     * {@link AutoOption#NECTAR} row OFF: dropped from its list like {@link #OFF_ROUTE}, and, as a wait's
-     * {@code alongside}, the sign that the wait is a hold for the roll ({@link #firstOf(String, Command, Row...)}).
-     */
-    private static final Command NECTAR_OFF = Commands.instant(() -> { });
-
-    /**
      * One card of a route choice: where the drive team's INIT pick of {@code option} is choice
      * {@code index} (0, the drawing's, when nothing was picked), the card {@code card} builds;
      * otherwise nothing. The Auto Builder writes the cards of each alternative leg one after
@@ -428,21 +421,13 @@ public final class AutoKit {
     public Command route(String option, int index, Supplier<Command> card) {
         // A Priority route (AutoOption.PRIORITY) follows the Endgame row: its first leg, the third
         // TIP, on TIPS FIRST; its second, the park, on PARK FIRST. A pick of "Priority" itself is ignored.
-        // A NECTAR route (AutoOption.NECTAR, drawn) follows the NECTAR row: its first leg on OFF, the
-        // default; its second on ON.
+        // A NECTAR route (AutoOption.NECTAR, drawn) always takes its ON leg, the second: every Auto takes the
+        // human player's NECTAR (mentor, 7 Dec 2026: both robots always do NECTAR).
         int picked = AutoOption.PRIORITY.equals(option) ? (tipsFirst() ? 0 : 1)
-                : AutoOption.NECTAR.equals(option) ? (nectarOn() ? AutoOption.NECTAR_ON_INDEX : 0)
+                : AutoOption.NECTAR.equals(option) ? AutoOption.NECTAR_ON_INDEX
                 : picks.choice(option);
         boolean on = (picked < 0 ? 0 : picked) == index;
         return on ? card.get() : OFF_ROUTE;
-    }
-
-    /**
-     * The drive team's {@link AutoOption#NECTAR} row is ON: the Auto takes the human player's NECTAR as drawn.
-     * OFF, the default when unpicked (mentor, 29 Nov 2026: until the transfer works on the robot), runs it POLLEN only.
-     */
-    public boolean nectarOn() {
-        return picks.choice(AutoOption.NECTAR) == AutoOption.NECTAR_ON_INDEX;
     }
 
     /** The drive team's {@link AutoOption#ENDGAME} is {@link AutoOption#TIPS_FIRST}, the default when unpicked. */
@@ -463,11 +448,11 @@ public final class AutoKit {
     /** {@code cards} without the ones {@link #route} left off; the same array when there are none. */
     private static Command[] onRoute(Command[] cards) {
         int off = 0;
-        for (Command card : cards) if (card == OFF_ROUTE || card == NECTAR_OFF) off++;
+        for (Command card : cards) if (card == OFF_ROUTE) off++;
         if (off == 0) return cards;
         Command[] out = new Command[cards.length - off];
         int n = 0;
-        for (Command card : cards) if (card != OFF_ROUTE && card != NECTAR_OFF) out[n++] = card;
+        for (Command card : cards) if (card != OFF_ROUTE) out[n++] = card;
         return out;
     }
 
@@ -557,8 +542,6 @@ public final class AutoKit {
 
     /** {@link #command(String, double)}; {@code mayBeParked} false: never a parked volley ({@link #commandAwayFromPark}). */
     private Command command(String name, double timeoutS, boolean mayBeParked) {
-        // NECTAR OFF: the Auto runs POLLEN only, as if this card had never been drawn.
-        if (!nectarOn() && AutoOption.NECTAR_COMMANDS.contains(name)) return NECTAR_OFF;
         final Command inner = registry.command(name);
         final boolean grab = registry.isGrab(name);
         final double grabSeconds = grab ? registry.typicalSeconds(name) : 0.0;
@@ -726,7 +709,6 @@ public final class AutoKit {
      */
     public Command firstOf(String label, Command alongside, Row... rows) {
         if (rows.length == 0) throw new IllegalArgumentException(label + " has no rows");
-        if (alongside == NECTAR_OFF) return nectarHoldSkipped(label, rows);
         final Command[] branches = new Command[rows.length];
         for (int i = 0; i < rows.length; i++) {
             rows[i].cards = onRoute(rows[i].cards);
@@ -822,33 +804,6 @@ public final class AutoKit {
             break;
         }
         return planned(plan, card);
-    }
-
-    /**
-     * A hold for the human player's NECTAR (a wait run alongside CatchNectar) with the {@link AutoOption#NECTAR}
-     * row OFF: no wait at all. The row the hold takes when the NECTAR does not come, its first time limit (else
-     * its first row not on NectarIn), runs at once; most have no cards, and the hold is then dropped from its
-     * list. L-RightUnderHive's NECTAR 2 hold parks on its time limit, so that park still runs.
-     */
-    private Command nectarHoldSkipped(String label, Row[] rows) {
-        Row none = null;
-        for (Row row : rows) {
-            if (row.timeLimit) {
-                none = row;
-                break;
-            }
-        }
-        if (none == null) {
-            for (Row row : rows) {
-                if (!"NectarIn".equals(row.trigger)) {
-                    none = row;
-                    break;
-                }
-            }
-        }
-        Command[] cards = none == null ? new Command[0] : onRoute(none.cards);
-        if (cards.length == 0) return NECTAR_OFF;
-        return traced("NECTAR OFF: " + label + ": " + none.description + " at once", sequence(cards));
     }
 
     /**

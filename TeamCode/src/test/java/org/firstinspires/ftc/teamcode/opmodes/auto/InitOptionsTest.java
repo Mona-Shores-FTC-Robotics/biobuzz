@@ -239,16 +239,16 @@ public class InitOptionsTest {
     }
 
     @Test
-    public void aRobotsDefaultStartsTheNectarRowOnAndTheDPadStillChangesIt() {
-        InitOptions nectar = new InitOptions(AutoOption.nectar());
-        assertEquals("unpicked: OFF", -1, nectar.choice(AutoOption.NECTAR));
-        nectar.preset(AutoOption.NECTAR, AutoOption.NECTAR_ON_INDEX);
-        assertEquals(AutoOption.NECTAR_ON_INDEX, nectar.choice(AutoOption.NECTAR));
-        nectar.update(true, false, false, false);
-        assertEquals("left: back to OFF", -1, nectar.choice(AutoOption.NECTAR));
-        nectar.preset("no such row", 1);
-        nectar.lock();
-        nectar.preset(AutoOption.NECTAR, AutoOption.NECTAR_ON_INDEX);
-        assertEquals("after PLAY nothing changes", -1, nectar.choice(AutoOption.NECTAR));
+    public void aPresetStartsARowOnItsChoiceAndTheDPadStillChangesIt() {
+        InitOptions row = new InitOptions(AutoOption.choice("Pickup", "A", "B"));
+        assertEquals("unpicked: the first", -1, row.choice("Pickup"));
+        row.preset("Pickup", 1);
+        assertEquals(1, row.choice("Pickup"));
+        row.update(true, false, false, false);
+        assertEquals("left: back to the first", -1, row.choice("Pickup"));
+        row.preset("no such row", 1);
+        row.lock();
+        row.preset("Pickup", 1);
+        assertEquals("after PLAY nothing changes", -1, row.choice("Pickup"));
     }
 }
