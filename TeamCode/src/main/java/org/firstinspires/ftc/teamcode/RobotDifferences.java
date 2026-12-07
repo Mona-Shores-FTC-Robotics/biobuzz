@@ -13,6 +13,7 @@ import org.firstinspires.ftc.teamcode.subsystems.FlowerStickSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.IndicatorSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.IntakeSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.LaunchSpeedTable;
+import org.firstinspires.ftc.teamcode.subsystems.LauncherSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.PrefeedSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.TurretSubsystem;
 import org.firstinspires.ftc.teamcode.vision.CameraMount;
@@ -348,6 +349,22 @@ public final class RobotDifferences {
                     LaunchSpeedTable.robotOffsetTicksPerSecond = 65.0;
                     LaunchSpeedTable.pollenOnlyOffsetTicksPerSecond = 65.0;
                 });
+        differs(RobotIdentity.TEAM_20245,
+                "Launcher feedforward F 15.0, from 14.65 (tuned 4 Nov, before the new launcher): from a spin-up"
+                        + " from 0 the wheels sat one step (20 ticks/s) under target at 1 s and the Auto's first preload"
+                        + " met them 20 to 35 under; at 15.0 on target by 1 s, overshoot 45-65 from rest, gone by 1 s"
+                        + " (mentor, 6 Dec 2026 night; Bench: Launch Test 18:53, three spin-ups each)",
+                () -> LauncherSubsystem.velocityF = 15.0);
+        differs(RobotIdentity.TEAM_20245,
+                "NECTAR boost +100, from +55: R-Solo's NECTAR from NECTAR_LEFT_CATCH (about 45 in) went in low"
+                        + " with the wheels at 1620-1640 of 1620 asked (mentor, 6 Dec 2026, 18:25 and 19:04). Also"
+                        + " the operator's Cross in TeleOp",
+                () -> LauncherSubsystem.nectarBoostTicksPerSecond = 100.0);
+        differs(RobotIdentity.TEAM_20245,
+                "A LaunchAll waits for the robot at its spot: no gate on the approach. On hood K the shots"
+                        + " went in standing still in TeleOp, and the volleys that opened the gate with the robot"
+                        + " still rolling (5.8 and 6.0 in from the path end) missed (mentor, 6 Dec 2026 night)",
+                () -> LaunchCards.launchOnApproach = false);
         differs(RobotIdentity.TEAM_20245,
                 "Turret turns all the way round: no firing arc (180 each side), so it takes the shortest way to"
                         + " any aim, behind the robot included, and nothing holds a fire for the arc. With hood J the"
