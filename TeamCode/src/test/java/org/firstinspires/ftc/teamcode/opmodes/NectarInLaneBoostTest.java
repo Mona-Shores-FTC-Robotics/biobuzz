@@ -137,6 +137,23 @@ public class NectarInLaneBoostTest {
     }
 
     @Test
+    public void rowsEndingShortOfTheCapHoldTheirLastBoostOutToIt() {
+        LauncherSubsystem.nectarInLaneBoostTicksPerSecond = 100.0;
+        rows(40, 80, 45, 70, Double.NaN, Double.NaN, Double.NaN, Double.NaN);
+        LauncherSubsystem.nectarBoostRow5RangeIn = 35.0;
+        LauncherSubsystem.nectarBoostRow5TicksPerSecond = 100.0;
+        LaunchSpeedTable.capRangeIn = 60.0;
+        assertEquals(100.0, LauncherSubsystem.nectarInLaneBoost(35.0), EPS);
+        assertEquals(75.0, LauncherSubsystem.nectarInLaneBoost(42.5), EPS);
+        assertEquals(70.0, LauncherSubsystem.nectarInLaneBoost(53.0), EPS);
+        assertEquals("past the rows' trust margin, the cap holds the last row", 70.0, LauncherSubsystem.nectarInLaneBoost(58.0), EPS);
+        assertEquals(70.0, LauncherSubsystem.nectarInLaneBoost(200.0), EPS);
+        assertEquals("a close bad pose still takes the flat number", 100.0, LauncherSubsystem.nectarInLaneBoost(10.0), EPS);
+        LaunchSpeedTable.capRangeIn = Double.NaN;
+        assertEquals("no cap: far past the rows is not believed", 100.0, LauncherSubsystem.nectarInLaneBoost(58.0), EPS);
+    }
+
+    @Test
     public void aFifthRowMayGoBeforeTheFirst() {
         LauncherSubsystem.nectarInLaneBoostTicksPerSecond = 100.0;
         rows(40, 80, 45, 70, 50, 60, 62, 20);
