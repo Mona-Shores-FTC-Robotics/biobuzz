@@ -11,8 +11,8 @@ Millimetres throughout. If a part loads tiny, it was read as inches: scale it by
 | Gate beam: receiver drop-in and emitter sled | `cad/gate-beam/` (replaces `cad/beam-mount/`) | 2 of each |
 | Beam break rail clips, left and right | `cad/rail-beam-clip/` | 2 each |
 | Corner wheels: TPU flap wheels and brackets | `cad/corner-wheels/` | 1 each |
-| Launch guide v3 (no leaves) | `cad/feed-centering/nectar_launch_guide_v3.*`, in git history at `8810d8a` | 1 |
-| Launcher hood K and its side plates | `cad/launcher-hood/print/` on branch `claude/ftc-launcher-hood-review-coea9o` (K's 7 Dec reprint) | 2 hoods, 1 pair of plates |
+| Launch guide v3 (no leaves) | `cad/feed-centering/nectar_launch_guide_v3.*` | 1 |
+| Launcher hood K and its side plates | `cad/launcher-hood/` (K's 7 Dec reprint) | 2 hoods, 1 pair of plates |
 | Feeder Ramp V4, gate V3, feeder guide V2 | Only in the mentor's Onshape (the 2 Dec launcher export on Drive) | 1 each |
 
 Print settings, unless a row says otherwise: PETG, 0.2 mm layers, 4 walls, 40% infill.
