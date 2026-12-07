@@ -339,6 +339,14 @@ public final class RobotDifferences {
                     BeamBreakSubsystem.throatBehindGate = true;
                 });
         differs(RobotIdentity.TEAM_20245,
+                "Auto volleys feed until the gate beam says the lane is empty, the set time only a 4 s backstop"
+                        + " (was 2.4, the preloads' 2.8), as 19429's: in the 6 Dec 18:14 R-Solo volley 2's last ball left"
+                        + " 2.30 s after the gate opened, just inside the 2.4 s timer (mentor, 7 Dec 2026)",
+                () -> {
+                    LaunchCards.launchAllFeedS = 4.0;
+                    LaunchCards.firstLaunchAllFeedS = 4.0;
+                });
+        differs(RobotIdentity.TEAM_20245,
                 "The intake's back beam, where the 4th ball rests, calls full: the entrance colour sensor never holds the"
                         + " 4th ball, so 20245 almost never called full; the back beam read FULL before 26 of 31 volleys of 4 in"
                         + " the 6 Dec 2026 logs, and on 19429's bench the same beam held the 4th steady (mentor, 6 Dec 2026)",
