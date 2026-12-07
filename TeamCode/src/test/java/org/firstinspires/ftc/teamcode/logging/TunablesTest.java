@@ -26,7 +26,8 @@ public class TunablesTest {
 
     /** Benches, rigs and diagnostics: their tunables are not a match's. */
     private static final String[] NOT_A_MATCH = {"opmodes/calibration/", "opmodes/DriveMotorCheck.java",
-            "opmodes/PartnerNudgeTest.java", "opmodes/LaneFullBench.java"};
+            "opmodes/PartnerNudgeTest.java", "opmodes/LaneFullBench.java",
+            "opmodes/PerBallSpeed.java"};
 
     @Test
     public void everyMatchConfigurableClassIsListedAndNoBenchIs() throws IOException {
