@@ -254,7 +254,22 @@ public class LauncherSubsystem implements Subsystem {
      * usable row, or a range further than {@link LaunchSpeedTable#trustBeyondIn} past them). Pure.
      */
     public static double nectarInLaneBoost(double rangeIn) {
-        double flat = nectarInLaneBoost();
+        return byRange(rangeIn, nectarInLaneBoost());
+    }
+
+    /**
+     * The operator's held NECTAR boost at {@code rangeIn}, ticks per second: the same as the automatic one would be
+     * there (mentor, 7 Dec 2026: the button acts as a NECTAR in the lane, so holding it on a volley the tracker
+     * already boosts changes nothing), the boost rows' answer, with {@link #nectarBoost()} where they give none.
+     * 0 while {@link #nectarBoost()} is 0 (the button does nothing). An Auto's {@code LaunchOneAimed} keeps the flat
+     * {@link #nectarBoost()}. Pure.
+     */
+    public static double nectarBoost(double rangeIn) {
+        return byRange(rangeIn, nectarBoost());
+    }
+
+    /** The boost rows' answer at {@code rangeIn}, or {@code flat} where they give none; 0 while {@code flat} is. */
+    private static double byRange(double rangeIn, double flat) {
         if (!(flat > 0.0)) return 0.0;
         BOOST_RANGES[0] = nectarBoostRow1RangeIn;
         BOOSTS[0] = nectarBoostRow1TicksPerSecond;

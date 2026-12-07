@@ -391,8 +391,8 @@ public final class RobotDifferences {
                 () -> LauncherSubsystem.velocityF = 15.0);
         differs(RobotIdentity.TEAM_20245,
                 "NECTAR boost +100, from +55: R-Solo's NECTAR from NECTAR_LEFT_CATCH (about 45 in) went in low"
-                        + " with the wheels at 1620-1640 of 1620 asked (mentor, 6 Dec 2026, 18:25 and 19:04). Also"
-                        + " the operator's Cross in TeleOp",
+                        + " with the wheels at 1620-1640 of 1620 asked (mentor, 6 Dec 2026, 18:25 and 19:04). The"
+                        + " operator's Cross in TeleOp follows the boost rows by range, this number only where they give none",
                 () -> LauncherSubsystem.nectarBoostTicksPerSecond = 100.0);
         differs(RobotIdentity.TEAM_20245,
                 "Automatic NECTAR boost on while the lane holds our own NECTAR, by range from the boost rows"

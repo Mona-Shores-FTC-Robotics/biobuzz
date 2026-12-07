@@ -11,6 +11,7 @@ public class NectarInLaneBoostTest {
 
     private static final double EPS = 1e-9;
     private final double saved = LauncherSubsystem.nectarInLaneBoostTicksPerSecond;
+    private final double savedHeld = LauncherSubsystem.nectarBoostTicksPerSecond;
 
     private final double[] savedRows = {
             LauncherSubsystem.nectarBoostRow1RangeIn, LauncherSubsystem.nectarBoostRow1TicksPerSecond,
@@ -21,6 +22,7 @@ public class NectarInLaneBoostTest {
     @After
     public void restore() {
         LauncherSubsystem.nectarInLaneBoostTicksPerSecond = saved;
+        LauncherSubsystem.nectarBoostTicksPerSecond = savedHeld;
         LauncherSubsystem.nectarBoostRow1RangeIn = savedRows[0];
         LauncherSubsystem.nectarBoostRow1TicksPerSecond = savedRows[1];
         LauncherSubsystem.nectarBoostRow2RangeIn = savedRows[2];
@@ -85,5 +87,23 @@ public class NectarInLaneBoostTest {
         assertEquals(100.0, BasicDriveTeleOp.boostFor(100.0, 25.0), EPS);
         assertEquals(100.0, BasicDriveTeleOp.boostFor(100.0, 0.0), EPS);
         assertEquals(0.0, BasicDriveTeleOp.boostFor(0.0, 0.0), EPS);
+    }
+
+    @Test
+    public void theButtonMatchesWhatTheAutomaticBoostWouldBe() {
+        rows(40, 100, 45, 100, 50, 60, 62, 20);
+        LauncherSubsystem.nectarBoostTicksPerSecond = 100.0;
+        LauncherSubsystem.nectarInLaneBoostTicksPerSecond = 100.0;
+        for (double r : new double[] {38, 42, 47.5, 50, 56, 62, 70}) {
+            assertEquals(LauncherSubsystem.nectarInLaneBoost(r), LauncherSubsystem.nectarBoost(r), EPS);
+            assertEquals(LauncherSubsystem.nectarInLaneBoost(r), BasicDriveTeleOp.boostFor(
+                    LauncherSubsystem.nectarBoost(r), LauncherSubsystem.nectarInLaneBoost(r)), EPS);
+        }
+        assertEquals(20.0, LauncherSubsystem.nectarBoost(62.0), EPS);
+        LauncherSubsystem.nectarInLaneBoostTicksPerSecond = 0.0;
+        assertEquals(60.0, LauncherSubsystem.nectarBoost(50.0), EPS);
+        assertEquals(100.0, LauncherSubsystem.nectarBoost(Double.NaN), EPS);
+        LauncherSubsystem.nectarBoostTicksPerSecond = 0.0;
+        assertEquals(0.0, LauncherSubsystem.nectarBoost(50.0), EPS);
     }
 }
