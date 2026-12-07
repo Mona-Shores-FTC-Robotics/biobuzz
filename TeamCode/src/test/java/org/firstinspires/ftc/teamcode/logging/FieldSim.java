@@ -575,6 +575,8 @@ final class FieldSim {
          * one; only the logging desk-check match ({@link SimulatedMatch}) uses this.
          */
         RobotDesign design = RobotDesign.standard();
+        /** The shot under way is an Auto's LaunchOneAimed, which adds master's NECTAR boost ({@link #launchTicks}). */
+        boolean boostNectar;
         /**
          * How far out its side walls are ({@link RobotDesign#sideWallsSlideIn}), 0 (in) to 1 (out).
          * Its caller moves it; the walls stop pieces only while it is above 0.
@@ -1204,13 +1206,15 @@ final class FieldSim {
      * is the robot's own, from the turret axis to the aim point across the floor ({@link TurretAim#rangeFromFieldIn},
      * as {@code LaunchCards} works it out from the pose); the robot prefers the camera's, which read 2 to 4 in shorter
      * on 4 Nov, so a simulated shot may fire a few ticks/s faster than the robot's at the same spot. A test that sets
-     * {@link #setpointTicksPerSecond} fires at that, table or not.
+     * {@link #setpointTicksPerSecond} fires at that, table or not. While {@link Bot#boostNectar} (an Auto's
+     * LaunchOneAimed, as LaunchCards does) master's NECTAR boost for the range is added, POLLEN or not.
      */
     static double launchTicks(Bot bot, double[] target) {
         if (!Double.isNaN(setpointTicksPerSecond) || !LaunchSpeedTable.enabled) return setpointTicks();
         double range = TurretAim.rangeFromFieldIn(bot.x, bot.y, bot.h,
                 TurretSubsystem.turretForwardIn, TurretSubsystem.turretLeftIn, target[0], target[1]);
-        return LaunchSpeedTable.launchSpeed(range, setpointTicks());
+        double boost = bot.boostNectar ? LauncherSubsystem.nectarBoost(range) : 0;
+        return LaunchSpeedTable.launchSpeed(range, setpointTicks()) + boost;
     }
 
     /**
@@ -1230,6 +1234,14 @@ final class FieldSim {
         double dx = target[0] - from[0], dy = target[1] - from[1], d = Math.hypot(dx, dy);
         if (d < 1e-6 || tuned == null) return null;
         double speed = tuned[0] * wheelTicks / LauncherSubsystem.targetTicksPerSecond, pitch = tuned[1];
+        return new double[] {speed * Math.cos(pitch) * dx / d, speed * Math.cos(pitch) * dy / d, speed * Math.sin(pitch)};
+    }
+
+    /** A hood K shot of {@code kind} at {@code wheelTicks} from {@code from}, aimed straight at {@code target}; null if on it. */
+    static double[] hoodKLaunch(Kind kind, double[] from, double[] target, double wheelTicks) {
+        double dx = target[0] - from[0], dy = target[1] - from[1], d = Math.hypot(dx, dy);
+        if (d < 1e-6 || !(wheelTicks > 0)) return null;
+        double speed = HoodK.inPerTick(kind) * wheelTicks, pitch = Math.toRadians(HoodK.pitchDeg(kind));
         return new double[] {speed * Math.cos(pitch) * dx / d, speed * Math.cos(pitch) * dy / d, speed * Math.sin(pitch)};
     }
 
@@ -1285,9 +1297,14 @@ final class FieldSim {
 
     /** Whether a noiseless POLLEN launched at {@code speed} and {@code pitch} along {@code heading} lands in the red RIGHT CELL. */
     private static boolean entersRightCell(double[] from, double heading, double pitch, double speed) {
+        return entersRightCell(Kind.POLLEN, from, heading, pitch, speed);
+    }
+
+    /** As {@link #entersRightCell(double[], double, double, double)}, for a piece of {@code kind}. */
+    static boolean entersRightCell(Kind kind, double[] from, double heading, double pitch, double speed) {
         FieldSim sim = new FieldSim(new ArrayList<>(), 1, HiveCalibration.current().fit());
         sim.red.locked = true;
-        Piece p = new Piece(Kind.POLLEN, Where.FIELD, from[0], from[1], from[2]);
+        Piece p = new Piece(kind, Where.FIELD, from[0], from[1], from[2]);
         p.vx = speed * Math.cos(pitch) * Math.cos(heading);
         p.vy = speed * Math.cos(pitch) * Math.sin(heading);
         p.vz = speed * Math.sin(pitch);
@@ -1299,6 +1316,97 @@ final class FieldSim {
             if (p.z < p.kind.radius + 0.5 && p.cell == null && k > 5) return false;  // on the tiles
         }
         return p.cell != null;
+    }
+
+    // ---- Hood K: both robots' launcher from 7 Dec 2026 -----------------------------------------
+
+    /**
+     * Hood K (14.5 degrees under 17.5, crease 55 mm under the lip, V3 launch guides, feed 2600), on both robots from
+     * 7 Dec 2026. A shot leaves over the turret axis (the hood sits over it) at its piece's height and pitch, at an exit
+     * speed proportional to the wheel speed the robot sends. Each piece's pitch and in/s per tick/s are fitted
+     * ({@code HoodKTest#fit}) so that the speeds the robot sends on K score in the middle of the simulator's window at
+     * each measured range: POLLEN at master's speed table plus the robot offset, NECTAR at that plus master's NECTAR
+     * boost (LauncherSubsystem.nectarBoost), both read from master's code at each shot, so a retune there moves the
+     * simulation with it. The heights are where each piece's centre is as it leaves K's face, and the spreads the wheel
+     * speed's shot-to-shot spread, measured: both below.
+     */
+    static final class HoodK {
+        /**
+         * The fitted pitches, degrees. The hood model (the Hood Ballistics page) puts K at 62.9 for POLLEN and 67.9 for
+         * NECTAR; the measured speeds want both about 66 to 67.5, POLLEN steeper than the model has it.
+         */
+        static final double POLLEN_PITCH_DEG = 67.5, NECTAR_PITCH_DEG = 66.0;
+        /**
+         * The fitted exit speed per tick/s of wheel speed sent, in/s. Fitted 7 Dec 2026 (0.5 degree steps): the middle of
+         * the simulated window lands within 10 ticks/s (rms) of what the robot sends at the five ranges, for each piece.
+         */
+        static final double POLLEN_IN_PER_TICK = 0.12916, NECTAR_IN_PER_TICK = 0.12727;
+        /** Each piece's centre as it leaves K's face, in above the floor (hood model: 394 and 356 mm). */
+        static final double POLLEN_EXIT_HEIGHT_IN = 394 / 25.4, NECTAR_EXIT_HEIGHT_IN = 356 / 25.4;
+        /**
+         * Shot-to-shot spread of the wheel speed a piece leaves at, ticks/s (1 sigma): measured over 697 shots on 20245,
+         * 3 Dec 2026 (the Hood Ballistics page, section 1). The aim's spread stays the setpoint's placeholder.
+         */
+        static final double POLLEN_SPREAD_TICKS = 15, NECTAR_SPREAD_TICKS = 27;
+
+        static double pitchDeg(Kind kind) {
+            return kind == Kind.POLLEN ? POLLEN_PITCH_DEG : NECTAR_PITCH_DEG;
+        }
+
+        static double inPerTick(Kind kind) {
+            return kind == Kind.POLLEN ? POLLEN_IN_PER_TICK : NECTAR_IN_PER_TICK;
+        }
+
+        static double exitHeightIn(Kind kind) {
+            return kind == Kind.POLLEN ? POLLEN_EXIT_HEIGHT_IN : NECTAR_EXIT_HEIGHT_IN;
+        }
+
+        static double spreadTicks(Kind kind) {
+            return kind == Kind.POLLEN ? POLLEN_SPREAD_TICKS : NECTAR_SPREAD_TICKS;
+        }
+
+        /** The turret axis of a robot at (x, y) facing {@code h}, where a hood K shot leaves from. */
+        static double[] turretAxis(double x, double y, double h) {
+            double f = TurretSubsystem.turretForwardIn, l = TurretSubsystem.turretLeftIn;
+            return new double[] {x + f * Math.cos(h) - l * Math.sin(h), y + f * Math.sin(h) + l * Math.cos(h)};
+        }
+
+        /**
+         * Whether a noiseless {@code kind} leaving hood K at {@code speedInPerS} and {@code pitchDeg}, from a turret axis
+         * {@code rangeIn} from the red RIGHT CELL's aim point (on the line toward RIGHT_START, the robot facing the
+         * CELL), goes in.
+         */
+        static boolean enters(Kind kind, double rangeIn, double speedInPerS, double pitchDeg) {
+            Rocker r = new Rocker(Alliance.RED, RED_HIVE_X_IN);
+            double[] aim = r.aimPointFor(r.raisedEnd());
+            double ux = SETPOINT_TUNED_FROM[0] - aim[0], uy = SETPOINT_TUNED_FROM[1] - aim[1], n = Math.hypot(ux, uy);
+            double[] from = {aim[0] + rangeIn * ux / n, aim[1] + rangeIn * uy / n, exitHeightIn(kind)};
+            return entersRightCell(kind, from, Math.atan2(-uy, -ux), Math.toRadians(pitchDeg), speedInPerS);
+        }
+
+        /** The exit speeds, in/s, that put {@code kind} in from {@code rangeIn} at {@code pitchDeg}: {low, high}, or null. */
+        static double[] window(Kind kind, double rangeIn, double pitchDeg) {
+            double lo = Double.NaN, hi = Double.NaN;
+            for (double v = 120; v <= 420; v += 2) {
+                if (enters(kind, rangeIn, v, pitchDeg)) {
+                    if (Double.isNaN(lo)) lo = v;
+                    hi = v;
+                } else if (!Double.isNaN(lo)) {
+                    break;
+                }
+            }
+            if (Double.isNaN(lo)) return null;
+            return new double[] {edge(kind, rangeIn, pitchDeg, lo - 2, lo), edge(kind, rangeIn, pitchDeg, hi + 2, hi)};
+        }
+
+        /** Bisects between a speed that misses ({@code out}) and one that scores ({@code in}), to 0.1 in/s. */
+        private static double edge(Kind kind, double rangeIn, double pitchDeg, double out, double in) {
+            while (Math.abs(out - in) > 0.1) {
+                double mid = (out + in) / 2;
+                if (enters(kind, rangeIn, mid, pitchDeg)) in = mid; else out = mid;
+            }
+            return in;
+        }
     }
 
     /** Where a launched piece leaves the robot. */
@@ -1344,13 +1452,24 @@ final class FieldSim {
             beldingMiss = random.nextDouble() >= BeldingCalibration.stayInFraction(range, bots.indexOf(bot), bot.design.stayIn);
         }
         boolean setpoint = bot.design.fixedSetpoint && !idealSpeed && !belding;
-        double[] v = setpoint ? setpointLaunch(bot.design, from, target, launchTicks(bot, target))
+        boolean hoodK = setpoint && bot.design.hoodK;
+        Kind next = stored.get(0).kind;
+        double hoodKTicks = Double.NaN;
+        if (hoodK) {
+            // Hood K: from over the turret axis, at the piece's own height, pitch and exit speed.
+            double[] axis = HoodK.turretAxis(bot.x, bot.y, bot.h);
+            from = new double[] {axis[0], axis[1], HoodK.exitHeightIn(next) + volleyUpIn};
+            hoodKTicks = launchTicks(bot, target);
+        }
+        double[] v = hoodK ? hoodKLaunch(next, from, target, hoodKTicks)
+                : setpoint ? setpointLaunch(bot.design, from, target, launchTicks(bot, target))
                 : Double.isNaN(bot.design.fixedPitchDeg)
                 ? launchVelocity(from, target, bot.design.arcExtraPitchDeg)
                 : launchVelocityAtPitch(from, target, Math.toRadians(bot.design.fixedPitchDeg));
         if (v == null) return null;
         double spread = spreadScale * spreadScaleShot * (belding ? BeldingCalibration.HIT_SPREAD : 1);
-        double speedSpread = setpoint ? bot.design.setpointSpeedSpread : PLACEHOLDER_SPEED_SPREAD;
+        double speedSpread = hoodK ? HoodK.spreadTicks(next) / hoodKTicks
+                : setpoint ? bot.design.setpointSpeedSpread : PLACEHOLDER_SPEED_SPREAD;
         double angleSpread = setpoint ? bot.design.setpointAngleSpreadRad : PLACEHOLDER_ANGLE_SPREAD_RAD;
         double speed = 1 + speedSpread * spread * noise(0);
         if (beldingMiss) speed *= BeldingCalibration.MISS_SPEED_FACTOR;

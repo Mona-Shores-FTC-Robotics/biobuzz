@@ -20,6 +20,9 @@ import java.util.Locale;
  * video's third volley went long and mostly missed. The spread is a placeholder set to the first three
  * ({@link FieldSim#SETPOINT_SPEED_SPREAD}).
  *
+ * <p>History: this is the older hood's model ({@link RobotDesign#hoodK} off); both robots run hood K from 7 Dec 2026,
+ * checked by {@link HoodKTest}.
+ *
  * <p>Opt-in, like every simulator test but the smoke test: {@code BIOBUZZ_SIM_CHECKS=1}. A few seconds.
  */
 public class LauncherSetpointTest {
@@ -38,6 +41,9 @@ public class LauncherSetpointTest {
     static double scored(double x, double y, HiveState state, double ticks, RobotDesign design) {
         double before = FieldSim.setpointTicksPerSecond;
         FieldSim.setpointTicksPerSecond = ticks;
+        // These checks are the older hood's setpoint model (1 Nov 2026); hood K has its own (HoodKTest).
+        RobotDesign oldHood = design.copy(design.name);
+        oldHood.hoodK = false;
         try {
             FieldSim.Physics physics = HiveCalibration.current().fit();
             int in = 0;
@@ -46,7 +52,7 @@ public class LauncherSetpointTest {
                 sim.red.angle = sim.red.angleFor(state);
                 sim.red.locked = true;
                 double[] aim = sim.red.aimPointFor(sim.red.raisedEnd());
-                sim.main.design = design;
+                sim.main.design = oldHood;
                 double heading = Math.atan2(aim[1] - y, aim[0] - x);
                 FieldSim.Piece held = new FieldSim.Piece(FieldSim.Kind.POLLEN, FieldSim.Where.ROBOT, x, y, 10);
                 sim.pieces.add(held);

@@ -12,7 +12,6 @@ import org.firstinspires.ftc.teamcode.subsystems.FeederSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.FlowerStickSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.IndicatorSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.IntakeSubsystem;
-import org.firstinspires.ftc.teamcode.subsystems.LaunchSpeedTable;
 import org.firstinspires.ftc.teamcode.subsystems.LauncherSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.PrefeedSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.TurretSubsystem;
@@ -71,11 +70,6 @@ public final class RobotDifferences {
         // ---------------------------------------------------------------- 19429 (Infrared)
         // One line per difference, with what was seen and the date, and the subsystem's import at
         // the top of this file.
-        differs(RobotIdentity.TEAM_19429,
-                "Launch speed +65 over the table, hood K (mentor, 7 Dec 2026: 19429 starts from 20245's K numbers on its own K"
-                        + " hood). The shared rows are the speed sent less 65 (LaunchSpeedTable); the offset stays per robot so"
-                        + " the simulator, which models an older hood, keeps firing the rows. Its hood F +115 is gone",
-                () -> LaunchSpeedTable.robotOffsetTicksPerSecond = 65.0);
         differs(RobotIdentity.TEAM_19429,
                 "Prefeed servo does not feed inward at the default direction; reversed makes it feed"
                         + " inward in Basic Drive's intake (6 Nov 2026)",
@@ -269,11 +263,6 @@ public final class RobotDifferences {
 
         // ---------------------------------------------------------------- 20245 (Ultraviolet)
         // The shared values were mostly measured on 20245.
-        differs(RobotIdentity.TEAM_20245,
-                "Launch speed +65 over the table, hood K, no leaves, feed 2600: POLLEN 36 of 36 at 53 in and 32 of 32 at 40 in"
-                        + " at about 1600 and 1560 (mentor, 6 Dec 2026 night, LAUNCHING DATA Tests 9 to 16); the K rows (7 Dec) are"
-                        + " the speed sent less this. An Auto's 4-POLLEN volley takes the same (pollenOnlyOffset NaN: the robot offset)",
-                () -> LaunchSpeedTable.robotOffsetTicksPerSecond = 65.0);
         differs(RobotIdentity.TEAM_20245,
                 "Turret unlocked: the 25-3 Speed servo and the REV Through Bore encoder are fitted,"
                         + " checked on Bench: Turret, and it held and aimed in Basic Drive (17 Nov 2026)",
