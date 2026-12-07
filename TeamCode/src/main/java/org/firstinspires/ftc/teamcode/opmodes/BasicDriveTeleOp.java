@@ -649,7 +649,7 @@ public class BasicDriveTeleOp extends RobotOpMode {
             nectarInLane = inLane;
             nectarInLaneTps = inLaneTps;
         }
-        nectarBoostTps = boostFor(held ? LauncherSubsystem.nectarBoost() : 0.0, nectarInLane ? nectarInLaneTps : 0.0);
+        nectarBoostTps = boostFor(held ? LauncherSubsystem.nectarBoost(tableRangeIn) : 0.0, nectarInLane ? nectarInLaneTps : 0.0);
         if (held != nectarBoostHeld) {
             nectarBoostHeld = held;
             log.event(held ? String.format(Locale.US, "NECTAR boost held: +%.0f ticks/s, launch speed %.0f%s",
