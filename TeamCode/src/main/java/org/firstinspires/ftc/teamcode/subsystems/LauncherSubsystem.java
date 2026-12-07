@@ -243,10 +243,14 @@ public class LauncherSubsystem implements Subsystem {
     public static double nectarBoostRow4RangeIn = 62.0;
     /** As row 1. */
     public static double nectarBoostRow4TicksPerSecond = Double.NaN;
+    /** As row 1. Any order: the rows are read by range. */
+    public static double nectarBoostRow5RangeIn = 35.0;
+    /** As row 1. */
+    public static double nectarBoostRow5TicksPerSecond = Double.NaN;
 
     /** The boost rows copied out of the fields, so a lookup allocates nothing. Loop thread only. */
-    private static final double[] BOOST_RANGES = new double[4];
-    private static final double[] BOOSTS = new double[4];
+    private static final double[] BOOST_RANGES = new double[5];
+    private static final double[] BOOSTS = new double[5];
 
     /**
      * The automatic NECTAR boost at {@code rangeIn}, ticks per second: 0 while {@link #nectarInLaneBoost()} is 0
@@ -280,6 +284,8 @@ public class LauncherSubsystem implements Subsystem {
         BOOSTS[2] = nectarBoostRow3TicksPerSecond;
         BOOST_RANGES[3] = nectarBoostRow4RangeIn;
         BOOSTS[3] = nectarBoostRow4TicksPerSecond;
+        BOOST_RANGES[4] = nectarBoostRow5RangeIn;
+        BOOSTS[4] = nectarBoostRow5TicksPerSecond;
         if (!LaunchSpeedTable.trusted(BOOST_RANGES, BOOSTS, rangeIn, 0.0, LaunchSpeedTable.trustBeyondIn)) return flat;
         double boost = LaunchSpeedTable.interpolate(BOOST_RANGES, BOOSTS, rangeIn, 0.0);
         if (!(boost > 0.0)) return flat;

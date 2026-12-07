@@ -279,7 +279,7 @@ operator's seat and from the coach's spot.
 - [ ] 3 balls in, wait 10 s: never green. Drive intake-first into a ball at the wall with 3 in: note whether it goes green.
 - [ ] A 5th fed in by hand with 4 held: the log says "5th piece by the intake beams (log only)". Film it; the back-out
       (`/Lane/FifthBeamsWouldOut`) is turned on only once every such event in a filmed log is a real 5th.
-- [ ] **Automatic NECTAR boost by range (`LauncherSubsystem.nectarBoostRow1..4`; 20245 on from 7 Dec 2026, hood K):** with the
+- [ ] **Automatic NECTAR boost by range (`LauncherSubsystem.nectarBoostRow1..5`; 20245 on from 7 Dec 2026, hood K):** with the
       POLLEN rows tuned on PPPP, shoot PPNP in Basic Drive at 40, 45, 50 and 62 in, about 5 volleys each; the Match page shows
       "NECTAR BOOST +N" and the log "automatic boost +N at R in". Trim each row in Panels until NECTAR goes in, accepting a
       little POLLEN; note NECTAR and POLLEN in/out apart on LAUNCHING DATA, push the log, and the rows are refit in one PR.
