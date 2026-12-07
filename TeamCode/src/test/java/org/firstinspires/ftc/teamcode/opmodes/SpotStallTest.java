@@ -113,8 +113,9 @@ public class SpotStallTest {
 
     @Test
     public void theSpeedTablesMeasuredRangeHasNoExtension() {
-        double lo = Math.min(LaunchSpeedTable.row1RangeIn, LaunchSpeedTable.row12RangeIn);
-        double hi = Math.max(LaunchSpeedTable.row1RangeIn, LaunchSpeedTable.row12RangeIn);
+        double lo = LaunchSpeedTable.measuredLowIn();
+        double hi = LaunchSpeedTable.measuredHighIn();
+        assertTrue(hi > lo);
         assertTrue(LaunchSpeedTable.measured(lo));
         assertTrue(LaunchSpeedTable.measured((lo + hi) / 2.0));
         assertTrue(LaunchSpeedTable.measured(hi));
