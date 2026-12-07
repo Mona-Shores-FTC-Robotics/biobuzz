@@ -49,7 +49,8 @@ import com.bylazar.configurables.annotations.Configurable;
  * new rows within about 5 ticks/s from 42 to 55 in.
  *
  * <p>Hood K (20245, 7 Dec 2026, mentor): 35 in checked good as it stands; 40 in wanted +10, so rows 39 and 42 went
- * 1495 → 1505 (shared: 19429 checks whether it needs its own). 45 in and up are not yet checked on K.
+ * 1495 → 1505 (shared: 19429 checks whether it needs its own). 46 in wanted +10 too (PPPP), so row 45 went 1500 → 1510;
+ * 48 in and up are not yet checked on K.
  *
  * <p><b>Lowered on 19 Nov 2026</b> (mentor, after R-Solo on 20245 shot high): 48 → 1505 (was
  * 1515), 51 → 1520 (was 1540), 55 → 1550 (was 1570). The other rows are unchanged.
@@ -145,7 +146,7 @@ public final class LaunchSpeedTable {
     /** As row 1. */
     public static double row5RangeIn = 45.0;
     /** As row 1. */
-    public static double row5TicksPerSecond = 1500.0;
+    public static double row5TicksPerSecond = 1510.0;
     /** As row 1. */
     public static double row6RangeIn = 48.0;
     /** As row 1. */
