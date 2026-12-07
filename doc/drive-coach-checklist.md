@@ -65,9 +65,10 @@ Controls page and the printed cheat sheet are the only place for those.
       no Auto before it, goes back to POLLEN only). Turn it `ON` (D-pad down to the row, right once) only once
       the NECTAR transfer has worked on this robot, and tell the human player to roll. On a pair, set each half for
       its own robot.
-- [ ] **R-Solo, L-NoCross, R-NoCross: Endgame, TIPS FIRST or PARK FIRST?** The paired three-TIP Autos
-      (R-/L-RightUnderHive, R-/L-LeftUnderHive, R-/L-Clockwise) have no Endgame row and always run TIPS FIRST
-      (mentor, 28 Nov 2026): nothing to set there. On R-Solo and the NoCross pair the last row of the INIT menu reads
+- [ ] **L-NoCross, R-NoCross: Endgame, TIPS FIRST or PARK FIRST?** The paired three-TIP Autos
+      (R-/L-RightUnderHive, R-/L-LeftUnderHive, R-/L-Clockwise, mentor, 28 Nov 2026) and R-Solo (mentor, 7 Dec
+      2026: parked by 23.6 s in every simulated case, so both picks ran the same) have no Endgame row and always
+      run TIPS FIRST: nothing to set there. On the NoCross pair the last row of the INIT menu reads
       `Endgame: TIPS FIRST`, the default (mentor, 27 Nov 2026). That fires a late volley whose last ball is
       out by 30 s even if the park is lost: a TIP is 20 points. PARK FIRST (D-pad down to the row, right
       once) keeps AUTO PARK (5 points, and it decides the SWARM RP whenever a partner misses its LEAVE or

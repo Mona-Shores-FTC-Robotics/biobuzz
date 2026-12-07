@@ -1110,7 +1110,7 @@ calls. There are three kinds of card and one branching block:
   when a card, the cards after it up to that volley and the volley's last piece all fit before 30 s,
   and then neither parks nor cuts until the next card: an AUTO TIP is worth 20 points toward the
   POLLINATOR RPs, the AUTO PARK 5, and both robots' LEAVE and end-of-match PARK already make the
-  SWARM RP's 16 (mentor, 4 Nov 2026). On the Endgame row's PARK FIRST (`AutoOption.ENDGAME`, mentor, 22 Nov 2026; on R-Solo and the NoCross pair only since 28 Nov 2026, the paired three-TIP Autos always running TIPS FIRST), the
+  SWARM RP's 16 (mentor, 4 Nov 2026). On the Endgame row's PARK FIRST (`AutoOption.ENDGAME`, mentor, 22 Nov 2026; on the NoCross pair only since 7 Dec 2026 (R-Solo and the paired three-TIP Autos always running TIPS FIRST)), the
   volley's last piece and then the park must fit by 30 s too. TIPS FIRST, the 4 Nov rule, is the default
   (mentor, 27 Nov 2026); PARK FIRST is the drive team's pick when our park decides SWARM. A launch that is feeding is never
   cut. → `TeamCode/autos/README.md` § "Parking when time runs short"
