@@ -39,10 +39,12 @@ import org.firstinspires.ftc.teamcode.util.Throttle;
  *       <td>stops intaking</td></tr>
  *   <tr><td>After PLAY, the shot is behind the firing arc ({@code ArcLight})</td><td>orange</td>
  *       <td>turns the robot before pressing Circle (mentor, 20 Nov 2026)</td></tr>
- *   <tr><td>After PLAY, on a robot with the gate beam ({@code BeamBreakSubsystem.throatBehindGate}), the
- *       lane empty: the beam clear {@code BeamBreakSubsystem.gateClearEmptyS} and no piece at the entrance
- *       sensor for {@code entranceToGateS} ({@code Robot.laneEmptyByBeam})</td><td>white</td><td>goes to collect, or leaves the launch
- *       spot: the volley's last ball is out (mentor, 29 Nov 2026)</td></tr>
+ *   <tr><td>After PLAY, on a robot with the gate beam ({@code BeamBreakSubsystem.throatBehindGate}), a feed
+ *       or an eject has emptied the lane: the beam clear {@code BeamBreakSubsystem.gateClearEmptyS} and no piece at
+ *       the entrance sensor for {@code entranceToGateS} ({@code Robot.laneEmptyByBeam}) while the gate was open or
+ *       just after ({@code EmptyLight}); it stays white until the front beam or the entrance sensor sees a piece
+ *       come in</td><td>white</td><td>goes to collect, or leaves the launch
+ *       spot: the volley's last ball is out (mentor, 29 Nov 2026; only after a feed, 7 Dec 2026)</td></tr>
  *   <tr><td>After PLAY otherwise (some pieces in, or no gate beam)</td><td>off</td><td>keeps intaking, or
  *       shoots if it is time</td></tr>
  * </table>
@@ -90,6 +92,13 @@ public class IndicatorSubsystem implements Subsystem {
      * sees the robot is about to leave. A starting point, <b>not seen on the robot</b>.
      */
     public static double NECTAR_FAST_AFTER_MS = 1500;
+    /**
+     * The lane-empty white ({@link EmptyLight}) may still come on this long after the feed gate shuts or an eject ends,
+     * s: the gate beam needs {@code BeamBreakSubsystem.gateClearEmptyS} (0.6) clear and the entrance sensor
+     * {@code entranceToGateS} (1.0) quiet, and the driver may let go of Circle as the last ball leaves. After it, the
+     * gate beam alone never turns the light white (mentor, 7 Dec 2026). A starting point, <b>not seen on the robot</b>.
+     */
+    public static double emptyArmAfterFeedS = 1.5;
     /**
      * The NECTAR cue goes out by itself this long after it came on, ms, in case the Auto skipped the
      * hold that would have ended it (a late TIP: the turn and the volley, then no hold).

@@ -39,6 +39,7 @@ import org.firstinspires.ftc.teamcode.subsystems.FeedGateSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.FeederSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.IntakeSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.LaneFull;
+import org.firstinspires.ftc.teamcode.subsystems.EmptyLight;
 import org.firstinspires.ftc.teamcode.subsystems.FifthByBeams;
 import org.firstinspires.ftc.teamcode.subsystems.LaneShadow;
 import org.firstinspires.ftc.teamcode.subsystems.PrefeedSubsystem;
@@ -302,6 +303,8 @@ public abstract class RobotOpMode extends OpMode {
     /** The log-only shadow FULL and 5th guard ({@link LaneShadow}); nothing acts on them. */
     private final LaneShadow laneShadow = new LaneShadow();
     private final FifthByBeams fifthByBeams = new FifthByBeams();
+    /** When the light shows the lane empty: only after a feed or an eject emptied it, until a piece comes in. */
+    private final EmptyLight emptyLight = new EmptyLight();
     private boolean loggedShadowUnavailable;
     private boolean loggedFullSpotWrong;
     /** Last logged: the colour sensor read FULL and the lane beam refused it. */
@@ -721,16 +724,30 @@ public abstract class RobotOpMode extends OpMode {
      * bright when empty), else the alliance;
      * after PLAY orange flashing for a fire held behind the turret's firing arc, the alliance's colour
      * flashing while an Auto waits for the human player's NECTAR, green when full,
-     * orange while the shot is behind the arc ({@link #arcLight()}), white with the lane empty by the gate
-     * beam ({@code Robot.laneEmptyByBeam}), else off.
+     * orange while the shot is behind the arc ({@link #arcLight()}), white once a feed or an eject has emptied
+     * the lane by the gate beam, until a piece comes in ({@link EmptyLight}), else off.
      */
     private void showIndicator(boolean init) {
         ArcLight.State arc = init ? ArcLight.State.NONE : arcLight();
+        if (!init) stepEmptyLight();
         robot.indicator.show(IndicatorSubsystem.choose(init, init && initWarningFlash(),
                 robot.colorSensor.full(), setup.alliance(),
                 arc == ArcLight.State.ORANGE || arc == ArcLight.State.FLASH, arc == ArcLight.State.FLASH,
                 arc == ArcLight.State.PULSE, !init && robot.indicator.nectarCueOn(),
-                !init && robot.laneEmptyByBeam()));
+                !init && emptyLight.white()));
+    }
+
+    /**
+     * One loop of {@link EmptyLight}: the lane let out (the feed gate open or an eject), the gate beam's empty, and any
+     * sign of a piece coming in (the intake's front beam blocked, a piece at the entrance colour sensor).
+     */
+    private void stepEmptyLight() {
+        boolean released = robot.feedGate.state() == FeedGateSubsystem.State.FEEDING
+                || robot.intake.requested() == IntakeSubsystem.State.OUT;
+        BeamBreak front = robot.beams.intakeFront();
+        boolean newPiece = (front != null && front.blocked()) || robot.colorSensor.lane().present();
+        emptyLight.step(System.nanoTime() / 1_000_000L, released, robot.laneEmptyByBeam(), newPiece,
+                IndicatorSubsystem.emptyArmAfterFeedS);
     }
 
     /**
