@@ -51,22 +51,6 @@
       }
     },
     {
-      "name": "NECTAR OFF (POLLEN only, the INIT default): R takes the WALL FLOWER: normal",
-      "partner": "RClockwiseAuto",
-      "timing": {
-        "speed": 50
-      },
-      "picks": {
-        "Pickup": "GARDEN",
-        "NECTAR": "OFF"
-      },
-      "partnerPicks": {
-        "Pickup": "WALL_FLOWER",
-        "NECTAR": "OFF"
-      },
-      "humanAimRolls": "none"
-    },
-    {
       "name": "R takes the WALL FLOWER: R 20 percent slow",
       "partner": "RClockwiseAuto",
       "timing": {
@@ -275,11 +259,5 @@
     "SavedAt": "2026-11-28T21:00:00+00:00",
     "SimNote": "R2/L2 wait for their TIP facing the HIVE (arrival heading), then turn to the LOADING ZONE; NECTAR checks after the turn on CellLastSeenUp (30 Nov 2026)"
   },
-  "usual": true,
-  "picks": {
-    "NECTAR": "ON"
-  },
-  "partnerPicks": {
-    "NECTAR": "ON"
-  }
+  "usual": true
 }
