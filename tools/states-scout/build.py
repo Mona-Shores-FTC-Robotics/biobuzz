@@ -207,6 +207,11 @@ def main():
         'rule': 'R-Solo beside every partner (it starts LEFT, is off its start by 8 s, never stops along the scoring-table wall, parks in the LOADING ZONE corner at the scoring-table end); L-NoCross only beside a partner seen on video starting RIGHT and tipping (mentor, 26 Nov 2026), and even then ask it first to start LEFT so R-Solo runs (mentor, 1 Dec 2026).',
         'plans': PLANS, 'archetypes': ARCHETYPES, 'teams': teams,
     }
+    # Timings read off partner video (tools/partner-clips), so a rebuild keeps them: each team's summary as 'timings'.
+    import sys
+    sys.path.insert(0, os.path.join(ROOT, 'tools', 'partner-clips'))
+    import timings
+    timings.fold(doc, timings.load_timings())
     json.dump(doc, open(OUT, 'w'), indent=1)
     from collections import Counter
     print(Counter(x['plan'] for x in teams), 'verify:', [x['team'] for x in teams if x['verifyAtMidland']])
