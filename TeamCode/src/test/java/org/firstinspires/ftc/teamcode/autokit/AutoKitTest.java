@@ -106,6 +106,26 @@ public class AutoKitTest {
         assertTrue("across the wrap", AutoKit.headingWithin(Math.toRadians(358), Math.toRadians(2), 5));
     }
 
+    /**
+     * A volley drawn right before a NECTAR call, no card between, hears so as it starts, so it can call the NECTAR
+     * itself partway through its feed; one with a drive between, or none after it, does not (mentor, 7 Dec 2026).
+     */
+    @Test
+    public void aVolleyDrawnRightBeforeANectarCallIsToldSo() {
+        List<Boolean> heard = new ArrayList<>();
+        AutoKit kit = new AutoKit(drive, new AutoRegistry()
+                .volley("Volley", 0.1, 0.1, () -> record("Volley"))
+                .nectarCall("Call", 0.1, () -> record("Call"))
+                .onVolleyCallsNectar(heard::add), () -> now).trace(trace::add);
+        Path a = line(0, 10);
+        run(kit.sequence(
+                kit.command("Volley"), kit.command("Call"),
+                kit.command("Volley"), kit.path("A", a), kit.command("Call"),
+                kit.command("Volley")), 10);
+        assertEquals(java.util.Arrays.asList(true, false, false), heard);
+        assertEquals("[Volley, Call, Volley, Call, Volley]", log.toString());
+    }
+
     // ------------------------------------------------------------ first of
 
     /** A command that runs for {@code seconds} of simulated time, logging how it ended. */
