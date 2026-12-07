@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "timestamp": "2026-12-04T16:12:51.000Z",
+  "timestamp": "2026-12-07T17:21:46.158Z",
   "startPoint": {
     "x": 62.3,
     "y": 133.8,
@@ -626,7 +626,7 @@
     {
       "id": "roff-wall-park",
       "color": "#9c755f",
-      "name": "Late TIP 1, TIP 2 early: RIGHT_AUTO_OFFSET up the outer lane to L_WALL_PARK",
+      "name": "Late TIP 1, TIP 2 early: RIGHT_AUTO_OFFSET up the outer lane to LEFT_PARK",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
@@ -635,7 +635,7 @@
       "kind": "atomic",
       "endPoint": {
         "x": 14.5,
-        "y": 92.5
+        "y": 120
       },
       "controlPoints": [
         {
@@ -643,18 +643,41 @@
           "y": 40
         },
         {
-          "x": 17,
-          "y": 62
+          "x": 33,
+          "y": 80
         },
         {
-          "x": 14.5,
-          "y": 74
+          "x": 33,
+          "y": 105
+        },
+        {
+          "x": 22,
+          "y": 116
         }
       ],
       "heading": {
-        "type": "linear",
-        "startDeg": 61,
-        "endDeg": 90
+        "type": "piecewise",
+        "piecewiseHeading": {
+          "segments": [
+            {
+              "startProgress": 0,
+              "endProgress": 0.3,
+              "interpolationType": "linear",
+              "parameters": {
+                "startDeg": 61,
+                "endDeg": 0
+              }
+            },
+            {
+              "startProgress": 0.3,
+              "endProgress": 1,
+              "interpolationType": "constant",
+              "parameters": {
+                "degrees": 0
+              }
+            }
+          ]
+        }
       }
     },
     {
@@ -1141,7 +1164,7 @@
     {
       "id": "turn2-guard-b",
       "color": "#9c755f",
-      "name": "guard after roff-turn2: NECTAR_RIGHT_CATCH up the outer lane to L_WALL_PARK",
+      "name": "guard after roff-turn2: NECTAR_RIGHT_CATCH up the outer lane to LEFT_PARK",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
@@ -1150,7 +1173,7 @@
       "kind": "atomic",
       "endPoint": {
         "x": 14.5,
-        "y": 92.5
+        "y": 120
       },
       "controlPoints": [
         {
@@ -1158,18 +1181,41 @@
           "y": 40
         },
         {
-          "x": 17,
-          "y": 62
+          "x": 33,
+          "y": 80
         },
         {
-          "x": 14.5,
-          "y": 74
+          "x": 33,
+          "y": 105
+        },
+        {
+          "x": 22,
+          "y": 116
         }
       ],
       "heading": {
-        "type": "linear",
-        "startDeg": 109,
-        "endDeg": 90
+        "type": "piecewise",
+        "piecewiseHeading": {
+          "segments": [
+            {
+              "startProgress": 0,
+              "endProgress": 0.3,
+              "interpolationType": "linear",
+              "parameters": {
+                "startDeg": 109,
+                "endDeg": 0
+              }
+            },
+            {
+              "startProgress": 0.3,
+              "endProgress": 1,
+              "interpolationType": "constant",
+              "parameters": {
+                "degrees": 0
+              }
+            }
+          ]
+        }
       }
     },
     {
@@ -1190,7 +1236,7 @@
     {
       "id": "turn2-park-b-1",
       "color": "#9c755f",
-      "name": "NECTAR 2 fired: NECTAR_RIGHT_CATCH up the outer lane to L_WALL_PARK",
+      "name": "NECTAR 2 fired: NECTAR_RIGHT_CATCH up the outer lane to LEFT_PARK",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
@@ -1199,7 +1245,7 @@
       "kind": "atomic",
       "endPoint": {
         "x": 14.5,
-        "y": 92.5
+        "y": 120
       },
       "controlPoints": [
         {
@@ -1207,18 +1253,41 @@
           "y": 40
         },
         {
-          "x": 17,
-          "y": 62
+          "x": 33,
+          "y": 80
         },
         {
-          "x": 14.5,
-          "y": 74
+          "x": 33,
+          "y": 105
+        },
+        {
+          "x": 22,
+          "y": 116
         }
       ],
       "heading": {
-        "type": "linear",
-        "startDeg": 109,
-        "endDeg": 90
+        "type": "piecewise",
+        "piecewiseHeading": {
+          "segments": [
+            {
+              "startProgress": 0,
+              "endProgress": 0.3,
+              "interpolationType": "linear",
+              "parameters": {
+                "startDeg": 109,
+                "endDeg": 0
+              }
+            },
+            {
+              "startProgress": 0.3,
+              "endProgress": 1,
+              "interpolationType": "constant",
+              "parameters": {
+                "degrees": 0
+              }
+            }
+          ]
+        }
       }
     },
     {
@@ -1239,7 +1308,7 @@
     {
       "id": "turn2-park-b-2",
       "color": "#9c755f",
-      "name": "NECTAR 2 kept (RIGHT down): NECTAR_RIGHT_CATCH up the outer lane to L_WALL_PARK",
+      "name": "NECTAR 2 kept (RIGHT down): NECTAR_RIGHT_CATCH up the outer lane to LEFT_PARK",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
@@ -1248,7 +1317,7 @@
       "kind": "atomic",
       "endPoint": {
         "x": 14.5,
-        "y": 92.5
+        "y": 120
       },
       "controlPoints": [
         {
@@ -1256,18 +1325,41 @@
           "y": 40
         },
         {
-          "x": 17,
-          "y": 62
+          "x": 33,
+          "y": 80
         },
         {
-          "x": 14.5,
-          "y": 74
+          "x": 33,
+          "y": 105
+        },
+        {
+          "x": 22,
+          "y": 116
         }
       ],
       "heading": {
-        "type": "linear",
-        "startDeg": 109,
-        "endDeg": 90
+        "type": "piecewise",
+        "piecewiseHeading": {
+          "segments": [
+            {
+              "startProgress": 0,
+              "endProgress": 0.3,
+              "interpolationType": "linear",
+              "parameters": {
+                "startDeg": 109,
+                "endDeg": 0
+              }
+            },
+            {
+              "startProgress": 0.3,
+              "endProgress": 1,
+              "interpolationType": "constant",
+              "parameters": {
+                "degrees": 0
+              }
+            }
+          ]
+        }
       }
     },
     {
@@ -1288,7 +1380,7 @@
     {
       "id": "turn2-park-b-3",
       "color": "#9c755f",
-      "name": "No NECTAR 2: NECTAR_RIGHT_CATCH up the outer lane to L_WALL_PARK",
+      "name": "No NECTAR 2: NECTAR_RIGHT_CATCH up the outer lane to LEFT_PARK",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
@@ -1297,7 +1389,7 @@
       "kind": "atomic",
       "endPoint": {
         "x": 14.5,
-        "y": 92.5
+        "y": 120
       },
       "controlPoints": [
         {
@@ -1305,18 +1397,41 @@
           "y": 40
         },
         {
-          "x": 17,
-          "y": 62
+          "x": 33,
+          "y": 80
         },
         {
-          "x": 14.5,
-          "y": 74
+          "x": 33,
+          "y": 105
+        },
+        {
+          "x": 22,
+          "y": 116
         }
       ],
       "heading": {
-        "type": "linear",
-        "startDeg": 109,
-        "endDeg": 90
+        "type": "piecewise",
+        "piecewiseHeading": {
+          "segments": [
+            {
+              "startProgress": 0,
+              "endProgress": 0.3,
+              "interpolationType": "linear",
+              "parameters": {
+                "startDeg": 109,
+                "endDeg": 0
+              }
+            },
+            {
+              "startProgress": 0.3,
+              "endProgress": 1,
+              "interpolationType": "constant",
+              "parameters": {
+                "degrees": 0
+              }
+            }
+          ]
+        }
       }
     },
     {
@@ -1937,11 +2052,6 @@
         47.2,
         180
       ],
-      "L_WALL_PARK": [
-        14.5,
-        92.5,
-        90
-      ],
       "NECTAR_LEFT_CATCH": [
         40.2,
         120.8,
@@ -1978,11 +2088,11 @@
       "loff-park-10": "LEFT_PARK",
       "roff-park-7": "LEFT_PARK",
       "roff-turn2-b": "NECTAR_RIGHT_CATCH",
-      "turn2-guard-b": "L_WALL_PARK",
-      "turn2-park-b-1": "L_WALL_PARK",
-      "turn2-park-b-2": "L_WALL_PARK",
-      "turn2-park-b-3": "L_WALL_PARK",
-      "roff-wall-park": "L_WALL_PARK",
+      "turn2-guard-b": "LEFT_PARK",
+      "turn2-park-b-1": "LEFT_PARK",
+      "turn2-park-b-2": "LEFT_PARK",
+      "turn2-park-b-3": "LEFT_PARK",
+      "roff-wall-park": "LEFT_PARK",
       "roff-park-sure": "LEFT_PARK"
     },
     "cards": [
@@ -2090,7 +2200,7 @@
                       {
                         "id": "c212-check",
                         "kind": "firstOf",
-                        "label": "RIGHT up by 22.4 s? (then R parks left: park by the wall)",
+                        "label": "RIGHT up by 22.4 s? (R then parks by the wall)",
                         "rows": [
                           {
                             "afterMs": 22400,

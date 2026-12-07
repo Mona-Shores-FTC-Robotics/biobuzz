@@ -21,7 +21,7 @@ public final class RLeftUnderHiveAuto {
     public static final String SOURCE = "r-left-under-hive.pp";
 
     /** When the .pp was saved, Michigan time (empty if unknown); the OpMode's name on the Driver Station ends with it. */
-    public static final String SAVED = "12-05|7:24AM";
+    public static final String SAVED = "12-07|12:21PM";
 
     /** Registered robot commands this Auto uses; checked when the OpMode initialises. */
     public static final String[] COMMANDS = {"CallNectar", "CatchNectar", "LaunchAll", "LaunchAllAimed", "LaunchOneAimed", "PickFlower", "SpinUp"};
@@ -57,6 +57,7 @@ public final class RLeftUnderHiveAuto {
         Pose rightAutoClose = p.of(36.3, 19.6, 63.8);
         Pose rightAutoHive = p.of(59.2, 20.9, 96.1);
         Pose nectarLeftCatch = p.of(40.2, 120.8, 215);
+        Pose nectarRightCatch = p.of(32.1, 17, 109);
 
         // Other poses the paths need (control points, unnamed endpoints).
         Pose wallAbortParkToRightParkControl1 = p.of(26, 75, 0);
@@ -95,6 +96,30 @@ public final class RLeftUnderHiveAuto {
         Pose wallLaneParkToRightParkSegment1End = p.of(14.5, 96, 90);
         Pose wallLaneParkToRightParkSegment2Heading = p.of(14.5, 96, 90);
         Pose wallLaneParkToRightParkSegment3Start = p.of(14.5, 96, 90);
+        Pose guardAfterTheTurnNectarRightCatchUpTheWallLaneToRightParkControl1 = p.of(27, 44, 0);
+        Pose guardAfterTheTurnNectarRightCatchUpTheWallLaneToRightParkControl2 = p.of(28, 78, 0);
+        Pose guardAfterTheTurnNectarRightCatchUpTheWallLaneToRightParkSegment1Start = p.of(14.5, 96, 109);
+        Pose guardAfterTheTurnNectarRightCatchUpTheWallLaneToRightParkSegment1End = p.of(14.5, 96, 90);
+        Pose guardAfterTheTurnNectarRightCatchUpTheWallLaneToRightParkSegment2Heading = p.of(14.5, 96, 90);
+        Pose guardAfterTheTurnNectarRightCatchUpTheWallLaneToRightParkSegment3Start = p.of(14.5, 96, 90);
+        Pose nectar2FiredNectarRightCatchUpTheWallLaneToRightParkControl1 = p.of(27, 44, 0);
+        Pose nectar2FiredNectarRightCatchUpTheWallLaneToRightParkControl2 = p.of(28, 78, 0);
+        Pose nectar2FiredNectarRightCatchUpTheWallLaneToRightParkSegment1Start = p.of(14.5, 96, 109);
+        Pose nectar2FiredNectarRightCatchUpTheWallLaneToRightParkSegment1End = p.of(14.5, 96, 90);
+        Pose nectar2FiredNectarRightCatchUpTheWallLaneToRightParkSegment2Heading = p.of(14.5, 96, 90);
+        Pose nectar2FiredNectarRightCatchUpTheWallLaneToRightParkSegment3Start = p.of(14.5, 96, 90);
+        Pose nectar2KeptRightDownNectarRightCatchUpTheWallLaneToRightParkControl1 = p.of(27, 44, 0);
+        Pose nectar2KeptRightDownNectarRightCatchUpTheWallLaneToRightParkControl2 = p.of(28, 78, 0);
+        Pose nectar2KeptRightDownNectarRightCatchUpTheWallLaneToRightParkSegment1Start = p.of(14.5, 96, 109);
+        Pose nectar2KeptRightDownNectarRightCatchUpTheWallLaneToRightParkSegment1End = p.of(14.5, 96, 90);
+        Pose nectar2KeptRightDownNectarRightCatchUpTheWallLaneToRightParkSegment2Heading = p.of(14.5, 96, 90);
+        Pose nectar2KeptRightDownNectarRightCatchUpTheWallLaneToRightParkSegment3Start = p.of(14.5, 96, 90);
+        Pose noNectar2NectarRightCatchUpTheWallLaneToRightParkControl1 = p.of(27, 44, 0);
+        Pose noNectar2NectarRightCatchUpTheWallLaneToRightParkControl2 = p.of(28, 78, 0);
+        Pose noNectar2NectarRightCatchUpTheWallLaneToRightParkSegment1Start = p.of(14.5, 96, 109);
+        Pose noNectar2NectarRightCatchUpTheWallLaneToRightParkSegment1End = p.of(14.5, 96, 90);
+        Pose noNectar2NectarRightCatchUpTheWallLaneToRightParkSegment2Heading = p.of(14.5, 96, 90);
+        Pose noNectar2NectarRightCatchUpTheWallLaneToRightParkSegment3Start = p.of(14.5, 96, 90);
 
         // Paths, written as the stock Visualizer export writes them.
         Path toRightAutoHive = Paths.line(rightStart, rightAutoHive).linear(rightStart, rightAutoHive);
@@ -109,6 +134,11 @@ public final class RLeftUnderHiveAuto {
         Path backwardToRightAutoClose = Paths.curve(scoringFlowerStaging, backwardToRightAutoCloseControl1, backwardToRightAutoCloseControl2, backwardToRightAutoCloseControl3, rightAutoClose).heading(Interpolator.piecewise().until(0.8, Interpolator.constant(backwardToRightAutoCloseSegment1Heading)).until(1, Interpolator.linear(backwardToRightAutoCloseSegment2Start, rightAutoClose)));
         Path gardenAbortParkToRightPark = Paths.curve(rightAutoClose, gardenAbortParkToRightParkControl1, gardenAbortParkToRightParkControl2, gardenAbortParkToRightParkControl3, rightPark).heading(Interpolator.piecewise().until(0.3, Interpolator.linear(gardenAbortParkToRightParkSegment1Start, gardenAbortParkToRightParkSegment1End)).until(0.75, Interpolator.constant(gardenAbortParkToRightParkSegment2Heading)).until(1, Interpolator.linear(gardenAbortParkToRightParkSegment3Start, rightPark)));
         Path wallLaneParkToRightPark = Paths.curve(rightAutoClose, wallLaneParkToRightParkControl1, wallLaneParkToRightParkControl2, rightPark).heading(Interpolator.piecewise().until(0.2, Interpolator.linear(wallLaneParkToRightParkSegment1Start, wallLaneParkToRightParkSegment1End)).until(0.7, Interpolator.constant(wallLaneParkToRightParkSegment2Heading)).until(1, Interpolator.linear(wallLaneParkToRightParkSegment3Start, rightPark)));
+        Path rightAutoCloseTurnTheIntakeToTheLoadingZone = Paths.line(rightAutoClose, nectarRightCatch).linear(rightAutoClose, nectarRightCatch);
+        Path guardAfterTheTurnNectarRightCatchUpTheWallLaneToRightPark = Paths.curve(nectarRightCatch, guardAfterTheTurnNectarRightCatchUpTheWallLaneToRightParkControl1, guardAfterTheTurnNectarRightCatchUpTheWallLaneToRightParkControl2, rightPark).heading(Interpolator.piecewise().until(0.2, Interpolator.linear(guardAfterTheTurnNectarRightCatchUpTheWallLaneToRightParkSegment1Start, guardAfterTheTurnNectarRightCatchUpTheWallLaneToRightParkSegment1End)).until(0.7, Interpolator.constant(guardAfterTheTurnNectarRightCatchUpTheWallLaneToRightParkSegment2Heading)).until(1, Interpolator.linear(guardAfterTheTurnNectarRightCatchUpTheWallLaneToRightParkSegment3Start, rightPark)));
+        Path nectar2FiredNectarRightCatchUpTheWallLaneToRightPark = Paths.curve(nectarRightCatch, nectar2FiredNectarRightCatchUpTheWallLaneToRightParkControl1, nectar2FiredNectarRightCatchUpTheWallLaneToRightParkControl2, rightPark).heading(Interpolator.piecewise().until(0.2, Interpolator.linear(nectar2FiredNectarRightCatchUpTheWallLaneToRightParkSegment1Start, nectar2FiredNectarRightCatchUpTheWallLaneToRightParkSegment1End)).until(0.7, Interpolator.constant(nectar2FiredNectarRightCatchUpTheWallLaneToRightParkSegment2Heading)).until(1, Interpolator.linear(nectar2FiredNectarRightCatchUpTheWallLaneToRightParkSegment3Start, rightPark)));
+        Path nectar2KeptRightDownNectarRightCatchUpTheWallLaneToRightPark = Paths.curve(nectarRightCatch, nectar2KeptRightDownNectarRightCatchUpTheWallLaneToRightParkControl1, nectar2KeptRightDownNectarRightCatchUpTheWallLaneToRightParkControl2, rightPark).heading(Interpolator.piecewise().until(0.2, Interpolator.linear(nectar2KeptRightDownNectarRightCatchUpTheWallLaneToRightParkSegment1Start, nectar2KeptRightDownNectarRightCatchUpTheWallLaneToRightParkSegment1End)).until(0.7, Interpolator.constant(nectar2KeptRightDownNectarRightCatchUpTheWallLaneToRightParkSegment2Heading)).until(1, Interpolator.linear(nectar2KeptRightDownNectarRightCatchUpTheWallLaneToRightParkSegment3Start, rightPark)));
+        Path noNectar2NectarRightCatchUpTheWallLaneToRightPark = Paths.curve(nectarRightCatch, noNectar2NectarRightCatchUpTheWallLaneToRightParkControl1, noNectar2NectarRightCatchUpTheWallLaneToRightParkControl2, rightPark).heading(Interpolator.piecewise().until(0.2, Interpolator.linear(noNectar2NectarRightCatchUpTheWallLaneToRightParkSegment1Start, noNectar2NectarRightCatchUpTheWallLaneToRightParkSegment1End)).until(0.7, Interpolator.constant(noNectar2NectarRightCatchUpTheWallLaneToRightParkSegment2Heading)).until(1, Interpolator.linear(noNectar2NectarRightCatchUpTheWallLaneToRightParkSegment3Start, rightPark)));
 
         return kit.sequence(
                 kit.guarded("Auto", leftParkToRightPark, 1.9,
@@ -157,8 +187,23 @@ public final class RLeftUnderHiveAuto {
                                                                                         kit.guarded("Timed out", wallLaneParkToRightPark, 2.6,
                                                                                                 kit.path("wall lane park to RIGHT_PARK", wallLaneParkToRightPark, 2.6))),
                                                                                 kit.when("RightCellUp").then(
-                                                                                        kit.guarded("If RightCellUp", wallLaneParkToRightPark, 2.6,
-                                                                                                kit.command("LaunchAll", 0.5),
-                                                                                                kit.path("wall lane park to RIGHT_PARK", wallLaneParkToRightPark, 2.6))))))))))));
+                                                                                        kit.guarded("If RightCellUp", noNectar2NectarRightCatchUpTheWallLaneToRightPark, 2.7,
+                                                                                                kit.command("CallNectar"),
+                                                                                                kit.path("RIGHT_AUTO_CLOSE: turn the intake to the LOADING ZONE", rightAutoCloseTurnTheIntakeToTheLoadingZone, 0.7, guardAfterTheTurnNectarRightCatchUpTheWallLaneToRightPark, 2.7),
+                                                                                                kit.commandAwayFromPark("LaunchAllAimed"),
+                                                                                                kit.firstOf("Hold for NECTAR 2 (TIP 2 earned it), intake on: until it is in, or 26.0 s", kit.command("CatchNectar"),
+                                                                                                        kit.when("NectarIn").then(
+                                                                                                                kit.guarded("If NectarIn", nectar2KeptRightDownNectarRightCatchUpTheWallLaneToRightPark, 2.7,
+                                                                                                                        kit.firstOf("RIGHT still up? (fire NECTAR 2 at RIGHT: TIP 3's spare)",
+                                                                                                                                kit.when("CellLastSeenUp").then(
+                                                                                                                                        kit.guarded("If CellLastSeenUp", nectar2FiredNectarRightCatchUpTheWallLaneToRightPark, 2.7,
+                                                                                                                                                kit.command("LaunchOneAimed"),
+                                                                                                                                                kit.path("NECTAR 2 fired: NECTAR_RIGHT_CATCH up the wall lane to RIGHT_PARK", nectar2FiredNectarRightCatchUpTheWallLaneToRightPark, 2.7))),
+                                                                                                                                kit.afterMs(150).then(
+                                                                                                                                        kit.guarded("Timed out", nectar2KeptRightDownNectarRightCatchUpTheWallLaneToRightPark, 2.7,
+                                                                                                                                                kit.path("NECTAR 2 kept (RIGHT down): NECTAR_RIGHT_CATCH up the wall lane to RIGHT_PARK", nectar2KeptRightDownNectarRightCatchUpTheWallLaneToRightPark, 2.7)))))),
+                                                                                                        kit.atMatchSeconds(26).then(
+                                                                                                                kit.guarded("Timed out", noNectar2NectarRightCatchUpTheWallLaneToRightPark, 2.7,
+                                                                                                                        kit.path("No NECTAR 2: NECTAR_RIGHT_CATCH up the wall lane to RIGHT_PARK", noNectar2NectarRightCatchUpTheWallLaneToRightPark, 2.7)))))))))))))));
     }
 }

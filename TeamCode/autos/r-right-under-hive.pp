@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "timestamp": "2026-12-05T12:24:49.702Z",
+  "timestamp": "2026-12-07T17:21:47.250Z",
   "startPoint": {
     "x": 55.6,
     "y": 7.7,
@@ -897,7 +897,7 @@
     {
       "id": "right-left-park-late",
       "color": "#9c755f",
-      "name": "TIP 3 fired late: R_LEFT_EXIT curving across to R_LOW_PARK (no turn, rounded corner, parked lower)",
+      "name": "TIP 3 fired late: R_LEFT_EXIT curving across to R_PARK_NOSE_IN (rounded corner, by the wall: L parks at LEFT_PARK)",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
@@ -906,21 +906,22 @@
       "kind": "atomic",
       "endPoint": {
         "x": 14.5,
-        "y": 110
+        "y": 92.5
       },
       "controlPoints": [
         {
           "x": 61.5,
-          "y": 110
+          "y": 95
         },
         {
           "x": 40,
-          "y": 110
+          "y": 92.5
         }
       ],
       "heading": {
-        "type": "constant",
-        "degrees": 95.7
+        "type": "linear",
+        "startDeg": 95.7,
+        "endDeg": 90
       }
     },
     {
@@ -974,7 +975,7 @@
     {
       "id": "right-left-park",
       "color": "#9c755f",
-      "name": "NECTAR 2 lane clear: R_LEFT_EXIT curving across to R_LOW_PARK (no turn, rounded corner, parked lower)",
+      "name": "NECTAR 2 lane clear: R_LEFT_EXIT curving across to R_PARK_NOSE_IN (rounded corner, by the wall: L parks at LEFT_PARK)",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
@@ -983,21 +984,22 @@
       "kind": "atomic",
       "endPoint": {
         "x": 14.5,
-        "y": 110
+        "y": 92.5
       },
       "controlPoints": [
         {
           "x": 61.5,
-          "y": 110
+          "y": 95
         },
         {
           "x": 40,
-          "y": 110
+          "y": 92.5
         }
       ],
       "heading": {
-        "type": "constant",
-        "degrees": 95.7
+        "type": "linear",
+        "startDeg": 95.7,
+        "endDeg": 90
       }
     },
     {
@@ -3468,11 +3470,6 @@
         61.5,
         102,
         95.7
-      ],
-      "R_LOW_PARK": [
-        14.5,
-        110,
-        95.7
       ]
     },
     "pathEnds": {
@@ -3527,9 +3524,9 @@
       "exit-park-19": "RIGHT_PARK_WALL",
       "exit-park-20": "RIGHT_PARK_WALL",
       "start-hive": "RIGHT_AUTO_HIVE",
-      "right-left-park": "R_LOW_PARK",
+      "right-left-park": "R_PARK_NOSE_IN",
       "tip2-left-park": "LEFT_PARK",
-      "right-left-park-late": "R_LOW_PARK",
+      "right-left-park-late": "R_PARK_NOSE_IN",
       "garden-sweep": "GARDEN_SWEEP_END",
       "garden-sweep-2": "GARDEN_SWEEP_END",
       "right-left-park-up": "R_LEFT_EXIT",
@@ -3685,7 +3682,7 @@
                       {
                         "id": "c202-check",
                         "kind": "firstOf",
-                        "label": "RIGHT up already? (TIP 2 came in time for L's NECTAR 2: fire, park left)",
+                        "label": "RIGHT up already? (TIP 2 came in time for L's NECTAR 2: fire, park by the wall up the corridor)",
                         "rows": [
                           {
                             "afterMs": 300,

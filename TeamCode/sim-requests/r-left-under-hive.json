@@ -70,7 +70,12 @@
     {
       "name": "NECTAR 1 rolled slowly (16 in/s)",
       "partner": "LLeftUnderHiveAuto",
-      "humanAimRolls": "40.2,120.8,215|8,98.3|16|facing"
+      "humanAimRolls": "40.2,120.8,215|8,98.3|16|facing;32.1,17.0,109|8,98.3|24|facing|0.5"
+    },
+    {
+      "name": "NECTAR 2 never comes (the human keeps it): R holds at NECTAR_RIGHT_CATCH to 26.0 s, then parks",
+      "partner": "LLeftUnderHiveAuto",
+      "humanAimRolls": "40.2,120.8,215|8,98.3|24|facing"
     },
     {
       "name": "R's preloads miss (L crosses and fixes TIP 1)",
@@ -110,13 +115,14 @@
       "partner": "PartnerLBrokenDownAuto"
     }
   ],
-  "humanAimRolls": "40.2,120.8,215|8,98.3|24|facing",
+  "humanAimRolls": "40.2,120.8,215|8,98.3|24|facing;32.1,17.0,109|8,98.3|24|facing|0.5",
   "metadata": {
     "AutoSource": "r-left-under-hive.pp",
     "SavedBy": "R receives NECTAR 1 on NECTAR_LEFT_CATCH (draft #804, promoted 28 Nov 2026)",
     "SavedAt": "2026-11-28T20:00:00+00:00",
     "SimNote": "R's \"LEFT volley done before ... s\" check at 17 s, was 16 s: with a 3.6 s wall FLOWER pick (19429's since 3 Dec) R's NECTAR 1 shot ends at 16.3 s and R parked, losing TIP 3 (5 Dec 2026)",
-    "ParkNote": "4 Dec 2026: parks moved off the LOADING ZONE's centre, RIGHT_PARK y 98.7 to 96, LEFT_PARK y 117.4 to 120; park approaches come in square on them"
+    "ParkNote": "4 Dec 2026: parks moved off the LOADING ZONE's centre, RIGHT_PARK y 98.7 to 96, LEFT_PARK y 117.4 to 120; park approaches come in square on them",
+    "NectarNote": "7 Dec 2026: R's RIGHT volley ends as L-RightUnderHive's does: CallNectar, turn to NECTAR_RIGHT_CATCH, LaunchAllAimed, hold for NECTAR 2 to 26 s, fire it at RIGHT if up, park at RIGHT_PARK"
   },
   "usual": true,
   "picks": {
