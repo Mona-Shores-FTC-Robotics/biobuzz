@@ -50,7 +50,8 @@ import com.bylazar.configurables.annotations.Configurable;
  *
  * <p>Hood K (20245, 7 Dec 2026, mentor): 35 in checked good as it stands; 40 in wanted +10, so rows 39 and 42 went
  * 1495 → 1505 (shared: 19429 checks whether it needs its own). 46 in wanted +10 too (PPPP), so row 45 went 1500 → 1510;
- * 48 in and up are not yet checked on K.
+ * 48 to 55 in are not yet checked on K. 60 in wanted -30 for PPPP, so row 9 moved from 58 in (1590) to 60 in at
+ * 1578 (the old line's 1608 there, less 30), and {@link #capRangeIn} holds every farther shot at it.
  *
  * <p><b>Lowered on 19 Nov 2026</b> (mentor, after R-Solo on 20245 shot high): 48 → 1505 (was
  * 1515), 51 → 1520 (was 1540), 55 → 1550 (was 1570). The other rows are unchanged.
@@ -127,6 +128,15 @@ public final class LaunchSpeedTable {
      */
     public static double trustBeyondIn = 10.0;
 
+    /**
+     * The farthest range, inches, the table answers for as itself: a range past it is looked up as this
+     * one, so every shot from farther out takes this range's speed (and NECTAR boost), never a row or a
+     * trend beyond it. Range finding is least sure far out, so a held speed is the safer shot (mentor,
+     * 7 Dec 2026: "at 60+ just use 60 values"). Applied before {@link #trustBeyondIn}, so a far bad pose
+     * gets it too. NaN: no cap.
+     */
+    public static double capRangeIn = 60.0;
+
     /** Row 1: horizontal range from the turret axis to the UP CELL's raised row, inches. NaN: no row. */
     public static double row1RangeIn = 35.0;
     /** Row 1: the launch speed that scores from {@link #row1RangeIn}, ticks per second. NaN: no row. */
@@ -160,9 +170,9 @@ public final class LaunchSpeedTable {
     /** As row 1. */
     public static double row8TicksPerSecond = 1550.0;
     /** As row 1. */
-    public static double row9RangeIn = 58.0;
+    public static double row9RangeIn = 60.0;
     /** As row 1. */
-    public static double row9TicksPerSecond = 1590.0;
+    public static double row9TicksPerSecond = 1578.0;
     /** As row 1. */
     public static double row10RangeIn = 63.0;
     /** As row 1. */
@@ -189,9 +199,17 @@ public final class LaunchSpeedTable {
         return ticksPerSecondFor(rangeIn, false);
     }
 
+    /** {@code rangeIn}, no farther than {@link #capRangeIn} (NaN: as it is). Pure. */
+    public static double capped(double rangeIn) {
+        double cap = capRangeIn;
+        if (Double.isNaN(cap) || Double.isNaN(rangeIn)) return rangeIn;
+        return Math.min(rangeIn, cap);
+    }
+
     /** {@link #ticksPerSecondFor(double)}, with {@link #offset(boolean)}'s offset for a POLLEN-only volley. */
     public static double ticksPerSecondFor(double rangeIn, boolean pollenOnly) {
         loadRows();
+        rangeIn = capped(rangeIn);
         if (!trusted(RANGES, SPEEDS, rangeIn, extendIn, trustBeyondIn)) return Double.NaN;
         return Math.max(0.0, interpolate(RANGES, SPEEDS, rangeIn) + offset(pollenOnly));
     }
