@@ -203,6 +203,8 @@ the two upright goRAILs and one behind, 39 mm apart.** One printed clip per rail
 two sensors outboard of the rail. The code reads one beam today (`laneBeam`); the second beam and what the pair
 decides (FULL, a count, a direction) wait on a session once the first reads clean.
 
+- [ ] **Print the screw-in kind too** (the bolted `rail_saddle.3mf`, two per robot; mentor, 7 Dec 2026), same
+      settings as the snap-on one.
 - [ ] **Print one clip first: the snap-on one** (`rail_saddle_snap.stl`: nothing comes off the robot to fit it; the
       bolted `rail_saddle.stl` if it creeps or a ball shifts it. PETG, supports on, build plate only). On the bench: a sensor
       pushes into each pocket from the open back, LED end down, LED toward the ramp, and the hook clicks over it; the
