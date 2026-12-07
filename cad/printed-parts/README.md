@@ -6,13 +6,15 @@ Millimetres throughout. If a part loads tiny, it was read as inches: scale it by
 
 | Part | Files | Spares |
 |---|---|---|
+| Launcher hood K and its side plates | `cad/launcher-hood/` (K's 7 Dec reprint) | 2 hoods, 1 pair of plates |
+| Launch guide v3 (no leaves) | `cad/feed-centering/nectar_launch_guide_v3.*` | 1 |
+| Feed gate V3 | Only in the mentor's Onshape (the 2 Dec launcher export on Drive) | 1 |
 | FLOWER poker, 1.7 in | `poker_f17.stl` / `.step` (here). It mounts on the intake's front channel and reaches 1.7 in ahead of the intake face, held by the front M4 screw (2 mm longer than the one already there) and one zip tie. PETG, 5 walls, 30%, support under the front lip only | 2 |
 | FLOWER stick mountain | `mountain_wide_2in.stl` (here). The blade on the stick's 312 mm shaft, 201 x 51 x 15 mm; it is Onshape's `Flower Ramp`. PETG, 5 walls, 40%, no supports | 1 |
-| Gate beam: receiver drop-in and emitter sled | `cad/gate-beam/` (replaces `cad/beam-mount/`) | 2 of each |
-| Beam break rail clips, left and right | `cad/rail-beam-clip/` | 2 each |
-| Corner wheels: TPU flap wheels and brackets | `cad/corner-wheels/` | 1 each |
-| Launch guide v3 (no leaves) | `cad/feed-centering/nectar_launch_guide_v3.*` | 1 |
-| Launcher hood K and its side plates | `cad/launcher-hood/` (K's 7 Dec reprint) | 2 hoods, 1 pair of plates |
-| Feeder Ramp V4, gate V3, feeder guide V2 | Only in the mentor's Onshape (the 2 Dec launcher export on Drive) | 1 each |
+| FLOWER printed arm | `flower_arm.stl` / `.step` (here; its design is on `claude/flower-arms-take2`, `cad/flower-printed-arms/`) | 1 |
+| Intake beam break rail saddle | `cad/rail-beam-clip/rail_saddle*` (bolted, M4 into the goRAIL end) or `rail_saddle_snap*`; how it fits: `cad/rail-beam-clip/SADDLE.md`. Supports on, build plate only | 2 per robot, one kind |
+
+Not marked as on the robots (mentor, 7 Dec 2026): check before printing. The gate beam's `cad/gate-beam/`, the
+older rail clips in `cad/rail-beam-clip/`, `cad/corner-wheels/`, and the Feeder Ramp V4 and feeder guide V2 (Onshape only).
 
 Print settings, unless a row says otherwise: PETG, 0.2 mm layers, 4 walls, 40% infill.

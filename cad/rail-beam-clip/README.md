@@ -1,5 +1,7 @@
 # Rail beam clip: an Adafruit 2168 at the end of a goRAIL, beam across the lane
 
+> **On the robots:** the rail saddle, `rail_saddle*` here, described in [SADDLE.md](SADDLE.md). The clip below is the older design.
+
 One printed clip holds one half of the Adafruit 2168 IR break beam (emitter or receiver) at the end of a goBILDA
 goRAIL (1109 series), snapped in between two side walls with hooks: the sensor along the rail's end (behind a
 1.6 mm wall flush with it), hanging past the rail's bottom corner, its LED looking
