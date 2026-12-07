@@ -140,6 +140,20 @@ public final class LaunchCards {
     public static double firstLaunchAllFeedS = 2.8;
 
     /**
+     * On a robot with the gate beam behind the gate ({@code BeamBreakSubsystem.throatBehindGate}) that has not yet
+     * seen a ball this OpMode ({@link Launcher#gateClearS()} below 0: unplugged, on the wrong pin), a volley's set
+     * time is at most this, seconds, {@link #withoutGateBeamFirstFeedS} for the first: the thin times a robot without
+     * the beam runs on. A robot whose {@code RobotDifferences} line raises {@link #launchAllFeedS} to a backstop
+     * behind its beam (4.0) so never waits that long with nothing to end the volley early (mentor, 7 Dec 2026:
+     * nobody should have to remember to lower it again if the beam is dead). The moment the beam sees a ball,
+     * the robot's own set time applies.
+     */
+    public static double withoutGateBeamFeedS = 2.4;
+
+    /** {@link #withoutGateBeamFeedS} for the first volley, the preloads. */
+    public static double withoutGateBeamFirstFeedS = 2.8;
+
+    /**
      * With the throat beam fitted ({@code BeamBreakSubsystem.throatFitted}), every volley's set feed
      * time, in place of {@link #launchAllFeedS} and {@link #firstLaunchAllFeedS}: only a backstop. The
      * beam ends a volley the moment its {@link #launchAllEndAfterShots}th ball leaves (median 2.05 s
@@ -868,9 +882,16 @@ public final class LaunchCards {
         return volleyFeedsStarted++ == 0;
     }
 
-    /** A volley's set feed time: {@link #firstLaunchAllFeedS} for the first, else {@link #launchAllFeedS}. */
-    private static double volleyFeedS(boolean first) {
-        return first ? firstLaunchAllFeedS : launchAllFeedS;
+    /**
+     * A volley's set feed time: {@link #firstLaunchAllFeedS} for the first, else {@link #launchAllFeedS}; with a gate
+     * beam that has not seen a ball yet ({@code deadGateBeam}), no more than {@link #withoutGateBeamFeedS} (the first's,
+     * {@link #withoutGateBeamFirstFeedS}).
+     */
+    static double volleyFeedS(boolean first, boolean deadGateBeam) {
+        double set = first ? firstLaunchAllFeedS : launchAllFeedS;
+        if (!deadGateBeam) return set;
+        double cap = first ? withoutGateBeamFirstFeedS : withoutGateBeamFeedS;
+        return Double.isNaN(cap) ? set : Math.min(set, cap);
     }
 
     /**
@@ -1002,7 +1023,8 @@ public final class LaunchCards {
         private double limitS() {
             if (oneCounted) return nonNegative(launchOneAimedFeedS);
             if (!volleyCard) return nonNegative(launchOneFeedS);
-            return launcher.throatBalls() >= 0 ? nonNegative(throatBackstopS) : nonNegative(volleyFeedS(first));
+            if (launcher.throatBalls() >= 0) return nonNegative(throatBackstopS);
+            return nonNegative(volleyFeedS(first, BeamBreakSubsystem.throatBehindGate && launcher.gateClearS() < 0));
         }
 
         private double endAfter() {
