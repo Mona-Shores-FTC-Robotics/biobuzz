@@ -44,6 +44,8 @@ public class LaunchCardsGateBeamTest {
 
     private double gapBefore, emptyBefore, feedBefore, firstFeedBefore, countedEndBefore;
     private boolean laneClearBefore;
+    private double callAtShotBefore;
+    private boolean boostPastCountBefore;
 
     @Before
     public void setUp() {
@@ -79,6 +81,7 @@ public class LaunchCardsGateBeamTest {
         cards = new LaunchCards(
                 new LaunchCards.Launcher() {
                     @Override public void spinUp() { }
+                    @Override public void spinUpBoosted(double boost) { log.add(at("boost")); }
                     @Override public boolean atSpeed() { return true; }
                     @Override public int shots() {
                         if (!Double.isNaN(fourShotsAt) && now >= fourShotsAt - 1e-9) return 4;
@@ -102,7 +105,12 @@ public class LaunchCardsGateBeamTest {
                 () -> true,
                 (end, pose, remainingIn) -> true,
                 notes::add,
-                () -> now);
+                () -> now)
+                .onCallNectar(() -> log.add(at("light")));
+        callAtShotBefore = LaunchCards.callNectarAtShot;
+        boostPastCountBefore = LaunchCards.boostPastCount;
+        LaunchCards.callNectarAtShot = 1;
+        LaunchCards.boostPastCount = true;
     }
 
     @After
@@ -113,6 +121,8 @@ public class LaunchCardsGateBeamTest {
         LaunchCards.launchAllFeedS = feedBefore;
         LaunchCards.firstLaunchAllFeedS = firstFeedBefore;
         IntakeSubsystem.clearFeedJam = laneClearBefore;
+        LaunchCards.callNectarAtShot = callAtShotBefore;
+        LaunchCards.boostPastCount = boostPastCountBefore;
     }
 
     private String at(String what) {
@@ -140,6 +150,81 @@ public class LaunchCardsGateBeamTest {
         int n = 0;
         for (String e : log) if (e.startsWith(prefix)) n++;
         return n;
+    }
+
+    // ------------------------------------------------ a volley drawn right before CallNectar (mentor, 7 Dec 2026)
+
+    @Test
+    public void aVolleyBeforeCallNectarTurnsTheLightOnAtItsFirstCountedBall() {
+        cards.volleyCallsNectar(true);
+        blockedUntil = 1.6;
+        oneShotAt = 0.5;
+        fourShotsAt = 1.95;
+        runToEnd(cards.launchAll(), 5);
+        assertEquals(java.util.Collections.singletonList("light@0.50"), lightsAndBoosts());
+        assertNotNull(notes.toString(), note("NECTAR light on, ball 1 counted"));
+    }
+
+    @Test
+    public void withFewerBallsCountedTheLightComesOnAsTheFeedEnds() {
+        cards.volleyCallsNectar(true);
+        LaunchCards.callNectarAtShot = 2;
+        blockedUntil = 1.6;
+        oneShotAt = 0.5;               // one counted, then the lane goes empty
+        double ended = runToEnd(cards.launchAll(), 5);
+        assertEquals(java.util.Collections.singletonList(String.format(Locale.US, "light@%.2f", ended)), lightsAndBoosts());
+        assertNotNull(notes.toString(), note("NECTAR light on, the feed ended with 1 counted"));
+    }
+
+    @Test
+    public void aVolleyNotBeforeCallNectarNeverTouchesTheLightOrTheBoost() {
+        cards.volleyCallsNectar(false);
+        blockedUntil = 1.6;
+        oneShotAt = 0.5;
+        fourShotsAt = 1.2;             // counted with a ball still at the gate: it feeds on
+        runToEnd(cards.launchAll(), 5);
+        assertEquals(java.util.Collections.emptyList(), lightsAndBoosts());
+        assertNotNull(notes.toString(), note("counted its last shot with a ball at the gate"));
+    }
+
+    @Test
+    public void aBallPastTheCountGetsTheNectarBoost() {
+        // The human player's NECTAR rolled in early: right behind the 4th POLLEN, at the gate as the 4th is counted.
+        cards.volleyCallsNectar(true);
+        blockedUntil = 1.6;
+        oneShotAt = 0.5;
+        fourShotsAt = 1.2;
+        runToEnd(cards.launchAll(), 5);
+        assertEquals(java.util.Arrays.asList("light@0.50", "boost@1.20"), lightsAndBoosts());
+        assertNotNull(notes.toString(), note("the ball past the count gets the NECTAR boost"));
+    }
+
+    @Test
+    public void theBoostPastTheCountHasItsOwnSwitch() {
+        LaunchCards.boostPastCount = false;
+        cards.volleyCallsNectar(true);
+        blockedUntil = 1.6;
+        oneShotAt = 0.5;
+        fourShotsAt = 1.2;
+        runToEnd(cards.launchAll(), 5);
+        assertEquals(java.util.Collections.singletonList("light@0.50"), lightsAndBoosts());
+    }
+
+    @Test
+    public void theLightAtABallHasItsOwnSwitch() {
+        LaunchCards.callNectarAtShot = 0;
+        cards.volleyCallsNectar(true);
+        blockedUntil = 1.6;
+        oneShotAt = 0.5;
+        fourShotsAt = 1.95;
+        runToEnd(cards.launchAll(), 5);
+        assertEquals("off: the light waits for the CallNectar card", java.util.Collections.emptyList(), lightsAndBoosts());
+    }
+
+    private List<String> lightsAndBoosts() {
+        List<String> out = new ArrayList<>();
+        for (String e : log) if (e.startsWith("light") || e.startsWith("boost")) out.add(e);
+        return out;
     }
 
     @Test

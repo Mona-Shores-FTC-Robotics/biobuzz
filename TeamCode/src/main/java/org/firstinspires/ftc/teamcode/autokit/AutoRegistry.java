@@ -11,6 +11,7 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import java.util.function.BooleanSupplier;
+import java.util.function.Consumer;
 import java.util.function.DoublePredicate;
 import java.util.function.Supplier;
 
@@ -45,6 +46,8 @@ public final class AutoRegistry {
     private final Set<String> stateTriggers = new HashSet<>();
     private BooleanSupplier holdTimeLimits = () -> false;
     private DoublePredicate grabTime = seconds -> false;
+    private final Set<String> nectarCalls = new HashSet<>();
+    private Consumer<Boolean> volleyCallsNectar = on -> { };
 
     /**
      * What a command does on the drive in to it: while the path card right before the command's
@@ -97,6 +100,33 @@ public final class AutoRegistry {
         }
         typicalSeconds.put(name, typicalS);
         return this;
+    }
+
+    /**
+     * Registers the command that calls the human player's NECTAR (the light). A volley drawn right before it,
+     * no card between, is told so as it starts ({@link #volleyCallsNectar}), so it can call the NECTAR itself
+     * partway through its feed (mentor, 7 Dec 2026: TIP 2 as early as possible).
+     */
+    public AutoRegistry nectarCall(String name, double typicalS, Supplier<Command> factory) {
+        command(name, typicalS, factory);
+        nectarCalls.add(name);
+        return this;
+    }
+
+    /** Whether {@code name} calls the human player's NECTAR ({@link #nectarCall}). */
+    public boolean isNectarCall(String name) {
+        return nectarCalls.contains(name);
+    }
+
+    /** Who hears, as each volley starts, whether a NECTAR call is drawn right after it. */
+    public AutoRegistry onVolleyCallsNectar(Consumer<Boolean> listener) {
+        volleyCallsNectar = listener == null ? on -> { } : listener;
+        return this;
+    }
+
+    /** Told by the kit as a volley starts: whether a NECTAR call ({@link #nectarCall}) is drawn right after it. */
+    public void volleyCallsNectar(boolean on) {
+        volleyCallsNectar.accept(on);
     }
 
     /**

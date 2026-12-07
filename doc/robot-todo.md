@@ -17,6 +17,7 @@ row per volley).
 | 3 | 20245 | **Square:** [the checks below](#square-faces-the-hive-and-shoots-7-dec-2026-20245-first-basic-drive-hive-upright-pr-square-faces-the-hive). Decides whether the drive team uses Square or Circle |
 | 4 | 19429 | **Hood K, then [the smoke test](#19429-smoke-test-on-hood-k)** (the V3 guide is already on) |
 | 5 | — | **The final Auto list**, with NECTAR yes or no ([PR #997](https://github.com/Mona-Shores-FTC-Robotics/biobuzz/pull/997) puts NECTAR on everywhere) |
+| 6 | 19429 | **L-NoCross's NECTAR during volley 2** (PR: a volley before CallNectar calls the NECTAR itself): 5 runs, the human rolls on the light. **Good:** the log's `NECTAR light on, ball 1 counted` right after the 1st shot, and the NECTAR fired boosted (in the volley as `the ball past the count gets the NECTAR boost`, or after it by `LaunchOneAimed`). NECTARs slipping into the volley unboosted: raise `LaunchCards.callNectarAtShot` to 2 or 3 |
 
 Decided on 7 Dec, so not on the list: no shots from closer than 35 in (they hit the lip); 35 in turned 90° is fine;
 the lane-order check and the feeder on a battery were done on 6 Dec; K needs no POLLEN-only Auto offset (its table
@@ -35,7 +36,7 @@ After hood K is fitted. Stop at the first step that fails.
 | 5 | **Shots on K** | PPPP at 35, 40, 46, 53 and 60 in, trim 0, then PPNP at 40 and 53 in. A miss at every range becomes 19429's offset line in `RobotDifferences`; a miss at one range, its own rows |
 | 6 | **Turret all the way round** | In AIM with the CELL behind the robot, the turret turns the short way and the volley goes in; across a full turn, no jump at 180° |
 | 7 | **Square** | Faces the HIVE, sees two tags, fires on the camera's range |
-| 8 | **Feed** | 2600 with no jams; the gate beam ends each volley with nothing left behind |
+| 8 | **Feed** | 2600 with no jams; the gate beam ends each volley with nothing left behind. The light goes white only after the last ball is out, stays white after Circle is let go, and goes out as the next ball comes in (any beam or the entrance sensor); never white with balls behind the shut gate (`EmptyLight`, [PR: empty light](https://github.com/Mona-Shores-FTC-Robotics/biobuzz/tree/claude/lane-empty-light)) |
 | 9 | **FLOWER pick** | Cross at a FLOWER takes pieces and backs out |
 | 10 | **Autos** | R-Solo, then each Auto 19429 runs at States, once each, logs pulled |
 
