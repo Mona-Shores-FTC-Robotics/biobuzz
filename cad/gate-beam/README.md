@@ -1,0 +1,90 @@
+# The gate beam: receiver drop-in on the top plate, emitter sled in the floor channel
+
+The mentor spent two hours on 1 Dec 2026 trying to fit the screwed `cad/beam-mount/beam_mount` (an M4 nut under the
+plate, the plate's holes not quite over the floor channel's). The **receiver drop-in** replaces it for the top half: no screws,
+no tape. The **emitter sled** is PR #768's floor sled with the crush ribs at 0.35 and a boss that locates it on the
+floor's 14 mm hole. In Onshape the plate's hole and the channel's hole are on one axis (parallel axes 0.000 mm, 94.5 mm
+apart, 1 Dec 2026): each part centres its LED on its own hole, so the two face each other.
+
+**Receiver (3 wires) on top, emitter (2 wires) in the floor**: looking down, the receiver sees the dark channel, not
+the venue lights through the plate's and the ball's holes.
+
+![The part](receiver_drop_in.png)
+
+| File | What it is | Print |
+|---|---|---|
+| `receiver_drop_in.stl` / `.3mf` | 19.5 x 27.9 x 15.7 mm, as exported (fingers down) | 1 per robot |
+| `receiver_drop_in.step` | The solid, for Onshape | |
+| `receiver_drop_in.py` | Makes it; every size is a constant at the top | `pip install cadquery` |
+| `emitter_sled.stl` / `.3mf` / `.step` | The snap sled: pins click into the channel's side-wall holes | 1 per robot |
+| `emitter_sled.py` | Makes it (from #768's `floor_sled.py`; its screwed option is still in the code, not exported) | |
+| `render.py` | Draws the receiver's picture | `+ trimesh manifold3d matplotlib` |
+
+PETG, 0.2 mm, 4 walls, 40 % gyroid, no supports. Print two of each: the receiver's fingers and the sled's pin arms
+are thin, and one may crack the first time. The receiver prints as exported, fingers down; the sled upside down, its
+top face (the one with the boss) on the bed.
+
+## Fitting (no tools, from above only)
+
+1. **Press the receiver straight down into the cradle**, LED face down, its LED end against the end wall: the dome
+   goes straight into the window, and crush ribs at 0.35 mm (`beam_fit_test`'s 3-notch pocket) grip its sides. No
+   hooks and no lip (mentor, 1 Dec 2026: tilting it in under a lip drags the dome over the base); `HOOKS` and
+   `END_LIP` in the script bring them back.
+   **Its own M2 screw, optional and not needed** (the ribs hold it): drop an **M2 nut** into the hex pocket in the cradle's floor (under the
+   body's screw hole, 10 mm from the LED) before the sensor, then an **M2 x 10** from above through the body into it.
+   The hole under the nut is blind: no screw reaches the underside, so the part still sits flat on the plate.
+   (M2 x 10 suits the 8.1 mm body; a 9 mm body still takes it, with 0.9 mm less thread in the nut.)
+2. **Push the four fingers down into the plate's 14 mm hole** over the emitter until they click under the plate. Only
+   the top of the plate is touched: nothing to reach under it, nothing to hold behind the Control Hub's wires. Turn it
+   in the hole to point the wires where they run; the LED is on the hole's centre whichever way it faces.
+3. Check: Hardware reads clear with the lane empty and broken with a ball on the spot.
+
+To take it out: a firm pull straight up (the hooks' tops slope 30 degrees, so they let go), or squeeze the fingers
+from below if a hand reaches. `HOLD = "tape"` in the script makes the plain-boss version held by VHB instead.
+
+## Sizes it assumes
+
+- The plate is 2.5 mm thick (goBILDA 1123 grid plate, measured in Onshape), its hole 14 mm: the fingers are 13.6 mm
+  across, 1 mm walls bending from 1 mm under the base's top (6 mm of finger), and their hooks reach 0.5 mm past the
+  hole's edge and 1.6 mm below the plate.
+- The side walls stand 8.1 mm, the model's body thickness: the crush ribs grip a body of 8.1 or 9 mm alike.
+- **The LED's ring** (Tim, 1 Dec 2026: the old mount's 6 mm window held the sensor off flush until he drilled it out):
+  8 mm across on Adafruit's drawing, its height on no drawing. The receiver has a recess 9 mm across and 1.8 mm deep
+  for it, deeper than any ring in the photos, so the body's flat face rests on the cradle; the emitter sled's boss is
+  9.4 mm inside, clear of it.
+- It stands 12.1 mm above the plate: anything over that hole (the Control Hub?) needs that much room.
+
+## The emitter sled's boss
+
+![The sleds](emitter_sled.png)
+
+A ring 13.6 mm across stands up into the floor's 14 mm hole, its top 0.3 mm under the lane floor's top face where the
+ball rolls: nothing rises above the floor. It is cut away over the sensor's pocket, so the emitter still presses
+straight in from the top (LED face up, between crush ribs at 0.35); what stays, two arcs either side and a sliver at
+the LED end, centres the sled on the hole, beside the pins. Everything else is #768's sled: its pins, and it hangs below the channel's edges
+(3.2 mm here). Its backup screw (an M3 x 10 through the open side's wall hole) now self-taps into a
+2.5 mm pilot in the sled's side: no nut slot.
+
+## Fitting the emitter sled (from below)
+
+1. **Press the emitter into the sled's pocket**, LED face up, its LED end at the boss end; the wires run along the
+   slot to the far end.
+2. **Push the sled straight up into the floor channel** under the beam's 14 mm hole, its wire end away from the gate,
+   so the boss's arcs go up into the hole. On each side the sled has two **pins**, round bumps 1 mm proud on springy
+   arms, 7 mm and 39 mm from the LED end: the channel's edges bend them in, and at the side-wall holes they click out.
+3. **To take it out:** push the two pins on the side facing the purple wheels in through their holes (two small
+   screwdrivers) and pull the sled down; the other side's pins are ramped and let go.
+4. **Backup, only if it ever works loose:** on the side facing the wheels, halfway between the pins (23 mm from the
+   LED end), a 2.5 mm **pilot hole** goes into the sled behind a side-wall hole: an M3 x 10 button head through that
+   wall hole self-taps into it.
+
+It hangs 3.2 mm below the channel's bottom edges. Check that room under the channel.
+
+## Checked against the sensor's model
+
+`ref/ir_break_beam_5mm_v3.step` (the mentor's, 1 Dec 2026): body 20 x 10 x 8.1 mm with 1 mm rounded corners, a side
+groove 0.5 mm deep at the screw hole, the LED's ring 8 mm across and 0.5 mm tall, its dome 5 mm across standing 4.8 mm
+proud of the face, the 3 mm screw hole 10 mm from the LED. Placed in both parts, the model touches nothing but the
+crush ribs (0.35 mm, as meant): in the receiver its back is flush with the walls' tops and its ring sits in the
+recess clear of the bottom; in the sled its dome is 1.3 mm under the lane floor (a 9 mm body, the datasheet's, would
+stand it 0.9 mm higher, still 0.4 under).
