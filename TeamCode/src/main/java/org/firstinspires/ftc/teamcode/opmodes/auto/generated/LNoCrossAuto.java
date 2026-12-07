@@ -21,7 +21,7 @@ public final class LNoCrossAuto {
     public static final String SOURCE = "l-no-cross.pp";
 
     /** When the .pp was saved, Michigan time (empty if unknown); the OpMode's name on the Driver Station ends with it. */
-    public static final String SAVED = "12-07|1:30PM";
+    public static final String SAVED = "12-07|1:32PM";
 
     /** Registered robot commands this Auto uses; checked when the OpMode initialises. */
     public static final String[] COMMANDS = {"CallNectar", "CatchNectar", "LaunchAll", "LaunchAllAimed", "LaunchOneAimed", "PickFlower", "SpinUp"};
@@ -56,7 +56,7 @@ public final class LNoCrossAuto {
         Pose rightAutoFixTip = p.of(55.3, 25.7, 90);
         Pose lNocrossObserve = p.of(47.4, 119.3, 290);
         Pose nectarLeftCatch = p.of(40.2, 120.8, 215);
-        Pose lNocrossCatch = p.of(47.2, 119.3, 208);
+        Pose lNocrossCatch = p.of(47.4, 119.3, 208);
 
         // Other poses the paths need (control points, unnamed endpoints).
         Pose leftStartStraightDownThenToLNocrossObserveCameraTowardLeftClearOfTheScoringFlowerControl1 = p.of(62.3, 117.8, 0);
@@ -148,7 +148,7 @@ public final class LNoCrossAuto {
                                                                         kit.commandAwayFromPark("LaunchAllAimed"),
                                                                         kit.path("Turn in place to the SCORING FLOWER at L_NOCROSS_OBSERVE", turnInPlaceToTheScoringFlowerAtLNocrossObserve, 0.9, scoringFlowerStagingParkNoseFirst, 1.7),
                                                                         kit.command("PickFlower", 8),
-                                                                        kit.path("After the pick: turn in place to L_NOCROSS_CATCH, intake to the human player", afterThePickTurnInPlaceToLNocrossCatchIntakeToTheHumanPlayer, 0),
+                                                                        kit.path("After the pick: turn in place to L_NOCROSS_CATCH, intake to the human player", afterThePickTurnInPlaceToLNocrossCatchIntakeToTheHumanPlayer, 0.7),
                                                                         kit.firstOf("LEFT still up? (last seen: the SCORING FLOWER's POLLEN, the light at ball 1)",
                                                                                 kit.when("CellLastSeenUp").then(
                                                                                         kit.guarded("If CellLastSeenUp", lNocrossCatchToLeftParkNoseFirst, 1.7,

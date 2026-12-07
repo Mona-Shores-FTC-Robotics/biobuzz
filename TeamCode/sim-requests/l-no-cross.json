@@ -94,10 +94,10 @@
       "name": "Hits, last shot 5 s, NECTAR late (rolled 4 s after TIP 1)",
       "partner": "PartnerRLaunchParkClearAuto",
       "lastShotS": 5,
-      "humanAimRolls": "47.2,119.3,208|8,98.3|24||4"
+      "humanAimRolls": "47.4,119.3,208|8,98.3|24||4"
     }
   ],
-  "humanAimRolls": "47.2,119.3,208|8,98.3|24|facing",
+  "humanAimRolls": "47.4,119.3,208|8,98.3|24|facing",
   "metadata": {
     "AutoSource": "l-no-cross.pp",
     "SavedBy": "dustinhans",
