@@ -21,7 +21,7 @@ public final class RRightUnderHiveAuto {
     public static final String SOURCE = "r-right-under-hive.pp";
 
     /** When the .pp was saved, Michigan time (empty if unknown); the OpMode's name on the Driver Station ends with it. */
-    public static final String SAVED = "12-07|12:21PM";
+    public static final String SAVED = "12-07|12:23PM";
 
     /** Registered robot commands this Auto uses; checked when the OpMode initialises. */
     public static final String[] COMMANDS = {"GardenGather", "LaunchAll", "PickFlower", "SpinUp"};
@@ -61,6 +61,7 @@ public final class RRightUnderHiveAuto {
         Pose gardenSweepEnd = p.of(34, 9.8, 270);
         Pose rGardenWall = p.of(7, 20.5, 270);
         Pose rLeftExit = p.of(61.5, 102, 95.7);
+        Pose rHighPark = p.of(14.5, 120, 95.7);
 
         // Other poses the paths need (control points, unnamed endpoints).
         Pose rightAutoHiveToRGardenWallOntoTheAllianceWallTurnedEarlyControl1 = p.of(40, 24, 0);
@@ -131,13 +132,13 @@ public final class RRightUnderHiveAuto {
         Pose tip3FiredLateRRightCatchNoseFirstUpTheCorridorUnderTheHiveToRLeftExitControl1 = p.of(61.5, 40, 0);
         Pose tip3FiredLateRRightCatchNoseFirstUpTheCorridorUnderTheHiveToRLeftExitControl2 = p.of(61.5, 65, 0);
         Pose tip3FiredLateRRightCatchNoseFirstUpTheCorridorUnderTheHiveToRLeftExitControl3 = p.of(61.5, 90, 0);
-        Pose tip3FiredLateRLeftExitCurvingAcrossToRParkNoseInRoundedCornerByTheWallLParksAtLeftParkControl1 = p.of(61.5, 95, 0);
-        Pose tip3FiredLateRLeftExitCurvingAcrossToRParkNoseInRoundedCornerByTheWallLParksAtLeftParkControl2 = p.of(40, 92.5, 0);
+        Pose tip3FiredLateRLeftExitCurvingAcrossToRHighParkNoTurnRoundedCornerUpAtLeftParkLParksByTheWallControl1 = p.of(61.5, 114, 0);
+        Pose tip3FiredLateRLeftExitCurvingAcrossToRHighParkNoTurnRoundedCornerUpAtLeftParkLParksByTheWallControl2 = p.of(40, 120, 0);
         Pose nectar2LaneClearRRightCatchNoseFirstUpTheCorridorUnderTheHiveToRLeftExitControl1 = p.of(61.5, 40, 0);
         Pose nectar2LaneClearRRightCatchNoseFirstUpTheCorridorUnderTheHiveToRLeftExitControl2 = p.of(61.5, 65, 0);
         Pose nectar2LaneClearRRightCatchNoseFirstUpTheCorridorUnderTheHiveToRLeftExitControl3 = p.of(61.5, 90, 0);
-        Pose nectar2LaneClearRLeftExitCurvingAcrossToRParkNoseInRoundedCornerByTheWallLParksAtLeftParkControl1 = p.of(61.5, 95, 0);
-        Pose nectar2LaneClearRLeftExitCurvingAcrossToRParkNoseInRoundedCornerByTheWallLParksAtLeftParkControl2 = p.of(40, 92.5, 0);
+        Pose nectar2LaneClearRLeftExitCurvingAcrossToRHighParkNoTurnRoundedCornerUpAtLeftParkLParksByTheWallControl1 = p.of(61.5, 114, 0);
+        Pose nectar2LaneClearRLeftExitCurvingAcrossToRHighParkNoTurnRoundedCornerUpAtLeftParkLParksByTheWallControl2 = p.of(40, 120, 0);
 
         // Paths, written as the stock Visualizer export writes them.
         Path rightStartToRightAutoHive = Paths.line(rightStart, rightAutoHive).linear(rightStart, rightAutoHive);
@@ -158,9 +159,9 @@ public final class RRightUnderHiveAuto {
         Path guardAfterSfDownOuterLaneRRightCatchNoseFirstToThePark = Paths.curve(rRightCatch, guardAfterSfDownOuterLaneRRightCatchNoseFirstToTheParkControl1, guardAfterSfDownOuterLaneRRightCatchNoseFirstToTheParkControl2, guardAfterSfDownOuterLaneRRightCatchNoseFirstToTheParkControl3, rParkNoseIn).linear(rRightCatch, rParkNoseIn);
         Path rightNotUpOuterLaneRRightCatchNoseFirstToThePark = Paths.curve(rRightCatch, rightNotUpOuterLaneRRightCatchNoseFirstToTheParkControl1, rightNotUpOuterLaneRRightCatchNoseFirstToTheParkControl2, rightNotUpOuterLaneRRightCatchNoseFirstToTheParkControl3, rParkNoseIn).linear(rRightCatch, rParkNoseIn);
         Path tip3FiredLateRRightCatchNoseFirstUpTheCorridorUnderTheHiveToRLeftExit = Paths.curve(rRightCatch, tip3FiredLateRRightCatchNoseFirstUpTheCorridorUnderTheHiveToRLeftExitControl1, tip3FiredLateRRightCatchNoseFirstUpTheCorridorUnderTheHiveToRLeftExitControl2, tip3FiredLateRRightCatchNoseFirstUpTheCorridorUnderTheHiveToRLeftExitControl3, rLeftExit).constant(rLeftExit);
-        Path tip3FiredLateRLeftExitCurvingAcrossToRParkNoseInRoundedCornerByTheWallLParksAtLeftPark = Paths.curve(rLeftExit, tip3FiredLateRLeftExitCurvingAcrossToRParkNoseInRoundedCornerByTheWallLParksAtLeftParkControl1, tip3FiredLateRLeftExitCurvingAcrossToRParkNoseInRoundedCornerByTheWallLParksAtLeftParkControl2, rParkNoseIn).linear(rLeftExit, rParkNoseIn);
+        Path tip3FiredLateRLeftExitCurvingAcrossToRHighParkNoTurnRoundedCornerUpAtLeftParkLParksByTheWall = Paths.curve(rLeftExit, tip3FiredLateRLeftExitCurvingAcrossToRHighParkNoTurnRoundedCornerUpAtLeftParkLParksByTheWallControl1, tip3FiredLateRLeftExitCurvingAcrossToRHighParkNoTurnRoundedCornerUpAtLeftParkLParksByTheWallControl2, rHighPark).constant(rHighPark);
         Path nectar2LaneClearRRightCatchNoseFirstUpTheCorridorUnderTheHiveToRLeftExit = Paths.curve(rRightCatch, nectar2LaneClearRRightCatchNoseFirstUpTheCorridorUnderTheHiveToRLeftExitControl1, nectar2LaneClearRRightCatchNoseFirstUpTheCorridorUnderTheHiveToRLeftExitControl2, nectar2LaneClearRRightCatchNoseFirstUpTheCorridorUnderTheHiveToRLeftExitControl3, rLeftExit).constant(rLeftExit);
-        Path nectar2LaneClearRLeftExitCurvingAcrossToRParkNoseInRoundedCornerByTheWallLParksAtLeftPark = Paths.curve(rLeftExit, nectar2LaneClearRLeftExitCurvingAcrossToRParkNoseInRoundedCornerByTheWallLParksAtLeftParkControl1, nectar2LaneClearRLeftExitCurvingAcrossToRParkNoseInRoundedCornerByTheWallLParksAtLeftParkControl2, rParkNoseIn).linear(rLeftExit, rParkNoseIn);
+        Path nectar2LaneClearRLeftExitCurvingAcrossToRHighParkNoTurnRoundedCornerUpAtLeftParkLParksByTheWall = Paths.curve(rLeftExit, nectar2LaneClearRLeftExitCurvingAcrossToRHighParkNoTurnRoundedCornerUpAtLeftParkLParksByTheWallControl1, nectar2LaneClearRLeftExitCurvingAcrossToRHighParkNoTurnRoundedCornerUpAtLeftParkLParksByTheWallControl2, rHighPark).constant(rHighPark);
 
         return kit.sequence(
                 kit.guarded("Auto", guardAfterGardenLeftRLeftCatchToRightParkWall, 2.8,
@@ -189,7 +190,7 @@ public final class RRightUnderHiveAuto {
                                                                 kit.path("R_LEFT_CATCH to SCORING_FLOWER_STAGING", rLeftCatchToScoringFlowerStaging, 1.3, guardAfterLeftSfScoringFlowerStagingToRightParkWall, 2.9),
                                                                 kit.command("PickFlower", 8),
                                                                 kit.path("SCORING FLOWER backward down the corridor under the HIVE to R_RIGHT_CATCH", scoringFlowerBackwardDownTheCorridorUnderTheHiveToRRightCatch, 3.2, guardAfterSfDownOuterLaneRRightCatchNoseFirstToThePark, 2.9),
-                                                                kit.firstOf("RIGHT up already? (TIP 2 came in time for L's NECTAR 2: fire, park by the wall up the corridor)",
+                                                                kit.firstOf("RIGHT up already? (TIP 2 came in time for L's NECTAR 2: fire, park left)",
                                                                         kit.afterMs(300).then(
                                                                                 kit.guarded("Timed out", rightNotUpOuterLaneRRightCatchNoseFirstToThePark, 2.9,
                                                                                         kit.firstOf("RIGHT up? (TIP 2 came; wait to 27 s for TIP 3, the park second)",
@@ -197,12 +198,12 @@ public final class RRightUnderHiveAuto {
                                                                                                         kit.guarded("Timed out", rightNotUpOuterLaneRRightCatchNoseFirstToThePark, 2.9,
                                                                                                                 kit.path("RIGHT not up: Outer lane: R_RIGHT_CATCH nose first to the park", rightNotUpOuterLaneRRightCatchNoseFirstToThePark, 2.9))),
                                                                                                 kit.when("RightCellUp").then(
-                                                                                                        kit.guarded("If RightCellUp", tip3FiredLateRLeftExitCurvingAcrossToRParkNoseInRoundedCornerByTheWallLParksAtLeftPark, 2,
+                                                                                                        kit.guarded("If RightCellUp", tip3FiredLateRLeftExitCurvingAcrossToRHighParkNoTurnRoundedCornerUpAtLeftParkLParksByTheWall, 2.1,
                                                                                                                 kit.command("LaunchAll"),
-                                                                                                                kit.path("TIP 3 fired late: R_RIGHT_CATCH nose first up the corridor under the HIVE to R_LEFT_EXIT → TIP 3 fired late: R_LEFT_EXIT curving across to R_PARK_NOSE_IN (rounded corner, by the wall: L parks at LEFT_PARK)", Paths.path(tip3FiredLateRRightCatchNoseFirstUpTheCorridorUnderTheHiveToRLeftExit, tip3FiredLateRLeftExitCurvingAcrossToRParkNoseInRoundedCornerByTheWallLParksAtLeftPark), 4.7)))))),
+                                                                                                                kit.path("TIP 3 fired late: R_RIGHT_CATCH nose first up the corridor under the HIVE to R_LEFT_EXIT → TIP 3 fired late: R_LEFT_EXIT curving across to R_HIGH_PARK (no turn, rounded corner, up at LEFT_PARK: L parks by the wall)", Paths.path(tip3FiredLateRRightCatchNoseFirstUpTheCorridorUnderTheHiveToRLeftExit, tip3FiredLateRLeftExitCurvingAcrossToRHighParkNoTurnRoundedCornerUpAtLeftParkLParksByTheWall), 4.8)))))),
                                                                         kit.when("RightCellUp").then(
-                                                                                kit.guarded("If RightCellUp", nectar2LaneClearRLeftExitCurvingAcrossToRParkNoseInRoundedCornerByTheWallLParksAtLeftPark, 2,
+                                                                                kit.guarded("If RightCellUp", nectar2LaneClearRLeftExitCurvingAcrossToRHighParkNoTurnRoundedCornerUpAtLeftParkLParksByTheWall, 2.1,
                                                                                         kit.command("LaunchAll"),
-                                                                                        kit.path("NECTAR 2 lane clear: R_RIGHT_CATCH nose first up the corridor under the HIVE to R_LEFT_EXIT → NECTAR 2 lane clear: R_LEFT_EXIT curving across to R_PARK_NOSE_IN (rounded corner, by the wall: L parks at LEFT_PARK)", Paths.path(nectar2LaneClearRRightCatchNoseFirstUpTheCorridorUnderTheHiveToRLeftExit, nectar2LaneClearRLeftExitCurvingAcrossToRParkNoseInRoundedCornerByTheWallLParksAtLeftPark), 4.7)))))))))));
+                                                                                        kit.path("NECTAR 2 lane clear: R_RIGHT_CATCH nose first up the corridor under the HIVE to R_LEFT_EXIT → NECTAR 2 lane clear: R_LEFT_EXIT curving across to R_HIGH_PARK (no turn, rounded corner, up at LEFT_PARK: L parks by the wall)", Paths.path(nectar2LaneClearRRightCatchNoseFirstUpTheCorridorUnderTheHiveToRLeftExit, nectar2LaneClearRLeftExitCurvingAcrossToRHighParkNoTurnRoundedCornerUpAtLeftParkLParksByTheWall), 4.8)))))))))));
     }
 }
