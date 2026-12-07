@@ -36,14 +36,6 @@
       "partner": "LRightUnderHiveAuto"
     },
     {
-      "name": "NECTAR OFF (POLLEN only, the INIT default): pair: every shot lands",
-      "partner": "LRightUnderHiveAuto",
-      "humanAimRolls": "none",
-      "partnerPicks": {
-        "NECTAR": "OFF"
-      }
-    },
-    {
       "name": "NECTAR 1 comes late (released 4 s after TIP 1): it rides to RIGHT in the WALL FLOWER load, or is left",
       "partner": "LRightUnderHiveAuto",
       "humanAimRolls": "40.2,120.8,215|8,98.3|24||4;32.1,17.0,109|8,98.3|24|facing|0.5"
@@ -102,9 +94,6 @@
   ],
   "scenario": "best",
   "humanAimRolls": "40.2,120.8,215|8,98.3|24|facing;32.1,17.0,109|8,98.3|24|facing|0.5",
-  "partnerPicks": {
-    "NECTAR": "ON"
-  },
   "metadata": {
     "SimNote": "park after TIP 3: exit the corridor at y 102, rounded corner, park at R_LOW_PARK (14.5, 110) (12-05 7:24AM)",
     "ParkNote": "4 Dec 2026: parks moved off the LOADING ZONE's centre, RIGHT_PARK y 98.7 to 96, LEFT_PARK y 117.4 to 120; park approaches come in square on them"
