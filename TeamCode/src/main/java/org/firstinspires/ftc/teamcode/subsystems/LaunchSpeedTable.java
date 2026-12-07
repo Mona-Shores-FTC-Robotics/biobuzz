@@ -52,6 +52,8 @@ import com.bylazar.configurables.annotations.Configurable;
  * 1495 → 1505 (shared: 19429 checks whether it needs its own). 46 in wanted +10 too (PPPP), so row 45 went 1500 → 1510;
  * 48 to 55 in are not yet checked on K. 60 in wanted -30 for PPPP, so row 9 moved from 58 in (1590) to 60 in at
  * 1578 (the old line's 1608 there, less 30), and {@link #capRangeIn} holds every farther shot at it.
+ * Since 7 Dec 2026 night 20245 does not use these rows: its RobotDifferences line sets five rows from hood K alone
+ * (35, 40, 46, 53, 60 in), so the rows here are 19429's.
  *
  * <p><b>Lowered on 19 Nov 2026</b> (mentor, after R-Solo on 20245 shot high): 48 → 1505 (was
  * 1515), 51 → 1520 (was 1540), 55 → 1550 (was 1570). The other rows are unchanged.

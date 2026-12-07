@@ -384,6 +384,31 @@ public final class RobotDifferences {
                     LaunchSpeedTable.pollenOnlyOffsetTicksPerSecond = 65.0;
                 });
         differs(RobotIdentity.TEAM_20245,
+                "Speed table rows from hood K alone, each the speed sent less the +65 offset above (mentor, 7 Dec 2026:"
+                        + " build the table only from what was measured on K). 35 in 1560 sent, good as it was; 40 in 1570,"
+                        + " +10 asked; 46 in 1577, +10 asked over the 1567 it then sent; 53 in 1600, POLLEN 36 of 36 (6 Dec"
+                        + " night, LAUNCHING DATA Test 16); 60 in 1643, -30 asked. Straight lines between; every farther shot"
+                        + " takes 60 in's (LaunchSpeedTable.capRangeIn). The shared rows (18 Nov, an older hood) are 19429's",
+                () -> {
+                    LaunchSpeedTable.row1RangeIn = 35.0;
+                    LaunchSpeedTable.row1TicksPerSecond = 1495.0;
+                    LaunchSpeedTable.row2RangeIn = 40.0;
+                    LaunchSpeedTable.row2TicksPerSecond = 1505.0;
+                    LaunchSpeedTable.row3RangeIn = 46.0;
+                    LaunchSpeedTable.row3TicksPerSecond = 1512.0;
+                    LaunchSpeedTable.row4RangeIn = 53.0;
+                    LaunchSpeedTable.row4TicksPerSecond = 1535.0;
+                    LaunchSpeedTable.row5RangeIn = 60.0;
+                    LaunchSpeedTable.row5TicksPerSecond = 1578.0;
+                    LaunchSpeedTable.row6TicksPerSecond = Double.NaN;
+                    LaunchSpeedTable.row7TicksPerSecond = Double.NaN;
+                    LaunchSpeedTable.row8TicksPerSecond = Double.NaN;
+                    LaunchSpeedTable.row9TicksPerSecond = Double.NaN;
+                    LaunchSpeedTable.row10TicksPerSecond = Double.NaN;
+                    LaunchSpeedTable.row11TicksPerSecond = Double.NaN;
+                    LaunchSpeedTable.row12TicksPerSecond = Double.NaN;
+                });
+        differs(RobotIdentity.TEAM_20245,
                 "Launcher feedforward F 15.0, from 14.65 (tuned 4 Nov, before the new launcher): from a spin-up"
                         + " from 0 the wheels sat one step (20 ticks/s) under target at 1 s and the Auto's first preload"
                         + " met them 20 to 35 under; at 15.0 on target by 1 s, overshoot 45-65 from rest, gone by 1 s"
