@@ -153,9 +153,9 @@ public abstract class BuiltAuto extends RobotOpMode {
 
     /**
      * Whether an Auto's INIT menu has the Endgame row ({@link AutoOption#ENDGAME}), which its five-line
-     * OpMode declares. The States plan picks PARK FIRST in qualifiers only for R-Solo and the NoCross pair
+     * OpMode declares. The States plan picks PARK FIRST in qualifiers only for the NoCross pair
      * ({@code TeamCode/autos/states-partners.json}, {@code doc/drive-coach-checklist.md}); the paired three-TIP
-     * Autos always run TIPS FIRST (mentor, 28 Nov 2026).
+     * Autos (mentor, 28 Nov 2026) and R-Solo (mentor, 7 Dec 2026) always run TIPS FIRST.
      */
     public enum Endgame {
         /** The Endgame row, TIPS FIRST (the default) or PARK FIRST, at the end of the menu. */

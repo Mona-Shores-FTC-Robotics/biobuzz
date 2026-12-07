@@ -20,10 +20,10 @@ public final class AutoOption {
     public static final String PARK = "Park";
 
     /**
-     * The one choice between the park and one more TIP, the same row on the INIT menu of R-Solo and
-     * the NoCross pair ({@link #withEndgame}: added by the kit, never drawn), set by the drive team per
-     * match after talking to the partner (mentor, 22 Nov 2026). The paired three-TIP Autos have no such
-     * row and always run TIPS FIRST ({@link #tipsFirstOnly}; mentor, 28 Nov 2026). {@link #TIPS_FIRST}, the default (mentor, 27 Nov
+     * The one choice between the park and one more TIP, the same row on the INIT menu of the NoCross
+     * pair ({@link #withEndgame}: added by the kit, never drawn), set by the drive team per match after
+     * talking to the partner (mentor, 22 Nov 2026). The paired three-TIP Autos (mentor, 28 Nov 2026) and
+     * R-Solo (mentor, 7 Dec 2026) have no such row and always run TIPS FIRST ({@link #tipsFirstOnly}). {@link #TIPS_FIRST}, the default (mentor, 27 Nov
      * 2026): a volley whose last piece is out by 30 s comes first, and the park may be lost.
      * {@link #PARK_FIRST}: the endgame guard goes for a volley only when the park still fits after it,
      * for a qualifier where our AUTO PARK decides SWARM.

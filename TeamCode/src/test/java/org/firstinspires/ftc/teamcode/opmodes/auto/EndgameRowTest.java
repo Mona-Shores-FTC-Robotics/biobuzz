@@ -14,8 +14,9 @@ import java.util.List;
 
 /**
  * Which Autos have the Endgame row (TIPS FIRST / PARK FIRST) on their INIT menu (mentor, 28 Nov 2026). The paired
- * three-TIP Autos (RightUnderHive, LeftUnderHive, Clockwise) have none and always run TIPS FIRST; R-Solo and the
- * NoCross pair keep it, because the States plan picks PARK FIRST for them in qualifiers
+ * three-TIP Autos (RightUnderHive, LeftUnderHive, Clockwise) and R-Solo (mentor, 7 Dec 2026: parked by 23.6 s in
+ * every simulated case, so the two picks ran the same) have none and always run TIPS FIRST; the NoCross pair keeps
+ * it, because the States plan picks PARK FIRST for it in qualifiers
  * ({@code TeamCode/autos/states-partners.json}, {@code doc/drive-coach-checklist.md}).
  */
 public class EndgameRowTest {
@@ -23,10 +24,10 @@ public class EndgameRowTest {
     private static final List<BuiltAuto> TIPS_FIRST_ONLY = Arrays.asList(
             new RRightUnderHiveAutoOpMode(), new LRightUnderHiveAutoOpMode(),
             new RLeftUnderHiveAutoOpMode(), new LLeftUnderHiveAutoOpMode(),
-            new RClockwiseAutoOpMode(), new LClockwiseAutoOpMode());
+            new RClockwiseAutoOpMode(), new LClockwiseAutoOpMode(), new RSoloAutoOpMode());
 
     private static final List<BuiltAuto> WITH_ROW = Arrays.asList(
-            new RSoloAutoOpMode(), new RNoCrossAutoOpMode(), new LNoCrossAutoOpMode());
+            new RNoCrossAutoOpMode(), new LNoCrossAutoOpMode());
 
     private static boolean hasRow(BuiltAuto auto, String name) {
         for (AutoOption option : auto.menu()) if (option.name.equals(name)) return true;
@@ -43,7 +44,7 @@ public class EndgameRowTest {
     }
 
     @Test
-    public void rSoloAndTheNoCrossPairKeepTheEndgameRow() {
+    public void theNoCrossPairKeepsTheEndgameRow() {
         for (BuiltAuto auto : WITH_ROW) {
             AutoOption[] menu = auto.menu();
             AutoOption last = menu[menu.length - 1];
