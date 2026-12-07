@@ -396,9 +396,19 @@ public final class RobotDifferences {
                 () -> LauncherSubsystem.nectarBoostTicksPerSecond = 100.0);
         differs(RobotIdentity.TEAM_20245,
                 "Automatic NECTAR boost on while the lane holds our own NECTAR, by range from the boost rows"
-                        + " (hood K: about +100 at 40-45 in, +60 at 50, +20 at 62); +100 where the rows give none,"
+                        + " (the next line); +100 where the rows give none,"
                         + " as the operator's Cross (mentor, 7 Dec 2026)",
                 () -> LauncherSubsystem.nectarInLaneBoostTicksPerSecond = 100.0);
+        differs(RobotIdentity.TEAM_20245,
+                "NECTAR boost rows, hood K, by range (40/45/50/62 in): +100, +70, +60, +20. 45 in from +100 to +70: the"
+                        + " drive team's PPNP at 45 in needed trim -30 on +100 (mentor, 7 Dec 2026); 40, 50 and 62 from"
+                        + " LAUNCHING DATA Tests 10, 15-20 and the corner (6 Dec 2026)",
+                () -> {
+                    LauncherSubsystem.nectarBoostRow1TicksPerSecond = 100.0;
+                    LauncherSubsystem.nectarBoostRow2TicksPerSecond = 70.0;
+                    LauncherSubsystem.nectarBoostRow3TicksPerSecond = 60.0;
+                    LauncherSubsystem.nectarBoostRow4TicksPerSecond = 20.0;
+                });
         differs(RobotIdentity.TEAM_20245,
                 "A LaunchAll waits for the robot at its spot: no gate on the approach. On hood K the shots"
                         + " went in standing still in TeleOp, and the volleys that opened the gate with the robot"
