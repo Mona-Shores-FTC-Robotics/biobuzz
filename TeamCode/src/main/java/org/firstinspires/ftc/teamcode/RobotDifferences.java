@@ -395,9 +395,9 @@ public final class RobotDifferences {
                         + " the operator's Cross in TeleOp",
                 () -> LauncherSubsystem.nectarBoostTicksPerSecond = 100.0);
         differs(RobotIdentity.TEAM_20245,
-                "Automatic NECTAR boost +100 while the lane holds our own NECTAR, the same as the operator's"
-                        + " Cross, large on purpose so the drive team sees it act; trimmed down once volleys"
-                        + " with and without it are compared (mentor, 7 Dec 2026)",
+                "Automatic NECTAR boost on while the lane holds our own NECTAR, by range from the boost rows"
+                        + " (hood K: about +100 at 40-45 in, +60 at 50, +20 at 62); +100 where the rows give none,"
+                        + " as the operator's Cross (mentor, 7 Dec 2026)",
                 () -> LauncherSubsystem.nectarInLaneBoostTicksPerSecond = 100.0);
         differs(RobotIdentity.TEAM_20245,
                 "A LaunchAll waits for the robot at its spot: no gate on the approach. On hood K the shots"

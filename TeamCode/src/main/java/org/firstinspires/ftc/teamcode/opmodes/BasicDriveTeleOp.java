@@ -325,6 +325,9 @@ public class BasicDriveTeleOp extends RobotOpMode {
     private boolean nectarBoostHeld;
     /** Our NECTAR in the lane, as last decided outside a feed ({@code LauncherSubsystem.nectarInLaneBoost()}). */
     private boolean nectarInLane;
+
+    /** The automatic boost for {@link #nectarInLane}, ticks per second, by range; fixed through a feed. */
+    private double nectarInLaneTps;
     /** The boost in the launch speed last sent to the wheels ({@link #sendLaunchSpeed()}). */
     private double sentNectarBoostTps;
     /** This fire hold has had its arc-refusal rumble: once per hold, however often the arc flaps. */
@@ -636,14 +639,17 @@ public class BasicDriveTeleOp extends RobotOpMode {
         if (robot.feeder.state() != FeederSubsystem.State.FEED) {
             boolean inLane = LauncherSubsystem.nectarInLaneBoost() > 0.0
                     && robot.colorSensor.lane().holdsOwnNectar(setup.alliance());
-            if (inLane != nectarInLane) {
-                nectarInLane = inLane;
-                log.event(inLane ? String.format(Locale.US, "NECTAR in the lane: automatic boost +%.0f ticks/s",
-                        LauncherSubsystem.nectarInLaneBoost()) : "NECTAR in the lane: automatic boost off");
+            // By the range the speed table last took, which already holds against a wobbling range.
+            double inLaneTps = inLane ? LauncherSubsystem.nectarInLaneBoost(tableRangeIn) : 0.0;
+            if (inLane != nectarInLane || Double.compare(inLaneTps, nectarInLaneTps) != 0) {
+                log.event(inLane ? String.format(Locale.US, "NECTAR in the lane: automatic boost +%.0f ticks/s%s",
+                        inLaneTps, Double.isNaN(tableRangeIn) ? "" : String.format(Locale.US, " at %.0f in", tableRangeIn))
+                        : "NECTAR in the lane: automatic boost off");
             }
+            nectarInLane = inLane;
+            nectarInLaneTps = inLaneTps;
         }
-        nectarBoostTps = boostFor(held ? LauncherSubsystem.nectarBoost() : 0.0,
-                nectarInLane ? LauncherSubsystem.nectarInLaneBoost() : 0.0);
+        nectarBoostTps = boostFor(held ? LauncherSubsystem.nectarBoost() : 0.0, nectarInLane ? nectarInLaneTps : 0.0);
         if (held != nectarBoostHeld) {
             nectarBoostHeld = held;
             log.event(held ? String.format(Locale.US, "NECTAR boost held: +%.0f ticks/s, launch speed %.0f%s",
