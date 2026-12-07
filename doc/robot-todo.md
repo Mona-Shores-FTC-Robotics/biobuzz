@@ -389,7 +389,7 @@ line; the `RobotDifferences` lines come with the switch item further down this g
       last spot away from the gate must be empty (no nut, screw end or wire inside the U), and the open
       side's two side-wall holes there (the side facing the purple wheels) reachable with a small screwdriver. **Stop:** a nut or screw inside → note
       where; the sled gets a notch or flips end for end.
-- [ ] **Print one sled first (`cad/beam-mount/README.md`) and click it in empty:** it pushes in by hand and all four
+- [ ] **Print one sled first (`cad/gate-beam/README.md`) and click it in empty:** it pushes in by hand and all four
       pins click. **Good:** pulled down hard and shaken it stays; no rattle you can hear; a straightedge across the
       channel's bottom edges touches no plastic; the LED pocket is centred in the 14 mm hole. **Stop:** too stiff to
       push in → `ARM_T` 1.4 to 1.2 in `floor_sled.py`; pins pop out with a pull → `PIN_OUT` 1.0 to 1.2; rattles →
