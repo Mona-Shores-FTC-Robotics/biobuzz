@@ -55,14 +55,6 @@
       "partner": "LLeftUnderHiveAuto"
     },
     {
-      "name": "NECTAR OFF (POLLEN only, the INIT default): pair: NECTAR 1 rolled at R on NECTAR_LEFT_CATCH",
-      "partner": "LLeftUnderHiveAuto",
-      "humanAimRolls": "none",
-      "picks": {
-        "NECTAR": "OFF"
-      }
-    },
-    {
       "name": "NECTAR 1 never comes (the human keeps it): R fires its own four and leaves at 14.5 s",
       "partner": "LLeftUnderHiveAuto",
       "humanAimRolls": "none"
@@ -118,8 +110,5 @@
     "SimNote": "R's \"LEFT volley done before ... s\" check at 17 s, was 16 s: with a 3.6 s wall FLOWER pick (19429's since 3 Dec) R's NECTAR 1 shot ends at 16.3 s and R parked, losing TIP 3 (5 Dec 2026)",
     "ParkNote": "4 Dec 2026: parks moved off the LOADING ZONE's centre, RIGHT_PARK y 98.7 to 96, LEFT_PARK y 117.4 to 120; park approaches come in square on them"
   },
-  "usual": true,
-  "picks": {
-    "NECTAR": "ON"
-  }
+  "usual": true
 }

@@ -189,8 +189,8 @@ from z ~132, so POLLEN keeps more of the speed it was fed at: a slower feed shou
 
 ## An Auto's 4-POLLEN volley takes its own speed (6 Dec 2026, each robot, Basic Drive at the Auto's launch spot, about 52 in, fresh battery; PR: POLLEN-only Auto launch speed)
 
-LAUNCHING DATA (6 Dec): POLLEN and NECTAR want different speeds. An Auto with NECTAR OFF (or no NECTAR row) rejects
-every NECTAR, so its `LaunchAll` volleys are 4 POLLEN for certain; `LaunchSpeedTable.pollenOnlyOffsetTicksPerSecond`
+LAUNCHING DATA (6 Dec): POLLEN and NECTAR want different speeds. Only a robot with `rejectAllNectar` on rejects
+every NECTAR (both robots always do NECTAR since 7 Dec, so neither does today), and only then are its `LaunchAll` volleys 4 POLLEN for certain; `LaunchSpeedTable.pollenOnlyOffsetTicksPerSecond`
 replaces the robot offset (+115) for those volleys only. It is NaN (not measured: the +115 stays) until this test.
 
 - [ ] **Step the speed down with 4 POLLEN.** Basic Drive or Bench: Launch Test (both start at the table's speed with the robot's offset; Launch Test takes the range when the launcher is switched on).
@@ -202,8 +202,8 @@ replaces the robot offset (+115) for those volleys only. It is NaN (not measured
       +115, the speed they ran at before. In Basic Drive the trim sits on +140, so 4-POLLEN volleys at trim −25 are
       +115; also try −45, −5 and +15. Change its `pollenOnlyOffsetTicksPerSecond` only if one beats −25.
       Test 4's 12 PPPP volleys at trim 0 (+140) are the first POLLEN-only numbers; start from them.
-- [ ] **Then an Auto with NECTAR OFF** (R-Solo): the match log's launcher line says "POLLEN-only offset …".
-      TeleOp and every Auto with NECTAR ON keep +115.
+- [ ] **Then an Auto on a robot with `rejectAllNectar` on**: the match log's launcher line says "POLLEN-only offset …".
+      Not run while both robots always do NECTAR (7 Dec 2026): every Auto and TeleOp keeps the robot offset.
 
 ## The launch guide v5 (4 Dec 2026, printing; `cad/feed-centering/README.md`)
 
@@ -222,15 +222,11 @@ replaces the robot offset (+115) for those volleys only. It is NaN (not measured
       a slowed feed (above) they stay in the bag. If ever fitted: drop each down its slot 3 mm toward +U, slide it back,
       it drops 1 mm into the lock; pull them if any ball stops in the column.
 
-## R-Solo's third volley: the gate waits for the aim, and NECTAR OFF faces the HIVE (29 Nov 2026, either robot, HIVE upright, LEFT CELL up)
+## R-Solo's third volley: the gate waits for the aim, and NECTAR ON turns to the LOADING ZONE (29 Nov 2026, either robot, HIVE upright, LEFT CELL up)
 
 Branch `claude/aimed-gate-r-solo-nectar-off`. Logs 2026-11-29 17-10-54 and 17-32-25 (19429): `LaunchAllAimed` opened the gate
 0.03 s in with the turret still at home and its aim 77 deg away.
 
-- [ ] **R-Solo, NECTAR OFF (the default), three runs:** the robot stops at `SOLO_LEFT_AIMED` facing the HIVE (about 300 deg).
-      **Good:** `/Turret/TargetDeg` near 0 there, the `LaunchAllAimed opened the gate, the turret on target` line comes
-      after `/Turret/AngleDeg` is within 2 deg of the target, and the camera sees the LEFT CELL through the check.
-      **Stop:** the gate opens while TargetDeg and AngleDeg differ by more than 2 deg.
 - [ ] **R-Solo, NECTAR ON, one run:** as before, the intake to the LOADING ZONE at `NECTAR_LEFT_CATCH`; the gate opens
       only once the turret has swung its ~77 deg and settled (no FeedJamClear during the swing).
 
@@ -862,7 +858,7 @@ has run on a robot. Simulated at Fruitport rates with FLOWER picks 4 of 4 and no
 every one parked, one contact; the failures are NECTARs not caught (NECTAR 1 82 of 120, NECTAR 2 71 of 108) with a
 missed shot, so the checks below in this order decide it.
 **Clockwise takes NECTAR too** (draft #797, promoted 28 Nov 2026): R-Clockwise at `NECTAR_LEFT_CATCH` (receive until 16.2 s), L-Clockwise at `NECTAR_RIGHT_CATCH` (until 24 s); the checks below cover both, and the pair's first run together waits on them.
-**L-NoCross takes NECTAR 1 too** (drafts #800 and #805, promoted 28 Nov 2026): after TIP 1 it turns from `L_NOCROSS_OBSERVE` onto `NECTAR_LEFT_CATCH`, fires its preloads there turret-aimed, holds until 12 s and fires the NECTAR at LEFT, then picks the SCORING FLOWER and fires it turret-aimed from `L_NOCROSS_OBSERVE` (290°), or, when no NECTAR came by 12 s or the NECTAR row is OFF, locked from `LEFT_AUTO_HIVE` (30 Nov 2026); the checks below cover it, and its first run beside R-NoCross waits on them. (The 342° turret swing the simulator logged before that last volley was the simulator's own turret model, fixed in #812; the robot's turret holds its arc's edge.)
+**L-NoCross takes NECTAR 1 too** (drafts #800 and #805, promoted 28 Nov 2026): after TIP 1 it turns from `L_NOCROSS_OBSERVE` onto `NECTAR_LEFT_CATCH`, fires its preloads there turret-aimed, holds until 12 s and fires the NECTAR at LEFT, then picks the SCORING FLOWER and fires it turret-aimed from `L_NOCROSS_OBSERVE` (290°), or, when no NECTAR came by 12 s, locked from `LEFT_AUTO_HIVE` (30 Nov 2026); the checks below cover it, and its first run beside R-NoCross waits on them. (The 342° turret swing the simulator logged before that last volley was the simulator's own turret model, fixed in #812; the robot's turret holds its arc's edge.)
 
 - [ ] **The LEFT offset volley against `LEFT_AUTO_HIVE`** (decides the shared LEFT NECTAR spot). HIVE
       upright with the LEFT CELL set up, 4 POLLEN a volley, phone filming the CELL. **A:** 5 volleys from
@@ -931,7 +927,7 @@ missed shot, so the checks below in this order decide it.
       (`FruitportCalibration.STAY_IN`'s 53.9 in row, or a new 51 in row).
 - [ ] **The NECTAR 2 shot:** `LaunchOneAimed` from 109° at `NECTAR_RIGHT_CATCH`, the turret about 45° right of
       forward. Five times. **Good:** the NECTAR goes in and the log's `LaunchOneAimed fed … 1 shots detected`.
-- [ ] **The NECTAR shot's speed boost** (20245 first, the fixed-wheel launcher with the flat hood; NECTAR row ON;
+- [ ] **The NECTAR shot's speed boost** (20245 first, the fixed-wheel launcher with the flat hood;
       Panels → LauncherSubsystem → `nectarBoostTicksPerSecond`, 55 to start (mentor, 4 Dec 2026), 0 is off; branch
       `claude/launch-one-aimed-nectar-boost`). `LaunchOneAimed` asks for the launch speed plus this number, and
       nothing else does. From `NECTAR_LEFT_CATCH`, then from `NECTAR_RIGHT_CATCH`, fire the human player's NECTAR

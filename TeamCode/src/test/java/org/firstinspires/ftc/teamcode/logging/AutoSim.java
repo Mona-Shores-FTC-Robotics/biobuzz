@@ -186,15 +186,8 @@ public final class AutoSim {
             throw new IllegalStateException(auto.getSimpleName() + "'s OpMode could not be built for its INIT menu", e);
         }
         try {
-            org.firstinspires.ftc.teamcode.autokit.AutoOption[] menu = org.firstinspires.ftc.teamcode.autokit.AutoOption.withEndgame(
+            return org.firstinspires.ftc.teamcode.autokit.AutoOption.withEndgame(
                     (org.firstinspires.ftc.teamcode.autokit.AutoOption[]) auto.getField("OPTIONS").get(null));
-            String[] commands;
-            try {
-                commands = (String[]) auto.getField("COMMANDS").get(null);
-            } catch (NoSuchFieldException e) {
-                commands = new String[0];
-            }
-            return org.firstinspires.ftc.teamcode.autokit.AutoOption.withNectar(menu, commands);
         } catch (ReflectiveOperationException e) {
             return new org.firstinspires.ftc.teamcode.autokit.AutoOption[0];
         }

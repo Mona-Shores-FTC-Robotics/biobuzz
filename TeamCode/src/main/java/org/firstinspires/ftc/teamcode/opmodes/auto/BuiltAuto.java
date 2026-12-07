@@ -16,8 +16,6 @@ import org.firstinspires.ftc.teamcode.localization.StartPosition;
 import org.firstinspires.ftc.teamcode.localization.StartPositions;
 import org.firstinspires.ftc.teamcode.opmodes.LanePanels;
 import org.firstinspires.ftc.teamcode.opmodes.RobotOpMode;
-import org.firstinspires.ftc.teamcode.controls.Handoff;
-import org.firstinspires.ftc.teamcode.subsystems.ColorSensorSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.FeedGateSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.IntakeSubsystem;
 import org.firstinspires.ftc.teamcode.util.Alliance;
@@ -189,9 +187,8 @@ public abstract class BuiltAuto extends RobotOpMode {
         this.build = build;
         // With the Endgame row the menu ends with it (TIPS FIRST / PARK FIRST), which also drives a drawn
         // Priority route; that one is never a row of its own. Without it the Auto runs TIPS FIRST.
-        // An Auto that takes the human player's NECTAR also has the NECTAR row (OFF by default: POLLEN only;
-        // ON on a robot with ColorSensorSubsystem.keepOwnNectarByDefault, set in onInit).
-        this.menu = AutoOption.withNectar(endgame.menu(options), commands);
+        // No NECTAR row: every Auto takes the human player's NECTAR as drawn (mentor, 7 Dec 2026).
+        this.menu = endgame.menu(options);
         this.options = new InitOptions(menu);
         Alliance drawn = Alliance.valueOf(drawnFor);
         Alliance other = drawn == Alliance.RED ? Alliance.BLUE : Alliance.RED;
@@ -239,11 +236,6 @@ public abstract class BuiltAuto extends RobotOpMode {
         registry = AutoRegistration.forRobot(robot, setup, settle, line -> log.event(line),
                 () -> startNs == 0L ? Double.NaN : (System.nanoTime() - startNs) / 1e9);
         registry.requireAll(commands, triggers);
-        // A robot that keeps its own NECTAR by default (20245, RobotDifferences) starts the NECTAR row on ON;
-        // the drive team can still turn it OFF in INIT. Others start OFF (POLLEN only).
-        if (ColorSensorSubsystem.keepOwnNectarByDefault) {
-            options.preset(AutoOption.NECTAR, AutoOption.NECTAR_ON_INDEX);
-        }
         for (String name : AutoRegistration.PLACEHOLDERS) {
             if (Arrays.asList(commands).contains(name) || Arrays.asList(triggers).contains(name)) {
                 placeholders.add(name);
@@ -321,19 +313,6 @@ public abstract class BuiltAuto extends RobotOpMode {
     protected void onStart() {
         robot.drive.setStartCandidates();
         options.lock();
-        // The NECTAR row decides the intake too: ON keeps our own NECTAR, OFF spits out both colours (POLLEN only),
-        // in this Auto and the TeleOp after it. An Auto without the row takes no NECTAR on purpose, so it runs
-        // POLLEN only whatever the robot's default (mentor, 4 Dec 2026: 19429's R-RightUnderHive took TIP 1's
-        // spilled red NECTAR through keepOwnNectarByDefault); the TeleOp after it keeps the robot's default.
-        if (AutoOption.usesNectar(commands)) {
-            boolean keep = options.choice(AutoOption.NECTAR) == AutoOption.NECTAR_ON_INDEX;
-            robot.colorSensor.keepOwnNectar(keep);
-            Handoff.recordNectar(keep);
-            log.event(keep ? "NECTAR ON: our own NECTAR is kept" : "NECTAR OFF: POLLEN only, both NECTAR colours rejected");
-        } else {
-            robot.colorSensor.keepOwnNectar(false);
-            log.event("no NECTAR row: POLLEN only, both NECTAR colours rejected");
-        }
         if (!options.isEmpty()) {
             // An event too: PLAY writes every tunable as metadata in this same loop, and the
             // options were dropped from every Belding log, so nobody could tell what was set.
