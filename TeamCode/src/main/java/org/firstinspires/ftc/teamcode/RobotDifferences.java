@@ -257,12 +257,6 @@ public final class RobotDifferences {
                 });
 
         differs(RobotIdentity.TEAM_19429,
-                "Keeps our own NECTAR when nothing has decided it this run (a TeleOp with no Auto before it, a"
-                        + " bench), as 20245; the other alliance's is still rejected, an Auto's NECTAR row starts ON"
-                        + " and still decides, and an Auto without the row runs POLLEN only (mentor, 5 Dec 2026; was"
-                        + " rejectAllNectar from 4 Dec, after R-RightUnderHive of 19:11 kept TIP 1's spilled red NECTAR)",
-                () -> ColorSensorSubsystem.keepOwnNectarByDefault = true);
-        differs(RobotIdentity.TEAM_19429,
                 "No feed jam clear (mentor, 4 Dec 2026): its first run on a robot, R-RightUnderHive 18:46, called a"
                         + " slow two-piece feed after the long corridor drive stuck after 1.2 s and backed the lane"
                         + " out twice, spitting a ball out of the intake; with the gate beam behind the gate a"
@@ -328,11 +322,6 @@ public final class RobotDifferences {
         differs(RobotIdentity.TEAM_20245,
                 "Prefeed servo turns the wrong way: reversed, as 19429's (mentor, 2 Dec 2026)",
                 () -> PrefeedSubsystem.reversed = true);
-        differs(RobotIdentity.TEAM_20245,
-                "Keeps our own NECTAR when nothing has decided it this run (a TeleOp with no Auto before it, a"
-                        + " bench); the other alliance's is still rejected, and an Auto's NECTAR row still decides"
-                        + " (mentor, 2 Dec 2026)",
-                () -> ColorSensorSubsystem.keepOwnNectarByDefault = true);
         differs(RobotIdentity.TEAM_20245,
                 "Intake beams fitted as 19429's, front on the Expansion Hub, back on the Control Hub (mentor,"
                         + " 3 Dec 2026; ports in robot_20245.xml); logged only. Its gate beam is in the XML for"

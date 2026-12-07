@@ -182,9 +182,9 @@ is near it, and L holds for the roll only until 12 s (mentor, 30 Nov 2026; `tool
 `doc/drive-coach-checklist.md`). The stand-in that keeps the rule, `partner-r-launch-park-clear`, waits after its shot at
 (12, 72), along the wall beside the HIVE, and parks at 12 s: 2+ TIPs in 99 of 120 (last shot 2 s) and 76 (5 s), L parked
 in all. The old `partner-r-launch-park`, parked on the mark by about 5 s, is kept as the cost: no NECTAR is rolled, 78 and
-66, the same as NECTAR OFF. In the simulator a partner entering the zone at 10 s or later costs nothing; at 9 s the NECTAR
-is lost when its last shot leaves at 5 s, and at 6 s it is lost every time. **When no NECTAR came** (the hold's 12 s row,
-or NECTAR OFF, which takes that row at once) L fires the SCORING FLOWER's four locked from `LEFT_AUTO_HIVE`, as before the
+66. In the simulator a partner entering the zone at 10 s or later costs nothing; at 9 s the NECTAR
+is lost when its last shot leaves at 5 s, and at 6 s it is lost every time. **When no NECTAR came** (the hold's 12 s row)
+L fires the SCORING FLOWER's four locked from `LEFT_AUTO_HIVE`, as before the
 NECTAR; with the NECTAR in, turret-aimed from `L_NOCROSS_OBSERVE`. (In the simulator both spots are 39 in from the CELL and
 score alike; `LEFT_AUTO_HIVE` is the one the robot has fired from.)
 None of it has run on a robot (`doc/robot-todo.md`, "Human NECTAR in AUTO").
@@ -527,7 +527,6 @@ row has it selected already.
 | The partner wait | the second the wait for the partner's TIP gives up, on the match clock, 1 s a press. The page reads "waiting for TIP 1 until 9 s": the TIP is the one the builder's *It waits for* names (an Auto that names none reads "partner's TIP"). Left to 0 does not wait | a Wait step set to *until the match clock reads …* with *The drive team can change it in INIT* ticked (one per Auto) |
 | Park | the PARK spot: `LEFT_PARK` or `RIGHT_PARK` | a Park step with *Drive team may pick in INIT* ticked; no Auto on master does (below) |
 | A route choice (Clockwise's Pickup, L-NoCross's `if no TIP 1`, R-NoCross's `if no TIP 2`) | the leg the robot drives | a *Choose in INIT* step (`clockwise.md`); in a wait's Otherwise, each leg may end with a check whose every outcome parks (L-NoCross) |
-| NECTAR | OFF (the default: POLLEN only) or ON (the human player's NECTAR, as drawn). OFF drops CallNectar, every hold for the roll (a wait run alongside CatchNectar, taken at once by its no-NECTAR row, so L-RightUnderHive still parks after NECTAR 2's) and the NECTAR's LaunchOneAimed; the NECTAR-era turns and aimed spots stay (mentor, 29 Nov 2026: one drawing, not two sets of Autos). It sets the intake too: OFF spits out both NECTAR colours (POLLEN only), ON keeps ours, in the Auto and the TeleOp after it (`ColorSensorSubsystem.keepOwnNectarByDefault` when no Auto decided) | every Auto that draws a NECTAR command (R-Solo, L-NoCross, R-LeftUnderHive, L-RightUnderHive, R-/L-Clockwise): the kit adds it, never drawn, before the Endgame row |
 | Endgame | TIPS FIRST (the default) or PARK FIRST (`doc/drive-coach-checklist.md`) | R-Solo, L-NoCross and R-NoCross only: the kit adds it, never drawn. The paired three-TIP Autos (RightUnderHive, LeftUnderHive, Clockwise) have none and always run TIPS FIRST (mentor, 28 Nov 2026; their OpMode passes `BuiltAuto.Endgame.TIPS_FIRST_ONLY`) |
 
 - **Nothing touched, the Auto runs as drawn.** The INIT page shows the options on one line, green

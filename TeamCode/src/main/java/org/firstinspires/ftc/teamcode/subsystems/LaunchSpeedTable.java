@@ -112,7 +112,7 @@ public final class LaunchSpeedTable {
     /**
      * Used in place of {@link #robotOffsetTicksPerSecond}, ticks per second over the rows, for an Auto
      * volley that can only be POLLEN: a {@code LaunchAll} (not {@code LaunchOneAimed}'s NECTAR) in an
-     * Auto whose intake rejects every NECTAR (its NECTAR row OFF, or no row). The robot offset is a
+     * Auto on a robot whose intake rejects every NECTAR ({@code ColorSensorSubsystem.rejectAllNectar}). The robot offset is a
      * compromise that puts POLLEN and NECTAR both in, and at it POLLEN goes over (LAUNCHING DATA,
      * 5 Dec 2026: at +10 ticks/s, 8 of 15 POLLEN misses were over), so a load known to be four POLLEN
      * takes POLLEN's own speed (mentor, 6 Dec 2026). NaN, the default: not measured yet, and such a

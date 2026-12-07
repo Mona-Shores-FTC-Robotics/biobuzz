@@ -31,14 +31,6 @@
       "partner": "PartnerLeaveParkAuto"
     },
     {
-      "name": "NECTAR OFF (POLLEN only, the INIT default): LEAVE-PARK (seen 11 of 32)",
-      "partner": "PartnerLeaveParkAuto",
-      "humanAimRolls": "none",
-      "picks": {
-        "NECTAR": "OFF"
-      }
-    },
-    {
       "name": "STILL in the corner (seen 4 of 32)",
       "partner": "PartnerStillAuto"
     },
@@ -78,8 +70,5 @@
   },
   "usual": true,
   "scenario": "best",
-  "humanAimRolls": "40.2,120.8,215|8,98.3|24|facing",
-  "picks": {
-    "NECTAR": "ON"
-  }
+  "humanAimRolls": "40.2,120.8,215|8,98.3|24|facing"
 }
