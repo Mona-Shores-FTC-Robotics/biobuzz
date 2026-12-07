@@ -51,22 +51,6 @@
       }
     },
     {
-      "name": "NECTAR OFF (POLLEN only, the INIT default): R takes the WALL FLOWER: normal",
-      "partner": "LClockwiseAuto",
-      "timing": {
-        "speed": 50
-      },
-      "picks": {
-        "Pickup": "WALL_FLOWER",
-        "NECTAR": "OFF"
-      },
-      "partnerPicks": {
-        "Pickup": "GARDEN",
-        "NECTAR": "OFF"
-      },
-      "humanAimRolls": "none"
-    },
-    {
       "name": "R takes the WALL FLOWER: R 20 percent slow",
       "partner": "LClockwiseAuto",
       "ourSpeed": 40,
@@ -275,11 +259,5 @@
     "SavedAt": "2026-11-28T21:00:00+00:00",
     "SimNote": "R fires NECTAR 1 when it is already in after R's LEFT volley (rolled during the volley), before the 16.2 s hold; else it holds as before (3 Dec 2026)"
   },
-  "usual": true,
-  "picks": {
-    "NECTAR": "ON"
-  },
-  "partnerPicks": {
-    "NECTAR": "ON"
-  }
+  "usual": true
 }

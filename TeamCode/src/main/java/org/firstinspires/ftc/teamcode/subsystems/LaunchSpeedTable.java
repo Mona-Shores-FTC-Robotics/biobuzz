@@ -48,6 +48,16 @@ import com.bylazar.configurables.annotations.Configurable;
  * history; both robots' offsets went to 0 with them, since 19429's −25 against the old rows is the
  * new rows within about 5 ticks/s from 42 to 55 in.
  *
+ * <p>Hood K (20245, 7 Dec 2026, mentor): 35 in checked good as it stands; 40 in wanted +10, so rows 39 and 42 went
+ * 1495 → 1505 (shared: 19429 checks whether it needs its own). 46 in wanted +10 too (PPPP), so row 45 went 1500 → 1510;
+ * 48 to 55 in are not yet checked on K. 60 in wanted -30 for PPPP, so row 9 moved from 58 in (1590) to 60 in at
+ * 1578 (the old line's 1608 there, less 30), and {@link #capRangeIn} holds every farther shot at it.
+ * <p><b>Hood K, both robots (mentor, 7 Dec 2026):</b> the rows are five points measured on K alone, each the speed sent
+ * less the +65 robot offset ({@link #robotOffsetTicksPerSecond}, shared since both robots run K): 35 in 1560 sent (good as it was), 40 in 1570 (+10 asked), 46 in 1577 (+10 asked), 53 in 1600
+ * (POLLEN 36 of 36, 6 Dec night, LAUNCHING DATA Test 16), 60 in 1643 (-30 asked); rows 6 to 12 are none. 20245 measured
+ * them; 19429 starts from them on its own K hood (mentor: "yes", 7 Dec 2026) and moves by a RobotDifferences line if it
+ * shoots differently. The older rows above are history.
+ *
  * <p><b>Lowered on 19 Nov 2026</b> (mentor, after R-Solo on 20245 shot high): 48 → 1505 (was
  * 1515), 51 → 1520 (was 1540), 55 → 1550 (was 1570). The other rows are unchanged.
  *
@@ -91,13 +101,18 @@ public final class LaunchSpeedTable {
      * rows are one table for both robots, and a robot that shoots long or short at all of them is
      * moved here, on its line in {@code RobotDifferences}, not by changing the rows. 0 for a robot
      * the rows fit. The operator's trim is still on top of it, and starts at 0.
+     *
+     * <p>65 on both robots, hood K (mentor, 7 Dec 2026): the K rows are the speed sent less 65. It was a line per robot
+     * until the simulator modelled K ({@code FieldSim.HoodK}), so the simulator fires what both robots send. POLLEN 36 of
+     * 36 at 53 in and 32 of 32 at 40 in on 20245 (6 Dec night, LAUNCHING DATA Tests 9 to 16); 19429 starts from it on
+     * its own K hood. An Auto's 4-POLLEN volley takes the same ({@link #pollenOnlyOffsetTicksPerSecond} NaN).
      */
-    public static double robotOffsetTicksPerSecond = 0.0;
+    public static double robotOffsetTicksPerSecond = 65.0;
 
     /**
      * Used in place of {@link #robotOffsetTicksPerSecond}, ticks per second over the rows, for an Auto
      * volley that can only be POLLEN: a {@code LaunchAll} (not {@code LaunchOneAimed}'s NECTAR) in an
-     * Auto whose intake rejects every NECTAR (its NECTAR row OFF, or no row). The robot offset is a
+     * Auto on a robot whose intake rejects every NECTAR ({@code ColorSensorSubsystem.rejectAllNectar}). The robot offset is a
      * compromise that puts POLLEN and NECTAR both in, and at it POLLEN goes over (LAUNCHING DATA,
      * 5 Dec 2026: at +10 ticks/s, 8 of 15 POLLEN misses were over), so a load known to be four POLLEN
      * takes POLLEN's own speed (mentor, 6 Dec 2026). NaN, the default: not measured yet, and such a
@@ -123,54 +138,63 @@ public final class LaunchSpeedTable {
      */
     public static double trustBeyondIn = 10.0;
 
+    /**
+     * The farthest range, inches, the table answers for as itself: a range past it is looked up as this
+     * one, so every shot from farther out takes this range's speed (and NECTAR boost), never a row or a
+     * trend beyond it. Range finding is least sure far out, so a held speed is the safer shot (mentor,
+     * 7 Dec 2026: "at 60+ just use 60 values"). Applied before {@link #trustBeyondIn}, so a far bad pose
+     * gets it too. NaN: no cap.
+     */
+    public static double capRangeIn = 60.0;
+
     /** Row 1: horizontal range from the turret axis to the UP CELL's raised row, inches. NaN: no row. */
     public static double row1RangeIn = 35.0;
     /** Row 1: the launch speed that scores from {@link #row1RangeIn}, ticks per second. NaN: no row. */
     public static double row1TicksPerSecond = 1495.0;
     /** As row 1. */
-    public static double row2RangeIn = 37.0;
+    public static double row2RangeIn = 40.0;
     /** As row 1. */
-    public static double row2TicksPerSecond = 1495.0;
+    public static double row2TicksPerSecond = 1505.0;
     /** As row 1. */
-    public static double row3RangeIn = 39.0;
+    public static double row3RangeIn = 46.0;
     /** As row 1. */
-    public static double row3TicksPerSecond = 1495.0;
+    public static double row3TicksPerSecond = 1512.0;
     /** As row 1. */
-    public static double row4RangeIn = 42.0;
+    public static double row4RangeIn = 53.0;
     /** As row 1. */
-    public static double row4TicksPerSecond = 1495.0;
+    public static double row4TicksPerSecond = 1535.0;
     /** As row 1. */
-    public static double row5RangeIn = 45.0;
+    public static double row5RangeIn = 60.0;
     /** As row 1. */
-    public static double row5TicksPerSecond = 1500.0;
+    public static double row5TicksPerSecond = 1578.0;
     /** As row 1. */
     public static double row6RangeIn = 48.0;
     /** As row 1. */
-    public static double row6TicksPerSecond = 1505.0;
+    public static double row6TicksPerSecond = Double.NaN;
     /** As row 1. */
     public static double row7RangeIn = 51.0;
     /** As row 1. */
-    public static double row7TicksPerSecond = 1520.0;
+    public static double row7TicksPerSecond = Double.NaN;
     /** As row 1. */
     public static double row8RangeIn = 55.0;
     /** As row 1. */
-    public static double row8TicksPerSecond = 1550.0;
+    public static double row8TicksPerSecond = Double.NaN;
     /** As row 1. */
-    public static double row9RangeIn = 58.0;
+    public static double row9RangeIn = 60.0;
     /** As row 1. */
-    public static double row9TicksPerSecond = 1590.0;
+    public static double row9TicksPerSecond = Double.NaN;
     /** As row 1. */
     public static double row10RangeIn = 63.0;
     /** As row 1. */
-    public static double row10TicksPerSecond = 1635.0;
+    public static double row10TicksPerSecond = Double.NaN;
     /** As row 1. */
     public static double row11RangeIn = 67.0;
     /** As row 1. */
-    public static double row11TicksPerSecond = 1755.0;
+    public static double row11TicksPerSecond = Double.NaN;
     /** As row 1. */
     public static double row12RangeIn = 74.0;
     /** As row 1. */
-    public static double row12TicksPerSecond = 1795.0;
+    public static double row12TicksPerSecond = Double.NaN;
 
     /** The rows copied out of the fields, so a lookup allocates nothing. Loop thread only. */
     private static final double[] RANGES = new double[12];
@@ -185,9 +209,17 @@ public final class LaunchSpeedTable {
         return ticksPerSecondFor(rangeIn, false);
     }
 
+    /** {@code rangeIn}, no farther than {@link #capRangeIn} (NaN: as it is). Pure. */
+    public static double capped(double rangeIn) {
+        double cap = capRangeIn;
+        if (Double.isNaN(cap) || Double.isNaN(rangeIn)) return rangeIn;
+        return Math.min(rangeIn, cap);
+    }
+
     /** {@link #ticksPerSecondFor(double)}, with {@link #offset(boolean)}'s offset for a POLLEN-only volley. */
     public static double ticksPerSecondFor(double rangeIn, boolean pollenOnly) {
         loadRows();
+        rangeIn = capped(rangeIn);
         if (!trusted(RANGES, SPEEDS, rangeIn, extendIn, trustBeyondIn)) return Double.NaN;
         return Math.max(0.0, interpolate(RANGES, SPEEDS, rangeIn) + offset(pollenOnly));
     }
@@ -262,7 +294,7 @@ public final class LaunchSpeedTable {
     /**
      * Whether {@code rangeIn} lies between the first and last usable rows, inches, with no
      * extension: a range the rows were measured across, so a shot from there is not on a trend
-     * line. The launch-spot button's stall shot fires only inside it ({@code SpotStall}).
+     * line.
      */
     public static boolean measured(double rangeIn) {
         loadRows();

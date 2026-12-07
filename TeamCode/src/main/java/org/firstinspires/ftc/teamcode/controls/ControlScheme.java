@@ -65,7 +65,7 @@ public final class ControlScheme {
             Action.LAUNCHER_TOGGLE));
 
     /**
-     * Bound only in the match layout ({@link #layout(Input, boolean, boolean)}), on an input the
+     * Bound only in the match layout ({@link #layout(Input, boolean)}), on an input the
      * bench gives to {@link #BENCH_ONLY}: the operator's fine-trim modifier, Circle, held with L1/R1
      * or the D-pad for smaller trim steps. The operator's Circle is never a fire in a match. Also the
      * NECTAR boost, Cross held, the bench's launcher toggle.
@@ -86,19 +86,11 @@ public final class ControlScheme {
             Action.TURRET_LOCK, Action.TRIM_LEFT, Action.TRIM_RIGHT, Action.TRIM_RESET));
 
     /**
-     * {@link #layout(Input)} without the turret's controls when {@code turretLocked}: what the
-     * match TeleOp and the cheat sheet use, so a locked turret's buttons are not offered.
+     * {@link #layout(Input)} without the turret's controls when {@code turretLocked}, and never the
+     * bench's buttons ({@link #BENCH_ONLY}): what the match TeleOp and the cheat sheet use, so a
+     * locked turret's buttons are not offered.
      */
     public static Map<Action, Input> layout(Input flowerPick, boolean turretLocked) {
-        return layout(flowerPick, turretLocked, true);
-    }
-
-    /**
-     * As {@link #layout(Input, boolean)}, also leaving out the go-to-launch-spot button unless
-     * {@code launchSpot} ({@code TeleOpConfig.launchSpot}, on while the drivers try it): the match
-     * TeleOp's layout. Never the bench's buttons ({@link #BENCH_ONLY}).
-     */
-    public static Map<Action, Input> layout(Input flowerPick, boolean turretLocked, boolean launchSpot) {
         Map<Action, Input> map = layout(flowerPick);
         for (Action action : BENCH_ONLY) map.remove(action);
         // The operator's Circle, the bench's fire, is the fine-trim modifier in a match.
@@ -111,7 +103,6 @@ public final class ControlScheme {
             for (Action action : TURRET_ACTIONS) map.remove(action);
             map.put(Action.LAUNCHER_TRIM_RESET, Input.DPAD_DOWN);
         }
-        if (!launchSpot) map.remove(Action.LAUNCH_SPOT);
         return map;
     }
 
@@ -134,9 +125,9 @@ public final class ControlScheme {
         // Back on Triangle (mentor, 14 Nov 2026), after three days on R1 while Triangle drove to
         // the close launch spots.
         map.put(Action.GARDEN_GATHER, Input.TRIANGLE);
-        // Experimental, to try against chassis aim (Circle); TeleOpConfig.launchSpot unbinds it.
-        // Square: the nearest launch spot by the tile row the robot is in (LaunchSpots).
-        map.put(Action.LAUNCH_SPOT, Input.SQUARE);
+        // Square, held: face the near CELL so the camera sees its tags, and shoot from here on the
+        // camera's range (mentor, 7 Dec 2026; it drove to fixed launch spots until then).
+        map.put(Action.FACE_HIVE, Input.SQUARE);
         // Pose and heading fixes are occasional, so they sit on the D-pad and leave the face
         // buttons for play.
         map.put(Action.RESET_HEADING, Input.DPAD_UP);

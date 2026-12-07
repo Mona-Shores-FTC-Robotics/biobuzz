@@ -225,6 +225,28 @@ public class LaunchSpeedTableTest {
     }
 
     @Test
+    public void pastTheCapEveryShotTakesTheCapsSpeed() {
+        LaunchSpeedTable.enabled = true;
+        LaunchSpeedTable.row1RangeIn = 55;
+        LaunchSpeedTable.row1TicksPerSecond = 1550;
+        LaunchSpeedTable.row2RangeIn = 60;
+        LaunchSpeedTable.row2TicksPerSecond = 1578;
+        LaunchSpeedTable.row3RangeIn = 67;
+        LaunchSpeedTable.row3TicksPerSecond = 1755;
+        LaunchSpeedTable.extendIn = 5;
+        LaunchSpeedTable.trustBeyondIn = 10;
+        LaunchSpeedTable.robotOffsetTicksPerSecond = 65;
+        LaunchSpeedTable.capRangeIn = 60;
+        assertEquals(1643, LaunchSpeedTable.launchSpeed(60, 1595), EPS);
+        assertEquals("a row past the cap is not used", 1643, LaunchSpeedTable.launchSpeed(67, 1595), EPS);
+        assertEquals("nor the trend past it", 1643, LaunchSpeedTable.launchSpeed(75, 1595), EPS);
+        assertEquals("a far bad pose takes the cap's speed", 1643, LaunchSpeedTable.launchSpeed(136, 1595), EPS);
+        assertEquals("closer is untouched", 1550 + 14 + 65, LaunchSpeedTable.launchSpeed(57.5, 1595), EPS);
+        LaunchSpeedTable.capRangeIn = NaN;
+        assertEquals("NaN: no cap", 1755 + 65, LaunchSpeedTable.launchSpeed(67, 1595), EPS);
+    }
+
+    @Test
     public void aRobotsOffsetMovesEveryLaunchSpeed() {
         double old = LaunchSpeedTable.robotOffsetTicksPerSecond;
         try {

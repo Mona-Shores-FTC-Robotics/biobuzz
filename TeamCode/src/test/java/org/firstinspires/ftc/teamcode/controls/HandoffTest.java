@@ -238,16 +238,4 @@ public class HandoffTest {
 
         assertEquals("2026-10-04_14-32-10", Handoff.last().matchId);
     }
-
-    /** The Auto's NECTAR row reaches the TeleOp after it; nothing decided, or start fresh, leaves it to the robot's default. */
-    @Test
-    public void theNectarChoiceIsHandedOn() {
-        assertNull(Handoff.lastNectarKept());
-        Handoff.recordNectar(true);
-        assertEquals(Boolean.TRUE, Handoff.lastNectarKept());
-        Handoff.recordNectar(false);
-        assertEquals(Boolean.FALSE, Handoff.lastNectarKept());
-        Handoff.forgetNectar();
-        assertNull(Handoff.lastNectarKept());
-    }
 }

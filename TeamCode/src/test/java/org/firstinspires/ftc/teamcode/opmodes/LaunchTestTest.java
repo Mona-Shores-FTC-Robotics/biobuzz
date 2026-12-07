@@ -25,7 +25,7 @@ public class LaunchTestTest {
     @Test
     public void theTurretModeIsTriangleAsInAMatch() {
         Map<Action, Input> bench = ControlScheme.layout(ControlScheme.DEFAULT_FLOWER_PICK);
-        Map<Action, Input> match = ControlScheme.layout(ControlScheme.DEFAULT_FLOWER_PICK, false, true);
+        Map<Action, Input> match = ControlScheme.layout(ControlScheme.DEFAULT_FLOWER_PICK, false);
         assertEquals(Input.TRIANGLE, bench.get(LaunchTest.TURRET_MODE));
         assertEquals(match.get(LaunchTest.TURRET_MODE), bench.get(LaunchTest.TURRET_MODE));
     }

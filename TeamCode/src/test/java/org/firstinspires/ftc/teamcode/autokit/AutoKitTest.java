@@ -106,6 +106,26 @@ public class AutoKitTest {
         assertTrue("across the wrap", AutoKit.headingWithin(Math.toRadians(358), Math.toRadians(2), 5));
     }
 
+    /**
+     * A volley drawn right before a NECTAR call, no card between, hears so as it starts, so it can call the NECTAR
+     * itself partway through its feed; one with a drive between, or none after it, does not (mentor, 7 Dec 2026).
+     */
+    @Test
+    public void aVolleyDrawnRightBeforeANectarCallIsToldSo() {
+        List<Boolean> heard = new ArrayList<>();
+        AutoKit kit = new AutoKit(drive, new AutoRegistry()
+                .volley("Volley", 0.1, 0.1, () -> record("Volley"))
+                .nectarCall("Call", 0.1, () -> record("Call"))
+                .onVolleyCallsNectar(heard::add), () -> now).trace(trace::add);
+        Path a = line(0, 10);
+        run(kit.sequence(
+                kit.command("Volley"), kit.command("Call"),
+                kit.command("Volley"), kit.path("A", a), kit.command("Call"),
+                kit.command("Volley")), 10);
+        assertEquals(java.util.Arrays.asList(true, false, false), heard);
+        assertEquals("[Volley, Call, Volley, Call, Volley]", log.toString());
+    }
+
     // ------------------------------------------------------------ first of
 
     /** A command that runs for {@code seconds} of simulated time, logging how it ended. */
@@ -291,7 +311,7 @@ public class AutoKitTest {
         assertEquals(java.util.Arrays.asList(b, park), kit.paths());
     }
 
-    /** One leg per NECTAR row choice: a NECTAR route ({@link AutoOption#NECTAR}, R-Solo's third volley). */
+    /** A NECTAR route ({@link AutoOption#NECTAR}, R-Solo's third volley): its OFF leg first, its ON leg second. */
     private Command nectarLegs(Path off, Path on, Path park) {
         return kit.guarded("Auto", park, 1.0,
                 kit.route(AutoOption.NECTAR, 0, () -> kit.path("face the HIVE", off)),
@@ -302,22 +322,22 @@ public class AutoKitTest {
                 kit.path("park", park));
     }
 
-    /** A NECTAR route follows the NECTAR row: OFF (and unpicked, the default) drives its first leg (mentor, 29 Nov 2026). */
+    /** A NECTAR route always drives its ON leg: both robots always do NECTAR (mentor, 7 Dec 2026). */
     @Test
-    public void aNectarRouteFollowsTheNectarRowOffFirst() {
-        Path off = line(0, 10), on = line(0, 20), park = line(20, 30);
-        run(nectarLegs(off, on, park), 10);
-        assertEquals("unpicked: OFF", "[IntakeOn, ShootAll]", log.toString());
-        assertEquals(java.util.Arrays.asList(off, park), kit.paths());
-    }
-
-    @Test
-    public void aNectarRouteDrivesItsSecondLegOnNectarOn() {
-        pick(AutoOption.NECTAR, AutoOption.NECTAR_ON_INDEX);
+    public void aNectarRouteAlwaysDrivesItsOnLeg() {
         Path off = line(0, 10), on = line(0, 20), park = line(20, 30);
         run(nectarLegs(off, on, park), 10);
         assertEquals("[IntakeOff, ShootAll]", log.toString());
         assertEquals(java.util.Arrays.asList(on, park), kit.paths());
+    }
+
+    /** A pick of NECTAR, which no menu offers any more, changes nothing. */
+    @Test
+    public void aNectarPickIsIgnored() {
+        pick(AutoOption.NECTAR, 0);
+        Path off = line(0, 10), on = line(0, 20), park = line(20, 30);
+        run(nectarLegs(off, on, park), 10);
+        assertEquals("[IntakeOff, ShootAll]", log.toString());
     }
 
     /** A card off the route is dropped from a row's cards and a plain sequence too, not run as an empty step. */

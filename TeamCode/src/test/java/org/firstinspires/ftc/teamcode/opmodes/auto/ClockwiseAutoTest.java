@@ -91,9 +91,7 @@ public class ClockwiseAutoTest {
                 .trigger("Always", () -> true);
         return new AutoKit(drive, registry, () -> now).trace(trace::add).picks(new AutoKit.Picks() {
             // Nothing picked unless a test picks it. The pair has no Endgame row, so it always runs TIPS FIRST.
-            // NECTAR ON unless a test turns it off: most of these tests are about the human player's NECTAR.
                     @Override public int choice(String option) {
-                        if (option.equals(AutoOption.NECTAR)) return choices.getOrDefault(option, AutoOption.NECTAR_ON_INDEX);
                         return choices.getOrDefault(option, -1);
                     }
             @Override public double seconds(String option) { return Double.NaN; }
@@ -149,36 +147,6 @@ public class ClockwiseAutoTest {
         assertTrue("it crossed under the HIVE: " + trace, trace.contains(CROSS));
         assertTrue("not before L is up the lane: " + drive.parkAt, drive.parkAt >= 26.0);
         parked(96.0);
-    }
-
-    /**
-     * NECTAR OFF, the INIT default (POLLEN only): no light, no hold, no NECTAR shot; R still fires its WALL FLOWER
-     * load turret-aimed from NECTAR_LEFT_CATCH, takes the SCORING FLOWER, crosses and parks.
-     */
-    @Test public void rightRunsPollenOnlyWithNectarOff() {
-        choices.put(AutoOption.NECTAR, -1);
-        run(RClockwiseAuto.build(kit(), false));
-        assertEquals(0, count("CallNectar"));
-        assertEquals(0, count("CatchNectar"));
-        assertEquals(0, count("LaunchOneAimed"));
-        assertEquals("the preloads and the RIGHT volley", 2, count("LaunchAll"));
-        assertEquals("the WALL FLOWER load at LEFT", 1, count("LaunchAllAimed"));
-        assertEquals(2, count("PickFlower"));
-        assertTrue("it crossed under the HIVE: " + trace, trace.contains(CROSS));
-        parked(96.0);
-    }
-
-    /** NECTAR OFF: L fires its load at RIGHT from NECTAR_RIGHT_CATCH with no light and no hold, then parks. */
-    @Test public void leftRunsPollenOnlyWithNectarOff() {
-        choices.put(AutoOption.NECTAR, -1);
-        nectarAt = 20;
-        run(LClockwiseAuto.build(kit(), false));
-        assertEquals(0, count("CallNectar"));
-        assertEquals(0, count("CatchNectar"));
-        assertEquals(0, count("LaunchOneAimed"));
-        assertEquals(1, count("LaunchAll"));
-        assertEquals(1, count("LaunchAllAimed"));
-        parkedLeft();
     }
 
     /** The human player's NECTAR comes in while LEFT is still up: R fires it at LEFT before the SCORING FLOWER. */
@@ -394,14 +362,11 @@ public class ClockwiseAutoTest {
         assertEquals("Pickup", RClockwiseAuto.OPTIONS[0].name);
         assertEquals("[WALL_FLOWER, GARDEN]", RClockwiseAuto.OPTIONS[0].choices.toString());
         AutoOption[] r = new RClockwiseAutoOpMode().menu();
-        assertEquals(2, r.length);
+        assertEquals(1, r.length);
         assertEquals("Pickup", r[0].name);
-        // Each takes a human NECTAR, so the kit adds the NECTAR row, OFF first (POLLEN only, the default).
-        assertEquals(AutoOption.NECTAR, r[1].name);
-        assertEquals("[OFF, ON]", r[1].choices.toString());
+        // No NECTAR row: each takes the human NECTAR as drawn (mentor, 7 Dec 2026).
         AutoOption[] l = new LClockwiseAutoOpMode().menu();
-        assertEquals(3, l.length);
-        assertEquals(AutoOption.NECTAR, l[2].name);
+        assertEquals(2, l.length);
         assertEquals(AutoOption.Kind.MATCH_SECONDS, l[0].kind);
         assertEquals("Pickup", l[1].name);
         // R on its first pickup needs L on L's first: the two lists pair in order.

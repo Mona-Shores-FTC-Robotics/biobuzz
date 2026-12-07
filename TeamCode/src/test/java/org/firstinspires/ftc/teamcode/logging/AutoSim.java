@@ -186,15 +186,8 @@ public final class AutoSim {
             throw new IllegalStateException(auto.getSimpleName() + "'s OpMode could not be built for its INIT menu", e);
         }
         try {
-            org.firstinspires.ftc.teamcode.autokit.AutoOption[] menu = org.firstinspires.ftc.teamcode.autokit.AutoOption.withEndgame(
+            return org.firstinspires.ftc.teamcode.autokit.AutoOption.withEndgame(
                     (org.firstinspires.ftc.teamcode.autokit.AutoOption[]) auto.getField("OPTIONS").get(null));
-            String[] commands;
-            try {
-                commands = (String[]) auto.getField("COMMANDS").get(null);
-            } catch (NoSuchFieldException e) {
-                commands = new String[0];
-            }
-            return org.firstinspires.ftc.teamcode.autokit.AutoOption.withNectar(menu, commands);
         } catch (ReflectiveOperationException e) {
             return new org.firstinspires.ftc.teamcode.autokit.AutoOption[0];
         }
@@ -2676,6 +2669,8 @@ public final class AutoSim {
             boolean wholeFeed = BeldingCalibration.on && count == Integer.MAX_VALUE
                     && launchAllsStarted++ > 0 && !BeamBreakSubsystem.throatFitted && BeldingCalibration.wholeFeed(feedLuck);
             shotsAtStep = shotsFired;
+            // LaunchOneAimed adds master's NECTAR boost for its range, as LaunchCards does.
+            body.boostNectar = aimedOne;
             spinUp();
             fireStepBegins();
             firing = true;
@@ -2740,6 +2735,7 @@ public final class AutoSim {
                     .setEnd(end -> {
                         firing = false;
                         gateOpenAt = Double.NaN;
+                        body.boostNectar = false;
                     });
         }
 

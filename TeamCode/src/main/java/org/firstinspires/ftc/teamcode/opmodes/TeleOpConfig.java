@@ -85,8 +85,8 @@ public final class TeleOpConfig {
     public static double launcherIdleTicksPerSecond = 1495.0;
 
     /**
-     * After a Square press that fires ends, the launcher stays at launch speed this many seconds
-     * before it idles ({@link LauncherOwner}), so a Square pressed again or the operator's Fire
+     * After a Square press ends ({@link HiveFace}), the launcher stays at launch speed this many seconds
+     * before it idles ({@link LauncherOwner}), so a Square pressed again or the driver's Circle
      * finds it at speed: the first ball then leaves in about 0.8 s, not 1.5 s (#497, Belding). 3 s
      * is a starting point, <b>not measured</b>; the launcher at speed draws about 3 A. Clamped to
      * [0, 10]; 0 or NaN idles it the moment Square is let go (the rule of 7 Nov 2026).
@@ -262,47 +262,39 @@ public final class TeleOpConfig {
     public static boolean idleAtPlay = true;
 
     /**
-     * The driver's go-to-launch-spot button ({@link LaunchSpotDrive}, held): on while the drivers
-     * try it against chassis aim; off leaves it out of the layout, the Controls page and the
-     * button's reading. Read at INIT.
+     * The driver's Square ({@link HiveFace}): when it is done turning, our near CELL sits this many
+     * degrees off the robot's forward, + left, so the chassis-mounted Limelight sees at least two of
+     * the CELL's tags (one tag cannot say where along the row it is, so the shot waits for two).
+     * <b>Not measured</b>: 0 faces the CELL square on; set it on the robot to the angle where two
+     * tags stay in view ({@code doc/robot-todo.md}). Clamped to [-30, 30]; NaN is 0. Read every loop.
      */
-    public static boolean launchSpot = true;
-
+    public static double squareFaceOffsetDeg = 0.0;
 
     /**
-     * The go-to-launch-spot button also launches: the launcher spins up as the drive starts, and
-     * once the robot is at the spot, aimed and settled, it feeds while the button is held
-     * ({@link SpotVolley}). On for testing in Basic Drive (mentor, 4 Nov 2026); off, Square only
-     * drives and the driver's Circle fires.
-     * Read at each press.
+     * Square: an odometry turn that ends with the camera seeing none of the CELL's tags waits this
+     * long, seconds, before it searches ({@link HiveFace}): the pose is off. 0.5 s is a starting
+     * point, <b>not measured</b> (the Limelight's frames reach the loop within about 0.1 s).
+     * Clamped to [0, 3]; NaN is 0.5.
      */
-    public static boolean goToSpotAlsoFires = true;
+    public static double squareSearchAfterS = 0.5;
 
     /**
-     * With {@link #goToSpotAlsoFires}: the launch-spot button's volley opens the gate on the
-     * approach, before the robot arrives, as an Auto's {@code LaunchAll} after a path does
-     * ({@code LaunchCards.launchOnApproach}). It opens once the robot is within
-     * {@code PathEndSettle.launchWithinIn} (6 in) of the spot, within
-     * {@code PathEndSettle.aimToleranceDeg} of its heading and turning slower than
-     * {@code PathEndSettle.launchTurnDegPerSec}, with the launcher at speed; those knobs are the
-     * Autos' too. Off: the gate waits for arrival and the settle, as before. On since 13 Nov 2026
-     * (mentor), <b>not yet driven</b>: at Belding the gate opened a median 0.30 s after arriving,
-     * plus 0.8 to 0.9 s from gate open to first ball. Turn it off if the volleys miss more than
-     * they did (the shot count and video, {@code doc/robot-todo.md}). Read every loop.
+     * Square's search sweeps this many degrees either side of the heading where it began, until a
+     * tag shows. 45 is a starting point, <b>not measured</b>; with no pose at all the HIVE can be
+     * anywhere, so it is wide. Clamped to [5, 180]; NaN is 45.
      */
-    public static boolean squareGateOnApproach = true;
+    public static double squareSearchSpanDeg = 45.0;
 
     /**
-     * At a launch spot, settled and facing the HIVE, a camera-vs-odometry gap past this many inches
-     * puts "corner reset suggested" on the Match page ({@link LaunchSpotDrive}). The gap is only
-     * logged and shown, never applied: still and continuous fixes stay off until measured. 3 in is
-     * a starting point, <b>not measured</b>; the presses' drift lines are the measurement. 0 or NaN
-     * never warns.
+     * Square's search turns no faster than this power, so the Limelight's frames keep up and a tag
+     * coming into view is not swept past. Lifted to {@link #chassisAimMinTurn}, the least that turns
+     * the robot (19429: 0.14 did not, 0.28 did). 0.3 is a starting point, <b>not measured</b>.
+     * Clamped to [chassisAimMinTurn, chassisAimMaxTurn].
      */
-    public static double spotDriftWarnIn = 3.0;
+    public static double squareSearchTurn = 0.3;
 
     /**
-     * A drive stick already off centre when Square, the FLOWER pick or the GARDEN gather is pressed
+     * A drive stick already off centre when the FLOWER pick or the GARDEN gather is pressed
      * does not cancel the press until it has been centred once, or has stayed off centre this many
      * seconds after the press ({@link FreshSticks}); a stick moved after the press cancels at once,
      * as ever. 0.6 s is a starting point, <b>not measured</b>: at Belding the stick was moving at

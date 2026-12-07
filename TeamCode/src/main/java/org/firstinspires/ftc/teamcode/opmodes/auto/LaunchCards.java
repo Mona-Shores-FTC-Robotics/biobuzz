@@ -140,6 +140,20 @@ public final class LaunchCards {
     public static double firstLaunchAllFeedS = 2.8;
 
     /**
+     * On a robot with the gate beam behind the gate ({@code BeamBreakSubsystem.throatBehindGate}) that has not yet
+     * seen a ball this OpMode ({@link Launcher#gateClearS()} below 0: unplugged, on the wrong pin), a volley's set
+     * time is at most this, seconds, {@link #withoutGateBeamFirstFeedS} for the first: the thin times a robot without
+     * the beam runs on. A robot whose {@code RobotDifferences} line raises {@link #launchAllFeedS} to a backstop
+     * behind its beam (4.0) so never waits that long with nothing to end the volley early (mentor, 7 Dec 2026:
+     * nobody should have to remember to lower it again if the beam is dead). The moment the beam sees a ball,
+     * the robot's own set time applies.
+     */
+    public static double withoutGateBeamFeedS = 2.4;
+
+    /** {@link #withoutGateBeamFeedS} for the first volley, the preloads. */
+    public static double withoutGateBeamFirstFeedS = 2.8;
+
+    /**
      * With the throat beam fitted ({@code BeamBreakSubsystem.throatFitted}), every volley's set feed
      * time, in place of {@link #launchAllFeedS} and {@link #firstLaunchAllFeedS}: only a backstop. The
      * beam ends a volley the moment its {@link #launchAllEndAfterShots}th ball leaves (median 2.05 s
@@ -172,6 +186,24 @@ public final class LaunchCards {
      * volley ends about 1 to 1.5 s sooner. Still to prove on video: {@code doc/robot-todo.md}.
      */
     public static double launchAllEndAfterShots = 4;
+
+    /**
+     * A volley drawn right before {@code CallNectar} (the kit says so as it starts, {@link #volleyCallsNectar}) turns
+     * the NECTAR light on at its Nth counted ball, or as its feed ends if fewer are counted, so the human player rolls
+     * while the volley finishes and the NECTAR comes just after it (mentor, 7 Dec 2026, L-NoCross: TIP 2 as early as
+     * possible). 1: the light at the first ball out; the roll takes about 2 s, the rest of a full volley about 1.2 s.
+     * 0 or NaN: off, the light waits for the {@code CallNectar} card. <b>Not measured</b>: raise it if NECTARs reach the
+     * lane during the volley.
+     */
+    public static double callNectarAtShot = 1;
+
+    /**
+     * Such a volley that feeds on past its count, a ball still at the gate behind the gate beam (19429: the human
+     * player's NECTAR rolled in early, or a miscounted last POLLEN), asks for the NECTAR boost for that ball
+     * ({@link LauncherSubsystem#nectarBoost()}, by range as {@code LaunchOneAimed}'s) as the feed goes on
+     * (mentor, 7 Dec 2026: a miscounted POLLEN going over is the price). Off: the plain speed, as before.
+     */
+    public static boolean boostPastCount = true;
 
     /**
      * The longest a launch card waits for the launcher to reach speed, seconds; after that it feeds
@@ -335,6 +367,10 @@ public final class LaunchCards {
     private boolean approachFirst;
     /** {@code LaunchAll} and {@code LaunchAllAimed} feeds started so far: the first gets {@link #firstLaunchAllFeedS}. */
     private int volleyFeedsStarted;
+    /** The kit's word for the volley starting now: a {@code CallNectar} is drawn right after it. */
+    private boolean nextVolleyCallsNectar;
+    /** Turns the NECTAR light on ({@code CallNectar}'s light); nothing until the robot's cards set it. */
+    private Runnable callNectar = () -> { };
     private final AutoRegistry.Approach launchAllApproach = new AutoRegistry.Approach() {
         @Override public void started(Pose end) {
             approachEnd = end;
@@ -469,9 +505,14 @@ public final class LaunchCards {
                 }
             }
 
-            /** {@code boost}: {@code LaunchOneAimed}'s, added on top of the table's speed; 0 for every other launch. */
-            private void spinUpAtRange(double range, String where, double boost) {
-                // A volley that can only be POLLEN (the intake rejects every NECTAR this Auto, and this
+            /**
+             * {@code boost}: {@code LaunchOneAimed}'s, added on top of the table's speed; 0 for every other launch.
+             * Above 0 it becomes the NECTAR boost for this range ({@code LauncherSubsystem.nectarBoost(range)}, the
+             * TeleOp's by-range boost; the flat number where the rows give none).
+             */
+            private void spinUpAtRange(double range, String where, double requestedBoost) {
+                double boost = requestedBoost > 0.0 ? LauncherSubsystem.nectarBoost(range) : 0.0;
+                // A volley that can only be POLLEN (the intake rejects every NECTAR, rejectAllNectar, and this
                 // is not LaunchOneAimed's NECTAR) takes POLLEN's own speed once a robot has measured it.
                 boolean pollenOnly = boost == 0.0 && !robot.colorSensor.keepsOwnNectar();
                 double answer = LaunchSpeedTable.launchSpeed(range, LauncherSubsystem.targetTicksPerSecond, pollenOnly);
@@ -594,6 +635,20 @@ public final class LaunchCards {
         if (boost > 0.0) launcher.spinUpBoosted(boost);
     }
 
+    /**
+     * Told by the kit as each volley starts ({@code AutoRegistry.volleyCallsNectar}): whether a {@code CallNectar}
+     * is drawn right after it, so it calls the NECTAR itself ({@link #callNectarAtShot}, {@link #boostPastCount}).
+     */
+    public void volleyCallsNectar(boolean on) {
+        nextVolleyCallsNectar = on;
+    }
+
+    /** What turns the NECTAR light on, for a volley that calls the NECTAR itself ({@link #volleyCallsNectar}). */
+    public LaunchCards onCallNectar(Runnable lightOn) {
+        callNectar = lightOn == null ? () -> { } : lightOn;
+        return this;
+    }
+
     /** {@code SpinUp}: ask the launcher for speed and finish at once. The wheels come up while the robot drives. */
     public Command spinUp() {
         return Commands.instant(launcher::spinUp);
@@ -687,8 +742,9 @@ public final class LaunchCards {
      * from home only where home points at the CELL; anywhere else, as for any other {@link AimedShot#refusal()}, the
      * card ends with nothing fed and the piece still in the lane, and it says why. Does not count toward {@code Empty}.
      *
-     * <p>Its speed is the launch speed plus {@link LauncherSubsystem#nectarBoostTicksPerSecond} (the piece is the human
-     * player's NECTAR, which leaves slower than a POLLEN): asked for as the card starts, so "at speed" is the boosted
+     * <p>Its speed is the launch speed plus the NECTAR boost for its range ({@link LauncherSubsystem#nectarBoost(double)},
+     * the TeleOp's by-range boost; {@link LauncherSubsystem#nectarBoostTicksPerSecond} its on switch and the boost where
+     * the rows give none; the piece is the human player's NECTAR, which leaves slower than a POLLEN): asked for as the card starts, so "at speed" is the boosted
      * speed and the gate never opens at the plain one, and taken off as the card ends, however it ends, so the next
      * volley gets the plain speed. The gate's log line states the boost.
      */
@@ -727,9 +783,10 @@ public final class LaunchCards {
                         return;
                     }
                     if (!speedReady() || (aiming && !shot.onTarget())) return;
-                    note.accept(String.format(Locale.US, "LaunchOneAimed opened the gate, %s, %.2f s after it started%s, NECTAR boost %.0f ticks/s",
+                    note.accept(String.format(Locale.US, "LaunchOneAimed opened the gate, %s, %.2f s after it started%s, %s",
                             aiming ? "the turret on target" : "the turret at home, which points at the CELL",
-                            secondsNow.getAsDouble() - startedAt[0], aheadOfSpeed(), boost[0]));
+                            secondsNow.getAsDouble() - startedAt[0], aheadOfSpeed(),
+                            boost[0] > 0.0 ? "NECTAR boost by range on (the launcher line has it)" : "no NECTAR boost"));
                     volley.begin(secondsNow.getAsDouble(), false);
                 })
                 .setDone(() -> refused[0] || volley.done(secondsNow.getAsDouble()))
@@ -825,9 +882,16 @@ public final class LaunchCards {
         return volleyFeedsStarted++ == 0;
     }
 
-    /** A volley's set feed time: {@link #firstLaunchAllFeedS} for the first, else {@link #launchAllFeedS}. */
-    private static double volleyFeedS(boolean first) {
-        return first ? firstLaunchAllFeedS : launchAllFeedS;
+    /**
+     * A volley's set feed time: {@link #firstLaunchAllFeedS} for the first, else {@link #launchAllFeedS}; with a gate
+     * beam that has not seen a ball yet ({@code deadGateBeam}), no more than {@link #withoutGateBeamFeedS} (the first's,
+     * {@link #withoutGateBeamFirstFeedS}).
+     */
+    static double volleyFeedS(boolean first, boolean deadGateBeam) {
+        double set = first ? firstLaunchAllFeedS : launchAllFeedS;
+        if (!deadGateBeam) return set;
+        double cap = first ? withoutGateBeamFirstFeedS : withoutGateBeamFeedS;
+        return Double.isNaN(cap) ? set : Math.min(set, cap);
     }
 
     /**
@@ -873,6 +937,12 @@ public final class LaunchCards {
         private double lateBallAt = Double.NaN;
         /** This feed's lane jam has been noted as the lane entry's to clear. */
         private boolean leftToLane;
+        /** A {@code CallNectar} is drawn right after this volley ({@link #volleyCallsNectar}), read as the feed starts. */
+        private boolean callsNectar;
+        /** This feed has turned the NECTAR light on ({@link #callNectarAtShot}). */
+        private boolean calledNectar;
+        /** This feed has asked for the NECTAR boost for a ball past its count ({@link #boostPastCount}). */
+        private boolean boostedPastCount;
 
         /** A one-ball launch that ends at its first counted shot ({@code LaunchOneAimed}), not on {@code LaunchOne}'s timer alone. */
         private final boolean oneCounted;
@@ -901,7 +971,24 @@ public final class LaunchCards {
             leftToLane = false;
             prevGateClearS = 0;
             lateBallAt = Double.NaN;
+            callsNectar = false;
+            calledNectar = false;
+            boostedPastCount = false;
             watch.stop();
+        }
+
+        /** As the feed starts: whether this volley calls the NECTAR itself. */
+        private void readNectarCall() {
+            callsNectar = volleyCard && nextVolleyCallsNectar;
+            calledNectar = false;
+            boostedPastCount = false;
+        }
+
+        private void callNectarNow(String why) {
+            if (!callsNectar || calledNectar) return;
+            calledNectar = true;
+            callNectar.run();
+            note.accept(name + ": NECTAR light on, " + why);
         }
 
         boolean fed() {
@@ -912,6 +999,7 @@ public final class LaunchCards {
         void begin(double now, boolean firstVolley) {
             shotsAtFeed = launcher.shots();
             first = firstVolley;
+            readNectarCall();
             int balls = launcher.throatBalls();
             if (balls >= 0 || launcher.gateClearS() >= 0) watch.start(now, Math.max(balls, 0));
             feed(now);
@@ -922,6 +1010,7 @@ public final class LaunchCards {
             fedAt = at;
             first = firstVolley;
             shotsAtFeed = shots;
+            readNectarCall();
             if (balls >= 0 || launcher.gateClearS() >= 0) watch.start(at, Math.max(balls, 0));
         }
 
@@ -934,7 +1023,8 @@ public final class LaunchCards {
         private double limitS() {
             if (oneCounted) return nonNegative(launchOneAimedFeedS);
             if (!volleyCard) return nonNegative(launchOneFeedS);
-            return launcher.throatBalls() >= 0 ? nonNegative(throatBackstopS) : nonNegative(volleyFeedS(first));
+            if (launcher.throatBalls() >= 0) return nonNegative(throatBackstopS);
+            return nonNegative(volleyFeedS(first, BeamBreakSubsystem.throatBehindGate && launcher.gateClearS() < 0));
         }
 
         private double endAfter() {
@@ -966,6 +1056,14 @@ public final class LaunchCards {
                 jamCreditS = Math.min(nonNegative(jamClearGraceS), jamCreditS + Math.max(0.0, now - lastStepAt));
             }
             lastStepAt = now;
+            // The NECTAR light at the Nth counted ball, for a volley drawn right before CallNectar.
+            if (callsNectar && !calledNectar && callNectarAtShot >= 1) {
+                int shotsNow = launcher.shots();
+                if (shotsNow >= 0 && shotsNow - shotsAtFeed >= callNectarAtShot) {
+                    callNectarNow(String.format(Locale.US, "ball %d counted, %.2f s into the feed",
+                            shotsNow - shotsAtFeed, now - fedAt));
+                }
+            }
             // A beam behind the gate: a ball that reaches the gate late in a volley (the beam blocked again after
             // a clear stretch, a shot already out) gets lateBallGraceS to leave before the set time ends the feed,
             // up to lateBallMaxS past it (19429's R-Solo, 1 Dec 2026 22:28: the 4th ball reached the gate 2.16 s into
@@ -1012,6 +1110,15 @@ public final class LaunchCards {
                         note.accept(String.format(Locale.US, "%s counted its last shot with a ball at the gate:"
                                 + " feeding on until the gate has been clear %.1f s", name,
                                 BeamBreakSubsystem.gateClearEmptyS));
+                        // That ball, in a volley that called the NECTAR: most likely the NECTAR, rolled in early.
+                        if (callsNectar && boostPastCount && !boostedPastCount) {
+                            boostedPastCount = true;
+                            double boost = LauncherSubsystem.nectarBoost();
+                            if (boost > 0.0) {
+                                launcher.spinUpBoosted(boost);
+                                note.accept(name + ": the ball past the count gets the NECTAR boost (the launcher line has it)");
+                            }
+                        }
                     }
                     if (countHeldByGate && clearS < BeamBreakSubsystem.gateClearEmptyS) allShotsOut = false;
                 }
@@ -1075,6 +1182,10 @@ public final class LaunchCards {
         void end(EndCondition end) {
             feeder.idle();
             feeding--;
+            if (callsNectar && callNectarAtShot >= 1) {
+                callNectarNow(String.format(Locale.US, "the feed ended with %d counted",
+                        Math.max(0, launcher.shots() - shotsAtFeed)));
+            }
             double now = secondsNow.getAsDouble();
             int balls = launcher.throatBalls();
             if (balls >= 0) {

@@ -312,12 +312,20 @@ public final class AutoRegistration {
         // The launcher's cards share one object, so Empty can see which LaunchAll has finished. A
         // null robot only describes the list; its factories are never called.
         final LaunchCards launch = robot == null ? null
-                : LaunchCards.forRobot(robot, settle, note, setup == null ? null : setup::alliance);
+                : LaunchCards.forRobot(robot, settle, note, setup == null ? null : setup::alliance)
+                        // A volley drawn right before CallNectar turns its light on partway through the feed
+                        // (LaunchCards.callNectarAtShot; mentor, 7 Dec 2026, L-NoCross).
+                        .onCallNectar(() -> robot.indicator.nectarCue(true));
         final AutoRegistry registry = new AutoRegistry();
         return registry
                 // A step's time limit never cuts a feed: it guards the wait for spin-up only, and the
                 // feed runs LaunchCards' set time (one number to tune, not one per step).
                 .holdTimeLimitsWhile(() -> launch != null && launch.feeding())
+                // Each volley hears whether a CallNectar is drawn right after it (AutoKit), so it can call the
+                // NECTAR itself at its Nth ball and boost a ball past its count (LaunchCards).
+                .onVolleyCallsNectar(on -> {
+                    if (launch != null) launch.volleyCallsNectar(on);
+                })
                 // ---- real: the launcher and the feeder. Typical seconds are what the editor's
                 // preview shows; the feed times themselves are LaunchCards' Panels numbers.
                 // A volley: the endgame guard goes for the next one when its last piece can be out
@@ -372,7 +380,7 @@ public final class AutoRegistration {
                 // LOADING ZONE, so the human player sees it early (mentor, 28 Nov 2026). It also brings the FLOWER
                 // stick in, whatever a pick before it left waiting (mentor, 6 Dec 2026: R-Solo turned to the LOADING
                 // ZONE with the stick still down, the drive from its pick too short to clear autoRetractAfterBackIn).
-                .command("CallNectar", 0.1, () -> Commands.instant(() -> {
+                .nectarCall("CallNectar", 0.1, () -> Commands.instant(() -> {
                     if (robot != null) {
                         robot.flowerStick.retract();
                         robot.indicator.nectarCue(true);

@@ -1,9 +1,9 @@
 {
   "pp": "TeamCode/autos/r-right-under-hive.pp",
   "spec": "RRightUnderHiveAuto",
-  "design": "real robot",
+  "design": "19429",
   "robot": "19429",
-  "partnerDesign": "real robot",
+  "partnerDesign": "20245",
   "calibration": "fruitport",
   "seeds": [
     1,
@@ -34,14 +34,6 @@
     {
       "name": "pair: every shot lands",
       "partner": "LRightUnderHiveAuto"
-    },
-    {
-      "name": "NECTAR OFF (POLLEN only, the INIT default): pair: every shot lands",
-      "partner": "LRightUnderHiveAuto",
-      "humanAimRolls": "none",
-      "partnerPicks": {
-        "NECTAR": "OFF"
-      }
     },
     {
       "name": "NECTAR 1 comes late (released 4 s after TIP 1): it rides to RIGHT in the WALL FLOWER load, or is left",
@@ -102,11 +94,8 @@
   ],
   "scenario": "best",
   "humanAimRolls": "40.2,120.8,215|8,98.3|24|facing;32.1,17.0,109|8,98.3|24|facing|0.5",
-  "partnerPicks": {
-    "NECTAR": "ON"
-  },
   "metadata": {
-    "SimNote": "park after TIP 3: exit the corridor at y 102, rounded corner, park at R_LOW_PARK (14.5, 110) (12-05 7:24AM)",
+    "SimNote": "7 Dec 2026: R's two TIP 2 came parks go up to R_HIGH_PARK (14.5, 120) instead of R_LOW_PARK (14.5, 110): 27.5 in from L's wall park (14.5, 92.5), not 17.5",
     "ParkNote": "4 Dec 2026: parks moved off the LOADING ZONE's centre, RIGHT_PARK y 98.7 to 96, LEFT_PARK y 117.4 to 120; park approaches come in square on them"
   }
 }

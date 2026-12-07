@@ -12,7 +12,6 @@ import org.firstinspires.ftc.teamcode.subsystems.FeederSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.FlowerStickSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.IndicatorSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.IntakeSubsystem;
-import org.firstinspires.ftc.teamcode.subsystems.LaunchSpeedTable;
 import org.firstinspires.ftc.teamcode.subsystems.LauncherSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.PrefeedSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.TurretSubsystem;
@@ -132,6 +131,14 @@ public final class RobotDifferences {
                         + " 0.02 came in fast and hunted; 0.008 set in Panels by the mentor (20 Nov 2026)",
                 () -> TurretSubsystem.kP = 0.008);
         differs(RobotIdentity.TEAM_19429,
+                "Turret turns all the way round, as 20245's does: no firing arc (180 each side), so it takes"
+                        + " the shortest way to any aim, behind the robot included (mentor, 7 Dec 2026: 19429's"
+                        + " turret can turn a full turn; bench checks in doc/robot-todo.md)",
+                () -> {
+                    TurretSubsystem.arcLeftDeg = 180.0;
+                    TurretSubsystem.arcRightDeg = 180.0;
+                });
+        differs(RobotIdentity.TEAM_19429,
                 "Early gate: the Auto opens the feed gate 0.1 s ahead of launch speed (LaunchCards"
                         + " gateLeadS), set in Panels with the speed and aim lines here (mentor, 18 Nov 2026)",
                 () -> LaunchCards.gateLeadS = 0.1);
@@ -199,11 +206,6 @@ public final class RobotDifferences {
                     FeedGateSubsystem.feedingPosition = 0.8;
                 });
         differs(RobotIdentity.TEAM_19429,
-                "Launch speed +115 ticks/s over the table, on every launch, TeleOp and Auto: hood F fitted, POLLEN and"
-                        + " NECTAR both about 90% in at +115 (Chad, 5 Dec 2026; the operator's trim climbed to +115 to +135"
-                        + " in the 15:07 to 15:33 Basic Drive logs), as 20245's +115 with its hood J (6 Dec 2026: 20245's hood is J, not F)",
-                () -> LaunchSpeedTable.robotOffsetTicksPerSecond = 115.0);
-        differs(RobotIdentity.TEAM_19429,
                 "A second colour sensor over the 4th ball's resting place, the full spot (I2C bus 3), calls the lane full, the entrance sensor keeping"
                         + " colours, count and reject: its entrance full was wrong both ways in the 29 Nov Autos;"
                         + " a trial, to see how often the full spot is right (mentor, 1 Dec 2026). Moved over the 4th piece's"
@@ -254,12 +256,6 @@ public final class RobotDifferences {
                     LaunchCards.firstLaunchAllFeedS = 4.0;
                 });
 
-        differs(RobotIdentity.TEAM_19429,
-                "Keeps our own NECTAR when nothing has decided it this run (a TeleOp with no Auto before it, a"
-                        + " bench), as 20245; the other alliance's is still rejected, an Auto's NECTAR row starts ON"
-                        + " and still decides, and an Auto without the row runs POLLEN only (mentor, 5 Dec 2026; was"
-                        + " rejectAllNectar from 4 Dec, after R-RightUnderHive of 19:11 kept TIP 1's spilled red NECTAR)",
-                () -> ColorSensorSubsystem.keepOwnNectarByDefault = true);
         differs(RobotIdentity.TEAM_19429,
                 "No feed jam clear (mentor, 4 Dec 2026): its first run on a robot, R-RightUnderHive 18:46, called a"
                         + " slow two-piece feed after the long corridor drive stuck after 1.2 s and backed the lane"
@@ -327,17 +323,28 @@ public final class RobotDifferences {
                 "Prefeed servo turns the wrong way: reversed, as 19429's (mentor, 2 Dec 2026)",
                 () -> PrefeedSubsystem.reversed = true);
         differs(RobotIdentity.TEAM_20245,
-                "Keeps our own NECTAR when nothing has decided it this run (a TeleOp with no Auto before it, a"
-                        + " bench); the other alliance's is still rejected, and an Auto's NECTAR row still decides"
-                        + " (mentor, 2 Dec 2026)",
-                () -> ColorSensorSubsystem.keepOwnNectarByDefault = true);
-        differs(RobotIdentity.TEAM_20245,
                 "Intake beams fitted as 19429's, front on the Expansion Hub, back on the Control Hub (mentor,"
-                        + " 3 Dec 2026; ports in robot_20245.xml); logged only. Its gate beam is in the XML for"
-                        + " Bench: Beams, not used until its bench check",
+                        + " 3 Dec 2026; ports in robot_20245.xml); logged only",
                 () -> {
                     BeamBreakSubsystem.intakeFrontFitted = true;
                     BeamBreakSubsystem.intakeBackFitted = true;
+                });
+        differs(RobotIdentity.TEAM_20245,
+                "Gate beam fitted behind the feed gate, under the ball that waits there, as 19429's (Expansion Hub"
+                        + " digital 5): an Auto volley also ends once it has stayed clear gateClearEmptyS with nothing at the"
+                        + " entrance sensor, and the light goes white once a feed empties the lane (mentor, 7 Dec 2026: on"
+                        + " without a logged bench check; a beam that never sees a ball ends nothing)",
+                () -> {
+                    BeamBreakSubsystem.throatFitted = true;
+                    BeamBreakSubsystem.throatBehindGate = true;
+                });
+        differs(RobotIdentity.TEAM_20245,
+                "Auto volleys feed until the gate beam says the lane is empty, the set time only a 4 s backstop"
+                        + " (was 2.4, the preloads' 2.8), as 19429's: in the 6 Dec 18:14 R-Solo volley 2's last ball left"
+                        + " 2.30 s after the gate opened, just inside the 2.4 s timer (mentor, 7 Dec 2026)",
+                () -> {
+                    LaunchCards.launchAllFeedS = 4.0;
+                    LaunchCards.firstLaunchAllFeedS = 4.0;
                 });
         differs(RobotIdentity.TEAM_20245,
                 "The intake's back beam, where the 4th ball rests, calls full: the entrance colour sensor never holds the"
@@ -356,44 +363,11 @@ public final class RobotDifferences {
                     FeedGateSubsystem.feedingPosition = 0.4;
                 });
         differs(RobotIdentity.TEAM_20245,
-                "Launch speed +35 ticks/s over the table, on every launch, TeleOp and Auto: with the new fixed-wheel"
-                        + " launcher and transfer (hood C), as operator trim over the table, POLLEN always went in at"
-                        + " +30 to +40, both pieces mostly at +40 to +80, and at +80 to +100 NECTAR went in and POLLEN"
-                        + " missed (Brady's shooting, mentor's summary, 3 Dec 2026). The middle of POLLEN's band, so"
-                        + " an Auto, which has no operator trim, gets it too; the operator's trim starts at 0 on top"
-                        + " (mentor, 4 Dec 2026). The rows are unchanged. +115 from 4 Dec 2026 evening: hood J fitted (first logged as F),"
-                        + " POLLEN and NECTAR both going in on video with +80 over the +35 (mentor). +195 from 6 Dec"
-                        + " 2026, hood J: Basic Drive at RIGHT_START, 51 to 52 in, 3 POLLEN and 1 NECTAR a volley, feed 2600,"
-                        + " about 15 of 16 in with the operator's trim at +80 over the +115, by far the best of +0 to"
-                        + " +80 (mentor; logs/2026-12-06-20245-RC, Basic Drive 4). +140 from 6 Dec 2026 afternoon:"
-                        + " with the launch guide's leaves fitted, 52 in at +195 (about 1720) shot high and the mentor"
-                        + " trimmed to about -50 (L1678 at 53 in); +140 gives about 1668 at 52 in, Brady's best 1665"
-                        + " (5 Dec, Launch Test), with trim 0 (mentor; LAUNCHING DATA Test 4). +150 from 6 Dec 2026 evening,"
-                        + " with the feed at 2600: a NECTAR in the middle of a volley went low at +140 with trim -10"
-                        + " (about 1665; PPNP 26 of 28, both misses the NECTAR, low) and went in at trim +10 (about"
-                        + " 1685; PPNP 24 of 24), and POLLEN alone held at 1685 (38 of 40, 2 high); +150 is that"
-                        + " +10 with trim 0, about 1685 at 53 in (mentor, Basic Drive; LAUNCHING DATA Tests 5 to 7)."
-                        + " +65 from 6 Dec 2026 night, hood K fitted (J could not make 40 in at any trim), no leaves,"
-                        + " feed 2600: POLLEN 36 of 36 at 53 in and 32 of 32 at 40 in, both at trim -85 over +150 (about"
-                        + " 1600 and 1560); at +150 K's POLLEN went high at 40 in (34 of 40). The table's rise from 40 to"
-                        + " 53 in fits K as it is (mentor, Basic Drive, on the battery; LAUNCHING DATA Tests 9, 15, 16)."
-                        + " An Auto's 4-POLLEN volley takes the same +65 (it kept +115 on J). NECTAR on K at +65 is"
-                        + " still to be measured (doc/robot-todo.md)",
-                () -> {
-                    LaunchSpeedTable.robotOffsetTicksPerSecond = 65.0;
-                    LaunchSpeedTable.pollenOnlyOffsetTicksPerSecond = 65.0;
-                });
-        differs(RobotIdentity.TEAM_20245,
                 "Launcher feedforward F 15.0, from 14.65 (tuned 4 Nov, before the new launcher): from a spin-up"
                         + " from 0 the wheels sat one step (20 ticks/s) under target at 1 s and the Auto's first preload"
                         + " met them 20 to 35 under; at 15.0 on target by 1 s, overshoot 45-65 from rest, gone by 1 s"
                         + " (mentor, 6 Dec 2026 night; Bench: Launch Test 18:53, three spin-ups each)",
                 () -> LauncherSubsystem.velocityF = 15.0);
-        differs(RobotIdentity.TEAM_20245,
-                "NECTAR boost +100, from +55: R-Solo's NECTAR from NECTAR_LEFT_CATCH (about 45 in) went in low"
-                        + " with the wheels at 1620-1640 of 1620 asked (mentor, 6 Dec 2026, 18:25 and 19:04). Also"
-                        + " the operator's Cross in TeleOp",
-                () -> LauncherSubsystem.nectarBoostTicksPerSecond = 100.0);
         differs(RobotIdentity.TEAM_20245,
                 "A LaunchAll waits for the robot at its spot: no gate on the approach. On hood K the shots"
                         + " went in standing still in TeleOp, and the volleys that opened the gate with the robot"

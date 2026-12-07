@@ -28,12 +28,12 @@ Controls page and the printed cheat sheet are the only place for those.
       slowest honest answer. It is the one number we ask a partner.
 - [ ] **Agree who parks where**: R- Autos end on `RIGHT_PARK`, L-NoCross on `LEFT_PARK`. If the
       partner's Auto parks on ours, ask them to take the other.
-- [ ] **L-NoCross with the NECTAR row ON: keep the partner off our human player's release mark until 12 s.**
+- [ ] **L-NoCross: keep the partner off our human player's release mark until 12 s.**
       Ask: "Our human player rolls a NECTAR from the LOADING ZONE's HIVE end until 12 s. After your shot, wait
       along the wall beside the HIVE, a tile short of the LOADING ZONE, and park in the zone only after 12 s."
       (In the simulator a partner parked on the mark by 5 s means no roll: 2+ TIPs in 78 of 120 instead of 99
       when its last shot leaves at 2 s. Entering at 10 s or later costs nothing.) If they won't, L-NoCross still
-      runs, POLLEN only, as it would with NECTAR OFF.
+      runs; no NECTAR comes, and it fires the SCORING FLOWER's four without it.
 - [ ] **Plan on 8 POLLEN weights to TIP a CELL, not 7.** Belding's Field 1 tipped at about 7 and
       Field 2 at about 8.
 
@@ -65,9 +65,10 @@ Controls page and the printed cheat sheet are the only place for those.
       no Auto before it, goes back to POLLEN only). Turn it `ON` (D-pad down to the row, right once) only once
       the NECTAR transfer has worked on this robot, and tell the human player to roll. On a pair, set each half for
       its own robot.
-- [ ] **R-Solo, L-NoCross, R-NoCross: Endgame, TIPS FIRST or PARK FIRST?** The paired three-TIP Autos
-      (R-/L-RightUnderHive, R-/L-LeftUnderHive, R-/L-Clockwise) have no Endgame row and always run TIPS FIRST
-      (mentor, 28 Nov 2026): nothing to set there. On R-Solo and the NoCross pair the last row of the INIT menu reads
+- [ ] **L-NoCross, R-NoCross: Endgame, TIPS FIRST or PARK FIRST?** The paired three-TIP Autos
+      (R-/L-RightUnderHive, R-/L-LeftUnderHive, R-/L-Clockwise, mentor, 28 Nov 2026) and R-Solo (mentor, 7 Dec
+      2026: parked by 23.6 s in every simulated case, so both picks ran the same) have no Endgame row and always
+      run TIPS FIRST: nothing to set there. On the NoCross pair the last row of the INIT menu reads
       `Endgame: TIPS FIRST`, the default (mentor, 27 Nov 2026). That fires a late volley whose last ball is
       out by 30 s even if the park is lost: a TIP is 20 points. PARK FIRST (D-pad down to the row, right
       once) keeps AUTO PARK (5 points, and it decides the SWARM RP whenever a partner misses its LEAVE or
@@ -97,9 +98,9 @@ Controls page and the printed cheat sheet are the only place for those.
 
 ## During TeleOp
 
-- [ ] **"Pinpoint lost" on the Match page:** call "drive by hand". Square and the FLOWER pick stay
-      refused for the rest of the match (only a restart clears it), so one refused press is the
-      last one. Restart the robot after the match.
+- [ ] **"Pinpoint lost" on the Match page:** call "drive by hand". The FLOWER pick stays refused
+      for the rest of the match (only a restart clears it), so one refused press is the last one.
+      Square still faces the HIVE by the camera and shoots on its range. Restart the robot after the match.
 - [ ] **At most one of the two robots on FLOWERS, and only in the last 30 s.** Not from Belding:
       it is the NCSSM simulator's lesson 4 (`doc/other-biobuzz-repos.md` § 10). Two robots on
       FLOWERS for the last minute was its worst plan tested (−68 points). The one exception is a

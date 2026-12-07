@@ -1,5 +1,8 @@
 # Beam mounts: the new transfer's gate beam, and a holder for any goBILDA face
 
+> **Replaced: print `cad/gate-beam/` instead.** The robots carry the 1 Dec 2026 receiver drop-in and emitter sled
+> (mentor, 7 Dec 2026). The screwed `beam_mount` here would not fit on the robot. These files stay as history.
+
 Two printed holders for the Adafruit 2168 IR break beam (issue #213), placed on the new transfer (the mentor's Onshape
 export of 23 Nov 2026):
 

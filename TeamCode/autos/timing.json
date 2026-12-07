@@ -71,50 +71,95 @@
     "19429": {
       "volleyS": {
         "value": 2.2,
-        "source": "Java simulator, r-no-cross/8715d8860f14471cc1a8e8a091f9d7c5f40ce1da, r-no-cross/22d518b7529b7490e4bf8ac7696d5e4e10c394b2",
-        "note": "LaunchAll / LaunchAllAimed step after the first, launcher at speed; median of 157."
+        "source": "Java simulator, r-no-cross/8715d8860f14471cc1a8e8a091f9d7c5f40ce1da, r-no-cross/22d518b7529b7490e4bf8ac7696d5e4e10c394b2, local r-right-under-hive/8b6765711247, local r-left-under-hive/3edadba3b217, local r-solo/fb966cc5bf3d",
+        "note": "LaunchAll / LaunchAllAimed step after the first, launcher at speed; median of 208."
       },
       "spinUpS": {
         "value": 0.95,
-        "source": "Java simulator, r-no-cross/8715d8860f14471cc1a8e8a091f9d7c5f40ce1da, r-no-cross/22d518b7529b7490e4bf8ac7696d5e4e10c394b2",
+        "source": "Java simulator, r-no-cross/8715d8860f14471cc1a8e8a091f9d7c5f40ce1da, r-no-cross/22d518b7529b7490e4bf8ac7696d5e4e10c394b2, local r-right-under-hive/8b6765711247, local r-left-under-hive/3edadba3b217, local r-solo/fb966cc5bf3d",
         "note": "SpinUp to the first volley's feed: it ended 3.16 s in, after a 0.70 s drive; median."
       }
     },
     "20245": {
       "volleyS": {
         "value": 1.75,
-        "source": "Java simulator, r-no-cross/8715d8860f14471cc1a8e8a091f9d7c5f40ce1da, r-no-cross/22d518b7529b7490e4bf8ac7696d5e4e10c394b2",
-        "note": "LaunchAll / LaunchAllAimed step after the first, launcher at speed; median of 162."
+        "source": "Java simulator, r-no-cross/8715d8860f14471cc1a8e8a091f9d7c5f40ce1da, r-no-cross/22d518b7529b7490e4bf8ac7696d5e4e10c394b2, local r-right-under-hive/8b6765711247, local r-left-under-hive/3edadba3b217, local r-solo/fb966cc5bf3d",
+        "note": "LaunchAll / LaunchAllAimed step after the first, launcher at speed; median of 199."
       },
       "spinUpS": {
         "value": 0.95,
-        "source": "Java simulator, r-no-cross/8715d8860f14471cc1a8e8a091f9d7c5f40ce1da, r-no-cross/22d518b7529b7490e4bf8ac7696d5e4e10c394b2",
+        "source": "Java simulator, r-no-cross/8715d8860f14471cc1a8e8a091f9d7c5f40ce1da, r-no-cross/22d518b7529b7490e4bf8ac7696d5e4e10c394b2, local r-right-under-hive/8b6765711247, local r-left-under-hive/3edadba3b217, local r-solo/fb966cc5bf3d",
         "note": "SpinUp to the first volley's feed: it ended 2.68 s in, after a 0.70 s drive; median."
       }
     }
   },
   "autos": {
     "r-no-cross": "19429",
-    "l-no-cross": "20245"
+    "l-no-cross": "20245",
+    "r-right-under-hive": "19429",
+    "l-right-under-hive": "20245",
+    "r-left-under-hive": "19429",
+    "l-left-under-hive": "20245",
+    "r-solo": "19429"
   },
   "autoFacts": {
     "l-no-cross": {
       "pickFlowerS": {
         "value": 2.8,
-        "source": "Java simulator, r-no-cross/8715d8860f14471cc1a8e8a091f9d7c5f40ce1da, r-no-cross/22d518b7529b7490e4bf8ac7696d5e4e10c394b2, as 20245",
+        "source": "Java simulator, r-no-cross/8715d8860f14471cc1a8e8a091f9d7c5f40ce1da, r-no-cross/22d518b7529b7490e4bf8ac7696d5e4e10c394b2, local r-right-under-hive/8b6765711247, local r-left-under-hive/3edadba3b217, local r-solo/fb966cc5bf3d, as 20245",
         "note": "PickFlower step; median of 45."
       }
     },
     "r-no-cross": {
       "pickFlowerS": {
         "value": 3.2,
-        "source": "Java simulator, r-no-cross/8715d8860f14471cc1a8e8a091f9d7c5f40ce1da, r-no-cross/22d518b7529b7490e4bf8ac7696d5e4e10c394b2, as 19429",
+        "source": "Java simulator, r-no-cross/8715d8860f14471cc1a8e8a091f9d7c5f40ce1da, r-no-cross/22d518b7529b7490e4bf8ac7696d5e4e10c394b2, local r-right-under-hive/8b6765711247, local r-left-under-hive/3edadba3b217, local r-solo/fb966cc5bf3d, as 19429",
         "note": "PickFlower step; median of 35."
       },
       "gardenGatherS": {
         "value": 1.45,
-        "source": "Java simulator, r-no-cross/8715d8860f14471cc1a8e8a091f9d7c5f40ce1da, r-no-cross/22d518b7529b7490e4bf8ac7696d5e4e10c394b2, as 19429",
+        "source": "Java simulator, r-no-cross/8715d8860f14471cc1a8e8a091f9d7c5f40ce1da, r-no-cross/22d518b7529b7490e4bf8ac7696d5e4e10c394b2, local r-right-under-hive/8b6765711247, local r-left-under-hive/3edadba3b217, local r-solo/fb966cc5bf3d, as 19429",
         "note": "GardenGather step; median of 60."
+      }
+    },
+    "l-left-under-hive": {
+      "gardenGatherS": {
+        "value": 1.4,
+        "source": "Java simulator, r-no-cross/8715d8860f14471cc1a8e8a091f9d7c5f40ce1da, r-no-cross/22d518b7529b7490e4bf8ac7696d5e4e10c394b2, local r-right-under-hive/8b6765711247, local r-left-under-hive/3edadba3b217, local r-solo/fb966cc5bf3d, as 20245",
+        "note": "GardenGather step; median of 8."
+      }
+    },
+    "l-right-under-hive": {
+      "pickFlowerS": {
+        "value": 2.5,
+        "source": "Java simulator, r-no-cross/8715d8860f14471cc1a8e8a091f9d7c5f40ce1da, r-no-cross/22d518b7529b7490e4bf8ac7696d5e4e10c394b2, local r-right-under-hive/8b6765711247, local r-left-under-hive/3edadba3b217, local r-solo/fb966cc5bf3d, as 20245",
+        "note": "PickFlower step; median of 11."
+      }
+    },
+    "r-left-under-hive": {
+      "pickFlowerS": {
+        "value": 2.6,
+        "source": "Java simulator, r-no-cross/8715d8860f14471cc1a8e8a091f9d7c5f40ce1da, r-no-cross/22d518b7529b7490e4bf8ac7696d5e4e10c394b2, local r-right-under-hive/8b6765711247, local r-left-under-hive/3edadba3b217, local r-solo/fb966cc5bf3d, as 19429",
+        "note": "PickFlower step; median of 22."
+      }
+    },
+    "r-right-under-hive": {
+      "pickFlowerS": {
+        "value": 2.2,
+        "source": "Java simulator, r-no-cross/8715d8860f14471cc1a8e8a091f9d7c5f40ce1da, r-no-cross/22d518b7529b7490e4bf8ac7696d5e4e10c394b2, local r-right-under-hive/8b6765711247, local r-left-under-hive/3edadba3b217, local r-solo/fb966cc5bf3d, as 19429",
+        "note": "PickFlower step; median of 12."
+      },
+      "gardenGatherS": {
+        "value": 1.45,
+        "source": "Java simulator, r-no-cross/8715d8860f14471cc1a8e8a091f9d7c5f40ce1da, r-no-cross/22d518b7529b7490e4bf8ac7696d5e4e10c394b2, local r-right-under-hive/8b6765711247, local r-left-under-hive/3edadba3b217, local r-solo/fb966cc5bf3d, as 19429",
+        "note": "GardenGather step; median of 13."
+      }
+    },
+    "r-solo": {
+      "pickFlowerS": {
+        "value": 2.6,
+        "source": "Java simulator, r-no-cross/8715d8860f14471cc1a8e8a091f9d7c5f40ce1da, r-no-cross/22d518b7529b7490e4bf8ac7696d5e4e10c394b2, local r-right-under-hive/8b6765711247, local r-left-under-hive/3edadba3b217, local r-solo/fb966cc5bf3d, as 19429",
+        "note": "PickFlower step; median of 15."
       }
     }
   }

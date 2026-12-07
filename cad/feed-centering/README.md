@@ -6,7 +6,7 @@ leaf analysis, printing, installation, and the assumptions and risks.
 
 In short:
 
-- **On the robot: v3** (in git history at commit `8810d8a`). Keep it for the State Championship.
+- **On the robot: v3**, `nectar_launch_guide_v3.stl` / `.3mf` / `.step` (as of commit `8810d8a`, the bottom raised 1.5 mm clear of the channels below), with no leaves. Keep it for the State Championship.
 - **`launch_guide_v5`**: the competition guide for the next time the guide comes off: rigid, no leaves, a 95 mm bore
   reached at z 100 so a NECTAR is within ±1.8 mm when the flywheels grab it. Two per robot, one each side (one part,
   turned half a turn).

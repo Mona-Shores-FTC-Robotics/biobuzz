@@ -30,15 +30,6 @@
       }
     },
     {
-      "name": "NECTAR OFF (POLLEN only, the INIT default): Everything goes smoothly",
-      "partner": "LNoCrossAuto",
-      "partnerPicks": {
-        "if no TIP 1": "WAIT FOR PARTNER FIX",
-        "NECTAR": "OFF"
-      },
-      "humanAimRolls": "none"
-    },
-    {
       "name": "Everything goes smoothly, R on CROSS AND FIX IT",
       "partner": "LNoCrossAuto",
       "partnerPicks": {
@@ -94,7 +85,7 @@
       "partnerPicks": {
         "if no TIP 1": "WAIT FOR PARTNER FIX"
       },
-      "humanAimRolls": "40.2,120.8,215|8,98.3|24||4"
+      "humanAimRolls": "47.4,119.3,208|8,98.3|24||4"
     },
     {
       "name": "L dead on LEFT_START, we CROSS AND FIX IT",
@@ -108,7 +99,7 @@
       "partner": "PartnerLBrokenDownAuto"
     }
   ],
-  "humanAimRolls": "40.2,120.8,215|8,98.3|24|facing",
+  "humanAimRolls": "47.4,119.3,208|8,98.3|24|facing",
   "metadata": {
     "AutoSource": "r-no-cross.pp",
     "SavedBy": "dustinhans; LEFT_AUTO_HIVE 0.5 in off the centre line",
@@ -117,8 +108,5 @@
     "ParkNote": "4 Dec 2026: parks moved off the LOADING ZONE's centre, RIGHT_PARK y 98.7 to 96, LEFT_PARK y 117.4 to 120; park approaches come in square on them"
   },
   "usual": true,
-  "scenario": "best",
-  "partnerPicks": {
-    "NECTAR": "ON"
-  }
+  "scenario": "best"
 }

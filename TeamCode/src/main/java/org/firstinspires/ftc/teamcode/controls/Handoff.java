@@ -195,31 +195,8 @@ public final class Handoff {
         return batteryMeanVolts;
     }
 
-    private static boolean nectarDecided;
-    private static boolean nectarKept;
-
-    /**
-     * Called by {@code BuiltAuto} at PLAY of an Auto with the NECTAR row: whether this match keeps our own NECTAR
-     * (ON) or keeps only POLLEN (OFF), so the TeleOp after it runs the intake the same way.
-     */
-    public static void recordNectar(boolean keepOwn) {
-        nectarDecided = true;
-        nectarKept = keepOwn;
-    }
-
-    /** The last Auto's NECTAR choice ({@link #recordNectar}), or null if no Auto with the row has run since the app started. */
-    public static Boolean lastNectarKept() {
-        return nectarDecided ? nectarKept : null;
-    }
-
-    /** "Start fresh" (Triangle held in INIT): the last Auto's NECTAR choice goes with the rest. */
-    public static void forgetNectar() {
-        nectarDecided = false;
-    }
-
     /** For tests. */
     static void clear() {
-        nectarDecided = false;
         batteryInitVolts = Double.NaN;
         batteryMeanVolts = Double.NaN;
         latest = null;

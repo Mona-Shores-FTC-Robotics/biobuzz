@@ -146,7 +146,7 @@
    "init": [
     "R-Solo: nothing to set",
     "R-NoCross: if no TIP 2: CROSS AND FIX IT (36 pts, no contact beside a LEAVE-PARK partner)",
-    "Endgame: PARK FIRST (their park is our SWARM)"
+    "Endgame (R-NoCross only; R-Solo has none): PARK FIRST (their park is our SWARM)"
    ],
    "ask": [
     "Which side do you start, and do you shoot your preloads right at the start?",
@@ -163,7 +163,7 @@
    "weStart": "RIGHT_START",
    "init": [
     "R-NoCross: if no TIP 2: CROSS AND FIX IT (28 pts, no contact beside a partner in the corner)",
-    "Endgame: PARK FIRST"
+    "Endgame (R-NoCross only; R-Solo has none): PARK FIRST"
    ],
    "ask": [
     "Do you have an Auto at all?",

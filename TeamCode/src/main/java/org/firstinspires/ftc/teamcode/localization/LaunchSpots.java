@@ -11,8 +11,11 @@ import org.firstinspires.ftc.teamcode.vision.Vec3;
 import java.util.Locale;
 
 /**
- * The twelve spots the TeleOp's "go to launch spot" button (the driver's Square) drives to, and
- * which one ({@link #choose}): picked from the tile row the robot is in.
+ * The twelve spots the TeleOp's "go to launch spot" button (the driver's Square) drove to until
+ * 7 Dec 2026, and which one ({@link #choose}): picked from the tile row the robot is in. Square now
+ * faces the HIVE and shoots from wherever the robot is ({@code HiveFace}), since both robots' turrets
+ * turn all the way round; these stay as field facts, because {@link AutoLaunchSpots} uses this
+ * class's geometry and no Auto may launch from one of them ({@code AutoVolleySpotsTest}).
  *
  * <p>Two rows on each half of our HIVE, drawn for red and turned half a turn about the field centre
  * for blue:
@@ -32,11 +35,11 @@ import java.util.Locale;
  * <ul>
  *   <li>the tile row against that half's end wall (the audience wall or the scoring table's): the
  *       nearest of the half's three WALL spots, the HIVE-column one counted {@code wallCentreBiasIn}
- *       nearer than it is ({@code LaunchSpotDrive.wallCentreBiasIn} in Panels,
- *       {@link #DEFAULT_WALL_CENTRE_BIAS_IN} to start);</li>
+ *       nearer than it is
+ *       ({@link #DEFAULT_WALL_CENTRE_BIAS_IN} to start);</li>
  *   <li>the next tile row in: the nearest of its three CLOSE spots, the HIVE-column one counted
- *       {@code closeCentreBiasIn} nearer than it is ({@code LaunchSpotDrive.closeCentreBiasIn} in Panels,
- *       {@link #DEFAULT_CLOSE_CENTRE_BIAS_IN} to start);</li>
+ *       {@code closeCentreBiasIn} nearer than it is
+ *       ({@link #DEFAULT_CLOSE_CENTRE_BIAS_IN} to start);</li>
  *   <li>the two tile rows beside the centre line (between the alliance wall and the HIVE): refused.</li>
  * </ul>
  * It replaced Square for the wall row and Triangle for the close row, each in the column in line
@@ -79,7 +82,7 @@ public final class LaunchSpots {
 
     /**
      * From the middle tile row, the HIVE-column CLOSE spot counts as this much nearer than it is,
-     * inches: the starting value of {@code LaunchSpotDrive.closeCentreBiasIn}, the Panels number.
+     * inches: the value of {@code closeCentreBiasIn} the TeleOp passed.
      * 10 (mentor, 17 Nov 2026, chosen on the "Square Launch Spots" map; 6 before). Without it the HIVE-column spot, 2.5 in nearer the wall than its two
      * neighbours, would win only a sliver that closes toward the HIVE.
      */
@@ -87,16 +90,16 @@ public final class LaunchSpots {
 
     /**
      * From the tile row against the end wall, the HIVE-column WALL spot counts as this much nearer
-     * than it is, inches: the starting value of {@code LaunchSpotDrive.wallCentreBiasIn}, the Panels
-     * number. 12 (mentor, 17 Nov 2026, chosen on the "Square Launch Spots" map; 6 before): it widens
+     * than it is, inches: the value of {@code wallCentreBiasIn} the TeleOp passed.
+     * 12 (mentor, 17 Nov 2026, chosen on the "Square Launch Spots" map; 6 before): it widens
      * the middle wall spot's zone along the wall. Not driven yet.
      */
     public static final double DEFAULT_WALL_CENTRE_BIAS_IN = 12.0;
 
     /**
      * The six CLOSE spots are driven to this far back from where they are drawn, straight toward
-     * their end wall, inches: the starting value of {@code LaunchSpotDrive.closeBackIn}, the Panels
-     * number. 3 (mentor, 17 Nov 2026, chosen on the "Square Launch Spots" map): close volleys were
+     * their end wall, inches: the value of {@code closeBackIn} the TeleOp passed.
+     * 3 (mentor, 17 Nov 2026, chosen on the "Square Launch Spots" map): close volleys were
      * hitting the lip of the HIVE; 2.5 was the first try, then 4, now 3. The pick among the spots is made as they are
      * drawn; the button stops this far back.
      */

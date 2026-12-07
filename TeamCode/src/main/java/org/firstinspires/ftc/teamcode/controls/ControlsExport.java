@@ -19,8 +19,8 @@ import java.util.Map;
  * from the same layout as, and fails while the committed copy is stale. The Visualizer's driver
  * drill reads that file, so the drill's buttons are the robot's and never typed in by hand.
  *
- * <p>Also the driver's Square ({@link LaunchSpotsExport}): the launch spots, where the button drives
- * for each alliance, and the pick from a grid of poses, so the drill drives where the robot does.
+ * <p>The driver's Square (face the near CELL and shoot, {@code HiveFace}) is the {@code square…}
+ * switches under {@code teleOp}: it drives to no spot, so there are no spots to export.
  *
  * <p>Shared values only: a robot's {@code RobotDifferences} lines are not applied here (they can be
  * applied once per app run), so a drill that needs a per-robot value says so where it uses it.
@@ -60,8 +60,6 @@ public final class ControlsExport {
                 {"slowSpeed", num(TeleOpConfig.slowSpeed)},
                 {"intakeAlwaysOn", String.valueOf(TeleOpConfig.intakeAlwaysOn)},
                 {"idleAtPlay", String.valueOf(TeleOpConfig.idleAtPlay)},
-                {"launchSpot", String.valueOf(TeleOpConfig.launchSpot)},
-                {"goToSpotAlsoFires", String.valueOf(TeleOpConfig.goToSpotAlsoFires)},
                 {"startTurretAiming", String.valueOf(TeleOpConfig.startTurretAiming)},
                 {"circleTurnsIntoArc", String.valueOf(TeleOpConfig.circleTurnsIntoArc)},
                 {"arcTurnMarginDeg", num(TeleOpConfig.arcTurnMarginDeg)},
@@ -94,6 +92,10 @@ public final class ControlsExport {
                 {"launcherTrimFineStepTps", num(TeleOpConfig.launcherTrimFineStepTps)},
                 {"maxLauncherTrimTps", num(TeleOpConfig.maxLauncherTrimTps)},
                 {"launcherKeepSpinningAfterSquareS", num(TeleOpConfig.launcherKeepSpinningAfterSquareS)},
+                {"squareFaceOffsetDeg", num(TeleOpConfig.squareFaceOffsetDeg)},
+                {"squareSearchAfterS", num(TeleOpConfig.squareSearchAfterS)},
+                {"squareSearchSpanDeg", num(TeleOpConfig.squareSearchSpanDeg)},
+                {"squareSearchTurn", num(TeleOpConfig.squareSearchTurn)},
                 {"staleStickCancelsAfterS", num(TeleOpConfig.staleStickCancelsAfterS)},
         };
         for (int i = 0; i < switches.length; i++) {
@@ -101,7 +103,6 @@ public final class ControlsExport {
                     .append(i + 1 < switches.length ? ",\n" : "\n");
         }
         indent(out, 1).append("},\n");
-        out.append(LaunchSpotsExport.json(1)).append(",\n");
         // The indicator light's numbers (IndicatorSubsystem, ArcLight), so the drill's light flashes and
         // pulses as the robot's does.
         indent(out, 1).append("\"indicator\": {\"flashMs\": ").append(num(IndicatorSubsystem.FLASH_MS))
@@ -116,8 +117,7 @@ public final class ControlsExport {
     }
 
     private static void layout(StringBuilder out, String name, boolean turretLocked) {
-        Map<Action, Input> map = ControlScheme.layout(ControlScheme.DEFAULT_FLOWER_PICK, turretLocked,
-                TeleOpConfig.launchSpot);
+        Map<Action, Input> map = ControlScheme.layout(ControlScheme.DEFAULT_FLOWER_PICK, turretLocked);
         indent(out, 2).append(quote(name)).append(": [\n");
         int i = 0;
         for (Map.Entry<Action, Input> entry : map.entrySet()) {

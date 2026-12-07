@@ -261,6 +261,12 @@ final class RobotDesign {
      * {@link #arcExtraPitchDeg} picks at RIGHT_START (67).
      */
     double setpointPitchDeg = FieldSim.SETPOINT_PITCH_DEG;
+    /**
+     * With {@link #fixedSetpoint}, the launcher is hood K ({@link FieldSim.HoodK}, both robots from 7 Dec 2026): each piece
+     * at K's fitted pitch and exit speed from over the turret axis, its spread measured. False: the older setpoint model
+     * ({@link #setpointPitchDeg}, fitted to 1595 at RIGHT_START on 1 Nov 2026), for a what-if.
+     */
+    boolean hoodK = false;
     /** Shot-to-shot speed spread at the setpoint, a fraction (1 sigma): {@link FieldSim#SETPOINT_SPEED_SPREAD}. */
     double setpointSpeedSpread = FieldSim.SETPOINT_SPEED_SPREAD;
     /** Shot-to-shot aim and pitch spread at the setpoint, radians (1 sigma): {@link FieldSim#SETPOINT_ANGLE_SPREAD_RAD}. */
@@ -478,6 +484,8 @@ final class RobotDesign {
         d.gateToFirstBallS = 0.85;
         d.shotIntervalS = 0.46;
         d.fixedSetpoint = true;
+        // Hood K, both robots from 7 Dec 2026: pitch and exit speed fitted to the speeds the robots send on it.
+        d.hoodK = true;
         // The turret keeps to master's firing arc (TurretArc), as the robot's does.
         d.firingArc = true;
         return d;
@@ -670,6 +678,7 @@ final class RobotDesign {
         d.fixedPitchDeg = fixedPitchDeg;
         d.fixedSetpoint = fixedSetpoint;
         d.setpointPitchDeg = setpointPitchDeg;
+        d.hoodK = hoodK;
         d.setpointSpeedSpread = setpointSpeedSpread;
         d.setpointAngleSpreadRad = setpointAngleSpreadRad;
         d.maxTurnRadPerS = maxTurnRadPerS;

@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "timestamp": "2026-12-05T03:24:19.964Z",
+  "timestamp": "2026-12-07T18:32:30.379Z",
   "startPoint": {
     "x": 62.3,
     "y": 133.8,
@@ -213,9 +213,9 @@
       }
     },
     {
-      "id": "lnc-flower-shot",
+      "id": "lnc-flower-to-catch",
       "color": "#59a14f",
-      "name": "After the pick: turn camera toward LEFT at L_NOCROSS_OBSERVE",
+      "name": "After the pick: turn in place to L_NOCROSS_CATCH, intake to the human player",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
@@ -230,34 +230,13 @@
       "heading": {
         "type": "linear",
         "startDeg": 90,
-        "endDeg": 290
+        "endDeg": 208
       }
     },
     {
-      "id": "lnc-observe-receive",
+      "id": "lnc-catch-park",
       "color": "#59a14f",
-      "name": "TIP 1 seen: turn to NECTAR_LEFT_CATCH for the roll",
-      "locked": false,
-      "waitBeforeMs": 0,
-      "waitAfterMs": 0,
-      "waitBeforeName": "",
-      "waitAfterName": "",
-      "kind": "atomic",
-      "endPoint": {
-        "x": 40.2,
-        "y": 120.8
-      },
-      "controlPoints": [],
-      "heading": {
-        "type": "linear",
-        "startDeg": 290,
-        "endDeg": 215
-      }
-    },
-    {
-      "id": "lnc-shot-park",
-      "color": "#59a14f",
-      "name": "NECTAR_LEFT_CATCH to LEFT_PARK (nose first)",
+      "name": "L_NOCROSS_CATCH to LEFT_PARK (nose first)",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
@@ -271,7 +250,7 @@
       "controlPoints": [],
       "heading": {
         "type": "piecewise",
-        "startDeg": 215,
+        "startDeg": 208,
         "endDeg": 185,
         "degrees": 0,
         "reverse": false,
@@ -284,7 +263,7 @@
               "reversed": false,
               "continueFromPrevious": false,
               "parameters": {
-                "startDeg": 215,
+                "startDeg": 208,
                 "endDeg": 185
               }
             },
@@ -308,34 +287,13 @@
       "color": "#6b7280",
       "kind": "atomic",
       "endPoint": {
-        "x": 40.2,
-        "y": 120.8
-      },
-      "controlPoints": [],
-      "heading": {
-        "type": "constant",
-        "degrees": 215
-      }
-    },
-    {
-      "id": "lnc-catch-to-observe",
-      "color": "#59a14f",
-      "name": "NECTAR_LEFT_CATCH back to L_NOCROSS_OBSERVE: camera toward LEFT",
-      "locked": false,
-      "waitBeforeMs": 0,
-      "waitAfterMs": 0,
-      "waitBeforeName": "",
-      "waitAfterName": "",
-      "kind": "atomic",
-      "endPoint": {
         "x": 47.4,
         "y": 119.3
       },
       "controlPoints": [],
       "heading": {
-        "type": "linear",
-        "startDeg": 215,
-        "endDeg": 290
+        "type": "constant",
+        "degrees": 290
       }
     },
     {
@@ -1028,6 +986,162 @@
       "color": "#6b7280",
       "kind": "atomic",
       "endPoint": {
+        "x": 47.2,
+        "y": 119.3
+      },
+      "controlPoints": [],
+      "heading": {
+        "type": "constant",
+        "degrees": 450
+      }
+    },
+    {
+      "id": "lnc-flower-shot",
+      "color": "#59a14f",
+      "name": "After the pick: turn camera toward LEFT at L_NOCROSS_OBSERVE",
+      "locked": false,
+      "waitBeforeMs": 0,
+      "waitAfterMs": 0,
+      "waitBeforeName": "",
+      "waitAfterName": "",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 47.4,
+        "y": 119.3
+      },
+      "controlPoints": [],
+      "heading": {
+        "type": "linear",
+        "startDeg": 90,
+        "endDeg": 290
+      }
+    },
+    {
+      "id": "link-12",
+      "name": "Link (never driven)",
+      "color": "#6b7280",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 14.5,
+        "y": 120
+      },
+      "controlPoints": [],
+      "heading": {
+        "type": "constant",
+        "degrees": -175
+      }
+    },
+    {
+      "id": "lnc-shot-park",
+      "color": "#59a14f",
+      "name": "NECTAR_LEFT_CATCH to LEFT_PARK (nose first)",
+      "locked": false,
+      "waitBeforeMs": 0,
+      "waitAfterMs": 0,
+      "waitBeforeName": "",
+      "waitAfterName": "",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 14.5,
+        "y": 120
+      },
+      "controlPoints": [],
+      "heading": {
+        "type": "piecewise",
+        "startDeg": 215,
+        "endDeg": 185,
+        "degrees": 0,
+        "reverse": false,
+        "piecewiseHeading": {
+          "segments": [
+            {
+              "startProgress": 0,
+              "endProgress": 0.4,
+              "interpolationType": "linear",
+              "reversed": false,
+              "continueFromPrevious": false,
+              "parameters": {
+                "startDeg": 215,
+                "endDeg": 185
+              }
+            },
+            {
+              "startProgress": 0.4,
+              "endProgress": 1,
+              "interpolationType": "constant",
+              "reversed": false,
+              "continueFromPrevious": false,
+              "parameters": {
+                "degrees": 185
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "link-13",
+      "name": "Link (never driven)",
+      "color": "#6b7280",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 40.2,
+        "y": 120.8
+      },
+      "controlPoints": [],
+      "heading": {
+        "type": "constant",
+        "degrees": 215
+      }
+    },
+    {
+      "id": "lnc-observe-receive",
+      "color": "#59a14f",
+      "name": "TIP 1 seen: turn to NECTAR_LEFT_CATCH for the roll",
+      "locked": false,
+      "waitBeforeMs": 0,
+      "waitAfterMs": 0,
+      "waitBeforeName": "",
+      "waitAfterName": "",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 40.2,
+        "y": 120.8
+      },
+      "controlPoints": [],
+      "heading": {
+        "type": "linear",
+        "startDeg": 290,
+        "endDeg": 215
+      }
+    },
+    {
+      "id": "lnc-catch-to-observe",
+      "color": "#59a14f",
+      "name": "NECTAR_LEFT_CATCH back to L_NOCROSS_OBSERVE: camera toward LEFT",
+      "locked": false,
+      "waitBeforeMs": 0,
+      "waitAfterMs": 0,
+      "waitBeforeName": "",
+      "waitAfterName": "",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 47.4,
+        "y": 119.3
+      },
+      "controlPoints": [],
+      "heading": {
+        "type": "linear",
+        "startDeg": 215,
+        "endDeg": 290
+      }
+    },
+    {
+      "id": "link-14",
+      "name": "Link (never driven)",
+      "color": "#6b7280",
+      "kind": "atomic",
+      "endPoint": {
         "x": 40.2,
         "y": 120.8
       },
@@ -1248,23 +1362,15 @@
     },
     {
       "kind": "path",
-      "lineId": "lnc-flower-shot"
+      "lineId": "lnc-flower-to-catch"
     },
     {
       "kind": "path",
-      "lineId": "lnc-observe-receive"
-    },
-    {
-      "kind": "path",
-      "lineId": "lnc-shot-park"
+      "lineId": "lnc-catch-park"
     },
     {
       "kind": "path",
       "lineId": "link-3"
-    },
-    {
-      "kind": "path",
-      "lineId": "lnc-catch-to-observe"
     },
     {
       "kind": "path",
@@ -1345,6 +1451,34 @@
     {
       "kind": "path",
       "lineId": "link-11"
+    },
+    {
+      "kind": "path",
+      "lineId": "lnc-flower-shot"
+    },
+    {
+      "kind": "path",
+      "lineId": "link-12"
+    },
+    {
+      "kind": "path",
+      "lineId": "lnc-shot-park"
+    },
+    {
+      "kind": "path",
+      "lineId": "link-13"
+    },
+    {
+      "kind": "path",
+      "lineId": "lnc-observe-receive"
+    },
+    {
+      "kind": "path",
+      "lineId": "lnc-catch-to-observe"
+    },
+    {
+      "kind": "path",
+      "lineId": "link-14"
     },
     {
       "kind": "path",
@@ -1453,6 +1587,11 @@
         40.2,
         120.8,
         215
+      ],
+      "L_NOCROSS_CATCH": [
+        47.4,
+        119.3,
+        208
       ]
     },
     "pathEnds": {
@@ -1476,7 +1615,9 @@
       "lnc-observe-receive": "NECTAR_LEFT_CATCH",
       "lnc-observe-park": "LEFT_PARK",
       "lnc-catch-to-observe": "L_NOCROSS_OBSERVE",
-      "lnc-observe-to-flower": "SCORING_FLOWER_STAGING"
+      "lnc-observe-to-flower": "SCORING_FLOWER_STAGING",
+      "lnc-flower-to-catch": "L_NOCROSS_CATCH",
+      "lnc-catch-park": "LEFT_PARK"
     },
     "cards": [
       {
@@ -1528,31 +1669,25 @@
                         "timeoutS": 8
                       },
                       {
-                        "id": "lnc-turn-shot",
+                        "id": "lnc-turn-catch",
                         "kind": "path",
-                        "lineId": "lnc-flower-shot",
+                        "lineId": "lnc-flower-to-catch",
                         "park": false
                       },
                       {
                         "id": "lnc-final-cell",
                         "kind": "firstOf",
-                        "label": "LEFT still up by 23 s? (the SCORING FLOWER's four)",
+                        "label": "LEFT still up? (last seen: the SCORING FLOWER's POLLEN, the light at ball 1)",
                         "rows": [
                           {
                             "when": [
-                              "CellUp"
+                              "CellLastSeenUp"
                             ],
                             "cards": [
                               {
                                 "id": "lnc-flower-aimed",
                                 "kind": "action",
                                 "name": "LaunchAllAimed"
-                              },
-                              {
-                                "id": "lnc-n1-turn",
-                                "kind": "path",
-                                "lineId": "lnc-observe-receive",
-                                "park": false
                               },
                               {
                                 "id": "lnc-n1-call",
@@ -1562,7 +1697,54 @@
                               {
                                 "id": "lnc-n1-hold",
                                 "kind": "firstOf",
-                                "label": "NECTAR 1 in? (caught right after the FLOWER volley, at most 5 s)",
+                                "label": "NECTAR 1 in? (rolled from ball 1 of the volley, at most 2 s)",
+                                "rows": [
+                                  {
+                                    "when": [
+                                      "NectarIn"
+                                    ],
+                                    "cards": [
+                                      {
+                                        "id": "lnc-n1-cell",
+                                        "kind": "firstOf",
+                                        "label": "LEFT still up? (fire NECTAR 1 at LEFT)",
+                                        "rows": [
+                                          {
+                                            "when": [
+                                              "CellLastSeenUp"
+                                            ],
+                                            "cards": [
+                                              {
+                                                "id": "lnc-n1-shot",
+                                                "kind": "action",
+                                                "name": "LaunchOneAimed"
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "afterMs": 750,
+                                            "cards": []
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "afterMs": 2000,
+                                    "cards": []
+                                  }
+                                ],
+                                "alongside": "CatchNectar"
+                              },
+                              {
+                                "id": "lnc-n2-call",
+                                "kind": "action",
+                                "name": "CallNectar"
+                              },
+                              {
+                                "id": "lnc-n2-hold",
+                                "kind": "firstOf",
+                                "label": "NECTAR 2 (after TIP 2): receive until 28.3 s, keep it for TeleOp",
                                 "rows": [
                                   {
                                     "when": [
@@ -1571,194 +1753,18 @@
                                     "cards": []
                                   },
                                   {
-                                    "afterMs": 5000,
+                                    "afterMs": 28300,
+                                    "matchClock": true,
                                     "cards": []
                                   }
                                 ],
                                 "alongside": "CatchNectar"
                               },
                               {
-                                "id": "lnc-n1-back",
+                                "id": "lnc-n2-park",
                                 "kind": "path",
-                                "lineId": "lnc-catch-to-observe",
-                                "park": false
-                              },
-                              {
-                                "id": "lnc-tip2-first",
-                                "kind": "firstOf",
-                                "label": "TIP 2 coming? (watch LEFT up to 3 s before NECTAR 1 goes in)",
-                                "rows": [
-                                  {
-                                    "when": [
-                                      "RightCellUp"
-                                    ],
-                                    "cards": [
-                                      {
-                                        "id": "lnc-n2a-turn-w",
-                                        "kind": "path",
-                                        "lineId": "lnc-observe-receive",
-                                        "park": false
-                                      },
-                                      {
-                                        "id": "lnc-n2a-call-w",
-                                        "kind": "action",
-                                        "name": "CallNectar"
-                                      },
-                                      {
-                                        "id": "lnc-n2a-hold-w",
-                                        "kind": "firstOf",
-                                        "label": "NECTAR 2 (TIP 2 came): receive until 28.3 s, keep it for TeleOp",
-                                        "rows": [
-                                          {
-                                            "when": [
-                                              "CellLastSeenUp"
-                                            ],
-                                            "cards": []
-                                          },
-                                          {
-                                            "afterMs": 28300,
-                                            "matchClock": true,
-                                            "cards": []
-                                          }
-                                        ],
-                                        "alongside": "CatchNectar"
-                                      },
-                                      {
-                                        "id": "lnc-n2a-park-w",
-                                        "kind": "path",
-                                        "lineId": "lnc-shot-park",
-                                        "park": true
-                                      }
-                                    ]
-                                  },
-                                  {
-                                    "afterMs": 3000,
-                                    "cards": [
-                                      {
-                                        "id": "lnc-n1-cell",
-                                        "kind": "firstOf",
-                                        "label": "LEFT still up after 3 s? (no TIP 2: NECTAR 1 goes in; else keep it and get NECTAR 2)",
-                                        "rows": [
-                                          {
-                                            "when": [
-                                              "CellUp"
-                                            ],
-                                            "cards": [
-                                              {
-                                                "id": "lnc-n1-shot",
-                                                "kind": "action",
-                                                "name": "LaunchOneAimed"
-                                              },
-                                              {
-                                                "id": "lnc-tip2-watch",
-                                                "kind": "firstOf",
-                                                "label": "TIP 2 seen by 27 s? (watching LEFT after NECTAR 1)",
-                                                "rows": [
-                                                  {
-                                                    "when": [
-                                                      "RightCellUp"
-                                                    ],
-                                                    "cards": [
-                                                      {
-                                                        "id": "lnc-n2b-turn",
-                                                        "kind": "path",
-                                                        "lineId": "lnc-observe-receive",
-                                                        "park": false
-                                                      },
-                                                      {
-                                                        "id": "lnc-n2b-call",
-                                                        "kind": "action",
-                                                        "name": "CallNectar"
-                                                      },
-                                                      {
-                                                        "id": "lnc-n2b-hold",
-                                                        "kind": "firstOf",
-                                                        "label": "NECTAR 2 (TIP 2 came): receive until 28.3 s, keep it for TeleOp",
-                                                        "rows": [
-                                                          {
-                                                            "when": [
-                                                              "NectarIn"
-                                                            ],
-                                                            "cards": []
-                                                          },
-                                                          {
-                                                            "afterMs": 28300,
-                                                            "matchClock": true,
-                                                            "cards": []
-                                                          }
-                                                        ],
-                                                        "alongside": "CatchNectar"
-                                                      },
-                                                      {
-                                                        "id": "lnc-n2b-park",
-                                                        "kind": "path",
-                                                        "lineId": "lnc-shot-park",
-                                                        "park": true
-                                                      }
-                                                    ]
-                                                  },
-                                                  {
-                                                    "afterMs": 27000,
-                                                    "matchClock": true,
-                                                    "cards": [
-                                                      {
-                                                        "id": "lnc-n1-park",
-                                                        "kind": "path",
-                                                        "lineId": "lnc-observe-park",
-                                                        "park": true
-                                                      }
-                                                    ]
-                                                  }
-                                                ]
-                                              }
-                                            ]
-                                          },
-                                          {
-                                            "afterMs": 300,
-                                            "cards": [
-                                              {
-                                                "id": "lnc-n2a-turn",
-                                                "kind": "path",
-                                                "lineId": "lnc-observe-receive",
-                                                "park": false
-                                              },
-                                              {
-                                                "id": "lnc-n2a-call",
-                                                "kind": "action",
-                                                "name": "CallNectar"
-                                              },
-                                              {
-                                                "id": "lnc-n2a-hold",
-                                                "kind": "firstOf",
-                                                "label": "NECTAR 2 (TIP 2 came): receive until 28.3 s, keep it for TeleOp",
-                                                "rows": [
-                                                  {
-                                                    "when": [
-                                                      "CellLastSeenUp"
-                                                    ],
-                                                    "cards": []
-                                                  },
-                                                  {
-                                                    "afterMs": 28300,
-                                                    "matchClock": true,
-                                                    "cards": []
-                                                  }
-                                                ],
-                                                "alongside": "CatchNectar"
-                                              },
-                                              {
-                                                "id": "lnc-n2a-park",
-                                                "kind": "path",
-                                                "lineId": "lnc-shot-park",
-                                                "park": true
-                                              }
-                                            ]
-                                          }
-                                        ]
-                                      }
-                                    ]
-                                  }
-                                ]
+                                "lineId": "lnc-catch-park",
+                                "park": true
                               }
                             ]
                           },
@@ -1769,7 +1775,7 @@
                               {
                                 "id": "lnc-park-timeout",
                                 "kind": "path",
-                                "lineId": "lnc-observe-park",
+                                "lineId": "lnc-catch-park",
                                 "park": true
                               }
                             ]
@@ -2104,7 +2110,10 @@
       "link-8",
       "link-9",
       "link-10",
-      "link-11"
+      "link-11",
+      "link-12",
+      "link-13",
+      "link-14"
     ],
     "parkFrom": {
       "c-mw0c4s2s-oo8yq": "lnc-observe-park",

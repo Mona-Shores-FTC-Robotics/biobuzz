@@ -50,7 +50,7 @@ HOLD_S = 0.5            # BasicDriveTeleOp.RESET_HOLD_MS: the resets and the tur
 PADS = ('DRIVER', 'OPERATOR')
 # Not in ControlScheme, but known: Display cycles the DS pages on gamepad 1's Share.
 EXTRA = {('DRIVER', 'SHARE'): 'DS_PAGE'}
-FIRE_ACTIONS = {('DRIVER', 'CHASSIS_AIM'), ('OPERATOR', 'FIRE'), ('DRIVER', 'LAUNCH_SPOT')}
+FIRE_ACTIONS = {('DRIVER', 'CHASSIS_AIM'), ('OPERATOR', 'FIRE'), ('DRIVER', 'LAUNCH_SPOT'), ('DRIVER', 'FACE_HIVE')}
 
 
 # ---- the layout that ran ------------------------------------------------------------------------
