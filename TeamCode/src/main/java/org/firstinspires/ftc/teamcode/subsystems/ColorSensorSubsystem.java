@@ -166,6 +166,18 @@ public class ColorSensorSubsystem implements Subsystem {
     public static double intakeBackFullHoldS = 0.5;
 
     /**
+     * With {@link #intakeBackCallsFull} on: the back beam calls full after {@link #intakeBackFullHoldS} only with a ball
+     * latched at the gate ({@code BeamBreakSubsystem.latchGateBall}); without one it must hold {@link #intakeBackFullNoGateS}
+     * (mentor, 6 Dec 2026: a ball at the back of the intake with nothing at the gate is a jam, not a full lane). On 19429's
+     * bench of 6 Dec 2026 20:42 the latch was set at 62 of 62 back-beam fulls, the live gate beam at about 30. Off (the
+     * shared value): the back beam alone. Needs the gate latch on; a dead gate beam only makes full slower.
+     */
+    public static boolean fullNeedsGateBall = false;
+
+    /** The back beam's hold for full with no ball latched at the gate ({@link #fullNeedsGateBall}), seconds. */
+    public static double intakeBackFullNoGateS = 2.0;
+
+    /**
      * With {@link #intakeBackCallsFull} on: the colour sensors' own full also calls full, a backup for a beam unplugged or
      * knocked out of line (mentor, 6 Dec 2026). On 19429's bench of 6 Dec 2026 20:42 the full-spot sensor called full only
      * with the back beam already held by a 4th, never with fewer (as on its bench of 2 Dec). Its flicker does no harm here:
@@ -450,6 +462,8 @@ public class ColorSensorSubsystem implements Subsystem {
     private BeamBreak laneBeam;
     /** The intake's back beam when it calls full ({@link #intakeBackCallsFull}); null otherwise. */
     private BeamBreak intakeBackBeam;
+    /** A ball latched at the gate ({@link #fullNeedsGateBall}); null when not asked. */
+    private BooleanSupplier gateBall;
     private final NectarReject reject = new NectarReject();
     /** Our alliance, for which NECTAR to reject; UNKNOWN (never rejects) until {@link #alliance} is called. */
     private Alliance alliance = Alliance.UNKNOWN;
@@ -654,7 +668,8 @@ public class ColorSensorSubsystem implements Subsystem {
 
     /** The sensors' full now, without {@link #fullHoldsUntilFeed}'s hold. */
     private boolean sensorsFull() {
-        if (intakeBackBeam != null && beamFull(intakeBackBeam, intakeBackFullHoldS)) return true;
+        if (intakeBackBeam != null && beamFull(intakeBackBeam, backHoldS(gateBall == null || gateBall.getAsBoolean(),
+                intakeBackFullHoldS, intakeBackFullNoGateS))) return true;
         if (intakeBackBeam != null && !colourBacksUpBeam) return false;
         return colourSensorsFull();
     }
@@ -675,6 +690,18 @@ public class ColorSensorSubsystem implements Subsystem {
      * Full by a beam where the 4th ball rests: blocked, and for {@code holdS} (NaN or negative: as 0, any block). A
      * null beam is never full. Pure, so a test can check it.
      */
+    static double backHoldS(boolean ballAtGate, double holdS, double noGateHoldS) {
+        return ballAtGate ? holdS : noGateHoldS;
+    }
+
+    /**
+     * Ask whether a ball is latched at the gate before the back beam calls full quickly ({@link #fullNeedsGateBall});
+     * null: never asked. Wired once by {@code Robot}.
+     */
+    public void ballAtGate(BooleanSupplier latched) {
+        this.gateBall = latched;
+    }
+
     public static boolean beamFull(BeamBreak beam, double holdS) {
         if (beam == null || !beam.blocked()) return false;
         return beam.blockedForMs() >= (holdS > 0 ? holdS * 1000.0 : 0.0);

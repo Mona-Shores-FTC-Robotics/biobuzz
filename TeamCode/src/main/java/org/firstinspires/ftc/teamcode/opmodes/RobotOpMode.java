@@ -885,6 +885,8 @@ public abstract class RobotOpMode extends OpMode {
      */
     private void logFifthByBeams() {
         log.put("/Beam/GateBallLatched", robot.beams.gateBallLatched() ? 1 : 0);
+        String latchChange = robot.beams.takeGateLatchChange();
+        if (latchChange != null) log.event("Gate beam latch " + latchChange);
         BeamBreak back = robot.beams.intakeBack();
         BeamBreak front = robot.beams.intakeFront();
         if (back == null || front == null) {

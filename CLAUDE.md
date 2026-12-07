@@ -79,7 +79,9 @@ Three layers, each written in exactly one place:
   A 5th by the intake beams (back full and the front held `fifthFrontHoldS`, `FifthByBeams`) is logged only
   (`/Lane/FifthBeams`, `/Lane/FifthBeamsWouldOut`): nothing backs it out until a log checked against video says so. With
   `BeamBreakSubsystem.latchGateBall` on (19429's), the gate beam behind the gate latches a ball held `latchGateBallAfterS`
-  until the gate opens or an eject runs, so a misaligned beam's dropouts never call a shut lane empty.
+  until the gate opens, an eject runs or it reads clear `latchGateBallEscapeS` (each latch and release in the match log), so a
+  misaligned beam's dropouts never call a shut lane empty; with `ColorSensorSubsystem.fullNeedsGateBall` on (19429's) the back
+  beam's quick full needs that latch, else it holds `intakeBackFullNoGateS`.
 - We launch only our own alliance's NECTAR. `NectarReject` treats an uncertain piece as wrong, and
   while `colorSensor.wrongNectarMayBeIn()` the feed gate stays shut to every feed (TeleOp and Auto)
   until the piece is seen leaving outward or an eject runs; never add a feed path around the gate.

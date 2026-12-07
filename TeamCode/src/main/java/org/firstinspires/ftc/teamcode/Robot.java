@@ -187,6 +187,12 @@ public class Robot {
         }
         colorSensor.intakeBackBeam(ColorSensorSubsystem.intakeBackCallsFull ? beams.intakeBack() : null);
         beams.releaseGateLatchWhile(() -> intake.requested() == IntakeSubsystem.State.OUT);
+        // And, on a robot whose line says so, a quick full needs a ball latched at the gate (a slow one does not).
+        if (ColorSensorSubsystem.fullNeedsGateBall && !BeamBreakSubsystem.latchGateBall) {
+            throw new IllegalStateException("ColorSensorSubsystem.fullNeedsGateBall is on, but BeamBreakSubsystem.latchGateBall"
+                    + " is off: turn both on in the robot's RobotDifferences line");
+        }
+        colorSensor.ballAtGate(ColorSensorSubsystem.fullNeedsGateBall ? beams::gateBallLatched : null);
         beams.watchFeeds(() -> feedGate.state() == FeedGateSubsystem.State.FEEDING, launcher::atSpeed, this::laneHolds);
         // After the colour sensor, so its stop rules read this loop's lane: they rake only while the
         // OpMode's intake takes in, the lane does not read full, no wrong NECTAR is in or going out, and

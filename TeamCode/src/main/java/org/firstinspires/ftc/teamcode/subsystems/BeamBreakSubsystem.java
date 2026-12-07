@@ -107,6 +107,13 @@ public class BeamBreakSubsystem implements Subsystem {
     public static double latchGateBallAfterS = 0.2;
 
     /**
+     * {@link #latchGateBall}'s escape: a latch whose beam has read clear this long lets go, seconds, in case it latched on
+     * something that was not a ball (mentor, 6 Dec 2026). 30: longer than any dropout with balls behind the gate on
+     * 19429's bench of 6 Dec 2026 (up to about 25 s). NaN or not positive: no escape.
+     */
+    public static double latchGateBallEscapeS = 30.0;
+
+    /**
      * With the beam behind the gate ({@link #throatBehindGate}): a volley's counted last shot
      * ({@code LaunchCards.launchAllEndAfterShots}) that comes with the beam clear less than this is early, a
      * miscounted shot with the last ball still at the gate or on its way to the wheels, and the feed goes on until
@@ -194,6 +201,8 @@ public class BeamBreakSubsystem implements Subsystem {
     private boolean gateBallLatched;
     /** When the latch last let go, ms ({@code System.nanoTime}); never yet: Long.MIN_VALUE. */
     private long latchReleasedMs = Long.MIN_VALUE;
+    /** The latch's last change, for the log ({@link #takeGateLatchChange}); null when none is waiting. */
+    private String latchChange;
     private Supplier<FeedWatch.Lane> laneHolds = () -> FeedWatch.Lane.UNKNOWN;
     private boolean started;
     private boolean wasFeeding;
@@ -260,11 +269,13 @@ public class BeamBreakSubsystem implements Subsystem {
 
     /**
      * {@link #latchGateBall}'s latch, one step: off, released (the gate open or an eject), or latched once the beam has
-     * been blocked {@code afterMs} (NaN or negative: as 0); held until released. Pure, so a test can check it.
+     * been blocked {@code afterMs} (NaN or negative: as 0); held until released, or until the beam has read clear
+     * {@code escapeMs} (not positive: never). Pure, so a test can check it.
      */
     static boolean gateLatch(boolean latched, boolean on, boolean released, boolean blocked, double blockedForMs,
-                             double afterMs) {
+                             double afterMs, double clearForMs, double escapeMs) {
         if (!on || released) return false;
+        if (latched && !blocked && escapeMs > 0 && clearForMs >= escapeMs) return false;
         return latched || (blocked && blockedForMs >= (afterMs > 0 ? afterMs : 0.0));
     }
 
@@ -307,9 +318,27 @@ public class BeamBreakSubsystem implements Subsystem {
         boolean on = latchGateBall && throatChannel != null && throatBehindGate;
         boolean released = gateOpen.getAsBoolean() || ejecting.getAsBoolean();
         boolean was = gateBallLatched;
+        double escapeMs = Double.isNaN(latchGateBallEscapeS) ? 0.0 : latchGateBallEscapeS * 1000.0;
         gateBallLatched = gateLatch(was, on, released, throat.blocked(), throat.blockedForMs(),
-                Double.isNaN(latchGateBallAfterS) ? 0.0 : latchGateBallAfterS * 1000.0);
-        if (was && !gateBallLatched) latchReleasedMs = nowMs;
+                Double.isNaN(latchGateBallAfterS) ? 0.0 : latchGateBallAfterS * 1000.0, throat.clearForMs(), escapeMs);
+        if (was && !gateBallLatched) {
+            latchReleasedMs = nowMs;
+            latchChange = !on ? null : gateOpen.getAsBoolean() ? "released: the gate opened"
+                    : ejecting.getAsBoolean() ? "released: an eject"
+                    : String.format(Locale.US, "released: the beam read clear %.0f s (escape)", latchGateBallEscapeS);
+        } else if (!was && gateBallLatched) {
+            latchChange = String.format(Locale.US, "latched: a ball held %.1f s", throat.blockedForMs() / 1000.0);
+        }
+    }
+
+    /**
+     * What {@link #latchGateBall}'s latch did since the last call ("latched: ...", "released: ..."), for the match log;
+     * null when nothing changed. Clears it.
+     */
+    public String takeGateLatchChange() {
+        String change = latchChange;
+        latchChange = null;
+        return change;
     }
 
     private static boolean broken(boolean high) {
