@@ -39,7 +39,9 @@ twice. Every other hood here keeps its one row (`SWITCH_HOLE_ROWS` in `parts.py`
 ## Hood T: F one degree more upright, for 40 to 62 in (7 Dec 2026)
 
 **An experiment: K stays on the robots until T has beaten it there.** On T a POLLEN crosses the crease, which it
-does not on K, where POLLEN is 32 of 32 and 36 of 36; `doc/robot-todo.md` has the check on 19429's F that comes
+does not on K, where POLLEN is 32 of 32 and 36 of 36. A POLLEN 3 mm either way first touches anywhere from the
+crease itself to 22 mm under it, so unless every POLLEN's rub runs past the crease, they leave off two faces 3°
+apart, which is more than T's whole band of settings; F's 90% against K's 68 of 68 may be that. `doc/robot-todo.md` has the check on 19429's F that comes
 before fitting T. `print/T_two_zone_14p5_under_17p5deg_crease_30mm.stl`, lettered HOOD T, 14.5°/17.5°, 7 DEC 2026: 14.5°
 under NECTAR, 17.5° under POLLEN, the crease where F has it, 30 mm under the lip. It has not been on a robot.
 
@@ -58,7 +60,8 @@ What it is built on, all from 20245's LAUNCHING DATA sheet of 5 and 6 Dec 2026 a
 - **F's crease, 25 mm higher, is the only other one tried.** 19429 scores both pieces at about 90% at one setting
   on F, the table plus 115 (5 Dec), near where the model puts the middle of F's shared band at 52 in (plus 105).
   That is one robot at one range, not a comparison on one robot: it supports the higher crease and does not prove
-  it.
+  it. The mentor who ran that test asked for the next hood to shoot slightly higher than F, whose angle was "too
+  aggressive": T is that, F's crease with both faces one degree more upright.
 - **POLLEN's face can be no flatter than 17.5° from 40 in.** K's POLLEN went 32 of 32 at 40 in and 36 of 36 at
   53 in (Tests 15 and 16); J's 18.5°, F's too, could not make 40 in at any setting.
 
