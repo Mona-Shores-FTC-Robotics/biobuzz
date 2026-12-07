@@ -276,6 +276,8 @@ operator's seat and from the coach's spot.
 - [ ] 19429: realign the gate beam behind the gate (it read clear up to 15 s with balls behind it). With 4 behind the
       shut gate the light is never white (`/Beam/GateBallLatched` 1), and a volley still ends once the lane is empty.
 - [ ] 19429: unplug the back beam, feed 4: the full spot still calls full (`colourBacksUpBeam`).
+- [ ] 19429: the match log's "Gate beam latch" events: every "latched" a real ball, and no "released: ... (escape)" with
+      balls behind the gate. Unplug the gate beam, feed 4: full still comes, 2 s after the 4th (`fullNeedsGateBall`).
 
 ## Shadow lane FULL and 5th guard, log only (6 Dec 2026; PR: lane FULL shadow)
 

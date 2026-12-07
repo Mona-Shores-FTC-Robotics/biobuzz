@@ -239,6 +239,11 @@ public final class RobotDifferences {
                         + " the shut gate, the lane called empty (white) with 4 in (mentor, 6 Dec 2026). Realign it too",
                 () -> BeamBreakSubsystem.latchGateBall = true);
         differs(RobotIdentity.TEAM_19429,
+                "A quick full (the back beam 0.5 s) needs a ball latched at the gate, else the back beam must hold 2 s: a"
+                        + " ball at the back with nothing at the gate is a jam (mentor, 6 Dec 2026; the latch was set at 62 of"
+                        + " 62 back-beam fulls on the 20:42 bench)",
+                () -> ColorSensorSubsystem.fullNeedsGateBall = true);
+        differs(RobotIdentity.TEAM_19429,
                 "Auto volleys feed until the gate beam says the lane is empty, the set time only a 4 s backstop"
                         + " (was 2.4, the preloads' 2.8): the beam already ends a volley whose lane is empty, so the"
                         + " thin timer only ever cut volleys with balls still coming (R-RightUnderHive 3 Dec 21:21:"

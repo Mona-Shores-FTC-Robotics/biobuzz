@@ -54,10 +54,22 @@ public class BeamFullAndFifthTest {
 
     @Test
     public void theGateLatchHoldsABallUntilTheGateOpensOrAnEject() {
-        assertFalse("a flicker", BeamBreakSubsystem.gateLatch(false, true, false, true, 100, 200));
-        assertTrue("one ball, 0.2 s", BeamBreakSubsystem.gateLatch(false, true, false, true, 200, 200));
-        assertTrue("held through a dropout", BeamBreakSubsystem.gateLatch(true, true, false, false, 0, 200));
-        assertFalse("the gate opens", BeamBreakSubsystem.gateLatch(true, true, true, true, 5000, 200));
-        assertFalse("switch off", BeamBreakSubsystem.gateLatch(true, false, false, true, 5000, 200));
+        assertFalse("a flicker", BeamBreakSubsystem.gateLatch(false, true, false, true, 100, 200, 0, 30000));
+        assertTrue("one ball, 0.2 s", BeamBreakSubsystem.gateLatch(false, true, false, true, 200, 200, 0, 30000));
+        assertTrue("held through a 25 s dropout", BeamBreakSubsystem.gateLatch(true, true, false, false, 0, 200, 25000, 30000));
+        assertFalse("the escape: clear 30 s", BeamBreakSubsystem.gateLatch(true, true, false, false, 0, 200, 30000, 30000));
+        assertTrue("no escape set", BeamBreakSubsystem.gateLatch(true, true, false, false, 0, 200, 99000, Double.NaN));
+        assertFalse("the gate opens", BeamBreakSubsystem.gateLatch(true, true, true, true, 5000, 200, 0, 30000));
+        assertFalse("switch off", BeamBreakSubsystem.gateLatch(true, false, false, true, 5000, 200, 0, 30000));
+    }
+
+    @Test
+    public void aQuickFullNeedsABallAtTheGate() {
+        assertTrue(ColorSensorSubsystem.beamFull(beamBrokenFor(500),
+                ColorSensorSubsystem.backHoldS(true, 0.5, 2.0)));
+        assertFalse("the back held 0.5 s, nothing at the gate: a jam, not full", ColorSensorSubsystem.beamFull(beamBrokenFor(500),
+                ColorSensorSubsystem.backHoldS(false, 0.5, 2.0)));
+        assertTrue("held 2 s: full even with a dead gate beam", ColorSensorSubsystem.beamFull(beamBrokenFor(2000),
+                ColorSensorSubsystem.backHoldS(false, 0.5, 2.0)));
     }
 }
