@@ -2,8 +2,10 @@ package org.firstinspires.ftc.teamcode.opmodes;
 
 import static org.junit.Assert.assertEquals;
 
+import org.firstinspires.ftc.teamcode.subsystems.LaunchSpeedTable;
 import org.firstinspires.ftc.teamcode.subsystems.LauncherSubsystem;
 import org.junit.After;
+import org.junit.Before;
 import org.junit.Test;
 
 /** The TeleOp's automatic NECTAR boost: off by default, guarded, and never added to the operator's own boost. */
@@ -20,8 +22,17 @@ public class NectarInLaneBoostTest {
             LauncherSubsystem.nectarBoostRow4RangeIn, LauncherSubsystem.nectarBoostRow4TicksPerSecond,
             LauncherSubsystem.nectarBoostRow5RangeIn, LauncherSubsystem.nectarBoostRow5TicksPerSecond};
 
+    private final double savedCap = LaunchSpeedTable.capRangeIn;
+
+    /** No range cap unless a test sets one, so the rows' own ends are what is tested. */
+    @Before
+    public void noCap() {
+        LaunchSpeedTable.capRangeIn = Double.NaN;
+    }
+
     @After
     public void restore() {
+        LaunchSpeedTable.capRangeIn = savedCap;
         LauncherSubsystem.nectarInLaneBoostTicksPerSecond = saved;
         LauncherSubsystem.nectarBoostTicksPerSecond = savedHeld;
         LauncherSubsystem.nectarBoostRow1RangeIn = savedRows[0];
@@ -109,6 +120,20 @@ public class NectarInLaneBoostTest {
         assertEquals(100.0, LauncherSubsystem.nectarBoost(Double.NaN), EPS);
         LauncherSubsystem.nectarBoostTicksPerSecond = 0.0;
         assertEquals(0.0, LauncherSubsystem.nectarBoost(50.0), EPS);
+    }
+
+    @Test
+    public void pastTheCapTheBoostIsTheCapsBoost() {
+        LauncherSubsystem.nectarInLaneBoostTicksPerSecond = 100.0;
+        LauncherSubsystem.nectarBoostTicksPerSecond = 100.0;
+        rows(40, 80, 45, 70, 50, 60, 62, 20);
+        LaunchSpeedTable.capRangeIn = 60.0;
+        double atCap = 60.0 + (20.0 - 60.0) * (10.0 / 12.0);
+        assertEquals(atCap, LauncherSubsystem.nectarInLaneBoost(60.0), 1e-9);
+        assertEquals(atCap, LauncherSubsystem.nectarInLaneBoost(62.0), 1e-9);
+        assertEquals("a far bad pose too", atCap, LauncherSubsystem.nectarInLaneBoost(200.0), 1e-9);
+        assertEquals(atCap, LauncherSubsystem.nectarBoost(70.0), 1e-9);
+        assertEquals("closer is untouched", 60.0, LauncherSubsystem.nectarInLaneBoost(50.0), 1e-9);
     }
 
     @Test

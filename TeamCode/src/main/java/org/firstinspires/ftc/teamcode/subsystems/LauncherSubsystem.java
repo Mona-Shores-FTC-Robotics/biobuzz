@@ -276,6 +276,7 @@ public class LauncherSubsystem implements Subsystem {
     /** The boost rows' answer at {@code rangeIn}, or {@code flat} where they give none; 0 while {@code flat} is. */
     private static double byRange(double rangeIn, double flat) {
         if (!(flat > 0.0)) return 0.0;
+        rangeIn = LaunchSpeedTable.capped(rangeIn);
         BOOST_RANGES[0] = nectarBoostRow1RangeIn;
         BOOSTS[0] = nectarBoostRow1TicksPerSecond;
         BOOST_RANGES[1] = nectarBoostRow2RangeIn;
