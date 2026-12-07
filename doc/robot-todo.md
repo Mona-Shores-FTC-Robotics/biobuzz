@@ -53,7 +53,26 @@ says what it decides. Take a line off here when its item below is done.
       **Stop:** shots from 34 in arrive too flat → hood B; a POLLEN clears or clips the lip → hood C; a NECTAR is
       short or long at POLLEN's speed → say by how many ticks/s on the PR.
 
-## The two-zone hoods E and F, the lower lip and the switch holes (4 Dec 2026, 20245, HIVE upright; `cad/launcher-hood/`, hood F first)
+## Hood T (7 Dec 2026, 20245 first, HIVE upright, feed 2600, no leaves; `cad/launcher-hood/`; every test a row in LAUNCHING DATA)
+
+- [ ] **Before T is printed, or while it prints: where NECTAR's scuff ends on K.** Measure down K's face from the
+      lip to the top of NECTAR's mark. **Good (T's case holds):** the mark reaches the bend, 55 mm under the lip,
+      or passes it. **Stop:** it ends clearly below the bend → say the number on the PR; something other than the
+      bend costs NECTAR its speed on K, and T is not the fix.
+- [ ] **T's POLLEN is K's.** POLLEN only, 4 a volley, at K's speeds (robot offset +65): 8 volleys at 40 in and 8 at
+      53 in. **Good:** as K, 30 of 32 or better at each. **Stop:** short or long at either → trim in 20s to the
+      best, and say both speeds.
+- [ ] **T: a mixed load at one speed.** PPNP, NECTAR **without** the boost, 7 volleys each at 40, 53 and 62 in, at
+      the POLLEN speed just found. **Good:** NECTAR in at 40 and 53 in with POLLEN holding. **Stop:** NECTAR short
+      at 53 in → trim up in 10s to the first speed NECTAR goes in and say whether POLLEN still holds there; that is
+      the shared speed or there is none. At 62 in NECTAR is expected short without the boost.
+- [ ] **T: the NECTAR boost by range.** A NECTAR alone, from 40, 53 and 62 in: the least boost that puts it in and
+      the most before it goes over. **Good:** the middles (the model: about +30, +70 and +95) go into
+      `LauncherSubsystem.nectarBoostTicksPerSecond`, by range if they differ by more than 30, in their own PR.
+- [ ] **Under 18 in.** **Good:** 17.95 in or less at T's lip, the turret at every angle. **Stop:** more → sand the
+      top flat until it is, and say how much came off.
+
+## The two-zone hoods E and F, the lower lip and the switch holes (4 Dec 2026, 20245, HIVE upright; `cad/launcher-hood/`, hood F first; superseded by Hood T above: C is off the robots, and the wear-mark check and F's setting below are not to be run)
 
 - [ ] **The old hood C's wear marks, before it comes off.** Measure down the face from the lip to the top and bottom
       of each mark. **Good:** the upper (POLLEN) mark ends above 31 mm and its top stops 4 mm or more short of the

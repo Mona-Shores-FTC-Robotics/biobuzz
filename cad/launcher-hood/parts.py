@@ -70,11 +70,20 @@ TWO_ZONE = {
     # every exit steeper than flight.py has it, and a steeper zone under NECTAR (D, E) then costs speed.
     "F": dict(lower=15.5, upper=18.5, crease=CREASE_H,
               upper_through=(FACE_S_AT_345[15.5] + math.tan(math.radians(15.5)) * (CREASE_H - FACE_H_REF), CREASE_H)),
+    # Hood T (7 Dec 2026): F with both faces 1 degree more upright, the crease where F has it. Pieces rise up the
+    # lane's centre (the turret's 180 degree shots), so F's crease is not where the comment above put it for the
+    # reason given there, but it is the one crease measured to keep the two pieces apart: 19429 scores both at one
+    # speed on F, where 20245's J and K (the same leans, creased 55 mm under the lip) needed NECTAR 50 to 140
+    # ticks/s more than a flat face of NECTAR's lean does, the speeds of a NECTAR leaving off the upper face
+    # (LAUNCHING DATA Tests 5, 6, 10, 14, 17 to 20). 17.5 degrees is the flattest POLLEN face seen to score from
+    # 40 in (K, Tests 15 and 16); J's 18.5 could not.
+    "T": dict(lower=14.5, upper=17.5, crease=CREASE_H,
+              upper_through=(-50.0 + math.tan(math.radians(14.5)) * (CREASE_H - FACE_H_REF), CREASE_H)),
 }
 NAMES.update({"D": "D_two_zone_13p5_under_15p5deg", "E": "E_two_zone_13p5_under_17deg",
-              "F": "F_two_zone_15p5_under_18p5deg"})
+              "F": "F_two_zone_15p5_under_18p5deg", "T": "T_two_zone_14p5_under_17p5deg_crease_30mm"})
 LABELS.update({"D": "D Two-zone, 13.5° under 15.5°", "E": "E Two-zone, 13.5° under 17°",
-               "F": "F Two-zone, 15.5° under 18.5°"})
+               "F": "F Two-zone, 15.5° under 18.5°", "T": "T Two-zone, 14.5° under 17.5°"})
 HOODS = LEANS_DEG + tuple(TWO_ZONE)   # every hood this file builds: a flat hood is named by its lean
 # The lip. The 18 in limit is 457.2 mm and the CAD had the lip 7.3 mm under it at 449.9, but with hood C fitted
 # the robot measured 18.0 to 18.1 in at the lip (mentor, 4 Dec 2026): 7 to 10 mm more than the CAD, cause not
@@ -99,9 +108,10 @@ SWITCH_HOLE_DEPTH = 10.0     # the hood is 18 mm thick there: 8 mm is left to th
 # from in front of the robot, centred on the sloped top. On the back, small and out of the way, which hood this
 # is, its lean and its revision. A change to any hood's shape changes REVISION.
 REVISION = "4 DEC 2026"
+REVISIONS = {"T": "7 DEC 2026"}   # a hood drawn later carries its own date
 TEXT_DEPTH = 1.0
 TEXT_TOLERANCE = 0.02        # how far a letter's flats may stand off its true curve
-LETTER = {14.0: "A", 12.5: "B", 15.5: "C", "D": "D", "E": "E", "F": "F"}
+LETTER = {14.0: "A", 12.5: "B", 15.5: "C", "D": "D", "E": "E", "F": "F", "T": "T"}
 # the top's lines, back one first: the text, its capital height and the widest it may be; and the gap between them
 TOP_NAME = (("MONA SHORES", 9.0, 72.0), ("FTC", 8.0, 30.0))
 TOP_NAME_GAP = 3.0
@@ -247,7 +257,7 @@ def prism(fr, profile, l0, l1):
 def revision_lines(lean):
     """Which hood, its lean and its revision, as the back's three lines: "HOOD F", "15.5°/18.5°", "4 DEC 2026"."""
     z = TWO_ZONE.get(lean)
-    return ("HOOD " + LETTER[lean], "%g°/%g°" % (z["lower"], z["upper"]) if z else "%g°" % lean, REVISION)
+    return ("HOOD " + LETTER[lean], "%g°/%g°" % (z["lower"], z["upper"]) if z else "%g°" % lean, REVISIONS.get(lean, REVISION))
 
 
 def fewer_points(loop, tolerance):
