@@ -192,8 +192,12 @@ public final class RobotDifferences {
 
 
         differs(RobotIdentity.TEAM_19429,
-                "Feed gate blocks at 0.35, not the shared 0.82 (mentor, 5 Dec 2026; 0.5 earlier that day, 0.75 from 1 Dec)",
-                () -> FeedGateSubsystem.blockingPosition = 0.35);
+                "Feed gate blocks at 0.34 and opens to feed at 0.8, not the shared 0.82 and 1.0 (mentor, 6 Dec 2026: set"
+                        + " on Panels in the Basic Drive bench of 20:42; 0.35 from 5 Dec, 0.5 earlier that day, 0.75 from 1 Dec)",
+                () -> {
+                    FeedGateSubsystem.blockingPosition = 0.34;
+                    FeedGateSubsystem.feedingPosition = 0.8;
+                });
         differs(RobotIdentity.TEAM_19429,
                 "Launch speed +115 ticks/s over the table, on every launch, TeleOp and Auto: hood F fitted, POLLEN and"
                         + " NECTAR both about 90% in at +115 (Chad, 5 Dec 2026; the operator's trim climbed to +115 to +135"
