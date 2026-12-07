@@ -425,16 +425,18 @@ public final class RobotDifferences {
                         + " as the operator's Cross (mentor, 7 Dec 2026)",
                 () -> LauncherSubsystem.nectarInLaneBoostTicksPerSecond = 100.0);
         differs(RobotIdentity.TEAM_20245,
-                "NECTAR boost rows from hood K alone, measured tonight (mentor, 7 Dec 2026): 35 in +100 (POLLEN and NECTAR"
-                        + " in), 40 in +80 and 45 in +70 from the drive team's PPNP trims. Straight lines between; past 45 in"
-                        + " held at +70 out to the 60 in cap. The 50 and 62 in rows from before K (LAUNCHING DATA, 6 Dec) are"
-                        + " dropped: a boost measured over another hood's POLLEN speed does not carry over",
+                "NECTAR boost rows, hood K (mentor, 7 Dec 2026): 35 in +100 (POLLEN and NECTAR in), 40 in +80 and 45 in"
+                        + " +70 from the drive team's PPNP trims; 60 in +20, which looked right on K; 53 in +50, the mentor's"
+                        + " pick between them, to check. Straight lines between; held at +20 past 60 in (the cap). The 50 and"
+                        + " 62 in rows from before K (LAUNCHING DATA, 6 Dec) are gone",
                 () -> {
                     LauncherSubsystem.nectarBoostRow5TicksPerSecond = 100.0;
                     LauncherSubsystem.nectarBoostRow1TicksPerSecond = 80.0;
                     LauncherSubsystem.nectarBoostRow2TicksPerSecond = 70.0;
-                    LauncherSubsystem.nectarBoostRow3TicksPerSecond = Double.NaN;
-                    LauncherSubsystem.nectarBoostRow4TicksPerSecond = Double.NaN;
+                    LauncherSubsystem.nectarBoostRow3RangeIn = 53.0;
+                    LauncherSubsystem.nectarBoostRow3TicksPerSecond = 50.0;
+                    LauncherSubsystem.nectarBoostRow4RangeIn = 60.0;
+                    LauncherSubsystem.nectarBoostRow4TicksPerSecond = 20.0;
                 });
         differs(RobotIdentity.TEAM_20245,
                 "A LaunchAll waits for the robot at its spot: no gate on the approach. On hood K the shots"
