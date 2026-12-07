@@ -279,6 +279,10 @@ operator's seat and from the coach's spot.
 - [ ] 3 balls in, wait 10 s: never green. Drive intake-first into a ball at the wall with 3 in: note whether it goes green.
 - [ ] A 5th fed in by hand with 4 held: the log says "5th piece by the intake beams (log only)". Film it; the back-out
       (`/Lane/FifthBeamsWouldOut`) is turned on only once every such event in a filmed log is a real 5th.
+- [ ] **Automatic NECTAR boost (`LauncherSubsystem.nectarInLaneBoostTicksPerSecond`; 20245 at +100 from 7 Dec 2026):** in Basic Drive
+      shoot mixed volleys (1 to 2 NECTAR with POLLEN) and watch for "NECTAR in the lane: automatic boost +100" on the Match page
+      and in the log. Note in / long for POLLEN and NECTAR apart, then five at 0 (Panels) to compare; lower the
+      `RobotDifferences` line to what NECTAR needs, or 0 if POLLEN gets worse.
 - [ ] **Bench: Lane Full backs a 5th out by itself** (`LaneFullBench.backOutFifth`, 7 Dec 2026): with 4 held, push a 5th in.
       The roller runs out (stars stopped) until the front beam clears, at most 1 s; the DS counts "seen" and "backed out".
       Check the 5th leaves and the 4th stays. The light may drop FULL for about 0.5 s (a back-out is an eject), then

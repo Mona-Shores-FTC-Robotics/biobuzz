@@ -174,6 +174,17 @@ public final class LaneTracker {
     }
 
     /** Slot {@code i}, 0 the front; null when empty. */
+    /**
+     * {@code alliance}'s own NECTAR in any slot, as the lane last saw it; no alliance: false. An UNKNOWN piece never counts.
+     */
+    public boolean holdsOwnNectar(org.firstinspires.ftc.teamcode.util.Alliance alliance) {
+        Piece ours = alliance == org.firstinspires.ftc.teamcode.util.Alliance.RED ? Piece.RED_NECTAR
+                : alliance == org.firstinspires.ftc.teamcode.util.Alliance.BLUE ? Piece.BLUE_NECTAR : null;
+        if (ours == null) return false;
+        for (int i = 0; i < SLOTS; i++) if (slot(i) == ours) return true;
+        return false;
+    }
+
     public Piece slot(int i) {
         return i >= 0 && i < count ? slots[i] : null;
     }

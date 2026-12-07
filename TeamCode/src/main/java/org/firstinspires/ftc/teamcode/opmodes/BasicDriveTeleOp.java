@@ -323,6 +323,8 @@ public class BasicDriveTeleOp extends RobotOpMode {
     /** The operator's NECTAR boost in the launch speed this loop, ticks/s: 0 unless the button is held. */
     private double nectarBoostTps;
     private boolean nectarBoostHeld;
+    /** Our NECTAR in the lane, as last decided outside a feed ({@code LauncherSubsystem.nectarInLaneBoost()}). */
+    private boolean nectarInLane;
     /** The boost in the launch speed last sent to the wheels ({@link #sendLaunchSpeed()}). */
     private double sentNectarBoostTps;
     /** This fire hold has had its arc-refusal rumble: once per hold, however often the arc flaps. */
@@ -630,13 +632,29 @@ public class BasicDriveTeleOp extends RobotOpMode {
      */
     private void updateNectarBoost() {
         boolean held = controls.held(Action.NECTAR_BOOST);
-        nectarBoostTps = held ? LauncherSubsystem.nectarBoost() : 0.0;
+        // Our NECTAR in the lane: decided before a feed and kept through it, so one volley has one speed.
+        if (robot.feeder.state() != FeederSubsystem.State.FEED) {
+            boolean inLane = LauncherSubsystem.nectarInLaneBoost() > 0.0
+                    && robot.colorSensor.lane().holdsOwnNectar(setup.alliance());
+            if (inLane != nectarInLane) {
+                nectarInLane = inLane;
+                log.event(inLane ? String.format(Locale.US, "NECTAR in the lane: automatic boost +%.0f ticks/s",
+                        LauncherSubsystem.nectarInLaneBoost()) : "NECTAR in the lane: automatic boost off");
+            }
+        }
+        nectarBoostTps = boostFor(held ? LauncherSubsystem.nectarBoost() : 0.0,
+                nectarInLane ? LauncherSubsystem.nectarInLaneBoost() : 0.0);
         if (held != nectarBoostHeld) {
             nectarBoostHeld = held;
             log.event(held ? String.format(Locale.US, "NECTAR boost held: +%.0f ticks/s, launch speed %.0f%s",
                     nectarBoostTps, launchSpeed(), nectarBoostTps > 0.0 ? "" : " (the boost is 0: the button does nothing)")
                     : String.format(Locale.US, "NECTAR boost let go: launch speed %.0f", launchSpeed()));
         }
+    }
+
+    /** The boost a launch takes: the operator's held one or the lane's automatic one, whichever is bigger; never both. Pure. */
+    static double boostFor(double heldTps, double inLaneTps) {
+        return Math.max(Math.max(0.0, heldTps), Math.max(0.0, inLaneTps));
     }
 
     /**
@@ -1164,7 +1182,7 @@ public class BasicDriveTeleOp extends RobotOpMode {
         // Only with the turret's controls on the gamepad: locked forward there is no aim trim to set.
         if (!TurretSubsystem.lockedForward) display.line(aimTrimLine(aimer.trimDeg()));
         display.line(launchTrimLine(launcherTrimTps));
-        if (nectarBoostHeld) display.line(nectarBoostLine(nectarBoostTps));
+        if (nectarBoostHeld || nectarInLane) display.line(nectarBoostLine(nectarBoostTps));
         if (robot.launcher.shotJustDetected()) {
             volley.shot(secondsSincePlay(), shotRangeIn(), preDipLeftTps, preDipRightTps,
                     FeederSubsystem.encoderFitted ? robot.feeder.ticksPerSecond() : Double.NaN);
