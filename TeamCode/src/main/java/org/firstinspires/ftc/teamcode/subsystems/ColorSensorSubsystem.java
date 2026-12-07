@@ -148,6 +148,41 @@ public class ColorSensorSubsystem implements Subsystem {
     public static boolean fullSpotOrEntranceFull = false;
 
     /**
+     * The intake's back beam ({@code BeamBreakSubsystem.intakeBackFitted}), where the 4th ball rests, calls the lane full
+     * instead of the colour sensors: blocked for {@link #intakeBackFullHoldS} (mentor, 6 Dec 2026). 19429's Basic Drive of
+     * 6 Dec 20:42, balls fed one at a time: balls 1 to 3 blip it 0.15 to 0.4 s as they roll through, the 4th holds it
+     * blocked 2 to 18 s until the gate opens, while the full-spot sensor dropped FULL about 8 times in 30 s with the ball
+     * still. The colour sensors keep colours, the lane count, the NECTAR reject and their own logged full. A lane beam,
+     * if fitted, must still agree, and {@link #fullHoldsUntilFeed} holds it as it holds the sensors'. Off (the shared
+     * value): the colour sensors call full. A {@code RobotDifferences} line turns it on; {@code Robot} then fails loudly
+     * without the beam. Read at construction: a Panels flip takes the next INIT.
+     */
+    public static boolean intakeBackCallsFull = false;
+
+    /**
+     * How long the back beam must stay blocked for full ({@link #intakeBackCallsFull}), seconds. 0.5: longer than any ball
+     * passing it (0.4 s at most on 19429's bench of 6 Dec 2026), far shorter than a 4th ball resting there (2 s and up).
+     */
+    public static double intakeBackFullHoldS = 0.5;
+
+    /**
+     * With {@link #intakeBackCallsFull} on: the colour sensors' own full also calls full, a backup for a beam unplugged or
+     * knocked out of line (mentor, 6 Dec 2026). On 19429's bench of 6 Dec 2026 20:42 the full-spot sensor called full only
+     * with the back beam already held by a 4th, never with fewer (as on its bench of 2 Dec). Its flicker does no harm here:
+     * the beam holds full, and {@link #fullHoldsUntilFeed} holds a full the sensor called. Off (the shared value): the beam
+     * alone; a robot whose colour sensors never see the 4th ball (20245's entrance sensor) leaves it off.
+     */
+    public static boolean colourBacksUpBeam = false;
+
+    /**
+     * The log-only 5th by the intake beams ({@code /Lane/FifthBeams}): the back beam full as {@link #intakeBackFullHoldS}
+     * and the front beam blocked this long too, seconds. On 19429's bench of 6 Dec 2026 the front beam was never blocked
+     * over 0.15 s alone, only with a 4th resting at the back: a 5th in the intake, held up to 18 s (G407: more than 4 is a
+     * foul). Nothing acts on it; {@code /Lane/FifthBeamsWouldOut} says when a back-out would have run.
+     */
+    public static double fifthFrontHoldS = 0.3;
+
+    /**
      * Once full, the lane stays full until the feed gate opens or an eject runs, whatever the sensors say after
      * (mentor, 2 Dec 2026). A piece leaves the lane only through the gate or an eject, so a full lane cannot empty
      * by itself; but a piece can roll off the sensor that called it. 19429's R-Solo of 1 Dec 22:10: the entrance
@@ -413,6 +448,8 @@ public class ColorSensorSubsystem implements Subsystem {
     private NectarReject.Sighting fullSpotSighting = NectarReject.Sighting.NOTHING;
     /** The lane beam ({@code BeamBreakSubsystem.lane()}); null while none is fitted, and full is the colour sensor's alone. */
     private BeamBreak laneBeam;
+    /** The intake's back beam when it calls full ({@link #intakeBackCallsFull}); null otherwise. */
+    private BeamBreak intakeBackBeam;
     private final NectarReject reject = new NectarReject();
     /** Our alliance, for which NECTAR to reject; UNKNOWN (never rejects) until {@link #alliance} is called. */
     private Alliance alliance = Alliance.UNKNOWN;
@@ -617,13 +654,43 @@ public class ColorSensorSubsystem implements Subsystem {
 
     /** The sensors' full now, without {@link #fullHoldsUntilFeed}'s hold. */
     private boolean sensorsFull() {
+        if (intakeBackBeam != null && beamFull(intakeBackBeam, intakeBackFullHoldS)) return true;
+        if (intakeBackBeam != null && !colourBacksUpBeam) return false;
+        return colourSensorsFull();
+    }
+
+    /** The colour sensors' full: the full spot's where it is fitted (or the entrance's too), else the entrance's. */
+    private boolean colourSensorsFull() {
         if (fullSpotSensor == null) return laneFull.full();
         return fullSpotLaneFull.full() || (fullSpotOrEntranceFull && laneFull.full());
     }
 
     /** Either colour sensor sees a piece under it now: the entrance's, or the full spot's where it is fitted. */
     private boolean anyPiecePresent() {
-        return laneFull.present() || (fullSpotSensor != null && fullSpotLaneFull.present());
+        return laneFull.present() || (fullSpotSensor != null && fullSpotLaneFull.present())
+                || (intakeBackBeam != null && intakeBackBeam.blocked());
+    }
+
+    /**
+     * Full by a beam where the 4th ball rests: blocked, and for {@code holdS} (NaN or negative: as 0, any block). A
+     * null beam is never full. Pure, so a test can check it.
+     */
+    public static boolean beamFull(BeamBreak beam, double holdS) {
+        if (beam == null || !beam.blocked()) return false;
+        return beam.blockedForMs() >= (holdS > 0 ? holdS * 1000.0 : 0.0);
+    }
+
+    /**
+     * Call full by the intake's back beam from now on ({@link #intakeBackCallsFull}); null keeps the colour sensors.
+     * Wired once by {@code Robot}, which updates the beams before this subsystem.
+     */
+    public void intakeBackBeam(BeamBreak beam) {
+        this.intakeBackBeam = beam;
+    }
+
+    /** Whether the intake's back beam calls full ({@link #intakeBackBeam}). */
+    public boolean usesIntakeBackBeam() {
+        return intakeBackBeam != null;
     }
 
     /**
@@ -967,13 +1034,14 @@ public class ColorSensorSubsystem implements Subsystem {
         if (fullSpotSensor != null) {
             display.status("Full-spot sensor", fullSpotAllZero() ? Display.Level.WARN : Display.Level.OK, fullSpotAllZero()
                     ? "reads all zero: unplugged?"
-                    : String.format(Locale.US, "calls full · brightness %.3f · %s · entrance alone would say %s",
+                    : String.format(Locale.US, (intakeBackBeam != null ? "logged" : "calls full") + " · brightness %.3f · %s · entrance alone would say %s",
                     fullSpotAlpha, fullSpotLaneFull.full() ? "FULL" : fullSpotLaneFull.present()
                             ? String.format(Locale.US, "piece held %.0f ms", fullSpotLaneFull.heldWhileIntakingMs()) : "nothing",
                     laneFull.full() ? "FULL" : "not full"));
         }
         display.status("Lane", Display.Level.OK,
-                (full() ? (fullSpotSensor != null ? "FULL (the full-spot sensor)"
+                (full() ? (intakeBackBeam != null ? "FULL (the intake's back beam)"
+                        : fullSpotSensor != null ? "FULL (the full-spot sensor)"
                         : laneBeam == null ? "FULL (a piece held under the sensor)" : "FULL (sensor and lane beam)")
                         : colourFull() ? "room: a piece held at the entrance, lane beam clear"
                         : laneFull.present() ? String.format(Locale.US, "piece under the sensor, %.0f ms",
