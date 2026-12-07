@@ -21,7 +21,7 @@ public final class RSoloAuto {
     public static final String SOURCE = "r-solo.pp";
 
     /** When the .pp was saved, Michigan time (empty if unknown); the OpMode's name on the Driver Station ends with it. */
-    public static final String SAVED = "12-06|6:01PM";
+    public static final String SAVED = "12-06|7:33PM";
 
     /** Registered robot commands this Auto uses; checked when the OpMode initialises. */
     public static final String[] COMMANDS = {"CallNectar", "CatchNectar", "LaunchAll", "LaunchAllAimed", "LaunchOneAimed", "PickFlower", "SpinUp"};
@@ -167,12 +167,12 @@ public final class RSoloAuto {
                                                         kit.afterMs(750).then(
                                                                 kit.guarded("Timed out", soloLeftAimedToRightParkWallPath, 2.6,
                                                                         kit.path("SOLO_LEFT_AIMED to RIGHT_PARK_WALL", soloLeftAimedToRightParkWallPath, 2.6))))),
-                                                kit.route("NECTAR", 1, () -> kit.command("CallNectar")),
                                                 kit.route("NECTAR", 1, () -> kit.path("to NECTAR_LEFT_CATCH", toNectarLeftCatch, 0.9)),
                                                 kit.route("NECTAR", 1, () -> kit.firstOf("LEFT CELL still up?",
                                                         kit.when("CellLastSeenUp").then(
                                                                 kit.guarded("If CellLastSeenUp", nectarLeftCatchToRightParkWall, 2.5,
                                                                         kit.commandAwayFromPark("LaunchAllAimed"),
+                                                                        kit.command("CallNectar"),
                                                                         kit.firstOf("Hold for the human player's NECTAR, intake on: until it is in, at most 1.5 s", kit.command("CatchNectar"),
                                                                                 kit.afterMs(1500),
                                                                                 kit.when("NectarIn").then(

@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "timestamp": "2026-12-06T23:01:18.931Z",
+  "timestamp": "2026-12-07T00:33:14.734Z",
   "startPoint": {
     "x": 55.6,
     "y": 7.7,
@@ -1482,11 +1482,6 @@
                     "label": "ON",
                     "cards": [
                       {
-                        "id": "c-rsn-callnectar",
-                        "kind": "action",
-                        "name": "CallNectar"
-                      },
-                      {
                         "id": "c-mw2z8m8r-obclc",
                         "kind": "path",
                         "lineId": "line-mw2z8m8r-d4cyle",
@@ -1506,6 +1501,11 @@
                                 "id": "c-mw2h249a-p5yh3",
                                 "kind": "action",
                                 "name": "LaunchAllAimed"
+                              },
+                              {
+                                "id": "c-rsn-callnectar",
+                                "kind": "action",
+                                "name": "CallNectar"
                               },
                               {
                                 "id": "c-rsn-hold",
