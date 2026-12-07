@@ -1,4 +1,4 @@
-# Launcher hoods A, B and C, and the two-zone hoods D, E, F and T
+# Launcher hoods A, B and C, and the two-zone hoods D, E, F, T and K
 
 The competition hoods for the launcher as it is since the NECTAR launch guide v3 (`cad/feed-centering/`). Each is the
 hood both robots ran at Fruitport (`Hood 13 deg`) with a **flat face carried up to 445.9 mm**, in one of three
@@ -25,6 +25,16 @@ The Fruitport hood on the same scale: 13°, lip 30.3 mm behind the axis at 432.5
 ![Hood A on its centre line with both pieces, and between the side plates](section.png)
 
 ![The three hoods, and how each lies on the printer](views.png)
+
+## Hood K, reprinted with three rows of switch holes (7 Dec 2026)
+
+`print/K_two_zone_14p5_under_17p5deg_crease_55mm.stl`, lettered HOOD K, 14.5°/17.5°, 7 DEC 2026. The hood fitted on
+20245 since 6 Dec (14.5° under 17.5°, creased 55 mm under the lip; drawn on branch `claude/launcher-hood-g`, where
+its back reads 6 DEC 2026), with two more rows of the home switch's two 2.7 mm holes above the first, on goBILDA's
+8 mm grid: six holes, 16 mm apart across, at 358.8, 366.8 and 374.8 mm up, each 10 mm deep and blind (18 to 22 mm
+of hood there). The face is the first K's: the two solids differ by 0.23 cm³, the four holes. `verify.py K`: one
+valid solid, the six holes where they should be with the face whole in front of each, no shot touches the hood
+twice. Every other hood here keeps its one row (`SWITCH_HOLE_ROWS` in `parts.py`).
 
 ## Hood T: F one degree more upright, for 40 to 62 in (7 Dec 2026)
 
@@ -149,10 +159,10 @@ with a crease between them 30 mm below the lip (h 416):
 |---|---|
 | `Launcher hoods - print sheet.pdf` | The sheet for whoever prints and fits them (its source is `print_sheet.html`) |
 | `print/A_balanced_14deg.stl`, `print/B_close_range_12p5deg.stl`, `print/C_capture_15p5deg.stl` | The hoods, lying on their side as they print |
-| `print/D_two_zone_13p5_under_15p5deg.stl`, `print/E_two_zone_13p5_under_17deg.stl`, `print/F_two_zone_15p5_under_18p5deg.stl`, `print/T_two_zone_14p5_under_17p5deg_crease_30mm.stl` | The two-zone hoods, lying the same way |
+| `print/D_two_zone_13p5_under_15p5deg.stl`, `print/E_two_zone_13p5_under_17deg.stl`, `print/F_two_zone_15p5_under_18p5deg.stl`, `print/T_two_zone_14p5_under_17p5deg_crease_30mm.stl`, `print/K_two_zone_14p5_under_17p5deg_crease_55mm.stl` | The two-zone hoods, lying the same way |
 | `print/side_plate_spare_left.stl`, `print/side_plate_spare_right.stl` | The Fruitport hood's two side plates, unchanged, each lying on its inner face: only if a plate on the robot is damaged |
 | `cad/A_balanced_14deg.step`, `cad/B_close_range_12p5deg.step`, `cad/C_capture_15p5deg.step` | Each hood in the Robot assembly's coordinates: insert at the origin and it lands on `Hood 13 deg` |
-| `cad/D_two_zone_13p5_under_15p5deg.step`, `cad/E_two_zone_13p5_under_17deg.step`, `cad/F_two_zone_15p5_under_18p5deg.step`, `cad/T_two_zone_14p5_under_17p5deg_crease_30mm.step` | The two-zone hoods, in the same coordinates |
+| `cad/D_two_zone_13p5_under_15p5deg.step`, `cad/E_two_zone_13p5_under_17deg.step`, `cad/F_two_zone_15p5_under_18p5deg.step`, `cad/T_two_zone_14p5_under_17p5deg_crease_30mm.step`, `cad/K_two_zone_14p5_under_17p5deg_crease_55mm.step` | The two-zone hoods, in the same coordinates |
 | `cad/fruitport_hood_source.step` | `Hood 13 deg` and its two side plates, the mentor's export of 2 Dec 2026, that the hoods are built from |
 | `parts.py` | Builds the hoods from that source. Every size is a constant at the top |
 | `verify.py`, `analysis/verification.json` | Checks the released files: the solids, the mounting, and both pieces swept through as spheres |

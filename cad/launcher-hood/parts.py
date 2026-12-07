@@ -59,6 +59,7 @@ FACE_H_REF = 345.0
 # lower/upper: the leans; crease: its height; upper_through: a point (s, h) the upper zone passes through.
 WEAR_OFFSET = 8.0
 CREASE_H = 416.0
+K_CREASE_H = 390.9      # hood K: 55 mm under the lip (TOP_H, 445.9)
 TWO_ZONE = {
     # POLLEN's zone is hood C's face exactly, so POLLEN flies as it does today; NECTAR's is 2 degrees more upright
     "D": dict(lower=13.5, upper=15.5, crease=416.0, upper_through=(-50.0, 345.0)),
@@ -79,11 +80,18 @@ TWO_ZONE = {
     # 40 in (K, Tests 15 and 16); J's 18.5 could not.
     "T": dict(lower=14.5, upper=17.5, crease=CREASE_H,
               upper_through=(-50.0 + math.tan(math.radians(14.5)) * (CREASE_H - FACE_H_REF), CREASE_H)),
+    # Hood K, the one fitted on 20245 since 6 Dec 2026 (POLLEN 32 of 32 at 40 in and 36 of 36 at 53 in): 14.5 under
+    # 17.5 degrees, creased 55 mm under the lip. Drawn on branch claude/launcher-hood-g; the same face here, for the
+    # 7 Dec reprint with three rows of switch holes (SWITCH_HOLE_ROWS).
+    "K": dict(lower=14.5, upper=17.5, crease=K_CREASE_H,
+              upper_through=(-50.0 + math.tan(math.radians(14.5)) * (K_CREASE_H - FACE_H_REF), K_CREASE_H)),
 }
 NAMES.update({"D": "D_two_zone_13p5_under_15p5deg", "E": "E_two_zone_13p5_under_17deg",
-              "F": "F_two_zone_15p5_under_18p5deg", "T": "T_two_zone_14p5_under_17p5deg_crease_30mm"})
+              "F": "F_two_zone_15p5_under_18p5deg", "T": "T_two_zone_14p5_under_17p5deg_crease_30mm",
+              "K": "K_two_zone_14p5_under_17p5deg_crease_55mm"})
 LABELS.update({"D": "D Two-zone, 13.5° under 15.5°", "E": "E Two-zone, 13.5° under 17°",
-               "F": "F Two-zone, 15.5° under 18.5°", "T": "T Two-zone, 14.5° under 17.5°"})
+               "F": "F Two-zone, 15.5° under 18.5°", "T": "T Two-zone, 14.5° under 17.5°",
+               "K": "K Two-zone, 14.5° under 17.5°, crease 55 mm under the lip"})
 HOODS = LEANS_DEG + tuple(TWO_ZONE)   # every hood this file builds: a flat hood is named by its lean
 # The lip. The 18 in limit is 457.2 mm and the CAD had the lip 7.3 mm under it at 449.9, but with hood C fitted
 # the robot measured 18.0 to 18.1 in at the lip (mentor, 4 Dec 2026): 7 to 10 mm more than the CAD, cause not
@@ -104,14 +112,22 @@ SWITCH_HOLE_D = 2.7
 SWITCH_HOLE_SPACING = 16.0
 SWITCH_HOLE_H = 358.8
 SWITCH_HOLE_DEPTH = 10.0     # the hood is 18 mm thick there: 8 mm is left to the face
+# Hood K's reprint has two more rows of the same two holes above the first, on goBILDA's 8 mm grid (mentor,
+# 7 Dec 2026), so the switch or its magnet can sit at three heights. The top row's edge is 2.7 mm under the lettering.
+SWITCH_HOLE_PITCH = 8.0
+SWITCH_HOLE_ROWS = {"K": 3}  # rows of two holes, counted up from SWITCH_HOLE_H; a hood not named has one
+
+
+def switch_hole_heights(lean):
+    return [SWITCH_HOLE_H + SWITCH_HOLE_PITCH * row for row in range(SWITCH_HOLE_ROWS.get(lean, 1))]
 # ---- lettering, engraved (mentor, 4 Dec 2026). On the top, the team's name as the Fruitport hood has it, read
 # from in front of the robot, centred on the sloped top. On the back, small and out of the way, which hood this
 # is, its lean and its revision. A change to any hood's shape changes REVISION.
 REVISION = "4 DEC 2026"
-REVISIONS = {"T": "7 DEC 2026"}   # a hood drawn later carries its own date
+REVISIONS = {"T": "7 DEC 2026", "K": "7 DEC 2026"}   # a hood drawn later carries its own date
 TEXT_DEPTH = 1.0
 TEXT_TOLERANCE = 0.02        # how far a letter's flats may stand off its true curve
-LETTER = {14.0: "A", 12.5: "B", 15.5: "C", "D": "D", "E": "E", "F": "F", "T": "T"}
+LETTER = {14.0: "A", 12.5: "B", 15.5: "C", "D": "D", "E": "E", "F": "F", "T": "T", "K": "K"}
 # the top's lines, back one first: the text, its capital height and the widest it may be; and the gap between them
 TOP_NAME = (("MONA SHORES", 9.0, 72.0), ("FTC", 8.0, 30.0))
 TOP_NAME_GAP = 3.0
@@ -419,8 +435,9 @@ def build(lean=14.0):
         hood = op(BRepAlgoAPI_Cut, hood, cylinder_along(fr, start, fr.shot, r + REOPEN_EXTRA_R, 40))
     # the switch's two screw holes, in from the flat back
     for side in (-1, 1):
-        start = fr.to_file(BACK_S - 1, side * SWITCH_HOLE_SPACING / 2, SWITCH_HOLE_H)
-        hood = op(BRepAlgoAPI_Cut, hood, cylinder_along(fr, start, fr.shot, SWITCH_HOLE_D / 2, SWITCH_HOLE_DEPTH + 1))
+        for hole_h in switch_hole_heights(lean):
+            start = fr.to_file(BACK_S - 1, side * SWITCH_HOLE_SPACING / 2, hole_h)
+            hood = op(BRepAlgoAPI_Cut, hood, cylinder_along(fr, start, fr.shot, SWITCH_HOLE_D / 2, SWITCH_HOLE_DEPTH + 1))
     unify = ShapeUpgrade_UnifySameDomain(hood, True, True, True)
     unify.Build()
     hood = unify.Shape()

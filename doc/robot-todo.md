@@ -53,6 +53,15 @@ says what it decides. Take a line off here when its item below is done.
       **Stop:** shots from 34 in arrive too flat → hood B; a POLLEN clears or clips the lip → hood C; a NECTAR is
       short or long at POLLEN's speed → say by how many ticks/s on the PR.
 
+## Hood K's reprint, three rows of switch holes (7 Dec 2026, the robot it goes on; `cad/launcher-hood/`)
+
+- [ ] **The home switch after the swap.** Fit the magnet or switch on the row that lines it up, two M3 screws.
+      **Good:** an Auto's INIT sweep finds it and INIT shows no "off its mark" warning. **Stop:** a warning, or the
+      zero has moved → re-run Bench: Turret and put the new `TurretSubsystem.homeSwitchOffsetDeg` in
+      `RobotDifferences` (20245's +0.5 is for the magnet where the first K has it), and say which row was used.
+- [ ] **Under 18 in.** **Good:** 17.95 in or less at the lip, the turret at every angle. **Stop:** more → sand the
+      top flat until it is.
+
 ## Hood T (7 Dec 2026, 20245 first, HIVE upright, feed 2600, no leaves; `cad/launcher-hood/`; every test a row in LAUNCHING DATA)
 
 - [ ] **Before T is printed, or while it prints: where NECTAR's scuff ends on K.** Measure down K's face from the

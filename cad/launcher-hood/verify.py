@@ -208,11 +208,13 @@ def check_geometry(lean, fr, source_hood, plates, plate_pts):
     switch = [(l_, h_) for r_, way, l_, h_ in small_cylinders(hood, fr)
               if way == "along the shot" and abs(r_ - P.SWITCH_HOLE_D / 2) < 0.02]
     r["switch_holes"] = sorted(switch)
+    rows = P.switch_hole_heights(lean)
     r["switch_holes_ok"] = (
-        len(switch) == 2
-        and all(abs(abs(l_) - P.SWITCH_HOLE_SPACING / 2) < 0.06 and abs(h_ - P.SWITCH_HOLE_H) < 0.06 for l_, h_ in switch)
-        and all(abs(front(tris, side * P.SWITCH_HOLE_SPACING / 2, P.SWITCH_HOLE_H) - P.face_s(lean, P.SWITCH_HOLE_H)) < 0.3
-                for side in (-1, 1)))
+        len(switch) == 2 * len(rows)
+        and all(abs(abs(l_) - P.SWITCH_HOLE_SPACING / 2) < 0.06 and min(abs(h_ - row) for row in rows) < 0.06
+                for l_, h_ in switch)
+        and all(abs(front(tris, side * P.SWITCH_HOLE_SPACING / 2, row) - P.face_s(lean, row)) < 0.3
+                for side in (-1, 1) for row in rows))
     r["side_plate_overlap_mm3"] = [round(abs(P.volume(BRepAlgoAPI_Common(hood, pl).Shape())), 3) for pl in plates]
     # the extension's own side faces, beside the plates' top 4.6 mm (the original hood's sides bear on the plates)
     new_beside_plates = pts[(pts[:, 2] > P.EXTENSION_FROM_H + 0.2) & (pts[:, 2] < 433.5)
