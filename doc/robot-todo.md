@@ -35,7 +35,7 @@ After hood K is fitted. Stop at the first step that fails.
 | 5 | **Shots on K** | PPPP at 35, 40, 46, 53 and 60 in, trim 0, then PPNP at 40 and 53 in. A miss at every range becomes 19429's offset line in `RobotDifferences`; a miss at one range, its own rows |
 | 6 | **Turret all the way round** | In AIM with the CELL behind the robot, the turret turns the short way and the volley goes in; across a full turn, no jump at 180° |
 | 7 | **Square** | Faces the HIVE, sees two tags, fires on the camera's range |
-| 8 | **Feed** | 2600 with no jams; the gate beam ends each volley with nothing left behind |
+| 8 | **Feed** | 2600 with no jams; the gate beam ends each volley with nothing left behind. The light goes white only after the last ball is out, stays white after Circle is let go, and goes out as the next ball comes in; never white with balls behind the shut gate (`EmptyLight`, [PR: empty light](https://github.com/Mona-Shores-FTC-Robotics/biobuzz/tree/claude/lane-empty-light)) |
 | 9 | **FLOWER pick** | Cross at a FLOWER takes pieces and backs out |
 | 10 | **Autos** | R-Solo, then each Auto 19429 runs at States, once each, logs pulled |
 
