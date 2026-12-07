@@ -242,6 +242,41 @@ public class LauncherSubsystemTest {
         assertEquals(1, d.shots());
     }
 
+    /** Per-ball speed (Bench: Launch Test): a retarget between balls keeps counting, down and up. */
+    @Test
+    public void withTheLevelFollowingARetargetTheNextBallStillCounts() {
+        ShotDetector d = settled(TARGET);
+        d.levelFollowsRetarget = true;
+        at(d, 1500); at(d, 1500);
+        at(d, 1250); assertTrue(at(d, 1480));                       // ball 1 counted
+        // Down 50 at once: the wheels settle onto 1450, no dip, then ball 2 dips from there.
+        assertFalse(pair(d, 1450, 1460, 1460, true, DIP));
+        assertFalse(pair(d, 1450, 1450, 1450, true, DIP));
+        assertFalse(pair(d, 1450, 1450, 1450, true, DIP));             // a shot's gap later
+        assertFalse(d.inDip());
+        assertFalse(pair(d, 1450, 1250, 1250, true, DIP));
+        assertTrue(pair(d, 1450, 1440, 1440, true, DIP));
+        assertEquals(2, d.shots());
+        // Up 100: the level rises with the wheels, and ball 3 counts on the way up.
+        assertFalse(pair(d, 1550, 1500, 1500, true, DIP));
+        assertFalse(pair(d, 1550, 1550, 1550, true, DIP));
+        assertFalse(pair(d, 1550, 1550, 1550, true, DIP));
+        assertFalse(pair(d, 1550, 1350, 1350, true, DIP));
+        assertTrue(pair(d, 1550, 1540, 1540, true, DIP));
+        assertEquals(3, d.shots());
+    }
+
+    @Test
+    public void withoutItARetargetStartsTheLevelAfresh() {
+        ShotDetector d = settled(TARGET);
+        at(d, 1500); at(d, 1500);
+        // Down 50 and a ball at once: the detector is still re-seeding, so it is not counted.
+        assertFalse(pair(d, 1450, 1450, 1450, true, DIP));
+        assertFalse(pair(d, 1450, 1250, 1250, true, DIP));
+        assertFalse(pair(d, 1450, 1440, 1440, true, DIP));
+        assertEquals(0, d.shots());
+    }
+
     @Test
     public void spinUpIsNotAShot() {
         ShotDetector d = new ShotDetector();

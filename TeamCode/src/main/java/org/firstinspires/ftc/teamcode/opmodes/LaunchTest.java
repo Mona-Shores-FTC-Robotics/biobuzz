@@ -93,6 +93,10 @@ public class LaunchTest extends RobotOpMode {
     private final LongPress turretModeHold = new LongPress(BasicDriveTeleOp.RESET_HOLD_MS);
     /** The page's one-line legend, built once from the layout. */
     private String legend;
+    /** Each ball at its own speed, when {@link PerBallSpeed#enabled} (a bench experiment, off by default). */
+    private final PerBallSpeed perBall = new PerBallSpeed();
+    /** The speed last sent to the launcher by {@link #perBallStep}; NaN forces the next send. */
+    private double perBallSentTps = Double.NaN;
 
     @Override
     protected void onInit() {
@@ -162,9 +166,64 @@ public class LaunchTest extends RobotOpMode {
             robot.feeder.reverse();
         } else {
             if (intakeOn) robot.intake.intake(); else robot.intake.idle();
-            if (fire) robot.feeder.feed(); else robot.feeder.idle();
+            boolean pause = perBallStep(fire);
+            if (fire && !pause) robot.feeder.feed(); else robot.feeder.idle();
         }
+        if (unjam && perBall.firing()) perBall.end();
         show();
+    }
+
+    // ------------------------------------------------------------ per-ball speed (bench experiment)
+
+    /**
+     * {@link PerBallSpeed}: takes the lane's order at FIRE, sets the launcher to the next ball's speed after
+     * each counted launch, and says whether the feeder pauses after a NECTAR (the gate held open meanwhile).
+     * Off, it does nothing and returns false.
+     */
+    private boolean perBallStep(boolean fire) {
+        if (!PerBallSpeed.enabled) {
+            if (perBall.firing()) perBall.end();
+            if (!Double.isNaN(perBallSentTps)) {
+                perBallSentTps = Double.NaN;
+                robot.launcher.shotLevelFollowsRetarget(false);
+                if (robot.launcher.isSpinning()) robot.launcher.spinUp(launchSpeed());
+                robot.feedGate.follow();
+            }
+            return false;
+        }
+        robot.launcher.shotLevelFollowsRetarget(true);
+        double nowS = System.nanoTime() / 1e9;
+        int launched = robot.launcher.launched();
+        if (fire && !perBall.firing()) {
+            perBall.start(robot.colorSensor.lane(), launched);
+            log.event(String.format(Locale.US, "per-ball: FIRE, order %s (front first), plain %.0f, NECTAR %.0f, pause %.2f s",
+                    perBall.order(), launchSpeed(), launchSpeed() + perBallBoost(), PerBallSpeed.pauseS()));
+        } else if (!fire && perBall.firing()) {
+            perBall.end();
+            log.event("per-ball: FIRE released");
+        }
+        int counted = perBall.step(launched, nowS);
+        if (counted >= 0) {
+            log.event(String.format(Locale.US, "per-ball: ball %d counted at %.0f ticks/s (wheels %.0f); next %s",
+                    counted + 1, perBallSentTps, robot.launcher.leftTicksPerSecond(),
+                    perBall.nextIsNectar(robot.colorSensor.lane()) ? "NECTAR" : "plain"));
+        }
+        double want = PerBallSpeed.speedFor(perBall.nextIsNectar(robot.colorSensor.lane()), launchSpeed(), perBallBoost());
+        if (robot.launcher.isSpinning() && want != perBallSentTps) {
+            robot.launcher.spinUp(want);
+            perBallSentTps = want;
+        }
+        boolean pause = perBall.pausing(nowS);
+        if (pause) robot.feedGate.hold(FeedGateSubsystem.State.FEEDING); else robot.feedGate.follow();
+        log.put("/PerBall/TargetTps", want);
+        log.put("/PerBall/NextBall", perBall.firing() ? perBall.nextIndex() + 1 : 0);
+        log.put("/PerBall/Pausing", pause ? 1.0 : 0.0);
+        return pause;
+    }
+
+    /** The NECTAR's boost at the range the launcher took its speed at: the boost rows, as the operator's Cross. */
+    private double perBallBoost() {
+        return LauncherSubsystem.nectarBoost(baseRangeIn);
     }
 
     // ------------------------------------------------------------ launcher
@@ -176,6 +235,7 @@ public class LaunchTest extends RobotOpMode {
         } else {
             takeBase();
             robot.launcher.spinUp(launchSpeed());
+            perBallSentTps = Double.NaN;
             log.event(String.format(Locale.US, "launcher: on at %.0f ticks/s (%s, trim %+.0f)", launchSpeed(),
                     baseNote(baseRangeIn, LaunchSpeedTable.robotOffset()), trimTps));
         }
@@ -187,6 +247,7 @@ public class LaunchTest extends RobotOpMode {
         trimTps = trimmed(trimTps, direction * step, base());
         if (robot.launcher.isSpinning()) {
             robot.launcher.spinUp(launchSpeed());
+            perBallSentTps = Double.NaN;
         }
         log.event(String.format(Locale.US, "launcher: trim %+.0f, launch speed %.0f ticks/s", trimTps, launchSpeed()));
     }
@@ -286,6 +347,12 @@ public class LaunchTest extends RobotOpMode {
         display.line(Display.huge(rangeLine(aimer.aimDeg(), aimer.rangeIn(), aimer.source()), (Display.Level) null));
         display.line(String.format(Locale.US, "Turret %.1f° · target %.1f°",
                 robot.turret.angleDegrees(), robot.turret.targetDegrees()));
+        if (PerBallSpeed.enabled) {
+            display.status("Per-ball speed", Display.Level.WARN, String.format(Locale.US,
+                    "ON (bench experiment) · NECTAR +%.0f · pause after NECTAR %.2f s%s",
+                    perBallBoost(), PerBallSpeed.pauseS(),
+                    perBall.firing() ? " · order " + perBall.order() + ", next ball " + (perBall.nextIndex() + 1) : ""));
+        }
         robot.launcher.describe(display);
         if (TurretSubsystem.lockedForward) {
             display.status("Turret mode", Display.Level.OK, "locked forward by config");

@@ -653,6 +653,15 @@ public class LauncherSubsystem implements Subsystem {
         return throatBeam != null ? throatBeam.passedThisStep() : shots.justCounted();
     }
 
+    /**
+     * Bench: Launch Test's per-ball speed only (spike, 7 Dec 2026): a big target change between balls keeps the
+     * shot counter's level, moved onto the new target, instead of starting it afresh. Off by default; an
+     * instance setting, so it ends with the OpMode.
+     */
+    public void shotLevelFollowsRetarget(boolean on) {
+        shots.levelFollowsRetarget = on;
+    }
+
     /** Whether {@link #launched()} is the throat beam's count rather than the dip count. */
     public boolean countsByBeam() {
         return throatBeam != null;
@@ -1382,7 +1391,16 @@ public class LauncherSubsystem implements Subsystem {
             justCounted = false;
             long loopMs = lastUpdateMs < 0 ? 0 : nowMs - lastUpdateMs;
             lastUpdateMs = nowMs;
-            if (!Double.isNaN(lastTargetSeen) && Math.abs(target - lastTargetSeen) > RETARGET_TPS) reset();
+            if (!Double.isNaN(lastTargetSeen) && Math.abs(target - lastTargetSeen) > RETARGET_TPS) {
+                if (levelFollowsRetarget && !inDip && !Double.isNaN(leftLevel) && !Double.isNaN(rightLevel)) {
+                    // Down: the level drops onto the new target, so wheels settling there are no dip. Up: it
+                    // stays, and rises with the wheels as they come up (below), so a ball on the way up still counts.
+                    leftLevel = Math.min(leftLevel, leftTarget);
+                    rightLevel = Math.min(rightLevel, rightTarget);
+                } else {
+                    reset();
+                }
+            }
             lastTargetSeen = target;
             if (Double.isNaN(leftLevel) || Double.isNaN(rightLevel)) {
                 if (!within) {
@@ -1457,6 +1475,13 @@ public class LauncherSubsystem implements Subsystem {
             }
             return justCounted;
         }
+
+        /**
+         * A big retarget moves the level onto the new target instead of starting afresh, which would leave the
+         * detector blind until the wheels held the new speed {@link #SEED_HOLD_MS}: for Bench: Launch Test's
+         * per-ball speed only (spike, 7 Dec 2026), whose speed changes between balls 0.2 to 0.5 s apart.
+         */
+        boolean levelFollowsRetarget;
 
         private void seed(double left, double right) {
             leftLevel = left;
