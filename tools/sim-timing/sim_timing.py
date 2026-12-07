@@ -13,8 +13,10 @@ preview runs each Auto at the simulator's pace:
 
     git fetch origin sim-results
     python3 tools/sim-timing/sim_timing.py r-no-cross/<commit> [more <auto>/<commit> folders]
+    python3 tools/sim-timing/sim_timing.py TeamCode/build/local-sim/r-solo/<stamp> [...]
 
-Each folder is a "Simulate Auto" run on the sim-results branch. Every run in it, every entry and
+Each folder is a "Simulate Auto" run on the sim-results branch, or a local run of
+tools/simulate-auto/simulate_auto.py (a folder on disk, its Auto the folder under local-sim/). Every run in it, every entry and
 seed, is read: a robot's design is the request's "design" for our Auto and "partnerDesign" for
 the partner's. A step's time is from its start to the robot's next step start in the run's
 timeline (the same moments the simulator's log shows).
@@ -44,6 +46,15 @@ def git(*args):
 
 
 def results(folder):
+    local = Path(folder)
+    if local.is_dir():
+        auto = local.resolve().parent.name
+        for path in sorted(local.rglob("result.json")):
+            r = json.loads(path.read_text())
+            if not r.get("auto"):
+                r["auto"] = auto
+            yield r
+        return
     for name in git("ls-tree", "-r", "--name-only", REF, folder + "/").split():
         if name.endswith("/result.json"):
             yield json.loads(git("show", f"{REF}:{name}"))
@@ -113,7 +124,8 @@ def main(folders):
     times, autos, places = collect(folders)
     data = json.loads(TIMING.read_text())
     robots = data.setdefault("robots", {})
-    source = "Java simulator, " + ", ".join(folders)
+    source = "Java simulator, " + ", ".join(
+        "local " + "/".join(Path(f).parts[-2:]) if Path(f).is_dir() else f for f in folders)
     for design, t in sorted(times.items()):
         facts = robots.setdefault(design, {})
         def put(fact, values, note):

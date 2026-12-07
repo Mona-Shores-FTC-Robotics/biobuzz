@@ -1,7 +1,7 @@
 {
   "pp": "TeamCode/autos/r-solo.pp",
   "spec": "RSoloAuto",
-  "design": "real robot",
+  "design": "19429",
   "partnerDesign": null,
   "partnerSpeed": null,
   "seeds": [
@@ -70,5 +70,6 @@
   },
   "usual": true,
   "scenario": "best",
-  "humanAimRolls": "40.2,120.8,215|8,98.3|24|facing"
+  "humanAimRolls": "40.2,120.8,215|8,98.3|24|facing",
+  "robot": "19429"
 }
