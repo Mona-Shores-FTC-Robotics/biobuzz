@@ -1,8 +1,8 @@
 {
   "pp": "TeamCode/autos/r-left-under-hive.pp",
   "spec": "RLeftUnderHiveAuto",
-  "design": "real robot",
-  "partnerDesign": "real robot",
+  "design": "19429",
+  "partnerDesign": "20245",
   "calibration": "fruitport",
   "seeds": [
     1,
@@ -116,5 +116,6 @@
     "ParkNote": "4 Dec 2026: parks moved off the LOADING ZONE's centre, RIGHT_PARK y 98.7 to 96, LEFT_PARK y 117.4 to 120; park approaches come in square on them",
     "NectarNote": "7 Dec 2026: R's RIGHT volley ends as L-RightUnderHive's does: CallNectar, turn to NECTAR_RIGHT_CATCH, LaunchAllAimed, hold for NECTAR 2 to 26 s, fire it at RIGHT if up, park at RIGHT_PARK"
   },
-  "usual": true
+  "usual": true,
+  "robot": "19429"
 }

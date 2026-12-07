@@ -1,9 +1,9 @@
 {
   "pp": "TeamCode/autos/r-right-under-hive.pp",
   "spec": "RRightUnderHiveAuto",
-  "design": "real robot",
+  "design": "19429",
   "robot": "19429",
-  "partnerDesign": "real robot",
+  "partnerDesign": "20245",
   "calibration": "fruitport",
   "seeds": [
     1,
