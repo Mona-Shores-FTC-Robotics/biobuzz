@@ -53,7 +53,7 @@ import com.bylazar.configurables.annotations.Configurable;
  * 48 to 55 in are not yet checked on K. 60 in wanted -30 for PPPP, so row 9 moved from 58 in (1590) to 60 in at
  * 1578 (the old line's 1608 there, less 30), and {@link #capRangeIn} holds every farther shot at it.
  * <p><b>Hood K, both robots (mentor, 7 Dec 2026):</b> the rows are five points measured on K alone, each the speed sent
- * less the +65 robot offset: 35 in 1560 sent (good as it was), 40 in 1570 (+10 asked), 46 in 1577 (+10 asked), 53 in 1600
+ * less the +65 robot offset (each robot's RobotDifferences line): 35 in 1560 sent (good as it was), 40 in 1570 (+10 asked), 46 in 1577 (+10 asked), 53 in 1600
  * (POLLEN 36 of 36, 6 Dec night, LAUNCHING DATA Test 16), 60 in 1643 (-30 asked); rows 6 to 12 are none. 20245 measured
  * them; 19429 starts from them on its own K hood (mentor: "yes", 7 Dec 2026) and moves by a RobotDifferences line if it
  * shoots differently. The older rows above are history.
@@ -102,7 +102,7 @@ public final class LaunchSpeedTable {
      * moved here, on its line in {@code RobotDifferences}, not by changing the rows. 0 for a robot
      * the rows fit. The operator's trim is still on top of it, and starts at 0.
      */
-    public static double robotOffsetTicksPerSecond = 65.0;
+    public static double robotOffsetTicksPerSecond = 0.0;
 
     /**
      * Used in place of {@link #robotOffsetTicksPerSecond}, ticks per second over the rows, for an Auto
