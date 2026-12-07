@@ -79,6 +79,8 @@ public class LaneFullBench extends RobotOpMode {
 
     @Override
     protected void onLoop() {
+        // The bench never aims: the turret stays limp, so people can work on it while the bench runs.
+        robot.turret.idle();
         robot.drive.drive(
                 deadband(gamepad1.left_stick_y) * FORWARD_SIGN * DRIVE_SPEED,
                 deadband(gamepad1.left_stick_x) * STRAFE_SIGN * DRIVE_SPEED,
