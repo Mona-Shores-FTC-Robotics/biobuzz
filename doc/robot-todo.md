@@ -14,25 +14,30 @@ is still open. The November work order is gone (git has it); its open items that
 
 Take a line off when its section is done. Every launch test goes in LAUNCHING DATA as its own Test #.
 
-**A. 20245 launch (6 Dec).**
-1. **Done (6 Dec, LAUNCHING DATA Tests 4–8):** the leaves stay, the feed is 2600 for both robots (#953) and 20245 runs
-   robot offset +150 (about 1685 at 53 in, trim 0) and aim offset +2.0. At feed 2400 a NECTAR in the middle of a volley crawled
-   through the throat (0.37–0.57 s on slow-mo, a POLLEN about 0.25 s) and the POLLEN behind caught it (PPNP 24 of 32);
-   at 2600 and about 1685, PPNP 24 of 24 and POLLEN alone 38 of 40.
-   **Then hood K (6 Dec night, Tests 9–16):** J could not make 40 in at any trim (its POLLEN arrives still rising and
-   hits the front lip); K, J with both faces 1° more upright, did. No leaves: they changed nothing measurable (Tests
-   9 and 11). K needs less speed: POLLEN 36 of 36 at 53 in and 32 of 32 at 40 in at about 1600 and 1560, so 20245
-   runs robot offset **+65**, its 4-POLLEN Auto volleys too, the table's rows unchanged (they already rise 40 from
-   40 to 53 in). A (flat 14°) could not score both pieces at one speed (Test 14). The Fruitport hood was a flat 13°
-   ("Hood 13 deg"), not the two-zone F of the hood package.
-   **Next:** PPNP on K at trim 0 (+65), 7 volleys at 53 in and at 40 in, fresh battery. If NECTAR falls short, trim up
-   in 20s to the first trim where NECTAR goes in and POLLEN holds; that total becomes `robotOffsetTicksPerSecond`,
-   and `pollenOnlyOffsetTicksPerSecond` stays +65.
-2. **The POLLEN-only Auto offset**, trim −40 to 0 over the 4-POLLEN volleys ([An Auto's 4-POLLEN volley](#an-autos-4-pollen-volley-takes-its-own-speed-6-dec-2026-each-robot-basic-drive-at-the-autos-launch-spot-about-52-in-fresh-battery-pr-pollen-only-auto-launch-speed)).
-   Decides `pollenOnlyOffsetTicksPerSecond` (+65 on K from 6 Dec night, from Basic Drive; this checks it in an Auto).
-3. **The feeder on a real battery:** 5 volleys at 2600, the voltage logged ([One launcher speed](#one-launcher-speed-for-pollen-and-nectar-the-feed-speed-4-dec-2026-20245-first-bench-launch-test-panels-open-one-launch-spot-fresh-battery)).
-   Decides whether 2600 holds in a match (on 5 Dec it held to about 10.6 V under load). 19429's first volleys at
-   2600 too: it ran 2000 before #953.
+**Launch setup, final for States (mentor, 7 Dec 2026):** hood K, V3 launch guides, no leaves, feed 2600, on both robots.
+The speed table and the NECTAR boost are one set for both robots, measured on 20245's K (rows 35/40/46/53/60 in,
++65 robot offset, held past 60 in; boost +100/+80/+70/+50/+20 at 35/40/45/53/60 in, automatic while our NECTAR is in the
+lane and on the operator's Cross). 19429 starts from it on its own K hood; a robot that shoots differently gets a
+`RobotDifferences` line, not new shared rows. Every launch test goes in LAUNCHING DATA as its own Test #.
+
+**A. 20245 launch, open after 7 Dec night.**
+1. **NECTAR boost at 53 in (+50) and 60 in (+20):** PPNP, 5 volleys each, trim 0. +50 at 53 in is a pick between
+   the measured points; tell the session the trim that makes NECTAR go in with POLLEN holding.
+2. **Close shots, 33 and 30 in:** PPPP and PPNP. Nobody has shot inside 35 in on K. If they miss at any trim, Circle
+   gets a "too close" refusal (decided 7 Dec: no change until this is measured).
+3. **Turned 90 degrees at 35 in shot worse than straight on (7 Dec):** shoot 35 in turned 90 left, once with the
+   Limelight seeing the CELL and once not. Only the camera-blind one bad = odometry range; Square (below) is the fix.
+   Pull logs first (`tools/pull-logs`): the 7 Dec night logs are not on GitHub yet.
+4. **The lane count check (test E of the per-ball study):** NNPP, PNPN, NNNN, PPNP loaded by hand, the logged slots against the load.
+5. **The POLLEN-only Auto offset** over 4-POLLEN volleys in an Auto ([An Auto's 4-POLLEN volley](#an-autos-4-pollen-volley-takes-its-own-speed-6-dec-2026-each-robot-basic-drive-at-the-autos-launch-spot-about-52-in-fresh-battery-pr-pollen-only-auto-launch-speed)): +65 on K.
+6. **The feeder on a real battery:** 5 volleys at 2600, the voltage logged ([One launcher speed](#one-launcher-speed-for-pollen-and-nectar-the-feed-speed-4-dec-2026-20245-first-bench-launch-test-panels-open-one-launch-spot-fresh-battery)).
+7. **Mechanical, 20245:** a servo's horn sticks into the lane; balls catch on it, a NECTAR or POLLEN stops in the lane
+   and sits on the back beam, which likely makes the false fulls. Fix it before judging FULL (C).
+
+**A2. Square: turn to face the HIVE, then shoot (7 Dec 2026, mentor; PR: Square faces the HIVE).** Square held turns
+   the chassis to the near CELL plus a few degrees so the Limelight sees two tags, then fires from where the robot is
+   on the camera's range; Circle is unchanged. Check the turn, the tag-view offset, and that a pose gone wrong finds
+   the tags; its PR lists the numbers to set.
 
 **B. 20245 turret: 360 aim.** Circle in AIM turns only the turret ([20245's turret with no firing arc](#20245s-turret-with-no-firing-arc-6-dec-2026-20245-basic-drive-hive-upright)).
    Decides whether the no-arc turret is safe to drive in a match. Also [the hold and the aim offset](#20245s-turret-aims-from-two-tags-only-back-on-kp-002-5-dec-2026-20245-basic-drive-hive-upright-pr-turret-aims-from-two-tags).
@@ -49,13 +54,16 @@ Take a line off when its section is done. Every launch test goes in LAUNCHING DA
    re-run ([R-Solo's third volley](#r-solos-third-volley-the-gate-waits-for-the-aim-and-nectar-off-faces-the-hive-29-nov-2026-either-robot-hive-upright-left-cell-up), [the RightUnderHive pair](#r-rightunderhive-with-l-rightunderhive-first-drives-27-nov-2026-both-robots-a-full-field-hive-upright-phones-filming-both-robots-and-the-cells), [Human NECTAR in AUTO](#human-nectar-in-auto-l-rightunderhives-nectar-shot-either-robot-a-nectar-of-each-colour-a-second-person-the-phone),
    [the Auto-time A/Bs](#next-practice-five-5-minute-auto-time-abs-23-nov-2026-either-robot-r-solo-fresh-battery-each-pair)).
 
-**E. 19429 parity.** The leaves, hood F or J, feed 2600 (PR #953 decides the shared default), a launch speed check
-   at 52 in, the turret zero check ([19429's feed jams](#19429s-feed-jams-fruitport-21-nov-before-the-state-championship), [the NECTAR gate](#the-nectar-gate-fruitport-21-nov-before-the-state-championship),
+**E. 19429 on hood K (from 8 Dec 2026).** Fit hood K and V3 guides, then the shared table and boost run as they
+   are (19429's own +115 for hood F is gone). PPPP at 35, 40, 46, 53 and 60 in, trim 0; a robot-wide difference becomes
+   its `RobotDifferences` offset, a difference at one range its own rows. Then PPNP at 40 and 53 in for the boost.
+   Before K is fitted, do not install master on 19429: its hood F shoots about 50 too slow on these numbers.
+   Also the turret zero check, feed 2600, and the home switch after the hood swap ([19429's feed jams](#19429s-feed-jams-fruitport-21-nov-before-the-state-championship), [the NECTAR gate](#the-nectar-gate-fruitport-21-nov-before-the-state-championship),
    [19429's FLOWER pick](#19429s-flower-pick-fast_plus-a-second-push-only-when-nothing-came-in-5-dec-2026-19429)).
 
 **F. States readiness.**
 - Batteries: how many, a charging rota, the voltage at queue (swap under 12.0 V).
-- Spares: the second printed hood J (no blemishes; its magnet is not fitted yet), leaves, servos, a magnet. After a
+- Spares: a second printed hood K, V3 guides, servos, a magnet. After a
   hood swap, re-check the home switch (Auto INIT, no "off its mark" warning).
 - Inspection: the 18 in cube at INIT on both robots.
 - Drive practice with `doc/drive-coach-checklist.md`, both drivers, and [the heading lock](#heading-lock-the-drivers-r1-saturday-28-nov-2026-either-robot-basic-drive-a-stopwatch).

@@ -52,8 +52,11 @@ import com.bylazar.configurables.annotations.Configurable;
  * 1495 → 1505 (shared: 19429 checks whether it needs its own). 46 in wanted +10 too (PPPP), so row 45 went 1500 → 1510;
  * 48 to 55 in are not yet checked on K. 60 in wanted -30 for PPPP, so row 9 moved from 58 in (1590) to 60 in at
  * 1578 (the old line's 1608 there, less 30), and {@link #capRangeIn} holds every farther shot at it.
- * Since 7 Dec 2026 night 20245 does not use these rows: its RobotDifferences line sets five rows from hood K alone
- * (35, 40, 46, 53, 60 in), so the rows here are 19429's.
+ * <p><b>Hood K, both robots (mentor, 7 Dec 2026):</b> the rows are five points measured on K alone, each the speed sent
+ * less the +65 robot offset (each robot's RobotDifferences line): 35 in 1560 sent (good as it was), 40 in 1570 (+10 asked), 46 in 1577 (+10 asked), 53 in 1600
+ * (POLLEN 36 of 36, 6 Dec night, LAUNCHING DATA Test 16), 60 in 1643 (-30 asked); rows 6 to 12 are none. 20245 measured
+ * them; 19429 starts from them on its own K hood (mentor: "yes", 7 Dec 2026) and moves by a RobotDifferences line if it
+ * shoots differently. The older rows above are history.
  *
  * <p><b>Lowered on 19 Nov 2026</b> (mentor, after R-Solo on 20245 shot high): 48 → 1505 (was
  * 1515), 51 → 1520 (was 1540), 55 → 1550 (was 1570). The other rows are unchanged.
@@ -144,49 +147,49 @@ public final class LaunchSpeedTable {
     /** Row 1: the launch speed that scores from {@link #row1RangeIn}, ticks per second. NaN: no row. */
     public static double row1TicksPerSecond = 1495.0;
     /** As row 1. */
-    public static double row2RangeIn = 37.0;
+    public static double row2RangeIn = 40.0;
     /** As row 1. */
-    public static double row2TicksPerSecond = 1495.0;
+    public static double row2TicksPerSecond = 1505.0;
     /** As row 1. */
-    public static double row3RangeIn = 39.0;
+    public static double row3RangeIn = 46.0;
     /** As row 1. */
-    public static double row3TicksPerSecond = 1505.0;
+    public static double row3TicksPerSecond = 1512.0;
     /** As row 1. */
-    public static double row4RangeIn = 42.0;
+    public static double row4RangeIn = 53.0;
     /** As row 1. */
-    public static double row4TicksPerSecond = 1505.0;
+    public static double row4TicksPerSecond = 1535.0;
     /** As row 1. */
-    public static double row5RangeIn = 45.0;
+    public static double row5RangeIn = 60.0;
     /** As row 1. */
-    public static double row5TicksPerSecond = 1510.0;
+    public static double row5TicksPerSecond = 1578.0;
     /** As row 1. */
     public static double row6RangeIn = 48.0;
     /** As row 1. */
-    public static double row6TicksPerSecond = 1505.0;
+    public static double row6TicksPerSecond = Double.NaN;
     /** As row 1. */
     public static double row7RangeIn = 51.0;
     /** As row 1. */
-    public static double row7TicksPerSecond = 1520.0;
+    public static double row7TicksPerSecond = Double.NaN;
     /** As row 1. */
     public static double row8RangeIn = 55.0;
     /** As row 1. */
-    public static double row8TicksPerSecond = 1550.0;
+    public static double row8TicksPerSecond = Double.NaN;
     /** As row 1. */
     public static double row9RangeIn = 60.0;
     /** As row 1. */
-    public static double row9TicksPerSecond = 1578.0;
+    public static double row9TicksPerSecond = Double.NaN;
     /** As row 1. */
     public static double row10RangeIn = 63.0;
     /** As row 1. */
-    public static double row10TicksPerSecond = 1635.0;
+    public static double row10TicksPerSecond = Double.NaN;
     /** As row 1. */
     public static double row11RangeIn = 67.0;
     /** As row 1. */
-    public static double row11TicksPerSecond = 1755.0;
+    public static double row11TicksPerSecond = Double.NaN;
     /** As row 1. */
     public static double row12RangeIn = 74.0;
     /** As row 1. */
-    public static double row12TicksPerSecond = 1795.0;
+    public static double row12TicksPerSecond = Double.NaN;
 
     /** The rows copied out of the fields, so a lookup allocates nothing. Loop thread only. */
     private static final double[] RANGES = new double[12];

@@ -179,7 +179,8 @@ public class LauncherSubsystem implements Subsystem {
      * <p>A boost no bigger than {@link #toleranceTicksPerSecond} would not make {@link #spinUp(double)} start
      * "at speed" over, so a caller that puts the boost on or takes it off also calls {@link #rearmAtSpeed()}.
      */
-    public static double nectarBoostTicksPerSecond = 55.0;
+    // Hood K, both robots (mentor, 7 Dec 2026): +100 where the rows give none, as 20245 ran it on K; 19429 starts here.
+    public static double nectarBoostTicksPerSecond = 100.0;
 
     /**
      * The most {@link #nectarBoostTicksPerSecond} may add, ticks per second: a guard against a Panels typo (1100
@@ -208,7 +209,8 @@ public class LauncherSubsystem implements Subsystem {
      * Above 0 it is the switch, and the boost itself comes from the range rows below
      * ({@link #nectarInLaneBoost(double)}); this number is used only where they give none.
      */
-    public static double nectarInLaneBoostTicksPerSecond = 0.0;
+    // On for both robots from 7 Dec 2026 (mentor): 20245's night of PPNP on K showed it working; 19429 takes it with K.
+    public static double nectarInLaneBoostTicksPerSecond = 100.0;
 
     /** {@link #nectarInLaneBoostTicksPerSecond}, guarded as {@link #nectarBoost()} is. Pure. */
     public static double nectarInLaneBoost() {
@@ -230,23 +232,23 @@ public class LauncherSubsystem implements Subsystem {
     /** Boost row 1: range from the turret axis, inches. */
     public static double nectarBoostRow1RangeIn = 40.0;
     /** Boost row 1: the automatic boost there, ticks per second. */
-    public static double nectarBoostRow1TicksPerSecond = Double.NaN;
+    public static double nectarBoostRow1TicksPerSecond = 80.0;
     /** As row 1. */
     public static double nectarBoostRow2RangeIn = 45.0;
     /** As row 1. */
-    public static double nectarBoostRow2TicksPerSecond = Double.NaN;
+    public static double nectarBoostRow2TicksPerSecond = 70.0;
     /** As row 1. */
-    public static double nectarBoostRow3RangeIn = 50.0;
+    public static double nectarBoostRow3RangeIn = 53.0;
     /** As row 1. */
-    public static double nectarBoostRow3TicksPerSecond = Double.NaN;
+    public static double nectarBoostRow3TicksPerSecond = 50.0;
     /** As row 1. */
-    public static double nectarBoostRow4RangeIn = 62.0;
+    public static double nectarBoostRow4RangeIn = 60.0;
     /** As row 1. */
-    public static double nectarBoostRow4TicksPerSecond = Double.NaN;
+    public static double nectarBoostRow4TicksPerSecond = 20.0;
     /** As row 1. Any order: the rows are read by range. */
     public static double nectarBoostRow5RangeIn = 35.0;
     /** As row 1. */
-    public static double nectarBoostRow5TicksPerSecond = Double.NaN;
+    public static double nectarBoostRow5TicksPerSecond = 100.0;
 
     /** The boost rows copied out of the fields, so a lookup allocates nothing. Loop thread only. */
     private static final double[] BOOST_RANGES = new double[5];

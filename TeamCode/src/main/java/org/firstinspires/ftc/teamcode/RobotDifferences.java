@@ -72,6 +72,11 @@ public final class RobotDifferences {
         // One line per difference, with what was seen and the date, and the subsystem's import at
         // the top of this file.
         differs(RobotIdentity.TEAM_19429,
+                "Launch speed +65 over the table, hood K (mentor, 7 Dec 2026: 19429 starts from 20245's K numbers on its own K"
+                        + " hood). The shared rows are the speed sent less 65 (LaunchSpeedTable); the offset stays per robot so"
+                        + " the simulator, which models an older hood, keeps firing the rows. Its hood F +115 is gone",
+                () -> LaunchSpeedTable.robotOffsetTicksPerSecond = 65.0);
+        differs(RobotIdentity.TEAM_19429,
                 "Prefeed servo does not feed inward at the default direction; reversed makes it feed"
                         + " inward in Basic Drive's intake (6 Nov 2026)",
                 () -> PrefeedSubsystem.reversed = true);
@@ -199,11 +204,6 @@ public final class RobotDifferences {
                     FeedGateSubsystem.feedingPosition = 0.8;
                 });
         differs(RobotIdentity.TEAM_19429,
-                "Launch speed +115 ticks/s over the table, on every launch, TeleOp and Auto: hood F fitted, POLLEN and"
-                        + " NECTAR both about 90% in at +115 (Chad, 5 Dec 2026; the operator's trim climbed to +115 to +135"
-                        + " in the 15:07 to 15:33 Basic Drive logs), as 20245's +115 with its hood J (6 Dec 2026: 20245's hood is J, not F)",
-                () -> LaunchSpeedTable.robotOffsetTicksPerSecond = 115.0);
-        differs(RobotIdentity.TEAM_19429,
                 "A second colour sensor over the 4th ball's resting place, the full spot (I2C bus 3), calls the lane full, the entrance sensor keeping"
                         + " colours, count and reject: its entrance full was wrong both ways in the 29 Nov Autos;"
                         + " a trial, to see how often the full spot is right (mentor, 1 Dec 2026). Moved over the 4th piece's"
@@ -269,6 +269,11 @@ public final class RobotDifferences {
 
         // ---------------------------------------------------------------- 20245 (Ultraviolet)
         // The shared values were mostly measured on 20245.
+        differs(RobotIdentity.TEAM_20245,
+                "Launch speed +65 over the table, hood K, no leaves, feed 2600: POLLEN 36 of 36 at 53 in and 32 of 32 at 40 in"
+                        + " at about 1600 and 1560 (mentor, 6 Dec 2026 night, LAUNCHING DATA Tests 9 to 16); the K rows (7 Dec) are"
+                        + " the speed sent less this. An Auto's 4-POLLEN volley takes the same (pollenOnlyOffset NaN: the robot offset)",
+                () -> LaunchSpeedTable.robotOffsetTicksPerSecond = 65.0);
         differs(RobotIdentity.TEAM_20245,
                 "Turret unlocked: the 25-3 Speed servo and the REV Through Bore encoder are fitted,"
                         + " checked on Bench: Turret, and it held and aimed in Basic Drive (17 Nov 2026)",
@@ -356,88 +361,11 @@ public final class RobotDifferences {
                     FeedGateSubsystem.feedingPosition = 0.4;
                 });
         differs(RobotIdentity.TEAM_20245,
-                "Launch speed +35 ticks/s over the table, on every launch, TeleOp and Auto: with the new fixed-wheel"
-                        + " launcher and transfer (hood C), as operator trim over the table, POLLEN always went in at"
-                        + " +30 to +40, both pieces mostly at +40 to +80, and at +80 to +100 NECTAR went in and POLLEN"
-                        + " missed (Brady's shooting, mentor's summary, 3 Dec 2026). The middle of POLLEN's band, so"
-                        + " an Auto, which has no operator trim, gets it too; the operator's trim starts at 0 on top"
-                        + " (mentor, 4 Dec 2026). The rows are unchanged. +115 from 4 Dec 2026 evening: hood J fitted (first logged as F),"
-                        + " POLLEN and NECTAR both going in on video with +80 over the +35 (mentor). +195 from 6 Dec"
-                        + " 2026, hood J: Basic Drive at RIGHT_START, 51 to 52 in, 3 POLLEN and 1 NECTAR a volley, feed 2600,"
-                        + " about 15 of 16 in with the operator's trim at +80 over the +115, by far the best of +0 to"
-                        + " +80 (mentor; logs/2026-12-06-20245-RC, Basic Drive 4). +140 from 6 Dec 2026 afternoon:"
-                        + " with the launch guide's leaves fitted, 52 in at +195 (about 1720) shot high and the mentor"
-                        + " trimmed to about -50 (L1678 at 53 in); +140 gives about 1668 at 52 in, Brady's best 1665"
-                        + " (5 Dec, Launch Test), with trim 0 (mentor; LAUNCHING DATA Test 4). +150 from 6 Dec 2026 evening,"
-                        + " with the feed at 2600: a NECTAR in the middle of a volley went low at +140 with trim -10"
-                        + " (about 1665; PPNP 26 of 28, both misses the NECTAR, low) and went in at trim +10 (about"
-                        + " 1685; PPNP 24 of 24), and POLLEN alone held at 1685 (38 of 40, 2 high); +150 is that"
-                        + " +10 with trim 0, about 1685 at 53 in (mentor, Basic Drive; LAUNCHING DATA Tests 5 to 7)."
-                        + " +65 from 6 Dec 2026 night, hood K fitted (J could not make 40 in at any trim), no leaves,"
-                        + " feed 2600: POLLEN 36 of 36 at 53 in and 32 of 32 at 40 in, both at trim -85 over +150 (about"
-                        + " 1600 and 1560); at +150 K's POLLEN went high at 40 in (34 of 40). The table's rise from 40 to"
-                        + " 53 in fits K as it is (mentor, Basic Drive, on the battery; LAUNCHING DATA Tests 9, 15, 16)."
-                        + " An Auto's 4-POLLEN volley takes the same +65 (it kept +115 on J). NECTAR on K at +65 is"
-                        + " still to be measured (doc/robot-todo.md)",
-                () -> {
-                    LaunchSpeedTable.robotOffsetTicksPerSecond = 65.0;
-                    LaunchSpeedTable.pollenOnlyOffsetTicksPerSecond = 65.0;
-                });
-        differs(RobotIdentity.TEAM_20245,
-                "Speed table rows from hood K alone, each the speed sent less the +65 offset above (mentor, 7 Dec 2026:"
-                        + " build the table only from what was measured on K). 35 in 1560 sent, good as it was; 40 in 1570,"
-                        + " +10 asked; 46 in 1577, +10 asked over the 1567 it then sent; 53 in 1600, POLLEN 36 of 36 (6 Dec"
-                        + " night, LAUNCHING DATA Test 16); 60 in 1643, -30 asked. Straight lines between; every farther shot"
-                        + " takes 60 in's (LaunchSpeedTable.capRangeIn). The shared rows (18 Nov, an older hood) are 19429's",
-                () -> {
-                    LaunchSpeedTable.row1RangeIn = 35.0;
-                    LaunchSpeedTable.row1TicksPerSecond = 1495.0;
-                    LaunchSpeedTable.row2RangeIn = 40.0;
-                    LaunchSpeedTable.row2TicksPerSecond = 1505.0;
-                    LaunchSpeedTable.row3RangeIn = 46.0;
-                    LaunchSpeedTable.row3TicksPerSecond = 1512.0;
-                    LaunchSpeedTable.row4RangeIn = 53.0;
-                    LaunchSpeedTable.row4TicksPerSecond = 1535.0;
-                    LaunchSpeedTable.row5RangeIn = 60.0;
-                    LaunchSpeedTable.row5TicksPerSecond = 1578.0;
-                    LaunchSpeedTable.row6TicksPerSecond = Double.NaN;
-                    LaunchSpeedTable.row7TicksPerSecond = Double.NaN;
-                    LaunchSpeedTable.row8TicksPerSecond = Double.NaN;
-                    LaunchSpeedTable.row9TicksPerSecond = Double.NaN;
-                    LaunchSpeedTable.row10TicksPerSecond = Double.NaN;
-                    LaunchSpeedTable.row11TicksPerSecond = Double.NaN;
-                    LaunchSpeedTable.row12TicksPerSecond = Double.NaN;
-                });
-        differs(RobotIdentity.TEAM_20245,
                 "Launcher feedforward F 15.0, from 14.65 (tuned 4 Nov, before the new launcher): from a spin-up"
                         + " from 0 the wheels sat one step (20 ticks/s) under target at 1 s and the Auto's first preload"
                         + " met them 20 to 35 under; at 15.0 on target by 1 s, overshoot 45-65 from rest, gone by 1 s"
                         + " (mentor, 6 Dec 2026 night; Bench: Launch Test 18:53, three spin-ups each)",
                 () -> LauncherSubsystem.velocityF = 15.0);
-        differs(RobotIdentity.TEAM_20245,
-                "NECTAR boost +100, from +55: R-Solo's NECTAR from NECTAR_LEFT_CATCH (about 45 in) went in low"
-                        + " with the wheels at 1620-1640 of 1620 asked (mentor, 6 Dec 2026, 18:25 and 19:04). The"
-                        + " operator's Cross in TeleOp follows the boost rows by range, this number only where they give none",
-                () -> LauncherSubsystem.nectarBoostTicksPerSecond = 100.0);
-        differs(RobotIdentity.TEAM_20245,
-                "Automatic NECTAR boost on while the lane holds our own NECTAR, by range from the boost rows"
-                        + " (the next line); +100 where the rows give none,"
-                        + " as the operator's Cross (mentor, 7 Dec 2026)",
-                () -> LauncherSubsystem.nectarInLaneBoostTicksPerSecond = 100.0);
-        differs(RobotIdentity.TEAM_20245,
-                "NECTAR boost rows, hood K (mentor, 7 Dec 2026): 35 in +100 (POLLEN and NECTAR in), 40 in +80 and 45 in"
-                        + " +70 from the drive team's PPNP trims; 60 in +20, which looked right on K; 53 in +50, the mentor's"
-                        + " pick between them, to check. Straight lines between; held at +20 past 60 in (the cap). The 50 and"
-                        + " 62 in rows from before K (LAUNCHING DATA, 6 Dec) are gone",
-                () -> {
-                    LauncherSubsystem.nectarBoostRow5TicksPerSecond = 100.0;
-                    LauncherSubsystem.nectarBoostRow1TicksPerSecond = 80.0;
-                    LauncherSubsystem.nectarBoostRow2TicksPerSecond = 70.0;
-                    LauncherSubsystem.nectarBoostRow3RangeIn = 53.0;
-                    LauncherSubsystem.nectarBoostRow3TicksPerSecond = 50.0;
-                    LauncherSubsystem.nectarBoostRow4RangeIn = 60.0;
-                    LauncherSubsystem.nectarBoostRow4TicksPerSecond = 20.0;
-                });
         differs(RobotIdentity.TEAM_20245,
                 "A LaunchAll waits for the robot at its spot: no gate on the approach. On hood K the shots"
                         + " went in standing still in TeleOp, and the volleys that opened the gate with the robot"
