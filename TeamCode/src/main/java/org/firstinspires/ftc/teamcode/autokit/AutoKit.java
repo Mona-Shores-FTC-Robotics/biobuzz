@@ -397,6 +397,13 @@ public final class AutoKit {
     private static final Command OFF_ROUTE = Commands.instant(() -> { });
 
     /**
+     * The flag of the last card built, when it was a volley, else null: a NECTAR call ({@code AutoRegistry.nectarCall})
+     * built next, no card between, sets it, and that volley says so as it starts ({@code AutoRegistry.volleyCallsNectar}).
+     * The generated Autos build their cards in the order drawn, so "built next" is "drawn right after".
+     */
+    private boolean[] lastBuiltVolleyCallsNectar;
+
+    /**
      * One card of a route choice: where the drive team's INIT pick of {@code option} is choice
      * {@code index} (0, the drawing's, when nothing was picked), the card {@code card} builds;
      * otherwise nothing. The Auto Builder writes the cards of each alternative leg one after
@@ -542,6 +549,10 @@ public final class AutoKit {
         final boolean parkedVolley = mayBeParked && registry.isParkedVolley(name);
         final double lastPieceSeconds = volley ? registry.lastPieceSeconds(name) : Double.NaN;
         final AutoRegistry.Approach approach = registry.approach(name);
+        // A NECTAR call drawn right after a volley: that volley may call the NECTAR itself, partway through its feed.
+        if (registry.isNectarCall(name) && lastBuiltVolleyCallsNectar != null) lastBuiltVolleyCallsNectar[0] = true;
+        final boolean[] callsNectar = new boolean[1];
+        lastBuiltVolleyCallsNectar = volley ? callsNectar : null;
         final CommandCard card = approach == null ? null : new CommandCard();
         if (card != null) card.before = approach;
         final double[] startedAt = new double[1];
@@ -585,6 +596,7 @@ public final class AutoKit {
                     // Starting: what the drive before it got ready is this command's to finish.
                     if (card != null && armed == card.before) armed = null;
                     grabbing = grab;
+                    if (volley) registry.volleyCallsNectar(callsNectar[0]);
                     if (grab) {
                         grabStartedAt = startedAt[0];
                         grabPlannedS = grabSeconds;
@@ -1267,6 +1279,7 @@ public final class AutoKit {
      */
     private Command follow(String label, Path path, boolean guardable, DoubleSupplier needed, Runnable onArrived,
                            PathCard card) {
+        lastBuiltVolleyCallsNectar = null; // a drive between a volley and a NECTAR call: not "right after"
         if (knownPaths.add(path)) allPaths.add(path);
         final Pose endPose = path.endPose();
         final boolean[] refused = new boolean[1];
