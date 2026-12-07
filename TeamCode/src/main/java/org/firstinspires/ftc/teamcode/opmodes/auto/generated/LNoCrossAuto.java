@@ -21,7 +21,7 @@ public final class LNoCrossAuto {
     public static final String SOURCE = "l-no-cross.pp";
 
     /** When the .pp was saved, Michigan time (empty if unknown); the OpMode's name on the Driver Station ends with it. */
-    public static final String SAVED = "12-07|1:18PM";
+    public static final String SAVED = "12-07|1:30PM";
 
     /** Registered robot commands this Auto uses; checked when the OpMode initialises. */
     public static final String[] COMMANDS = {"CallNectar", "CatchNectar", "LaunchAll", "LaunchAllAimed", "LaunchOneAimed", "PickFlower", "SpinUp"};
@@ -56,6 +56,7 @@ public final class LNoCrossAuto {
         Pose rightAutoFixTip = p.of(55.3, 25.7, 90);
         Pose lNocrossObserve = p.of(47.4, 119.3, 290);
         Pose nectarLeftCatch = p.of(40.2, 120.8, 215);
+        Pose lNocrossCatch = p.of(47.2, 119.3, 208);
 
         // Other poses the paths need (control points, unnamed endpoints).
         Pose leftStartStraightDownThenToLNocrossObserveCameraTowardLeftClearOfTheScoringFlowerControl1 = p.of(62.3, 117.8, 0);
@@ -68,9 +69,9 @@ public final class LNoCrossAuto {
         Pose scoringFlowerStagingParkNoseFirstSegment1Start = p.of(14.5, 120, 90);
         Pose scoringFlowerStagingParkNoseFirstSegment1End = p.of(14.5, 120, 185);
         Pose scoringFlowerStagingParkNoseFirstSegment2Heading = p.of(14.5, 120, 185);
-        Pose nectarLeftCatchToLeftParkNoseFirstSegment1Start = p.of(14.5, 120, 215);
-        Pose nectarLeftCatchToLeftParkNoseFirstSegment1End = p.of(14.5, 120, 185);
-        Pose nectarLeftCatchToLeftParkNoseFirstSegment2Heading = p.of(14.5, 120, 185);
+        Pose lNocrossCatchToLeftParkNoseFirstSegment1Start = p.of(14.5, 120, 208);
+        Pose lNocrossCatchToLeftParkNoseFirstSegment1End = p.of(14.5, 120, 185);
+        Pose lNocrossCatchToLeftParkNoseFirstSegment2Heading = p.of(14.5, 120, 185);
         Pose noTip1FromLNocrossObserveUnderTheHiveToRightAutoFixTipControl1 = p.of(58, 108, 0);
         Pose noTip1FromLNocrossObserveUnderTheHiveToRightAutoFixTipControl2 = p.of(66.5, 74, 0);
         Pose noTip1FromLNocrossObserveUnderTheHiveToRightAutoFixTipControl3 = p.of(58.7, 27, 0);
@@ -118,8 +119,8 @@ public final class LNoCrossAuto {
         Path lNocrossObserveToLeftParkNoseFirst = Paths.line(lNocrossObserve, leftPark).heading(Interpolator.piecewise().until(0.4, Interpolator.linear(lNocrossObserveToLeftParkNoseFirstSegment1Start, lNocrossObserveToLeftParkNoseFirstSegment1End)).until(1, Interpolator.constant(lNocrossObserveToLeftParkNoseFirstSegment2Heading)));
         Path turnInPlaceToTheScoringFlowerAtLNocrossObserve = Paths.line(lNocrossObserve, scoringFlowerStaging).linear(lNocrossObserve, scoringFlowerStaging);
         Path scoringFlowerStagingParkNoseFirst = Paths.line(scoringFlowerStaging, leftPark).heading(Interpolator.piecewise().until(0.4, Interpolator.linear(scoringFlowerStagingParkNoseFirstSegment1Start, scoringFlowerStagingParkNoseFirstSegment1End)).until(1, Interpolator.constant(scoringFlowerStagingParkNoseFirstSegment2Heading)));
-        Path afterThePickTurnToNectarLeftCatchIntakeToTheHumanPlayer = Paths.line(scoringFlowerStaging, nectarLeftCatch).linear(scoringFlowerStaging, nectarLeftCatch);
-        Path nectarLeftCatchToLeftParkNoseFirst = Paths.line(nectarLeftCatch, leftPark).heading(Interpolator.piecewise().until(0.4, Interpolator.linear(nectarLeftCatchToLeftParkNoseFirstSegment1Start, nectarLeftCatchToLeftParkNoseFirstSegment1End)).until(1, Interpolator.constant(nectarLeftCatchToLeftParkNoseFirstSegment2Heading)));
+        Path afterThePickTurnInPlaceToLNocrossCatchIntakeToTheHumanPlayer = Paths.line(scoringFlowerStaging, lNocrossCatch).linear(scoringFlowerStaging, lNocrossCatch);
+        Path lNocrossCatchToLeftParkNoseFirst = Paths.line(lNocrossCatch, leftPark).heading(Interpolator.piecewise().until(0.4, Interpolator.linear(lNocrossCatchToLeftParkNoseFirstSegment1Start, lNocrossCatchToLeftParkNoseFirstSegment1End)).until(1, Interpolator.constant(lNocrossCatchToLeftParkNoseFirstSegment2Heading)));
         Path noTip1FromLNocrossObserveUnderTheHiveToRightAutoFixTip = Paths.curve(lNocrossObserve, noTip1FromLNocrossObserveUnderTheHiveToRightAutoFixTipControl1, noTip1FromLNocrossObserveUnderTheHiveToRightAutoFixTipControl2, noTip1FromLNocrossObserveUnderTheHiveToRightAutoFixTipControl3, rightAutoFixTip).heading(Interpolator.piecewise().until(0.05, Interpolator.linear(noTip1FromLNocrossObserveUnderTheHiveToRightAutoFixTipSegment1Start, noTip1FromLNocrossObserveUnderTheHiveToRightAutoFixTipSegment1End)).until(0.3, Interpolator.linear(noTip1FromLNocrossObserveUnderTheHiveToRightAutoFixTipSegment2Start, rightAutoFixTip)).until(1, Interpolator.linear(rightAutoFixTip, rightAutoFixTip)));
         Path rightAutoFixTipParkUnderTheHive = Paths.curve(rightAutoFixTip, rightAutoFixTipParkUnderTheHiveControl1, rightAutoFixTipParkUnderTheHiveControl2, rightAutoFixTipParkUnderTheHiveControl3, rightAutoFixTipParkUnderTheHiveControl4, rightAutoFixTipParkUnderTheHiveControl5, leftPark).heading(Interpolator.piecewise().until(0.75, Interpolator.linear(rightAutoFixTipParkUnderTheHiveSegment1Start, rightAutoFixTipParkUnderTheHiveSegment1End)).until(1, Interpolator.linear(rightAutoFixTipParkUnderTheHiveSegment2Start, leftPark)));
         Path underTheHiveToScoringFlowerStaging = Paths.curve(rightAutoFixTip, underTheHiveToScoringFlowerStagingControl1, underTheHiveToScoringFlowerStagingControl2, underTheHiveToScoringFlowerStagingControl3, scoringFlowerStaging).constant(scoringFlowerStaging);
@@ -143,14 +144,14 @@ public final class LNoCrossAuto {
                                         kit.guarded("If CellUp", lNocrossObserveToLeftParkNoseFirst, 1.7,
                                                 kit.firstOf("LEFT CELL up?",
                                                         kit.when("CellUp").then(
-                                                                kit.guarded("If CellUp", nectarLeftCatchToLeftParkNoseFirst, 1.5,
+                                                                kit.guarded("If CellUp", lNocrossCatchToLeftParkNoseFirst, 1.7,
                                                                         kit.commandAwayFromPark("LaunchAllAimed"),
                                                                         kit.path("Turn in place to the SCORING FLOWER at L_NOCROSS_OBSERVE", turnInPlaceToTheScoringFlowerAtLNocrossObserve, 0.9, scoringFlowerStagingParkNoseFirst, 1.7),
                                                                         kit.command("PickFlower", 8),
-                                                                        kit.path("After the pick: turn to NECTAR_LEFT_CATCH, intake to the human player", afterThePickTurnToNectarLeftCatchIntakeToTheHumanPlayer, 0.9),
+                                                                        kit.path("After the pick: turn in place to L_NOCROSS_CATCH, intake to the human player", afterThePickTurnInPlaceToLNocrossCatchIntakeToTheHumanPlayer, 0),
                                                                         kit.firstOf("LEFT still up? (last seen: the SCORING FLOWER's POLLEN, the light at ball 1)",
                                                                                 kit.when("CellLastSeenUp").then(
-                                                                                        kit.guarded("If CellLastSeenUp", nectarLeftCatchToLeftParkNoseFirst, 1.5,
+                                                                                        kit.guarded("If CellLastSeenUp", lNocrossCatchToLeftParkNoseFirst, 1.7,
                                                                                                 kit.commandAwayFromPark("LaunchAllAimed"),
                                                                                                 kit.command("CallNectar"),
                                                                                                 kit.firstOf("NECTAR 1 in? (rolled from ball 1 of the volley, at most 2 s)", kit.command("CatchNectar"),
@@ -164,10 +165,10 @@ public final class LNoCrossAuto {
                                                                                                 kit.firstOf("NECTAR 2 (after TIP 2): receive until 28.3 s, keep it for TeleOp", kit.command("CatchNectar"),
                                                                                                         kit.when("NectarIn"),
                                                                                                         kit.atMatchSeconds(28.3)),
-                                                                                                kit.path("NECTAR_LEFT_CATCH to LEFT_PARK (nose first)", nectarLeftCatchToLeftParkNoseFirst, 1.5))),
+                                                                                                kit.path("L_NOCROSS_CATCH to LEFT_PARK (nose first)", lNocrossCatchToLeftParkNoseFirst, 1.7))),
                                                                                 kit.atMatchSeconds(23).then(
-                                                                                        kit.guarded("Timed out", nectarLeftCatchToLeftParkNoseFirst, 1.5,
-                                                                                                kit.path("NECTAR_LEFT_CATCH to LEFT_PARK (nose first)", nectarLeftCatchToLeftParkNoseFirst, 1.5)))))),
+                                                                                        kit.guarded("Timed out", lNocrossCatchToLeftParkNoseFirst, 1.7,
+                                                                                                kit.path("L_NOCROSS_CATCH to LEFT_PARK (nose first)", lNocrossCatchToLeftParkNoseFirst, 1.7)))))),
                                                         kit.atMatchSeconds(23).then(
                                                                 kit.guarded("Timed out", lNocrossObserveToLeftParkNoseFirst, 1.7,
                                                                         kit.path("L_NOCROSS_OBSERVE to LEFT_PARK (nose first)", lNocrossObserveToLeftParkNoseFirst, 1.7)))))),

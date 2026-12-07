@@ -94,15 +94,15 @@
       "name": "Hits, last shot 5 s, NECTAR late (rolled 4 s after TIP 1)",
       "partner": "PartnerRLaunchParkClearAuto",
       "lastShotS": 5,
-      "humanAimRolls": "40.2,120.8,215|8,98.3|24||4"
+      "humanAimRolls": "47.2,119.3,208|8,98.3|24||4"
     }
   ],
-  "humanAimRolls": "40.2,120.8,215|8,98.3|24|facing",
+  "humanAimRolls": "47.2,119.3,208|8,98.3|24|facing",
   "metadata": {
     "AutoSource": "l-no-cross.pp",
     "SavedBy": "dustinhans",
     "SavedAt": "2026-11-25T14:41:03.550Z",
-    "SimNote": "After the pick, R-Solo's way: turn to NECTAR_LEFT_CATCH, FLOWER volley at LEFT (CallNectar right after it), NECTAR 1 boosted, NECTAR 2 kept for TeleOp, park (mentor, 7 Dec 2026)",
+    "SimNote": "After the pick, turn in place at the pick spot to L_NOCROSS_CATCH (facing the human player), FLOWER volley at LEFT with CallNectar right after it, NECTAR 1 boosted, NECTAR 2 kept for TeleOp, park (mentor, 7 Dec 2026)",
     "ParkNote": "4 Dec 2026: parks moved off the LOADING ZONE's centre, RIGHT_PARK y 98.7 to 96, LEFT_PARK y 117.4 to 120; park approaches come in square on them"
   },
   "usual": true,

@@ -85,7 +85,7 @@
       "partnerPicks": {
         "if no TIP 1": "WAIT FOR PARTNER FIX"
       },
-      "humanAimRolls": "40.2,120.8,215|8,98.3|24||4"
+      "humanAimRolls": "47.2,119.3,208|8,98.3|24||4"
     },
     {
       "name": "L dead on LEFT_START, we CROSS AND FIX IT",
@@ -99,7 +99,7 @@
       "partner": "PartnerLBrokenDownAuto"
     }
   ],
-  "humanAimRolls": "40.2,120.8,215|8,98.3|24|facing",
+  "humanAimRolls": "47.2,119.3,208|8,98.3|24|facing",
   "metadata": {
     "AutoSource": "r-no-cross.pp",
     "SavedBy": "dustinhans; LEFT_AUTO_HIVE 0.5 in off the centre line",

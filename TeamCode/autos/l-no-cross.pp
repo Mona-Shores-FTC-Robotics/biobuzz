@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "timestamp": "2026-12-07T18:18:25.322Z",
+  "timestamp": "2026-12-07T18:30:59.188Z",
   "startPoint": {
     "x": 62.3,
     "y": 133.8,
@@ -215,7 +215,7 @@
     {
       "id": "lnc-flower-to-catch",
       "color": "#59a14f",
-      "name": "After the pick: turn to NECTAR_LEFT_CATCH, intake to the human player",
+      "name": "After the pick: turn in place to L_NOCROSS_CATCH, intake to the human player",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
@@ -223,20 +223,20 @@
       "waitAfterName": "",
       "kind": "atomic",
       "endPoint": {
-        "x": 40.2,
-        "y": 120.8
+        "x": 47.2,
+        "y": 119.3
       },
       "controlPoints": [],
       "heading": {
         "type": "linear",
         "startDeg": 90,
-        "endDeg": 215
+        "endDeg": 208
       }
     },
     {
-      "id": "lnc-shot-park",
+      "id": "lnc-catch-park",
       "color": "#59a14f",
-      "name": "NECTAR_LEFT_CATCH to LEFT_PARK (nose first)",
+      "name": "L_NOCROSS_CATCH to LEFT_PARK (nose first)",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
@@ -250,7 +250,7 @@
       "controlPoints": [],
       "heading": {
         "type": "piecewise",
-        "startDeg": 215,
+        "startDeg": 208,
         "endDeg": 185,
         "degrees": 0,
         "reverse": false,
@@ -263,7 +263,7 @@
               "reversed": false,
               "continueFromPrevious": false,
               "parameters": {
-                "startDeg": 215,
+                "startDeg": 208,
                 "endDeg": 185
               }
             },
@@ -1022,6 +1022,69 @@
       "color": "#6b7280",
       "kind": "atomic",
       "endPoint": {
+        "x": 14.5,
+        "y": 120
+      },
+      "controlPoints": [],
+      "heading": {
+        "type": "constant",
+        "degrees": -175
+      }
+    },
+    {
+      "id": "lnc-shot-park",
+      "color": "#59a14f",
+      "name": "NECTAR_LEFT_CATCH to LEFT_PARK (nose first)",
+      "locked": false,
+      "waitBeforeMs": 0,
+      "waitAfterMs": 0,
+      "waitBeforeName": "",
+      "waitAfterName": "",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 14.5,
+        "y": 120
+      },
+      "controlPoints": [],
+      "heading": {
+        "type": "piecewise",
+        "startDeg": 215,
+        "endDeg": 185,
+        "degrees": 0,
+        "reverse": false,
+        "piecewiseHeading": {
+          "segments": [
+            {
+              "startProgress": 0,
+              "endProgress": 0.4,
+              "interpolationType": "linear",
+              "reversed": false,
+              "continueFromPrevious": false,
+              "parameters": {
+                "startDeg": 215,
+                "endDeg": 185
+              }
+            },
+            {
+              "startProgress": 0.4,
+              "endProgress": 1,
+              "interpolationType": "constant",
+              "reversed": false,
+              "continueFromPrevious": false,
+              "parameters": {
+                "degrees": 185
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "link-13",
+      "name": "Link (never driven)",
+      "color": "#6b7280",
+      "kind": "atomic",
+      "endPoint": {
         "x": 40.2,
         "y": 120.8
       },
@@ -1074,7 +1137,7 @@
       }
     },
     {
-      "id": "link-13",
+      "id": "link-14",
       "name": "Link (never driven)",
       "color": "#6b7280",
       "kind": "atomic",
@@ -1303,7 +1366,7 @@
     },
     {
       "kind": "path",
-      "lineId": "lnc-shot-park"
+      "lineId": "lnc-catch-park"
     },
     {
       "kind": "path",
@@ -1399,6 +1462,14 @@
     },
     {
       "kind": "path",
+      "lineId": "lnc-shot-park"
+    },
+    {
+      "kind": "path",
+      "lineId": "link-13"
+    },
+    {
+      "kind": "path",
       "lineId": "lnc-observe-receive"
     },
     {
@@ -1407,7 +1478,7 @@
     },
     {
       "kind": "path",
-      "lineId": "link-13"
+      "lineId": "link-14"
     },
     {
       "kind": "path",
@@ -1516,6 +1587,11 @@
         40.2,
         120.8,
         215
+      ],
+      "L_NOCROSS_CATCH": [
+        47.2,
+        119.3,
+        208
       ]
     },
     "pathEnds": {
@@ -1540,7 +1616,8 @@
       "lnc-observe-park": "LEFT_PARK",
       "lnc-catch-to-observe": "L_NOCROSS_OBSERVE",
       "lnc-observe-to-flower": "SCORING_FLOWER_STAGING",
-      "lnc-flower-to-catch": "NECTAR_LEFT_CATCH"
+      "lnc-flower-to-catch": "L_NOCROSS_CATCH",
+      "lnc-catch-park": "LEFT_PARK"
     },
     "cards": [
       {
@@ -1686,7 +1763,7 @@
                               {
                                 "id": "lnc-n2-park",
                                 "kind": "path",
-                                "lineId": "lnc-shot-park",
+                                "lineId": "lnc-catch-park",
                                 "park": true
                               }
                             ]
@@ -1698,7 +1775,7 @@
                               {
                                 "id": "lnc-park-timeout",
                                 "kind": "path",
-                                "lineId": "lnc-shot-park",
+                                "lineId": "lnc-catch-park",
                                 "park": true
                               }
                             ]
@@ -2035,7 +2112,8 @@
       "link-10",
       "link-11",
       "link-12",
-      "link-13"
+      "link-13",
+      "link-14"
     ],
     "parkFrom": {
       "c-mw0c4s2s-oo8yq": "lnc-observe-park",
