@@ -279,6 +279,10 @@ operator's seat and from the coach's spot.
 - [ ] 3 balls in, wait 10 s: never green. Drive intake-first into a ball at the wall with 3 in: note whether it goes green.
 - [ ] A 5th fed in by hand with 4 held: the log says "5th piece by the intake beams (log only)". Film it; the back-out
       (`/Lane/FifthBeamsWouldOut`) is turned on only once every such event in a filmed log is a real 5th.
+- [ ] **Bench: Lane Full backs a 5th out by itself** (`LaneFullBench.backOutFifth`, 7 Dec 2026): with 4 held, push a 5th in.
+      The roller runs out (stars stopped) until the front beam clears, at most 1 s; the DS counts "seen" and "backed out".
+      Check the 5th leaves and the 4th stays. The light may drop FULL for about 0.5 s (a back-out is an eject), then
+      the back beam calls it again. If the stars must turn too, set `fifthOutStarsPower` in Panels.
 - [ ] 19429: realign the gate beam behind the gate (it read clear up to 15 s with balls behind it). With 4 behind the
       shut gate the light is never white (`/Beam/GateBallLatched` 1), and a volley still ends once the lane is empty.
 - [ ] 19429: unplug the back beam, feed 4: the full spot still calls full (`colourBacksUpBeam`).

@@ -1,9 +1,12 @@
 package org.firstinspires.ftc.teamcode.opmodes;
 
+import com.bylazar.configurables.annotations.Configurable;
 import com.qualcomm.robotcore.eventloop.opmode.Utility;
 
 import org.firstinspires.ftc.teamcode.controls.Display;
+import org.firstinspires.ftc.teamcode.subsystems.BeamBreak;
 import org.firstinspires.ftc.teamcode.subsystems.ColorSensorSubsystem;
+import org.firstinspires.ftc.teamcode.subsystems.FifthByBeams;
 import org.firstinspires.ftc.teamcode.subsystems.LaneFull;
 
 import java.util.Locale;
@@ -33,7 +36,20 @@ import java.util.Locale;
  * log's own "/Lane" keys and each ball's dwell, so a session can read the result.
  */
 @Utility(name = "Bench: Lane Full", description = "Feed balls by hand, tell it how many are in: does the lane read FULL at 4 and only at 4?")
+@Configurable
 public class LaneFullBench extends RobotOpMode {
+
+    /**
+     * A 5th by the intake beams ({@link FifthByBeams}) is backed out, on this bench only (mentor, 7 Dec 2026: try it here
+     * before any match OpMode does): the roller and the stars run out at these powers for at least
+     * {@link #fifthOutMinS}, then until the front beam clears, at most {@link #fifthOutMaxS}. Off: log only, as everywhere else.
+     */
+    public static boolean backOutFifth = true;
+    public static double fifthOutRollerPower = 0.6;
+    /** 0: the stars stop, so the 4th is not pulled out with the 5th. */
+    public static double fifthOutStarsPower = 0.0;
+    public static double fifthOutMinS = 0.3;
+    public static double fifthOutMaxS = 1.0;
 
     private static final double FORWARD_SIGN = -1.0;
     private static final double STRAFE_SIGN = -1.0;
@@ -60,6 +76,9 @@ public class LaneFullBench extends RobotOpMode {
     private double holdNowMs;
 
     private boolean intakeOn;
+    private final FifthByBeams fifth = new FifthByBeams();
+    private long fifthOutStartMs = -1;
+    private int fifthsSeen, fifthsOut;
     private boolean crossWas, upWas, downWas, triangleWas;
     private String lastSample = "none yet";
 
@@ -67,6 +86,7 @@ public class LaneFullBench extends RobotOpMode {
     protected void onInit() {
         driver.note("Cross (tap)", "Intake on / off");
         driver.note("Circle (hold)", "Eject");
+        driver.note("(by itself)", "A 5th at the intake beams is backed out (backOutFifth)");
         driver.note("D-pad up / down", "Balls in the lane: one more / one fewer");
         driver.note("Triangle", "Lane emptied: back to 0");
         driver.note("Sticks", "Drive gently, to rock the robot");
@@ -90,8 +110,11 @@ public class LaneFullBench extends RobotOpMode {
             intakeOn = !intakeOn;
             log.event("lane bench: intake " + (intakeOn ? "on" : "off"));
         }
+        boolean backingOut = stepFifth(System.nanoTime() / 1_000_000L);
         if (gamepad1.circle) {
             robot.intake.eject();
+        } else if (backingOut) {
+            robot.intake.eject(fifthOutRollerPower, fifthOutStarsPower);
         } else if (intakeOn) {
             robot.intake.intake();
         } else {
@@ -113,6 +136,36 @@ public class LaneFullBench extends RobotOpMode {
 
         log.put("/LaneBench/Truth", truth);
         show();
+    }
+
+    /** One loop of the 5th: whether the intake is backing it out now. */
+    private boolean stepFifth(long nowMs) {
+        BeamBreak back = robot.beams.intakeBack();
+        BeamBreak front = robot.beams.intakeFront();
+        if (back == null || front == null) return false;
+        fifth.step(nowMs, ColorSensorSubsystem.beamFull(back, ColorSensorSubsystem.intakeBackFullHoldS), front.blocked(),
+                ColorSensorSubsystem.fifthFrontHoldS, fifthOutMinS);
+        if (fifth.fifthRose()) {
+            fifthsSeen++;
+            if (backOutFifth && fifthOutStartMs < 0) {
+                fifthOutStartMs = nowMs;
+                fifthsOut++;
+            }
+            log.event(String.format(Locale.US, "lane bench: 5th by the intake beams (%d), %s; you say %d in", fifthsSeen,
+                    backOutFifth ? "backing it out" : "log only", truth));
+        }
+        if (fifthOutStartMs < 0) return false;
+        if (backingOut(nowMs - fifthOutStartMs, front.blocked(), fifthOutMinS, fifthOutMaxS)) return true;
+        log.event(String.format(Locale.US, "lane bench: 5th back-out done after %.2f s, front beam %s", (nowMs - fifthOutStartMs) / 1000.0,
+                front.blocked() ? "STILL BLOCKED" : "clear"));
+        fifthOutStartMs = -1;
+        return false;
+    }
+
+    /** A 5th's back-out runs at least {@code minS}, then while the front beam is blocked, at most {@code maxS}. Pure. */
+    static boolean backingOut(long sinceMs, boolean frontBlocked, double minS, double maxS) {
+        if (sinceMs < 0 || !(sinceMs < maxS * 1000.0)) return false;
+        return sinceMs < minS * 1000.0 || frontBlocked;
     }
 
     /**
@@ -179,6 +232,8 @@ public class LaneFullBench extends RobotOpMode {
                                     ? String.format(Locale.US, " · entrance alone %d of %d", entranceSeen[n], samples[n]) : ""));
         }
         display.line("Last: " + lastSample);
+        display.line(String.format(Locale.US, "5th by the beams: seen %d, backed out %d%s", fifthsSeen, fifthsOut,
+                backOutFifth ? (fifthOutStartMs >= 0 ? " · <b>BACKING OUT</b>" : "") : " (back-out off: log only)"));
         display.line("<small>Cross intake · D-pad up when a ball has come to rest · Triangle when emptied"
                 + " (records the 4) · Circle eject · sticks rock it</small>");
     }
