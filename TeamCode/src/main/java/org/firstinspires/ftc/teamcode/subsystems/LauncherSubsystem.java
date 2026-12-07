@@ -197,6 +197,24 @@ public class LauncherSubsystem implements Subsystem {
         return Math.min(boost, MAX_NECTAR_BOOST_TPS);
     }
 
+    /**
+     * The automatic NECTAR boost, ticks per second: added to the TeleOp's launch speed while the lane tracker holds our
+     * own NECTAR in any slot ({@code LaneTracker.holdsOwnNectar}), decided before a feed and kept through it, so one
+     * volley has one speed. A volley with NECTAR and POLLEN goes all at this speed. The operator's held boost
+     * ({@link #nectarBoost()}) wins when it is bigger; the two never add. <b>0 is off</b> (the default): try it on the
+     * bench before a robot's {@code RobotDifferences} line keeps it (mentor, 7 Dec 2026: "automate as much as we can";
+     * tonight's 20245 logs never called a POLLEN a NECTAR, while a real NECTAR is labelled only about half the time,
+     * which is the safe way to be wrong). NaN or below 0 counts as 0, capped at {@link #MAX_NECTAR_BOOST_TPS}.
+     */
+    public static double nectarInLaneBoostTicksPerSecond = 0.0;
+
+    /** {@link #nectarInLaneBoostTicksPerSecond}, guarded as {@link #nectarBoost()} is. Pure. */
+    public static double nectarInLaneBoost() {
+        double boost = nectarInLaneBoostTicksPerSecond;
+        if (!(boost > 0.0)) return 0.0;
+        return Math.min(boost, MAX_NECTAR_BOOST_TPS);
+    }
+
     /** How close each wheel must be to its own target, ticks per second, to count as at speed. */
     public static double toleranceTicksPerSecond = 60.0;
 
