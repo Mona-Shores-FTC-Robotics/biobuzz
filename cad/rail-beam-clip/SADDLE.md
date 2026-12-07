@@ -1,5 +1,7 @@
 # Rail saddle: two beam breaks on the intake's goRAILs
 
+> **Print the bolted saddle, `rail_saddle.*`.** The snap-on `rail_saddle_snap*` is retired in its favour (mentor, 7 Dec 2026); its files stay here for reference.
+
 One printed clip per goRAIL holds two halves of the Adafruit 2168 IR break beam, outboard of the rail, one looking
 across the lane past the rail's front face and one past its rear face. The same part goes on both rails; a pair
 makes two beams across the intake mouth, 39 mm apart. First print not yet made (1 Dec 2026): the fit checks are in
