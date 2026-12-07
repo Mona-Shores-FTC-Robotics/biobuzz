@@ -289,7 +289,7 @@ public final class LaunchSpeedTable {
     /**
      * Whether {@code rangeIn} lies between the first and last usable rows, inches, with no
      * extension: a range the rows were measured across, so a shot from there is not on a trend
-     * line. The launch-spot button's stall shot fires only inside it ({@code SpotStall}).
+     * line.
      */
     public static boolean measured(double rangeIn) {
         loadRows();

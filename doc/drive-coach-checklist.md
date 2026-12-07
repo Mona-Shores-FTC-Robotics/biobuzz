@@ -97,9 +97,9 @@ Controls page and the printed cheat sheet are the only place for those.
 
 ## During TeleOp
 
-- [ ] **"Pinpoint lost" on the Match page:** call "drive by hand". Square and the FLOWER pick stay
-      refused for the rest of the match (only a restart clears it), so one refused press is the
-      last one. Restart the robot after the match.
+- [ ] **"Pinpoint lost" on the Match page:** call "drive by hand". The FLOWER pick stays refused
+      for the rest of the match (only a restart clears it), so one refused press is the last one.
+      Square still faces the HIVE by the camera and shoots on its range. Restart the robot after the match.
 - [ ] **At most one of the two robots on FLOWERS, and only in the last 30 s.** Not from Belding:
       it is the NCSSM simulator's lesson 4 (`doc/other-biobuzz-repos.md` § 10). Two robots on
       FLOWERS for the last minute was its worst plan tested (−68 points). The one exception is a

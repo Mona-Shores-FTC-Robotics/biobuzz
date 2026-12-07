@@ -68,17 +68,13 @@ public class ControlSchemeTest {
     }
 
     @Test
-    public void theLaunchSpotButtonIsTheDriversSquareAndItsSwitchLeavesItOut() {
-        Map<Action, Input> on = ControlScheme.layout(ControlScheme.DEFAULT_FLOWER_PICK, true, true);
-        Map<Action, Input> off = ControlScheme.layout(ControlScheme.DEFAULT_FLOWER_PICK, true, false);
-        assertEquals(Input.SQUARE, on.get(Action.LAUNCH_SPOT));
-        assertFalse(off.containsKey(Action.LAUNCH_SPOT));
-        assertEquals("nothing else changes", on.size() - 1, off.size());
-        // The cheat sheet's layout keeps it, as the TeleOp's default does.
-        assertEquals(on, ControlScheme.layout(ControlScheme.DEFAULT_FLOWER_PICK, true));
-        // Moving the FLOWER pick onto Square swaps the launch spot onto Cross.
+    public void theHiveShotIsTheDriversSquare() {
+        for (boolean locked : new boolean[] {true, false}) {
+            assertEquals(Input.SQUARE, ControlScheme.layout(ControlScheme.DEFAULT_FLOWER_PICK, locked).get(Action.FACE_HIVE));
+        }
+        // Moving the FLOWER pick onto Square swaps the HIVE shot onto Cross.
         Map<Action, Input> swapped = ControlScheme.layout(Input.SQUARE);
-        assertEquals(Input.CROSS, swapped.get(Action.LAUNCH_SPOT));
+        assertEquals(Input.CROSS, swapped.get(Action.FACE_HIVE));
     }
 
     @Test
@@ -114,7 +110,7 @@ public class ControlSchemeTest {
     @Test
     public void theDriverOwnsEveryShot() {
         for (boolean locked : new boolean[] {true, false}) {
-            Map<Action, Input> match = ControlScheme.layout(ControlScheme.DEFAULT_FLOWER_PICK, locked, true);
+            Map<Action, Input> match = ControlScheme.layout(ControlScheme.DEFAULT_FLOWER_PICK, locked);
             assertFalse("the operator has no fire button in a match", match.containsKey(Action.FIRE));
             assertEquals(Input.CIRCLE, match.get(Action.CHASSIS_AIM));
             for (Map.Entry<Action, Input> entry : match.entrySet()) {
@@ -131,8 +127,8 @@ public class ControlSchemeTest {
     public void theNectarBoostIsTheOperatorsCrossInAMatchAndTheLauncherToggleIsTheBenchs() {
         assertEquals(Action.Pad.OPERATOR, Action.NECTAR_BOOST.pad);
         for (boolean locked : new boolean[] {true, false}) {
-            for (boolean spot : new boolean[] {true, false}) {
-                Map<Action, Input> match = ControlScheme.layout(ControlScheme.DEFAULT_FLOWER_PICK, locked, spot);
+            {
+                Map<Action, Input> match = ControlScheme.layout(ControlScheme.DEFAULT_FLOWER_PICK, locked);
                 assertEquals("a locked turret launches NECTAR too", Input.CROSS, match.get(Action.NECTAR_BOOST));
                 assertFalse("no spin up / idle toggle in a match", match.containsKey(Action.LAUNCHER_TOGGLE));
                 for (Map.Entry<Action, Input> entry : match.entrySet()) {
@@ -151,8 +147,8 @@ public class ControlSchemeTest {
     @Test
     public void theOperatorsCircleIsTheFineTrimModifierAndNeverAFire() {
         for (boolean locked : new boolean[] {true, false}) {
-            for (boolean spot : new boolean[] {true, false}) {
-                Map<Action, Input> match = ControlScheme.layout(ControlScheme.DEFAULT_FLOWER_PICK, locked, spot);
+            {
+                Map<Action, Input> match = ControlScheme.layout(ControlScheme.DEFAULT_FLOWER_PICK, locked);
                 assertEquals(Input.CIRCLE, match.get(Action.FINE_TRIM));
                 assertFalse(match.containsKey(Action.FIRE));
                 // No input twice on one pad in the match layout either.
@@ -172,12 +168,12 @@ public class ControlSchemeTest {
     public void theTurretModeIsTheOperatorsTriangleInAMatchAndR1IsTheHeadingLock() {
         assertEquals(Action.Pad.OPERATOR, Action.TURRET_LOCK.pad);
         assertEquals(Action.Pad.DRIVER, Action.HEADING_LOCK.pad);
-        for (boolean spot : new boolean[] {true, false}) {
-            Map<Action, Input> aiming = ControlScheme.layout(ControlScheme.DEFAULT_FLOWER_PICK, false, spot);
+        {
+            Map<Action, Input> aiming = ControlScheme.layout(ControlScheme.DEFAULT_FLOWER_PICK, false);
             assertEquals(Input.TRIANGLE, aiming.get(Action.TURRET_LOCK));
             assertEquals(Input.R1, aiming.get(Action.HEADING_LOCK));
             // A turret locked forward by config has no mode: not bound and not listed. The lock stays.
-            Map<Action, Input> locked = ControlScheme.layout(ControlScheme.DEFAULT_FLOWER_PICK, true, spot);
+            Map<Action, Input> locked = ControlScheme.layout(ControlScheme.DEFAULT_FLOWER_PICK, true);
             assertFalse(locked.containsKey(Action.TURRET_LOCK));
             assertEquals(Input.R1, locked.get(Action.HEADING_LOCK));
         }

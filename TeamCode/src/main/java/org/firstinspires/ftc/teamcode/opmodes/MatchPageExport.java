@@ -87,6 +87,17 @@ public final class MatchPageExport {
             range.add(in + "_shot", BasicDriveTeleOp.rangeLine(in, 1850, 2000));
         }
         rows.add(range);
+        Row square = new Row("squareRange", "In the range line's place while the driver holds Square (face the HIVE"
+                + " and shoot): CAM and the camera's range, green, once two or more of the CELL's tags are in"
+                + " view, else amber NO TAGS (Square shoots only on the camera's range); then the last shot's"
+                + " speeds as the range line (keys: the range, \"none\" for no tags; \"_shot\" after it with a sample shot).");
+        square.add("none", BasicDriveTeleOp.squareRangeLine(false, Double.NaN, Double.NaN, Double.NaN));
+        square.add("none_shot", BasicDriveTeleOp.squareRangeLine(false, Double.NaN, 1850, 2000));
+        for (int in = 30; in <= 80; in += 5) {
+            square.add(String.valueOf(in), BasicDriveTeleOp.squareRangeLine(true, in, Double.NaN, Double.NaN));
+            square.add(in + "_shot", BasicDriveTeleOp.squareRangeLine(true, in, 1850, 2000));
+        }
+        rows.add(square);
         Row alert = new Row("alert", "The alert slot: the first of these that holds, at most one (keys in that"
                 + " order). The first six say why a fire button did nothing: the firing arc refused it (AIM, LOCKED),"
                 + " outside the arc on a robot whose drivers make the call, wrong NECTAR may be in the lane,"

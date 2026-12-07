@@ -13,7 +13,6 @@ import org.firstinspires.ftc.teamcode.controls.Input;
 import org.firstinspires.ftc.teamcode.controls.IntakeArbiter;
 import org.firstinspires.ftc.teamcode.controls.LongPress;
 import org.firstinspires.ftc.teamcode.localization.HiveFieldPoints;
-import org.firstinspires.ftc.teamcode.localization.LaunchSpots;
 import org.firstinspires.ftc.teamcode.localization.PinpointTrust;
 import org.firstinspires.ftc.teamcode.localization.ResetPositions;
 import org.firstinspires.ftc.teamcode.localization.StartPosition;
@@ -63,13 +62,13 @@ import java.util.Map;
  *
  * <p>Moving a drive stick cancels the driver's automatic routines: the FLOWER pick
  * ({@link FlowerPicker}, which stows the stick and idles the intake as it stops) and the GARDEN
- * gather ({@link GardenGather}) and the drive to a launch spot ({@link LaunchSpotDrive}) on either
- * stick, one of them at a time, and the chassis aim on the right stick, since the left stick keeps
- * driving under it.
+ * gather ({@link GardenGather}) on either stick, one of them at a time, and the chassis aim on the
+ * right stick, since the left stick keeps driving under it. Square ({@link HiveFace}) takes only the
+ * heading: the left stick drives under it and the right stick's turn is ignored while it is held.
  *
  * <p>The launcher ({@link LauncherOwner}): letting go of Square means "done shooting", so the
- * launcher idles when a Square press ends, whoever spun it up; while a Square press is firing a
- * Circle waits for the volley. Without Square, a launcher that Circle spun up stays at launch speed.
+ * launcher idles when a Square press ends, whoever spun it up. Without Square, a launcher that
+ * Circle spun up stays at launch speed.
  * There is no spin up / idle toggle in a match (mentor, 4 Dec 2026): the idle speed
  * ({@code TeleOpConfig.launcherIdleTicksPerSecond}) made it unused.
  *
@@ -79,11 +78,20 @@ import java.util.Map;
  * robot whose turret is not {@code lockedForward}), else LOCKED straight ahead; the operator's
  * Triangle, held 0.5 s (one rumble blip for AIM, two for LOCKED, on both pads; the mode is large on
  * the Match page), switches it between LOCKED and AIM at our CELL ({@link TurretAimer}: left half of the field, left CELL; right half, right
- * CELL). While LOCKED, the driver has two ways to shoot. The launch-spot buttons trust the
- * odometry: experimentally, Square drives to the nearest launch spot, on the side wall from the
- * tile row against the end wall and the close one from the next row in ({@link LaunchSpots}),
- * and the robot arrives aimed at that half's CELL ({@link LaunchSpotDrive}), and with {@code TeleOpConfig.goToSpotAlsoFires} spins up and
- * fires there while it is held. The chassis aim trusts the camera: it turns the robot onto the UP
+ * CELL).
+ *
+ * <p>The driver's Square, held ({@link HiveFace}; mentor, 7 Dec 2026), replaces the fixed launch
+ * spots it drove to until then: the robot turns to face the CELL the turret aims at, a set angle off
+ * forward ({@link TeleOpConfig#squareFaceOffsetDeg}) so the chassis-mounted Limelight sees at least
+ * two of its tags, and shoots from where it is once the camera has a fresh range from them and the
+ * turret is on the CELL at speed. The camera's bearing steers it while it sees the CELL, the
+ * odometry's with a referenced pose until then, and with neither, or an odometry turn that ends
+ * with no tags in view, it sweeps until a tag shows. The left stick still drives. Facing the HIVE
+ * gives each volley the camera's range, which the speed table was measured on, and lets still
+ * camera fixes correct a pose that drifted without anyone seeing it. With the turret LOCKED it
+ * only faces the HIVE; Circle shoots.
+ *
+ * <p>While LOCKED, the chassis aim trusts the camera: it turns the robot onto the UP
  * CELL of ours the camera sees, aims and ranges to where the camera last saw it when the camera is
  * not on it, and uses the odometry only with neither ({@link ChassisAimTarget}). The driver's
  * Circle follows the operator's turret mode as it goes down ({@link CirclePress}; mentor, 18 Nov
@@ -92,8 +100,7 @@ import java.util.Map;
  * and at speed; with the turret AIMing it fires at once (the turret points; the usual spin-up,
  * gates and feed). Letting go stops the turn and the feed; a right stick moved after the press hands
  * the turn back and ends that press's fire. The driver owns every shot: the operator has no fire
- * button (18 Nov 2026); the operator's turret mode (Triangle, held) sets what Circle does. Pose good, the spot;
- * pose off, a gyro reset and Circle. The
+ * button (18 Nov 2026); the operator's turret mode (Triangle, held) sets what Circle does. The
  * operator's trim nudges either one and stays until reset. It zeroes itself, assuming it starts a
  * match at its home mark, or taking the Auto's zero when an Auto just ran
  * ({@link org.firstinspires.ftc.teamcode.subsystems.TurretZeroPolicy}), and its home switch corrects it
@@ -104,8 +111,8 @@ import java.util.Map;
  * <p>The driver's R1, held ({@link HeadingLock}; mentor, 25 Nov 2026): the robot turns to the
  * nearest field cardinal and holds it, and the left stick near an axis drives dead straight along
  * it, for a fast cycle between pickup and launch spot. The right stick's turn is ignored while it
- * is held. A routine that drives (pick, gather, Square) and Circle's turns (chassis aim, arc turn)
- * win over it while they run; the stick snap stays under Circle's turn. With no heading to hold (no
+ * is held. A routine that drives (pick, gather), Circle's turns (chassis aim, arc turn) and
+ * Square's turn win over it while they run; the stick snap stays under Circle's turn. With no heading to hold (no
  * Pinpoint, a faulted one, robot-centric) R1 only snaps the stick.
  *
  * <h2>What it reports</h2>
@@ -113,7 +120,7 @@ import java.util.Map;
  * <p>The Match page is a glance for the operator and the coach (mentor, 7 Nov 2026), three huge
  * lines and at most one alert: the launch trim (amber while trimmed), the launcher (READY, SPIN,
  * IDLE), the lane tracker's piece count (green while the sensor sees the lane full), and the most urgent of
- * no Pinpoint, intake off, robot-centric, Square refused, FLOWER stick out. Everything else is on
+ * no Pinpoint, intake off, robot-centric, Square with the turret LOCKED, FLOWER stick out. Everything else is on
  * the Robot page. The trim is on every shot, Square's included, and is felt as well as seen: one
  * rumble blip up, two down, a long buzz when D-pad down resets it to 0.
  *
@@ -234,10 +241,25 @@ public class BasicDriveTeleOp extends RobotOpMode {
     private TurretAimer aimer;
     private FlowerPicker picker;
     private GardenGather gatherer;
-    private LaunchSpotDrive launchSpot;
     private final FreshSticks pickSticks = new FreshSticks();
     private final FreshSticks gatherSticks = new FreshSticks();
-    private final FreshSticks spotSticks = new FreshSticks();
+    /** The driver's Square: face our near CELL so the camera sees its tags, and shoot from here. */
+    private final HiveFace hiveFace = new HiveFace();
+    /** Square is held this loop (and no grab is driving). */
+    private boolean squareHeld;
+    /** This loop's Square turn, degrees, + left; NaN when Square is up. */
+    private double squareTurnDeg = Double.NaN;
+    /**
+     * The camera has a fresh range to the CELL the turret aims at, from two or more of its tags
+     * ({@link TurretAimer#aimsFromCamera}): what a Square shot waits for.
+     */
+    private boolean squareCameraRange;
+    /** This loop's feed is Square's (its turret aiming): it waits for the camera's range. */
+    private boolean squareFires;
+    /** For Square's log lines: when it went down, the source last logged, whether a feed ran. */
+    private double squareSinceS;
+    private HiveFace.Source loggedSquareSource = HiveFace.Source.NONE;
+    private boolean squareFed;
     /** Who has the launcher, and so when it idles: Square's press or the operator ({@link LauncherOwner}). */
     private final LauncherOwner launcherOwner = new LauncherOwner();
     /** From 2:00 less a margin after PLAY, no feed and the launcher stopped ({@link MatchEnd}). */
@@ -268,12 +290,6 @@ public class BasicDriveTeleOp extends RobotOpMode {
      * when it went down ({@link CirclePress.Kind#AIM_AND_FIRE}).
      */
     private boolean circleAimFires;
-    /**
-     * A Square press stalled short of its spot and handed its shot to Circle in AIM this loop
-     * ({@link LaunchSpotDrive#firingFromStall}): fired exactly as a held Circle in AIM, arc turn and
-     * gates included, with the aim and at-speed gates always enforced.
-     */
-    private boolean spotStallFires;
     /** A stick moved after Circle went down hands the turn back (and ends the press's fire) only if fresh. */
     private final FreshSticks circleSticks = new FreshSticks();
     /** The same for a Circle press in AIM that turns the robot into the firing arc ({@link ArcTurn}). */
@@ -288,8 +304,6 @@ public class BasicDriveTeleOp extends RobotOpMode {
     private boolean lastCircle;
     /** The driver's slow button this loop, for the Robot page. */
     private boolean slowHeld;
-    /** Circle's fire as pressed, before a Square volley holds it back: for that press's one log line. */
-    private boolean lastRawFire;
     /**
      * The firing arc holds the feed back this loop ({@link TurretArc#allowsFeed}): the turret, or in
      * AIM the aim, points behind the arc, where a ball would go back over the robot.
@@ -313,8 +327,8 @@ public class BasicDriveTeleOp extends RobotOpMode {
     private boolean arcRefusing;
     /** This fire press spun the launcher up from idle, so it feeds only once at launch speed. */
     private boolean spunUpByFire;
-    /** The current launch-spot press has had its spin-up decided. */
-    private boolean spotPressSeen;
+    /** The current Square press has had its spin-up decided. */
+    private boolean squarePressSeen;
     private Bar bar = Bar.NONE;
     /** A press has hit the aim trim's cap and been logged; cleared by a press inside it. */
     private boolean aimTrimCapLogged;
@@ -363,9 +377,8 @@ public class BasicDriveTeleOp extends RobotOpMode {
     private double tableTps = Double.NaN;
     /** The launch speed last sent to the wheels, ticks per second; NaN while idle or stopped. */
     private double sentLaunchTps = Double.NaN;
-    /** The range {@link #tableTps} was read at, inches, and whether it was a launch-spot press's spot. */
+    /** The range {@link #tableTps} was read at, inches. */
     private double tableRangeIn = Double.NaN;
-    private boolean tableFromSpot;
 
     /** True for {@link RobotCentricTeleOp}: every drive request is robot-centric. */
     protected boolean robotCentric() {
@@ -390,32 +403,11 @@ public class BasicDriveTeleOp extends RobotOpMode {
         }, () -> TurretSubsystem.turretForwardIn, () -> TurretSubsystem.turretLeftIn);
         picker = new FlowerPicker(robot, text -> log.event(text));
         gatherer = new GardenGather(robot, text -> log.event(text));
-        launchSpot = new LaunchSpotDrive(robot, text -> log.event(text), new LaunchSpotDrive.StallShot() {
-            private double rangeIn = Double.NaN;
-
-            @Override
-            public String refusal() {
-                Pose pose = robot.drive.pose();
-                double aim = aimer.aimDeg();
-                rangeIn = shotRangeIn();
-                return SpotStall.refusal(!TurretSubsystem.lockedForward && turretMode == TurretMode.AIM,
-                        robot.drive.poseReferenced(),
-                        pose == null ? Double.NaN : LaunchSpots.pastLineIn(setup.alliance(), pose.x()),
-                        rangeIn, LaunchSpeedTable.measured(rangeIn), aim,
-                        !Double.isNaN(aim) && TurretArc.contains(aim, arcCentre()), TeleOpConfig.circleTurnsIntoArc);
-            }
-
-            @Override
-            public double rangeIn() {
-                return rangeIn;
-            }
-        });
         readout = new CycleReadout(text -> log.event(text));
         // A locked turret's controls are left out, so the pages show only buttons that work.
         Map<Action, Input> layout = ControlScheme.layout(TeleOpConfig.flowerPickButton,
-                TurretSubsystem.lockedForward, TeleOpConfig.launchSpot);
+                TurretSubsystem.lockedForward);
         controls = new Controls(layout, gamepad1, gamepad2, driver, operator);
-        log.metadata("Controls/LaunchSpot", TeleOpConfig.launchSpot ? "bound" : "off");
         log.metadata("Controls/Drive", robotCentric() ? "robot-centric" : "field-centric");
         // Which controller each pad is, as the SDK sees it at INIT: a pad that cannot rumble says so.
         log.metadata("Controls/Gamepad1", String.valueOf(gamepad1.type));
@@ -432,7 +424,7 @@ public class BasicDriveTeleOp extends RobotOpMode {
         controls.note(Action.DRIVER_UNJAM);
         controls.note(Action.HEADING_LOCK);
         controls.note(Action.SLOW);
-        controls.note(Action.LAUNCH_SPOT);
+        controls.note(Action.FACE_HIVE);
         controls.note(Action.GARDEN_GATHER);
         controls.note(Action.RESET_HEADING);
         controls.note(Action.CAMERA_RELOCALIZE);
@@ -531,7 +523,7 @@ public class BasicDriveTeleOp extends RobotOpMode {
     /**
      * Straight ahead is held at the operator's trim, not dead centre (mentor, 17 Nov 2026): the
      * trim then means one thing in every mode, "the shots go this much left or right", and it
-     * corrects a Square spot's volley too, which it could not while a straight turret ignored it.
+     * corrects every volley, which it could not while a straight turret ignored it.
      * D-pad down clears the trim and the turret comes back to centre. The chassis aim does not
      * count the trim twice: it turns the robot by the aim less the turret's own angle. Not after a
      * dropped hold (asking every loop would drive off, drop and drive off again; the mode button
@@ -580,7 +572,7 @@ public class BasicDriveTeleOp extends RobotOpMode {
         if (effect == LauncherOwner.Effect.SPIN_UP) {
             sendLaunchSpeed();
             log.event(String.format(Locale.US, "launcher: launch speed %.0f ticks/s (%s)",
-                    launchSpeed(), launcherOwner.owner() == LauncherOwner.Owner.SPOT ? "Square" : "operator"));
+                    launchSpeed(), launcherOwner.owner() == LauncherOwner.Owner.SQUARE ? "Square" : "operator"));
             return;
         }
         sentLaunchTps = Double.NaN;
@@ -748,6 +740,18 @@ public class BasicDriveTeleOp extends RobotOpMode {
     static String rangeLine(double rangeIn, double lastShotLauncherTps, double lastShotFeederTps) {
         String range = Double.isNaN(rangeIn) ? Display.colored("RANGE --", Display.Level.WARN)
                 : String.format(Locale.US, "RANGE %.0f", rangeIn);
+        return Display.medium(range + " \u00b7 L" + tps(lastShotLauncherTps) + " \u00b7 F" + tps(lastShotFeederTps));
+    }
+
+    /**
+     * The shot line while Square is held: the range, green, once it is the camera's from two or more
+     * of the CELL's tags ("CAM 42"), else amber "NO TAGS" (Square does not shoot without it),
+     * then the last shot's speeds as {@link #rangeLine}. One medium row.
+     */
+    static String squareRangeLine(boolean cameraRange, double rangeIn, double lastShotLauncherTps, double lastShotFeederTps) {
+        String range = cameraRange && !Double.isNaN(rangeIn)
+                ? Display.colored(String.format(Locale.US, "CAM %.0f", rangeIn), Display.Level.OK)
+                : Display.colored("NO TAGS", Display.Level.WARN);
         return Display.medium(range + " \u00b7 L" + tps(lastShotLauncherTps) + " \u00b7 F" + tps(lastShotFeederTps));
     }
 
@@ -1087,45 +1091,36 @@ public class BasicDriveTeleOp extends RobotOpMode {
         aimErrorDeg = Double.isNaN(aimDeg) ? Double.NaN : TurretEncoder.wrap180(aimDeg - robot.turret.angleDegrees());
         if (circleHeld) lastChassisAimErrorDeg = aimErrorDeg;
 
-        // A FLOWER pick, a GARDEN gather or the drive to a launch spot drives the robot while held,
-        // one at a time; a stick, or letting go (for a grab, before the dwell), hands it back this
-        // loop. Let go in a grab's dwell, it backs out first.
+        // A FLOWER pick or a GARDEN gather drives the robot while held, one at a time, and not while
+        // Square is held; a stick, or letting go (before the dwell), hands it back this loop. Let go
+        // in a grab's dwell, it backs out first.
         // Only a stick moved after the press: one still moving from the drive up to it is ignored
         // until it centres (FreshSticks, #495).
         boolean sticksMoved = leftStick || rightStick;
         double nowS = now / 1e9;
         double staleS = staleStickCancelsAfterS();
-        boolean pickHeld = controls.held(Action.FLOWER_PICK) && !gatherer.active() && !launchSpot.busy();
+        boolean pickHeld = controls.held(Action.FLOWER_PICK) && !gatherer.active() && !squareHeld;
         picker.update(pickHeld, pickSticks.moved(pickHeld, sticksMoved, nowS, staleS));
-        boolean gatherHeld = controls.held(Action.GARDEN_GATHER) && !picker.active() && !launchSpot.busy();
+        boolean gatherHeld = controls.held(Action.GARDEN_GATHER) && !picker.active() && !squareHeld;
         gatherer.update(gatherHeld, gatherSticks.moved(gatherHeld, sticksMoved, nowS, staleS));
-        // Square: the spot is picked from the tile row the robot is in when the press starts. Its
-        // volley is never cut into: a Circle press waits for it (fire() holds it back).
-        boolean spotHeld = controls.held(Action.LAUNCH_SPOT) && !grabActive();
-        launchSpot.update(spotHeld, setup.alliance(), spotSticks.moved(spotHeld, sticksMoved, nowS, staleS));
-        // A stalled press fires Circle's AIM shot from where it is; the turret must still be aiming.
-        spotStallFires = launchSpot.firingFromStall() && !TurretSubsystem.lockedForward && turretMode == TurretMode.AIM;
+        // Square: the heading turns to face our near CELL (the left stick still drives), and the
+        // shot goes from here once the camera has its range (HiveFace).
+        updateSquare(nowS);
         updateTableSpeed();
         updateNectarBoost();
         reapplyLaunchSpeed();
-        spotLauncher();
+        squareLauncher();
         boolean chassisAim = chassisAim(circleSticks.moved(circleAimHeld(), rightStick, nowS, staleS));
         boolean arcTurn = arcTurn(arcTurnSticks.moved(circleFiresNow(), rightStick, nowS, staleS));
         // Either turn holds the aim gate, so the feed waits until the shot is on the CELL.
         chassisAimDriving = chassisAim || arcTurn;
         if (!routineActive()) {
             // R1 held: the left stick snapped to an axis, and the turn holding the cardinal; Circle's
-            // turns still win.
+            // turns win, then Square's, which ignores the right stick while held.
             forward = headingLock.forward();
             strafe = headingLock.strafe();
-            double turnCommand = chassisAim ? chassisAimTurn() : arcTurn ? arcTurnPower() : headingLock.turn();
-            if (launchSpot.firingFromStall()) {
-                // Square still owns the robot: it stays put but for Circle's arc turn. A stick
-                // ends the press (LaunchSpotDrive); one ignored as stale moves nothing here.
-                forward = 0.0;
-                strafe = 0.0;
-                turnCommand = arcTurn ? arcTurnPower() : 0.0;
-            }
+            double turnCommand = chassisAim ? chassisAimTurn() : arcTurn ? arcTurnPower()
+                    : squareHeld ? squareTurnPower() : headingLock.turn();
             robot.drive.setAccelLimited(true);
             // The scale is also the wheel cap, so slow is that fraction of full power in every
             // direction: without it, a diagonal or a turn saturated to full power
@@ -1137,8 +1132,7 @@ public class BasicDriveTeleOp extends RobotOpMode {
                 robot.drive.drive(forward, strafe, turnCommand, scale);
             }
         }
-        // The pick and the gather run the intake themselves; the drive to a launch spot leaves it
-        // to the people.
+        // The pick and the gather run the intake themselves; Square leaves it to the people.
         if (!grabActive()) {
             boolean driverIn = controls.held(Action.INTAKE);
             // TeleOpConfig.intakeAlwaysOn: the intake runs unless something else asks, counted as the
@@ -1205,7 +1199,9 @@ public class BasicDriveTeleOp extends RobotOpMode {
             preDipLeftTps = robot.launcher.leftTicksPerSecond();
             preDipRightTps = robot.launcher.rightTicksPerSecond();
         }
-        display.line(rangeLine(shotRangeIn(), lastShotLauncherTps, lastShotFeederTps));
+        // While Square is held the shot line says whether its range is the camera's yet.
+        display.line(squareHeld ? squareRangeLine(squareCameraRange, shotRangeIn(), lastShotLauncherTps, lastShotFeederTps)
+                : rangeLine(shotRangeIn(), lastShotLauncherTps, lastShotFeederTps));
         matchAlerts(alerts);
         if (!alerts.isEmpty()) display.line(matchAlertLine(alerts.get(0)));
         String also = alsoLine(alerts);
@@ -1233,7 +1229,7 @@ public class BasicDriveTeleOp extends RobotOpMode {
     private boolean chassisAim(boolean rightStick) {
         if (!circleAimHeld()) {
             if (chassisAimSinceNs != 0) {
-                // One line per press, to compare with the launch-spot button's (LaunchSpotDrive).
+                // One line per press, to compare with Square's.
                 // aimErrorDeg is this loop's, the turret's own aim now the button is up; the press's
                 // last chassis aim is the one to report.
                 log.event(String.format(Locale.US, "chassis aim: let go after %.2f s, aim %s from %s, camera %s, %s",
@@ -1323,7 +1319,7 @@ public class BasicDriveTeleOp extends RobotOpMode {
     /**
      * The chassis aim's first camera lock in a press, one log line: the camera's bearing and range to
      * the CELL beside what the odometry would have said for the same CELL. Their gap is how far off
-     * the pose is where it matters for a shot, the evidence for when Circle beats Square.
+     * the pose is where it matters for a shot.
      */
     private String chassisLockLine() {
         HiveCell cell = chassisTarget.locked();
@@ -1345,19 +1341,99 @@ public class BasicDriveTeleOp extends RobotOpMode {
     }
 
     /**
-     * The launch-spot button's launcher (TeleOpConfig.goToSpotAlsoFires): spun up to the launch
-     * speed and trim as the press starts if it is idle, and idled
-     * {@link TeleOpConfig#launcherKeepSpinningAfterSquareS} after the press ends, whoever spun it
+     * Square, one loop ({@link HiveFace}): held, with no grab driving, the robot turns to face the
+     * CELL the turret aims at ({@link TurretAimer#cell}), {@link TeleOpConfig#squareFaceOffsetDeg}
+     * off its forward: on the camera's bearing while it sees the CELL, else on the odometry's with a
+     * referenced pose, else it searches. The camera's range ({@link #squareCameraRange}) is two or
+     * more of that CELL's tags in a fresh frame, as the turret aims by. A log line as it goes down,
+     * at each change of where its heading comes from, and as it is let go.
+     */
+    private void updateSquare(double nowS) {
+        boolean held = controls.held(Action.FACE_HIVE) && !grabActive();
+        HiveCell cell = aimer.cell();
+        CellSighting sighting = cell == null ? null : freshSighting(cell);
+        squareCameraRange = TurretAimer.aimsFromCamera(sighting, true);
+        double cameraDeg = sighting == null ? Double.NaN : Math.toDegrees(sighting.bearingRad());
+        double odometryDeg = Double.NaN;
+        Pose pose = robot.drive.poseReferenced() ? robot.drive.pose() : null;
+        Vec3 row = pose == null || cell == null ? null : HiveFieldPoints.rowCentre(cell, HiveCellState.UP);
+        if (row != null) {
+            odometryDeg = TurretAim.fromFieldDeg(pose.x(), pose.y(), pose.heading(), 0.0, 0.0, row.x(), row.y());
+        }
+        boolean headingOk = robot.drive.hasHeading() && robot.drive.pinpointTrust() != PinpointTrust.State.FAULTED;
+        double headingDeg = headingOk ? Math.toDegrees(robot.drive.heading()) : Double.NaN;
+        squareTurnDeg = hiveFace.update(held, cameraDeg, odometryDeg, headingDeg, nowS, squareFaceOffsetDeg(),
+                0.5 * TeleOpConfig.aimToleranceDeg, squareSearchAfterS(), squareSearchSpanDeg());
+        if (held && !squareHeld) {
+            squareSinceS = nowS;
+            squareFed = false;
+            Pose here = robot.drive.pose();
+            log.event("Square (face HIVE): pressed, turret " + turretMode
+                    + (squareShoots() ? "" : ": faces the HIVE, no shot (Circle shoots with the turret LOCKED)")
+                    + ", at " + (here == null ? "no pose" : String.format(Locale.US, "(%.1f, %.1f, %.0f°)%s",
+                    here.x(), here.y(), Math.toDegrees(here.heading()), robot.drive.poseReferenced() ? "" : " not on the field")));
+        }
+        if (held && hiveFace.source() != loggedSquareSource) {
+            log.event("Square: " + squareSourceNote(hiveFace.source(), cell, cameraDeg, odometryDeg,
+                    sighting == null ? 0 : sighting.tagCount()));
+        }
+        if (!held && squareHeld) {
+            log.event(String.format(Locale.US, "Square: let go after %.2f s, last %s, %s",
+                    nowS - squareSinceS, loggedSquareSource, squareFed ? "fed" : "no feed"));
+        }
+        loggedSquareSource = hiveFace.source();
+        squareHeld = held;
+        if (held && robot.feeder.state() == FeederSubsystem.State.FEED) squareFed = true;
+        log.put("/Controls/SquareTurnDeg", squareTurnDeg);
+        log.put("/Controls/SquareSource", hiveFace.source().ordinal());
+        log.put("/Controls/SquareCameraRange", squareCameraRange ? 1 : 0);
+    }
+
+    /** Square's log line for where its heading now comes from. Pure. */
+    static String squareSourceNote(HiveFace.Source source, HiveCell cell, double cameraDeg, double odometryDeg, int tags) {
+        String name = cell == null ? "no CELL chosen" : ChassisAimTarget.driverName(cell) + " CELL";
+        switch (source) {
+            case CAMERA:
+                return String.format(Locale.US, "camera on the %s, %d tag%s, %+.1f° off forward", name, tags,
+                        tags == 1 ? "" : "s", cameraDeg);
+            case ODOMETRY:
+                return String.format(Locale.US, "no tags yet, turning by odometry to the %s (%+.1f°)", name, odometryDeg);
+            case SEARCH:
+                return "no tags yet, searching (" + (Double.isNaN(odometryDeg)
+                        ? "no pose on the field" : "the odometry's turn ended with none in view") + ")";
+            default:
+                return "off";
+        }
+    }
+
+    /** Square shoots: the turret aims (AIM, not locked forward). LOCKED, it only faces the HIVE. */
+    private boolean squareShoots() {
+        return !TurretSubsystem.lockedForward && turretMode == TurretMode.AIM;
+    }
+
+    /**
+     * Square's turn: the chassis aim's gains on {@link #squareTurnDeg} ({@link ChassisAimTurn}), no
+     * faster than {@link TeleOpConfig#squareSearchTurn} while it searches.
+     */
+    private double squareTurnPower() {
+        double max = hiveFace.searching() ? squareSearchTurn() : TeleOpConfig.chassisAimMaxTurn;
+        return ChassisAimTurn.power(squareTurnDeg, TeleOpConfig.chassisAimKp, TeleOpConfig.chassisAimMinTurn,
+                max, 0.5 * TeleOpConfig.aimToleranceDeg);
+    }
+
+    /**
+     * Square's launcher: spun up to the launch speed as a press that shoots starts, if it is idle,
+     * and idled {@link TeleOpConfig#launcherKeepSpinningAfterSquareS} after it ends, whoever spun it
      * up: letting go is "done shooting" ({@link LauncherOwner}).
      */
-    private void spotLauncher() {
-        boolean wants = launchSpot.wantsLauncher();
-        if (wants && !spotPressSeen) {
-            spotPressSeen = true;
-            applyLauncher(launcherOwner.spotPressStarted());
-        } else if (!wants && spotPressSeen) {
-            spotPressSeen = false;
-            applyLauncher(launcherOwner.spotPressEnded(System.nanoTime() / 1e9, keepSpinningAfterSquareS()));
+    private void squareLauncher() {
+        boolean wants = squareHeld && squareShoots();
+        if (wants && !squarePressSeen) {
+            squarePressSeen = true;
+            applyLauncher(launcherOwner.squarePressStarted());
+        } else if (!wants && squarePressSeen) {
+            squarePressSeen = false;
+            applyLauncher(launcherOwner.squarePressEnded(System.nanoTime() / 1e9, keepSpinningAfterSquareS()));
         }
         applyLauncher(launcherOwner.tick(System.nanoTime() / 1e9));
     }
@@ -1372,15 +1448,20 @@ public class BasicDriveTeleOp extends RobotOpMode {
         display.line(launchSpeedLine(launchSpeed()));
         display.status("Intake", intakeRunning() ? Display.Level.OK : Display.Level.WARN, intakeState()
                 + (TeleOpConfig.intakeAlwaysOn ? "" : " (battery saving: runs while R2 is held)"));
-        String spot = launchSpot.line();
-        if (!spot.isEmpty()) display.line(spot);
+        if (squareHeld) {
+            HiveFace.Source source = hiveFace.source();
+            display.line("Square: " + (source == HiveFace.Source.CAMERA ? "camera on the CELL"
+                    : source == HiveFace.Source.ODOMETRY ? "no tags yet, turning by odometry"
+                    : source == HiveFace.Source.SEARCH ? "no tags yet, searching" : "off")
+                    + (squareShoots() ? (squareCameraRange ? " · camera range: shoots on target" : " · no shot until 2 tags")
+                    : " · turret LOCKED: no shot"));
+        }
         String pick = picker.line();
         if (!pick.isEmpty()) display.line(pick);
         String gather = gatherer.line();
         if (!gather.isEmpty()) display.line(gather);
         if (circleFiresNow()) {
-            display.line((spotStallFires ? "Square stalled: Circle's shot firing (turret " : "Circle: firing (turret ")
-                    + turretMode + ")");
+            display.line("Circle: firing (turret " + turretMode + ")");
         } else if (circleAimHeld()) {
             display.line(chassisAimCancelled ? "Circle: handed back by the right stick, no fire (let go to re-arm)"
                     : turretMode == TurretMode.AIM ? "Chassis aim: off while the turret aims (lock it first)"
@@ -1403,7 +1484,7 @@ public class BasicDriveTeleOp extends RobotOpMode {
                     LauncherSubsystem.targetTicksPerSecond));
         } else if (!Double.isNaN(tableTps)) {
             display.line(String.format(Locale.US, "Speed table: ON, %.0f ticks/s at %.0f in (%s)", tableTps,
-                    tableRangeIn, tableFromSpot ? "launch spot" : "range"));
+                    tableRangeIn, "range"));
         } else {
             display.line(LaunchSpeedTable.usableRows() > 0 ? "Speed table: ON, no range yet: configured speed"
                     : "Speed table: ON but no rows: configured speed");
@@ -1481,12 +1562,12 @@ public class BasicDriveTeleOp extends RobotOpMode {
     static final String ALERT_NO_PINPOINT = "NO PINPOINT";
     static final String ALERT_INTAKE_OFF = "INTAKE OFF";
     static final String ALERT_ROBOT_CENTRIC = "ROBOT-CENTRIC";
-    static final String ALERT_SQUARE_REFUSED = "SQUARE REFUSED";
+    static final String ALERT_SQUARE_LOCKED = "SQUARE: AIM TURRET";
     static final String ALERT_FLOWER_STICK_OUT = "FLOWER STICK OUT";
     static final String ALERT_TURRET_ZERO = "TURRET ZERO OFF?";
     static final String[] MATCH_ALERTS = {ALERT_TURN_TO_FIRE, ALERT_WAIT_FOR_ARC, ALERT_OUTSIDE_ARC,
             ALERT_WRONG_NECTAR, ALERT_WAITING_FOR_4, ALERT_CELL_DOWN, ALERT_FEED_STUCK, ALERT_TURRET_DROPPED,
-            ALERT_NO_PINPOINT, ALERT_INTAKE_OFF, ALERT_ROBOT_CENTRIC, ALERT_SQUARE_REFUSED, ALERT_FLOWER_STICK_OUT,
+            ALERT_NO_PINPOINT, ALERT_INTAKE_OFF, ALERT_ROBOT_CENTRIC, ALERT_SQUARE_LOCKED, ALERT_FLOWER_STICK_OUT,
             ALERT_TURRET_ZERO};
 
     /** The alert slot: the first alert that holds, huge and amber (never red: red is an alliance). */
@@ -1533,7 +1614,7 @@ public class BasicDriveTeleOp extends RobotOpMode {
         if (!robot.drive.hasHeading() && !robot.drive.pinpointLost()) out.add(ALERT_NO_PINPOINT);
         if (TeleOpConfig.intakeAlwaysOn && !intakeRunning()) out.add(ALERT_INTAKE_OFF);
         if (robotCentric() || !robot.drive.isFieldCentric()) out.add(ALERT_ROBOT_CENTRIC);
-        if (launchSpot.refused()) out.add(ALERT_SQUARE_REFUSED);
+        if (squareHeld && !squareShoots()) out.add(ALERT_SQUARE_LOCKED);
         if (robot.flowerStick.extended() || robot.flowerStick.waitingToClear()) out.add(ALERT_FLOWER_STICK_OUT);
         // A trim that big most likely means the turret's zero is off: swing it across its mark (mentor, 18 Nov 2026).
         if (!TurretSubsystem.lockedForward && aimTrimLoud(aimer.trimDeg())) out.add(ALERT_TURRET_ZERO);
@@ -1558,9 +1639,9 @@ public class BasicDriveTeleOp extends RobotOpMode {
         return picker.active() || gatherer.active();
     }
 
-    /** A grab or the drive to a launch spot is driving the robot: the sticks wait. */
+    /** A grab is driving the robot: the sticks wait. */
     private boolean routineActive() {
-        return grabActive() || launchSpot.active();
+        return grabActive();
     }
 
     private void setIntake(IntakeSubsystem.State state) {
@@ -1585,16 +1666,11 @@ public class BasicDriveTeleOp extends RobotOpMode {
      * Every press is one log line with what a gate would have said.
      */
     private void fire() {
-        boolean rawFire = fireButtonHeld();
-        // A Square press that fires owns the shot: a Circle press feeds nothing until it ends, so the
-        // volley still waits for the spot, aim and speed. Without goToSpotAlsoFires, Square only drives.
-        // A press that stalled has handed its shot to Circle's path (spotStallFires): it holds nothing back.
-        boolean spotFiring = launchSpot.wantsLauncher() && !launchSpot.firingFromStall();
-        if (rawFire && !lastRawFire && spotFiring) {
-            log.event("fire: held back, Square's volley is firing");
-        }
-        lastRawFire = rawFire;
-        boolean fireHeld = rawFire && !spotFiring;
+        // Square held with the turret aiming is a fire too, gated on the camera's range below; a
+        // Circle held with it is the driver's own call and fires as Circle does.
+        boolean circleHeld = fireButtonHeld();
+        squareFires = squareHeld && squareShoots() && !circleHeld;
+        boolean fireHeld = circleHeld || squareFires;
         boolean pressed = fireHeld && !lastFire;
         firePressedThisLoop = pressed;
         if (pressed) {
@@ -1607,7 +1683,7 @@ public class BasicDriveTeleOp extends RobotOpMode {
         // The aim gate also holds while the chassis aim is turning the robot, and always for Circle's
         // aim-and-fire: the feed waits until the robot is on the CELL.
         boolean enforceAim = TeleOpConfig.enforceAimGate || (TeleOpConfig.chassisAimGate && chassisAimDriving)
-                || circleAimFires || spotStallFires;
+                || circleAimFires || squareFires;
         // The firing arc is enforced for every feed unless this robot's drivers make the call
         // (TeleOpConfig.enforceFiringArc): behind it a ball goes back over the robot.
         outsideArc = !TurretArc.allowsFeed(TurretSubsystem.lockedForward ? 0.0 : robot.turret.angleDegrees(),
@@ -1633,8 +1709,11 @@ public class BasicDriveTeleOp extends RobotOpMode {
         lastFullVerdict = fullVerdict;
         lastCellVerdict = cellVerdict;
         open = open && !fullHold.holds() && !cellHold.holds();
-        // A stalled Square's shot is from wherever the robot stopped: never below launch speed.
-        if (spotStallFires) open = open && robot.launcher.atSpeed();
+        // Square: only on the camera's range, with the turret on the CELL and at launch speed (HiveFace).
+        if (squareFires) {
+            open = open && HiveFace.mayFeed(squareShoots(), squareCameraRange,
+                    gates.verdict(FireGates.Gate.AIM_ON_TARGET) == FireGates.Verdict.PASS, robot.launcher.atSpeed());
+        }
         // Circle alone in LOCKED: the feed waits until the robot is on the CELL and at speed.
         if (circleAimShot()) {
             open = CirclePress.mayFeed(CirclePress.Kind.AIM_AND_FIRE, open,
@@ -1643,7 +1722,7 @@ public class BasicDriveTeleOp extends RobotOpMode {
         if (pressed) {
             log.event(fireLine(open));
         }
-        boolean wantsFeed = fireHeld || launchSpot.feedRequested();
+        boolean wantsFeed = fireHeld;
         boolean refusing = wantsFeed && arcBlocked && !arcTurning;
         if (!wantsFeed) arcRumbled = false;
         if (refusing && !arcRefusing) {
@@ -1677,15 +1756,12 @@ public class BasicDriveTeleOp extends RobotOpMode {
         arcLightShown = light;
         lastFire = fireHeld;
         // requestFor's "at speed" is the enforced gates' verdict here, and it is always required:
-        // with nothing enforced the gates are always open. The launch-spot button's volley feeds
-        // through the same request: it has already waited for speed and settle as an Auto's
-        // LaunchAll does (SpotVolley).
-        boolean spotFeed = !fireHeld && launchSpot.feedRequested();
-        FeederSubsystem.State feed = FeederSubsystem.requestFor(fireHeld || spotFeed, unjamHeld(),
-                fireHeld ? open : spotFeed && !arcBlocked, true, robot.feeder.state() == FeederSubsystem.State.FEED);
+        // with nothing enforced the gates are always open.
+        FeederSubsystem.State feed = FeederSubsystem.requestFor(fireHeld, unjamHeld(),
+                open, true, robot.feeder.state() == FeederSubsystem.State.FEED);
         // Unlike the other gates, the arc also stops a feed already going: the robot turned the CELL behind.
         if (arcBlocked && feed == FeederSubsystem.State.FEED) feed = FeederSubsystem.State.IDLE;
-        // The match is over (MatchEnd): nothing feeds, not a press, a Square volley or an unjam.
+        // The match is over (MatchEnd): nothing feeds, not a press, a Square shot or an unjam.
         if (launchingEnded()) feed = FeederSubsystem.State.IDLE;
         switch (feed) {
             case FEED:
@@ -1758,16 +1834,15 @@ public class BasicDriveTeleOp extends RobotOpMode {
 
     /**
      * The driver's Circle asks for a shot: a fire press ({@link #circleFires}), or an aim-and-fire
-     * press not handed back ({@link #circleAimShot}). Same spin-up, gates and feed; Square's volley
-     * holds it back.
+     * press not handed back ({@link #circleAimShot}). Same spin-up, gates and feed.
      */
     private boolean fireButtonHeld() {
         return circleFiresNow() || circleAimShot();
     }
 
-    /** Circle fires as in AIM this loop: the driver's press, or a stalled Square's shot handed to it. */
+    /** Circle fires as in AIM this loop: the driver's press. */
     private boolean circleFiresNow() {
-        return circleFires || spotStallFires;
+        return circleFires;
     }
 
     /** The shot this loop is Circle's aim-and-fire, so it waits for the turn. */
@@ -1794,12 +1869,13 @@ public class BasicDriveTeleOp extends RobotOpMode {
         String outcome = unjamHeld() ? "not fed: unjam is held"
                 : arcTurning && outsideArc ? "TURNING: the robot turns the CELL into the firing arc, then feeds"
                 : arcBlocked ? "NOT FED: outside the turret's firing arc (CELL behind)"
+                : !open && squareFires && !squareCameraRange ? "WAITING: Square, no tags yet (feeds on the camera's range)"
                 : !open && spunUpByFire ? "SPINNING UP: feeds at launch speed"
                 : !open ? "WAITING: an enforced gate is closed"
                 : gates.anyWouldBlock() ? "fired; a gate would have blocked it (shadow)" : "fired; gates clear";
         return String.format(Locale.US, "fire (%s): launcher %.0f/%.0f ticks/s%s%s, %s, aim %s (%s), trim %+.1f°, turret %s, %s, gates %s → %s",
-                circleAimFires ? "driver's Circle, aim then fire" : spotStallFires && !circleFires
-                        ? "Square stalled, Circle's AIM shot" : "driver's Circle",
+                circleAimFires ? "driver's Circle, aim then fire" : squareFires
+                        ? "driver's Square, facing the HIVE" : "driver's Circle",
                 (robot.launcher.leftTicksPerSecond() + robot.launcher.rightTicksPerSecond()) / 2.0,
                 robot.launcher.target(), launcherOwner.spinning() ? "" : " (idle)",
                 robotOffsetNote(LaunchSpeedTable.robotOffset()),
@@ -1878,6 +1954,17 @@ public class BasicDriveTeleOp extends RobotOpMode {
         }
         cameraRangeIn = best;
         poseRangeIn = poseRangeIn(alliance);
+        // Square shoots on the camera's range to the CELL the turret aims at, two tags or more.
+        if (squareHeld && squareCameraRange) {
+            CellSighting sighting = freshSighting(aimer.cell());
+            if (sighting != null) {
+                double range = sighting.groundRangeFromIn(TurretSubsystem.turretForwardIn, TurretSubsystem.turretLeftIn);
+                cameraRangeIn = range;
+                rangeFrom = RangeFrom.CAMERA;
+                rangeCell = aimer.cell();
+                return range;
+            }
+        }
         double circleRange = chassisAiming ? chassisTarget.rangeIn() : Double.NaN;
         if (!Double.isNaN(circleRange)) {
             boolean camera = chassisTarget.source() == ChassisAimTarget.Source.CAMERA;
@@ -1940,12 +2027,9 @@ public class BasicDriveTeleOp extends RobotOpMode {
     }
 
     /**
-     * The launch speed from {@code LaunchSpeedTable}, once per loop, before the launch-spot press
-     * and the operator's buttons spin anything up. The range is the camera's, as for Circle, whenever
-     * it sees one of our CELLs: the table's rows were measured with it (4 Nov 2026), and a press's
-     * planned spot range ran up to 4 in long at RIGHT_LAUNCH_CATCH, so Square fired faster than the
-     * operator's FIRE did from the same place. Without a camera range, a launch-spot press uses its
-     * spot's range (the wheels spin up for it on the way), else {@link #shotRangeIn()}'s odometry.
+     * The launch speed from {@code LaunchSpeedTable}, once per loop, before Square and the
+     * operator's buttons spin anything up, at {@link #shotRangeIn()}: the camera's whenever it sees
+     * one of our CELLs (the table's rows were measured with it, 4 Nov 2026), else the odometry's.
      * Held within half the launcher's tolerance
      * ({@link LaunchSpeedTable#held}) and never changed while the feeder feeds, so a range that
      * wobbles never re-arms at-speed or the shot detector mid-volley, unless
@@ -1958,28 +2042,23 @@ public class BasicDriveTeleOp extends RobotOpMode {
         if (!tableFollowsRange(feeding, TeleOpConfig.speedTableDuringFeed)) return;
         double next;
         double range = Double.NaN;
-        boolean fromSpot = false;
         if (!LaunchSpeedTable.enabled || LaunchSpeedTable.usableRows() == 0) {
             next = Double.NaN;
         } else {
-            double shotRange = shotRangeIn();
-            double spotRange = launchSpot.spotRangeIn();
-            fromSpot = rangeFrom != RangeFrom.CAMERA && !Double.isNaN(spotRange);
-            range = fromSpot ? spotRange : shotRange;
+            range = shotRangeIn();
             next = LaunchSpeedTable.held(tableTps, LaunchSpeedTable.ticksPerSecondFor(range),
                     LauncherSubsystem.toleranceTicksPerSecond / 2.0);
         }
         if (Double.compare(next, tableTps) == 0) return;
         tableTps = next;
         tableRangeIn = range;
-        tableFromSpot = fromSpot;
         if (launcherOwner.spinning()) sendLaunchSpeed();
         log.event(Double.isNaN(next)
                 ? String.format(Locale.US, "launcher: speed table %s, configured speed %.0f ticks/s%s",
                         LaunchSpeedTable.enabled ? "has no rows" : "off", launchSpeed(),
                         robotOffsetNote(LaunchSpeedTable.robotOffset()))
                 : String.format(Locale.US, "launcher: speed table %.0f ticks/s at %.0f in (%s)%s, launch speed %.0f%s",
-                        next, range, fromSpot ? "launch spot" : rangeSource(),
+                        next, range, rangeSource(),
                         robotOffsetNote(LaunchSpeedTable.robotOffset()), launchSpeed(),
                         feeding ? " during the feed" : ""));
     }
@@ -2067,6 +2146,37 @@ public class BasicDriveTeleOp extends RobotOpMode {
      */
     private static double unitRange(double value) {
         return value > 0.0 ? Math.min(value, 1.0) : 0.0;
+    }
+
+    /** {@link TeleOpConfig#squareFaceOffsetDeg}, guarded: [-30, 30]°, NaN is 0. */
+    static double squareFaceOffsetDeg() {
+        double v = TeleOpConfig.squareFaceOffsetDeg;
+        return Double.isNaN(v) ? 0.0 : Math.max(-30.0, Math.min(30.0, v));
+    }
+
+    /** {@link TeleOpConfig#squareSearchAfterS}, guarded: [0, 3] s, NaN is 0.5. */
+    static double squareSearchAfterS() {
+        double v = TeleOpConfig.squareSearchAfterS;
+        return Double.isNaN(v) ? 0.5 : Math.max(0.0, Math.min(3.0, v));
+    }
+
+    /** {@link TeleOpConfig#squareSearchSpanDeg}, guarded: [5, 180]°, NaN is 45. */
+    static double squareSearchSpanDeg() {
+        double v = TeleOpConfig.squareSearchSpanDeg;
+        return Double.isNaN(v) ? 45.0 : Math.max(5.0, Math.min(180.0, v));
+    }
+
+    /**
+     * {@link TeleOpConfig#squareSearchTurn}, guarded: within [chassisAimMinTurn, chassisAimMaxTurn],
+     * so it always turns the robot and never faster than the chassis aim; NaN is the floor.
+     */
+    static double squareSearchTurn() {
+        double min = TeleOpConfig.chassisAimMinTurn;
+        double max = TeleOpConfig.chassisAimMaxTurn;
+        double lo = Double.isNaN(min) ? 0.0 : Math.max(0.0, Math.min(1.0, min));
+        double hi = Double.isNaN(max) ? 1.0 : Math.max(lo, Math.min(1.0, max));
+        double v = TeleOpConfig.squareSearchTurn;
+        return Double.isNaN(v) ? lo : Math.max(lo, Math.min(hi, v));
     }
 
     /** {@link TeleOpConfig#launcherKeepSpinningAfterSquareS}, guarded: [0, 10] s, NaN is 0 (idle at once). */

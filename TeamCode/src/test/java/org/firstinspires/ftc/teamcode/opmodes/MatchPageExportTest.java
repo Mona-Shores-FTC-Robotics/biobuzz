@@ -29,10 +29,10 @@ public class MatchPageExportTest {
                 BasicDriveTeleOp.statusLine(null, BasicDriveTeleOp.launcherPiece(false, true), BasicDriveTeleOp.piecesPiece(2, false)));
         assertEquals(Display.colored("LOCKED", Display.Level.WARN), BasicDriveTeleOp.turretModePiece(false));
         assertEquals(Display.colored("SPIN", Display.Level.WARN), BasicDriveTeleOp.launcherPiece(true, false));
-        assertEquals(Display.huge("SQUARE REFUSED", Display.Level.WARN), BasicDriveTeleOp.matchAlertLine("SQUARE REFUSED"));
+        assertEquals(Display.huge("SQUARE: AIM TURRET", Display.Level.WARN), BasicDriveTeleOp.matchAlertLine("SQUARE: AIM TURRET"));
         String[] alerts = {"TURN ROBOT TO FIRE", "WAIT: OUT OF ARC", "OUT OF ARC: MAY HIT", "WRONG NECTAR: EJECT",
                 "WAITING FOR 4", "OUR CELL IS DOWN", "FEED STUCK: UNJAM", "TURRET: TOGGLE AIM", "NO PINPOINT",
-                "INTAKE OFF", "ROBOT-CENTRIC", "SQUARE REFUSED", "FLOWER STICK OUT", "TURRET ZERO OFF?"};
+                "INTAKE OFF", "ROBOT-CENTRIC", "SQUARE: AIM TURRET", "FLOWER STICK OUT", "TURRET ZERO OFF?"};
         assertEquals(java.util.Arrays.asList(alerts), java.util.Arrays.asList(BasicDriveTeleOp.MATCH_ALERTS));
         for (String a : alerts) {
             assertEquals(a + " fits one huge row", Display.HUGE_SCALE, Display.rows(BasicDriveTeleOp.matchAlertLine(a)), 1e-9);
@@ -83,6 +83,9 @@ public class MatchPageExportTest {
         }
         lines.add(BasicDriveTeleOp.rangeLine(Double.NaN, Double.NaN, Double.NaN));
         for (int in = 30; in <= 80; in += 5) lines.add(BasicDriveTeleOp.rangeLine(in, Double.NaN, Double.NaN));
+        lines.add(BasicDriveTeleOp.squareRangeLine(false, Double.NaN, Double.NaN, Double.NaN));
+        lines.add(BasicDriveTeleOp.squareRangeLine(false, 42.0, Double.NaN, Double.NaN));
+        for (int in = 30; in <= 80; in += 5) lines.add(BasicDriveTeleOp.squareRangeLine(true, in, Double.NaN, Double.NaN));
         for (String line : lines) assertTrue("match-page.json has no sample " + line, samples.contains(line));
     }
 

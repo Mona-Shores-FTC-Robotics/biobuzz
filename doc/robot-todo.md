@@ -42,6 +42,10 @@ lane and on the operator's Cross). 19429 starts from it on its own K hood; a rob
 **B. 20245 turret: 360 aim.** Circle in AIM turns only the turret ([20245's turret with no firing arc](#20245s-turret-with-no-firing-arc-6-dec-2026-20245-basic-drive-hive-upright)).
    Decides whether the no-arc turret is safe to drive in a match. Also [the hold and the aim offset](#20245s-turret-aims-from-two-tags-only-back-on-kp-002-5-dec-2026-20245-basic-drive-hive-upright-pr-turret-aims-from-two-tags).
 
+**B2. Square faces the HIVE and shoots** (7 Dec, 20245 first): the tag-view offset, the search, and a camera-range
+   shot from where the robot is ([Square faces the HIVE](#square-faces-the-hive-and-shoots-7-dec-2026-20245-first-basic-drive-hive-upright-pr-square-faces-the-hive)).
+   Decides whether the drive team uses Square or Circle in a match.
+
 **C. FULL lane.** 20245's FULL on or off, 19429's full-spot sensor ([Spot-3 colour sensor](#spot-3-colour-sensor-calls-full-19429-from-1-dec-2026-pr-spot-3-colour-sensor)), and the
    shadow FULL tally through States ([Shadow lane FULL](#shadow-lane-full-and-5th-guard-log-only-6-dec-2026-pr-lane-full-shadow)). Decides when the light and the Auto trust FULL.
 
@@ -96,6 +100,31 @@ turret, the shortest way round, and LOCKED turns the chassis.
       no jump as the aim passes 180 deg.
 - [ ] **A home-switch pass mid-match:** in AIM, turn so the magnet crosses the switch several times. **Good:** the
       aim does not jump; the log's `/Turret/SwitchCorrectionDeg` stays within 1 deg (#956).
+
+## Square faces the HIVE and shoots (7 Dec 2026, 20245 first, Basic Drive, HIVE upright; PR: Square faces the HIVE)
+
+Square no longer drives to fixed launch spots: held, the robot turns to face the near CELL (`HiveFace`) so the
+Limelight sees its tags, and shoots from where it is once the camera has a two-tag range and the turret is on
+the CELL at speed. The left stick still drives. Every number below is a starting point, not a measurement.
+
+- [ ] **The tag-view offset (`TeleOpConfig.squareFaceOffsetDeg`, 0):** robot still at 35, 45 and 55 in, square to
+      the CELL, then turned in 2° steps each way. **Good:** the offset that keeps two of the CELL's tags in view
+      at all three ranges (the Robot page's Square line reads "camera on the CELL", the match log's `Square: camera
+      on the … CELL, 2 tags`). Set it on the shared field if both robots agree; else a `RobotDifferences` line.
+- [ ] **The turn:** Square from 90° off, both ways, pose referenced. **Good:** it turns onto the CELL without
+      swinging past and stops within about 1.5°; the left stick still drives while it turns. **Bad** (swings past):
+      lower `chassisAimMaxTurn`; (stalls short): raise `chassisAimMinTurn` (Square uses the chassis aim's gains).
+- [ ] **The search:** a pose that is off (drive a while without a reset, or start TeleOp with "start fresh") and
+      Square facing away. **Good:** the Match page's shot line reads `NO TAGS`, the robot sweeps
+      (`squareSearchSpanDeg` 45, `squareSearchTurn` 0.3) and locks on the first tag it sees, then reads
+      `CAM nn`. **Bad** (sweeps past tags): lower `squareSearchTurn`; (gives up the odometry turn too soon or
+      too late): `squareSearchAfterS` 0.5.
+- [ ] **The shot:** 5 volleys each at 35 in straight on and at 35 in turned 90° left (the 7 Dec miss), with
+      Square. **Good:** each volley waits for `CAM nn` and fires on its own; the turned shots score as the
+      straight ones do; each fire line reads `driver's Square, facing the HIVE`. Then 5 volleys with Circle from
+      the same places, to compare.
+- [ ] **With the turret LOCKED:** Square faces the HIVE and does not shoot; the Match page's alert reads
+      `SQUARE: AIM TURRET`.
 
 ## One launcher speed for POLLEN and NECTAR: the feed speed (4 Dec 2026, 20245 first, Bench: Launch Test, Panels open, one launch spot, fresh battery)
 
@@ -585,7 +614,7 @@ hold dragged the robot 2 in after it, and the first ball left while it moved.
       robot does not move while the gate is open, and the match log has `still fix N held through the volley,
       applied as it ended` at most once per volley, after the last ball. **Stop:** the robot still moves during
       the volley → check the log for a fix applied while `/FeedGate/Feeding` is 1, push the logs, tell a mentor.
-- [ ] **Basic Drive, a Square launch spot:** drive to one, fire, and watch the same: no nudge mid-volley. A
+- [ ] **Basic Drive, a Square shot:** hold Square facing the HIVE, and watch the same: no nudge mid-volley. A
       `dropped` line after a volley the driver drove during is expected (the fix no longer matches where the
       robot is).
 
@@ -909,7 +938,7 @@ missed shot, so the checks below in this order decide it.
 - [ ] **The operator's NECTAR boost in TeleOp** (same branch and number; Basic Drive, 20245 first, a load of NECTAR
       only, HIVE upright). The operator holds Cross, the Match page shows `NECTAR BOOST +N`, the launcher line
       goes back to READY, then the driver fires (Circle). From each spot where POLLEN scores without the boost
-      (the Square spots, and one long shot), five NECTAR loads with the boost held and two without. **Good:** the
+      (35, 45 and 53 in, and one long shot), five NECTAR loads with the boost held and two without. **Good:** the
       NECTAR scores with it held from the spots POLLEN scores from without it, and a POLLEN load right after,
       button up, still scores. The log's `fire (…): … NECTAR boost held +N` and `NECTAR boost held: …` / `let go`
       lines say what each volley ran. **Report** the boost found, whether it is the Auto shot's, and whether it

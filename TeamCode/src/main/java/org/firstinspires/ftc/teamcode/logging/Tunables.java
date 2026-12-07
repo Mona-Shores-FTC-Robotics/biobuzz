@@ -4,7 +4,6 @@ import org.firstinspires.ftc.teamcode.localization.LocalizationTuning;
 import org.firstinspires.ftc.teamcode.opmodes.FlowerPicker;
 import org.firstinspires.ftc.teamcode.opmodes.FlowerVolley;
 import org.firstinspires.ftc.teamcode.opmodes.GardenGather;
-import org.firstinspires.ftc.teamcode.opmodes.LaunchSpotDrive;
 import org.firstinspires.ftc.teamcode.opmodes.HiveAndPose;
 import org.firstinspires.ftc.teamcode.opmodes.TeleOpConfig;
 import org.firstinspires.ftc.teamcode.opmodes.auto.BuiltAuto;
@@ -75,7 +74,6 @@ public final class Tunables {
             FlowerPicker.class,
             FlowerVolley.class,
             GardenGather.class,
-            LaunchSpotDrive.class,
             HiveAndPose.class,
     };
 
