@@ -93,6 +93,20 @@ public class BeamBreakSubsystem implements Subsystem {
     public static double gateClearEmptyS = 0.6;
 
     /**
+     * With the beam behind the gate ({@link #throatBehindGate}): once it has been blocked {@link #latchGateBallAfterS}
+     * with the gate shut, a ball is at the gate until the gate opens or an eject runs, whatever the beam reads after
+     * (mentor, 6 Dec 2026: 19429's gate beam is slightly misaligned). A ball behind a shut gate has no other way out. On
+     * 19429's Basic Drive of 6 Dec 20:42 the beam read clear for up to 15 s at a time with 2 to 4 balls behind the gate,
+     * and the lane was called empty (the white light) with 4 in. Only the gate-shut reading changes: as the gate opens
+     * the latch lets go and the beam's clear time counts from that moment, so a volley's beam rules
+     * ({@link #gateClearEmptyS}) start fresh. Off (the shared value): the beam as it reads. Read every loop.
+     */
+    public static boolean latchGateBall = false;
+
+    /** How long the gate beam must stay blocked before {@link #latchGateBall} latches, seconds: one ball, not a flicker. */
+    public static double latchGateBallAfterS = 0.2;
+
+    /**
      * With the beam behind the gate ({@link #throatBehindGate}): a volley's counted last shot
      * ({@code LaunchCards.launchAllEndAfterShots}) that comes with the beam clear less than this is early, a
      * miscounted shot with the last ball still at the gate or on its way to the wheels, and the feed goes on until
@@ -175,6 +189,11 @@ public class BeamBreakSubsystem implements Subsystem {
 
     private BooleanSupplier gateOpen = () -> false;
     private BooleanSupplier launcherAtSpeed = () -> false;
+    private BooleanSupplier ejecting = () -> false;
+    /** {@link #latchGateBall}'s latch: a ball at the gate since the beam held one, until the gate opens or an eject. */
+    private boolean gateBallLatched;
+    /** When the latch last let go, ms ({@code System.nanoTime}); never yet: Long.MIN_VALUE. */
+    private long latchReleasedMs = Long.MIN_VALUE;
     private Supplier<FeedWatch.Lane> laneHolds = () -> FeedWatch.Lane.UNKNOWN;
     private boolean started;
     private boolean wasFeeding;
@@ -234,6 +253,26 @@ public class BeamBreakSubsystem implements Subsystem {
      * What the TeleOp's stuck-feed watch reads: the gate open, the launcher at speed, and what the
      * lane holds. Wired once by {@code Robot}; until then nothing is ever stuck.
      */
+    /** What also lets {@link #latchGateBall}'s latch go besides the gate opening: an eject. Wired once by {@code Robot}. */
+    public void releaseGateLatchWhile(BooleanSupplier ejecting) {
+        this.ejecting = ejecting;
+    }
+
+    /**
+     * {@link #latchGateBall}'s latch, one step: off, released (the gate open or an eject), or latched once the beam has
+     * been blocked {@code afterMs} (NaN or negative: as 0); held until released. Pure, so a test can check it.
+     */
+    static boolean gateLatch(boolean latched, boolean on, boolean released, boolean blocked, double blockedForMs,
+                             double afterMs) {
+        if (!on || released) return false;
+        return latched || (blocked && blockedForMs >= (afterMs > 0 ? afterMs : 0.0));
+    }
+
+    /** Whether {@link #latchGateBall} holds a ball at the gate now. False with the switch off or no gate beam. */
+    public boolean gateBallLatched() {
+        return gateBallLatched;
+    }
+
     public void watchFeeds(BooleanSupplier gateOpen, BooleanSupplier launcherAtSpeed, Supplier<FeedWatch.Lane> lane) {
         this.gateOpen = gateOpen;
         this.launcherAtSpeed = launcherAtSpeed;
@@ -260,7 +299,17 @@ public class BeamBreakSubsystem implements Subsystem {
         if (laneChannel != null) lane.step(nowMs, broken(laneChannel.getState()), minBlockedReads);
         if (intakeFrontChannel != null) intakeFront.step(nowMs, broken(intakeFrontChannel.getState()), minBlockedReads);
         if (intakeBackChannel != null) intakeBack.step(nowMs, broken(intakeBackChannel.getState()), minBlockedReads);
+        stepGateLatch(nowMs);
         watchFeed(nowMs / 1000.0);
+    }
+
+    private void stepGateLatch(long nowMs) {
+        boolean on = latchGateBall && throatChannel != null && throatBehindGate;
+        boolean released = gateOpen.getAsBoolean() || ejecting.getAsBoolean();
+        boolean was = gateBallLatched;
+        gateBallLatched = gateLatch(was, on, released, throat.blocked(), throat.blockedForMs(),
+                Double.isNaN(latchGateBallAfterS) ? 0.0 : latchGateBallAfterS * 1000.0);
+        if (was && !gateBallLatched) latchReleasedMs = nowMs;
     }
 
     private static boolean broken(boolean high) {
@@ -318,8 +367,14 @@ public class BeamBreakSubsystem implements Subsystem {
      */
     public double gateClearS() {
         if (throatChannel == null || !throatBehindGate) return -1.0;
+        if (gateBallLatched) return 0.0;
         if (!throat.blocked() && throat.passes() == 0) return -1.0;
-        return throat.clearForMs() / 1000.0;
+        double clearMs = throat.clearForMs();
+        // A latch that just let go: the beam's clear time counts from then, not from a misaligned dropout before.
+        if (latchReleasedMs != Long.MIN_VALUE && !throat.blocked()) {
+            clearMs = Math.min(clearMs, System.nanoTime() / 1_000_000L - latchReleasedMs);
+        }
+        return clearMs / 1000.0;
     }
 
     /** The lane beam's state, or null when it is not fitted. */
