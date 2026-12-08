@@ -189,8 +189,8 @@ public class ColorSensorSubsystem implements Subsystem {
     /**
      * With {@link #intakeBackCallsFull} on: full by what the lane holds ({@link NectarAwareFull}; mentor, 8 Dec 2026). With
      * NECTAR in the tracker's slots the back beam's full needs a sign of a 4th piece too (the tracker counting 4, or with 2
-     * NECTAR the intake's front beam held {@link #nectarFrontHoldS}; never the front beam's own count, which counts too many): three pieces with NECTAR among them
-     * already reach the back beam. POLLEN only: the back beam alone, as before. Needs the intake's front beam; {@code Robot}
+     * NECTAR the intake's front beam held {@link #nectarFrontHoldS}; never the front beam's own count, which counts too
+     * many): three pieces with NECTAR among them already reach the back beam. POLLEN only: the back beam alone, as before. Needs the intake's front beam; {@code Robot}
      * fails loudly without it. Off (the shared value): the back beam alone, whatever the lane holds.
      */
     public static boolean nectarAwareFull = false;
