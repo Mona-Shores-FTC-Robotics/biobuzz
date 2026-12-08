@@ -190,13 +190,20 @@ public class ColorSensorSubsystem implements Subsystem {
      * With {@link #intakeBackCallsFull} on: full by what the lane holds ({@link NectarAwareFull}; mentor, 8 Dec 2026). With
      * NECTAR in the tracker's slots the back beam's full needs a sign of a 4th piece too (the tracker counting 4, or with 2
      * NECTAR the intake's front beam held {@link #nectarFrontHoldS}; never the front beam's own count, which counts too
-     * many): three pieces with NECTAR among them already reach the back beam. POLLEN only: the back beam alone, as before. Needs the intake's front beam; {@code Robot}
-     * fails loudly without it. Off (the shared value): the back beam alone, whatever the lane holds.
+     * many; or with exactly 1 NECTAR the full spot sensor held on a ball {@link #nectarFullSpotHoldS}, where
+     * {@link #fullSpotCallsFull} reads it): three pieces with NECTAR among them already reach the back beam. POLLEN only: the
+     * back beam alone, as before. Needs the intake's front beam; {@code Robot} fails loudly without it. Off (the shared value): the back beam alone, whatever the lane holds.
      */
     public static boolean nectarAwareFull = false;
 
     /** {@link #nectarAwareFull}: how long the front beam must hold for a 2-NECTAR stack's 4th, seconds. */
     public static double nectarFrontHoldS = 0.5;
+
+    /**
+     * {@link #nectarAwareFull}: how long the full spot sensor must see a ball for a 1-NECTAR stack's 4th, seconds (a ball
+     * rolling past is shorter). NaN or negative: the full spot is never a witness.
+     */
+    public static double nectarFullSpotHoldS = 0.3;
 
     /**
      * The log-only 5th by the intake beams ({@code /Lane/FifthBeams}): the back beam full as {@link #intakeBackFullHoldS}
@@ -651,7 +658,8 @@ public class ColorSensorSubsystem implements Subsystem {
         if (nectarAwareFull && intakeBackBeam != null) {
             nectarAwareFullNow = nectarAware.step(beamFull(intakeBackBeam, backHoldS(gateBall == null || gateBall.getAsBoolean(),
                             intakeBackFullHoldS, intakeBackFullNoGateS)), nectarInLane(), lane.count(),
-                    intakeFrontBeam == null ? 0.0 : intakeFrontBeam.blockedForMs() / 1000.0, nectarFrontHoldS);
+                    intakeFrontBeam == null ? 0.0 : intakeFrontBeam.blockedForMs() / 1000.0, nectarFrontHoldS,
+                    fullSpotSensor == null ? Double.NaN : fullSpotLaneFull.presentForMs() / 1000.0, nectarFullSpotHoldS);
         }
         boolean presentNow = anyPiecePresent();
         if (presentNow) pieceLastSeenMs = nowMs;
@@ -788,10 +796,12 @@ public class ColorSensorSubsystem implements Subsystem {
     }
 
     /**
-     * What the full-spot sensor does: "calls full", or "logged only" where the intake's back beam calls full and the colour
-     * sensors do not back it up ({@link #intakeBackCallsFull} on, {@link #colourBacksUpBeam} off).
+     * What the full-spot sensor does: "calls full"; "1-NECTAR witness" where the back beam calls full by what the lane holds
+     * ({@link #nectarAwareFull}); or "logged only" where the intake's back beam calls full and the colour sensors do not back
+     * it up ({@link #intakeBackCallsFull} on, {@link #colourBacksUpBeam} off).
      */
     public static String fullSpotRole() {
+        if (intakeBackCallsFull && nectarAwareFull) return "1-NECTAR witness";
         return intakeBackCallsFull && !colourBacksUpBeam ? "logged only" : "calls full";
     }
 
