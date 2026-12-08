@@ -131,14 +131,6 @@ public final class RobotDifferences {
                         + " 0.02 came in fast and hunted; 0.008 set in Panels by the mentor (20 Nov 2026)",
                 () -> TurretSubsystem.kP = 0.008);
         differs(RobotIdentity.TEAM_19429,
-                "Turret turns all the way round, as 20245's does: no firing arc (180 each side), so it takes"
-                        + " the shortest way to any aim, behind the robot included (mentor, 7 Dec 2026: 19429's"
-                        + " turret can turn a full turn; bench checks in doc/robot-todo.md)",
-                () -> {
-                    TurretSubsystem.arcLeftDeg = 180.0;
-                    TurretSubsystem.arcRightDeg = 180.0;
-                });
-        differs(RobotIdentity.TEAM_19429,
                 "Early gate: the Auto opens the feed gate 0.1 s ahead of launch speed (LaunchCards"
                         + " gateLeadS), set in Panels with the speed and aim lines here (mentor, 18 Nov 2026)",
                 () -> LaunchCards.gateLeadS = 0.1);
@@ -407,14 +399,6 @@ public final class RobotDifferences {
                         + " went in standing still in TeleOp, and the volleys that opened the gate with the robot"
                         + " still rolling (5.8 and 6.0 in from the path end) missed (mentor, 6 Dec 2026 night)",
                 () -> LaunchCards.launchOnApproach = false);
-        differs(RobotIdentity.TEAM_20245,
-                "Turret turns all the way round: no firing arc (180 each side), so it takes the shortest way to"
-                        + " any aim, behind the robot included, and nothing holds a fire for the arc. With hood J the"
-                        + " ball clears the robot in every direction (mentor, 4 Dec 2026); the turret has no cables",
-                () -> {
-                    TurretSubsystem.arcLeftDeg = 180.0;
-                    TurretSubsystem.arcRightDeg = 180.0;
-                });
         // Corner wheels: both robots have them (mentor, 26 Nov 2026), so CornerWheelSubsystem.fitted is on in
         // the shared value and no robot has a line here. 19429's, mounted sideways like 20245's since
         // 1 Dec 2026, turn the shared way (left not reversed, right reversed; mentor, bench).

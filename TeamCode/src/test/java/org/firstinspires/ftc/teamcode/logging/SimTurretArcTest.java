@@ -3,6 +3,9 @@ package org.firstinspires.ftc.teamcode.logging;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertTrue;
 
+import org.firstinspires.ftc.teamcode.subsystems.TurretSubsystem;
+import org.junit.After;
+import org.junit.Before;
 import org.junit.Test;
 
 /**
@@ -11,8 +14,29 @@ import org.junit.Test;
  * through the robot's back. Before 28 Nov 2026 it followed the CELL all the way round inside a 720 degree window, and
  * L-NoCross-Nectar's two clockwise turns (215 to 90 at the SCORING FLOWER, then 90 to 290 for the last volley) wound
  * it behind the robot and logged a 342 degree "long way round" that the robot cannot make.
+ *
+ * <p>Both robots have had no arc since 8 Dec 2026 (180 each side, the shared value), and the simulator then takes the
+ * shortest way round as the robot does ({@code TurretArc.active()} false). These tests set a 90 degree arc, the one a
+ * robot that needs an arc again would have, so the arc's model stays checked.
  */
 public class SimTurretArcTest {
+
+    private double savedLeft;
+    private double savedRight;
+
+    @Before
+    public void setUp() {
+        savedLeft = TurretSubsystem.arcLeftDeg;
+        savedRight = TurretSubsystem.arcRightDeg;
+        TurretSubsystem.arcLeftDeg = 90.0;
+        TurretSubsystem.arcRightDeg = 90.0;
+    }
+
+    @After
+    public void tearDown() {
+        TurretSubsystem.arcLeftDeg = savedLeft;
+        TurretSubsystem.arcRightDeg = savedRight;
+    }
 
     private static final double LOOP_S = 0.02;
     private static final double SLEW = Math.toRadians(RobotDesign.TURRET_SERVO_DEG_PER_S);
