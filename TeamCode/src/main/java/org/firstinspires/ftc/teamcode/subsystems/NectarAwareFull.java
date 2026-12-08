@@ -9,7 +9,10 @@ package org.firstinspires.ftc.teamcode.subsystems;
  *   <li>No NECTAR in the lane (the tracker's slots): the back beam's full stands, as before.</li>
  *   <li>NECTAR in the lane: the back beam's full stands only with a sign of a 4th piece: the tracker counts 4; or, with 2 or
  *       more NECTAR, the intake's front beam held {@link ColorSensorSubsystem#nectarFrontHoldS} (a 4-stack with 2 NECTAR
- *       reaches it: 20 of 21 on 20245, 5 to 7 Dec).</li>
+ *       reaches it: 20 of 21 on 20245, 5 to 7 Dec); or, with exactly 1 NECTAR, the full spot sensor (a colour sensor past the
+ *       back beam toward the intake) held on a ball {@link ColorSensorSubsystem#nectarFullSpotHoldS}: on 20245's 7 Dec bench it
+ *       saw the 4th in every load of four and nothing with 3 pieces and 1 NECTAR in any order (PPN, PNP, NPP; it does see a
+ *       ball with 1 POLLEN + 2 NECTAR, so it is no witness there). It also caught a 4th the tracker missed.</li>
  * </ul>
  * The front beam's own count of pieces in is not used: replayed over 20245's 5 to 7 Dec loads it counted too many (a ball
  * rocking in the beam), and left 36 of 64 NECTAR false fulls; the tracker's count left 2. With 1 NECTAR neither the front
@@ -19,7 +22,7 @@ package org.firstinspires.ftc.teamcode.subsystems;
  */
 public final class NectarAwareFull {
 
-    /** Why the last step said what it said: 0 back beam clear, 1 no NECTAR, 2 tracker 4, 4 front held, 5 waiting. */
+    /** Why the last step said what it said: 0 back beam clear, 1 no NECTAR, 2 tracker 4, 4 front held, 5 waiting, 6 full spot. */
     private int why = 1;
     private int lastCount;
 
@@ -31,9 +34,12 @@ public final class NectarAwareFull {
      * @param trackerCount pieces the tracker counts in the lane
      * @param frontHeldS   how long the intake's front beam has been blocked now, s (0 when clear)
      * @param frontHoldS   the front beam's hold for a 2-NECTAR stack's 4th, s; NaN or negative: never
+     * @param spotHeldS    how long the full spot sensor has seen a ball now, s (0 when it sees none; NaN without the sensor)
+     * @param spotHoldS    the full spot's hold for a 1-NECTAR stack's 4th, s; NaN or negative: never
      * @return whether the lane is full
      */
-    public boolean step(boolean backFull, int nectar, int trackerCount, double frontHeldS, double frontHoldS) {
+    public boolean step(boolean backFull, int nectar, int trackerCount, double frontHeldS, double frontHoldS,
+                        double spotHeldS, double spotHoldS) {
         if (!backFull) {
             why = 0;
             return false;
@@ -50,6 +56,10 @@ public final class NectarAwareFull {
             why = 4;
             return true;
         }
+        if (nectar == 1 && spotHoldS >= 0 && spotHeldS >= spotHoldS) {
+            why = 6;
+            return true;
+        }
         why = 5;
         lastCount = trackerCount;
         return false;
@@ -62,6 +72,7 @@ public final class NectarAwareFull {
             case 1: return "no NECTAR: the back beam";
             case 2: return "NECTAR in: the tracker counts 4";
             case 4: return "2 NECTAR in: the front beam held";
+            case 6: return "1 NECTAR in: the full spot sees the 4th";
             default: return "NECTAR in, the back beam blocked: waiting for a 4th (" + lastCount + " counted)";
         }
     }

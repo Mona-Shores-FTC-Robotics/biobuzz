@@ -354,13 +354,20 @@ public final class RobotDifferences {
                 () -> ColorSensorSubsystem.intakeBackCallsFull = true);
         differs(RobotIdentity.TEAM_20245,
                 "A second colour sensor over the lane between the star wheels, about 5/8 in past the back beam toward the"
-                        + " intake (I2C bus 3), read and logged only: the back beam still calls full here and colourBacksUpBeam"
-                        + " is off, so nothing acts on it. To see whether it sees a ball with 4 in and never with 1 POLLEN +"
-                        + " 2 NECTAR, the NECTAR stacks that reach the back beam early (mentor, 8 Dec 2026)",
+                        + " intake (I2C bus 3). The back beam still calls full here and colourBacksUpBeam is off; the sensor is"
+                        + " nectarAwareFull's witness for a 4th with 1 NECTAR in (mentor, 8 Dec 2026)",
                 () -> ColorSensorSubsystem.fullSpotCallsFull = true);
         differs(RobotIdentity.TEAM_20245,
+                "The full spot's thresholds: the empty lane reads 0.040 to 0.044 there (over the shared 0.04 leave, so a"
+                        + " ball once seen never left), 3 pieces with 1 NECTAR at most 0.07, and 4 at rest 0.23 to 0.98"
+                        + " (Bench: Lane Full, 7 Dec 2026 22:54); so present above 0.14 and gone below 0.10",
+                () -> {
+                    ColorSensorSubsystem.fullSpotPresentAbove = 0.14;
+                    ColorSensorSubsystem.fullSpotLeaveBelow = 0.10;
+                });
+        differs(RobotIdentity.TEAM_20245,
                 "Full by what the lane holds: with NECTAR in it the back beam's full needs a 4th piece seen too (the tracker's"
-                        + " count, the front beam's, or with 2 NECTAR the front beam held). 3 POLLEN never held the back beam in"
+                        + " count; with 2 NECTAR the front beam held; with 1 the full spot sensor). 3 POLLEN never held the back beam in"
                         + " the 5 Dec all-orders logs (0 of 19), but 2 POLLEN + 1 NECTAR did 7 of 13 and 1 POLLEN + 2 NECTAR"
                         + " 12 of 14, so the light went green at 3 and the 4th could not come in (mentor, 8 Dec 2026)",
                 () -> ColorSensorSubsystem.nectarAwareFull = true);
