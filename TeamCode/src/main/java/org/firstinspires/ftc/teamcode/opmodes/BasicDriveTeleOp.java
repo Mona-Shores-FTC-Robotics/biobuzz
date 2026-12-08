@@ -633,13 +633,16 @@ public class BasicDriveTeleOp extends RobotOpMode {
         boolean held = controls.held(Action.NECTAR_BOOST);
         // Our NECTAR in the lane: decided before a feed and kept through it, so one volley has one speed.
         if (robot.feeder.state() != FeederSubsystem.State.FEED) {
-            boolean inLane = LauncherSubsystem.nectarInLaneBoost() > 0.0
-                    && robot.colorSensor.lane().holdsOwnNectar(setup.alliance());
+            // Our NECTAR by the lane tracker (the entrance sensor), or seen going by at the full spot (a second witness).
+            boolean byTracker = robot.colorSensor.lane().holdsOwnNectar(setup.alliance());
+            boolean byFullSpot = robot.colorSensor.fullSpotSawOwnNectar();
+            boolean inLane = LauncherSubsystem.nectarInLaneBoost() > 0.0 && (byTracker || byFullSpot);
             // By the range the speed table last took, which already holds against a wobbling range.
             double inLaneTps = inLane ? LauncherSubsystem.nectarInLaneBoost(tableRangeIn) : 0.0;
             if (inLane != nectarInLane || Double.compare(inLaneTps, nectarInLaneTps) != 0) {
-                log.event(inLane ? String.format(Locale.US, "NECTAR in the lane: automatic boost +%.0f ticks/s%s",
-                        inLaneTps, Double.isNaN(tableRangeIn) ? "" : String.format(Locale.US, " at %.0f in", tableRangeIn))
+                log.event(inLane ? String.format(Locale.US, "NECTAR in the lane: automatic boost +%.0f ticks/s%s (seen by %s)",
+                        inLaneTps, Double.isNaN(tableRangeIn) ? "" : String.format(Locale.US, " at %.0f in", tableRangeIn),
+                        byTracker && byFullSpot ? "both sensors" : byTracker ? "the entrance sensor" : "the full spot only")
                         : "NECTAR in the lane: automatic boost off");
             }
             nectarInLane = inLane;

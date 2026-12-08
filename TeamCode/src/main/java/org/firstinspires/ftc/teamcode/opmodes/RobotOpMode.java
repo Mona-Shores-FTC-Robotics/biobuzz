@@ -2022,6 +2022,8 @@ public abstract class RobotOpMode extends OpMode {
             // The full spot's colour judgement, log only: would it reject the piece under it, and does the entrance agree.
             boolean fullSpotWrong = robot.colorSensor.fullSpotSighting() == NectarReject.Sighting.WRONG;
             log.put("/Lane/FullSpotWouldReject", fullSpotWrong ? 1 : 0);
+            // Our NECTAR seen going by at the full spot since the lane was last let out: the boost's second witness.
+            log.put("/Lane/FullSpotOwnNectar", robot.colorSensor.fullSpotSawOwnNectar() ? 1 : 0);
             if (fullSpotWrong != loggedFullSpotWrong) {
                 loggedFullSpotWrong = fullSpotWrong;
                 if (fullSpotWrong) {

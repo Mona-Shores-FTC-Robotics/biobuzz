@@ -373,6 +373,13 @@ public final class RobotDifferences {
                     ColorSensorSubsystem.fullSpotLeaveBelow = 0.10;
                 });
         differs(RobotIdentity.TEAM_20245,
+                "The full spot sits on the path in, so every piece rolls under it: a second witness for our own NECTAR in the"
+                        + " TeleOp's automatic boost. In the 7 Dec benches and Basic Drive it agreed with the entrance sensor"
+                        + " on all 74 pieces it read (44 POLLEN, 30 red NECTAR) and missed 3 NECTAR that went by too fast; the"
+                        + " tracker missed a whole piece once, which this would catch were it NECTAR (mentor, 8 Dec 2026)."
+                        + " Blue NECTAR not yet seen there",
+                () -> ColorSensorSubsystem.fullSpotWitnessesNectar = true);
+        differs(RobotIdentity.TEAM_20245,
                 "Full by what the lane holds: with NECTAR in it the back beam's full needs a 4th piece seen too (the tracker's"
                         + " count; with 2 NECTAR the front beam held; with 1 the full spot sensor). 3 POLLEN never held the back beam in"
                         + " the 5 Dec all-orders logs (0 of 19), but 2 POLLEN + 1 NECTAR did 7 of 13 and 1 POLLEN + 2 NECTAR"

@@ -318,6 +318,18 @@ public class ColorSensorSubsystem implements Subsystem {
     public static double blueNectarHueMax = 270;
 
     /**
+     * The full spot sensor, where {@link #fullSpotCallsFull} reads it, is a second witness for our own NECTAR in the
+     * TeleOp's automatic boost ({@link OwnNectarSeen}): one reading at {@link #fullSpotNectarAbove} or brighter in our
+     * NECTAR's hue band ({@link #redNectarHueMin} to {@link #redNectarHueMax}, or the blue ones) since the lane was last let
+     * out, beside the tracker's {@code holdsOwnNectar}. It only adds a NECTAR, never removes one. Off (the shared value):
+     * the tracker alone. A robot whose full spot sits on the path in turns it on in {@code RobotDifferences}.
+     */
+    public static boolean fullSpotWitnessesNectar = false;
+
+    /** {@link #fullSpotWitnessesNectar}: the brightness a full spot reading needs before its hue counts. */
+    public static double fullSpotNectarAbove = 0.3;
+
+    /**
      * Whether a wrong piece at the entrance is spat out ({@link NectarReject}): the other alliance's
      * NECTAR, or a piece the reading is not sure of. The roller, the stars and the prefeed reverse for
      * {@link #rejectBurstS}, the whole lane. Off: colours are logged only, and the feed gate is never
@@ -469,6 +481,7 @@ public class ColorSensorSubsystem implements Subsystem {
      * a bench with red and blue NECTAR at the full spot shows it separates them.
      */
     private NectarReject.Sighting fullSpotSighting = NectarReject.Sighting.NOTHING;
+    private final OwnNectarSeen fullSpotOwnNectar = new OwnNectarSeen();
     /** The lane beam ({@code BeamBreakSubsystem.lane()}); null while none is fitted, and full is the colour sensor's alone. */
     private BeamBreak laneBeam;
     /** The intake's back beam when it calls full ({@link #intakeBackCallsFull}); null otherwise. */
@@ -648,6 +661,12 @@ public class ColorSensorSubsystem implements Subsystem {
                                 fullSpotPresentAbove, Double.NaN, Double.NaN, rejectDoubtDeg, pollenHueMin, pollenHueMax,
                                 redNectarHueMin, redNectarHueMax, blueNectarHueMin, blueNectarHueMax)
                         : NectarReject.Sighting.NOTHING;
+            }
+            if (fullSpotWitnessesNectar) {
+                double hueMin = alliance == Alliance.RED ? redNectarHueMin : alliance == Alliance.BLUE ? blueNectarHueMin : Double.NaN;
+                double hueMax = alliance == Alliance.RED ? redNectarHueMax : alliance == Alliance.BLUE ? blueNectarHueMax : Double.NaN;
+                fullSpotOwnNectar.step(fullSpotFresh && fullSpotPlausible, fullSpotAlpha, fullSpotHue, fullSpotNectarAbove,
+                        hueMin, hueMax, ejecting || feeding.getAsBoolean());
             }
             if (fullSpotFresh && fullSpotPlausible) {
                 fullSpotLaneFull.step(now / 1_000_000L, fullSpotAlpha, intake.requested() == IntakeSubsystem.State.IN,
@@ -1017,6 +1036,14 @@ public class ColorSensorSubsystem implements Subsystem {
 
     public double fullSpotSaturation() {
         return fullSpotSaturation;
+    }
+
+    /**
+     * Our own NECTAR seen at the full spot since the lane was last let out ({@link #fullSpotWitnessesNectar}); false while
+     * that is off or there is no full spot sensor. The TeleOp's automatic boost takes it beside the tracker.
+     */
+    public boolean fullSpotSawOwnNectar() {
+        return fullSpotWitnessesNectar && fullSpotSensor != null && fullSpotOwnNectar.seen();
     }
 
     /** What the full spot makes of its piece ({@link #fullSpotSighting}): log only, nothing acts on it. */
