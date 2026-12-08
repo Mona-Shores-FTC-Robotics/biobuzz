@@ -5,18 +5,15 @@ and ends in front of the star wheel, where the zip-tied plate ends.
     pip install cadquery
     python3 cad/intake-corner-deflector/parts.py    # writes deflector_*.* and gauge_*.* next to this file
 
-Two shapes, to try against each other on the robot:
-
-- right: the wedge. A 45 degree tip behind the corner wheel, and a rigid 45 degree fender IN FRONT of the outer strip
-  of the corner wheel, held by a low strap that passes outboard of the wheel. The outer half of that wheel moves down,
-  so a ball in the corner is pressed into the floor and the soft wheel folds over it; the fender meets that ball first
-  and pushes it inward, onto the part of the wheel that sweeps the right way.
-- left: plain. One shallow wall behind the corner wheel, nothing in front of it. The comparison.
+One shape, mirrored for the two corners, and as simple as it can be: a straight wall from the outer wheel plate's
+front edge, behind the corner wheel, to in front of the star wheel, with a thin tab on the outer plate. Nothing goes
+in front of the corner wheel or outboard of the tab (3 mm outside the plate): the corner wheels reach about as far
+out as the plates, and the robot may not get wider.
 
 Where the numbers come from. Robot frame, inches: +X forward, +Y left, +Z up, origin on the floor under the middle of
 the drive axles. FROM_CAD values are read off cad/advantagescope/Robot_BIOBUZZ/model.glb (Onshape, read 31 Oct 2026).
-ASSUMED values are not in that model: the corner wheels are placed from doc/corner-wheels.md's photo estimate, and
-every screw position is a guess. Print the gauges first (README.md) and correct the ASSUMED block before a real print.
+ASSUMED values are not in that model: the corner wheels are placed from photos and the mentor's word, and every screw
+position is a guess. Print the gauges first (README.md) and correct the ASSUMED block before a real print.
 
 Each part is built in its corner's own frame: u = outboard from the robot's centre line, f = forward, z = up, inches,
 then scaled to millimetres. That frame is the right corner's as seen from above; the left part is its mirror image.
@@ -38,23 +35,19 @@ RIGHT_CHANNEL_FRONT = 7.87    # the short channel ahead of the right drive wheel
 ROLLER_UNDERSIDE = 2.55
 
 # ---- ASSUMED (inches): measure on the robot, then change here ----
-WHEEL_AXLE_U = 6.90           # corner wheel's axle, outboard of the centre line
-WHEEL_BACK, WHEEL_FRONT = 9.05, 9.55   # its back and front faces (0.5 in wide)
-WHEEL_R, WHEEL_AXLE_Z = 1.75, 1.80
-WHEEL_GAP = 0.12              # air between any printed face and the wheel
-FENDER_FRONT = 10.20          # the fender's tip; the CAD's foremost part is at 10.30, the 18 in cube's face at 10.43
-STRAP_TOP = 0.95              # the strap passes outboard of the wheel below this height
+WHEEL_BACK = 9.05             # corner wheel's back face; its rim reaches about as far out as the outer plate
+WHEEL_GAP = 0.12              # air between the wall's tip and the wheel
 
 # ---- the part (inches) ----
 T = 0.25                      # wall thickness
+TAB_T = 3.0 / 25.4            # the tab on the outer plate: all the wider the robot gets, each side
 Z0, Z1 = 0.40, 2.00           # wall's bottom and top edges off the floor; a POLLEN's middle is at 1.40
-FENDER_Z1 = 2.20
 END_U, END_F = 2.10, 6.86     # inner end of the wall, 0.4 in ahead of the star wheel's nubs
-TIP = (8.45, WHEEL_BACK - WHEEL_GAP - T / 2)
+TAB_U0 = PLATE_OUT_FACE + 0.02
+TIP = (TAB_U0 + TAB_T - T / 2, WHEEL_BACK - WHEEL_GAP - T / 2)
 
-# Wall centre lines, (u, f), tip first.
-WEDGE = [TIP, (TIP[0] - 0.73, TIP[1] - 0.73), (5.10, RIGHT_CHANNEL_FRONT + 0.04 + T / 2), (4.60, 7.60), (END_U, END_F)]
-PLAIN = [TIP, (5.10, FRAME_FRONT + 0.18 + T / 2), (END_U, END_F)]
+# Wall centre line, (u, f), tip first. The knee clears the side rail's end and the right side's short channel.
+LINE = [TIP, (5.10, RIGHT_CHANNEL_FRONT + 0.10 + T / 2 - 0.02), (END_U, END_F)]
 
 # Screws: M4 clearance. Slots along the outer plate, counterbored holes through the inner wall on the 8 mm grid.
 M4 = 4.5 / IN
@@ -90,14 +83,14 @@ def f_on(line, u):
     raise ValueError(u)
 
 
-def plate_tab(line, z0=Z0, z1=Z1, slots=True):
-    """The tab on the outer wheel plate's outboard face, running forward into the wall."""
-    u0, u1 = PLATE_OUT_FACE + 0.02, PLATE_OUT_FACE + 0.02 + T
-    tab = slab([(u0, TAB_BACK), (u1, TAB_BACK), (u1, f_on(line, u1)), (u0, f_on(line, u0))], z0, z1)
+def plate_tab(z0=Z0, z1=Z1, slots=True):
+    """The thin tab on the outer wheel plate's outboard face, running forward into the wall's tip."""
+    u0, u1 = TAB_U0, TAB_U0 + TAB_T
+    tab = slab([(u0, TAB_BACK), (u1, TAB_BACK), (u1, TIP[1]), (u0, TIP[1])], z0, z1)
     if slots:
         for z in SLOT_Z:
             cut = (cq.Workplane("YZ").workplane(offset=u0 - 0.1)
-                   .center((SLOT_F0 + SLOT_F1) / 2, z).slot2D(SLOT_F1 - SLOT_F0 + M4, M4).extrude(T + 0.2))
+                   .center((SLOT_F0 + SLOT_F1) / 2, z).slot2D(SLOT_F1 - SLOT_F0 + M4, M4).extrude(TAB_T + 0.2))
             tab = tab.cut(cut)
     return tab
 
@@ -118,48 +111,16 @@ def wall_holes(body, line):
     return body
 
 
-def fender(z0=Z0, z1=FENDER_Z1, strap_top=STRAP_TOP, root_top=Z1):
-    """The rigid 45 degree face ahead of the corner wheel's outer strip, and the strap that carries it."""
-    f0 = WHEEL_FRONT + WHEEL_GAP
-    # the strap clears the wheel's rim at its own top edge
-    reach = WHEEL_AXLE_U + math.sqrt(WHEEL_R ** 2 - (WHEEL_AXLE_Z - strap_top) ** 2)
-    s0 = reach + 0.10
-    s1 = s0 + 0.22
-    run = FENDER_FRONT - f0
-    block = slab([(s1, FENDER_FRONT), (s1 - 0.20, FENDER_FRONT), (s1 - 0.20 - run + 0.03, f0 + 0.03),
-                  (s1 - 0.20 - run + 0.03, f0), (s1, f0)], z0, z1)
-    strap = slab([(s0, TIP[1] - T / 2), (s1, TIP[1] - T / 2), (s1, f0), (s0, f0)], z0, strap_top)
-    # behind the wheel the strap is full height and runs into the wall's tip
-    root = slab([(TIP[0], TIP[1] - T / 2), (s1, TIP[1] - T / 2), (s1, WHEEL_BACK - WHEEL_GAP),
-                 (TIP[0], WHEEL_BACK - WHEEL_GAP)], z0, root_top)
-    return block.union(strap).union(root), s1
-
-
-def deflector(kind, gauge=False):
-    line = WEDGE if kind == "wedge" else PLAIN
+def deflector(gauge=False):
     z0, z1 = (0.0, 3.0 / IN) if gauge else (Z0, Z1)
-    body = wall(line, z0, z1).union(plate_tab(line, z0, z1, slots=not gauge))
-    widest = TIP[0] + T / 2
-    if kind == "wedge":
-        fz1, st = (z1, z1) if gauge else (FENDER_Z1, STRAP_TOP)
-        fen, widest = fender(z0, fz1, st, z1)
-        if gauge:   # the gauge shows the fender's outline but leaves the wheel's own footprint open
-            fen = fen.cut(slab([(WHEEL_AXLE_U - WHEEL_R, WHEEL_BACK), (fender_strap_inner(), WHEEL_BACK),
-                                (fender_strap_inner(), WHEEL_FRONT), (WHEEL_AXLE_U - WHEEL_R, WHEEL_FRONT)], z0, z1))
-        body = body.union(fen)
+    body = wall(LINE, z0, z1).union(plate_tab(z0, z1, slots=not gauge))
     if gauge:
         # a lug that sits on the side rail's front inner corner, so the gauge has one place to go
-        f_wall = f_on(line, RAIL_IN - 0.12)
         lug = slab([(RAIL_IN - 0.25, FRAME_FRONT - 0.70), (RAIL_IN, FRAME_FRONT - 0.70), (RAIL_IN, FRAME_FRONT),
-                    (RAIL_OUT, FRAME_FRONT), (RAIL_OUT, f_on(line, RAIL_OUT)), (RAIL_IN - 0.25, f_wall)], z0, z1)
-        body = body.union(lug)
-    else:
-        body = wall_holes(body, line)
-    return body, widest
-
-
-def fender_strap_inner():
-    return WHEEL_AXLE_U + math.sqrt(WHEEL_R ** 2 - (WHEEL_AXLE_Z - STRAP_TOP) ** 2) + 0.10
+                    (RAIL_OUT, FRAME_FRONT), (RAIL_OUT, f_on(LINE, RAIL_OUT)),
+                    (RAIL_IN - 0.25, f_on(LINE, RAIL_IN - 0.25))], z0, z1)
+        return body.union(lug)
+    return wall_holes(body, LINE)
 
 
 def to_mm(body, mirror):
@@ -180,11 +141,10 @@ def main():
     end_clear = math.hypot(END_U - STAR_U, END_F - STAR_F) - STAR_R - T / 2
     print(f"inner end to the star wheel's nubs: {end_clear:.2f} in")
     print(f"wall top {Z1:.2f} in, roller underside {ROLLER_UNDERSIDE:.2f} in")
-    for name, kind, mirror in (("deflector_right_wedge", "wedge", False), ("deflector_left_plain", "plain", True)):
-        body, widest = deflector(kind)
-        print(f"{name}: widest point {widest:.2f} in from the centre line")
-        write(name, to_mm(body, mirror))
-        write(name.replace("deflector", "gauge"), to_mm(deflector(kind, gauge=True)[0], mirror))
+    print(f"widest point {TAB_U0 + TAB_T:.2f} in from the centre line; the outer plate's face is at {PLATE_OUT_FACE:.2f}")
+    for side, mirror in (("right", False), ("left", True)):
+        write(f"deflector_{side}", to_mm(deflector(), mirror))
+        write(f"gauge_{side}", to_mm(deflector(gauge=True), mirror))
 
 
 if __name__ == "__main__":
