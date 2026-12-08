@@ -28,16 +28,18 @@ Decided on 7 Dec, so not on the list: no shots from closer than 35 in (they hit 
 the lane-order check and the feeder on a battery were done on 6 Dec; K needs no POLLEN-only Auto offset (its table
 is POLLEN's); FLOWER picks work on both robots; FULL works on both robots and is left alone until after States.
 
-## Intake corner deflectors (8 Dec 2026, 20245 first; `cad/intake-corner-deflector/`)
+## Intake corner covers (8 Dec 2026, 20245 first; `cad/intake-corner-cover/`)
 
-A printed flat plate for each front corner of the intake, in place of the zip-tied one. The draft there is not fit to
-print: it waits on these.
+Flat printed plates that close the pocket behind each corner wheel. Drawn from the CAD, which lacks the corner wheel,
+its servo and the screws there, so the first print is the fit check.
 
-- [ ] **Measure the existing plate** on 20245: the four measurements in `cad/intake-corner-deflector/README.md`.
-- [ ] Once a measured part is printed: both corner wheels spin freely, the robot is no wider and inside the 18 in cube.
-- [ ] **4 across a wall** and **4 in line along a wall**, 10 gathers each, each corner leading. **Good:** count the
-      gathers that take all 4, and those where the corner ball sticks under the wheel, against the zip-tied plates.
-- [ ] **Two POLLEN side by side** rolled into the mouth, 10 times. **Good:** no jam on the star wheels, no false full.
+- [ ] **Fit:** print `cover_right`, hold it in the pocket. **Good:** the tab lies on the outer plate, the face is flat
+      behind the corner wheel and touches nothing that moves. Where something is in the way, measure it from the
+      cover's edges for `NOTCH` in `parts.py`. Then the left one.
+- [ ] **Size:** with both on, the robot is inside the 18 in cube; it is 3 mm wider each side at the tabs.
+- [ ] **4 across a wall**, 10 gathers leading with each corner, against 10 without the covers. **Good:** the last
+      ball no longer waits beside the corner wheel; count the gathers that take all 4.
+- [ ] **4 in line along a wall**, 10 gathers each side. **Good:** no ball sits in the pocket.
 
 ## 19429 smoke test on hood K
 
