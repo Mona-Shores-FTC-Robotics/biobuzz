@@ -207,7 +207,7 @@ public class BasicDriveTeleOp extends RobotOpMode {
     private final FeedHold cellHold = new FeedHold();
     /** The at-speed gate's give-up ({@link TeleOpConfig#atSpeedGiveUpS}). */
     private final SpeedGiveUp speedGiveUp = new SpeedGiveUp();
-    /** This loop's purple light: a held fire waiting for, or feeding without, launch speed ({@link #speedLight()}). */
+    /** This loop's not-at-speed light (orange, flashing): a held fire waiting for, or feeding without, launch speed ({@link #speedLight()}). */
     private boolean speedLightShown;
     /** The practice readout (TeleOpConfig.practiceReadout): pick-ups and cycles timed as they end. */
     private CycleReadout readout;
@@ -1780,7 +1780,7 @@ public class BasicDriveTeleOp extends RobotOpMode {
         if (arcBlocked && feed == FeederSubsystem.State.FEED) feed = FeederSubsystem.State.IDLE;
         // The match is over (MatchEnd): nothing feeds, not a press, a Square shot or an unjam.
         if (launchingEnded()) feed = FeederSubsystem.State.IDLE;
-        // Purple: a held fire waiting for launch speed, or feeding without it after the give-up. A
+        // Orange, flashing: a held fire waiting for launch speed, or feeding without it after the give-up. A
         // normal volley's dips, with the feed going and the gate not given up, show nothing.
         speedLightShown = fireHeld && launcherOwner.spinning() && !atSpeed
                 && (feed != FeederSubsystem.State.FEED || speedGaveUp);
@@ -1853,7 +1853,7 @@ public class BasicDriveTeleOp extends RobotOpMode {
         return arcLightShown;
     }
 
-    /** The at-speed part of the robot's indicator light: purple, decided in {@link #fire()}. */
+    /** The at-speed part of the robot's indicator light: orange, flashing, decided in {@link #fire()}. */
     @Override
     protected boolean speedLight() {
         return speedLightShown;

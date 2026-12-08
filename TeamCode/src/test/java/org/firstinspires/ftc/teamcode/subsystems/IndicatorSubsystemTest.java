@@ -160,7 +160,7 @@ public class IndicatorSubsystemTest {
     }
 
     @Test
-    public void aFireNotAtSpeedFlashesPurpleUnderTheArc() {
+    public void aFireNotAtSpeedFlashesOrangeUnderTheArc() {
         Alliance red = Alliance.RED;
         assertEquals(Signal.FIRE_NOT_AT_SPEED,
                 IndicatorSubsystem.choose(false, false, true, red, false, false, false, true, true, true));
@@ -173,7 +173,7 @@ public class IndicatorSubsystemTest {
         assertEquals("off: unchanged", Signal.FULL,
                 IndicatorSubsystem.choose(false, false, true, red, false, false, false, false, false, false));
         long half = (long) IndicatorSubsystem.FLASH_MS;
-        assertEquals(IndicatorSubsystem.PURPLE, IndicatorSubsystem.position(Signal.FIRE_NOT_AT_SPEED, 0), EPS);
+        assertEquals(IndicatorSubsystem.ORANGE, IndicatorSubsystem.position(Signal.FIRE_NOT_AT_SPEED, 0), EPS);
         assertEquals(IndicatorSubsystem.OFF, IndicatorSubsystem.position(Signal.FIRE_NOT_AT_SPEED, half), EPS);
     }
 }
