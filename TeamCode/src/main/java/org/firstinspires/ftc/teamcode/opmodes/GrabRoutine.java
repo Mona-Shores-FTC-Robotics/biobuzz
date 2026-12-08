@@ -205,6 +205,11 @@ public abstract class GrabRoutine {
     /** For the log and the Match page: "FLOWER pick". */
     protected abstract String what();
 
+    /** One line to the match log's events, for a subclass. */
+    protected final void event(String line) {
+        event.accept(line);
+    }
+
     /**
      * Appended to the start line in the match log: a value a person may have changed in Panels since
      * INIT, which the log's start-of-run metadata cannot show. Empty, or ", name value" with its comma.

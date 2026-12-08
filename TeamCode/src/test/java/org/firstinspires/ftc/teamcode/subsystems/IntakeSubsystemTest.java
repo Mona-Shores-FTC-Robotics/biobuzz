@@ -12,6 +12,16 @@ import org.junit.Test;
 /** The pure part of {@link IntakeSubsystem}: what each request, and a Panels edit, does to the motor. */
 public class IntakeSubsystemTest {
 
+    /** A timed past-full runs out at its deadline and not before; none running never runs out. */
+    @Test
+    public void timedPastFullRunsOut() {
+        assertFalse(IntakeSubsystem.pastFullRunOut(0, 123));
+        assertFalse(IntakeSubsystem.pastFullRunOut(1000, 999));
+        assertTrue(IntakeSubsystem.pastFullRunOut(1000, 1000));
+        assertTrue(IntakeSubsystem.pastFullRunOut(1000, 5000));
+    }
+
+
     private static final double EPS = 1e-9;
 
     @Test

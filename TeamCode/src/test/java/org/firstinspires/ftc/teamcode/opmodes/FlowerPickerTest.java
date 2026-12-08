@@ -34,6 +34,17 @@ public class FlowerPickerTest {
         }
     }
 
+    /** Full on fewer than 4 counted keeps the intake past full a while; a counted 4, no full, or no count does not. */
+    @Test
+    public void fullUnderFourGetsGrace() {
+        assertEquals(0.8, FlowerPicker.fullGraceS(true, 3, 0.8), EPS);
+        assertEquals(0.8, FlowerPicker.fullGraceS(true, 0, 0.8), EPS);
+        assertEquals("a counted 4 is full", 0.0, FlowerPicker.fullGraceS(true, 4, 0.8), EPS);
+        assertEquals("not full: nothing to wait out", 0.0, FlowerPicker.fullGraceS(false, 3, 0.8), EPS);
+        assertEquals("no count", 0.0, FlowerPicker.fullGraceS(true, -1, 0.8), EPS);
+        assertEquals("off", 0.0, FlowerPicker.fullGraceS(true, 3, 0.0), EPS);
+    }
+
     /** Each FLOWER's push depth comes from its own wall's number: side wall or end wall. */
     @Test
     public void standoffIsPerWall() {
