@@ -41,6 +41,7 @@ import org.firstinspires.ftc.teamcode.subsystems.IntakeSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.LaneFull;
 import org.firstinspires.ftc.teamcode.subsystems.EmptyLight;
 import org.firstinspires.ftc.teamcode.subsystems.FifthByBeams;
+import org.firstinspires.ftc.teamcode.subsystems.NectarAwareFull;
 import org.firstinspires.ftc.teamcode.subsystems.LaneShadow;
 import org.firstinspires.ftc.teamcode.subsystems.PrefeedSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.LaneTracker;
@@ -299,6 +300,8 @@ public abstract class RobotOpMode extends OpMode {
     private PinpointTrust.State loggedPinpointTrust = PinpointTrust.State.TRUSTED;
     private String loggedWarnings;
     private boolean loggedLaneFull;
+    /** {@code NectarAwareFull} was holding a back-beam full back, as last logged. */
+    private boolean loggedNectarVeto;
     private boolean loggedFullSpotFull;
     /** The log-only shadow FULL and 5th guard ({@link LaneShadow}); nothing acts on them. */
     private final LaneShadow laneShadow = new LaneShadow();
@@ -2060,6 +2063,16 @@ public abstract class RobotOpMode extends OpMode {
         LaneFull full = robot.colorSensor.laneFull();
         // The full that decides (the full spot's with ColorSensorSubsystem.fullSpotCallsFull on); the events below are the entrance's.
         log.put("/Lane/Full", robot.colorSensor.colourFull() ? 1 : 0);
+        NectarAwareFull nectarAware = robot.colorSensor.nectarAware();
+        if (nectarAware != null) {
+            boolean veto = nectarAware.vetoing();
+            log.put("/Lane/NectarVeto", veto ? 1 : 0);
+            if (veto != loggedNectarVeto) {
+                loggedNectarVeto = veto;
+                log.event("Lane: " + (veto ? "full held back: " : "full let through: ") + nectarAware.reason() + " (lane "
+                        + robot.colorSensor.lane().lettersFrontToBack() + ")");
+            }
+        }
         LaneFull fullSpot = robot.colorSensor.fullSpotLaneFull();
         if (fullSpot != null && fullSpot.full() != loggedFullSpotFull) {
             loggedFullSpotFull = fullSpot.full();

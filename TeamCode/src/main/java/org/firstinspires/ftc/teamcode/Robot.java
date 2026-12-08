@@ -186,6 +186,13 @@ public class Robot {
                     + " fitted (BeamBreakSubsystem.intakeBackFitted, and " + DeviceNames.INTAKE_BACK_BEAM + " in the XML)");
         }
         colorSensor.intakeBackBeam(ColorSensorSubsystem.intakeBackCallsFull ? beams.intakeBack() : null);
+        // And, on a robot whose line says so, with NECTAR in the lane the back beam's full needs a 4th piece seen too.
+        if (ColorSensorSubsystem.nectarAwareFull && (beams.intakeFront() == null || !ColorSensorSubsystem.intakeBackCallsFull)) {
+            throw new IllegalStateException("ColorSensorSubsystem.nectarAwareFull is on, but it needs the intake's back beam calling"
+                    + " full (intakeBackCallsFull) and the front beam fitted (BeamBreakSubsystem.intakeFrontFitted, and "
+                    + DeviceNames.INTAKE_FRONT_BEAM + " in the XML)");
+        }
+        colorSensor.intakeFrontBeam(ColorSensorSubsystem.nectarAwareFull ? beams.intakeFront() : null);
         beams.releaseGateLatchWhile(() -> intake.requested() == IntakeSubsystem.State.OUT);
         // And, on a robot whose line says so, a quick full needs a ball latched at the gate (a slow one does not).
         if (ColorSensorSubsystem.fullNeedsGateBall && !BeamBreakSubsystem.latchGateBall) {
