@@ -28,6 +28,23 @@ Decided on 7 Dec, so not on the list: no shots from closer than 35 in (they hit 
 the lane-order check and the feeder on a battery were done on 6 Dec; K needs no POLLEN-only Auto offset (its table
 is POLLEN's); FLOWER picks work on both robots; FULL works on both robots and is left alone until after States.
 
+## Intake corner deflectors (8 Dec 2026, 20245 first; `cad/intake-corner-deflector/`)
+
+Printed walls for the intake's front corners, in place of the zip-tied plates. Every number about the corner wheels,
+the outer plate and the screw holes is an estimate from photos, so the gauges go on first.
+
+- [ ] **Gauges:** print `gauge_right_wedge` and `gauge_left_plain`, lay each at its corner with the lug on the side
+      rail's front inner corner, and follow the README's four steps. **Good:** the gaps and hole positions are written
+      down and put in `parts.py`'s `ASSUMED` block.
+- [ ] **Size:** with both parts on, the robot is inside the 18 in cube and no wider than before at the corners.
+- [ ] **Corner wheels:** both spin freely with the parts on; nothing rubs the fender, the strap or the tip.
+- [ ] **4 across a wall** (along a wall into the corner), 10 gathers leading with each corner. **Good:** count the
+      gathers that take all 4, and those where the corner ball sticks under the wheel; the right (fender) corner should
+      beat the left.
+- [ ] **4 in line along a wall**, 10 gathers on each side. **Good:** the same counts; no ball wedges between the tip
+      and the wall.
+- [ ] **Two POLLEN side by side** rolled into the mouth, 10 times. **Good:** no jam on the star wheels, no false full.
+
 ## 19429 smoke test on hood K
 
 After hood K is fitted. Stop at the first step that fails.
