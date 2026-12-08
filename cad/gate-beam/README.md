@@ -24,6 +24,17 @@ PETG, 0.2 mm, 4 walls, 40 % gyroid, no supports. Print two of each: the receiver
 are thin, and one may crack the first time. The receiver prints as exported, fingers down; the sled upside down, its
 top face (the one with the boss) on the bed.
 
+## The shaved emitter sled: `shaved_sled` (8 Dec 2026)
+
+The emitter sled with its bottom cut off flush with the channel, for the same Adafruit emitter. The sled stands 0.2 mm
+above the channel's bottom edges; **only the sensor's own body sticks out, 1.6 mm** (was 3.2, sled and body). The
+pocket is open at the bottom, and the dome rises to 0.7 mm under the lane floor, as high as it goes without a ball
+rolling over the hole's centre touching it. The body goes in **from below**, LED up, until its face stops on the
+ledge; crush ribs hold it, a dab of hot glue if it slips. Pins, arms, backup screw and fitting are the emitter
+sled's. `shaved_sled.stl` / `.3mf` / `.step`, made by `shaved_sled.py`; printed as the emitter sled.
+
+![The shaved sled, cut through](shaved_sled.png)
+
 ## The flush emitter: `led_sled`, a bare IR LED (8 Dec 2026)
 
 The emitter sled below hangs 3.2 mm under the channel's edges, and on 20245 it dragged on the ground. **No sled can

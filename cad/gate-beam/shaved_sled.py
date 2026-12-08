@@ -1,0 +1,102 @@
+"""The gate beam's emitter sled with its bottom shaved off flush with the floor channel's edges (mentor, 8 Dec 2026:
+emitter_sled hung 3.2 mm below the channel and dragged on the ground). The same Adafruit 2168 emitter, the same pins,
+arms, backup screw and locating ring as emitter_sled; only the bottom changes.
+
+    pip install cadquery
+    python3 cad/gate-beam/shaved_sled.py     # writes shaved_sled.step, .stl and .3mf next to this file
+
+The sled is POCKET_H - DROP (9.3 mm) tall: its bottom 0.2 mm above the channel's edges. The 2168 cannot fit inside
+(an 8.1 mm body and a 4.8 mm dome against 12.0 mm from the channel's edges to the lane floor's top face), so the
+sensor pocket is open at the bottom and **the sensor's body alone sticks out HANG below the channel's edges, 1.6 mm**
+(emitter_sled: 3.2 mm, sled and body). To get there:
+
+- no sled floor under the body: the pocket goes right through;
+- the dome rises to DOME_CLEAR (0.7 mm) under the lane floor's top face, from emitter_sled's 1.3: a POLLEN rolling
+  straight across the hole's centre dips 0.70 mm into it, so this is as high as the dome goes without a ball touching
+  it. DOME_CLEAR 0.3 (PR #768's) gives 1.2 mm of hang, but a ball crossing the hole's centre then rubs the dome by 0.4.
+
+The body goes in **from below**, LED face up, and pushes up until its face meets the ledge round the LED's ring: that
+ledge sets the dome's height. Crush ribs (0.35 mm, as emitter_sled) grip its sides; a dab of hot glue at the bottom
+corners if it ever slips down. The LED's ring and dome stand up through a 9.4 mm hole to the locating ring, which is
+whole now (nothing is pressed in from above). The wires leave the body's far end along the slot, inside the channel.
+
+Frame, orientation and mirroring are emitter_sled's (see its docstring).
+"""
+import os
+
+import cadquery as cq
+
+import emitter_sled as es
+from emitter_sled import box
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+
+DOME_CLEAR = 0.7             # the dome's top under the lane floor's top face (a ball crossing the hole's centre: 0.70)
+RING_CLEAR = 0.7             # the locating ring's top under it: clears a POLLEN rolling over the hole's centre
+LED_HOLE_D = 9.4             # through the ledge for the LED's 8 mm ring and its dome
+
+H = es.POCKET_H - es.DROP                            # the sled: flush (0.2 above) with the channel's bottom edges
+FACE_Z = es.FLOOR_T - DOME_CLEAR - es.DOME_H         # the body's LED face, from the floor's underside: the ledge
+BODY_BOTTOM = FACE_Z - es.BODY_T
+HANG = -BODY_BOTTOM - es.POCKET_H                    # the body below the channel's edges
+W = es.W
+
+
+def shaved_sled():
+    by0 = -es.LED_FROM_END - es.FIT                   # the body's pocket, LED end
+    by1 = es.BODY_L - es.LED_FROM_END + es.FIT        # ...wire end
+    y0 = by0 - es.END_MARGIN
+    y1 = es.PIN_YS[1] + es.ARM_TIP
+    bx = es.BODY_W / 2 + es.FIT
+    part = box(-W / 2, W / 2, y0, y1, -H, 0)
+    # the locating ring up into the floor's 14 mm hole, whole
+    part = part.union(cq.Workplane("XY").circle(es.BOSS_D / 2).circle(es.BOSS_ID / 2)
+                      .extrude(es.FLOOR_T - RING_CLEAR))
+    # the body's pocket, open at the bottom, up to the ledge; the LED's hole on up through the top
+    part = part.cut(box(-bx, bx, by0, by1, -H - 0.1, FACE_Z))
+    part = part.cut(cq.Workplane("XY").workplane(offset=FACE_Z - 0.1).circle(LED_HOLE_D / 2).extrude(-FACE_Z + 0.2))
+    # the wire slot out of the body's far end, open at the bottom too
+    part = part.cut(box(-es.WIRE_W / 2, es.WIRE_W / 2, by1 - 0.1, y1 + 0.1, -H - 0.1, FACE_Z))
+    # crush ribs on the pocket's long sides, full height
+    for side in (1, -1):
+        for ry in es.RIB_YS:
+            tip = side * (es.BODY_W / 2 - es.RIB_CRUSH)
+            pts = [(side * (bx + 0.1), ry - es.RIB_BASE / 2), (tip, ry), (side * (bx + 0.1), ry + es.RIB_BASE / 2)]
+            part = part.union(cq.Workplane("XY").workplane(offset=-H).polyline(pts).close().extrude(FACE_Z + H))
+    # the arms and pins, exactly emitter_sled's
+    arms = ((es.PIN_YS[0], y0 - 0.1, es.PIN_YS[0] + es.ARM_LEN), (es.PIN_YS[1], es.PIN_YS[1] - es.ARM_LEN, y1 + 0.1))
+    for pin_y, a0, a1 in arms:
+        for side in (1, -1):
+            inner = side * (W / 2 - es.ARM_T)
+            back = inner - side * es.ARM_GAP
+            part = part.cut(box(min(inner, back), max(inner, back), a0, a1, -H - 0.1, 0.1))
+            p = es.pin(-1, square_under=side < 0)
+            if side > 0:
+                p = p.mirror("YZ")
+            part = part.union(p.translate((0, pin_y, 0)))
+    # the backup screw's pilot on the open side
+    part = part.cut(cq.Workplane("YZ").workplane(offset=-W / 2 - 0.1).center(es.BACKUP_Y, es.SIDE_HOLE_Z)
+                    .circle(es.BACKUP_PILOT_D / 2).extrude(es.BACKUP_PILOT_DEPTH + 0.1))
+
+    assert H <= es.POCKET_H, "the sled hangs below the channel's edges"
+    assert DOME_CLEAR >= 0.7, "a ball rolling over the hole's centre would touch the dome"
+    assert -FACE_Z >= 1.5, "the ledge over the body is too thin"
+    assert LED_HOLE_D / 2 < es.BOSS_ID / 2 + 0.01, "the LED's hole cuts into the locating ring"
+    assert all(not (8.4 < ry < 11.6) for ry in es.RIB_YS), "a crush rib lands in the body's side groove"
+    assert bx < W / 2 - es.ARM_T - es.ARM_GAP, "the arm slots run into the sensor pocket"
+    if es.WIRES_TOWARD_GATE:
+        part = part.mirror("XZ")
+    if es.OPEN_SIDE_MIRRORED:
+        part = part.mirror("YZ")
+    return part
+
+
+def main():
+    es.HERE = HERE
+    es.export(shaved_sled(), "shaved_sled")
+    print(f"sled {H:.1f} mm tall (channel {es.POCKET_H}); the sensor's body {HANG:.1f} mm below the channel's edges; "
+          f"dome {DOME_CLEAR} mm under the lane floor; ledge {-FACE_Z:.1f} mm thick")
+
+
+if __name__ == "__main__":
+    main()
