@@ -40,6 +40,7 @@ import org.firstinspires.ftc.teamcode.subsystems.FeederSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.IntakeSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.LaneFull;
 import org.firstinspires.ftc.teamcode.subsystems.EmptyLight;
+import org.firstinspires.ftc.teamcode.subsystems.GateClearToDip;
 import org.firstinspires.ftc.teamcode.subsystems.FifthByBeams;
 import org.firstinspires.ftc.teamcode.subsystems.NectarAwareFull;
 import org.firstinspires.ftc.teamcode.subsystems.LaneShadow;
@@ -308,6 +309,7 @@ public abstract class RobotOpMode extends OpMode {
     private final FifthByBeams fifthByBeams = new FifthByBeams();
     /** When the light shows the lane empty: only after a feed or an eject emptied it, until a piece comes in. */
     private final EmptyLight emptyLight = new EmptyLight();
+    private final GateClearToDip gateClearToDip = new GateClearToDip();
     private boolean loggedShadowUnavailable;
     private boolean loggedFullSpotWrong;
     /** Last logged: the colour sensor read FULL and the lane beam refused it. */
@@ -733,7 +735,10 @@ public abstract class RobotOpMode extends OpMode {
      */
     private void showIndicator(boolean init) {
         ArcLight.State arc = init ? ArcLight.State.NONE : arcLight();
-        if (!init) stepEmptyLight();
+        if (!init) {
+            stepEmptyLight();
+            stepGateClearToDip();
+        }
         robot.indicator.show(IndicatorSubsystem.choose(init, init && initWarningFlash(),
                 robot.colorSensor.full(), setup.alliance(),
                 arc == ArcLight.State.ORANGE || arc == ArcLight.State.FLASH, arc == ArcLight.State.FLASH,
@@ -756,6 +761,23 @@ public abstract class RobotOpMode extends OpMode {
                 || (gate != null && gate.blocked()) || robot.colorSensor.lane().present();
         emptyLight.step(System.nanoTime() / 1_000_000L, released, robot.laneEmptyByBeam(), newPiece,
                 IndicatorSubsystem.emptyArmAfterFeedS);
+    }
+
+    /**
+     * One loop of {@link GateClearToDip}, on a robot with the gate beam behind the gate: each volley's last gate-beam clear
+     * to its last wheel dip goes to the match log, the number {@code BeamBreakSubsystem.gateClearEmptyS} must stay above
+     * (mentor, 8 Dec 2026: watch it, and shave the wait where the logs allow).
+     */
+    private void stepGateClearToDip() {
+        BeamBreak gate = BeamBreakSubsystem.throatBehindGate ? robot.beams.throat() : null;
+        if (gate == null) return;
+        if (gateClearToDip.step(System.nanoTime() / 1_000_000L, robot.feedGate.state() == FeedGateSubsystem.State.FEEDING,
+                gate.blocked(), robot.launcher.shots())) {
+            log.put("/Beam/GateClearToDipS", gateClearToDip.gapS());
+            log.event(String.format(Locale.US, "volley: gate beam last clear to last wheel dip %.2f s (%d dips; an Auto"
+                    + " ends a feed after %.1f s clear)", gateClearToDip.gapS(), gateClearToDip.dips(),
+                    BeamBreakSubsystem.gateClearEmptyS));
+        }
     }
 
     /**
