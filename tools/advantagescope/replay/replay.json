@@ -15,9 +15,9 @@
   },
   "ytdlp": {
     "_comment": "The one pin that goes stale on its own: when YouTube changes, a clip download fails until this is bumped to a newer yt-dlp release.",
-    "version": "2026.10.26",
-    "url": "https://github.com/yt-dlp/yt-dlp/releases/download/2026.10.26/yt-dlp.exe",
-    "sha256": "f5389d3698ecde4ef06f4e6b1ce0294fe9ac1396228c8990b8d3416d6d177a7d"
+    "version": "2026.12.06",
+    "url": "https://github.com/yt-dlp/yt-dlp/releases/download/2026.12.06/yt-dlp.exe",
+    "sha256": "ac8abef21e2c2a6a341cff7969b05497aad40390b22beb5ab1bd1cdcf8792df5"
   },
   "deno": {
     "_comment": "yt-dlp needs a JavaScript runtime to read YouTube; Deno is the one it uses by default.",
