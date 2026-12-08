@@ -51,14 +51,17 @@ public final class PartnerLeaveParkAuto {
         Pose partnerStart = p.of(62.3, 133.8, 270);
         Pose partnerPark = p.of(9.8, 117.4, 0);
 
+        // Other poses the paths need (control points, unnamed endpoints).
+        Pose toPartnerParkControl1 = p.of(56, 118, 0);
+
         // Paths, written as the stock Visualizer export writes them.
-        Path toPartnerPark = Paths.line(partnerStart, partnerPark).linear(partnerStart, partnerPark);
+        Path toPartnerPark = Paths.curve(partnerStart, toPartnerParkControl1, partnerPark).linear(partnerStart, partnerPark);
 
         return kit.sequence(
-                kit.guarded("Auto", toPartnerPark, 2.1,
+                kit.guarded("Auto", toPartnerPark, 2.2,
                         kit.firstOf("Leaves at 1 s (Belding and Fruitport LEAVE-PARK partners moved at 0.5 to 2 s)",
                                 kit.when("CameraBlind"),
                                 kit.afterMs(1000)),
-                        kit.path("to PARTNER_PARK", toPartnerPark, 2.1)));
+                        kit.path("to PARTNER_PARK", toPartnerPark, 2.2)));
     }
 }

@@ -51,8 +51,11 @@ public final class PartnerLeaveParkHiveEndAuto {
         Pose partnerStart = p.of(62.3, 133.8, 270);
         Pose partnerPark = p.of(9.6, 95.7, 0);
 
+        // Other poses the paths need (control points, unnamed endpoints).
+        Pose toPartnerParkTheLoadingZoneSHiveEndControl1 = p.of(56, 118, 0);
+
         // Paths, written as the stock Visualizer export writes them.
-        Path toPartnerParkTheLoadingZoneSHiveEnd = Paths.line(partnerStart, partnerPark).linear(partnerStart, partnerPark);
+        Path toPartnerParkTheLoadingZoneSHiveEnd = Paths.curve(partnerStart, toPartnerParkTheLoadingZoneSHiveEndControl1, partnerPark).linear(partnerStart, partnerPark);
 
         return kit.sequence(
                 kit.guarded("Auto", toPartnerParkTheLoadingZoneSHiveEnd, 2.3,
