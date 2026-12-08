@@ -330,12 +330,23 @@ public final class RobotDifferences {
                     BeamBreakSubsystem.intakeBackFitted = true;
                 });
         differs(RobotIdentity.TEAM_20245,
-                "The NECTAR light waits for the CallNectar card, after the volley's feed ends (was at its 1st counted"
-                        + " ball): with no gate beam, a NECTAR that reaches the lane during the volley goes out with the POLLEN"
-                        + " at POLLEN speed, since only a beam can boost the ball past the count. 7 Dec 2026 R-Solo 19:34: the"
-                        + " light at ball 1, the NECTAR in 0.68 s later, fed as the volley's 4th counted shot, unboosted, and the"
-                        + " catch then waited 1.5 s for nothing (mentor, 8 Dec 2026: boosted NECTAR from the left not working)",
-                () -> LaunchCards.callNectarAtShot = 0);
+                "Gate beam fitted behind the feed gate, under the ball that waits there, as 19429's (Expansion Hub"
+                        + " digital 5): an Auto volley also ends once it has stayed clear gateClearEmptyS with nothing at the"
+                        + " entrance sensor, and the light goes white once a feed empties the lane (mentor, 7 Dec 2026; off"
+                        + " 8 Dec after it read blocked in every loop of the 18:58 R-Solo, back on 8 Dec once the build team"
+                        + " fixed its mount)",
+                () -> {
+                    BeamBreakSubsystem.throatFitted = true;
+                    BeamBreakSubsystem.throatBehindGate = true;
+                });
+        differs(RobotIdentity.TEAM_20245,
+                "Auto volleys feed until the gate beam says the lane is empty, the set time only a 4 s backstop"
+                        + " (was 2.4, the preloads' 2.8), as 19429's: in the 6 Dec 18:14 R-Solo volley 2's last ball left"
+                        + " 2.30 s after the gate opened, just inside the 2.4 s timer (mentor, 7 Dec 2026)",
+                () -> {
+                    LaunchCards.launchAllFeedS = 4.0;
+                    LaunchCards.firstLaunchAllFeedS = 4.0;
+                });
         differs(RobotIdentity.TEAM_20245,
                 "The intake's back beam, where the 4th ball rests, calls full: the entrance colour sensor never holds the"
                         + " 4th ball, so 20245 almost never called full; the back beam read FULL before 26 of 31 volleys of 4 in"
