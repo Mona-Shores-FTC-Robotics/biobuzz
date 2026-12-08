@@ -27,7 +27,9 @@ timeline (the same moments the simulator's log shows).
   (a robot that waits for a TIP first has its wheels up long before it fires).
 - pickFlowerS, gardenGatherS: the PickFlower and GardenGather steps, per Auto.
 
-Medians, rounded to 0.05 s. Shared facts and every note the team wrote are kept.
+Medians, rounded to 0.05 s. Shared facts and every note the team wrote are kept, and so is any fact
+in these sections whose source starts with "measured" (a robot's log beats the simulator): it is
+reported, not overwritten. Delete it from timing.json to take the simulator's again.
 """
 import json
 import re
@@ -116,6 +118,11 @@ def collect(folders):
     return times, autos, places
 
 
+def measured(facts, fact):
+    """Whether the team measured this fact on the robot (its source says so): keep it."""
+    return str(facts.get(fact, {}).get("source", "")).startswith("measured")
+
+
 def r05(x):
     return round(round(x / 0.05) * 0.05, 2)
 
@@ -129,7 +136,10 @@ def main(folders):
     for design, t in sorted(times.items()):
         facts = robots.setdefault(design, {})
         def put(fact, values, note):
-            if values:
+            if values and measured(facts, fact):
+                print(f"{design} {fact}: kept the measured {facts[fact]['value']} "
+                      f"(the simulator's {r05(statistics.median(values))})")
+            elif values:
                 facts[fact] = {"value": r05(statistics.median(values)), "source": source,
                                "note": f"{note}; median of {len(values)}."}
         put("volleyS", t["volleyS"], "LaunchAll / LaunchAllAimed step after the first, launcher at speed")
@@ -139,8 +149,11 @@ def main(folders):
             end = statistics.median(t["firstVolleyEnd"])
             drive = statistics.median(t["firstVolleyDrive"])
             spin = max(0.0, end - facts["volleyS"]["value"])
-            facts["spinUpS"] = {"value": r05(spin), "source": source,
-                                "note": f"SpinUp to the first volley's feed: it ended {end:.2f} s in, after a {drive:.2f} s drive; median."}
+            if measured(facts, "spinUpS"):
+                print(f"{design} spinUpS: kept the measured {facts['spinUpS']['value']} (the simulator's {r05(spin)})")
+            else:
+                facts["spinUpS"] = {"value": r05(spin), "source": source,
+                                    "note": f"SpinUp to the first volley's feed: it ended {end:.2f} s in, after a {drive:.2f} s drive; median."}
     data.setdefault("autos", {}).update(autos)
     auto_facts = data.setdefault("autoFacts", {})
     for (auto, design), t in sorted(places.items()):
@@ -148,7 +161,9 @@ def main(folders):
             continue
         facts = auto_facts.setdefault(auto, {})
         for fact, note in (("pickFlowerS", "PickFlower step"), ("gardenGatherS", "GardenGather step")):
-            if t[fact]:
+            if t[fact] and measured(facts, fact):
+                print(f"{auto} {fact}: kept the measured {facts[fact]['value']}")
+            elif t[fact]:
                 facts[fact] = {"value": r05(statistics.median(t[fact])), "source": source + f", as {design}",
                                "note": f"{note}; median of {len(t[fact])}."}
     TIMING.write_text(json.dumps(data, indent=2) + "\n")
