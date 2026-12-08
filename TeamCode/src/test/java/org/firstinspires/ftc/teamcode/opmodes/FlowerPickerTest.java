@@ -3,6 +3,7 @@ package org.firstinspires.ftc.teamcode.opmodes;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertSame;
 
 import com.pedropathing.math.Pose;
 
@@ -14,6 +15,24 @@ import org.junit.Test;
 public class FlowerPickerTest {
 
     private static final double EPS = 1e-9;
+
+    /** An Auto's WALL pick aims to the robot's right of the FLOWER: +y on red's WALL FLOWER (facing -x), -y on blue's. */
+    @Test
+    public void autoWallPickAimsRight() {
+        double was = FlowerPicker.push.autoWallRightIn;
+        try {
+            FlowerPicker.push.autoWallRightIn = 1.5;
+            FlowerFieldPoints.Flower red = FlowerPicker.aimedAt(FlowerFieldPoints.RED_WALL, true);
+            assertEquals(FlowerFieldPoints.RED_WALL.x, red.x, EPS);
+            assertEquals(FlowerFieldPoints.RED_WALL.y + 1.5, red.y, EPS);
+            FlowerFieldPoints.Flower blue = FlowerPicker.aimedAt(FlowerFieldPoints.BLUE_WALL, true);
+            assertEquals(FlowerFieldPoints.BLUE_WALL.y - 1.5, blue.y, EPS);
+            assertSame("the button never moves", FlowerFieldPoints.RED_WALL, FlowerPicker.aimedAt(FlowerFieldPoints.RED_WALL, false));
+            assertSame("an end-wall FLOWER never moves", FlowerFieldPoints.RED_SCORING, FlowerPicker.aimedAt(FlowerFieldPoints.RED_SCORING, true));
+        } finally {
+            FlowerPicker.push.autoWallRightIn = was;
+        }
+    }
 
     /** Each FLOWER's push depth comes from its own wall's number: side wall or end wall. */
     @Test
