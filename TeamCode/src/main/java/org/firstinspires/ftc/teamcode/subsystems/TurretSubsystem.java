@@ -201,16 +201,16 @@ public class TurretSubsystem implements Subsystem {
     /**
      * The firing arc ({@link TurretArc}): how far left of the arc's centre (0, or in the TeleOp the aim trim) the turret may point and still fire
      * clear of the robot, degrees. Behind the arc it holds at the edge and a fire button does not
-     * feed. 90 on both robots is the mentor's judgement (18 Nov 2026: the turret is good across
-     * ±90°), not a hand measurement; measuring it is optional (doc/robot-todo.md, the turret arc),
-     * and a robot whose arc is seen to differ gets its line in
-     * {@link org.firstinspires.ftc.teamcode.RobotDifferences}. NaN: no arc, the turret goes all
-     * the way round. Read every loop.
+     * feed. 180 on both robots: each turret turns all the way round and the ball clears the robot in
+     * every direction (mentor, 4 and 7 Dec 2026, from 90 since 18 Nov 2026), so neither has an arc and
+     * the turret takes the shortest way to any aim. A robot whose turret is seen to need an arc again
+     * gets its line in {@link org.firstinspires.ftc.teamcode.RobotDifferences}. NaN: no arc, the turret
+     * goes all the way round. Read every loop.
      */
-    public static double arcLeftDeg = 90.0;
+    public static double arcLeftDeg = 180.0;
 
     /** The same to the right of 0, degrees, a positive number. */
-    public static double arcRightDeg = 90.0;
+    public static double arcRightDeg = 180.0;
 
     // ------------------------------------------------------------ the home switch
 

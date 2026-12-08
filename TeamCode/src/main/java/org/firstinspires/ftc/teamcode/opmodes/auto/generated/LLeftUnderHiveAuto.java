@@ -21,7 +21,7 @@ public final class LLeftUnderHiveAuto {
     public static final String SOURCE = "l-left-under-hive.pp";
 
     /** When the .pp was saved, Michigan time (empty if unknown); the OpMode's name on the Driver Station ends with it. */
-    public static final String SAVED = "12-04|5:32PM";
+    public static final String SAVED = "12-08|5:21PM";
 
     /** Registered robot commands this Auto uses; checked when the OpMode initialises. */
     public static final String[] COMMANDS = {"GardenGather", "LaunchAll", "LaunchAllAimed", "SpinUp"};
@@ -53,7 +53,7 @@ public final class LLeftUnderHiveAuto {
         Pose leftAutoHive = p.of(61.4, 120.45, 268.9);
         Pose rightAutoHive = p.of(59.2, 20.9, 96.1);
         Pose leftPark = p.of(14.5, 120, 0);
-        Pose leftAutoPark = p.of(14.5, 120.5, 322.6);
+        Pose leftAutoPark = p.of(17, 124, 180);
         Pose rightAutoFixTip = p.of(55.3, 25.7, 90);
         Pose lGardenWall = p.of(7, 20.5, 270);
         Pose lGardenSweepEnd = p.of(34, 9.8, 270);
@@ -67,10 +67,10 @@ public final class LLeftUnderHiveAuto {
         Pose rescueParkToLeftAutoParkControl1 = p.of(58.5, 50, 0);
         Pose rescueParkToLeftAutoParkControl2 = p.of(64.5, 80, 0);
         Pose rescueParkToLeftAutoParkControl3 = p.of(63.5, 105, 0);
-        Pose rescueParkToLeftAutoParkControl4 = p.of(62, 122, 0);
-        Pose rescueParkToLeftAutoParkControl5 = p.of(40, 122, 0);
-        Pose rescueParkToLeftAutoParkSegment1Heading = p.of(14.5, 120.5, 90);
-        Pose rescueParkToLeftAutoParkSegment2Start = p.of(14.5, 120.5, 90);
+        Pose rescueParkToLeftAutoParkControl4 = p.of(62, 124, 0);
+        Pose rescueParkToLeftAutoParkControl5 = p.of(40, 124, 0);
+        Pose rescueParkToLeftAutoParkSegment1Heading = p.of(17, 124, 90);
+        Pose rescueParkToLeftAutoParkSegment2Start = p.of(17, 124, 90);
         Pose earlyGardenToLGardenWallOntoTheAllianceWallControl1 = p.of(61.5, 100, 0);
         Pose earlyGardenToLGardenWallOntoTheAllianceWallControl2 = p.of(61.5, 60, 0);
         Pose earlyGardenToLGardenWallOntoTheAllianceWallControl3 = p.of(61.5, 30, 0);
@@ -99,12 +99,12 @@ public final class LLeftUnderHiveAuto {
         Pose underHiveParkToLeftAutoParkControl1 = p.of(58.5, 50, 0);
         Pose underHiveParkToLeftAutoParkControl2 = p.of(64.5, 80, 0);
         Pose underHiveParkToLeftAutoParkControl3 = p.of(63.5, 105, 0);
-        Pose underHiveParkToLeftAutoParkControl4 = p.of(62, 122, 0);
-        Pose underHiveParkToLeftAutoParkControl5 = p.of(40, 122, 0);
-        Pose underHiveParkToLeftAutoParkSegment1Start = p.of(14.5, 120.5, 96.1);
-        Pose underHiveParkToLeftAutoParkSegment1End = p.of(14.5, 120.5, 90);
-        Pose underHiveParkToLeftAutoParkSegment2Heading = p.of(14.5, 120.5, 90);
-        Pose underHiveParkToLeftAutoParkSegment3Start = p.of(14.5, 120.5, 90);
+        Pose underHiveParkToLeftAutoParkControl4 = p.of(62, 124, 0);
+        Pose underHiveParkToLeftAutoParkControl5 = p.of(40, 124, 0);
+        Pose underHiveParkToLeftAutoParkSegment1Start = p.of(17, 124, 96.1);
+        Pose underHiveParkToLeftAutoParkSegment1End = p.of(17, 124, 90);
+        Pose underHiveParkToLeftAutoParkSegment2Heading = p.of(17, 124, 90);
+        Pose underHiveParkToLeftAutoParkSegment3Start = p.of(17, 124, 90);
 
         // Paths, written as the stock Visualizer export writes them.
         Path openToLeftAutoHive = Paths.line(leftStart, leftAutoHive).linear(leftStart, leftAutoHive);
@@ -121,29 +121,33 @@ public final class LLeftUnderHiveAuto {
                 kit.path("open to LEFT_AUTO_HIVE", openToLeftAutoHive, 1.1),
                 kit.firstOf("LEFT up before 10 s, otherwise cross under the HIVE, fire at RIGHT, and park",
                         kit.atMatchSeconds(10).then(
-                                kit.guarded("Timed out", rescueParkToLeftAutoPark, 3.7,
-                                        kit.path("under the HIVE to RIGHT_AUTO_FIX_TIP", underTheHiveToRightAutoFixTip, 3.6, rescueParkToLeftAutoPark, 3.7),
+                                kit.guarded("Timed out", rescueParkToLeftAutoPark, 3.6,
+                                        kit.path("under the HIVE to RIGHT_AUTO_FIX_TIP", underTheHiveToRightAutoFixTip, 3.6, rescueParkToLeftAutoPark, 3.6),
                                         kit.command("LaunchAll", 1),
                                         kit.firstOf("R has left the SCORING FLOWER: park at 20 s",
                                                 kit.atMatchSeconds(20)),
-                                        kit.path("rescue park to LEFT_AUTO_PARK", rescueParkToLeftAutoPark, 3.7))),
+                                        kit.path("rescue park to LEFT_AUTO_PARK", rescueParkToLeftAutoPark, 3.6))),
                         kit.when("LeftCellUp").then(
-                                kit.guarded("If LeftCellUp", underHiveParkToLeftAutoPark, 3.8,
+                                kit.guarded("If LeftCellUp", underHiveParkToLeftAutoPark, 3.7,
                                         kit.command("LaunchAll", 1),
                                         kit.path("early garden to L_GARDEN_WALL (onto the alliance wall)", earlyGardenToLGardenWallOntoTheAllianceWall, 3.9, gardenAbortParkToLeftPark, 4.5),
                                         kit.command("GardenGather", 5.5),
                                         kit.path("L_GARDEN_WALL down onto the audience wall and along it to L_GARDEN_SWEEP_END (intake on: the GARDEN piece it missed) → garden exit to RIGHT_AUTO_HIVE", Paths.path(lGardenWallDownOntoTheAudienceWallAndAlongItToLGardenSweepEndIntakeOnTheGardenPieceItMissed, gardenExitToRightAutoHive), 3.2),
                                         kit.firstOf("RIGHT up before 22 s, otherwise park, then fire at LEFT from the park if it is up",
                                                 kit.atMatchSeconds(22).then(
-                                                        kit.guarded("Timed out", underHiveParkToLeftAutoPark, 3.8,
-                                                                kit.path("under hive park to LEFT_AUTO_PARK", underHiveParkToLeftAutoPark, 3.8),
+                                                        kit.guarded("Timed out", underHiveParkToLeftAutoPark, 3.7,
+                                                                kit.path("under hive park to LEFT_AUTO_PARK", underHiveParkToLeftAutoPark, 3.7),
                                                                 kit.firstOf("LEFT up before 27.5 s, otherwise stay parked",
                                                                         kit.atMatchSeconds(27.5),
                                                                         kit.when("LeftCellUp").then(
                                                                                 kit.command("LaunchAllAimed", 4))))),
                                                 kit.when("RightCellUp").then(
-                                                        kit.guarded("If RightCellUp", underHiveParkToLeftAutoPark, 3.8,
+                                                        kit.guarded("If RightCellUp", underHiveParkToLeftAutoPark, 3.7,
                                                                 kit.command("LaunchAll", 1),
-                                                                kit.path("under hive park to LEFT_AUTO_PARK", underHiveParkToLeftAutoPark, 3.8))))))));
+                                                                kit.path("under hive park to LEFT_AUTO_PARK", underHiveParkToLeftAutoPark, 3.7),
+                                                                kit.firstOf("LEFT up before 27.5 s, otherwise stay parked",
+                                                                        kit.atMatchSeconds(27.5),
+                                                                        kit.when("LeftCellUp").then(
+                                                                                kit.command("LaunchAllAimed", 4))))))))));
     }
 }
