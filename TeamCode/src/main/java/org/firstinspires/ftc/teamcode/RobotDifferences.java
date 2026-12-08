@@ -359,6 +359,12 @@ public final class RobotDifferences {
                         + " 2 NECTAR, the NECTAR stacks that reach the back beam early (mentor, 8 Dec 2026)",
                 () -> ColorSensorSubsystem.fullSpotCallsFull = true);
         differs(RobotIdentity.TEAM_20245,
+                "Full by what the lane holds: with NECTAR in it the back beam's full needs a 4th piece seen too (the tracker's"
+                        + " count, the front beam's, or with 2 NECTAR the front beam held). 3 POLLEN never held the back beam in"
+                        + " the 5 Dec all-orders logs (0 of 19), but 2 POLLEN + 1 NECTAR did 7 of 13 and 1 POLLEN + 2 NECTAR"
+                        + " 12 of 14, so the light went green at 3 and the 4th could not come in (mentor, 8 Dec 2026)",
+                () -> ColorSensorSubsystem.nectarAwareFull = true);
+        differs(RobotIdentity.TEAM_20245,
                 "Full holds until the feed gate opens or an eject, as 19429's does: on 19429's bench of 6 Dec 2026 20:42"
                         + " the back beam dropped and came back about 60 times under a still 4th ball, and without the hold"
                         + " 20245's light and intake would follow each dropout (mentor, 7 Dec 2026)",

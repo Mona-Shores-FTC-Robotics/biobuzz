@@ -187,6 +187,18 @@ public class ColorSensorSubsystem implements Subsystem {
     public static boolean colourBacksUpBeam = false;
 
     /**
+     * With {@link #intakeBackCallsFull} on: full by what the lane holds ({@link NectarAwareFull}; mentor, 8 Dec 2026). With
+     * NECTAR in the tracker's slots the back beam's full needs a sign of a 4th piece too (the tracker counting 4, or with 2
+     * NECTAR the intake's front beam held {@link #nectarFrontHoldS}; never the front beam's own count, which counts too
+     * many): three pieces with NECTAR among them already reach the back beam. POLLEN only: the back beam alone, as before. Needs the intake's front beam; {@code Robot}
+     * fails loudly without it. Off (the shared value): the back beam alone, whatever the lane holds.
+     */
+    public static boolean nectarAwareFull = false;
+
+    /** {@link #nectarAwareFull}: how long the front beam must hold for a 2-NECTAR stack's 4th, seconds. */
+    public static double nectarFrontHoldS = 0.5;
+
+    /**
      * The log-only 5th by the intake beams ({@code /Lane/FifthBeams}): the back beam full as {@link #intakeBackFullHoldS}
      * and the front beam blocked this long too, seconds. On 19429's bench of 6 Dec 2026 the front beam was never blocked
      * over 0.15 s alone, only with a 4th resting at the back: a 5th in the intake, held up to 18 s (G407: more than 4 is a
@@ -454,6 +466,11 @@ public class ColorSensorSubsystem implements Subsystem {
     private BeamBreak laneBeam;
     /** The intake's back beam when it calls full ({@link #intakeBackCallsFull}); null otherwise. */
     private BeamBreak intakeBackBeam;
+    /** The intake's front beam, for {@link #nectarAwareFull}; null otherwise. */
+    private BeamBreak intakeFrontBeam;
+    private final NectarAwareFull nectarAware = new NectarAwareFull();
+    /** {@link #nectarAwareFull}'s verdict this loop: the back beam's full, given what the lane holds. */
+    private boolean nectarAwareFullNow;
     /** A ball latched at the gate ({@link #fullNeedsGateBall}); null when not asked. */
     private BooleanSupplier gateBall;
     private final NectarReject reject = new NectarReject();
@@ -631,6 +648,11 @@ public class ColorSensorSubsystem implements Subsystem {
             }
         }
         long nowMs = now / 1_000_000L;
+        if (nectarAwareFull && intakeBackBeam != null) {
+            nectarAwareFullNow = nectarAware.step(beamFull(intakeBackBeam, backHoldS(gateBall == null || gateBall.getAsBoolean(),
+                            intakeBackFullHoldS, intakeBackFullNoGateS)), nectarInLane(), lane.count(),
+                    intakeFrontBeam == null ? 0.0 : intakeFrontBeam.blockedForMs() / 1000.0, nectarFrontHoldS);
+        }
         boolean presentNow = anyPiecePresent();
         if (presentNow) pieceLastSeenMs = nowMs;
         fullHeld = holdFull(fullHeld, sensorsFull(), fullHoldsUntilFeed, ejecting || feeding.getAsBoolean(),
@@ -658,8 +680,8 @@ public class ColorSensorSubsystem implements Subsystem {
 
     /** The sensors' full now, without {@link #fullHoldsUntilFeed}'s hold. */
     private boolean sensorsFull() {
-        if (intakeBackBeam != null && beamFull(intakeBackBeam, backHoldS(gateBall == null || gateBall.getAsBoolean(),
-                intakeBackFullHoldS, intakeBackFullNoGateS))) return true;
+        if (intakeBackBeam != null && (nectarAwareFull ? nectarAwareFullNow : beamFull(intakeBackBeam,
+                backHoldS(gateBall == null || gateBall.getAsBoolean(), intakeBackFullHoldS, intakeBackFullNoGateS)))) return true;
         if (intakeBackBeam != null && !colourBacksUpBeam) return false;
         return colourSensorsFull();
     }
@@ -703,6 +725,26 @@ public class ColorSensorSubsystem implements Subsystem {
      */
     public void intakeBackBeam(BeamBreak beam) {
         this.intakeBackBeam = beam;
+    }
+
+    /** The intake's front beam, for {@link #nectarAwareFull}; null keeps the back beam alone. Wired once by {@code Robot}. */
+    public void intakeFrontBeam(BeamBreak beam) {
+        this.intakeFrontBeam = beam;
+    }
+
+    /** NECTAR pieces (either alliance's) in the tracker's slots. */
+    private int nectarInLane() {
+        int n = 0;
+        for (int i = 0; i < LaneTracker.SLOTS; i++) {
+            LaneTracker.Piece p = lane.slot(i);
+            if (p == LaneTracker.Piece.RED_NECTAR || p == LaneTracker.Piece.BLUE_NECTAR) n++;
+        }
+        return n;
+    }
+
+    /** {@link #nectarAwareFull}'s state, for the match log; null while it is off. */
+    public NectarAwareFull nectarAware() {
+        return nectarAwareFull && intakeBackBeam != null ? nectarAware : null;
     }
 
     /** Whether the intake's back beam calls full ({@link #intakeBackBeam}). */
