@@ -17,8 +17,8 @@ sensor pocket is open at the bottom and **the sensor's body alone sticks out HAN
 
 The body goes in **from below**, LED face up, and pushes up until its face meets the ledge round the LED's ring: that
 ledge sets the dome's height. Crush ribs (0.35 mm, as emitter_sled) grip its sides; a dab of hot glue at the bottom
-corners if it ever slips down. The LED's ring and dome stand up through a 9.4 mm hole to the locating ring, which is
-whole now (nothing is pressed in from above). The wires leave the body's far end along the slot, inside the channel.
+corners if it ever slips down. The LED's ring and dome stand up through a 9.4 mm hole in the flat top face; there is no
+locating ring (RING brings it back): the pins in the side walls' holes place the LED on the 14 mm hole's centre. The wires leave the body's far end along the slot, inside the channel.
 
 Frame, orientation and mirroring are emitter_sled's (see its docstring).
 """
@@ -34,6 +34,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 DOME_CLEAR = 0.7             # the dome's top under the lane floor's top face (a ball crossing the hole's centre: 0.70)
 RING_CLEAR = 0.7             # the locating ring's top under it: clears a POLLEN rolling over the hole's centre
 LED_HOLE_D = 9.4             # through the ledge for the LED's 8 mm ring and its dome
+RING = False                 # the locating ring up into the floor's 14 mm hole: off (mentor, 8 Dec 2026), the pins in
+                             # the side walls' holes already place the LED on the hole's centre; the top face is flat
 
 H = es.POCKET_H - es.DROP                            # the sled: flush (0.2 above) with the channel's bottom edges
 FACE_Z = es.FLOOR_T - DOME_CLEAR - es.DOME_H         # the body's LED face, from the floor's underside: the ledge
@@ -49,9 +51,10 @@ def shaved_sled():
     y1 = es.PIN_YS[1] + es.ARM_TIP
     bx = es.BODY_W / 2 + es.FIT
     part = box(-W / 2, W / 2, y0, y1, -H, 0)
-    # the locating ring up into the floor's 14 mm hole, whole
-    part = part.union(cq.Workplane("XY").circle(es.BOSS_D / 2).circle(es.BOSS_ID / 2)
-                      .extrude(es.FLOOR_T - RING_CLEAR))
+    # the locating ring up into the floor's 14 mm hole, whole (off: the pins place the sled)
+    if RING:
+        part = part.union(cq.Workplane("XY").circle(es.BOSS_D / 2).circle(es.BOSS_ID / 2)
+                          .extrude(es.FLOOR_T - RING_CLEAR))
     # the body's pocket, open at the bottom, up to the ledge; the LED's hole on up through the top
     part = part.cut(box(-bx, bx, by0, by1, -H - 0.1, FACE_Z))
     part = part.cut(cq.Workplane("XY").workplane(offset=FACE_Z - 0.1).circle(LED_HOLE_D / 2).extrude(-FACE_Z + 0.2))
