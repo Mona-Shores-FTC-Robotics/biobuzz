@@ -301,8 +301,11 @@ public final class FlowerPicker extends GrabRoutine {
          * toward {@link Push#settledInPerSec} if the push goes in crooked.
          */
         public double fastSettledInPerSec = 30.0;
-        /** FAST: the dwell's cap, ms, counted from contact (MASTER's {@link Dwell#dwellMs} counts from the stall call, 0.27 s later). */
-        public double fastDwellMs = 1000;
+        /**
+         * FAST: the dwell's cap, ms, counted from contact (MASTER's {@link Dwell#dwellMs} counts from the stall call, 0.27 s later).
+         * 600 (mentor, 8 Dec 2026; 1000 before): back off sooner after the push, to try. A full lane still ends it sooner.
+         */
+        public double fastDwellMs = 600;
         /**
          * FAST and MULTI_PUSH: the pick ends once the robot has backed this far from where the push
          * ended, inches, still rolling; the Auto's next drive or the driver has it from there. 10 is
@@ -332,8 +335,11 @@ public final class FlowerPicker extends GrabRoutine {
         public double multiBackOffIn = 2.0;
         /** MULTI_PUSH: a back-off gives up after this long, ms, and the next push starts from there. */
         public double multiBackOffTimeoutMs = 600;
-        /** MULTI_PUSH: the last dwell's cap, ms from contact; a full lane ends it sooner ({@link Dwell#dwellEndsOnFull}). */
-        public double multiLastDwellMs = 500;
+        /**
+         * MULTI_PUSH: the last dwell's cap, ms from contact; a full lane ends it sooner ({@link Dwell#dwellEndsOnFull}).
+         * Also FAST_PLUS's push again. 400 (mentor, 8 Dec 2026; 500 before), with {@link Fast#fastDwellMs} 600, to try.
+         */
+        public double multiLastDwellMs = 400;
     }
 
     /** See {@link MultiPush}. */
