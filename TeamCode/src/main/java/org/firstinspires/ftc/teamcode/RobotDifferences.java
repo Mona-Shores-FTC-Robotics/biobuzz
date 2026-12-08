@@ -330,6 +330,13 @@ public final class RobotDifferences {
                     BeamBreakSubsystem.intakeBackFitted = true;
                 });
         differs(RobotIdentity.TEAM_20245,
+                "The NECTAR light waits for the CallNectar card, after the volley's feed ends (was at its 1st counted"
+                        + " ball): with no gate beam, a NECTAR that reaches the lane during the volley goes out with the POLLEN"
+                        + " at POLLEN speed, since only a beam can boost the ball past the count. 7 Dec 2026 R-Solo 19:34: the"
+                        + " light at ball 1, the NECTAR in 0.68 s later, fed as the volley's 4th counted shot, unboosted, and the"
+                        + " catch then waited 1.5 s for nothing (mentor, 8 Dec 2026: boosted NECTAR from the left not working)",
+                () -> LaunchCards.callNectarAtShot = 0);
+        differs(RobotIdentity.TEAM_20245,
                 "The intake's back beam, where the 4th ball rests, calls full: the entrance colour sensor never holds the"
                         + " 4th ball, so 20245 almost never called full; the back beam read FULL before 26 of 31 volleys of 4 in"
                         + " the 6 Dec 2026 logs, and on 19429's bench the same beam held the 4th steady (mentor, 6 Dec 2026)",
