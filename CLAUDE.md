@@ -114,7 +114,7 @@ Three layers, each written in exactly one place:
   `entranceToGateS`, while the gate is open or up to `IndicatorSubsystem.emptyArmAfterFeedS` after; never the lane count,
   which is slow and misses pieces, and never the gate beam alone with the gate shut), and stays white until any beam (the
   intake's front or back, the gate) or the entrance sensor sees a piece; off with some pieces in, green when full; white is the
-  lowest signal, under every other. A fire held with the launcher spinning but not at speed flashes purple, under the arc's
+  lowest signal, under every other. A fire held with the launcher spinning but not at speed flashes orange, as the arc's flash does, under the arc's
   flash and pulse and over the rest, and the at-speed gate gives up after `TeleOpConfig.atSpeedGiveUpS` (`SpeedGiveUp`;
   mentor, 8 Dec 2026: a stalled flywheel never leaves Circle doing nothing); a press that spun the launcher up from idle
   still waits for speed. The light never stops the intake or moves the gate. Nothing signals on the gamepad's

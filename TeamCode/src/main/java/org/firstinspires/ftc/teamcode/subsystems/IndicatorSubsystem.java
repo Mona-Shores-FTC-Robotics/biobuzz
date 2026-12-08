@@ -32,8 +32,8 @@ import org.firstinspires.ftc.teamcode.util.Throttle;
  *       pulse of {@link #ARC_TURN_PULSE_MS}</td><td>lets the robot turn itself</td></tr>
  *   <tr><td>After PLAY, a fire held with the launcher spinning but not at launch speed: waiting for it,
  *       or feeding without it once {@code TeleOpConfig.atSpeedGiveUpS} has passed ({@code SpeedGiveUp})</td>
- *       <td>purple, flashing</td><td>knows the launcher is slow (a flywheel stalled or recovering) and the
- *       shot may go short; nothing to do, the robot fires after half a second (mentor, 8 Dec 2026)</td></tr>
+ *       <td>orange, flashing (as the arc's flash: a fire held back)</td><td>knows the launcher is slow (a flywheel stalled or recovering) and the
+ *       shot may go short; nothing to do, the robot fires after half a second (mentor, 8 Dec 2026; orange, not purple, 8 Dec)</td></tr>
  *   <tr><td>After PLAY, an Auto calls for the human player's NECTAR ({@code CallNectar}, as the robot
  *       starts turning its intake to the LOADING ZONE, until its {@code CatchNectar} hold ends)</td><td>the
  *       alliance's colour, flashing at 2 Hz, then 4 Hz from {@link #NECTAR_FAST_AFTER_MS} into the hold</td><td>the
@@ -68,8 +68,6 @@ public class IndicatorSubsystem implements Subsystem {
     /** From the same goBILDA chart (orange, 0.333); not yet checked against the light. */
     public static double ORANGE = 0.333;
     public static double BLUE = 0.611;
-    /** Violet, from the same goBILDA chart; not yet checked against the light. */
-    public static double PURPLE = 0.722;
     public static double WHITE = 1.0;
     /** A flashing signal is on this long, then off as long, ms. 250 is 2 Hz, well under the 5 Hz the manual frowns on. */
     public static double FLASH_MS = 250;
@@ -89,7 +87,7 @@ public class IndicatorSubsystem implements Subsystem {
         NECTAR_CUE_BLUE,
         /** The lane is empty, by the gate beam ({@code Robot.laneEmptyByBeam}): white, steady. */
         EMPTY,
-        /** A fire held with the launcher not at speed, waiting for it or feeding without it ({@code SpeedGiveUp}): purple, flashing. */
+        /** A fire held with the launcher not at speed, waiting for it or feeding without it ({@code SpeedGiveUp}): orange, flashing. */
         FIRE_NOT_AT_SPEED
     }
 
@@ -294,7 +292,7 @@ public class IndicatorSubsystem implements Subsystem {
             case OUTSIDE_ARC: return ORANGE;
             case ARC_TURN: return ORANGE;
             case FIRING_OUTSIDE_ARC: return flashOn(nowMs) ? ORANGE : OFF;
-            case FIRE_NOT_AT_SPEED: return flashOn(nowMs) ? PURPLE : OFF;
+            case FIRE_NOT_AT_SPEED: return flashOn(nowMs) ? ORANGE : OFF;
             case ALLIANCE_RED: return RED;
             case ALLIANCE_BLUE: return BLUE;
             default: return OFF;
