@@ -28,19 +28,18 @@ Decided on 7 Dec, so not on the list: no shots from closer than 35 in (they hit 
 the lane-order check and the feeder on a battery were done on 6 Dec; K needs no POLLEN-only Auto offset (its table
 is POLLEN's); FLOWER picks work on both robots; FULL works on both robots and is left alone until after States.
 
-## Intake corner covers (8 Dec 2026, 20245 first; `cad/intake-corner-cover/`)
+## Corner wheel back walls (8 Dec 2026, 20245 first; `cad/intake-corner-cover/`)
 
-Flat printed plates that close the pocket behind each corner wheel. Drawn from the CAD, which lacks the corner wheel,
-its servo and the screws there, so the first print is the fit check.
+A flat printed wall behind each corner wheel, bolted to the wheel's servo mount. Drawn from a photo, scaled from the
+servo mount's hole spacing, so the first print is the fit check.
 
-- [ ] **Fit:** print `cover_right`, hook it under the outer plate from the front. **Good:** the strap passes under
-      the plate's bottom edge, the tab lies on the plate's outside with two of its holes in the slots, the face
-      stands between the drive wheel and the corner wheel, and nothing that moves touches it. If not, the numbers
-      to change are `FROM_PHOTOS` and `PLATE_BOTTOM` in `parts.py`. Then the left one.
-- [ ] **Size:** with both on, the robot is inside the 18 in cube and no wider.
-- [ ] **4 across a wall**, 10 gathers leading with each corner, against 10 without the covers. **Good:** the last
+- [ ] **Fit:** print `back_wall_right`, hold it on the servo mount. **Good:** its four holes meet the mount's four
+      tapped holes, the lug's slot is over the angle's hole, the wall clears the corner wheel when the wheel spins
+      and when it is pressed back by hand, and the wall's bottom edge clears the floor. If not, the numbers to change
+      are `FROM_PHOTO`, `WALL_T` and `WALL_DROP` in `parts.py`. Then the left one.
+- [ ] **4 across a wall**, 10 gathers leading with each corner, against 10 without the walls. **Good:** the last
       ball no longer waits beside the corner wheel; count the gathers that take all 4.
-- [ ] **4 in line along a wall**, 10 gathers each side. **Good:** no ball sits in the pocket.
+- [ ] **4 in line along a wall**, 10 gathers each side. **Good:** no ball hangs up behind the corner wheel.
 
 ## 19429 smoke test on hood K
 

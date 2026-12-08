@@ -1,39 +1,38 @@
-# Intake corner covers
+# Corner wheel back walls
 
-A flat printed plate that closes the open pocket behind each corner wheel, between the outer wheel plate and the
-intake's slanted plate. The corner wheel does the gathering (mentor, 8 Dec 2026); a ball it pushes back should meet
-a flat face, not the drive wheel, a screw end or a frame edge. The slanted plates stay as they are.
+A flat printed wall just behind each corner wheel. The corner wheel does the gathering (mentor, 8 Dec 2026); a ball
+it pushes back or sweeps toward the mouth should slide along a flat face, not hang up on the servo mount's edge, the
+end of the aluminium angle beside it, or the screw and nut there.
 
-![the right cover](cover_right.png)
+![the right wall](back_wall_right.png)
 
-`cover_right` and `cover_left` are mirror images. A 4 mm face, 2.7 in wide, stands across the front of the wheel well
-in the gap between the drive wheel and the corner wheel. At its outboard end a strap passes under the outer wheel
-plate's bottom edge and turns up into a 3 mm tab on the plate's outside face, so the part hooks over the plate. The
-plate's front is bent in toward the centre line, so the tab is still inside the robot's widest point.
+`back_wall_right` and `back_wall_left` are mirror images, 76 mm long:
 
-## Fastening
-
-- **Two M4 screws into the outer plate:** through the tab's two slots (16 mm apart, one above the other, 16 mm of
-  travel front to back) and the plate's holes, nyloc nuts on the inside. Where a slot misses the plate's holes, mark
-  through and drill the tab.
-- **A third M4 screw with a washer** through the face's long slot into the channel behind it, where there is one.
-- **Zip ties** through the hole pairs at the inboard end, round the upright angle.
+- a **flange** that lies on the floor-facing edge of the corner wheel's servo mount and takes four M4 screws up into
+  its four tapped holes (goBILDA's 8 / 16 / 8 mm spacing);
+- a **lug** that carries on over the end of the angle, with a slot for an M4 and a washer into the hole under the
+  intake;
+- a **wall**, 2.4 mm thick and 22 mm tall, that hangs from the flange's front edge toward the floor, in front of the
+  servo mount, and runs 14 mm on past the mount's outboard end.
 
 ## Where the shape comes from
 
-The frame is from the Onshape model. The outer plate and the corner wheel are not in it as built, so they are read
-off the photos and videos of 20245 (8 Dec 2026), good to a few millimetres (`FROM_PHOTOS` at the top of `parts.py`):
+Nothing here is in the robot's CAD. It is drawn where the mentor marked it on `photo-right-corner.jpg` (20245's
+right corner from underneath), and scaled from the servo mount's hole spacing. The rest is read off that photo and
+is good to a millimetre or two (`FROM_PHOTO` at the top of `parts.py`):
 
-- the plate's bend starts beside the drive wheel, about 3 in behind the wheel's front, not at its front;
-- at its tip the plate is about 0.35 in in from where a flat plate would be: a bend of about 5 degrees;
-- the plate runs forward to the corner wheel's back, about 0.7 in ahead of the drive wheel;
-- the plate's bottom edge is taken from the CAD's plate, 0.96 in off the floor. This is the least certain number:
-  the strap under it sits 0.66 in off the floor.
+- the servo mount's edge: 43 mm wide, about 7 mm front to back, its holes on the middle;
+- about 4.5 mm between the servo mount's front and the corner wheel's back, so the wall leaves about 2 mm of air;
+- the angle's hole: about 15 mm inboard of the last tapped hole and 4 mm behind the holes' line;
+- the four tapped holes face the floor. If they face up, the same part fits turned over, wall upward.
 
-The first print is the fit check. Change a number there, run `python3 cad/intake-corner-cover/parts.py`, print again.
+Not read off the photo: how far the servo mount's edge is above the floor, so how close the wall's bottom edge comes
+to it (`WALL_DROP`), and whether the angle's end is level with the servo mount's edge (the lug may want a shim).
+
+The first print is the fit check: 20 minutes. Change a number, run `python3 cad/intake-corner-cover/parts.py`.
 
 ## Printing
 
-PETG, 0.2 mm layers, 4 walls, 40% infill, standing as modelled (bottom edge on the bed), no supports.
+PETG, 0.2 mm layers, 4 walls, 40% infill, lying on the wall's front face, no supports.
 
 Checks waiting on the robot are in `doc/robot-todo.md`.
