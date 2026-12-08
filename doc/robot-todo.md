@@ -33,9 +33,10 @@ is POLLEN's); FLOWER picks work on both robots; FULL works on both robots and is
 Flat printed plates that close the pocket behind each corner wheel. Drawn from the CAD, which lacks the corner wheel,
 its servo and the screws there, so the first print is the fit check.
 
-- [ ] **Fit:** print `cover_right`, hold it in the pocket. **Good:** the face is flat behind the corner wheel, short
-      of the angled outer plate, and touches nothing that moves. It hits the outer plate or gaps: note the plate's angle, for `PLATE_ANGLE_DEG`. Something
-      in the way: measure it from the cover's edges, for `NOTCH`. Then the left one.
+- [ ] **Fit:** print `cover_right`, hold it in the pocket. **Good:** the tab lies on the inside of the outer plate
+      with two of the plate's holes showing through its slots, the face is flat behind the corner wheel, and nothing
+      that moves touches it. If not: the plate's angle (`PLATE_ANGLE_DEG`), how far the tab may run (`TAB_LEN`), and
+      anything in the way of the face, measured from the cover's edges (`NOTCH`). Then the left one.
 - [ ] **Size:** with both on, the robot is inside the 18 in cube and no wider.
 - [ ] **4 across a wall**, 10 gathers leading with each corner, against 10 without the covers. **Good:** the last
       ball no longer waits beside the corner wheel; count the gathers that take all 4.
