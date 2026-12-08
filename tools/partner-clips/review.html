@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Partner AUTO timings: review</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 14px/1.4 system-ui, "Segoe UI", sans-serif; color: #1b1b1b; display: grid; grid-template-columns: 300px 1fr; height: 100vh; }
+  #side { border-right: 1px solid #ccc; overflow: auto; background: #fafafa; }
+  #side header { position: sticky; top: 0; background: #fafafa; padding: .6em; border-bottom: 1px solid #ddd; }
+  #side h1 { font-size: 1.05em; margin: 0 0 .4em; }
+  #side select, #side input { width: 100%; margin: .15em 0; padding: .25em; }
+  .team { padding: .3em .6em; font-weight: 600; background: #eee; border-top: 1px solid #ddd; }
+  .row { padding: .25em .6em .25em 1.2em; cursor: pointer; display: flex; justify-content: space-between; }
+  .row:hover { background: #e9f0ff; }
+  .row.sel { background: #cfe0ff; }
+  .st { font-size: .8em; padding: 0 .4em; border-radius: 3px; }
+  .st.unread { background: #eee; color: #777; } .st.proposed { background: #fff1c2; } .st.confirmed { background: #c9f0cf; } .st.rejected { background: #f6caca; }
+  main { overflow: auto; padding: .8em 1.2em; }
+  h2 { margin: 0 0 .2em; font-size: 1.2em; }
+  .m { color: #666; }
+  video { width: 100%; max-width: 960px; background: #000; display: block; }
+  .clock { font: 600 1.6em ui-monospace, Consolas, monospace; }
+  .ctl button { margin: .15em .1em; padding: .3em .6em; }
+  table { border-collapse: collapse; margin-top: .6em; }
+  td { padding: .25em .4em; vertical-align: middle; }
+  td.l { font-weight: 600; white-space: nowrap; }
+  td.h { color: #666; font-size: .85em; max-width: 360px; }
+  input[type=number] { width: 6em; }
+  input.txt { width: 22em; }
+  .q button { padding: .15em .4em; }
+  .q button.on { background: #1b5fd1; color: #fff; border-color: #1b5fd1; }
+  .bar { margin: .8em 0; display: flex; gap: .5em; flex-wrap: wrap; align-items: center; }
+  .bar .big { font-size: 1.05em; padding: .45em 1em; }
+  .ok { background: #1e8a3a; color: #fff; border: 0; border-radius: 4px; }
+  .no { background: #b33; color: #fff; border: 0; border-radius: 4px; }
+  kbd { border: 1px solid #bbb; border-radius: 3px; padding: 0 .3em; font-size: .85em; background: #f7f7f7; }
+</style>
+</head>
+<body>
+<nav id="side">
+  <header>
+    <h1>Partner AUTO timings</h1>
+    <input id="who" placeholder="Your initials (required to confirm)">
+    <select id="filter">
+      <option value="todo">To check (proposed + unread)</option>
+      <option value="all">All</option>
+      <option value="partners">Our partners only</option>
+      <option value="confirmed">Confirmed</option>
+    </select>
+    <input id="find" placeholder="Find a team number">
+    <div class="bar">
+      <button id="save" class="big ok" title="Downloads partner-timings-reviewed-....json. Put it in the BIOBUZZ-Clips folder (or leave it in Downloads) and tell Claude to publish.">Save file</button>
+      <label class="m">Load <input id="load" type="file" accept=".json" style="width:9em"></label>
+    </div>
+    <div id="count" class="m"></div>
+  </header>
+  <div id="list"></div>
+</nav>
+<main id="main"><p class="m">Pick a team-match on the left.</p></main>
+<script>
+const D = /*DATA*/null;
+const KEY = 'biobuzz-partner-review';
+const saved = JSON.parse(localStorage.getItem(KEY) || '{}');
+const k = r => `${r.event} ${r.match} ${r.team}`;
+const rows = D.rows.map(r => Object.assign({}, r, saved[k(r)] || {}));
+const TIMES = [
+  ['firstBallS', 'First ball leaves'], ['lastBallS', 'Last ball leaves'], ['tipSeenS', 'TIP seen (CELL up and still)'],
+  ['leavesS', 'Leaves its start'], ['parkedS', 'Parked'],
+];
+const SPOTS = ['', 'LOADING ZONE', 'corner', 'alliance wall', 'under HIVE', 'behind LEFT CELL', 'start'];
+let sel = null;
+const who = document.getElementById('who');
+who.value = localStorage.getItem(KEY + '-who') || '';
+who.onchange = () => localStorage.setItem(KEY + '-who', who.value.trim());
+
+function persist(r) {
+  saved[k(r)] = r;
+  localStorage.setItem(KEY, JSON.stringify(saved));
+}
+function clipOf(r) { return D.clips[`${r.event} ${r.match}`]; }
+function name(t) { return D.names[t] || ''; }
+
+function list() {
+  const f = document.getElementById('filter').value, q = document.getElementById('find').value.trim();
+  const el = document.getElementById('list');
+  el.innerHTML = '';
+  const order = [...new Set([...D.partners, ...rows.map(r => r.team)])];
+  let shown = 0;
+  for (const t of order) {
+    if (q && !String(t).startsWith(q)) continue;
+    if (f === 'partners' && !D.partners.includes(t)) continue;
+    const rs = rows.filter(r => r.team === t && (f === 'all' || f === 'partners' || (f === 'todo' ? ['proposed', 'unread'].includes(r.status) : r.status === f)));
+    if (!rs.length) continue;
+    const h = document.createElement('div');
+    h.className = 'team';
+    h.textContent = `${t} ${name(t)}${D.partners.includes(t) ? '  (partner)' : ''}`;
+    el.appendChild(h);
+    for (const r of rs) {
+      const d = document.createElement('div');
+      d.className = 'row' + (r === sel ? ' sel' : '');
+      d.innerHTML = `<span>${r.event} ${r.match} <span class="m">${r.alliance}</span></span><span class="st ${r.status}">${r.status}</span>`;
+      d.onclick = () => show(r);
+      el.appendChild(d);
+      shown++;
+    }
+  }
+  const c = s => rows.filter(r => r.status === s).length;
+  document.getElementById('count').textContent = `${shown} shown. ${c('confirmed')} confirmed, ${c('proposed')} proposed, ${c('unread')} unread, ${c('rejected')} wrong clip.`;
+}
+
+function fmt(v) { return v == null || v === '' ? '' : Number(v).toFixed(1); }
+
+function show(r) {
+  sel = r;
+  const c = clipOf(r);
+  const m = document.getElementById('main');
+  const mates = (c[r.alliance] || []).filter(t => t !== r.team);
+  m.innerHTML = `
+    <h2>${r.team} ${name(r.team)} <span class="m">in ${r.event} ${r.match}${c.playoff ? ' (playoff)' : ''}, ${r.alliance} ${r.station}, with ${mates.join(', ')}</span></h2>
+    <div class="m">${c.eventName}. Red ${c.red.join(', ')} / blue ${c.blue.join(', ')}. AUTO found by: ${c.how}.</div>
+    <video id="v" src="${c.file}" preload="auto" controls muted></video>
+    <div class="bar"><span class="clock" id="clock">-3.00</span><span class="m">match seconds (the clip starts ${D.preS} s before the buzzer)</span></div>
+    <div class="ctl">
+      <button data-d="-1">-1 s <kbd>J</kbd></button><button data-d="-0.1">-0.1</button><button data-d="-0.0333">frame <kbd>,</kbd></button>
+      <button id="play">play/pause <kbd>space</kbd></button>
+      <button data-d="0.0333">frame <kbd>.</kbd></button><button data-d="0.1">+0.1</button><button data-d="1">+1 s <kbd>L</kbd></button>
+      <select id="rate"><option>0.25</option><option>0.5</option><option selected>1</option><option>2</option></select>
+    </div>
+    <table id="f"></table>
+    <div class="bar">
+      <label><input type="checkbox" id="right"> The scoreboard shows <b>${r.match}</b> and this team is in it</label>
+    </div>
+    <div class="bar">
+      <button class="big ok" id="conf">Confirm <kbd>Enter</kbd></button>
+      <button class="big no" id="wrong">Wrong clip (not this match)</button>
+      <span class="m">${r.status === 'confirmed' ? 'Confirmed by ' + (r.by || '?') + ' ' + (r.confirmedOn || '') : (r.by === 'claude' ? 'Read by Claude: check every number against the video.' : '')}</span>
+    </div>`;
+  const v = document.getElementById('v');
+  v.addEventListener('loadedmetadata', () => { v.currentTime = D.preS - 0.5; });
+  v.addEventListener('timeupdate', () => { document.getElementById('clock').textContent = (v.currentTime - D.preS).toFixed(2); });
+  const tick = () => { if (!v.paused) document.getElementById('clock').textContent = (v.currentTime - D.preS).toFixed(2); requestAnimationFrame(tick); };
+  tick();
+  m.querySelectorAll('[data-d]').forEach(b => b.onclick = () => { v.pause(); v.currentTime += Number(b.dataset.d); });
+  document.getElementById('play').onclick = () => v.paused ? v.play() : v.pause();
+  document.getElementById('rate').onchange = e => { v.playbackRate = Number(e.target.value); };
+  document.getElementById('right').checked = !!r.rightMatch;
+  document.getElementById('right').onchange = e => { r.rightMatch = e.target.checked; persist(r); };
+  form(r, v);
+  document.getElementById('conf').onclick = () => confirmRow(r);
+  document.getElementById('wrong').onclick = () => { r.status = 'rejected'; r.by = who.value.trim() || '?'; persist(r); next(); };
+  list();
+}
+
+function form(r, v) {
+  const t = document.getElementById('f');
+  r.q = r.q || {};
+  const H = D.fields;
+  const opt = (name, vals, cur) => `<select data-k="${name}">${vals.map(x => `<option value="${x}" ${String(cur ?? '') === x ? 'selected' : ''}>${x || '?'}</option>`).join('')}</select>`;
+  let h = `
+    <tr><td class="l">Start side</td><td>${opt('side', ['', 'L', 'R', 'other'], r.side)}</td><td class="h">${H.side}</td></tr>
+    <tr><td class="l">Shoots</td><td>${opt('shoots', ['', 'yes', 'no'], r.shoots)} balls <input type="number" data-k="balls" min="0" max="12" value="${r.balls ?? ''}"></td><td class="h">${H.shoots}</td></tr>`;
+  for (const [f, label] of TIMES) {
+    h += `<tr><td class="l">${label}</td><td>
+      <input type="number" step="0.1" data-k="${f}" value="${fmt(r[f])}">
+      <button data-now="${f}" title="Set to the video's time">= now</button>
+      <button data-go="${f}" title="Jump the video there">go</button>
+      <span class="q" data-q="${f}"><button data-v="seen">seen</button><button data-v="estimated">est.</button></span>
+      ${f === 'tipSeenS' ? opt('tipCell', ['', 'LEFT', 'RIGHT'], r.tipCell) : ''}
+      ${f === 'parkedS' ? opt('parkSpot', SPOTS.includes(r.parkSpot || '') ? SPOTS : [...SPOTS, r.parkSpot], r.parkSpot) : ''}
+      </td><td class="h">${H[f] || ''}</td></tr>`;
+  }
+  h += `<tr><td class="l">Odd</td><td colspan="2"><input class="txt" data-k="odd" value="${(r.odd || '').replace(/"/g, '&quot;')}" placeholder="broke down, crossed, hit someone, stream off it..."></td></tr>`;
+  t.innerHTML = h;
+  const paintQ = () => t.querySelectorAll('.q').forEach(s => s.querySelectorAll('button').forEach(b => b.classList.toggle('on', r.q[s.dataset.q] === b.dataset.v)));
+  paintQ();
+  t.querySelectorAll('[data-k]').forEach(i => i.onchange = () => {
+    const key = i.dataset.k;
+    let val = i.value.trim();
+    if (i.type === 'number') val = val === '' ? null : Number(val);
+    else if (val === '') val = null;
+    r[key] = val;
+    if (TIMES.some(x => x[0] === key) && val != null && !r.q[key]) { r.q[key] = 'seen'; paintQ(); }
+    persist(r);
+  });
+  t.querySelectorAll('[data-now]').forEach(b => b.onclick = () => {
+    const f = b.dataset.now;
+    r[f] = Math.round((v.currentTime - D.preS) * 10) / 10;
+    if (!r.q[f]) r.q[f] = 'seen';
+    t.querySelector(`[data-k="${f}"]`).value = fmt(r[f]);
+    paintQ(); persist(r);
+  });
+  t.querySelectorAll('[data-go]').forEach(b => b.onclick = () => { const x = r[b.dataset.go]; if (x != null) { v.pause(); v.currentTime = x + D.preS; } });
+  t.querySelectorAll('.q button').forEach(b => b.onclick = () => { r.q[b.parentNode.dataset.q] = b.dataset.v; paintQ(); persist(r); });
+}
+
+function confirmRow(r) {
+  const by = who.value.trim();
+  if (!by) { alert('Type your initials at the top left first.'); who.focus(); return; }
+  if (!r.rightMatch) { alert(`Tick "the scoreboard shows ${r.match}" first (check the match number on the overlay).`); return; }
+  const missingQ = TIMES.filter(([f]) => r[f] != null && !r.q[f]).map(x => x[1]);
+  if (missingQ.length) { alert('Mark seen or est. for: ' + missingQ.join(', ')); return; }
+  r.status = 'confirmed'; r.by = by; r.confirmedOn = new Date().toISOString().slice(0, 10);
+  persist(r); next();
+}
+
+function next() {
+  const todo = rows.filter(x => ['proposed', 'unread'].includes(x.status));
+  const order = [...new Set([...D.partners, ...rows.map(r => r.team)])];
+  todo.sort((a, b) => order.indexOf(a.team) - order.indexOf(b.team));
+  if (todo.length) show(todo[0]); else { list(); document.getElementById('main').innerHTML = '<p>All checked. Press <b>Save file</b>.</p>'; }
+}
+
+document.getElementById('filter').onchange = list;
+document.getElementById('find').oninput = list;
+document.getElementById('save').onclick = () => {
+  const out = { saved: new Date().toISOString(), by: who.value.trim(), rows: rows.filter(r => ['confirmed', 'rejected'].includes(r.status)) };
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(out, null, 1)], { type: 'application/json' }));
+  a.download = `partner-timings-reviewed-${(who.value.trim() || 'x').replace(/\W/g, '')}-${out.saved.slice(0, 16).replace(/\D/g, '')}.json`;
+  a.click();
+};
+document.getElementById('load').onchange = async e => {
+  const f = e.target.files[0];
+  if (!f) return;
+  const doc = JSON.parse(await f.text());
+  let n = 0;
+  for (const x of doc.rows || []) {
+    const r = rows.find(y => k(y) === k(x));
+    if (r && (x.status === 'confirmed' || x.status === 'rejected')) { Object.assign(r, x); persist(r); n++; }
+  }
+  alert(`${n} reviewed rows loaded.`); list();
+};
+document.addEventListener('keydown', e => {
+  if (['INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+  const v = document.getElementById('v');
+  if (!v) return;
+  const step = { ',': -1 / 30, '.': 1 / 30, j: -1, l: 1, J: -1, L: 1 }[e.key];
+  if (step) { v.pause(); v.currentTime += step; e.preventDefault(); }
+  else if (e.key === ' ') { v.paused ? v.play() : v.pause(); e.preventDefault(); }
+  else if (e.key === 'Enter' && sel) { confirmRow(sel); e.preventDefault(); }
+});
+list();
+next();
+</script>
+</body>
+</html>
