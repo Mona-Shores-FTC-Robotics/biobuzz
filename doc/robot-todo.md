@@ -34,9 +34,10 @@ A flat printed wall behind each corner wheel, bolted to the wheel's servo mount.
 servo mount's hole spacing, so the first print is the fit check.
 
 - [ ] **Fit:** print `back_wall_right`, hold it on the servo mount. **Good:** its four holes meet the mount's four
-      tapped holes, the lug's slot is over the angle's hole, the wall clears the corner wheel when the wheel spins
+      tapped holes, the wall passes in front of the angle's end and covers it, it clears the corner wheel when the wheel spins
       and when it is pressed back by hand, and the wall's bottom edge clears the floor. If not, the numbers to change
-      are `FROM_PHOTO`, `WALL_T` and `WALL_DROP` in `parts.py`. Then the left one.
+      are `FROM_PHOTO`, `WALL_T`, `WALL_DROP` and `WALL_RISE` in `parts.py`. Also note the three heights at the
+      angle (its cut end, the servo mount's edge, the surface with the hole), for a tie-in there. Then the left one.
 - [ ] **4 across a wall**, 10 gathers leading with each corner, against 10 without the walls. **Good:** the last
       ball no longer waits beside the corner wheel; count the gathers that take all 4.
 - [ ] **4 in line along a wall**, 10 gathers each side. **Good:** no ball hangs up behind the corner wheel.

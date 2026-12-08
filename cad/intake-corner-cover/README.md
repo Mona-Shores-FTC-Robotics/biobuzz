@@ -6,14 +6,17 @@ end of the aluminium angle beside it, or the screw and nut there.
 
 ![the right wall](back_wall_right.png)
 
-`back_wall_right` and `back_wall_left` are mirror images, 76 mm long:
+`back_wall_right` and `back_wall_left` are mirror images, 70 mm long:
 
 - a **flange** that lies on the floor-facing edge of the corner wheel's servo mount and takes four M4 screws up into
   its four tapped holes (goBILDA's 8 / 16 / 8 mm spacing);
-- a **lug** that carries on over the end of the angle, with a slot for an M4 and a washer into the hole under the
-  intake;
 - a **wall**, 2.4 mm thick and 22 mm tall, that hangs from the flange's front edge toward the floor, in front of the
-  servo mount, and runs 14 mm on past the mount's outboard end.
+  servo mount, runs 14 mm on past the mount's outboard end, and inboard passes in front of the end of the angle,
+  where it is 10 mm taller the other way.
+
+The angle's cut end, the servo mount's edge and the surface with the hole under the intake sit at three different
+heights, and one photo does not give them. So the part does not lie on the angle or bolt to it; the four screws in
+the servo mount hold it. A tie-in under the intake waits for those heights.
 
 ## Where the shape comes from
 
@@ -23,11 +26,11 @@ is good to a millimetre or two (`FROM_PHOTO` at the top of `parts.py`):
 
 - the servo mount's edge: 43 mm wide, about 7 mm front to back, its holes on the middle;
 - about 4.5 mm between the servo mount's front and the corner wheel's back, so the wall leaves about 2 mm of air;
-- the angle's hole: about 15 mm inboard of the last tapped hole and 4 mm behind the holes' line;
+- the angle's cut end: from the servo mount's inboard end to about 12 mm past it, where the intake's side disc is;
 - the four tapped holes face the floor. If they face up, the same part fits turned over, wall upward.
 
 Not read off the photo: how far the servo mount's edge is above the floor, so how close the wall's bottom edge comes
-to it (`WALL_DROP`), and whether the angle's end is level with the servo mount's edge (the lug may want a shim).
+to it (`WALL_DROP`), and how far the angle's end stands proud of the servo mount's edge (`WALL_RISE` covers 10 mm).
 
 The first print is the fit check: 20 minutes. Change a number, run `python3 cad/intake-corner-cover/parts.py`.
 
