@@ -17,7 +17,7 @@ import org.junit.Test;
 public class FlowerVolleyTest {
 
     private static Pose contact(FlowerFieldPoints.Flower flower) {
-        return FlowerFieldPoints.standoff(flower, FlowerPicker.push.contactStandoffIn);
+        return FlowerFieldPoints.standoff(flower, FlowerPicker.contactStandoffIn(flower));
     }
 
     /**

@@ -17,7 +17,7 @@ import java.util.function.Supplier;
 
 /**
  * Picks the nearest FLOWER: the stick down and the intake on, a push straight in to
- * {@link Push#contactStandoffIn} from the FLOWER's centre, a dwell, and a back-out to where the push
+ * {@link #contactStandoffIn(Flower)} from the FLOWER's centre, a dwell, and a back-out to where the push
  * started, the stick coming up on the way. The sequence is {@link GrabRoutine}'s, shared with the
  * GARDEN gather; this class says where a FLOWER is and what the stick does.
  *
@@ -83,7 +83,7 @@ public final class FlowerPicker extends GrabRoutine {
          * The stick comes up once the robot has backed out this far, inches: on the back-out, and also
          * whenever a pick ends early (button let go, sticks moved, a timeout, an Auto's card cut short).
          * Either way it waits until the robot's centre is this much further from the FLOWER's centre
-         * than the nearest the push got (never nearer than {@link Push#contactStandoffIn}), so it never
+         * than the nearest the push got (never nearer than {@link FlowerPicker#contactStandoffIn(Flower)}), so it never
          * swings up while still in the FLOWER, however deep the push aimed or how short it stopped.
          * 13, 19429's from 4 Dec 2026 (was 10), on both robots from 6 Dec 2026 (mentor).
          */
@@ -147,8 +147,19 @@ public final class FlowerPicker extends GrabRoutine {
          * (doc/robot-todo.md); the pick's start line in the match log says the value in use. The
          * Visualizer's {@code CONTACT_STANDOFF_IN} changes with it. 9.0 since 5 Nov 2026: at 7.0 every
          * R-Solo push on 4 Nov stalled 1.8-4 in short, pressing into the FLOWER; 9 aims 2 in less deep.
+         * Since 8 Dec 2026 this is the side-wall FLOWERs' only (red WALL, blue WALL), 10.0 (mentor): 19429's
+         * R-Solo WALL pick of 7 Dec reached 9.0 where the others stalled short, and its intake jammed; 10.0
+         * then picked well on the WALL FLOWER. The end-wall FLOWERs have {@link #endWallStandoffIn}.
+         * Read it through {@link FlowerPicker#contactStandoffIn(Flower)}.
          */
-        public double contactStandoffIn = 9.0;
+        public double contactStandoffIn = 10.0;
+        /**
+         * {@link #contactStandoffIn} for the end-wall FLOWERs (red SCORING, blue AUDIENCE, the same FLOWER
+         * turned half a turn), inches. 9.0 (mentor, 8 Dec 2026): at 10.0 the SCORING FLOWER pick did not reach
+         * far enough, while the WALL FLOWER picked well. The Visualizer's {@code END_WALL_CONTACT_STANDOFF_IN}
+         * changes with it.
+         */
+        public double endWallStandoffIn = 9.0;
         /**
          * The push starts once the robot has slowed below this after the drive before it, inches/s: the
          * pick's hand-over speed. Pedro calls a path done at its parametric end and brakes in HOLD, with
@@ -174,6 +185,15 @@ public final class FlowerPicker extends GrabRoutine {
     /** See {@link Push}. */
     public static Push push = new Push();
 
+    /**
+     * How far back from this FLOWER's centre the push aims, inches: {@link Push#contactStandoffIn} for a side-wall
+     * FLOWER, {@link Push#endWallStandoffIn} for an end-wall one ({@link FlowerFieldPoints#onSideWall}). A null
+     * FLOWER gets the side wall's.
+     */
+    public static double contactStandoffIn(Flower flower) {
+        return nn(flower == null || FlowerFieldPoints.onSideWall(flower) ? push.contactStandoffIn : push.endWallStandoffIn);
+    }
+
     /** In an Auto: one more push after a push that stalled far short of the FLOWER. */
     public static final class Retry {
         /**
@@ -186,7 +206,7 @@ public final class FlowerPicker extends GrabRoutine {
          */
         public boolean retryShortPush = true;
         /**
-         * How short of {@link Push#contactStandoffIn} a stall must be to push again, inches. The study's
+         * How short of {@link FlowerPicker#contactStandoffIn(Flower)} a stall must be to push again, inches. The study's
          * empty picks stalled 4.0 to 4.7 in short, its good ones 0.7 to 3.5 in.
          */
         public double retryShortIn = 4.0;
@@ -620,7 +640,7 @@ public final class FlowerPicker extends GrabRoutine {
     @Override
     protected String startNote() {
         Routine r = running;
-        return String.format(Locale.US, ", contact %.1f in%s", nn(push.contactStandoffIn),
+        return String.format(Locale.US, ", contact %.1f in%s", contactStandoffIn(flower),
                 r == Routine.MASTER ? "" : ", " + r);
     }
 
@@ -649,7 +669,7 @@ public final class FlowerPicker extends GrabRoutine {
     @Override
     protected InPlan inPose(Pose from, boolean linedUp) {
         // Both the button and an Auto's card are square to the FLOWER by now: push in along its line.
-        return InPlan.to(FlowerFieldPoints.standoff(flower, nn(push.contactStandoffIn)));
+        return InPlan.to(FlowerFieldPoints.standoff(flower, contactStandoffIn(flower)));
     }
 
     @Override
@@ -744,12 +764,12 @@ public final class FlowerPicker extends GrabRoutine {
      * The stick comes in once the robot is clear of the FLOWER, however the pick ends: finished,
      * let go, or cut short. Clear is {@link Stick#retractAfterBackIn} out from the nearest the push got
      * to the FLOWER (where it stalled, or where the robot is if cut during the push), and never
-     * nearer than {@link Push#contactStandoffIn} plus that: a push aimed deeper than the FLOWER lets the
+     * nearer than {@link #contactStandoffIn(Flower)} plus that: a push aimed deeper than the FLOWER lets the
      * robot in, and a pose that stops it short does not bring the lift-off point in with it. The
      * stick subsystem holds it down until then, after this pick is over.
      */
     private void retractWhenClear() {
-        double contact = nn(push.contactStandoffIn);
+        double contact = contactStandoffIn(flower);
         double nearest = Math.max(contact, closestOnInIn(flower.x, flower.y, contact));
         robot.flowerStick.retractWhenClear(flower.x, flower.y, nearest + retractAfterBackInUse(),
                 inAuto() ? stick.autoRetractAfterTurnDeg : Double.NaN);

@@ -1,8 +1,10 @@
 package org.firstinspires.ftc.teamcode.localization;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertSame;
+import static org.junit.Assert.assertTrue;
 
 import com.pedropathing.math.Pose;
 
@@ -26,6 +28,15 @@ public class FlowerFieldPointsTest {
         assertCentre(FlowerFieldPoints.RED_SCORING, 47.36, 138.79);
         assertCentre(FlowerFieldPoints.BLUE_WALL, 138.79, 94.14);
         assertCentre(FlowerFieldPoints.BLUE_AUDIENCE, 94.14, 2.71);
+    }
+
+    /** The WALL FLOWERs are on the side walls; red SCORING and blue AUDIENCE on the end walls. */
+    @Test
+    public void sideWallFlowersAreTheWallOnes() {
+        assertTrue(FlowerFieldPoints.onSideWall(FlowerFieldPoints.RED_WALL));
+        assertTrue(FlowerFieldPoints.onSideWall(FlowerFieldPoints.BLUE_WALL));
+        assertFalse(FlowerFieldPoints.onSideWall(FlowerFieldPoints.RED_SCORING));
+        assertFalse(FlowerFieldPoints.onSideWall(FlowerFieldPoints.BLUE_AUDIENCE));
     }
 
     /** Each blue FLOWER is its red one turned 180° about the field centre, facing the other way. */
