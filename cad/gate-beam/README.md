@@ -24,6 +24,43 @@ PETG, 0.2 mm, 4 walls, 40 % gyroid, no supports. Print two of each: the receiver
 are thin, and one may crack the first time. The receiver prints as exported, fingers down; the sled upside down, its
 top face (the one with the boss) on the bed.
 
+## The flush emitter: `led_sled`, a bare IR LED (8 Dec 2026)
+
+The emitter sled below hangs 3.2 mm under the channel's edges, and on 20245 it dragged on the ground. **No sled can
+make the Adafruit emitter flush:** from the channel's bottom edges to the lane floor's top face is 9.5 + 2.5 = 12.0 mm,
+and the emitter pointing up is an 8.1 mm body plus a 4.8 mm dome, 12.9 mm. So `led_sled` holds a **bare 5 mm 940 nm
+IR LED** (Adafruit 387, or any T-1 3/4 IR LED) in the 2168 emitter's place. The emitter half is only an LED and a
+resistor; the 2168 receiver on the top plate (`receiver_drop_in`, unchanged) sees any 940 nm LED.
+
+![The flush sled, cut through](led_sled.png)
+
+- **9.3 mm tall: 0.2 mm above the channel's bottom edges, nothing below.** The dome stays 1.3 mm under the lane
+  floor's top face, as before (a POLLEN rolling over the hole's centre clears it by 0.6), and the locating ring 0.7
+  under (0.3 clear).
+- Same outline, pins, arms, backup screw and fitting as the emitter sled (below): it pushes up into the channel the
+  same way and comes out the same way.
+- The LED goes **up from below** into the bore on the hole's axis until its flange stops on the shoulder: the shoulder
+  sets the height, crush ribs hold it. A drop of CA under the flange if it ever slips.
+
+| File | What it is | Print |
+|---|---|---|
+| `led_sled.stl` / `.3mf` / `.step` | 28.6 x 43.3 x 11.1 mm | 1 per robot (print two) |
+| `led_sled.py` | Makes it; imports the pins and channel sizes from `emitter_sled.py` | `pip install cadquery` |
+
+Print as the emitter sled: PETG, upside down, top face (the ring) on the bed, no supports.
+
+**Wiring the LED** (keep the old emitter's lead and plug, cut off the housing):
+
+1. **Resistor in the red wire:** 100 ohm if the port gives 3.3 V (a REV hub's digital port does), 180 ohm on 5 V.
+   About 20 mA, the same as the 2168 emitter. Solder it in line, close to the plug end, under heat shrink.
+2. **LED:** the long lead (anode) to red through the resistor, the short one (flat side of the flange, cathode) to
+   black. Grip each lead with needle-nose pliers right under the flange and bend it 90 degrees over the jaw, both
+   toward the wire end; trim to about 6 mm and solder the wires on, each joint under its own heat shrink.
+3. Push the LED up into the bore from below until the flange stops, the leads along the slot toward the wire end,
+   then press the wires up into the slot along the underside. Nothing should stand below the sled's bottom.
+4. Check the LED lights with a phone camera (most see IR as purple), then fit the sled and run **Check: Hardware**:
+   clear with the lane empty, broken with a ball on the spot.
+
 ## Fitting (no tools, from above only)
 
 1. **Press the receiver straight down into the cradle**, LED face down, its LED end against the end wall: the dome
