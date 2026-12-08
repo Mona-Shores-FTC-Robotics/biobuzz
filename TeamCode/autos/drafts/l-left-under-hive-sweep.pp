@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "timestamp": "2026-12-08T22:38:35.637Z",
+  "timestamp": "2026-12-08T22:40:45.905Z",
   "startPoint": {
     "x": 62.3,
     "y": 133.8,
@@ -506,9 +506,9 @@
       }
     },
     {
-      "id": "l-sweep-park",
-      "color": "#4e79a7",
-      "name": "sweep park: straight up past the turn, left along the scoring-table wall, down into LEFT_AUTO_PARK nose to the wall (intake leading)",
+      "id": "l-sweep-up",
+      "color": "#59a14f",
+      "name": "sweep 1: straight up under the HIVE to L_SWEEP_TOP by the scoring-table wall (intake leading)",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
@@ -516,8 +516,8 @@
       "waitAfterName": "",
       "kind": "atomic",
       "endPoint": {
-        "x": 17,
-        "y": 124
+        "x": 61,
+        "y": 128
       },
       "controlPoints": [
         {
@@ -530,19 +530,7 @@
         },
         {
           "x": 61,
-          "y": 126
-        },
-        {
-          "x": 61,
-          "y": 137
-        },
-        {
-          "x": 40,
-          "y": 131
-        },
-        {
-          "x": 24,
-          "y": 131
+          "y": 110
         }
       ],
       "heading": {
@@ -551,7 +539,7 @@
           "segments": [
             {
               "startProgress": 0,
-              "endProgress": 0.1,
+              "endProgress": 0.15,
               "interpolationType": "linear",
               "parameters": {
                 "startDeg": 96.1,
@@ -559,32 +547,82 @@
               }
             },
             {
-              "startProgress": 0.1,
-              "endProgress": 0.4,
+              "startProgress": 0.15,
+              "endProgress": 1,
               "interpolationType": "constant",
               "parameters": {
                 "degrees": 90
               }
-            },
-            {
-              "startProgress": 0.4,
-              "endProgress": 0.72,
-              "interpolationType": "linear",
-              "parameters": {
-                "startDeg": 90,
-                "endDeg": 180
-              }
-            },
-            {
-              "startProgress": 0.72,
-              "endProgress": 1,
-              "interpolationType": "constant",
-              "parameters": {
-                "degrees": 180
-              }
             }
           ]
         }
+      }
+    },
+    {
+      "id": "l-sweep-back",
+      "color": "#edc948",
+      "name": "sweep 2: back up, down and left under the FLOWER to L_SWEEP_BACK",
+      "locked": false,
+      "waitBeforeMs": 0,
+      "waitAfterMs": 0,
+      "waitBeforeName": "",
+      "waitAfterName": "",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 42,
+        "y": 119
+      },
+      "controlPoints": [],
+      "heading": {
+        "type": "constant",
+        "degrees": 90
+      }
+    },
+    {
+      "id": "l-sweep-corner",
+      "color": "#f28e2b",
+      "name": "sweep 3: into the corner at L_SWEEP_CORNER, nose to the corner",
+      "locked": false,
+      "waitBeforeMs": 0,
+      "waitAfterMs": 0,
+      "waitBeforeName": "",
+      "waitAfterName": "",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 16,
+        "y": 131
+      },
+      "controlPoints": [
+        {
+          "x": 30,
+          "y": 121
+        }
+      ],
+      "heading": {
+        "type": "linear",
+        "startDeg": 90,
+        "endDeg": 145
+      }
+    },
+    {
+      "id": "l-sweep-park",
+      "color": "#4e79a7",
+      "name": "sweep 4: strafe down into LEFT_AUTO_PARK, nose to the wall",
+      "locked": false,
+      "waitBeforeMs": 0,
+      "waitAfterMs": 0,
+      "waitBeforeName": "",
+      "waitAfterName": "",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 17,
+        "y": 124
+      },
+      "controlPoints": [],
+      "heading": {
+        "type": "linear",
+        "startDeg": 145,
+        "endDeg": 180
       }
     },
     {
@@ -854,6 +892,18 @@
     },
     {
       "kind": "path",
+      "lineId": "l-sweep-up"
+    },
+    {
+      "kind": "path",
+      "lineId": "l-sweep-back"
+    },
+    {
+      "kind": "path",
+      "lineId": "l-sweep-corner"
+    },
+    {
+      "kind": "path",
       "lineId": "l-sweep-park"
     },
     {
@@ -968,6 +1018,21 @@
         34,
         9.8,
         270
+      ],
+      "L_SWEEP_TOP": [
+        61,
+        128,
+        90
+      ],
+      "L_SWEEP_BACK": [
+        42,
+        119,
+        90
+      ],
+      "L_SWEEP_CORNER": [
+        16,
+        131,
+        145
       ]
     },
     "pathEnds": {
@@ -979,7 +1044,10 @@
       "l-rescue": "RIGHT_AUTO_FIX_TIP",
       "l-rescue-park": "LEFT_AUTO_PARK",
       "l-garden-sweep": "L_GARDEN_SWEEP_END",
-      "l-sweep-park": "LEFT_AUTO_PARK"
+      "l-sweep-park": "LEFT_AUTO_PARK",
+      "l-sweep-up": "L_SWEEP_TOP",
+      "l-sweep-back": "L_SWEEP_BACK",
+      "l-sweep-corner": "L_SWEEP_CORNER"
     },
     "cards": [
       {
@@ -1122,6 +1190,24 @@
                         "kind": "action",
                         "name": "LaunchAll",
                         "timeoutS": 1
+                      },
+                      {
+                        "id": "card-l-sweep-up",
+                        "kind": "path",
+                        "lineId": "l-sweep-up",
+                        "park": false
+                      },
+                      {
+                        "id": "card-l-sweep-back",
+                        "kind": "path",
+                        "lineId": "l-sweep-back",
+                        "park": false
+                      },
+                      {
+                        "id": "card-l-sweep-corner",
+                        "kind": "path",
+                        "lineId": "l-sweep-corner",
+                        "park": false
                       },
                       {
                         "id": "card-l-sweep-park",

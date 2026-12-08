@@ -21,7 +21,7 @@ public final class LLeftUnderHiveSweepAuto {
     public static final String SOURCE = "l-left-under-hive-sweep.pp";
 
     /** When the .pp was saved, Michigan time (empty if unknown); the OpMode's name on the Driver Station ends with it. */
-    public static final String SAVED = "12-08|5:38PM";
+    public static final String SAVED = "12-08|5:40PM";
 
     /** Registered robot commands this Auto uses; checked when the OpMode initialises. */
     public static final String[] COMMANDS = {"GardenGather", "LaunchAll", "LaunchAllAimed", "SpinUp"};
@@ -57,6 +57,9 @@ public final class LLeftUnderHiveSweepAuto {
         Pose rightAutoFixTip = p.of(55.3, 25.7, 90);
         Pose lGardenWall = p.of(7, 20.5, 270);
         Pose lGardenSweepEnd = p.of(34, 9.8, 270);
+        Pose lSweepTop = p.of(61, 128, 90);
+        Pose lSweepBack = p.of(42, 119, 90);
+        Pose lSweepCorner = p.of(16, 131, 145);
 
         // Other poses the paths need (control points, unnamed endpoints).
         Pose underTheHiveToRightAutoFixTipControl1 = p.of(59, 101.6, 0);
@@ -105,16 +108,11 @@ public final class LLeftUnderHiveSweepAuto {
         Pose underHiveParkToLeftAutoParkSegment1End = p.of(17, 124, 90);
         Pose underHiveParkToLeftAutoParkSegment2Heading = p.of(17, 124, 90);
         Pose underHiveParkToLeftAutoParkSegment3Start = p.of(17, 124, 90);
-        Pose sweepParkStraightUpPastTheTurnLeftAlongTheScoringTableWallDownIntoLeftAutoParkNoseToTheWallIntakeLeadingControl1 = p.of(58.5, 50, 0);
-        Pose sweepParkStraightUpPastTheTurnLeftAlongTheScoringTableWallDownIntoLeftAutoParkNoseToTheWallIntakeLeadingControl2 = p.of(61, 80, 0);
-        Pose sweepParkStraightUpPastTheTurnLeftAlongTheScoringTableWallDownIntoLeftAutoParkNoseToTheWallIntakeLeadingControl3 = p.of(61, 126, 0);
-        Pose sweepParkStraightUpPastTheTurnLeftAlongTheScoringTableWallDownIntoLeftAutoParkNoseToTheWallIntakeLeadingControl4 = p.of(61, 137, 0);
-        Pose sweepParkStraightUpPastTheTurnLeftAlongTheScoringTableWallDownIntoLeftAutoParkNoseToTheWallIntakeLeadingControl5 = p.of(40, 131, 0);
-        Pose sweepParkStraightUpPastTheTurnLeftAlongTheScoringTableWallDownIntoLeftAutoParkNoseToTheWallIntakeLeadingControl6 = p.of(24, 131, 0);
-        Pose sweepParkStraightUpPastTheTurnLeftAlongTheScoringTableWallDownIntoLeftAutoParkNoseToTheWallIntakeLeadingSegment1Start = p.of(17, 124, 96.1);
-        Pose sweepParkStraightUpPastTheTurnLeftAlongTheScoringTableWallDownIntoLeftAutoParkNoseToTheWallIntakeLeadingSegment1End = p.of(17, 124, 90);
-        Pose sweepParkStraightUpPastTheTurnLeftAlongTheScoringTableWallDownIntoLeftAutoParkNoseToTheWallIntakeLeadingSegment2Heading = p.of(17, 124, 90);
-        Pose sweepParkStraightUpPastTheTurnLeftAlongTheScoringTableWallDownIntoLeftAutoParkNoseToTheWallIntakeLeadingSegment3Start = p.of(17, 124, 90);
+        Pose sweep1StraightUpUnderTheHiveToLSweepTopByTheScoringTableWallIntakeLeadingControl1 = p.of(58.5, 50, 0);
+        Pose sweep1StraightUpUnderTheHiveToLSweepTopByTheScoringTableWallIntakeLeadingControl2 = p.of(61, 80, 0);
+        Pose sweep1StraightUpUnderTheHiveToLSweepTopByTheScoringTableWallIntakeLeadingControl3 = p.of(61, 110, 0);
+        Pose sweep1StraightUpUnderTheHiveToLSweepTopByTheScoringTableWallIntakeLeadingSegment1Start = p.of(61, 128, 96.1);
+        Pose sweep3IntoTheCornerAtLSweepCornerNoseToTheCornerControl1 = p.of(30, 121, 0);
 
         // Paths, written as the stock Visualizer export writes them.
         Path openToLeftAutoHive = Paths.line(leftStart, leftAutoHive).linear(leftStart, leftAutoHive);
@@ -125,7 +123,10 @@ public final class LLeftUnderHiveSweepAuto {
         Path lGardenWallDownOntoTheAudienceWallAndAlongItToLGardenSweepEndIntakeOnTheGardenPieceItMissed = Paths.curve(lGardenWall, lGardenWallDownOntoTheAudienceWallAndAlongItToLGardenSweepEndIntakeOnTheGardenPieceItMissedControl1, lGardenWallDownOntoTheAudienceWallAndAlongItToLGardenSweepEndIntakeOnTheGardenPieceItMissedControl2, lGardenWallDownOntoTheAudienceWallAndAlongItToLGardenSweepEndIntakeOnTheGardenPieceItMissedControl3, lGardenWallDownOntoTheAudienceWallAndAlongItToLGardenSweepEndIntakeOnTheGardenPieceItMissedControl4, lGardenWallDownOntoTheAudienceWallAndAlongItToLGardenSweepEndIntakeOnTheGardenPieceItMissedControl5, lGardenSweepEnd).constant(lGardenSweepEnd);
         Path gardenExitToRightAutoHive = Paths.line(lGardenSweepEnd, rightAutoHive).heading(Interpolator.piecewise().until(0.5, Interpolator.linear(gardenExitToRightAutoHiveSegment1Start, gardenExitToRightAutoHiveSegment1End)).until(1, Interpolator.linear(gardenExitToRightAutoHiveSegment2Start, rightAutoHive)));
         Path underHiveParkToLeftAutoPark = Paths.curve(rightAutoHive, underHiveParkToLeftAutoParkControl1, underHiveParkToLeftAutoParkControl2, underHiveParkToLeftAutoParkControl3, underHiveParkToLeftAutoParkControl4, underHiveParkToLeftAutoParkControl5, leftAutoPark).heading(Interpolator.piecewise().until(0.1, Interpolator.linear(underHiveParkToLeftAutoParkSegment1Start, underHiveParkToLeftAutoParkSegment1End)).until(0.62, Interpolator.constant(underHiveParkToLeftAutoParkSegment2Heading)).until(0.86, Interpolator.linear(underHiveParkToLeftAutoParkSegment3Start, leftAutoPark)).until(1, Interpolator.constant(leftAutoPark)));
-        Path sweepParkStraightUpPastTheTurnLeftAlongTheScoringTableWallDownIntoLeftAutoParkNoseToTheWallIntakeLeading = Paths.curve(rightAutoHive, sweepParkStraightUpPastTheTurnLeftAlongTheScoringTableWallDownIntoLeftAutoParkNoseToTheWallIntakeLeadingControl1, sweepParkStraightUpPastTheTurnLeftAlongTheScoringTableWallDownIntoLeftAutoParkNoseToTheWallIntakeLeadingControl2, sweepParkStraightUpPastTheTurnLeftAlongTheScoringTableWallDownIntoLeftAutoParkNoseToTheWallIntakeLeadingControl3, sweepParkStraightUpPastTheTurnLeftAlongTheScoringTableWallDownIntoLeftAutoParkNoseToTheWallIntakeLeadingControl4, sweepParkStraightUpPastTheTurnLeftAlongTheScoringTableWallDownIntoLeftAutoParkNoseToTheWallIntakeLeadingControl5, sweepParkStraightUpPastTheTurnLeftAlongTheScoringTableWallDownIntoLeftAutoParkNoseToTheWallIntakeLeadingControl6, leftAutoPark).heading(Interpolator.piecewise().until(0.1, Interpolator.linear(sweepParkStraightUpPastTheTurnLeftAlongTheScoringTableWallDownIntoLeftAutoParkNoseToTheWallIntakeLeadingSegment1Start, sweepParkStraightUpPastTheTurnLeftAlongTheScoringTableWallDownIntoLeftAutoParkNoseToTheWallIntakeLeadingSegment1End)).until(0.4, Interpolator.constant(sweepParkStraightUpPastTheTurnLeftAlongTheScoringTableWallDownIntoLeftAutoParkNoseToTheWallIntakeLeadingSegment2Heading)).until(0.72, Interpolator.linear(sweepParkStraightUpPastTheTurnLeftAlongTheScoringTableWallDownIntoLeftAutoParkNoseToTheWallIntakeLeadingSegment3Start, leftAutoPark)).until(1, Interpolator.constant(leftAutoPark)));
+        Path sweep1StraightUpUnderTheHiveToLSweepTopByTheScoringTableWallIntakeLeading = Paths.curve(rightAutoHive, sweep1StraightUpUnderTheHiveToLSweepTopByTheScoringTableWallIntakeLeadingControl1, sweep1StraightUpUnderTheHiveToLSweepTopByTheScoringTableWallIntakeLeadingControl2, sweep1StraightUpUnderTheHiveToLSweepTopByTheScoringTableWallIntakeLeadingControl3, lSweepTop).heading(Interpolator.piecewise().until(0.15, Interpolator.linear(sweep1StraightUpUnderTheHiveToLSweepTopByTheScoringTableWallIntakeLeadingSegment1Start, lSweepTop)).until(1, Interpolator.constant(lSweepTop)));
+        Path sweep2BackUpDownAndLeftUnderTheFlowerToLSweepBack = Paths.line(lSweepTop, lSweepBack).constant(lSweepBack);
+        Path sweep3IntoTheCornerAtLSweepCornerNoseToTheCorner = Paths.curve(lSweepBack, sweep3IntoTheCornerAtLSweepCornerNoseToTheCornerControl1, lSweepCorner).linear(lSweepBack, lSweepCorner);
+        Path sweep4StrafeDownIntoLeftAutoParkNoseToTheWall = Paths.line(lSweepCorner, leftAutoPark).linear(lSweepCorner, leftAutoPark);
 
         return kit.sequence(
                 kit.command("SpinUp"),
@@ -153,9 +154,12 @@ public final class LLeftUnderHiveSweepAuto {
                                                                         kit.when("LeftCellUp").then(
                                                                                 kit.command("LaunchAllAimed", 4))))),
                                                 kit.when("RightCellUp").then(
-                                                        kit.guarded("If RightCellUp", sweepParkStraightUpPastTheTurnLeftAlongTheScoringTableWallDownIntoLeftAutoParkNoseToTheWallIntakeLeading, 3.9,
+                                                        kit.guarded("If RightCellUp", sweep4StrafeDownIntoLeftAutoParkNoseToTheWall, 0.8,
                                                                 kit.command("LaunchAll", 1),
-                                                                kit.path("sweep park: straight up past the turn, left along the scoring-table wall, down into LEFT_AUTO_PARK nose to the wall (intake leading)", sweepParkStraightUpPastTheTurnLeftAlongTheScoringTableWallDownIntoLeftAutoParkNoseToTheWallIntakeLeading, 3.9),
+                                                                kit.path("sweep 1: straight up under the HIVE to L_SWEEP_TOP by the scoring-table wall (intake leading)", sweep1StraightUpUnderTheHiveToLSweepTopByTheScoringTableWallIntakeLeading, 3.2),
+                                                                kit.path("sweep 2: back up, down and left under the FLOWER to L_SWEEP_BACK", sweep2BackUpDownAndLeftUnderTheFlowerToLSweepBack, 1.3),
+                                                                kit.path("sweep 3: into the corner at L_SWEEP_CORNER, nose to the corner", sweep3IntoTheCornerAtLSweepCornerNoseToTheCorner, 1.6),
+                                                                kit.path("sweep 4: strafe down into LEFT_AUTO_PARK, nose to the wall", sweep4StrafeDownIntoLeftAutoParkNoseToTheWall, 0.8),
                                                                 kit.firstOf("LEFT up before 27.5 s, otherwise stay parked",
                                                                         kit.atMatchSeconds(27.5),
                                                                         kit.when("LeftCellUp").then(
