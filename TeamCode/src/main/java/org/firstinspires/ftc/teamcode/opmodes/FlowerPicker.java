@@ -445,6 +445,16 @@ public final class FlowerPicker extends GrabRoutine {
      */
     public static boolean autoIgnoresFull = true;
 
+    /**
+     * An Auto's FLOWER pick that ends with the lane reading full but the lane tracker counting fewer than 4 keeps
+     * taking in past full this much longer, seconds, before the full hold is back (0: off). 20245's R-Solo WALL picks
+     * of 8 Dec 2026 (12:22 and 12:32 a.m.) called full with 3 in while the intake was still pulling from the FLOWER:
+     * the back beam and the full spot both saw a piece at the 4th ball's place, a gap ahead of it, and the intake
+     * stopped as the pick ended, so a 4th never came in (the bench, 3 POLLEN still, never calls full). A gapped 3
+     * closes up with the intake running; a true 4 stays full. Mentor, 8 Dec 2026. Only with {@link #autoIgnoresFull}.
+     */
+    public static double autoFullUnder4GraceS = 0.8;
+
     /** {@link #autoRoutine}'s choices: the button's routine, or one of {@link Routine}'s. */
     public enum AutoRoutine {
         SAME_AS_BUTTON(null), MASTER(Routine.MASTER), FAST(Routine.FAST), MULTI_PUSH(Routine.MULTI_PUSH),
@@ -778,9 +788,28 @@ public final class FlowerPicker extends GrabRoutine {
         fullHoldAgain();
     }
 
-    /** As a pick that took in past full ends, the intake keeps taking in, with the full hold back. */
+    /**
+     * As a pick that took in past full ends, the intake keeps taking in, with the full hold back: at once, or after
+     * {@link #autoFullUnder4GraceS} when the lane reads full on fewer than 4 counted ({@link #fullGraceS}).
+     */
     private void fullHoldAgain() {
-        if (ignoresFull() && robot.intake.pastFull()) robot.intake.intake();
+        if (!(ignoresFull() && robot.intake.pastFull())) return;
+        LaneTracker lane = robot.colorSensor == null ? null : robot.colorSensor.lane();
+        boolean full = robot.colorSensor != null && robot.colorSensor.full();
+        double grace = fullGraceS(full, lane == null ? -1 : lane.count(), nn(autoFullUnder4GraceS));
+        if (grace > 0) {
+            event(String.format(Locale.US, "FLOWER pick: full on %d counted, intake past full %.1f s more",
+                    lane.count(), grace));
+        }
+        robot.intake.intakePastFullFor(grace);
+    }
+
+    /**
+     * How long past the pick the intake keeps taking in past full, seconds: {@code graceS} when the lane reads full
+     * but the tracker counts fewer than 4 (an unknown count, below 0, gets none), else 0. Pure, so a test can check it.
+     */
+    static double fullGraceS(boolean full, int counted, double graceS) {
+        return full && counted >= 0 && counted < 4 && graceS > 0 ? graceS : 0.0;
     }
 
     /**

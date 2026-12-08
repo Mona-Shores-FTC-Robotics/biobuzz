@@ -274,6 +274,8 @@ public class IntakeSubsystem implements Subsystem {
     private boolean holdingForFull;
     /** The request is {@link #intakePastFull()}: take in even while the lane reads full. */
     private boolean pastFull;
+    /** When an {@link #intakePastFullFor} ends, System.nanoTime(); 0: none running. */
+    private long pastFullUntilNs;
     private boolean rejecting;
     /** Whether to spit out the piece at the entrance; never until {@link #rejectWhile} is called. */
     private BooleanSupplier reject = () -> false;
@@ -389,6 +391,7 @@ public class IntakeSubsystem implements Subsystem {
     public void intake() {
         request = State.IN;
         pastFull = false;
+        pastFullUntilNs = 0;
         clearEjectPowers();
     }
 
@@ -401,7 +404,26 @@ public class IntakeSubsystem implements Subsystem {
     public void intakePastFull() {
         request = State.IN;
         pastFull = true;
+        pastFullUntilNs = 0;
         clearEjectPowers();
+    }
+
+    /**
+     * {@link #intakePastFull()} for this long, seconds, then {@link #intake()} with the full hold back, in the
+     * {@link #update()} after it runs out. Any other request ends it at once. 0 or less: {@link #intake()} now.
+     */
+    public void intakePastFullFor(double seconds) {
+        if (!(seconds > 0)) {
+            intake();
+            return;
+        }
+        intakePastFull();
+        pastFullUntilNs = System.nanoTime() + (long) (seconds * 1e9);
+    }
+
+    /** Whether a timed {@link #intakePastFullFor} has run out by {@code nowNs}. Pure, so a test can check it. */
+    static boolean pastFullRunOut(long untilNs, long nowNs) {
+        return untilNs != 0 && nowNs - untilNs >= 0;
     }
 
     /** Whether the request is {@link #intakePastFull()}. */
@@ -413,6 +435,7 @@ public class IntakeSubsystem implements Subsystem {
     public void eject() {
         request = State.OUT;
         pastFull = false;
+        pastFullUntilNs = 0;
         clearEjectPowers();
     }
 
@@ -425,6 +448,7 @@ public class IntakeSubsystem implements Subsystem {
     public void eject(double rollerPower, double starsPower) {
         request = State.OUT;
         pastFull = false;
+        pastFullUntilNs = 0;
         ejectRollerPower = rollerPower;
         ejectStarsPower = starsPower;
     }
@@ -433,6 +457,7 @@ public class IntakeSubsystem implements Subsystem {
     public void idle() {
         request = State.IDLE;
         pastFull = false;
+        pastFullUntilNs = 0;
         clearEjectPowers();
     }
 
@@ -558,6 +583,7 @@ public class IntakeSubsystem implements Subsystem {
     public void initialize() {
         request = State.IDLE;
         pastFull = false;
+        pastFullUntilNs = 0;
         roller = State.IDLE;
         starsState = State.IDLE;
         feedAssist = false;
@@ -600,6 +626,7 @@ public class IntakeSubsystem implements Subsystem {
      */
     @Override
     public void update() {
+        if (pastFullRunOut(pastFullUntilNs, System.nanoTime())) intake();
         applyDirection();
         FeederSubsystem.State feed = feeder.state();
         roller = started ? rollerFor(request, feed, rollerWhileFeeding) : State.IDLE;
@@ -708,6 +735,7 @@ public class IntakeSubsystem implements Subsystem {
     public void stop() {
         request = State.IDLE;
         pastFull = false;
+        pastFullUntilNs = 0;
         clearEjectPowers();
         roller = State.IDLE;
         starsState = State.IDLE;
