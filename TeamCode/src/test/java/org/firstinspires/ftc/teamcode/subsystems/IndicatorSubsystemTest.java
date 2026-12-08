@@ -158,4 +158,22 @@ public class IndicatorSubsystemTest {
         assertEquals(IndicatorSubsystem.WHITE, IndicatorSubsystem.position(Signal.EMPTY, 0), EPS);
         assertEquals(IndicatorSubsystem.WHITE, IndicatorSubsystem.position(Signal.EMPTY, 251), EPS);
     }
+
+    @Test
+    public void aFireNotAtSpeedFlashesPurpleUnderTheArc() {
+        Alliance red = Alliance.RED;
+        assertEquals(Signal.FIRE_NOT_AT_SPEED,
+                IndicatorSubsystem.choose(false, false, true, red, false, false, false, true, true, true));
+        assertEquals("the arc flash outranks it", Signal.FIRING_OUTSIDE_ARC,
+                IndicatorSubsystem.choose(false, false, false, red, true, true, false, false, false, true));
+        assertEquals("the arc turn pulse outranks it", Signal.ARC_TURN,
+                IndicatorSubsystem.choose(false, false, false, red, false, false, true, false, false, true));
+        assertEquals("never in INIT", Signal.ALLIANCE_RED,
+                IndicatorSubsystem.choose(true, false, false, red, false, false, false, false, false, true));
+        assertEquals("off: unchanged", Signal.FULL,
+                IndicatorSubsystem.choose(false, false, true, red, false, false, false, false, false, false));
+        long half = (long) IndicatorSubsystem.FLASH_MS;
+        assertEquals(IndicatorSubsystem.PURPLE, IndicatorSubsystem.position(Signal.FIRE_NOT_AT_SPEED, 0), EPS);
+        assertEquals(IndicatorSubsystem.OFF, IndicatorSubsystem.position(Signal.FIRE_NOT_AT_SPEED, half), EPS);
+    }
 }
