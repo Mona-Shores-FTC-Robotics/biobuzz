@@ -34,7 +34,7 @@ Flat printed plates that close the pocket behind each corner wheel. Drawn from t
 its servo and the screws there, so the first print is the fit check.
 
 - [ ] **Fit:** print `cover_right`, hold it in the pocket. **Good:** the face is flat behind the corner wheel, short
-      of the angled outer plate, and touches nothing that moves. Too wide: note by how much, for `OUTER_U`. Something
+      of the angled outer plate, and touches nothing that moves. It hits the outer plate or gaps: note the plate's angle, for `PLATE_ANGLE_DEG`. Something
       in the way: measure it from the cover's edges, for `NOTCH`. Then the left one.
 - [ ] **Size:** with both on, the robot is inside the 18 in cube and no wider.
 - [ ] **4 across a wall**, 10 gathers leading with each corner, against 10 without the covers. **Good:** the last

@@ -7,8 +7,8 @@ the geometry behind it working against it. The slanted plates stay as they are.
     python3 cad/intake-corner-cover/parts.py    # writes cover_right.* and cover_left.* next to this file
 
 One flat piece per corner, mirrored, across the front of the wheel well. It does not touch the outer wheel plate,
-which on the robot is angled at its front (a goBILDA part no longer sold, not in the CAD): the cover stops short of
-it, at OUTER_U. No hole position on the robot is in the CAD, so it fastens through one long, tall slot (an M4 with a
+which on the robot runs on forward to the corner wheel and bends in toward the centre line by 10 to 20 degrees (a
+goBILDA part no longer sold, not in the CAD): the cover's outboard end is cut to clear it at PLATE_ANGLE_DEG. No hole position on the robot is in the CAD, so it fastens through one long, tall slot (an M4 with a
 washer into the channel behind it) and pairs of zip-tie holes at each end.
 
 Robot frame, inches: +X forward, +Y left, +Z up, origin on the floor under the middle of the drive axles. FROM_CAD
@@ -19,6 +19,7 @@ the pocket, and NOTCH cuts it back where something on the robot is in the way.
 Built in the right corner's frame as seen from above: u = outboard from the centre line, f = forward, z = up,
 inches, then scaled to millimetres. The left part is the mirror image.
 """
+import math
 import os
 
 import cadquery as cq
@@ -37,14 +38,17 @@ CHANNEL_Z0 = 1.73
 
 # ---- the part ----
 FACE_T = 4 * MM               # the flat face
-OUTER_U = PLATE_IN_FACE - 0.06  # the face's outboard end: short of the outer plate. Trim here if the plate angles in
 FACE_BACK = CHANNEL_FRONT + 0.03   # the face's back lies on the channel's front
+PLATE_ANGLE_DEG = 20          # ASSUMED: how far the outer plate bends in ahead of the frame's front (mentor: 10 to 20).
+PLATE_GAP = 0.04              #   The steepest is drawn; at 10 degrees it leaves a 0.1 in gap, far too small for a ball
+SLOPE = math.tan(math.radians(PLATE_ANGLE_DEG))
+OUTER_U = PLATE_IN_FACE - (FACE_BACK - FRAME_FRONT) * SLOPE - PLATE_GAP   # the outboard end, at the face's back
 Z0, Z1 = 0.40, 2.45           # bottom and top edges off the floor; a POLLEN's middle is at 1.40
 M4 = 4.5 * MM
 FACE_SLOT_U = (CHANNEL_U[0] + 0.25, CHANNEL_U[1] - 0.25)   # face slot, side to side, into the channel's front
 FACE_SLOT_Z, FACE_SLOT_H = CHANNEL_Z0 + 0.30, 9 * MM       # tall, for an M4 with a washer
 TIE_HOLE, TIE_GAP = 3.5 * MM, 8 * MM      # zip-tie holes, in pairs one above the other
-TIE_U = (RAIL_IN + 0.20, OUTER_U - 0.20)  # a column of pairs near each end
+TIE_U = (RAIL_IN + 0.20, OUTER_U - 0.28)  # a column of pairs near each end
 TIE_Z = (0.75, 1.35)
 EDGE_R = 1.5 * MM             # rounding on the edges a ball can meet
 
@@ -63,6 +67,12 @@ def cover():
                     .slot2D(FACE_SLOT_U[1] - FACE_SLOT_U[0], FACE_SLOT_H).extrude(FACE_T + 0.2))
     ties = [(u, z + dz) for u in TIE_U for z in TIE_Z for dz in (-TIE_GAP / 2, TIE_GAP / 2)]
     body = body.cut(through.pushPoints(ties).circle(TIE_HOLE / 2).extrude(FACE_T + 0.2))
+    # the outboard end, cut parallel to the angled outer plate
+    f0, f1 = FACE_BACK - 0.1, FACE_BACK + FACE_T + 0.1
+    line = lambda f: OUTER_U - (f - FACE_BACK) * SLOPE
+    body = body.cut(cq.Workplane("XY").workplane(offset=Z0 - 0.1)
+                    .polyline([(line(f0), f0), (u1 + 1, f0), (u1 + 1, f1), (line(f1), f1)]).close()
+                    .extrude(Z1 - Z0 + 0.2))
     for (a, b, c, d) in NOTCH:
         body = body.cut(cq.Workplane("XY").box(b - a, FACE_T + 0.2, d - c, centered=False)
                         .translate((a, FACE_BACK - 0.1, c)))
@@ -73,7 +83,8 @@ def main():
     solid = cover().val().scale(IN)
     print(f"face {FACE_BACK:.2f}..{FACE_BACK + FACE_T:.2f} in ahead of the axles' middle "
           f"({FACE_BACK + FACE_T - FRAME_FRONT:.2f} in ahead of the frame's front)")
-    print(f"face spans {RAIL_IN:.2f}..{OUTER_U:.2f} in from the centre line; the outer plate starts at {PLATE_IN_FACE:.2f}")
+    print(f"face spans {RAIL_IN:.2f}..{OUTER_U:.2f} in from the centre line, its end cut at {PLATE_ANGLE_DEG} degrees; "
+          f"the outer plate's flat part is at {PLATE_IN_FACE:.2f}")
     for side, mirror in (("right", False), ("left", True)):
         wp = cq.Workplane("XY").add(solid)
         wp = wp.mirror("YZ") if mirror else wp

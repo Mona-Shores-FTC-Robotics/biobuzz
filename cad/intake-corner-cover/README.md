@@ -6,17 +6,18 @@ a flat face, not the drive wheel, a screw end or a frame edge. The slanted plate
 
 ![the right cover](cover_right.png)
 
-`cover_right` and `cover_left` are mirror images: one flat plate, 4 mm thick, 2.69 in wide and 2.05 in tall, across
-the front of the wheel well. It does not touch the outer wheel plate, which on the robot is angled at its front (a
-goBILDA part no longer sold, not in the CAD): the cover stops 0.06 in short of where that plate's flat part is, and
-the robot gets no wider.
+`cover_right` and `cover_left` are mirror images: one flat plate, 4 mm thick, 2.59 in wide and 2.05 in tall, across
+the front of the wheel well. It does not touch the outer wheel plate, which on the robot runs on forward to the
+corner wheel and bends in toward the centre line by 10 to 20 degrees (a goBILDA part no longer sold, not in the
+CAD). The cover's outboard end is cut at 20 degrees to lie along that plate; if the plate is nearer 10 degrees there
+is a 0.1 in gap, far too small for a ball. The robot gets no wider.
 
 ## It is drawn from the CAD, not from the robot
 
 The corner wheel, its servo, the angled outer plate and the screws in the pocket are not in the Onshape model, so
 the first print is the fit check. It takes about 25 minutes lying flat. Then, at the top of `parts.py`:
 
-- the outer plate angles in and the cover is too wide: lower `OUTER_U` (or trim the print's outboard end);
+- the cover hits the outer plate, or the gap to it is wide: change `PLATE_ANGLE_DEG` (or trim the print's end);
 - something is in the way (the servo, a screw end): add its box to `NOTCH`;
 
 and run `python3 cad/intake-corner-cover/parts.py` again.
