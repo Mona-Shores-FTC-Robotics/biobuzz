@@ -205,6 +205,10 @@ public class BasicDriveTeleOp extends RobotOpMode {
     private final FeedHold fullHold = new FeedHold();
     /** A fire waits while our end's CELL is seen down ({@link TeleOpConfig#holdFireAtDownCell}). */
     private final FeedHold cellHold = new FeedHold();
+    /** The at-speed gate's give-up ({@link TeleOpConfig#atSpeedGiveUpS}). */
+    private final SpeedGiveUp speedGiveUp = new SpeedGiveUp();
+    /** This loop's purple light: a held fire waiting for, or feeding without, launch speed ({@link #speedLight()}). */
+    private boolean speedLightShown;
     /** The practice readout (TeleOpConfig.practiceReadout): pick-ups and cycles timed as they end. */
     private CycleReadout readout;
     /** The driver's fire went down this loop: the moment the match log's "fire (driver's …" line marks. */
@@ -1693,8 +1697,21 @@ public class BasicDriveTeleOp extends RobotOpMode {
         // the arc, on every robot, while the arc turn brings it there (ArcTurn). It is not a refusal:
         // no rumble, no refusal line, no light.
         boolean arcWaiting = arcTurning && outsideArc;
-        boolean open = gates.enforcedOpen(TeleOpConfig.enforceAtSpeedGate, enforceAim)
-                && (!spunUpByFire || robot.launcher.atSpeed()) && !arcBlocked && !arcWaiting;
+        // The at-speed gate gives up after TeleOpConfig.atSpeedGiveUpS (SpeedGiveUp), except for a
+        // press that spun the launcher up from idle.
+        boolean atSpeed = robot.launcher.atSpeed();
+        boolean speedGaveUp = speedGiveUp.update(fireHeld, atSpeed,
+                TeleOpConfig.enforceAtSpeedGate && launcherOwner.spinning() && !spunUpByFire,
+                System.nanoTime() / 1e9, TeleOpConfig.atSpeedGiveUpS);
+        if (speedGiveUp.justGaveUp()) {
+            log.event(String.format(Locale.US,
+                    "fire: launcher not at speed after %.2f s held, feeding anyway: left %.0f, right %.0f, target %.0f ticks/s",
+                    TeleOpConfig.atSpeedGiveUpS, robot.launcher.leftTicksPerSecond(),
+                    robot.launcher.rightTicksPerSecond(), robot.launcher.target()));
+        }
+        boolean speedOk = atSpeed || speedGaveUp;
+        boolean open = gates.enforcedOpen(TeleOpConfig.enforceAtSpeedGate && !speedGaveUp, enforceAim)
+                && (!spunUpByFire || atSpeed) && !arcBlocked && !arcWaiting;
         // The drive team's two optional rules (FeedHold), each holding a feed's start for at most
         // its give-up time: a full lane, and our end's CELL not seen down.
         double holdNowS = System.nanoTime() / 1e9;
@@ -1712,12 +1729,12 @@ public class BasicDriveTeleOp extends RobotOpMode {
         // Square: only on the camera's range, with the turret on the CELL and at launch speed (HiveFace).
         if (squareFires) {
             open = open && HiveFace.mayFeed(squareShoots(), squareCameraRange,
-                    gates.verdict(FireGates.Gate.AIM_ON_TARGET) == FireGates.Verdict.PASS, robot.launcher.atSpeed());
+                    gates.verdict(FireGates.Gate.AIM_ON_TARGET) == FireGates.Verdict.PASS, speedOk);
         }
         // Circle alone in LOCKED: the feed waits until the robot is on the CELL and at speed.
         if (circleAimShot()) {
             open = CirclePress.mayFeed(CirclePress.Kind.AIM_AND_FIRE, open,
-                    gates.verdict(FireGates.Gate.AIM_ON_TARGET), robot.launcher.atSpeed());
+                    gates.verdict(FireGates.Gate.AIM_ON_TARGET), speedOk);
         }
         if (pressed) {
             log.event(fireLine(open));
@@ -1763,6 +1780,10 @@ public class BasicDriveTeleOp extends RobotOpMode {
         if (arcBlocked && feed == FeederSubsystem.State.FEED) feed = FeederSubsystem.State.IDLE;
         // The match is over (MatchEnd): nothing feeds, not a press, a Square shot or an unjam.
         if (launchingEnded()) feed = FeederSubsystem.State.IDLE;
+        // Purple: a held fire waiting for launch speed, or feeding without it after the give-up. A
+        // normal volley's dips, with the feed going and the gate not given up, show nothing.
+        speedLightShown = fireHeld && launcherOwner.spinning() && !atSpeed
+                && (feed != FeederSubsystem.State.FEED || speedGaveUp);
         switch (feed) {
             case FEED:
                 robot.feeder.feed();
@@ -1830,6 +1851,12 @@ public class BasicDriveTeleOp extends RobotOpMode {
     @Override
     protected ArcLight.State arcLight() {
         return arcLightShown;
+    }
+
+    /** The at-speed part of the robot's indicator light: purple, decided in {@link #fire()}. */
+    @Override
+    protected boolean speedLight() {
+        return speedLightShown;
     }
 
     /**

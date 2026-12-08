@@ -724,6 +724,7 @@ public abstract class RobotOpMode extends OpMode {
      * bright when empty), else the alliance;
      * after PLAY orange flashing for a fire held behind the turret's firing arc, the alliance's colour
      * flashing while an Auto waits for the human player's NECTAR, green when full,
+     * purple flashing while a held fire waits for launch speed or feeds without it ({@link #speedLight()}),
      * orange while the shot is behind the arc ({@link #arcLight()}), white once a feed or an eject has emptied
      * the lane by the gate beam, until a piece comes in ({@link EmptyLight}), else off.
      */
@@ -734,7 +735,7 @@ public abstract class RobotOpMode extends OpMode {
                 robot.colorSensor.full(), setup.alliance(),
                 arc == ArcLight.State.ORANGE || arc == ArcLight.State.FLASH, arc == ArcLight.State.FLASH,
                 arc == ArcLight.State.PULSE, !init && robot.indicator.nectarCueOn(),
-                !init && emptyLight.white()));
+                !init && emptyLight.white(), !init && speedLight()));
     }
 
     /**
@@ -760,6 +761,14 @@ public abstract class RobotOpMode extends OpMode {
      */
     protected ArcLight.State arcLight() {
         return ArcLight.State.NONE;
+    }
+
+    /**
+     * A held fire waiting for launch speed, or feeding without it after the give-up
+     * ({@code SpeedGiveUp}): the light flashes purple. False unless the OpMode fires ({@code BasicDriveTeleOp}).
+     */
+    protected boolean speedLight() {
+        return false;
     }
 
     /**

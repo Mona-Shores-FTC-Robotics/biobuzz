@@ -150,6 +150,16 @@ public final class TeleOpConfig {
     public static boolean enforceAtSpeedGate = true;
 
     /**
+     * The at-speed gate gives up ({@link SpeedGiveUp}): a fire held with the launcher spinning but not
+     * at speed waits at most this long, s, then feeds anyway for the rest of the press, and the light
+     * flashes purple while it waits or feeds slow. Mentor, 8 Dec 2026, from 7 Dec's right-flywheel
+     * stalls (both robots, turret left, the wheel overshooting for 6 s after): the robot must never
+     * sit on a held Circle. A press that spun the launcher up from idle still waits for speed. NaN or
+     * negative: waits as long as held (the gate as before).
+     */
+    public static double atSpeedGiveUpS = 0.5;
+
+    /**
      * Enforce the aim gate: a feed starts only with the aim within {@link #aimToleranceDeg}, for
      * every Circle press (and always for one that turns the robot, {@code CirclePress}). The aim is the camera's when it saw our
      * CELL in the last {@code TurretAimer.SIGHTING_FRESH_MS}, else odometry's; with neither it is

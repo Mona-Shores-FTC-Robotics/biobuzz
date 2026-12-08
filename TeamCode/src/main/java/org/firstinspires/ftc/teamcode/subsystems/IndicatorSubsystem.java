@@ -30,6 +30,10 @@ import org.firstinspires.ftc.teamcode.util.Throttle;
  *       shoots into itself)</td></tr>
  *   <tr><td>After PLAY, Circle's arc turn has just started ({@code ArcTurn})</td><td>orange, one solid
  *       pulse of {@link #ARC_TURN_PULSE_MS}</td><td>lets the robot turn itself</td></tr>
+ *   <tr><td>After PLAY, a fire held with the launcher spinning but not at launch speed: waiting for it,
+ *       or feeding without it once {@code TeleOpConfig.atSpeedGiveUpS} has passed ({@code SpeedGiveUp})</td>
+ *       <td>purple, flashing</td><td>knows the launcher is slow (a flywheel stalled or recovering) and the
+ *       shot may go short; nothing to do, the robot fires after half a second (mentor, 8 Dec 2026)</td></tr>
  *   <tr><td>After PLAY, an Auto calls for the human player's NECTAR ({@code CallNectar}, as the robot
  *       starts turning its intake to the LOADING ZONE, until its {@code CatchNectar} hold ends)</td><td>the
  *       alliance's colour, flashing at 2 Hz, then 4 Hz from {@link #NECTAR_FAST_AFTER_MS} into the hold</td><td>the
@@ -64,6 +68,8 @@ public class IndicatorSubsystem implements Subsystem {
     /** From the same goBILDA chart (orange, 0.333); not yet checked against the light. */
     public static double ORANGE = 0.333;
     public static double BLUE = 0.611;
+    /** Violet, from the same goBILDA chart; not yet checked against the light. */
+    public static double PURPLE = 0.722;
     public static double WHITE = 1.0;
     /** A flashing signal is on this long, then off as long, ms. 250 is 2 Hz, well under the 5 Hz the manual frowns on. */
     public static double FLASH_MS = 250;
@@ -82,7 +88,9 @@ public class IndicatorSubsystem implements Subsystem {
         /** The same on blue. */
         NECTAR_CUE_BLUE,
         /** The lane is empty, by the gate beam ({@code Robot.laneEmptyByBeam}): white, steady. */
-        EMPTY
+        EMPTY,
+        /** A fire held with the launcher not at speed, waiting for it or feeding without it ({@code SpeedGiveUp}): purple, flashing. */
+        FIRE_NOT_AT_SPEED
     }
 
     /**
@@ -241,6 +249,19 @@ public class IndicatorSubsystem implements Subsystem {
         return !init && empty && signal == Signal.OFF ? Signal.EMPTY : signal;
     }
 
+    /**
+     * The same, with a fire held and the launcher not at speed after PLAY: below the firing arc's
+     * flash and pulse, above the NECTAR cue, a full lane and the rest (mentor, 8 Dec 2026).
+     *
+     * @param notAtSpeed a held fire waits for launch speed or feeds without it ({@code SpeedGiveUp})
+     */
+    public static Signal choose(boolean init, boolean warnings, boolean full, Alliance alliance,
+                                boolean outsideArc, boolean firingThere, boolean arcTurnPulse,
+                                boolean nectarCue, boolean empty, boolean notAtSpeed) {
+        if (!init && notAtSpeed && !(outsideArc && firingThere) && !arcTurnPulse) return Signal.FIRE_NOT_AT_SPEED;
+        return choose(init, warnings, full, alliance, outsideArc, firingThere, arcTurnPulse, nectarCue, empty);
+    }
+
     /** What the light shows from the next {@link #update()}. */
     public void show(Signal signal) {
         this.signal = signal == null ? Signal.OFF : signal;
@@ -273,6 +294,7 @@ public class IndicatorSubsystem implements Subsystem {
             case OUTSIDE_ARC: return ORANGE;
             case ARC_TURN: return ORANGE;
             case FIRING_OUTSIDE_ARC: return flashOn(nowMs) ? ORANGE : OFF;
+            case FIRE_NOT_AT_SPEED: return flashOn(nowMs) ? PURPLE : OFF;
             case ALLIANCE_RED: return RED;
             case ALLIANCE_BLUE: return BLUE;
             default: return OFF;
