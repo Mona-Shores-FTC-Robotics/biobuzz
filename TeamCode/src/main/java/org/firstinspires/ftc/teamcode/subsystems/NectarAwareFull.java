@@ -7,23 +7,21 @@ package org.firstinspires.ftc.teamcode.subsystems;
  * did 7 of 13, 1 POLLEN + 2 NECTAR 12 of 14. So:
  * <ul>
  *   <li>No NECTAR in the lane (the tracker's slots): the back beam's full stands, as before.</li>
- *   <li>NECTAR in the lane: the back beam's full stands only with a sign of a 4th piece: the tracker counts 4; or the
- *       intake's front beam has seen 4 pieces come in since the lane was last let out (counting from what the tracker held
- *       then, so pieces streamed in during a feed are not lost); or, with 2 or more NECTAR, the front beam held
- *       {@link ColorSensorSubsystem#nectarFrontHoldS} (a 4-stack with 2 NECTAR reaches it: 23 of 25 on 20245, 5 to 7 Dec).</li>
+ *   <li>NECTAR in the lane: the back beam's full stands only with a sign of a 4th piece: the tracker counts 4; or, with 2 or
+ *       more NECTAR, the intake's front beam held {@link ColorSensorSubsystem#nectarFrontHoldS} (a 4-stack with 2 NECTAR
+ *       reaches it: 20 of 21 on 20245, 5 to 7 Dec).</li>
  * </ul>
- * A NECTAR the tracker misses leaves the back beam's full as it was; a NECTAR it imagines asks for a 4th, which the front
- * beam's count still gives. Pure: no hardware, no allocation.
+ * The front beam's own count of pieces in is not used: replayed over 20245's 5 to 7 Dec loads it counted too many (a ball
+ * rocking in the beam), and left 36 of 64 NECTAR false fulls; the tracker's count left 2. With 1 NECTAR neither the front
+ * beam nor the entrance sensor resting on a piece tells 3 from 4 (a piece at rest 35 of 67 loads of 3, 31 of 81 of 4).
+ * A NECTAR the tracker misses leaves the back beam's full as it was; a NECTAR it imagines asks for a 4th, which the
+ * tracker's count still gives. Pure: no hardware, no allocation.
  */
 public final class NectarAwareFull {
 
-    private boolean wasReleased;
-    private int base;
-    private int frontPassesAtBase;
-    private boolean started;
-    /** Why the last step said what it said: 0 back beam clear, 1 no NECTAR, 2 tracker 4, 3 front count 4, 4 front held, 5 waiting. */
+    /** Why the last step said what it said: 0 back beam clear, 1 no NECTAR, 2 tracker 4, 4 front held, 5 waiting. */
     private int why = 1;
-    private int lastCount, lastSeen;
+    private int lastCount;
 
     /**
      * One loop.
@@ -31,24 +29,11 @@ public final class NectarAwareFull {
      * @param backFull     the back beam's own full (blocked its hold time)
      * @param nectar       NECTAR pieces in the tracker's slots
      * @param trackerCount pieces the tracker counts in the lane
-     * @param frontPasses  the front beam's pieces so far (a running count)
-     * @param frontHeldS   how long the front beam has been blocked now, s (0 when clear)
-     * @param released     the lane is being let out now: the feed gate open, or an eject
+     * @param frontHeldS   how long the intake's front beam has been blocked now, s (0 when clear)
      * @param frontHoldS   the front beam's hold for a 2-NECTAR stack's 4th, s; NaN or negative: never
      * @return whether the lane is full
      */
-    public boolean step(boolean backFull, int nectar, int trackerCount, int frontPasses, double frontHeldS,
-                        boolean released, double frontHoldS) {
-        if (!started || (wasReleased && !released)) {
-            base = Math.max(0, trackerCount);
-            frontPassesAtBase = frontPasses;
-            started = true;
-        }
-        if (released) {
-            base = 0;
-            frontPassesAtBase = frontPasses;
-        }
-        wasReleased = released;
+    public boolean step(boolean backFull, int nectar, int trackerCount, double frontHeldS, double frontHoldS) {
         if (!backFull) {
             why = 0;
             return false;
@@ -57,13 +42,8 @@ public final class NectarAwareFull {
             why = 1;
             return true;
         }
-        int seen = base + Math.max(0, frontPasses - frontPassesAtBase);
         if (trackerCount >= 4) {
             why = 2;
-            return true;
-        }
-        if (seen >= 4) {
-            why = 3;
             return true;
         }
         if (nectar >= 2 && frontHoldS >= 0 && frontHeldS >= frontHoldS) {
@@ -72,7 +52,6 @@ public final class NectarAwareFull {
         }
         why = 5;
         lastCount = trackerCount;
-        lastSeen = seen;
         return false;
     }
 
@@ -82,10 +61,8 @@ public final class NectarAwareFull {
             case 0: return "the back beam clear";
             case 1: return "no NECTAR: the back beam";
             case 2: return "NECTAR in: the tracker counts 4";
-            case 3: return "NECTAR in: 4 pieces in by the front beam";
             case 4: return "2 NECTAR in: the front beam held";
-            default: return String.format(java.util.Locale.US,
-                    "NECTAR in, the back beam blocked: waiting for a 4th (%d counted, %d by the front beam)", lastCount, lastSeen);
+            default: return "NECTAR in, the back beam blocked: waiting for a 4th (" + lastCount + " counted)";
         }
     }
 

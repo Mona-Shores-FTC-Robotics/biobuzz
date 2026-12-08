@@ -188,8 +188,8 @@ public class ColorSensorSubsystem implements Subsystem {
 
     /**
      * With {@link #intakeBackCallsFull} on: full by what the lane holds ({@link NectarAwareFull}; mentor, 8 Dec 2026). With
-     * NECTAR in the tracker's slots the back beam's full needs a sign of a 4th piece too (the tracker counting 4, 4 pieces in
-     * by the front beam, or with 2 NECTAR the front beam held {@link #nectarFrontHoldS}): three pieces with NECTAR among them
+     * NECTAR in the tracker's slots the back beam's full needs a sign of a 4th piece too (the tracker counting 4, or with 2
+     * NECTAR the intake's front beam held {@link #nectarFrontHoldS}; never the front beam's own count, which counts too many): three pieces with NECTAR among them
      * already reach the back beam. POLLEN only: the back beam alone, as before. Needs the intake's front beam; {@code Robot}
      * fails loudly without it. Off (the shared value): the back beam alone, whatever the lane holds.
      */
@@ -651,9 +651,7 @@ public class ColorSensorSubsystem implements Subsystem {
         if (nectarAwareFull && intakeBackBeam != null) {
             nectarAwareFullNow = nectarAware.step(beamFull(intakeBackBeam, backHoldS(gateBall == null || gateBall.getAsBoolean(),
                             intakeBackFullHoldS, intakeBackFullNoGateS)), nectarInLane(), lane.count(),
-                    intakeFrontBeam == null ? 0 : intakeFrontBeam.passes(),
-                    intakeFrontBeam == null ? 0.0 : intakeFrontBeam.blockedForMs() / 1000.0,
-                    ejecting || feeding.getAsBoolean(), nectarFrontHoldS);
+                    intakeFrontBeam == null ? 0.0 : intakeFrontBeam.blockedForMs() / 1000.0, nectarFrontHoldS);
         }
         boolean presentNow = anyPiecePresent();
         if (presentNow) pieceLastSeenMs = nowMs;

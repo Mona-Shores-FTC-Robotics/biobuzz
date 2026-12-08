@@ -13,55 +13,44 @@ public class NectarAwareFullTest {
     @Test
     public void pollenOnlyTheBackBeamDecidesAsBefore() {
         NectarAwareFull f = new NectarAwareFull();
-        assertFalse(f.step(false, 0, 3, 3, 0, false, HOLD));
-        assertTrue("4 POLLEN: the back beam held", f.step(true, 0, 3, 3, 0, false, HOLD));
+        assertFalse(f.step(false, 0, 3, 0, HOLD));
+        assertTrue("4 POLLEN: the back beam held", f.step(true, 0, 3, 0, HOLD));
     }
 
     @Test
-    public void threeWithNectarInTheBackBeamIsNotFull() {
+    public void threeWithNectarInTheBackBeamWaitsForTheTrackersFourth() {
         NectarAwareFull f = new NectarAwareFull();
-        f.step(false, 0, 0, 0, 0, false, HOLD);             // empty lane
-        // 1 POLLEN + 2 NECTAR: three in by the front beam, the 3rd sits in the back beam
-        assertFalse(f.step(true, 2, 3, 3, 0, false, HOLD));
+        // 2 POLLEN + 1 NECTAR: the 3rd sits in the back beam
+        assertFalse(f.step(true, 1, 3, 0, HOLD));
         assertTrue(f.vetoing());
-        // the 4th comes in past the front beam
-        assertTrue(f.step(true, 2, 3, 4, 0, false, HOLD));
+        // the tracker counts the 4th
+        assertTrue(f.step(true, 1, 4, 0, HOLD));
         assertFalse(f.vetoing());
     }
 
     @Test
-    public void theTrackerCountingFourIsEnough() {
+    public void oneNectarAndTheFrontBeamHeldIsNotEnough() {
         NectarAwareFull f = new NectarAwareFull();
-        f.step(false, 0, 0, 0, 0, false, HOLD);
-        assertTrue(f.step(true, 1, 4, 2, 0, false, HOLD));
+        assertFalse(f.step(true, 1, 3, 5.0, HOLD));
     }
 
     @Test
     public void twoNectarAndTheFrontBeamHeldIsTheFourth() {
         NectarAwareFull f = new NectarAwareFull();
-        f.step(false, 0, 0, 0, 0, false, HOLD);
-        assertFalse("1 NECTAR: the front beam held is not enough", f.step(true, 1, 3, 3, 0.8, false, HOLD));
-        assertTrue("2 NECTAR: a 4th resting in the front beam", f.step(true, 2, 3, 3, 0.6, false, HOLD));
+        assertFalse("held too briefly: a piece passing", f.step(true, 2, 3, 0.3, HOLD));
+        assertTrue("2 NECTAR: a 4th resting in the front beam", f.step(true, 2, 3, 0.6, HOLD));
     }
 
     @Test
-    public void piecesLeftAfterAFeedCountTowardTheFour() {
+    public void aNegativeHoldNeverCallsFullByTheFrontBeam() {
         NectarAwareFull f = new NectarAwareFull();
-        f.step(false, 0, 0, 0, 0, false, HOLD);
-        f.step(false, 0, 2, 10, 0, true, HOLD);             // feeding, pieces streaming in and out
-        f.step(false, 1, 2, 12, 0, false, HOLD);            // gate shut: the tracker holds 2
-        assertFalse(f.step(true, 1, 3, 13, 0, false, HOLD)); // one more in: 3
-        assertTrue(f.step(true, 1, 3, 14, 0, false, HOLD));  // and another: 4
+        assertFalse(f.step(true, 2, 3, 10.0, -1));
+        assertFalse(f.step(true, 2, 3, 10.0, Double.NaN));
     }
 
     @Test
-    public void anEjectStartsTheCountAgain() {
+    public void theBackBeamClearIsNeverFull() {
         NectarAwareFull f = new NectarAwareFull();
-        f.step(false, 0, 0, 0, 0, false, HOLD);
-        f.step(false, 1, 3, 3, 0, false, HOLD);
-        f.step(false, 0, 0, 3, 0, true, HOLD);              // eject
-        f.step(false, 0, 0, 3, 0, false, HOLD);
-        assertFalse(f.step(true, 1, 2, 6, 0, false, HOLD)); // 3 in since: not 4
-        assertTrue(f.step(true, 1, 2, 7, 0, false, HOLD));
+        assertFalse(f.step(false, 2, 4, 10.0, HOLD));
     }
 }
