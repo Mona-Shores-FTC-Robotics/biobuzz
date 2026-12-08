@@ -2827,7 +2827,7 @@ public final class AutoSim {
          * PickFlower, as the robot's {@code FlowerPicker.command} runs it from an Auto: the nearest FLOWER on the
          * robot's own half within {@code maxRangeIn}; a square-up onto that FLOWER's line, facing it, at the distance
          * the Auto's drive stopped (held between {@code minAutoStartIn} and {@code approachStandoffIn}); a push in
-         * to {@code contactStandoffIn}, the intake on, a dwell until full or {@code atFlowerCapMs()}, and a drive back to the
+         * to {@code FlowerPicker.contactStandoffIn(flower)}, the intake on, a dwell until full or {@code atFlowerCapMs()}, and a drive back to the
          * squared-up spot. It refuses, doing nothing, where the robot does ({@code FlowerPicker.squareUpRefusal}).
          * Rule and numbers are read from FlowerPicker, never copied. Whether pieces come out is the extractor's
          * model ({@link #extractor}), as for a path an Auto draws to a FLOWER. A design with the intake at the back
@@ -2893,7 +2893,7 @@ public final class AutoSim {
                             return;
                         }
                         Pose sq = FlowerPicker.squareUpPose(flower, here, FlowerPicker.autoSquareUp.minAutoStartIn, FlowerPicker.lineUp.approachStandoffIn);
-                        Pose in = FlowerFieldPoints.standoff(flower, FlowerPicker.push.contactStandoffIn);
+                        Pose in = FlowerFieldPoints.standoff(flower, FlowerPicker.contactStandoffIn(flower));
                         square[0] = new Pose(sq.x(), sq.y(), sq.heading() - flip);
                         contact[0] = new Pose(in.x(), in.y(), in.heading() - flip);
                         intakeBefore[0] = intakeEnabled;

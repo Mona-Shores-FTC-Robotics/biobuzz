@@ -15,6 +15,24 @@ public class FlowerPickerTest {
 
     private static final double EPS = 1e-9;
 
+    /** Each FLOWER's push depth comes from its own wall's number: side wall or end wall. */
+    @Test
+    public void standoffIsPerWall() {
+        double side = FlowerPicker.push.contactStandoffIn, end = FlowerPicker.push.endWallStandoffIn;
+        try {
+            FlowerPicker.push.contactStandoffIn = 10.0;
+            FlowerPicker.push.endWallStandoffIn = 9.0;
+            assertEquals(10.0, FlowerPicker.contactStandoffIn(FlowerFieldPoints.RED_WALL), EPS);
+            assertEquals(10.0, FlowerPicker.contactStandoffIn(FlowerFieldPoints.BLUE_WALL), EPS);
+            assertEquals(9.0, FlowerPicker.contactStandoffIn(FlowerFieldPoints.RED_SCORING), EPS);
+            assertEquals(9.0, FlowerPicker.contactStandoffIn(FlowerFieldPoints.BLUE_AUDIENCE), EPS);
+            assertEquals("no FLOWER: the side wall's", 10.0, FlowerPicker.contactStandoffIn(null), EPS);
+        } finally {
+            FlowerPicker.push.contactStandoffIn = side;
+            FlowerPicker.push.endWallStandoffIn = end;
+        }
+    }
+
     /** Facing +y at the contact point (10, 20): a robot 5 in short is -5 along, 3 in beyond is +3. */
     @Test
     public void alongTrackIsNegativeBeforeTheContactPoint() {

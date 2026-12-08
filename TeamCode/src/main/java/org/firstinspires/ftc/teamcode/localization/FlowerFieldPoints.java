@@ -75,6 +75,14 @@ public final class FlowerFieldPoints {
     private FlowerFieldPoints() {
     }
 
+    /**
+     * Whether this FLOWER is on a side wall (the WALL FLOWERs, picked facing along x), not an end wall (red
+     * SCORING, blue AUDIENCE, picked facing along y).
+     */
+    public static boolean onSideWall(Flower flower) {
+        return Math.abs(Math.cos(flower.facingRad)) > 0.5;
+    }
+
     /** The FLOWER whose centre is nearest (x, y) and within {@code maxRangeIn}, or null. */
     public static Flower nearest(double x, double y, double maxRangeIn) {
         Flower best = null;
