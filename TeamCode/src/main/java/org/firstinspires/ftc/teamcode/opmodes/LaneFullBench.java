@@ -63,6 +63,8 @@ public class LaneFullBench extends RobotOpMode {
     /** Per count 1..4: samples taken, and of those how many the rule said FULL. */
     private final int[] samples = new int[MAX_IN + 1];
     private final int[] fullSeen = new int[MAX_IN + 1];
+    /** Of those, how many the full-spot sensor saw a ball under it at some point: where should a second sensor be? */
+    private final int[] fullSpotSeen = new int[MAX_IN + 1];
     /** Of those, how many the entrance sensor alone said FULL: with the full-spot sensor calling full, to compare. */
     private final int[] entranceSeen = new int[MAX_IN + 1];
     /** Per count, the longest a ball sat under the sensor while taking in, ms, over all samples. */
@@ -73,6 +75,7 @@ public class LaneFullBench extends RobotOpMode {
     /** While at this count: the rule said FULL at some point, and the longest hold. */
     private boolean fullNow;
     private boolean entranceNow;
+    private boolean fullSpotNow;
     private double holdNowMs;
 
     private boolean intakeOn;
@@ -124,6 +127,7 @@ public class LaneFullBench extends RobotOpMode {
         LaneFull lane = robot.colorSensor.laneFull();
         fullNow |= robot.colorSensor.full();
         entranceNow |= robot.colorSensor.entranceFull();
+        fullSpotNow |= fullSpotPresent();
         holdNowMs = Math.max(holdNowMs, lane.heldWhileIntakingMs());
 
         if (gamepad1.dpad_up && !upWas && truth < MAX_IN) setTruth(truth + 1, true);
@@ -181,6 +185,7 @@ public class LaneFullBench extends RobotOpMode {
         truth = next;
         fullNow = robot.colorSensor.full();
         entranceNow = robot.colorSensor.entranceFull();
+        fullSpotNow = fullSpotPresent();
         holdNowMs = robot.colorSensor.laneFull().heldWhileIntakingMs();
         log.event("lane bench: " + truth + " in");
     }
@@ -190,10 +195,18 @@ public class LaneFullBench extends RobotOpMode {
         samples[n]++;
         if (fullNow) fullSeen[n]++;
         if (entranceNow) entranceSeen[n]++;
+        if (fullSpotNow) fullSpotSeen[n]++;
         longestHoldMs[n] = Math.max(longestHoldMs[n], holdNowMs);
         lastSample = String.format(Locale.US, "%d in: %s, longest hold %.0f ms%s", n, fullNow ? "FULL" : "not full", holdNowMs,
-                robot.colorSensor.usesFullSpot() ? " (the full spot calls it; entrance alone: " + (entranceNow ? "FULL" : "not full") + ")" : "");
+                robot.colorSensor.usesFullSpot() ? " (full spot " + ColorSensorSubsystem.fullSpotRole() + ": it " + (fullSpotNow ? "saw a ball" : "saw none")
+                        + "; entrance alone: " + (entranceNow ? "FULL" : "not full") + ")" : "");
         log.event("lane bench: " + lastSample + (verdictRight(n, fullNow) ? "" : " (WRONG)"));
+    }
+
+    /** The full-spot sensor sees a piece under it now; false without one. */
+    private boolean fullSpotPresent() {
+        LaneFull spot = robot.colorSensor.fullSpotLaneFull();
+        return spot != null && spot.present();
     }
 
     /** The rule is right at {@code n} in when it says FULL at 4 and only at 4. */
@@ -215,6 +228,11 @@ public class LaneFullBench extends RobotOpMode {
                 robot.colorSensor.alpha(), ColorSensorSubsystem.presentAbove, ColorSensorSubsystem.leaveBelow,
                 lane.present() ? String.format(Locale.US, "ball under it %.0f ms, %.0f ms of it intaking",
                         lane.presentForMs(), lane.heldWhileIntakingMs()) : "nothing under it"));
+        if (robot.colorSensor.usesFullSpot()) {
+            display.line(String.format(Locale.US, "Full spot (%s) %.3f (ball above %.2f) · %s",
+                    ColorSensorSubsystem.fullSpotRole(), robot.colorSensor.fullSpotAlpha(), ColorSensorSubsystem.fullSpotPresentAbove,
+                    fullSpotPresent() ? "<b>ball under it</b>" : "nothing under it"));
+        }
         display.line(String.format(Locale.US, "Full after %.1f s held · intake %s%s · %.1f A · lane count %d",
                 ColorSensorSubsystem.fullHoldS, intakeOn ? "ON" : "off",
                 robot.intake.holdingForFull() ? " (holding: full)" : "", robot.intake.currentAmps(),
@@ -229,7 +247,8 @@ public class LaneFullBench extends RobotOpMode {
             display.status(n + " in", right == samples[n] ? Display.Level.OK : Display.Level.WARN,
                     String.format(Locale.US, "FULL %d of %d · longest hold %.0f ms%s", fullSeen[n], samples[n], longestHoldMs[n],
                             robot.colorSensor.usesFullSpot()
-                                    ? String.format(Locale.US, " · entrance alone %d of %d", entranceSeen[n], samples[n]) : ""));
+                                    ? String.format(Locale.US, " · full spot saw a ball %d of %d · entrance alone %d of %d",
+                                            fullSpotSeen[n], samples[n], entranceSeen[n], samples[n]) : ""));
         }
         display.line("Last: " + lastSample);
         display.line(String.format(Locale.US, "5th by the beams: seen %d, backed out %d%s", fifthsSeen, fifthsOut,

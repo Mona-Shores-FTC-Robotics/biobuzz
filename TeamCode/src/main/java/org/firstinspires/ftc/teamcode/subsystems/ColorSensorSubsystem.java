@@ -536,8 +536,8 @@ public class ColorSensorSubsystem implements Subsystem {
                 : String.format(Locale.US, "answering: %s, gain %.1f", summary(), sensor.getGain());
         if (fullSpotSensor != null) {
             atInit += fullSpotAllZero()
-                    ? "; the full spot (calls full) reads all zero: unplugged, or not on its bus"
-                    : String.format(Locale.US, "; the full spot (calls full) answering, brightness %.3f", fullSpotAlpha);
+                    ? "; the full spot (" + fullSpotRole() + ") reads all zero: unplugged, or not on its bus"
+                    : String.format(Locale.US, "; the full spot (%s) answering, brightness %.3f", fullSpotRole(), fullSpotAlpha);
         }
         if (busSpeed != null) atInit += "; " + busSpeed;
     }
@@ -745,7 +745,15 @@ public class ColorSensorSubsystem implements Subsystem {
         return laneFull.full();
     }
 
-    /** Whether the full-spot sensor calls full ({@link #fullSpotCallsFull}, and the sensor found at construction). */
+    /**
+     * What the full-spot sensor does: "calls full", or "logged only" where the intake's back beam calls full and the colour
+     * sensors do not back it up ({@link #intakeBackCallsFull} on, {@link #colourBacksUpBeam} off).
+     */
+    public static String fullSpotRole() {
+        return intakeBackCallsFull && !colourBacksUpBeam ? "logged only" : "calls full";
+    }
+
+    /** Whether the full-spot sensor is read ({@link #fullSpotCallsFull}, and the sensor found at construction). */
     public boolean usesFullSpot() {
         return fullSpotSensor != null;
     }
