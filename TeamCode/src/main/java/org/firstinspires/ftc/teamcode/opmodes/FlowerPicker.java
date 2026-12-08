@@ -161,6 +161,13 @@ public final class FlowerPicker extends GrabRoutine {
          */
         public double endWallStandoffIn = 9.0;
         /**
+         * An Auto's pick at a side-wall (WALL) FLOWER aims this far to the robot's right of the FLOWER's centre,
+         * inches (negative: left): its square-up, push and back-out all run on that line instead. 1.5 (mentor,
+         * 8 Dec 2026), to try on R-Solo's WALL pick; 0 puts it back on the centre. The button and the end-wall
+         * FLOWERs never move. The Visualizer and the simulator still draw the pick on the centre.
+         */
+        public double autoWallRightIn = 1.5;
+        /**
          * The push starts once the robot has slowed below this after the drive before it, inches/s: the
          * pick's hand-over speed. Pedro calls a path done at its parametric end and brakes in HOLD, with
          * the robot still rolling: 10 to 24 in/s in the 29 Oct to 2 Nov 2026 match logs, under 8 in/s
@@ -584,7 +591,7 @@ public final class FlowerPicker extends GrabRoutine {
 
         @Override
         public void started(Pose end) {
-            flower = nearest(end.x(), end.y(), true);
+            flower = aimedAt(nearest(end.x(), end.y(), true), true);
             lowered = false;
         }
 
@@ -623,6 +630,15 @@ public final class FlowerPicker extends GrabRoutine {
      * The FLOWER nearest ({@code x}, {@code y}) within {@link LineUp#maxRangeIn}, or null; with
      * {@code ownHalfOnly}, only one on the same side of the centre line (an Auto's rule).
      */
+    /**
+     * Where a pick at this FLOWER aims: in an Auto, a side-wall FLOWER moved {@link Push#autoWallRightIn} to the
+     * robot's right; otherwise the FLOWER itself. Null stays null.
+     */
+    static Flower aimedAt(Flower f, boolean auto) {
+        if (f == null || !auto || !FlowerFieldPoints.onSideWall(f)) return f;
+        return FlowerFieldPoints.shiftedRight(f, nn(push.autoWallRightIn));
+    }
+
     static Flower nearest(double x, double y, boolean ownHalfOnly) {
         Flower nearest = null;
         double best = nn(lineUp.maxRangeIn);
@@ -656,7 +672,7 @@ public final class FlowerPicker extends GrabRoutine {
         runningPushes = pushesFor(running);
         arrivals = 0;
         // The nearest in range; in an Auto, only one on the robot's own half (GrabRoutine).
-        flower = nearest(pose.x(), pose.y(), inAuto());
+        flower = aimedAt(nearest(pose.x(), pose.y(), inAuto()), inAuto());
         return flower == null ? null : flower.toString();
     }
 

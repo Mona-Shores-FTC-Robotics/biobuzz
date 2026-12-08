@@ -76,6 +76,17 @@ public final class FlowerFieldPoints {
     }
 
     /**
+     * The same FLOWER moved {@code rightIn} to the right of a robot facing it (along its wall; negative: to the
+     * left), keeping its name and facing: where a pick aims when it is meant to go in off the FLOWER's centre.
+     */
+    public static Flower shiftedRight(Flower flower, double rightIn) {
+        if (rightIn == 0.0 || Double.isNaN(rightIn)) return flower;
+        // A robot facing h has its right at h - 90°: (sin h, -cos h).
+        return new Flower(flower.name, flower.x + rightIn * Math.sin(flower.facingRad),
+                flower.y - rightIn * Math.cos(flower.facingRad), flower.facingRad);
+    }
+
+    /**
      * Whether this FLOWER is on a side wall (the WALL FLOWERs, picked facing along x), not an end wall (red
      * SCORING, blue AUDIENCE, picked facing along y).
      */
