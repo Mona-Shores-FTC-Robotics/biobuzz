@@ -162,11 +162,12 @@ public final class FlowerPicker extends GrabRoutine {
         public double endWallStandoffIn = 9.0;
         /**
          * An Auto's pick at a side-wall (WALL) FLOWER aims this far to the robot's right of the FLOWER's centre,
-         * inches (negative: left): its square-up, push and back-out all run on that line instead. 1.5 (mentor,
-         * 8 Dec 2026), to try on R-Solo's WALL pick; 0 puts it back on the centre. The button and the end-wall
+         * inches (negative: left): its square-up, push and back-out all run on that line instead. -1.5 (mentor,
+         * 8 Dec 2026), to try on R-Solo's WALL pick: 1.5 in toward the audience wall on red (y down), the same
+         * side of the FLOWER on blue (the field turned half a turn, so y up there); 0 puts it back on the centre. The button and the end-wall
          * FLOWERs never move. The Visualizer and the simulator still draw the pick on the centre.
          */
-        public double autoWallRightIn = 1.5;
+        public double autoWallRightIn = -1.5;
         /**
          * The push starts once the robot has slowed below this after the drive before it, inches/s: the
          * pick's hand-over speed. Pedro calls a path done at its parametric end and brakes in HOLD, with
