@@ -348,6 +348,13 @@ public final class RobotDifferences {
                     LaunchCards.firstLaunchAllFeedS = 4.0;
                 });
         differs(RobotIdentity.TEAM_20245,
+                "An Auto volley ends on the gate beam only after it has been clear 1.2 s, not 0.6: in the 7 Dec 23:19"
+                        + " Basic Drive (two volleys of 4 NECTAR) the balls passed the beam faster than the wheels took them"
+                        + " and waited their turn about 0.6 s apart, so the 4th ball's wheel dip came 0.82 and 0.68 s after"
+                        + " the beam last cleared; 0.6 s with the entrance quiet would have ended both feeds before it (by"
+                        + " 0.22 and 0.08 s). 1.2 s still ends them about 1 s before the 4 s backstop (mentor, 8 Dec 2026)",
+                () -> BeamBreakSubsystem.gateClearEmptyS = 1.2);
+        differs(RobotIdentity.TEAM_20245,
                 "The intake's back beam, where the 4th ball rests, calls full: the entrance colour sensor never holds the"
                         + " 4th ball, so 20245 almost never called full; the back beam read FULL before 26 of 31 volleys of 4 in"
                         + " the 6 Dec 2026 logs, and on 19429's bench the same beam held the 4th steady (mentor, 6 Dec 2026)",
