@@ -342,6 +342,12 @@ public final class RobotDifferences {
                         + " the 6 Dec 2026 logs, and on 19429's bench the same beam held the 4th steady (mentor, 6 Dec 2026)",
                 () -> ColorSensorSubsystem.intakeBackCallsFull = true);
         differs(RobotIdentity.TEAM_20245,
+                "A second colour sensor over the lane between the star wheels, about 5/8 in past the back beam toward the"
+                        + " intake (I2C bus 3), read and logged only: the back beam still calls full here and colourBacksUpBeam"
+                        + " is off, so nothing acts on it. To see whether it sees a ball with 4 in and never with 1 POLLEN +"
+                        + " 2 NECTAR, the NECTAR stacks that reach the back beam early (mentor, 8 Dec 2026)",
+                () -> ColorSensorSubsystem.fullSpotCallsFull = true);
+        differs(RobotIdentity.TEAM_20245,
                 "Full holds until the feed gate opens or an eject, as 19429's does: on 19429's bench of 6 Dec 2026 20:42"
                         + " the back beam dropped and came back about 60 times under a still 4th ball, and without the hold"
                         + " 20245's light and intake would follow each dropout (mentor, 7 Dec 2026)",

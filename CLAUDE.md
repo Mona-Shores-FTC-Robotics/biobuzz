@@ -67,7 +67,7 @@ Three layers, each written in exactly one place:
   (`beams.countingThroat()`), else the wheels' dip count, a beam behind the gate included. Anything that ends on, or subtracts, a launch reads that; `launcher.shots()` is the dip
   detector's own measurement (dip depth for the speed table, PIDF timing). With the lane beam fitted,
   `colorSensor.full()` needs the entrance colour sensor and the beam to agree. With
-  `ColorSensorSubsystem.fullSpotCallsFull` on (a robot's `RobotDifferences` line, 19429's from 1 Dec 2026), the second
+  `ColorSensorSubsystem.fullSpotCallsFull` on (a robot's `RobotDifferences` line, 19429's from 1 Dec 2026; 20245's from 8 Dec 2026, where the back beam calls full and it is read and logged only, `ColorSensorSubsystem.fullSpotRole()`), the second
   colour sensor over the 4th ball's resting place, the full spot (`DeviceNames.LANE_COLOR_SENSOR`, an optional device) calls full in the entrance
   sensor's place (with `ColorSensorSubsystem.fullSpotOrEntranceFull` on, either sensor's held
   piece is full; with `fullHoldsUntilFeed` on (both robots; 20245's from 7 Dec 2026), a full lane stays full until the feed gate opens, an eject, or neither
