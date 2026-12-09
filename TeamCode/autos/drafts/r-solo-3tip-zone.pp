@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "timestamp": "2026-12-09T06:30:34.000Z",
+  "timestamp": "2026-12-09T06:42:18.000Z",
   "startPoint": {
     "x": 55.6,
     "y": 7.7,
@@ -585,8 +585,8 @@
       "waitAfterName": "",
       "kind": "atomic",
       "endPoint": {
-        "x": 9.2,
-        "y": 18.0
+        "x": 7.0,
+        "y": 20.5
       },
       "controlPoints": [
         {
@@ -674,8 +674,8 @@
       "color": "#6b7280",
       "kind": "atomic",
       "endPoint": {
-        "x": 9.2,
-        "y": 18.0
+        "x": 7.0,
+        "y": 20.5
       },
       "controlPoints": [],
       "heading": {
@@ -686,7 +686,7 @@
     {
       "id": "l-g2wall",
       "color": "#4e79a7",
-      "name": "GARDEN to WALL_SHOT (turn to 0, side on the audience wall)",
+      "name": "GARDEN sweep: SOLO_GARDEN_WALL down onto the audience wall and along it to WALL_SHOT (intake at the wall)",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
@@ -694,60 +694,34 @@
       "waitAfterName": "",
       "kind": "atomic",
       "endPoint": {
-        "x": 40.0,
-        "y": 9.5
+        "x": 45.3,
+        "y": 9.8
       },
       "controlPoints": [
         {
-          "x": 24,
-          "y": 20
+          "x": 11.5,
+          "y": 9.8
         },
         {
-          "x": 32,
-          "y": 10
+          "x": 11.5,
+          "y": 9.8
+        },
+        {
+          "x": 13,
+          "y": 9.8
+        },
+        {
+          "x": 16,
+          "y": 9.8
+        },
+        {
+          "x": 20,
+          "y": 9.8
         }
       ],
       "heading": {
-        "type": "piecewise",
-        "startDeg": 270,
-        "endDeg": 360,
-        "degrees": 0,
-        "reverse": false,
-        "piecewiseHeading": {
-          "segments": [
-            {
-              "startProgress": 0,
-              "endProgress": 0.2,
-              "interpolationType": "constant",
-              "reversed": false,
-              "continueFromPrevious": false,
-              "parameters": {
-                "degrees": 270
-              }
-            },
-            {
-              "startProgress": 0.2,
-              "endProgress": 0.7,
-              "interpolationType": "linear",
-              "reversed": false,
-              "continueFromPrevious": false,
-              "parameters": {
-                "startDeg": 270,
-                "endDeg": 360
-              }
-            },
-            {
-              "startProgress": 0.7,
-              "endProgress": 1,
-              "interpolationType": "constant",
-              "reversed": false,
-              "continueFromPrevious": false,
-              "parameters": {
-                "degrees": 360
-              }
-            }
-          ]
-        }
+        "type": "constant",
+        "degrees": 270
       }
     },
     {
@@ -783,36 +757,8 @@
         }
       ],
       "heading": {
-        "type": "piecewise",
-        "startDeg": 360,
-        "endDeg": 270,
-        "degrees": 0,
-        "reverse": false,
-        "piecewiseHeading": {
-          "segments": [
-            {
-              "startProgress": 0,
-              "endProgress": 0.3,
-              "interpolationType": "linear",
-              "reversed": false,
-              "continueFromPrevious": false,
-              "parameters": {
-                "startDeg": 360,
-                "endDeg": 270
-              }
-            },
-            {
-              "startProgress": 0.3,
-              "endProgress": 1,
-              "interpolationType": "constant",
-              "reversed": false,
-              "continueFromPrevious": false,
-              "parameters": {
-                "degrees": 270
-              }
-            }
-          ]
-        }
+        "type": "constant",
+        "degrees": 270
       }
     },
     {
@@ -821,19 +767,19 @@
       "color": "#6b7280",
       "kind": "atomic",
       "endPoint": {
-        "x": 40.0,
-        "y": 9.5
+        "x": 45.3,
+        "y": 9.8
       },
       "controlPoints": [],
       "heading": {
         "type": "constant",
-        "degrees": 0
+        "degrees": 270
       }
     },
     {
       "id": "l-wall-scoop",
       "color": "#59a14f",
-      "name": "WALL_SHOT to WALL_SCOOP_END (along the audience wall, intake first)",
+      "name": "Sweep on along the audience wall, WALL_SHOT to WALL_SCOOP_END (intake at the wall)",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
@@ -842,12 +788,12 @@
       "kind": "atomic",
       "endPoint": {
         "x": 60.0,
-        "y": 9.5
+        "y": 9.8
       },
       "controlPoints": [],
       "heading": {
         "type": "constant",
-        "degrees": 0
+        "degrees": 270
       }
     },
     {
@@ -883,36 +829,8 @@
         }
       ],
       "heading": {
-        "type": "piecewise",
-        "startDeg": 360,
-        "endDeg": 270,
-        "degrees": 0,
-        "reverse": false,
-        "piecewiseHeading": {
-          "segments": [
-            {
-              "startProgress": 0,
-              "endProgress": 0.3,
-              "interpolationType": "linear",
-              "reversed": false,
-              "continueFromPrevious": false,
-              "parameters": {
-                "startDeg": 360,
-                "endDeg": 270
-              }
-            },
-            {
-              "startProgress": 0.3,
-              "endProgress": 1,
-              "interpolationType": "constant",
-              "reversed": false,
-              "continueFromPrevious": false,
-              "parameters": {
-                "degrees": 270
-              }
-            }
-          ]
-        }
+        "type": "constant",
+        "degrees": 270
       }
     },
     {
@@ -922,12 +840,12 @@
       "kind": "atomic",
       "endPoint": {
         "x": 60.0,
-        "y": 9.5
+        "y": 9.8
       },
       "controlPoints": [],
       "heading": {
         "type": "constant",
-        "degrees": 0
+        "degrees": 270
       }
     },
     {
@@ -963,36 +881,8 @@
         }
       ],
       "heading": {
-        "type": "piecewise",
-        "startDeg": 360,
-        "endDeg": 270,
-        "degrees": 0,
-        "reverse": false,
-        "piecewiseHeading": {
-          "segments": [
-            {
-              "startProgress": 0,
-              "endProgress": 0.3,
-              "interpolationType": "linear",
-              "reversed": false,
-              "continueFromPrevious": false,
-              "parameters": {
-                "startDeg": 360,
-                "endDeg": 270
-              }
-            },
-            {
-              "startProgress": 0.3,
-              "endProgress": 1,
-              "interpolationType": "constant",
-              "reversed": false,
-              "continueFromPrevious": false,
-              "parameters": {
-                "degrees": 270
-              }
-            }
-          ]
-        }
+        "type": "constant",
+        "degrees": 270
       }
     },
     {
@@ -1001,13 +891,13 @@
       "color": "#6b7280",
       "kind": "atomic",
       "endPoint": {
-        "x": 40.0,
-        "y": 9.5
+        "x": 45.3,
+        "y": 9.8
       },
       "controlPoints": [],
       "heading": {
         "type": "constant",
-        "degrees": 0
+        "degrees": 270
       }
     },
     {
@@ -1043,36 +933,8 @@
         }
       ],
       "heading": {
-        "type": "piecewise",
-        "startDeg": 360,
-        "endDeg": 270,
-        "degrees": 0,
-        "reverse": false,
-        "piecewiseHeading": {
-          "segments": [
-            {
-              "startProgress": 0,
-              "endProgress": 0.3,
-              "interpolationType": "linear",
-              "reversed": false,
-              "continueFromPrevious": false,
-              "parameters": {
-                "startDeg": 360,
-                "endDeg": 270
-              }
-            },
-            {
-              "startProgress": 0.3,
-              "endProgress": 1,
-              "interpolationType": "constant",
-              "reversed": false,
-              "continueFromPrevious": false,
-              "parameters": {
-                "degrees": 270
-              }
-            }
-          ]
-        }
+        "type": "constant",
+        "degrees": 270
       }
     },
     {
@@ -1576,8 +1438,8 @@
         270
       ],
       "SOLO_GARDEN_WALL": [
-        9.2,
-        18.0,
+        7.0,
+        20.5,
         270
       ],
       "RIGHT_AUTO_HIVE": [
@@ -1596,14 +1458,14 @@
         270
       ],
       "WALL_SHOT": [
-        40.0,
-        9.5,
-        0
+        45.3,
+        9.8,
+        270
       ],
       "WALL_SCOOP_END": [
         60.0,
-        9.5,
-        0
+        9.8,
+        270
       ]
     },
     "pathEnds": {
