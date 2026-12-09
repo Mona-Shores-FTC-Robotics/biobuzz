@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "timestamp": "2026-12-09T04:06:55.000Z",
+  "timestamp": "2026-12-09T04:29:10.000Z",
   "startPoint": {
     "x": 55.6,
     "y": 7.7,
@@ -104,7 +104,7 @@
     {
       "id": "l-w2aim",
       "color": "#b07aa1",
-      "name": "WALL_FLOWER to SOLO_SCORING_AIM (face LEFT)",
+      "name": "WALL_FLOWER to SCORING_FLOWER_STAGING (looks at LEFT on the way)",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
@@ -113,7 +113,7 @@
       "kind": "atomic",
       "endPoint": {
         "x": 47.2,
-        "y": 118.7
+        "y": 119.3
       },
       "controlPoints": [
         {
@@ -126,15 +126,53 @@
         }
       ],
       "heading": {
-        "type": "linear",
+        "type": "piecewise",
         "startDeg": 180,
-        "endDeg": 290
+        "endDeg": 450,
+        "degrees": 0,
+        "reverse": false,
+        "piecewiseHeading": {
+          "segments": [
+            {
+              "startProgress": 0,
+              "endProgress": 0.45,
+              "interpolationType": "linear",
+              "reversed": false,
+              "continueFromPrevious": false,
+              "parameters": {
+                "startDeg": 180,
+                "endDeg": 360
+              }
+            },
+            {
+              "startProgress": 0.45,
+              "endProgress": 0.7,
+              "interpolationType": "constant",
+              "reversed": false,
+              "continueFromPrevious": false,
+              "parameters": {
+                "degrees": 360
+              }
+            },
+            {
+              "startProgress": 0.7,
+              "endProgress": 1,
+              "interpolationType": "linear",
+              "reversed": false,
+              "continueFromPrevious": false,
+              "parameters": {
+                "startDeg": 360,
+                "endDeg": 450
+              }
+            }
+          ]
+        }
       }
     },
     {
-      "id": "l-aim-park-1",
-      "color": "#b07aa1",
-      "name": "SOLO_SCORING_AIM to RIGHT_PARK_WALL",
+      "id": "l-fl-park-1",
+      "color": "#f28e2b",
+      "name": "SCORING_FLOWER_STAGING park",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
@@ -148,7 +186,7 @@
       "controlPoints": [
         {
           "x": 38,
-          "y": 118
+          "y": 121
         },
         {
           "x": 32.5,
@@ -177,8 +215,8 @@
       ],
       "heading": {
         "type": "piecewise",
-        "startDeg": 290,
-        "endDeg": 270,
+        "startDeg": 90,
+        "endDeg": -90,
         "degrees": 0,
         "reverse": false,
         "piecewiseHeading": {
@@ -190,8 +228,8 @@
               "reversed": false,
               "continueFromPrevious": false,
               "parameters": {
-                "startDeg": 290,
-                "endDeg": 270
+                "startDeg": 90,
+                "endDeg": -90
               }
             },
             {
@@ -209,116 +247,24 @@
       }
     },
     {
-      "id": "link-s1",
+      "id": "link-f1",
       "name": "Link (never driven)",
       "color": "#6b7280",
       "kind": "atomic",
       "endPoint": {
         "x": 47.2,
-        "y": 118.7
+        "y": 119.3
       },
       "controlPoints": [],
       "heading": {
         "type": "constant",
-        "degrees": 290
-      }
-    },
-    {
-      "id": "l-aim-park-4",
-      "color": "#b07aa1",
-      "name": "SOLO_SCORING_AIM to RIGHT_PARK_WALL",
-      "locked": false,
-      "waitBeforeMs": 0,
-      "waitAfterMs": 0,
-      "waitBeforeName": "",
-      "waitAfterName": "",
-      "kind": "atomic",
-      "endPoint": {
-        "x": 14.5,
-        "y": 92.5
-      },
-      "controlPoints": [
-        {
-          "x": 38,
-          "y": 118
-        },
-        {
-          "x": 32.5,
-          "y": 106
-        },
-        {
-          "x": 32.5,
-          "y": 86
-        },
-        {
-          "x": 32.5,
-          "y": 76
-        },
-        {
-          "x": 32.5,
-          "y": 72
-        },
-        {
-          "x": 14.5,
-          "y": 70
-        },
-        {
-          "x": 14.5,
-          "y": 80
-        }
-      ],
-      "heading": {
-        "type": "piecewise",
-        "startDeg": 290,
-        "endDeg": 270,
-        "degrees": 0,
-        "reverse": false,
-        "piecewiseHeading": {
-          "segments": [
-            {
-              "startProgress": 0,
-              "endProgress": 0.2,
-              "interpolationType": "linear",
-              "reversed": false,
-              "continueFromPrevious": false,
-              "parameters": {
-                "startDeg": 290,
-                "endDeg": 270
-              }
-            },
-            {
-              "startProgress": 0.2,
-              "endProgress": 1,
-              "interpolationType": "constant",
-              "reversed": false,
-              "continueFromPrevious": false,
-              "parameters": {
-                "degrees": 270
-              }
-            }
-          ]
-        }
-      }
-    },
-    {
-      "id": "link-s4",
-      "name": "Link (never driven)",
-      "color": "#6b7280",
-      "kind": "atomic",
-      "endPoint": {
-        "x": 47.2,
-        "y": 118.7
-      },
-      "controlPoints": [],
-      "heading": {
-        "type": "constant",
-        "degrees": 290
+        "degrees": 90
       }
     },
     {
       "id": "l-aim-to-right-hive",
       "color": "#9c755f",
-      "name": "SOLO_SCORING_AIM to RIGHT_AUTO_HIVE (TIP 1 late)",
+      "name": "SCORING_FLOWER_STAGING to RIGHT_AUTO_HIVE (TIP 1 late)",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
@@ -349,7 +295,7 @@
       ],
       "heading": {
         "type": "piecewise",
-        "startDeg": 290,
+        "startDeg": 90,
         "endDeg": 96.1,
         "degrees": 0,
         "reverse": false,
@@ -362,8 +308,8 @@
               "reversed": false,
               "continueFromPrevious": false,
               "parameters": {
-                "startDeg": 290,
-                "endDeg": 270
+                "startDeg": 90,
+                "endDeg": -90
               }
             },
             {
@@ -373,7 +319,7 @@
               "reversed": false,
               "continueFromPrevious": false,
               "parameters": {
-                "degrees": 270
+                "degrees": -90
               }
             },
             {
@@ -383,7 +329,7 @@
               "reversed": false,
               "continueFromPrevious": false,
               "parameters": {
-                "startDeg": 270,
+                "startDeg": -90,
                 "endDeg": 96.1
               }
             }
@@ -529,29 +475,9 @@
       }
     },
     {
-      "id": "link-s6",
+      "id": "link-f2",
       "name": "Link (never driven)",
       "color": "#6b7280",
-      "kind": "atomic",
-      "endPoint": {
-        "x": 47.2,
-        "y": 118.7
-      },
-      "controlPoints": [],
-      "heading": {
-        "type": "constant",
-        "degrees": 290
-      }
-    },
-    {
-      "id": "l-aim-to-flower",
-      "color": "#e15759",
-      "name": "SOLO_SCORING_AIM: turn to the scoring FLOWER",
-      "locked": false,
-      "waitBeforeMs": 0,
-      "waitAfterMs": 0,
-      "waitBeforeName": "",
-      "waitAfterName": "",
       "kind": "atomic",
       "endPoint": {
         "x": 47.2,
@@ -559,13 +485,12 @@
       },
       "controlPoints": [],
       "heading": {
-        "type": "linear",
-        "startDeg": 290,
-        "endDeg": 450
+        "type": "constant",
+        "degrees": 90
       }
     },
     {
-      "id": "line-mw2h249i-g9eamy",
+      "id": "l-fl-park-3",
       "color": "#f28e2b",
       "name": "SCORING_FLOWER_STAGING park",
       "locked": false,
@@ -642,7 +567,7 @@
       }
     },
     {
-      "id": "link-s2",
+      "id": "link-f3",
       "name": "Link (never driven)",
       "color": "#6b7280",
       "kind": "atomic",
@@ -657,214 +582,9 @@
       }
     },
     {
-      "id": "l-flower-to-aim",
-      "color": "#e15759",
-      "name": "scoring FLOWER: turn to face LEFT",
-      "locked": false,
-      "waitBeforeMs": 0,
-      "waitAfterMs": 0,
-      "waitBeforeName": "",
-      "waitAfterName": "",
-      "kind": "atomic",
-      "endPoint": {
-        "x": 47.2,
-        "y": 118.7
-      },
-      "controlPoints": [],
-      "heading": {
-        "type": "linear",
-        "startDeg": 90,
-        "endDeg": -70
-      }
-    },
-    {
-      "id": "l-aim-park-2",
-      "color": "#b07aa1",
-      "name": "SOLO_SCORING_AIM to RIGHT_PARK_WALL",
-      "locked": false,
-      "waitBeforeMs": 0,
-      "waitAfterMs": 0,
-      "waitBeforeName": "",
-      "waitAfterName": "",
-      "kind": "atomic",
-      "endPoint": {
-        "x": 14.5,
-        "y": 92.5
-      },
-      "controlPoints": [
-        {
-          "x": 38,
-          "y": 118
-        },
-        {
-          "x": 32.5,
-          "y": 106
-        },
-        {
-          "x": 32.5,
-          "y": 86
-        },
-        {
-          "x": 32.5,
-          "y": 76
-        },
-        {
-          "x": 32.5,
-          "y": 72
-        },
-        {
-          "x": 14.5,
-          "y": 70
-        },
-        {
-          "x": 14.5,
-          "y": 80
-        }
-      ],
-      "heading": {
-        "type": "piecewise",
-        "startDeg": 290,
-        "endDeg": 270,
-        "degrees": 0,
-        "reverse": false,
-        "piecewiseHeading": {
-          "segments": [
-            {
-              "startProgress": 0,
-              "endProgress": 0.2,
-              "interpolationType": "linear",
-              "reversed": false,
-              "continueFromPrevious": false,
-              "parameters": {
-                "startDeg": 290,
-                "endDeg": 270
-              }
-            },
-            {
-              "startProgress": 0.2,
-              "endProgress": 1,
-              "interpolationType": "constant",
-              "reversed": false,
-              "continueFromPrevious": false,
-              "parameters": {
-                "degrees": 270
-              }
-            }
-          ]
-        }
-      }
-    },
-    {
-      "id": "link-s3",
-      "name": "Link (never driven)",
-      "color": "#6b7280",
-      "kind": "atomic",
-      "endPoint": {
-        "x": 47.2,
-        "y": 118.7
-      },
-      "controlPoints": [],
-      "heading": {
-        "type": "constant",
-        "degrees": 290
-      }
-    },
-    {
-      "id": "l-aim-park-3",
-      "color": "#b07aa1",
-      "name": "SOLO_SCORING_AIM to RIGHT_PARK_WALL",
-      "locked": false,
-      "waitBeforeMs": 0,
-      "waitAfterMs": 0,
-      "waitBeforeName": "",
-      "waitAfterName": "",
-      "kind": "atomic",
-      "endPoint": {
-        "x": 14.5,
-        "y": 92.5
-      },
-      "controlPoints": [
-        {
-          "x": 38,
-          "y": 118
-        },
-        {
-          "x": 32.5,
-          "y": 106
-        },
-        {
-          "x": 32.5,
-          "y": 86
-        },
-        {
-          "x": 32.5,
-          "y": 76
-        },
-        {
-          "x": 32.5,
-          "y": 72
-        },
-        {
-          "x": 14.5,
-          "y": 70
-        },
-        {
-          "x": 14.5,
-          "y": 80
-        }
-      ],
-      "heading": {
-        "type": "piecewise",
-        "startDeg": 290,
-        "endDeg": 270,
-        "degrees": 0,
-        "reverse": false,
-        "piecewiseHeading": {
-          "segments": [
-            {
-              "startProgress": 0,
-              "endProgress": 0.2,
-              "interpolationType": "linear",
-              "reversed": false,
-              "continueFromPrevious": false,
-              "parameters": {
-                "startDeg": 290,
-                "endDeg": 270
-              }
-            },
-            {
-              "startProgress": 0.2,
-              "endProgress": 1,
-              "interpolationType": "constant",
-              "reversed": false,
-              "continueFromPrevious": false,
-              "parameters": {
-                "degrees": 270
-              }
-            }
-          ]
-        }
-      }
-    },
-    {
-      "id": "link-s5",
-      "name": "Link (never driven)",
-      "color": "#6b7280",
-      "kind": "atomic",
-      "endPoint": {
-        "x": 47.2,
-        "y": 118.7
-      },
-      "controlPoints": [],
-      "heading": {
-        "type": "constant",
-        "degrees": 290
-      }
-    },
-    {
       "id": "l-aim-to-garden",
       "color": "#76b7b2",
-      "name": "SOLO_SCORING_AIM to SOLO_GARDEN_WALL (along the wall lane)",
+      "name": "SCORING_FLOWER_STAGING to SOLO_GARDEN_WALL (along the wall lane)",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
@@ -899,7 +619,7 @@
       ],
       "heading": {
         "type": "piecewise",
-        "startDeg": 290,
+        "startDeg": 90,
         "endDeg": 270,
         "degrees": 0,
         "reverse": false,
@@ -912,7 +632,7 @@
               "reversed": false,
               "continueFromPrevious": false,
               "parameters": {
-                "startDeg": 290,
+                "startDeg": 90,
                 "endDeg": 270
               }
             },
@@ -1706,11 +1426,6 @@
         16.4,
         85
       ],
-      "SOLO_SCORING_AIM": [
-        47.2,
-        118.7,
-        290
-      ],
       "SOLO_GARDEN_WALL": [
         10.5,
         18.0,
@@ -1725,25 +1440,20 @@
     "pathEnds": {
       "line-mw0be8id-zhk73u": "WALL_FLOWER_STAGING",
       "line-mw0cnl7i-qkksz9": "RIGHT_PARK_WALL",
-      "line-mw2h249i-g9eamy": "RIGHT_PARK_WALL",
       "line-3tip-garden-park": "RIGHT_PARK_WALL",
       "line-3tip-garden-to-catch": "NECTAR_RIGHT_CATCH_APPROACH",
       "line-3tip-right-catch-park": "RIGHT_PARK_WALL",
       "line-3tip-turn": "NECTAR_RIGHT_CATCH",
       "line-3tip-right-park": "RIGHT_PARK_WALL",
       "line-3tip-right-park-2": "RIGHT_PARK_WALL",
-      "l-w2aim": "SOLO_SCORING_AIM",
-      "l-aim-to-flower": "SCORING_FLOWER_STAGING",
-      "l-flower-to-aim": "SOLO_SCORING_AIM",
+      "l-w2aim": "SCORING_FLOWER_STAGING",
       "l-aim-to-garden": "SOLO_GARDEN_WALL",
-      "l-aim-park-1": "RIGHT_PARK_WALL",
-      "l-aim-park-2": "RIGHT_PARK_WALL",
-      "l-aim-park-3": "RIGHT_PARK_WALL",
-      "l-aim-park-4": "RIGHT_PARK_WALL",
       "l-aim-to-right-hive": "RIGHT_AUTO_HIVE",
       "line-mw2h249b-qfhry3": "RIGHT_PARK_WALL",
       "line-mwdn0a01-rspfb": "RIGHT_PARK_WALL",
-      "line-3tip-right-park-3": "RIGHT_PARK_WALL"
+      "line-3tip-right-park-3": "RIGHT_PARK_WALL",
+      "l-fl-park-1": "RIGHT_PARK_WALL",
+      "l-fl-park-3": "RIGHT_PARK_WALL"
     },
     "cards": [
       {
@@ -1777,11 +1487,11 @@
       {
         "id": "c-s-check-2",
         "kind": "firstOf",
-        "label": "LEFT up? (TIP 1 in), facing the HIVE; otherwise R-Solo's fix at RIGHT",
+        "label": "LEFT last seen up? (looked at it on the way; TIP 1 in); otherwise R-Solo's fix at RIGHT",
         "rows": [
           {
             "when": [
-              "CellUp"
+              "CellLastSeenUp"
             ],
             "cards": [
               {
@@ -1790,31 +1500,19 @@
                 "name": "LaunchAllAimed"
               },
               {
-                "id": "c-s-to-flower",
-                "kind": "path",
-                "lineId": "l-aim-to-flower",
-                "park": false
-              },
-              {
                 "id": "c-s-pick2",
                 "kind": "action",
                 "name": "PickFlower",
                 "timeoutS": 4.5
               },
               {
-                "id": "c-s-to-aim",
-                "kind": "path",
-                "lineId": "l-flower-to-aim",
-                "park": false
-              },
-              {
                 "id": "c-s-check-3",
                 "kind": "firstOf",
-                "label": "LEFT still up? (volley 3), facing the HIVE",
+                "label": "LEFT still up? (volley 3, last seen)",
                 "rows": [
                   {
                     "when": [
-                      "CellUp"
+                      "CellLastSeenUp"
                     ],
                     "cards": [
                       {
@@ -1938,7 +1636,7 @@
                       {
                         "id": "c-s-park-3",
                         "kind": "path",
-                        "lineId": "l-aim-park-3",
+                        "lineId": "l-fl-park-3",
                         "park": true
                       }
                     ]
@@ -2000,13 +1698,10 @@
     "startAt": "RIGHT_START",
     "linkPaths": [
       "link-1",
-      "link-s1",
-      "link-s4",
+      "link-f1",
       "link-8",
-      "link-s6",
-      "link-s2",
-      "link-s3",
-      "link-s5",
+      "link-f2",
+      "link-f3",
       "link-3tip-1",
       "link-3tip-2",
       "link-3tip-3",
@@ -2014,9 +1709,7 @@
     ],
     "parkFrom": {
       "c-mw0be8id-e596r": "line-mw0cnl7i-qkksz9",
-      "c-s-w2aim": "l-aim-park-1",
-      "c-s-to-flower": "line-mw2h249i-g9eamy",
-      "c-s-to-aim": "l-aim-park-2",
+      "c-s-w2aim": "l-fl-park-1",
       "c-s-to-garden": "line-3tip-garden-park",
       "c-3tip-to-catch": "line-3tip-right-catch-park"
     },
