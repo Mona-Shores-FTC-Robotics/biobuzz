@@ -1156,6 +1156,8 @@ public class BasicDriveTeleOp extends RobotOpMode {
             if (intakeArbiter.state() == IntakeSubsystem.State.IN
                     && intakeArbiter.owner() == IntakeArbiter.Owner.DRIVER) {
                 robot.intake.intakePastFull();
+                // The corner wheels rake past the full with it (CornerWheelSubsystem.driverR2RakesPastFull).
+                robot.cornerWheels.rakePastFull();
             } else {
                 setIntake(intakeArbiter.state());
             }

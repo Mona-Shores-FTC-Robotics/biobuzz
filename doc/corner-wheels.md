@@ -271,8 +271,9 @@ configurations." Its note adds that servos fitted for different events' configur
 
 - after PLAY;
 - while the OpMode's intake takes in: not a feed's assist, an eject, a reject or a jam clear;
-- the lane doesn't read full and the lane tracker counts fewer than 4 (G407; the driver's R2 past a full lane
-  never runs them);
+- the lane doesn't read full (G407), unless the driver holds R2 past it: R2 calls the full false, so the
+  wheels rake with the intake (`driverR2RakesPastFull`, mentor, 9 Dec 2026; an Auto's FLOWER pick past full
+  does not);
 - no wrong NECTAR may be in and none is being spat out (G408);
 - the FLOWER stick is up (G418), only with `spinWithStickDown` off; it is on since 1 Dec 2026.
 
