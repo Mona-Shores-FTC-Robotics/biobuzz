@@ -21,7 +21,7 @@ public final class RSolo3TIPGardenStartAuto {
     public static final String SOURCE = "r-solo-3tip-gardenstart.pp";
 
     /** When the .pp was saved, Michigan time (empty if unknown); the OpMode's name on the Driver Station ends with it. */
-    public static final String SAVED = "12-09|7:53AM";
+    public static final String SAVED = "12-09|7:59AM";
 
     /** Registered robot commands this Auto uses; checked when the OpMode initialises. */
     public static final String[] COMMANDS = {"CallNectar", "CatchNectar", "GardenGather", "LaunchAll", "LaunchAllAimed", "PickFlower", "PickFlowerLaunch", "SpinUp"};
@@ -37,7 +37,7 @@ public final class RSolo3TIPGardenStartAuto {
 
     /** Where the robot starts, for the given alliance. */
     public static Pose startPose(boolean rotated) {
-        return poses(rotated).of(30, 7.9, 0);
+        return poses(rotated).of(31.7, 7.7, 90);
     }
 
     private static PoseFactory poses(boolean rotated) {
@@ -55,13 +55,13 @@ public final class RSolo3TIPGardenStartAuto {
         Pose soloGardenWall = p.of(7, 20.5, 270);
         Pose rightAutoHive = p.of(59.2, 20.9, 96.1);
         Pose nectarRightCatch = p.of(32.1, 17, 109);
-        Pose gardenStart = p.of(30, 7.9, 0);
+        Pose gardenStart = p.of(31.7, 7.7, 90);
 
         // Other poses the paths need (control points, unnamed endpoints).
-        Pose gardenStartToSoloGardenWallOffTheAudienceWallAQuarterTurnTheIntakeToTheAudienceWallControl1 = p.of(29, 20, 0);
-        Pose gardenStartToSoloGardenWallOffTheAudienceWallAQuarterTurnTheIntakeToTheAudienceWallControl2 = p.of(16, 21, 0);
-        Pose gardenStartToSoloGardenWallOffTheAudienceWallAQuarterTurnTheIntakeToTheAudienceWallSegment1Heading = p.of(7, 20.5, 360);
-        Pose gardenStartToSoloGardenWallOffTheAudienceWallAQuarterTurnTheIntakeToTheAudienceWallSegment2Start = p.of(7, 20.5, 360);
+        Pose gardenStartToSoloGardenWallOffTheAudienceWallNoseRoundByTheSideWallTheIntakeToTheAudienceWallControl1 = p.of(32, 25, 0);
+        Pose gardenStartToSoloGardenWallOffTheAudienceWallNoseRoundByTheSideWallTheIntakeToTheAudienceWallControl2 = p.of(18, 22, 0);
+        Pose gardenStartToSoloGardenWallOffTheAudienceWallNoseRoundByTheSideWallTheIntakeToTheAudienceWallSegment1Heading = p.of(7, 20.5, 90);
+        Pose gardenStartToSoloGardenWallOffTheAudienceWallNoseRoundByTheSideWallTheIntakeToTheAudienceWallSegment2Start = p.of(7, 20.5, 90);
         Pose soloGardenWallToScoringFlowerStagingUpTheLaneNoseFirstAfterTheTurnControl1 = p.of(10, 34, 0);
         Pose soloGardenWallToScoringFlowerStagingUpTheLaneNoseFirstAfterTheTurnControl2 = p.of(20, 40, 0);
         Pose soloGardenWallToScoringFlowerStagingUpTheLaneNoseFirstAfterTheTurnControl3 = p.of(26, 60, 0);
@@ -106,7 +106,7 @@ public final class RSolo3TIPGardenStartAuto {
         Pose toRightParkWall_2Segment1Start = p.of(14.5, 92.5, 96.1);
 
         // Paths, written as the stock Visualizer export writes them.
-        Path gardenStartToSoloGardenWallOffTheAudienceWallAQuarterTurnTheIntakeToTheAudienceWall = Paths.curve(gardenStart, gardenStartToSoloGardenWallOffTheAudienceWallAQuarterTurnTheIntakeToTheAudienceWallControl1, gardenStartToSoloGardenWallOffTheAudienceWallAQuarterTurnTheIntakeToTheAudienceWallControl2, soloGardenWall).heading(Interpolator.piecewise().until(0.25, Interpolator.constant(gardenStartToSoloGardenWallOffTheAudienceWallAQuarterTurnTheIntakeToTheAudienceWallSegment1Heading)).until(0.75, Interpolator.linear(gardenStartToSoloGardenWallOffTheAudienceWallAQuarterTurnTheIntakeToTheAudienceWallSegment2Start, soloGardenWall)).until(1, Interpolator.constant(soloGardenWall)));
+        Path gardenStartToSoloGardenWallOffTheAudienceWallNoseRoundByTheSideWallTheIntakeToTheAudienceWall = Paths.curve(gardenStart, gardenStartToSoloGardenWallOffTheAudienceWallNoseRoundByTheSideWallTheIntakeToTheAudienceWallControl1, gardenStartToSoloGardenWallOffTheAudienceWallNoseRoundByTheSideWallTheIntakeToTheAudienceWallControl2, soloGardenWall).heading(Interpolator.piecewise().until(0.15, Interpolator.constant(gardenStartToSoloGardenWallOffTheAudienceWallNoseRoundByTheSideWallTheIntakeToTheAudienceWallSegment1Heading)).until(0.8, Interpolator.linear(gardenStartToSoloGardenWallOffTheAudienceWallNoseRoundByTheSideWallTheIntakeToTheAudienceWallSegment2Start, soloGardenWall)).until(1, Interpolator.constant(soloGardenWall)));
         Path soloGardenWallToScoringFlowerStagingUpTheLaneNoseFirstAfterTheTurn = Paths.curve(soloGardenWall, soloGardenWallToScoringFlowerStagingUpTheLaneNoseFirstAfterTheTurnControl1, soloGardenWallToScoringFlowerStagingUpTheLaneNoseFirstAfterTheTurnControl2, soloGardenWallToScoringFlowerStagingUpTheLaneNoseFirstAfterTheTurnControl3, soloGardenWallToScoringFlowerStagingUpTheLaneNoseFirstAfterTheTurnControl4, soloGardenWallToScoringFlowerStagingUpTheLaneNoseFirstAfterTheTurnControl5, scoringFlowerStaging).heading(Interpolator.piecewise().until(0.2, Interpolator.constant(soloGardenWallToScoringFlowerStagingUpTheLaneNoseFirstAfterTheTurnSegment1Heading)).until(0.6, Interpolator.linear(soloGardenWallToScoringFlowerStagingUpTheLaneNoseFirstAfterTheTurnSegment2Start, scoringFlowerStaging)).until(1, Interpolator.constant(scoringFlowerStaging)));
         Path scoringFlowerStagingToWallFlowerStagingBackDownPastTheHiveThenTheNoseToTheFlower = Paths.curve(scoringFlowerStaging, scoringFlowerStagingToWallFlowerStagingBackDownPastTheHiveThenTheNoseToTheFlowerControl1, scoringFlowerStagingToWallFlowerStagingBackDownPastTheHiveThenTheNoseToTheFlowerControl2, wallFlowerStaging).heading(Interpolator.piecewise().until(0.35, Interpolator.constant(scoringFlowerStagingToWallFlowerStagingBackDownPastTheHiveThenTheNoseToTheFlowerSegment1Heading)).until(0.68, Interpolator.linear(scoringFlowerStagingToWallFlowerStagingBackDownPastTheHiveThenTheNoseToTheFlowerSegment2Start, wallFlowerStaging)).until(1, Interpolator.constant(wallFlowerStaging)));
         Path wallFlowerStagingToNectarRightCatchTheIntakeRoundToTheLoadingZone = Paths.curve(wallFlowerStaging, wallFlowerStagingToNectarRightCatchTheIntakeRoundToTheLoadingZoneControl1, nectarRightCatch).heading(Interpolator.piecewise().until(0.2, Interpolator.constant(wallFlowerStagingToNectarRightCatchTheIntakeRoundToTheLoadingZoneSegment1Heading)).until(0.8, Interpolator.linear(wallFlowerStagingToNectarRightCatchTheIntakeRoundToTheLoadingZoneSegment2Start, nectarRightCatch)).until(1, Interpolator.constant(nectarRightCatch)));
@@ -120,7 +120,7 @@ public final class RSolo3TIPGardenStartAuto {
         return kit.sequence(
                 kit.command("SpinUp"),
                 kit.commandAwayFromPark("LaunchAllAimed"),
-                kit.path("GARDEN_START to SOLO_GARDEN_WALL (off the audience wall, a quarter turn, the intake to the audience wall)", gardenStartToSoloGardenWallOffTheAudienceWallAQuarterTurnTheIntakeToTheAudienceWall, 1.6),
+                kit.path("GARDEN_START to SOLO_GARDEN_WALL (off the audience wall, nose round by the side wall, the intake to the audience wall)", gardenStartToSoloGardenWallOffTheAudienceWallNoseRoundByTheSideWallTheIntakeToTheAudienceWall, 2),
                 kit.command("GardenGather", 5.5),
                 kit.path("SOLO_GARDEN_WALL to SCORING_FLOWER_STAGING (up the lane, nose first after the turn)", soloGardenWallToScoringFlowerStagingUpTheLaneNoseFirstAfterTheTurn, 3.4),
                 kit.firstOf("Super FLOWER pick, blind (Always): the GARDEN's four and the FLOWER's four at LEFT",
