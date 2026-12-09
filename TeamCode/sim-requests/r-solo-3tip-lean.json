@@ -29,6 +29,14 @@
     {
       "name": "Park late (corner, parks at 25.5 s)",
       "partner": "PartnerCornerParkLateAuto"
+    },
+    {
+      "name": "Parked at the LEFT end, fires 4 at LEFT at 10 s (adds to TIP 2)",
+      "partner": "PartnerLHoldFireAuto"
+    },
+    {
+      "name": "Parked beside RIGHT_START, fires 4 at RIGHT at 25 s (adds to TIP 3; overlaps our catch spot)",
+      "partner": "PartnerRHoldFireAuto"
     }
   ],
   "metadata": {
