@@ -91,6 +91,10 @@ public class FlowerVolleyTest {
         assertNull(FlowerVolley.over(true, 6, 3.5, 900, 2500, 8, 6.0, 1500));
         assertEquals("no more shots", FlowerVolley.over(true, 6, 4.2, 1500, 3000, 8, 6.0, 1500));
         assertNull("off", FlowerVolley.over(true, 6, 4.2, 5000, 5000, 8, 6.0, 0));
+        // 20245's Lean run, 9 Dec 2026 17:48: no shot counted 0.85 s after the gate, the quiet end at 800. It stays.
+        assertNull("the first shot gets longer", FlowerVolley.over(true, 0, 0.85, 850, 1210, 8, 6.0, 800));
+        assertEquals("no more shots", FlowerVolley.over(true, 0, 2.1, 2100, 2500, 8, 6.0, 800));
+        assertEquals("after a shot, the short gap again", "no more shots", FlowerVolley.over(true, 1, 2.1, 850, 2500, 8, 6.0, 800));
     }
 
     /** Fire the load, keep the FLOWER's: four counted shots shut the gate, and the robot then stays for the pieces. */

@@ -85,9 +85,17 @@ public final class FlowerVolley {
      * fewer than four, and waiting out {@link #feedCapS} would be time lost. Not before the robot
      * has been against the FLOWER this long either. 0: off. 800: the longest gap between two counted
      * shots of a full eight was 0.46 s (20245, 9 Dec 2026, R-Solo-3TIP 00-04-24, one ball of the eight
-     * not counted), and at 1500 the robot sat 1.5 s at the FLOWER after its last ball.
+     * not counted), and at 1500 the robot sat 1.5 s at the FLOWER after its last ball. 1200 from 9 Dec 2026 evening:
+     * the wheels count under (1 of about 3 balls in 20245's Lean run, 17:48), so two missed in a row is a 0.9 s gap.
      */
-    public static double quietEndMs = 800;
+    public static double quietEndMs = 1200;
+    /**
+     * Until the first shot is counted, {@link #quietEndMs} is at least this, ms: the first ball takes longer to
+     * register than the gap between two (0.75 and 0.85 s after the gate on 20245, 9 Dec 2026 evening). At 800 the
+     * 17:48 Lean run's super pick ended "no more shots" 0.85 s after its gate opened, in the same loop as its first
+     * counted shot, and drove off with a full lane.
+     */
+    public static double firstShotWithinMs = 2000;
     /**
      * A full count is believed: an Auto whose super FLOWER pick counted all eight ({@code SuperPickAll}) skips its
      * drive through the LOADING ZONE. Off: the count is never called full, so such an Auto always drives through
@@ -399,7 +407,9 @@ public final class FlowerVolley {
         if (!fed) return null;
         if (endAfterShots >= 1 && shots >= endAfterShots) return shots + " shots counted";
         if (fedForS >= feedCapS) return "the feed's cap";
-        if (quietEndMs > 0 && atFlowerMs >= quietEndMs && sinceShotMs >= quietEndMs) return "no more shots";
+        // No shot counted yet: the first ball takes longer than the gap between two, so the quiet end waits longer.
+        double quietMs = quietEndMs > 0 && shots == 0 ? Math.max(quietEndMs, firstShotWithinMs) : quietEndMs;
+        if (quietMs > 0 && atFlowerMs >= quietMs && sinceShotMs >= quietMs) return "no more shots";
         return null;
     }
 
