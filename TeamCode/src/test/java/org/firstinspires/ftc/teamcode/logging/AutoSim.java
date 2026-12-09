@@ -2467,6 +2467,7 @@ public final class AutoSim {
                     // (AutoRegistration.PLACEHOLDERS): only the simulator runs it.
                     .grab("PickNectar", typical("PICK_NECTAR", AutoRegistration.PICK_NECTAR_TYPICAL_S), this::pickNectar)
                     .trigger("IntakeFull", this::fullSensed)
+                    .trigger("SuperPickAll", () -> superPickAll)
                     // The robot's NectarIn: the lane holds a NECTAR of our own alliance.
                     .trigger("NectarIn", () -> {
                         FieldSim.Kind ours = alliance == Alliance.BLUE ? FieldSim.Kind.BLUE_NECTAR : FieldSim.Kind.RED_NECTAR;
@@ -2846,8 +2847,11 @@ public final class AutoSim {
             final boolean[] picking = new boolean[1];
             final double[] pickEndedAt = new double[1];
             final int[] storedAtPickEnd = new int[1];
+            final int[] firedAtStart = new int[1];
             return new CommandBuilder()
                     .setStart(() -> {
+                        superPickAll = false;
+                        firedAtStart[0] = shotsFired;
                         spinUp();
                         fireStepBegins();
                         streaming = true;
@@ -2871,8 +2875,12 @@ public final class AutoSim {
                         if (picking[0]) pick.end(end);
                         picking[0] = false;
                         streaming = false;
+                        superPickAll = shotsFired - firedAtStart[0] >= 8;
                     });
         }
+
+        /** The robot's {@code SuperPickAll}: the last {@link #pickFlowerLaunch()} fired its eight. */
+        private boolean superPickAll;
 
         /** {@link #pickFlowerLaunch()} ends this long after its pick with nothing more fired, seconds (FlowerVolley.quietEndMs). */
         private static final double SUPER_PICK_QUIET_S = 0.8;

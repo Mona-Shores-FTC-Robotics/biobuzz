@@ -272,6 +272,16 @@ public final class FlowerVolley {
     }
 
     /** Whether the gate is open now: Basic Drive keeps the feeder feeding while it is. */
+    /** Shots counted in the volley under way, or in the last one once it is over; 0 before the first. */
+    public int shotsCounted() {
+        return shotsSeen;
+    }
+
+    /** Whether that count has reached the volley's full number ({@link #endAfterShots}, eight). */
+    public boolean countedAll() {
+        return endAfterShots >= 1 && shotsSeen >= endAfterShots;
+    }
+
     public boolean feeding() {
         return !ended && fedNs != 0 && !gateClosed;
     }

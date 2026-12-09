@@ -319,6 +319,8 @@ public final class AutoRegistration {
         final AutoRegistry registry = new AutoRegistry();
         // The super FLOWER pick's gate (SuperFlowerPick): open while its eight are fed.
         final boolean[] superPickFeeding = new boolean[1];
+        // SuperPickAll: the last super FLOWER pick counted all eight.
+        final boolean[] superPickAll = new boolean[1];
         return registry
                 // A step's time limit never cuts a feed: it guards the wait for spin-up only, and the
                 // feed runs LaunchCards' set time (one number to tune, not one per step). The super
@@ -364,7 +366,7 @@ public final class AutoRegistration {
                 // last piece is out by 30 s. The drive before it lowers the stick on the way in, the intake obeying
                 // the full lane (FlowerPicker.approachKeepingFull), so the load aboard takes no fifth, and aims the turret.
                 .volley("PickFlowerLaunch", PICK_FLOWER_LAUNCH_TYPICAL_S, PICK_FLOWER_LAUNCH_LAST_PIECE_S,
-                        () -> SuperFlowerPick.command(robot, setup, matchSeconds, note, superPickFeeding),
+                        () -> SuperFlowerPick.command(robot, setup, matchSeconds, note, superPickFeeding, superPickAll),
                         robot == null ? null : SuperFlowerPick.approach(robot, setup, matchSeconds, note))
                 // ---- real: the GARDEN gather, the same routine as the driver's GARDEN gather button. It drives in
                 // onto the side wall from wherever the card is called, down it into the corner and back to where
@@ -396,6 +398,11 @@ public final class AutoRegistration {
                 // ---- real: the lane holds a NECTAR of our own alliance (the entrance colour sensor's class).
                 .trigger("NectarIn", () -> robot != null && setup != null
                         && ownNectarHeld(robot.colorSensor.lane(), setup.alliance()))
+                // ---- real: the last super FLOWER pick (PickFlowerLaunch) counted all eight of its shots, so the
+                // Auto need not go looking for the human player's NECTAR that covers a short one (mentor, 9 Dec
+                // 2026: if we see 8 we shot 8). The count misses a ball now and then, and never invents one, so
+                // false only costs the detour. False until a super pick has ended.
+                .trigger("SuperPickAll", () -> superPickAll[0])
                 // ---- real: the camera, through our HIVE's tracker. See the class comment.
                 .trigger("LeftCellUp", () -> cellUp(ourHive(robot, setup), true))
                 .trigger("RightCellUp", () -> cellUp(ourHive(robot, setup), false))
