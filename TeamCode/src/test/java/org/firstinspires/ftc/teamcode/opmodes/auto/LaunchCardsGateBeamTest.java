@@ -129,6 +129,7 @@ public class LaunchCardsGateBeamTest {
         LaunchCards.nectarHoldMaxS = 3.0;
         nectarFrom = Double.NaN;
         nectarUntil = Double.NaN;
+        LaunchCards.pollenGateClearEmptyS = 0.0;
     }
 
     @After
@@ -142,6 +143,7 @@ public class LaunchCardsGateBeamTest {
         LaunchCards.callNectarAtShot = callAtShotBefore;
         LaunchCards.boostPastCount = boostPastCountBefore;
         LaunchCards.holdFeedForNectarS = holdForNectarBefore;
+        LaunchCards.pollenGateClearEmptyS = 0.0;
         BeamBreakSubsystem.throatBehindGate = behindGateBefore;
     }
 
@@ -291,6 +293,35 @@ public class LaunchCardsGateBeamTest {
         fourShotsAt = 1.95;
         runToEnd(cards.launchAll(), 5);
         assertEquals("off: the light waits for the CallNectar card", java.util.Collections.emptyList(), lightsAndBoosts());
+    }
+
+    // ------------------------------------------------ a shorter clear time for a volley with no NECTAR (mentor, 9 Dec 2026)
+
+    @Test
+    public void aPollenVolleyEndsOnItsOwnShorterClearTime() {
+        BeamBreakSubsystem.gateClearEmptyS = 1.2;      // 20245's
+        LaunchCards.pollenGateClearEmptyS = 0.7;
+        blockedUntil = 1.0;
+        double ended = runToEnd(cards.launchAll(), 5);
+        assertEquals("0.7 s after the last ball cleared the gate, not 1.2", 1.7, ended, 0.03);
+    }
+
+    @Test
+    public void aVolleyWithOurNectarInItKeepsTheLongClearTime() {
+        BeamBreakSubsystem.gateClearEmptyS = 1.2;
+        LaunchCards.pollenGateClearEmptyS = 0.7;
+        blockedUntil = 1.0;
+        nectarFrom = 0.0;              // in the lane as the feed starts, launched by 0.6 s
+        nectarUntil = 0.6;
+        double ended = runToEnd(cards.launchAll(), 5);
+        assertEquals("1.2 s after the last ball cleared the gate", 2.2, ended, 0.03);
+    }
+
+    @Test
+    public void theShorterClearTimeIsOffShared() {
+        BeamBreakSubsystem.gateClearEmptyS = 1.2;
+        blockedUntil = 1.0;
+        assertEquals(2.2, runToEnd(cards.launchAll(), 5), 0.03);
     }
 
     // ------------------------------------------------ the feed held open for the roll (mentor, 9 Dec 2026)

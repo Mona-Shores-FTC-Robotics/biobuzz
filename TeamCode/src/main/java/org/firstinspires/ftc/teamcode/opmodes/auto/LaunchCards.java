@@ -221,6 +221,16 @@ public final class LaunchCards {
      */
     public static double nectarHoldQuietS = 0.8;
 
+    /**
+     * An Auto volley with no NECTAR of ours in it ends on the gate beam behind the gate after the beam has been clear
+     * this long, seconds, in place of {@code BeamBreakSubsystem.gateClearEmptyS} (mentor, 9 Dec 2026: an Auto knows
+     * what it holds, and the long wait is the NECTAR's). 20245's 1.2 s came from two volleys of 4 NECTAR, whose last
+     * ball took 0.82 and 0.68 s from the beam to the wheels; its 8-9 Dec logs have that time at 0.63 s or less in 63
+     * of 64 volleys (median 0.52). A volley whose lane held our NECTAR as it started, or took one in while it fed,
+     * keeps {@code gateClearEmptyS}. 0 or NaN (the shared value): off. <b>Not checked on video.</b>
+     */
+    public static double pollenGateClearEmptyS = 0.0;
+
     /** {@link #holdFeedForNectarS}: the hold never lasts longer than this, seconds, whatever the lane reads. */
     public static double nectarHoldMaxS = 3.0;
 
@@ -1014,6 +1024,8 @@ public final class LaunchCards {
         private double nectarHoldAt = Double.NaN;
         /** When our NECTAR, or a ball at the gate beam, was last seen during that hold; NaN: none yet. */
         private double nectarLastAt = Double.NaN;
+        /** Our NECTAR was in the lane as this feed started, or came in during it ({@link #pollenGateClearEmptyS}). */
+        private boolean nectarInFeed;
 
         /** A one-ball launch that ends at its first counted shot ({@code LaunchOneAimed}), not on {@code LaunchOne}'s timer alone. */
         private final boolean oneCounted;
@@ -1048,6 +1060,7 @@ public final class LaunchCards {
             calledAt = Double.NaN;
             nectarHoldAt = Double.NaN;
             nectarLastAt = Double.NaN;
+            nectarInFeed = false;
             watch.stop();
         }
 
@@ -1145,8 +1158,14 @@ public final class LaunchCards {
             return true;
         }
 
+        /** How long the gate beam behind the gate stays clear before this feed is over: shorter with no NECTAR in it. */
+        private double emptyClearS() {
+            return pollenGateClearEmptyS > 0.0 && !nectarInFeed ? pollenGateClearEmptyS : BeamBreakSubsystem.gateClearEmptyS;
+        }
+
         /** The volley's own end: its count, the empty lane, its set time. */
         private boolean ownEnd(double now) {
+            if (!nectarInFeed && launcher.holdsOwnNectar()) nectarInFeed = true;
             int balls = launcher.throatBalls();
             if (phase == 1) {
                 if (now - phaseAt < nonNegative(unjamReverseS)) return false;
@@ -1222,8 +1241,7 @@ public final class LaunchCards {
                     if (!countHeldByGate && clearS < BeamBreakSubsystem.countedEndClearS) {
                         countHeldByGate = true;
                         note.accept(String.format(Locale.US, "%s counted its last shot with a ball at the gate:"
-                                + " feeding on until the gate has been clear %.1f s", name,
-                                BeamBreakSubsystem.gateClearEmptyS));
+                                + " feeding on until the gate has been clear %.1f s", name, emptyClearS()));
                         // That ball, in a volley that called the NECTAR: most likely the NECTAR, rolled in early.
                         if (callsNectar && boostPastCount && !boostedPastCount) {
                             boostedPastCount = true;
@@ -1234,7 +1252,7 @@ public final class LaunchCards {
                             }
                         }
                     }
-                    if (countHeldByGate && clearS < BeamBreakSubsystem.gateClearEmptyS) allShotsOut = false;
+                    if (countHeldByGate && clearS < emptyClearS()) allShotsOut = false;
                 }
                 if (allShotsOut) endWhy = ", ended at the last counted shot";
                 if (allShotsOut || !volleyCard) return allShotsOut;
@@ -1242,7 +1260,7 @@ public final class LaunchCards {
                 // with the lane empty. It sees no jam at the wheels; a lane jam is the lane entry's.
                 if (clearS < 0) return false;
                 FeedWatch.Verdict verdict = watch.stepBehindGate(now, clearS, launcher.lane(),
-                        BeamBreakSubsystem.gateClearEmptyS, BeamBreakSubsystem.stuckGapS);
+                        emptyClearS(), BeamBreakSubsystem.stuckGapS);
                 if (verdict == FeedWatch.Verdict.EMPTY) {
                     endWhy = ", ended: " + watch.why();
                     return true;
