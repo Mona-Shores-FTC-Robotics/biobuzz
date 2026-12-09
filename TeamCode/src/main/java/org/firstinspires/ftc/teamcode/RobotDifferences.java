@@ -149,20 +149,35 @@ public final class RobotDifferences {
                 "GARDEN gather made faster on the button, set in Panels (mentor, 9 Dec 2026): the drive in at 0.8"
                         + " (0.6 shared); the powered press at 0.6, which stopped the bounce off the alliance wall at 0.9,"
                         + " aimed 0.5 in past the wall (2 shared) and going on 50 ms after contact (100 shared); the sweep"
-                        + " at 0.8 (0.5 shared). The drive in and the wall aim apply to an Auto's gather too",
+                        + " at 0.6 (0.5 shared; 0.8 on 9 Dec, back to 0.6 the same night). The drive in and the wall aim apply to an Auto's gather too",
                 () -> {
                     GardenGather.driveIn.inSpeed = 0.8;
                     GardenGather.start.pressPower = 0.6;
                     GardenGather.start.wallPressIn = 0.5;
                     GardenGather.start.pressContactMs = 50;
-                    GardenGather.sweep.speed = 0.8;
+                    GardenGather.sweep.speed = 0.6;
                 });
         differs(RobotIdentity.TEAM_19429,
-                "GARDEN gather's press touches the alliance wall 3 to 7 in from the gather pose (6 to 10 shared), so"
+                "GARDEN gather's press touches the alliance wall 3 in from the gather pose (6 to 10 shared; 3 to 7 earlier the same night), so"
                         + " the slide into the corner is short; set in Panels on the button (mentor, 9 Dec 2026)",
                 () -> {
                     GardenGather.start.minBackIn = 3.0;
-                    GardenGather.start.maxBackIn = 7.0;
+                    GardenGather.start.maxBackIn = 3.0;
+                });
+        differs(RobotIdentity.TEAM_19429,
+                "GARDEN gather set in Panels on the button the same night (mentor, 9 Dec 2026): the press mostly"
+                        + " strafes and drifts toward the corner slowly (along kp 0.05, at most 0.25; 0.1 and 0.6 shared),"
+                        + " which ran it near the audience wall before the alliance wall; the drive in square to the wall"
+                        + " (intoCornerDeg 0, 1 shared: the 1° rubbed the alliance wall and slowed the slide; an Auto's"
+                        + " gather too); the sweep angled -3° (leading with the side on the wall), 18 in long, 0.1 in off"
+                        + " the audience wall (24 and 0.5 shared)",
+                () -> {
+                    GardenGather.start.pressAlongKp = 0.05;
+                    GardenGather.start.pressMaxAlong = 0.25;
+                    GardenGather.driveIn.intoCornerDeg = 0.0;
+                    GardenGather.sweep.angleDeg = -3.0;
+                    GardenGather.sweep.lengthIn = 18.0;
+                    GardenGather.sweep.offWallIn = 0.1;
                 });
         differs(RobotIdentity.TEAM_19429,
                 "GARDEN gather in one motion (mentor, 3 Dec 2026: no settings to change, make it work): an Auto's"
