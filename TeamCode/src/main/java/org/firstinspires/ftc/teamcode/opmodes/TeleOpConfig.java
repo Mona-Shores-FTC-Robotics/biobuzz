@@ -203,6 +203,18 @@ public final class TeleOpConfig {
     public static double arcTurnMarginDeg = 10.0;
 
     /**
+     * {@link #circleTurnsIntoArc}'s give-up: a Circle held in AIM with the aim still outside the
+     * firing arc this long, s, lifts the arc for the rest of the press, so the turret swings the rest
+     * of the way round and the shot goes, as Square shooting anywhere does (mentor, 9 Dec 2026: a
+     * robot that cannot turn, pinned or stuck, must never sit on a held Circle). The clock counts only
+     * while the aim is outside the arc, and starts again if it comes inside; every other feed gate
+     * stays. 1 s is the mentor's pick, <b>not measured</b> against a full turn (a CELL straight behind
+     * turns about 95 degrees before it is inside 85 at {@link #chassisAimMaxTurn}). NaN or negative:
+     * waits as long as held.
+     */
+    public static double arcTurnGiveUpS = 1.0;
+
+    /**
      * The firing arc the TeleOp keeps, degrees either side of the aim trim, in place of the turret's
      * own ({@code TurretSubsystem.arcLeftDeg}, {@code arcRightDeg}, which an Auto keeps): the turret
      * holds at its edge, the driver's Circle turns the CELL into it ({@link #circleTurnsIntoArc}) and

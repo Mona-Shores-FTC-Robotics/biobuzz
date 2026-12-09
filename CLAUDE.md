@@ -110,7 +110,9 @@ Three layers, each written in exactly one place:
   Square shooting anywhere lifts it for its press; an Auto never sets it, so an Auto keeps the turret's 180. With
   `TeleOpConfig.circleTurnsIntoArc` on, the driver's Circle in AIM never needs either: with the aim
   behind the arc the robot turns just far enough to bring it `arcTurnMarginDeg` inside (`ArcTurn`; 19429's
-  Circle turns the CELL to 80, its margin 5), and the feed waits for that on every robot. The robot's indicator light then stays out of normal driving: one solid orange
+  Circle turns the CELL to 80, its margin 5), and the feed waits for that on every robot, at most
+  `TeleOpConfig.arcTurnGiveUpS` with the aim outside the arc (mentor, 9 Dec 2026: a robot that cannot turn still shoots): then
+  the press's arc is lifted, as Square shooting anywhere does, and the turret goes the rest of the way. The robot's indicator light then stays out of normal driving: one solid orange
   pulse (`IndicatorSubsystem.ARC_TURN_PULSE_MS`) as the turn starts, over a full lane's green, and an
   orange flash, over everything, only while a fire is held outside the arc with nothing turning it in
   (`ArcLight`, `IndicatorSubsystem.choose`); with it off the light is steady orange outside the arc as well. On a robot with the

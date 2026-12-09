@@ -52,10 +52,16 @@ final class CirclePress {
     /**
      * The firing arc the TeleOp holds the turret to this loop, degrees either side of the aim trim:
      * none ({@link #NO_ARC_DEG}) for a Square press that shoots anywhere, else {@code teleOpArcDeg}
-     * (NaN: the turret's own).
+     * (NaN: the turret's own), and none either for a Circle press whose arc turn gave up
+     * ({@code TeleOpConfig.arcTurnGiveUpS}).
      */
+    static double arcDeg(Button press, double teleOpArcDeg, boolean arcTurnGaveUp) {
+        return press == Button.SQUARE || (press == Button.CIRCLE && arcTurnGaveUp) ? NO_ARC_DEG : teleOpArcDeg;
+    }
+
+    /** {@link #arcDeg(Button, double, boolean)} with no give-up. */
     static double arcDeg(Button press, double teleOpArcDeg) {
-        return press == Button.SQUARE ? NO_ARC_DEG : teleOpArcDeg;
+        return arcDeg(press, teleOpArcDeg, false);
     }
 
     /** The press's kind, from the turret as Circle goes down. */

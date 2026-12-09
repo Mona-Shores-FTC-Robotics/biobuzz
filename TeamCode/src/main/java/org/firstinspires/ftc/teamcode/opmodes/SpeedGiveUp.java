@@ -13,6 +13,9 @@ package org.firstinspires.ftc.teamcode.opmodes;
  * spun up from idle by this press: that one always waits for speed) and not at speed; reaching speed
  * resets it, so each dip gets its own half second. Once it gives up, the press feeds until let go.
  *
+ * <p>The arc turn's give-up ({@link TeleOpConfig#arcTurnGiveUpS}) is a second instance, "at speed"
+ * there being "the aim inside the firing arc".
+ *
  * <p>Pure: no SDK, no allocation, so a test drives it.
  */
 final class SpeedGiveUp {

@@ -102,6 +102,34 @@ public class CirclePressTest {
     }
 
     @Test
+    public void aCircleWhoseArcTurnGaveUpShootsAnywhere() {
+        // TeleOpConfig.arcTurnGiveUpS: once given up, Circle's arc is lifted as Square's is.
+        assertEquals(CirclePress.NO_ARC_DEG, CirclePress.arcDeg(CirclePress.Button.CIRCLE, 85.0, true), 0.0);
+        assertEquals(85.0, CirclePress.arcDeg(CirclePress.Button.CIRCLE, 85.0, false), 0.0);
+        assertEquals(85.0, CirclePress.arcDeg(null, 85.0, true), 0.0);
+        assertEquals(1.0, TeleOpConfig.arcTurnGiveUpS, 0.0);
+    }
+
+    @Test
+    public void theArcGiveUpWaitsOneSecondOutsideTheArc() {
+        // The arc turn's give-up is a SpeedGiveUp with "at speed" = "aim inside the arc".
+        SpeedGiveUp g = new SpeedGiveUp();
+        assertFalse(g.update(true, false, true, 0.0, 1.0));
+        assertFalse(g.update(true, false, true, 0.9, 1.0));
+        assertTrue(g.update(true, false, true, 1.0, 1.0));
+        assertTrue(g.justGaveUp());
+        // Given up, it stays so for the press even as the aim comes inside, until let go.
+        assertTrue(g.update(true, true, true, 1.1, 1.0));
+        assertFalse(g.update(false, true, true, 1.2, 1.0));
+        // Coming inside the arc before the second is up starts the clock again.
+        assertFalse(g.update(true, false, true, 2.0, 1.0));
+        assertFalse(g.update(true, true, true, 2.8, 1.0));
+        assertFalse(g.update(true, false, true, 2.9, 1.0));
+        assertFalse(g.update(true, false, true, 3.8, 1.0));
+        assertTrue(g.update(true, false, true, 3.9, 1.0));
+    }
+
+    @Test
     public void bothSwitchesAreOffShared() {
         // 19429's are its RobotDifferences lines; the shared values leave 20245 as it is.
         assertFalse(TeleOpConfig.squareShootsAnywhere);

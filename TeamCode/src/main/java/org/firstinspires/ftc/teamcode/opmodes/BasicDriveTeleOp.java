@@ -215,6 +215,8 @@ public class BasicDriveTeleOp extends RobotOpMode {
     private final FeedHold cellHold = new FeedHold();
     /** The at-speed gate's give-up ({@link TeleOpConfig#atSpeedGiveUpS}). */
     private final SpeedGiveUp speedGiveUp = new SpeedGiveUp();
+    /** The arc turn's give-up (TeleOpConfig.arcTurnGiveUpS): "at speed" there is the aim inside the arc. */
+    private final SpeedGiveUp arcGiveUp = new SpeedGiveUp();
     /** This loop's not-at-speed light (orange, flashing): a held fire waiting for, or feeding without, launch speed ({@link #speedLight()}). */
     private boolean speedLightShown;
     /** The practice readout (TeleOpConfig.practiceReadout): pick-ups and cycles timed as they end. */
@@ -1092,9 +1094,11 @@ public class BasicDriveTeleOp extends RobotOpMode {
         shotButton = button;
         shotHeld = circle;
         // The firing arc this loop: the TeleOp's own (TeleOpConfig.teleOpArcDeg; NaN, the turret's),
-        // none for Square shooting anywhere. Centred on the aim trim: the trim is where the robot's
-        // real forward reads on a turret zeroed off its mark (TurretArc).
-        robot.turret.teleOpArc(CirclePress.arcDeg(button, TeleOpConfig.teleOpArcDeg));
+        // none for Square shooting anywhere, nor for a Circle whose arc turn gave up (last loop's
+        // verdict, fire() below). Centred on the aim trim: the trim is where the robot's real
+        // forward reads on a turret zeroed off its mark (TurretArc).
+        robot.turret.teleOpArc(CirclePress.arcDeg(button, TeleOpConfig.teleOpArcDeg,
+                circle && arcGiveUp.gaveUp()));
         robot.turret.arcCentre(arcCentre());
         // Where a shot would go, every loop: the turret aims there in AIM; LOCKED, the chassis aim
         // and the aim gate use it.
@@ -1325,7 +1329,7 @@ public class BasicDriveTeleOp extends RobotOpMode {
             log.event(String.format(Locale.US, "arc turn: aim %.0f° is behind the firing arc, turning %+.0f° to bring it in",
                     TurretEncoder.wrap180(aimer.aimDeg()), arcTurnErrorDeg));
         } else if (!arcTurning && was) {
-            log.event(circleFiresNow() && !arcTurnCancelled ? "arc turn: aim inside the firing arc" : "arc turn: stopped");
+            log.event(arcGiveUp.gaveUp() ? "arc turn: stopped, gave up" : circleFiresNow() && !arcTurnCancelled ? "arc turn: aim inside the firing arc" : "arc turn: stopped");
         }
         return arcTurning;
     }
@@ -1732,6 +1736,18 @@ public class BasicDriveTeleOp extends RobotOpMode {
         // the arc, on every robot, while the arc turn brings it there (ArcTurn). It is not a refusal:
         // no rumble, no refusal line, no light.
         boolean arcWaiting = arcTurning && outsideArc;
+        // The arc turn's give-up (TeleOpConfig.arcTurnGiveUpS): a Circle in AIM held with the aim
+        // outside the arc that long lifts the arc for the rest of the press (the turret's arc above,
+        // from the next loop), so a robot that cannot turn still shoots.
+        arcGiveUp.update(fireHeld, !outsideArc,
+                shotButton == CirclePress.Button.CIRCLE && circleFires && TeleOpConfig.circleTurnsIntoArc,
+                System.nanoTime() / 1e9, TeleOpConfig.arcTurnGiveUpS);
+        if (arcGiveUp.justGaveUp()) {
+            log.event(String.format(Locale.US,
+                    "arc turn: gave up after %.2f s outside the firing arc, the turret goes the rest of the way: turret %.0f°, aim %s",
+                    TeleOpConfig.arcTurnGiveUpS, TurretEncoder.wrap180(robot.turret.angleDegrees()),
+                    Double.isNaN(aimer.aimDeg()) ? "none" : String.format(Locale.US, "%.0f°", TurretEncoder.wrap180(aimer.aimDeg()))));
+        }
         // The at-speed gate gives up after TeleOpConfig.atSpeedGiveUpS (SpeedGiveUp), except for a
         // press that spun the launcher up from idle.
         boolean atSpeed = robot.launcher.atSpeed();
