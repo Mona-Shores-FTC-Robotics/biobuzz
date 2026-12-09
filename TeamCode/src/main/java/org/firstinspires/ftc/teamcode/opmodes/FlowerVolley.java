@@ -89,6 +89,13 @@ public final class FlowerVolley {
      */
     public static double quietEndMs = 800;
     /**
+     * A full count is believed: an Auto whose super FLOWER pick counted all eight ({@code SuperPickAll}) skips its
+     * drive through the LOADING ZONE. Off: the count is never called full, so such an Auto always drives through
+     * the zone. That is how to try the NECTAR leg on the field (set a NECTAR down on the drop mark and run), and
+     * the switch for a day the count is not to be trusted.
+     */
+    public static boolean trustFullCount = true;
+    /**
      * The gate opens once the launcher is at speed and the turret is within {@link #aimToleranceDeg};
      * if that has not happened this long after it first could, ms, it opens anyway and the log says
      * so (a slightly off shot beats sitting on a full robot at the FLOWER).
@@ -277,9 +284,12 @@ public final class FlowerVolley {
         return shotsSeen;
     }
 
-    /** Whether that count has reached the volley's full number ({@link #endAfterShots}, eight). */
+    /**
+     * Whether that count has reached the volley's full number ({@link #endAfterShots}, eight): an Auto's
+     * {@code SuperPickAll}. Never with {@link #trustFullCount} off.
+     */
     public boolean countedAll() {
-        return endAfterShots >= 1 && shotsSeen >= endAfterShots;
+        return trustFullCount && endAfterShots >= 1 && shotsSeen >= endAfterShots;
     }
 
     public boolean feeding() {
