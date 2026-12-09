@@ -381,6 +381,13 @@ public final class RobotDifferences {
                         + " 0.22 and 0.08 s). 1.2 s still ends them about 1 s before the 4 s backstop (mentor, 8 Dec 2026)",
                 () -> BeamBreakSubsystem.gateClearEmptyS = 1.2);
         differs(RobotIdentity.TEAM_20245,
+                "An Auto volley with none of our NECTAR in it ends on the gate beam after 0.7 s clear, not the 1.2 s above,"
+                        + " which is the NECTAR's: in its 8-9 Dec logs the last ball reached the wheels within 0.63 s of the"
+                        + " beam clearing in 63 of 64 volleys (median 0.52), and on 9 Dec evening, set by the three-TIP drafts,"
+                        + " its POLLEN volleys ended 0.70 to 0.73 s after the beam cleared in four Autos (17:41 to 18:05); not"
+                        + " yet checked against video for a ball left behind (mentor, 9 Dec 2026)",
+                () -> LaunchCards.pollenGateClearEmptyS = 0.7);
+        differs(RobotIdentity.TEAM_20245,
                 "The intake's back beam, where the 4th ball rests, calls full: the entrance colour sensor never holds the"
                         + " 4th ball, so 20245 almost never called full; the back beam read FULL before 26 of 31 volleys of 4 in"
                         + " the 6 Dec 2026 logs, and on 19429's bench the same beam held the 4th steady (mentor, 6 Dec 2026)",

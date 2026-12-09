@@ -10,6 +10,7 @@ import org.firstinspires.ftc.teamcode.localization.StartPositions;
 import org.firstinspires.ftc.teamcode.opmodes.auto.generated.LNoCrossAuto;
 import org.firstinspires.ftc.teamcode.opmodes.auto.generated.RNoCrossAuto;
 import org.firstinspires.ftc.teamcode.opmodes.auto.generated.RSoloAuto;
+import org.firstinspires.ftc.teamcode.opmodes.auto.generated.RSoloScoopAuto;
 import org.firstinspires.ftc.teamcode.util.Alliance;
 import org.junit.Test;
 
@@ -24,6 +25,7 @@ public class AutoStartPositionsTest {
     @Test
     public void theAutosStartOnAStart() {
         assertOnAStart("R-Solo", RSoloAuto.startPose(false));
+        assertOnAStart("R-Solo-Scoop", RSoloScoopAuto.startPose(false));
         assertOnAStart("R-NoCross", RNoCrossAuto.startPose(false));
         assertOnAStart("L-NoCross", LNoCrossAuto.startPose(false));
     }

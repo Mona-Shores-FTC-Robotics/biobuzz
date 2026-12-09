@@ -602,7 +602,9 @@ public final class LaunchCards {
             @Override public boolean laneJamClearing() { return robot.intake.feedJamming(); }
             @Override public boolean holdsOwnNectar() {
                 Alliance ours = alliance == null ? null : alliance.get();
-                return robot.colorSensor.lane().holdsOwnNectar(ours) || robot.colorSensor.fullSpotSawOwnNectar();
+                // The lane tracker only: 20245's full spot witness said our NECTAR went by with three POLLEN aboard
+                // (9 Dec 2026 18:05, R-Solo-3TIP Scoop), and a POLLEN volley went out boosted and on the long wait.
+                return robot.colorSensor.lane().holdsOwnNectar(ours);
             }
         };
         Feeder feeder = new Feeder() {
