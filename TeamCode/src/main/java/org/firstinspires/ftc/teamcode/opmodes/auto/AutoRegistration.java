@@ -324,7 +324,9 @@ public final class AutoRegistration {
                 // adds none after it; its last piece must be out by 30 s, or it does not fire and the
                 // robot stays parked.
                 .parkedVolley("LaunchAllAimed", LAUNCH_ALL_TYPICAL_S, LAUNCH_ALL_LAST_PIECE_S,
-                        () -> launch.launchAllAimed(new AimedVolley(robot, setup, matchSeconds)))
+                        () -> launch.launchAllAimed(new AimedVolley(robot, setup, matchSeconds)),
+                        // The drive in turns the turret onto the CELL, so the gate need not wait for it.
+                        robot == null ? null : AimedVolley.approach(robot, setup, matchSeconds))
                 .command("LaunchOne", 0.5, () -> launch.launchOne())
                 // One piece with the turret aimed at the CELL at the robot's end, from a spot that faces somewhere
                 // else (the LOADING ZONE): ends at its counted shot, never fires from home. See the class comment.
