@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "timestamp": "2026-12-09T07:00:02.000Z",
+  "timestamp": "2026-12-09T07:19:18.000Z",
   "startPoint": {
     "x": 55.6,
     "y": 7.7,
@@ -713,9 +713,336 @@
       }
     },
     {
-      "id": "line-3tip-garden-to-catch",
+      "id": "l-g2wall",
       "color": "#4e79a7",
-      "name": "GARDEN sweep end to NECTAR_RIGHT_CATCH (off the wall, then the intake round to the LOADING ZONE)",
+      "name": "GARDEN_SWEEP_END to WALL_SHOT: off the wall, turn the intake down the wall (0 deg), side on the wall",
+      "locked": false,
+      "waitBeforeMs": 0,
+      "waitAfterMs": 0,
+      "waitBeforeName": "",
+      "waitAfterName": "",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 34.0,
+        "y": 9.0
+      },
+      "controlPoints": [
+        {
+          "x": 16,
+          "y": 17
+        },
+        {
+          "x": 26,
+          "y": 11
+        }
+      ],
+      "heading": {
+        "type": "piecewise",
+        "startDeg": 270,
+        "endDeg": 360,
+        "degrees": 0,
+        "reverse": false,
+        "piecewiseHeading": {
+          "segments": [
+            {
+              "startProgress": 0,
+              "endProgress": 0.1,
+              "interpolationType": "constant",
+              "reversed": false,
+              "continueFromPrevious": false,
+              "parameters": {
+                "degrees": 270
+              }
+            },
+            {
+              "startProgress": 0.1,
+              "endProgress": 0.7,
+              "interpolationType": "linear",
+              "reversed": false,
+              "continueFromPrevious": false,
+              "parameters": {
+                "startDeg": 270,
+                "endDeg": 360
+              }
+            },
+            {
+              "startProgress": 0.7,
+              "endProgress": 1,
+              "interpolationType": "constant",
+              "reversed": false,
+              "continueFromPrevious": false,
+              "parameters": {
+                "degrees": 360
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "l-ws-park-1",
+      "color": "#f28e2b",
+      "name": "WALL_SHOT to RIGHT_PARK_WALL",
+      "locked": false,
+      "waitBeforeMs": 0,
+      "waitAfterMs": 0,
+      "waitBeforeName": "",
+      "waitAfterName": "",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 14.5,
+        "y": 92.5
+      },
+      "controlPoints": [
+        {
+          "x": 40,
+          "y": 25
+        },
+        {
+          "x": 30,
+          "y": 40
+        },
+        {
+          "x": 16,
+          "y": 62
+        },
+        {
+          "x": 14,
+          "y": 72
+        }
+      ],
+      "heading": {
+        "type": "piecewise",
+        "startDeg": 360,
+        "endDeg": 270,
+        "degrees": 0,
+        "reverse": false,
+        "piecewiseHeading": {
+          "segments": [
+            {
+              "startProgress": 0,
+              "endProgress": 0.3,
+              "interpolationType": "linear",
+              "reversed": false,
+              "continueFromPrevious": false,
+              "parameters": {
+                "startDeg": 360,
+                "endDeg": 270
+              }
+            },
+            {
+              "startProgress": 0.3,
+              "endProgress": 1,
+              "interpolationType": "constant",
+              "reversed": false,
+              "continueFromPrevious": false,
+              "parameters": {
+                "degrees": 270
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "link-w1",
+      "name": "Link (never driven)",
+      "color": "#6b7280",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 34.0,
+        "y": 9.0
+      },
+      "controlPoints": [],
+      "heading": {
+        "type": "constant",
+        "degrees": 0
+      }
+    },
+    {
+      "id": "l-wall-scoop",
+      "color": "#59a14f",
+      "name": "WALL_SHOT to WALL_SCOOP_END: along the audience wall, intake first",
+      "locked": false,
+      "waitBeforeMs": 0,
+      "waitAfterMs": 0,
+      "waitBeforeName": "",
+      "waitAfterName": "",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 56.0,
+        "y": 9.0
+      },
+      "controlPoints": [],
+      "heading": {
+        "type": "constant",
+        "degrees": 0
+      }
+    },
+    {
+      "id": "l-we-park-1",
+      "color": "#f28e2b",
+      "name": "WALL_SCOOP_END to RIGHT_PARK_WALL",
+      "locked": false,
+      "waitBeforeMs": 0,
+      "waitAfterMs": 0,
+      "waitBeforeName": "",
+      "waitAfterName": "",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 14.5,
+        "y": 92.5
+      },
+      "controlPoints": [
+        {
+          "x": 52,
+          "y": 24
+        },
+        {
+          "x": 30,
+          "y": 40
+        },
+        {
+          "x": 16,
+          "y": 62
+        },
+        {
+          "x": 14,
+          "y": 72
+        }
+      ],
+      "heading": {
+        "type": "piecewise",
+        "startDeg": 360,
+        "endDeg": 270,
+        "degrees": 0,
+        "reverse": false,
+        "piecewiseHeading": {
+          "segments": [
+            {
+              "startProgress": 0,
+              "endProgress": 0.3,
+              "interpolationType": "linear",
+              "reversed": false,
+              "continueFromPrevious": false,
+              "parameters": {
+                "startDeg": 360,
+                "endDeg": 270
+              }
+            },
+            {
+              "startProgress": 0.3,
+              "endProgress": 1,
+              "interpolationType": "constant",
+              "reversed": false,
+              "continueFromPrevious": false,
+              "parameters": {
+                "degrees": 270
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "link-w2",
+      "name": "Link (never driven)",
+      "color": "#6b7280",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 56.0,
+        "y": 9.0
+      },
+      "controlPoints": [],
+      "heading": {
+        "type": "constant",
+        "degrees": 0
+      }
+    },
+    {
+      "id": "l-we-park-2",
+      "color": "#f28e2b",
+      "name": "WALL_SCOOP_END to RIGHT_PARK_WALL",
+      "locked": false,
+      "waitBeforeMs": 0,
+      "waitAfterMs": 0,
+      "waitBeforeName": "",
+      "waitAfterName": "",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 14.5,
+        "y": 92.5
+      },
+      "controlPoints": [
+        {
+          "x": 52,
+          "y": 24
+        },
+        {
+          "x": 30,
+          "y": 40
+        },
+        {
+          "x": 16,
+          "y": 62
+        },
+        {
+          "x": 14,
+          "y": 72
+        }
+      ],
+      "heading": {
+        "type": "piecewise",
+        "startDeg": 360,
+        "endDeg": 270,
+        "degrees": 0,
+        "reverse": false,
+        "piecewiseHeading": {
+          "segments": [
+            {
+              "startProgress": 0,
+              "endProgress": 0.3,
+              "interpolationType": "linear",
+              "reversed": false,
+              "continueFromPrevious": false,
+              "parameters": {
+                "startDeg": 360,
+                "endDeg": 270
+              }
+            },
+            {
+              "startProgress": 0.3,
+              "endProgress": 1,
+              "interpolationType": "constant",
+              "reversed": false,
+              "continueFromPrevious": false,
+              "parameters": {
+                "degrees": 270
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "link-w2b",
+      "name": "Link (never driven)",
+      "color": "#6b7280",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 56.0,
+        "y": 9.0
+      },
+      "controlPoints": [],
+      "heading": {
+        "type": "constant",
+        "degrees": 0
+      }
+    },
+    {
+      "id": "l-scoop-to-catch",
+      "color": "#4e79a7",
+      "name": "WALL_SCOOP_END to NECTAR_RIGHT_CATCH: off the wall, round to the left, the intake to the LOADING ZONE",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
@@ -728,13 +1055,17 @@
       },
       "controlPoints": [
         {
-          "x": 22,
+          "x": 52,
+          "y": 16
+        },
+        {
+          "x": 42,
           "y": 18
         }
       ],
       "heading": {
         "type": "piecewise",
-        "startDeg": 270,
+        "startDeg": 0,
         "endDeg": 109,
         "degrees": 0,
         "reverse": false,
@@ -742,27 +1073,27 @@
           "segments": [
             {
               "startProgress": 0,
-              "endProgress": 0.3,
+              "endProgress": 0.15,
               "interpolationType": "constant",
               "reversed": false,
               "continueFromPrevious": false,
               "parameters": {
-                "degrees": 270
+                "degrees": 0
               }
             },
             {
-              "startProgress": 0.3,
-              "endProgress": 0.9,
+              "startProgress": 0.15,
+              "endProgress": 0.8,
               "interpolationType": "linear",
               "reversed": false,
               "continueFromPrevious": false,
               "parameters": {
-                "startDeg": 270,
+                "startDeg": 0,
                 "endDeg": 109
               }
             },
             {
-              "startProgress": 0.9,
+              "startProgress": 0.8,
               "endProgress": 1,
               "interpolationType": "constant",
               "reversed": false,
@@ -776,84 +1107,8 @@
       }
     },
     {
-      "id": "line-3tip-right-catch-park",
-      "color": "#b07aa1",
-      "name": "NECTAR_RIGHT_CATCH to RIGHT_PARK_WALL",
-      "locked": false,
-      "waitBeforeMs": 0,
-      "waitAfterMs": 0,
-      "waitBeforeName": "",
-      "waitAfterName": "",
-      "kind": "atomic",
-      "endPoint": {
-        "x": 14.5,
-        "y": 92.5
-      },
-      "controlPoints": [
-        {
-          "x": 30,
-          "y": 40
-        },
-        {
-          "x": 16,
-          "y": 62
-        },
-        {
-          "x": 14,
-          "y": 72
-        }
-      ],
-      "heading": {
-        "type": "piecewise",
-        "startDeg": 85,
-        "endDeg": 270,
-        "degrees": 0,
-        "reverse": false,
-        "piecewiseHeading": {
-          "segments": [
-            {
-              "startProgress": 0,
-              "endProgress": 0.5,
-              "interpolationType": "linear",
-              "reversed": false,
-              "continueFromPrevious": false,
-              "parameters": {
-                "startDeg": 85,
-                "endDeg": 270
-              }
-            },
-            {
-              "startProgress": 0.5,
-              "endProgress": 1,
-              "interpolationType": "constant",
-              "reversed": false,
-              "continueFromPrevious": false,
-              "parameters": {
-                "degrees": 270
-              }
-            }
-          ]
-        }
-      }
-    },
-    {
-      "id": "link-3tip-2",
-      "name": "Link (never driven)",
-      "color": "#6b7280",
-      "kind": "atomic",
-      "endPoint": {
-        "x": 32.1,
-        "y": 17
-      },
-      "controlPoints": [],
-      "heading": {
-        "type": "constant",
-        "degrees": 109
-      }
-    },
-    {
-      "id": "line-3tip-right-park",
-      "color": "#b07aa1",
+      "id": "l-catch-park-1",
+      "color": "#f28e2b",
       "name": "NECTAR_RIGHT_CATCH to RIGHT_PARK_WALL",
       "locked": false,
       "waitBeforeMs": 0,
@@ -889,7 +1144,7 @@
           "segments": [
             {
               "startProgress": 0,
-              "endProgress": 0.5,
+              "endProgress": 0.3,
               "interpolationType": "linear",
               "reversed": false,
               "continueFromPrevious": false,
@@ -899,7 +1154,7 @@
               }
             },
             {
-              "startProgress": 0.5,
+              "startProgress": 0.3,
               "endProgress": 1,
               "interpolationType": "constant",
               "reversed": false,
@@ -913,7 +1168,7 @@
       }
     },
     {
-      "id": "link-3tip-3",
+      "id": "link-c1",
       "name": "Link (never driven)",
       "color": "#6b7280",
       "kind": "atomic",
@@ -928,84 +1183,8 @@
       }
     },
     {
-      "id": "line-3tip-right-park-2",
-      "color": "#b07aa1",
-      "name": "NECTAR_RIGHT_CATCH to RIGHT_PARK_WALL",
-      "locked": false,
-      "waitBeforeMs": 0,
-      "waitAfterMs": 0,
-      "waitBeforeName": "",
-      "waitAfterName": "",
-      "kind": "atomic",
-      "endPoint": {
-        "x": 14.5,
-        "y": 92.5
-      },
-      "controlPoints": [
-        {
-          "x": 30,
-          "y": 40
-        },
-        {
-          "x": 16,
-          "y": 62
-        },
-        {
-          "x": 14,
-          "y": 72
-        }
-      ],
-      "heading": {
-        "type": "piecewise",
-        "startDeg": 85,
-        "endDeg": 270,
-        "degrees": 0,
-        "reverse": false,
-        "piecewiseHeading": {
-          "segments": [
-            {
-              "startProgress": 0,
-              "endProgress": 0.5,
-              "interpolationType": "linear",
-              "reversed": false,
-              "continueFromPrevious": false,
-              "parameters": {
-                "startDeg": 85,
-                "endDeg": 270
-              }
-            },
-            {
-              "startProgress": 0.5,
-              "endProgress": 1,
-              "interpolationType": "constant",
-              "reversed": false,
-              "continueFromPrevious": false,
-              "parameters": {
-                "degrees": 270
-              }
-            }
-          ]
-        }
-      }
-    },
-    {
-      "id": "link-3tip-4",
-      "name": "Link (never driven)",
-      "color": "#6b7280",
-      "kind": "atomic",
-      "endPoint": {
-        "x": 32.1,
-        "y": 17
-      },
-      "controlPoints": [],
-      "heading": {
-        "type": "constant",
-        "degrees": 109
-      }
-    },
-    {
-      "id": "line-3tip-right-park-3",
-      "color": "#b07aa1",
+      "id": "l-catch-park-2",
+      "color": "#f28e2b",
       "name": "NECTAR_RIGHT_CATCH to RIGHT_PARK_WALL",
       "locked": false,
       "waitBeforeMs": 0,
@@ -1041,7 +1220,7 @@
           "segments": [
             {
               "startProgress": 0,
-              "endProgress": 0.5,
+              "endProgress": 0.3,
               "interpolationType": "linear",
               "reversed": false,
               "continueFromPrevious": false,
@@ -1051,7 +1230,7 @@
               }
             },
             {
-              "startProgress": 0.5,
+              "startProgress": 0.3,
               "endProgress": 1,
               "interpolationType": "constant",
               "reversed": false,
@@ -1065,7 +1244,7 @@
       }
     },
     {
-      "id": "link-3tip-5",
+      "id": "link-c2",
       "name": "Link (never driven)",
       "color": "#6b7280",
       "kind": "atomic",
@@ -1080,8 +1259,8 @@
       }
     },
     {
-      "id": "line-3tip-right-park-4",
-      "color": "#b07aa1",
+      "id": "l-catch-park-3",
+      "color": "#f28e2b",
       "name": "NECTAR_RIGHT_CATCH to RIGHT_PARK_WALL",
       "locked": false,
       "waitBeforeMs": 0,
@@ -1117,7 +1296,7 @@
           "segments": [
             {
               "startProgress": 0,
-              "endProgress": 0.5,
+              "endProgress": 0.3,
               "interpolationType": "linear",
               "reversed": false,
               "continueFromPrevious": false,
@@ -1127,7 +1306,87 @@
               }
             },
             {
-              "startProgress": 0.5,
+              "startProgress": 0.3,
+              "endProgress": 1,
+              "interpolationType": "constant",
+              "reversed": false,
+              "continueFromPrevious": false,
+              "parameters": {
+                "degrees": 270
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "link-w3",
+      "name": "Link (never driven)",
+      "color": "#6b7280",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 34.0,
+        "y": 9.0
+      },
+      "controlPoints": [],
+      "heading": {
+        "type": "constant",
+        "degrees": 0
+      }
+    },
+    {
+      "id": "l-ws-park-2",
+      "color": "#f28e2b",
+      "name": "WALL_SHOT to RIGHT_PARK_WALL",
+      "locked": false,
+      "waitBeforeMs": 0,
+      "waitAfterMs": 0,
+      "waitBeforeName": "",
+      "waitAfterName": "",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 14.5,
+        "y": 92.5
+      },
+      "controlPoints": [
+        {
+          "x": 40,
+          "y": 25
+        },
+        {
+          "x": 30,
+          "y": 40
+        },
+        {
+          "x": 16,
+          "y": 62
+        },
+        {
+          "x": 14,
+          "y": 72
+        }
+      ],
+      "heading": {
+        "type": "piecewise",
+        "startDeg": 360,
+        "endDeg": 270,
+        "degrees": 0,
+        "reverse": false,
+        "piecewiseHeading": {
+          "segments": [
+            {
+              "startProgress": 0,
+              "endProgress": 0.3,
+              "interpolationType": "linear",
+              "reversed": false,
+              "continueFromPrevious": false,
+              "parameters": {
+                "startDeg": 360,
+                "endDeg": 270
+              }
+            },
+            {
+              "startProgress": 0.3,
               "endProgress": 1,
               "interpolationType": "constant",
               "reversed": false,
@@ -1277,6 +1536,155 @@
             },
             {
               "startProgress": 0.2,
+              "endProgress": 1,
+              "interpolationType": "constant",
+              "reversed": false,
+              "continueFromPrevious": false,
+              "parameters": {
+                "degrees": 270
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "link-f4",
+      "name": "Link (never driven)",
+      "color": "#6b7280",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 47.2,
+        "y": 119.3
+      },
+      "controlPoints": [],
+      "heading": {
+        "type": "constant",
+        "degrees": 90
+      }
+    },
+    {
+      "id": "l-fl-to-garden",
+      "color": "#76b7b2",
+      "name": "SCORING_FLOWER_STAGING straight to SOLO_GARDEN_WALL (all eight counted: no LOADING ZONE)",
+      "locked": false,
+      "waitBeforeMs": 0,
+      "waitAfterMs": 0,
+      "waitBeforeName": "",
+      "waitAfterName": "",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 7.0,
+        "y": 20.5
+      },
+      "controlPoints": [
+        {
+          "x": 32,
+          "y": 112
+        },
+        {
+          "x": 26,
+          "y": 95
+        },
+        {
+          "x": 26,
+          "y": 60
+        },
+        {
+          "x": 20,
+          "y": 40
+        },
+        {
+          "x": 10,
+          "y": 34
+        }
+      ],
+      "heading": {
+        "type": "piecewise",
+        "startDeg": 90,
+        "endDeg": -90,
+        "degrees": 0,
+        "reverse": false,
+        "piecewiseHeading": {
+          "segments": [
+            {
+              "startProgress": 0,
+              "endProgress": 0.8,
+              "interpolationType": "linear",
+              "reversed": false,
+              "continueFromPrevious": false,
+              "parameters": {
+                "startDeg": 90,
+                "endDeg": -90
+              }
+            },
+            {
+              "startProgress": 0.8,
+              "endProgress": 1,
+              "interpolationType": "constant",
+              "reversed": false,
+              "continueFromPrevious": false,
+              "parameters": {
+                "degrees": 270
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "l-direct-garden-park",
+      "color": "#b07aa1",
+      "name": "GARDEN_STAGING to RIGHT_PARK_WALL",
+      "locked": false,
+      "waitBeforeMs": 0,
+      "waitAfterMs": 0,
+      "waitBeforeName": "",
+      "waitAfterName": "",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 14.5,
+        "y": 92.5
+      },
+      "controlPoints": [
+        {
+          "x": 28,
+          "y": 30
+        },
+        {
+          "x": 30,
+          "y": 45
+        },
+        {
+          "x": 16,
+          "y": 62
+        },
+        {
+          "x": 14,
+          "y": 72
+        }
+      ],
+      "heading": {
+        "type": "piecewise",
+        "startDeg": 270,
+        "endDeg": 270,
+        "degrees": 0,
+        "reverse": false,
+        "piecewiseHeading": {
+          "segments": [
+            {
+              "startProgress": 0,
+              "endProgress": 0.3,
+              "interpolationType": "linear",
+              "reversed": false,
+              "continueFromPrevious": false,
+              "parameters": {
+                "startDeg": 270,
+                "endDeg": 270
+              }
+            },
+            {
+              "startProgress": 0.3,
               "endProgress": 1,
               "interpolationType": "constant",
               "reversed": false,
@@ -1597,7 +2005,8 @@
         "CellUp",
         "CellLastSeenUp",
         "Always",
-        "NectarIn"
+        "NectarIn",
+        "SuperPickAll"
       ],
       "events": [
         "Tip"
@@ -1640,11 +2049,6 @@
         92.5,
         270
       ],
-      "NECTAR_RIGHT_CATCH": [
-        32.1,
-        17,
-        109
-      ],
       "SOLO_GARDEN_WALL": [
         7.0,
         20.5,
@@ -1665,33 +2069,54 @@
         88.0,
         270
       ],
+      "WALL_SHOT": [
+        34.0,
+        9.0,
+        0
+      ],
+      "WALL_SCOOP_END": [
+        56.0,
+        9.0,
+        0
+      ],
       "SOLO_SWEEP_END": [
         12.5,
         9.8,
         270
+      ],
+      "NECTAR_RIGHT_CATCH": [
+        32.1,
+        17,
+        109
       ]
     },
     "pathEnds": {
       "line-mw0be8id-zhk73u": "WALL_FLOWER_STAGING",
       "line-mw0cnl7i-qkksz9": "RIGHT_PARK_WALL",
       "line-3tip-garden-park": "RIGHT_PARK_WALL",
-      "line-3tip-garden-to-catch": "NECTAR_RIGHT_CATCH",
-      "line-3tip-right-catch-park": "RIGHT_PARK_WALL",
-      "line-3tip-right-park": "RIGHT_PARK_WALL",
-      "line-3tip-right-park-2": "RIGHT_PARK_WALL",
       "l-w2aim": "SCORING_FLOWER_STAGING",
       "l-aim-to-right-hive": "RIGHT_AUTO_HIVE",
       "line-mw2h249b-qfhry3": "RIGHT_PARK_WALL",
       "line-mwdn0a01-rspfb": "RIGHT_PARK_WALL",
-      "line-3tip-right-park-3": "RIGHT_PARK_WALL",
       "l-fl-park-1": "RIGHT_PARK_WALL",
-      "line-3tip-right-park-4": "RIGHT_PARK_WALL",
       "l-fl-to-zone": "ZONE_EXIT",
       "l-zone-park-1": "RIGHT_PARK_WALL",
       "l-zone-to-garden": "SOLO_GARDEN_WALL",
       "l-zone-to-leftcatch": "NECTAR_LEFT_CATCH",
       "l-lc-park-2": "RIGHT_PARK_WALL",
-      "l-small-sweep": "SOLO_SWEEP_END"
+      "l-g2wall": "WALL_SHOT",
+      "l-wall-scoop": "WALL_SCOOP_END",
+      "l-ws-park-1": "RIGHT_PARK_WALL",
+      "l-ws-park-2": "RIGHT_PARK_WALL",
+      "l-we-park-1": "RIGHT_PARK_WALL",
+      "l-we-park-2": "RIGHT_PARK_WALL",
+      "l-small-sweep": "SOLO_SWEEP_END",
+      "l-fl-to-garden": "SOLO_GARDEN_WALL",
+      "l-direct-garden-park": "RIGHT_PARK_WALL",
+      "l-scoop-to-catch": "NECTAR_RIGHT_CATCH",
+      "l-catch-park-1": "RIGHT_PARK_WALL",
+      "l-catch-park-2": "RIGHT_PARK_WALL",
+      "l-catch-park-3": "RIGHT_PARK_WALL"
     },
     "cards": [
       {
@@ -1739,70 +2164,42 @@
                 "timeoutS": 8
               },
               {
-                "id": "c-z-to-zone",
-                "kind": "path",
-                "lineId": "l-fl-to-zone",
-                "park": false
-              },
-              {
-                "id": "c-z-check",
+                "id": "c-a-all",
                 "kind": "firstOf",
-                "label": "Picked up a NECTAR in the LOADING ZONE (TIP 2 short)? Back to LEFT with it; none, on to the 3 TIPs",
+                "label": "All eight counted? Straight to the GARDEN; fewer, through the LOADING ZONE for the human player's NECTAR",
                 "rows": [
                   {
                     "when": [
-                      "NectarIn"
+                      "SuperPickAll"
                     ],
                     "cards": [
                       {
-                        "id": "c-z-back",
+                        "id": "c-d-to-garden",
                         "kind": "path",
-                        "lineId": "l-zone-to-leftcatch",
+                        "lineId": "l-fl-to-garden",
                         "park": false
                       },
                       {
-                        "id": "c-z-nectar",
-                        "kind": "action",
-                        "name": "LaunchOneAimed"
-                      },
-                      {
-                        "id": "c-z-park",
-                        "kind": "path",
-                        "lineId": "l-lc-park-2",
-                        "park": true
-                      }
-                    ]
-                  },
-                  {
-                    "afterMs": 50,
-                    "cards": [
-                      {
-                        "id": "c-s-to-garden",
-                        "kind": "path",
-                        "lineId": "l-zone-to-garden",
-                        "park": false
-                      },
-                      {
-                        "id": "c-3tip-gather",
+                        "id": "c-3tip-gather-d",
                         "kind": "action",
                         "name": "GardenGather",
                         "timeoutS": 5.5
                       },
                       {
-                        "id": "c-r-sweep",
+                        "id": "c-w-sweep-d",
                         "kind": "path",
                         "lineId": "l-small-sweep",
                         "park": false,
                         "through": true
                       },
                       {
-                        "id": "c-3tip-to-catch",
+                        "id": "c-w-to-shot-d",
                         "kind": "path",
-                        "lineId": "line-3tip-garden-to-catch",
+                        "lineId": "l-g2wall",
                         "park": false
                       },
                       {
-                        "id": "c-3tip-right-up",
+                        "id": "c-w-check-1-d",
                         "kind": "firstOf",
                         "label": "Volley 4 at RIGHT, no camera: no NECTAR came in at the LOADING ZONE, so TIP 2 is in and RIGHT is up",
                         "rows": [
@@ -1812,77 +2209,89 @@
                             ],
                             "cards": [
                               {
-                                "id": "c-3tip-volley4",
+                                "id": "c-w-volley4-d",
                                 "kind": "action",
                                 "name": "LaunchAllAimed"
                               },
                               {
-                                "id": "c-3tip-call",
-                                "kind": "action",
-                                "name": "CallNectar"
+                                "id": "c-w-scoop-d",
+                                "kind": "path",
+                                "lineId": "l-wall-scoop",
+                                "park": false
                               },
                               {
-                                "id": "c-3tip-hold",
+                                "id": "c-b-to-catch-d",
+                                "kind": "path",
+                                "lineId": "l-scoop-to-catch",
+                                "park": false
+                              },
+                              {
+                                "id": "c-b-check-2-d",
                                 "kind": "firstOf",
-                                "label": "Hold for the human player's NECTARs, intake on: until the first is in, at most 2.5 s",
-                                "alongside": "CatchNectar",
+                                "label": "What the sweep took (TIP 1's dump) at RIGHT, no camera; then the human player's NECTARs",
                                 "rows": [
                                   {
-                                    "afterMs": 2500,
-                                    "cards": [
-                                      {
-                                        "id": "c-3tip-park-4",
-                                        "kind": "path",
-                                        "lineId": "line-3tip-right-park-4",
-                                        "park": true
-                                      }
-                                    ]
-                                  },
-                                  {
                                     "when": [
-                                      "NectarIn"
+                                      "Always"
                                     ],
                                     "cards": [
                                       {
-                                        "id": "c-3tip-nectar-check",
+                                        "id": "c-b-volley5-d",
+                                        "kind": "action",
+                                        "name": "LaunchAllAimed"
+                                      },
+                                      {
+                                        "id": "c-b-call-d",
+                                        "kind": "action",
+                                        "name": "CallNectar"
+                                      },
+                                      {
+                                        "id": "c-b-hold-d",
                                         "kind": "firstOf",
-                                        "label": "Fire both NECTARs at RIGHT, no camera",
+                                        "label": "Hold for the human player's NECTARs, intake on: until the first is in, at most 2.5 s",
+                                        "alongside": "CatchNectar",
                                         "rows": [
                                           {
-                                            "when": [
-                                              "Always"
-                                            ],
+                                            "afterMs": 2500,
                                             "cards": [
                                               {
-                                                "id": "c-3tip-nectar-1",
-                                                "kind": "action",
-                                                "name": "LaunchOneAimed"
-                                              },
-                                              {
-                                                "id": "c-3tip-nectar-2",
-                                                "kind": "action",
-                                                "name": "LaunchOneAimed"
-                                              },
-                                              {
-                                                "id": "c-3tip-park",
+                                                "id": "c-b-park-2-d",
                                                 "kind": "path",
-                                                "lineId": "line-3tip-right-park",
+                                                "lineId": "l-catch-park-2",
                                                 "park": true
                                               }
                                             ]
                                           },
                                           {
-                                            "afterMs": 750,
+                                            "when": [
+                                              "NectarIn"
+                                            ],
                                             "cards": [
                                               {
-                                                "id": "c-3tip-park-3",
+                                                "id": "c-b-nectars-d",
+                                                "kind": "action",
+                                                "name": "LaunchAllAimed"
+                                              },
+                                              {
+                                                "id": "c-b-park-1-d",
                                                 "kind": "path",
-                                                "lineId": "line-3tip-right-park-3",
+                                                "lineId": "l-catch-park-1",
                                                 "park": true
                                               }
                                             ]
                                           }
                                         ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "afterMs": 750,
+                                    "cards": [
+                                      {
+                                        "id": "c-b-park-3-d",
+                                        "kind": "path",
+                                        "lineId": "l-catch-park-3",
+                                        "park": true
                                       }
                                     ]
                                   }
@@ -1894,10 +2303,196 @@
                             "afterMs": 750,
                             "cards": [
                               {
-                                "id": "c-3tip-park-2",
+                                "id": "c-w-park-3-d",
                                 "kind": "path",
-                                "lineId": "line-3tip-right-park-2",
+                                "lineId": "l-ws-park-2",
                                 "park": true
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "afterMs": 50,
+                    "cards": [
+                      {
+                        "id": "c-z-to-zone",
+                        "kind": "path",
+                        "lineId": "l-fl-to-zone",
+                        "park": false
+                      },
+                      {
+                        "id": "c-z-check",
+                        "kind": "firstOf",
+                        "label": "Picked up a NECTAR in the LOADING ZONE (TIP 2 short)? Back to LEFT with it; none in 0.2 s, on to the 3 TIPs",
+                        "rows": [
+                          {
+                            "when": [
+                              "NectarIn"
+                            ],
+                            "cards": [
+                              {
+                                "id": "c-z-back",
+                                "kind": "path",
+                                "lineId": "l-zone-to-leftcatch",
+                                "park": false
+                              },
+                              {
+                                "id": "c-z-nectar",
+                                "kind": "action",
+                                "name": "LaunchOneAimed"
+                              },
+                              {
+                                "id": "c-z-park",
+                                "kind": "path",
+                                "lineId": "l-lc-park-2",
+                                "park": true
+                              }
+                            ]
+                          },
+                          {
+                            "afterMs": 200,
+                            "cards": [
+                              {
+                                "id": "c-s-to-garden",
+                                "kind": "path",
+                                "lineId": "l-zone-to-garden",
+                                "park": false
+                              },
+                              {
+                                "id": "c-3tip-gather",
+                                "kind": "action",
+                                "name": "GardenGather",
+                                "timeoutS": 5.5
+                              },
+                              {
+                                "id": "c-w-sweep",
+                                "kind": "path",
+                                "lineId": "l-small-sweep",
+                                "park": false,
+                                "through": true
+                              },
+                              {
+                                "id": "c-w-to-shot",
+                                "kind": "path",
+                                "lineId": "l-g2wall",
+                                "park": false
+                              },
+                              {
+                                "id": "c-w-check-1",
+                                "kind": "firstOf",
+                                "label": "Volley 4 at RIGHT, no camera: no NECTAR came in at the LOADING ZONE, so TIP 2 is in and RIGHT is up",
+                                "rows": [
+                                  {
+                                    "when": [
+                                      "Always"
+                                    ],
+                                    "cards": [
+                                      {
+                                        "id": "c-w-volley4",
+                                        "kind": "action",
+                                        "name": "LaunchAllAimed"
+                                      },
+                                      {
+                                        "id": "c-w-scoop",
+                                        "kind": "path",
+                                        "lineId": "l-wall-scoop",
+                                        "park": false
+                                      },
+                                      {
+                                        "id": "c-b-to-catch",
+                                        "kind": "path",
+                                        "lineId": "l-scoop-to-catch",
+                                        "park": false
+                                      },
+                                      {
+                                        "id": "c-b-check-2",
+                                        "kind": "firstOf",
+                                        "label": "What the sweep took (TIP 1's dump) at RIGHT, no camera; then the human player's NECTARs",
+                                        "rows": [
+                                          {
+                                            "when": [
+                                              "Always"
+                                            ],
+                                            "cards": [
+                                              {
+                                                "id": "c-b-volley5",
+                                                "kind": "action",
+                                                "name": "LaunchAllAimed"
+                                              },
+                                              {
+                                                "id": "c-b-call",
+                                                "kind": "action",
+                                                "name": "CallNectar"
+                                              },
+                                              {
+                                                "id": "c-b-hold",
+                                                "kind": "firstOf",
+                                                "label": "Hold for the human player's NECTARs, intake on: until the first is in, at most 2.5 s",
+                                                "alongside": "CatchNectar",
+                                                "rows": [
+                                                  {
+                                                    "afterMs": 2500,
+                                                    "cards": [
+                                                      {
+                                                        "id": "c-b-park-2",
+                                                        "kind": "path",
+                                                        "lineId": "l-catch-park-2",
+                                                        "park": true
+                                                      }
+                                                    ]
+                                                  },
+                                                  {
+                                                    "when": [
+                                                      "NectarIn"
+                                                    ],
+                                                    "cards": [
+                                                      {
+                                                        "id": "c-b-nectars",
+                                                        "kind": "action",
+                                                        "name": "LaunchAllAimed"
+                                                      },
+                                                      {
+                                                        "id": "c-b-park-1",
+                                                        "kind": "path",
+                                                        "lineId": "l-catch-park-1",
+                                                        "park": true
+                                                      }
+                                                    ]
+                                                  }
+                                                ]
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "afterMs": 750,
+                                            "cards": [
+                                              {
+                                                "id": "c-b-park-3",
+                                                "kind": "path",
+                                                "lineId": "l-catch-park-3",
+                                                "park": true
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "afterMs": 750,
+                                    "cards": [
+                                      {
+                                        "id": "c-w-park-3",
+                                        "kind": "path",
+                                        "lineId": "l-ws-park-2",
+                                        "park": true
+                                      }
+                                    ]
+                                  }
+                                ]
                               }
                             ]
                           }
@@ -1967,18 +2562,22 @@
       "link-f2",
       "link-z1",
       "link-3tip-1",
-      "link-3tip-2",
-      "link-3tip-3",
-      "link-3tip-4",
-      "link-3tip-5",
-      "link-z2"
+      "link-w1",
+      "link-w2",
+      "link-w2b",
+      "link-c1",
+      "link-c2",
+      "link-w3",
+      "link-z2",
+      "link-f4"
     ],
     "parkFrom": {
       "c-mw0be8id-e596r": "line-mw0cnl7i-qkksz9",
       "c-s-w2aim": "l-fl-park-1",
       "c-s-to-garden": "line-3tip-garden-park",
-      "c-3tip-to-catch": "line-3tip-right-catch-park",
-      "c-z-to-zone": "l-zone-park-1"
+      "c-z-to-zone": "l-zone-park-1",
+      "c-w-to-shot": "l-ws-park-1",
+      "c-d-to-garden": "l-direct-garden-park"
     },
     "teamSpots": [
       "GARDEN_STAGING",
