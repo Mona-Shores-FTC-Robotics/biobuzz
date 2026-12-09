@@ -21,13 +21,13 @@ public final class RSolo3TIPAuto {
     public static final String SOURCE = "r-solo-3tip.pp";
 
     /** When the .pp was saved, Michigan time (empty if unknown); the OpMode's name on the Driver Station ends with it. */
-    public static final String SAVED = "12-08|11:29PM";
+    public static final String SAVED = "12-08|11:38PM";
 
     /** Registered robot commands this Auto uses; checked when the OpMode initialises. */
     public static final String[] COMMANDS = {"CallNectar", "CatchNectar", "GardenGather", "LaunchAll", "LaunchAllAimed", "PickFlower", "SpinUp"};
 
     /** Registered robot triggers this Auto uses; checked when the OpMode initialises. */
-    public static final String[] TRIGGERS = {"CellLastSeenUp", "CellUp", "RightCellUp"};
+    public static final String[] TRIGGERS = {"Always", "CellLastSeenUp", "CellUp", "RightCellUp"};
 
     /** The alliance the Auto was drawn for ("RED" or "BLUE"); the other alliance runs it rotated half a turn about the field centre. */
     public static final String DRAWN_FOR = "RED";
@@ -62,12 +62,8 @@ public final class RSolo3TIPAuto {
         Pose wallFlowerStagingParkControl1 = p.of(18, 62, 0);
         Pose wallFlowerStagingParkControl2 = p.of(14.5, 74, 0);
         Pose wallFlowerStagingParkSegment1Start = p.of(14.5, 92.5, 180);
-        Pose wallFlowerToScoringFlowerStagingLooksAtLeftOnTheWayControl1 = p.of(26, 70, 0);
-        Pose wallFlowerToScoringFlowerStagingLooksAtLeftOnTheWayControl2 = p.of(28, 100, 0);
-        Pose wallFlowerToScoringFlowerStagingLooksAtLeftOnTheWaySegment1Start = p.of(47.2, 119.3, 180);
-        Pose wallFlowerToScoringFlowerStagingLooksAtLeftOnTheWaySegment1End = p.of(47.2, 119.3, 360);
-        Pose wallFlowerToScoringFlowerStagingLooksAtLeftOnTheWaySegment2Heading = p.of(47.2, 119.3, 360);
-        Pose wallFlowerToScoringFlowerStagingLooksAtLeftOnTheWaySegment3Start = p.of(47.2, 119.3, 360);
+        Pose wallFlowerToScoringFlowerStagingControl1 = p.of(26, 70, 0);
+        Pose wallFlowerToScoringFlowerStagingControl2 = p.of(28, 100, 0);
         Pose scoringFlowerStagingParkControl1 = p.of(38, 121, 0);
         Pose scoringFlowerStagingParkControl2 = p.of(32.5, 106, 0);
         Pose scoringFlowerStagingParkControl3 = p.of(32.5, 86, 0);
@@ -131,7 +127,7 @@ public final class RSolo3TIPAuto {
         // Paths, written as the stock Visualizer export writes them.
         Path toWallFlowerStaging = Paths.line(rightStart, wallFlowerStaging).linear(rightStart, wallFlowerStaging);
         Path wallFlowerStagingPark = Paths.curve(wallFlowerStaging, wallFlowerStagingParkControl1, wallFlowerStagingParkControl2, rightParkWall).heading(Interpolator.piecewise().until(0.4, Interpolator.linear(wallFlowerStagingParkSegment1Start, rightParkWall)).until(1, Interpolator.constant(rightParkWall)));
-        Path wallFlowerToScoringFlowerStagingLooksAtLeftOnTheWay = Paths.curve(wallFlowerStaging, wallFlowerToScoringFlowerStagingLooksAtLeftOnTheWayControl1, wallFlowerToScoringFlowerStagingLooksAtLeftOnTheWayControl2, scoringFlowerStaging).heading(Interpolator.piecewise().until(0.45, Interpolator.linear(wallFlowerToScoringFlowerStagingLooksAtLeftOnTheWaySegment1Start, wallFlowerToScoringFlowerStagingLooksAtLeftOnTheWaySegment1End)).until(0.7, Interpolator.constant(wallFlowerToScoringFlowerStagingLooksAtLeftOnTheWaySegment2Heading)).until(1, Interpolator.linear(wallFlowerToScoringFlowerStagingLooksAtLeftOnTheWaySegment3Start, scoringFlowerStaging)));
+        Path wallFlowerToScoringFlowerStaging = Paths.curve(wallFlowerStaging, wallFlowerToScoringFlowerStagingControl1, wallFlowerToScoringFlowerStagingControl2, scoringFlowerStaging).linear(wallFlowerStaging, scoringFlowerStaging);
         Path scoringFlowerStagingPark = Paths.curve(scoringFlowerStaging, scoringFlowerStagingParkControl1, scoringFlowerStagingParkControl2, scoringFlowerStagingParkControl3, scoringFlowerStagingParkControl4, scoringFlowerStagingParkControl5, scoringFlowerStagingParkControl6, scoringFlowerStagingParkControl7, rightParkWall).heading(Interpolator.piecewise().until(0.2, Interpolator.linear(scoringFlowerStagingParkSegment1Start, rightParkWall)).until(1, Interpolator.constant(rightParkWall)));
         Path scoringFlowerStagingToSoloGardenWallAlongTheWallLane = Paths.curve(scoringFlowerStaging, scoringFlowerStagingToSoloGardenWallAlongTheWallLaneControl1, scoringFlowerStagingToSoloGardenWallAlongTheWallLaneControl2, scoringFlowerStagingToSoloGardenWallAlongTheWallLaneControl3, scoringFlowerStagingToSoloGardenWallAlongTheWallLaneControl4, scoringFlowerStagingToSoloGardenWallAlongTheWallLaneControl5, soloGardenWall).heading(Interpolator.piecewise().until(0.15, Interpolator.linear(scoringFlowerStagingToSoloGardenWallAlongTheWallLaneSegment1Start, soloGardenWall)).until(1, Interpolator.constant(soloGardenWall)));
         Path gardenStagingToRightParkWall = Paths.curve(soloGardenWall, gardenStagingToRightParkWallControl1, gardenStagingToRightParkWallControl2, gardenStagingToRightParkWallControl3, gardenStagingToRightParkWallControl4, rightParkWall).heading(Interpolator.piecewise().until(0.3, Interpolator.linear(rightParkWall, rightParkWall)).until(1, Interpolator.constant(rightParkWall)));
@@ -152,15 +148,15 @@ public final class RSolo3TIPAuto {
                         kit.commandAwayFromPark("LaunchAllAimed"),
                         kit.path("to WALL_FLOWER_STAGING", toWallFlowerStaging, 2.1, wallFlowerStagingPark, 2),
                         kit.command("PickFlower", 4.5),
-                        kit.path("WALL_FLOWER to SCORING_FLOWER_STAGING (looks at LEFT on the way)", wallFlowerToScoringFlowerStagingLooksAtLeftOnTheWay, 2.7, scoringFlowerStagingPark, 2.9),
-                        kit.firstOf("LEFT last seen up? (looked at it on the way; TIP 1 in); otherwise R-Solo's fix at RIGHT",
-                                kit.when("CellLastSeenUp").then(
-                                        kit.guarded("If CellLastSeenUp", scoringFlowerStagingParkPath, 2.9,
+                        kit.path("WALL_FLOWER to SCORING_FLOWER_STAGING", wallFlowerToScoringFlowerStaging, 2.6, scoringFlowerStagingPark, 2.9),
+                        kit.firstOf("Volley 2, blind: TIP 1 assumed in (Always); the camera does not see the HIVE from the FLOWER",
+                                kit.when("Always").then(
+                                        kit.guarded("If Always", scoringFlowerStagingParkPath, 2.9,
                                                 kit.commandAwayFromPark("LaunchAllAimed"),
                                                 kit.command("PickFlower", 4.5),
-                                                kit.firstOf("LEFT still up? (volley 3, last seen)",
-                                                        kit.when("CellLastSeenUp").then(
-                                                                kit.guarded("If CellLastSeenUp", nectarRightCatchToRightParkWallPath3, 2.7,
+                                                kit.firstOf("Volley 3, blind (Always)",
+                                                        kit.when("Always").then(
+                                                                kit.guarded("If Always", nectarRightCatchToRightParkWallPath3, 2.7,
                                                                         kit.commandAwayFromPark("LaunchAllAimed"),
                                                                         kit.path("SCORING_FLOWER_STAGING to SOLO_GARDEN_WALL (along the wall lane)", scoringFlowerStagingToSoloGardenWallAlongTheWallLane, 3.6, gardenStagingToRightParkWall, 2.7),
                                                                         kit.command("GardenGather", 5.5),

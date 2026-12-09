@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "timestamp": "2026-12-09T04:29:10.000Z",
+  "timestamp": "2026-12-09T04:38:36.000Z",
   "startPoint": {
     "x": 55.6,
     "y": 7.7,
@@ -104,7 +104,7 @@
     {
       "id": "l-w2aim",
       "color": "#b07aa1",
-      "name": "WALL_FLOWER to SCORING_FLOWER_STAGING (looks at LEFT on the way)",
+      "name": "WALL_FLOWER to SCORING_FLOWER_STAGING",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
@@ -126,47 +126,9 @@
         }
       ],
       "heading": {
-        "type": "piecewise",
+        "type": "linear",
         "startDeg": 180,
-        "endDeg": 450,
-        "degrees": 0,
-        "reverse": false,
-        "piecewiseHeading": {
-          "segments": [
-            {
-              "startProgress": 0,
-              "endProgress": 0.45,
-              "interpolationType": "linear",
-              "reversed": false,
-              "continueFromPrevious": false,
-              "parameters": {
-                "startDeg": 180,
-                "endDeg": 360
-              }
-            },
-            {
-              "startProgress": 0.45,
-              "endProgress": 0.7,
-              "interpolationType": "constant",
-              "reversed": false,
-              "continueFromPrevious": false,
-              "parameters": {
-                "degrees": 360
-              }
-            },
-            {
-              "startProgress": 0.7,
-              "endProgress": 1,
-              "interpolationType": "linear",
-              "reversed": false,
-              "continueFromPrevious": false,
-              "parameters": {
-                "startDeg": 360,
-                "endDeg": 450
-              }
-            }
-          ]
-        }
+        "endDeg": 90
       }
     },
     {
@@ -1487,11 +1449,11 @@
       {
         "id": "c-s-check-2",
         "kind": "firstOf",
-        "label": "LEFT last seen up? (looked at it on the way; TIP 1 in); otherwise R-Solo's fix at RIGHT",
+        "label": "Volley 2, blind: TIP 1 assumed in (Always); the camera does not see the HIVE from the FLOWER",
         "rows": [
           {
             "when": [
-              "CellLastSeenUp"
+              "Always"
             ],
             "cards": [
               {
@@ -1508,11 +1470,11 @@
               {
                 "id": "c-s-check-3",
                 "kind": "firstOf",
-                "label": "LEFT still up? (volley 3, last seen)",
+                "label": "Volley 3, blind (Always)",
                 "rows": [
                   {
                     "when": [
-                      "CellLastSeenUp"
+                      "Always"
                     ],
                     "cards": [
                       {
