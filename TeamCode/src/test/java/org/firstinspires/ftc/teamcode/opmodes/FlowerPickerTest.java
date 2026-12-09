@@ -28,9 +28,27 @@ public class FlowerPickerTest {
             FlowerFieldPoints.Flower blue = FlowerPicker.aimedAt(FlowerFieldPoints.BLUE_WALL, true);
             assertEquals(FlowerFieldPoints.BLUE_WALL.y - 1.5, blue.y, EPS);
             assertSame("the button never moves", FlowerFieldPoints.RED_WALL, FlowerPicker.aimedAt(FlowerFieldPoints.RED_WALL, false));
-            assertSame("an end-wall FLOWER never moves", FlowerFieldPoints.RED_SCORING, FlowerPicker.aimedAt(FlowerFieldPoints.RED_SCORING, true));
+            assertSame("an end-wall FLOWER has its own number, 0", FlowerFieldPoints.RED_SCORING,
+                    FlowerPicker.aimedAt(FlowerFieldPoints.RED_SCORING, true));
         } finally {
             FlowerPicker.push.autoWallRightIn = was;
+        }
+    }
+
+    /** An Auto's pick at red's SCORING FLOWER (facing +y) aims left of it with a negative number: -x, away from the HIVE. */
+    @Test
+    public void autoEndWallPickAimsByItsOwnNumber() {
+        double was = FlowerPicker.push.autoEndWallRightIn;
+        try {
+            FlowerPicker.push.autoEndWallRightIn = -1.0;
+            FlowerFieldPoints.Flower red = FlowerPicker.aimedAt(FlowerFieldPoints.RED_SCORING, true);
+            assertEquals(FlowerFieldPoints.RED_SCORING.x - 1.0, red.x, EPS);
+            assertEquals(FlowerFieldPoints.RED_SCORING.y, red.y, EPS);
+            assertSame("the button never moves", FlowerFieldPoints.RED_SCORING, FlowerPicker.aimedAt(FlowerFieldPoints.RED_SCORING, false));
+            assertSame("a side-wall FLOWER keeps its own number", FlowerFieldPoints.RED_WALL.name,
+                    FlowerPicker.aimedAt(FlowerFieldPoints.RED_WALL, true).name);
+        } finally {
+            FlowerPicker.push.autoEndWallRightIn = was;
         }
     }
 
