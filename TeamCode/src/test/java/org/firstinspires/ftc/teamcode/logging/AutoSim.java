@@ -2953,8 +2953,15 @@ public final class AutoSim {
                             pending.add("PickFlower: " + refusal + ": refused");
                             return;
                         }
-                        Pose sq = FlowerPicker.squareUpPose(flower, here, FlowerPicker.autoSquareUp.minAutoStartIn, FlowerPicker.lineUp.approachStandoffIn);
-                        Pose in = FlowerFieldPoints.standoff(flower, FlowerPicker.contactStandoffIn(flower));
+                        // Where the robot's Auto pick aims (FlowerPicker.aimedAt): the FLOWER moved along its wall by
+                        // push.autoWallRightIn (a side-wall FLOWER) or push.autoEndWallRightIn (an end-wall one), held
+                        // to 4 in either way. The pieces still come from the FLOWER itself (pickFlowerAt): whether a
+                        // pick off its centre still takes four is the robot's to show, not the simulator's.
+                        double right = FlowerFieldPoints.onSideWall(flower) ? FlowerPicker.push.autoWallRightIn : FlowerPicker.push.autoEndWallRightIn;
+                        FlowerFieldPoints.Flower aim = FlowerFieldPoints.shiftedRight(flower,
+                                Double.isNaN(right) ? 0.0 : Math.max(-4.0, Math.min(4.0, right)));
+                        Pose sq = FlowerPicker.squareUpPose(aim, here, FlowerPicker.autoSquareUp.minAutoStartIn, FlowerPicker.lineUp.approachStandoffIn);
+                        Pose in = FlowerFieldPoints.standoff(aim, FlowerPicker.contactStandoffIn(aim));
                         square[0] = new Pose(sq.x(), sq.y(), sq.heading() - flip);
                         contact[0] = new Pose(in.x(), in.y(), in.heading() - flip);
                         intakeBefore[0] = intakeEnabled;

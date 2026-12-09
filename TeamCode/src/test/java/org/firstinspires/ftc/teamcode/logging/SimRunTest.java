@@ -2,6 +2,7 @@ package org.firstinspires.ftc.teamcode.logging;
 
 import org.firstinspires.ftc.teamcode.SimRobotDifferences;
 import org.firstinspires.ftc.teamcode.hardware.RobotIdentity;
+import org.firstinspires.ftc.teamcode.opmodes.FlowerPicker;
 import org.firstinspires.ftc.teamcode.opmodes.auto.LaunchCards;
 import org.firstinspires.ftc.teamcode.subsystems.BeamBreakSubsystem;
 
@@ -83,6 +84,10 @@ import java.util.regex.Pattern;
  * Metadata tab, with the run's spec, designs, partner, timing and seed.
  */
 public class SimRunTest {
+
+    /** FlowerPicker.push.autoEndWallRightIn as the code has it, kept so an entry's "pickEndWallRightIn" lasts only its own runs. */
+    private static Double pickEndWallRightBase;
+
 
     static final String DEFAULT_DESIGN = RobotDesign.REAL;
 
@@ -254,6 +259,8 @@ public class SimRunTest {
         Map<String, Object> picks;
         /** This entry's own human rolls ({@code "humanAimRolls"}); null: the request's. */
         String humanAimRolls;
+        /** {@code "pickEndWallRightIn"}: FlowerPicker.push.autoEndWallRightIn for this entry's runs (negative left); null: the code's. */
+        Double pickEndWallRightIn;
         Map<String, Object> partnerPicks;
         /** {@code "ourLaunchS"}: a what-if, seconds between our own shots; null: the design's. */
         Object ourLaunchS;
@@ -329,6 +336,8 @@ public class SimRunTest {
             if (e.get("picks") instanceof Map) made.picks = (Map<String, Object>) e.get("picks");
             // An entry's own "humanAimRolls" replaces the request's for it: "none" is the mid-zone drop (no roll).
             if (e.get("humanAimRolls") instanceof String) made.humanAimRolls = (String) e.get("humanAimRolls");
+            // An entry's "pickEndWallRightIn": an Auto's pick at an end-wall FLOWER that far to the robot's right of its centre.
+            if (e.get("pickEndWallRightIn") instanceof Number) made.pickEndWallRightIn = ((Number) e.get("pickEndWallRightIn")).doubleValue();
             made.ourLaunchS = e.get("ourLaunchS");
             if (e.get("partnerPicks") instanceof Map) made.partnerPicks = (Map<String, Object>) e.get("partnerPicks");
             out.add(made);
@@ -403,6 +412,8 @@ public class SimRunTest {
                     String requestRolls = request.get("humanAimRolls") instanceof String ? (String) request.get("humanAimRolls") : null;
                     String rolls = entry.humanAimRolls != null ? entry.humanAimRolls : requestRolls;
                     AutoStudyTest.requestHumanAimRolls = rolls == null || "none".equals(rolls) ? null : rolls;
+                    if (pickEndWallRightBase == null) pickEndWallRightBase = FlowerPicker.push.autoEndWallRightIn;
+                    FlowerPicker.push.autoEndWallRightIn = entry.pickEndWallRightIn != null ? entry.pickEndWallRightIn : pickEndWallRightBase;
                     // The request's picks, then the entry's on top (an entry's Pickup, the request's NECTAR ON).
                     AutoStudyTest.picks = merged(request.get("picks"), entry.picks);
                     AutoStudyTest.partnerPicks = merged(request.get("partnerPicks"), entry.partnerPicks);

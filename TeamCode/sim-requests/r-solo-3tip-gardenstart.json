@@ -92,34 +92,33 @@
   "calibration": "fruitport",
   "partners": [
     {
-      "name": "Park late (corner, parks at 25.5 s)",
-      "partner": "PartnerCornerParkLateAuto"
-    },
-    {
-      "name": "Parked on RIGHT_START, fires 4 at RIGHT at 25 s",
-      "partner": "PartnerRStartHoldFireAuto"
-    },
-    {
-      "name": "The same partner, its shots miss",
-      "partner": "PartnerRStartHoldFireAuto",
-      "fails": "misses"
-    },
-    {
-      "name": "Parked right of the SCORING FLOWER, fires 4 at LEFT at 12 s, parks from 27 s (pick not biased: expect contact)",
+      "name": "Partner right of the SCORING FLOWER, our pick on the FLOWER's centre",
       "partner": "PartnerLHoldFireParkAuto"
     },
     {
-      "name": "Parked left of the SCORING FLOWER, fires 4 at LEFT at 12 s, stays",
-      "partner": "PartnerLHoldFireAuto"
+      "name": "Partner right of the SCORING FLOWER, our pick 1 in left",
+      "partner": "PartnerLHoldFireParkAuto",
+      "pickEndWallRightIn": -1
     },
     {
-      "name": "LEFT partner (left of the FLOWER), NECTARs rolled early, timed off our drive",
-      "partner": "PartnerLHoldFireAuto",
-      "humanAimRolls": "32.1,17,109|8,98.3|24||14.5;32.1,17,109|8,98.3|24||1.5"
+      "name": "Partner right of the SCORING FLOWER, our pick 2 in left",
+      "partner": "PartnerLHoldFireParkAuto",
+      "pickEndWallRightIn": -2
     },
     {
-      "name": "Corner partner, NECTARs rolled early, timed off our drive",
-      "partner": "PartnerCornerParkLateAuto",
+      "name": "Partner right of the SCORING FLOWER, our pick 3 in left",
+      "partner": "PartnerLHoldFireParkAuto",
+      "pickEndWallRightIn": -3
+    },
+    {
+      "name": "Partner right of the SCORING FLOWER, our pick 4 in left",
+      "partner": "PartnerLHoldFireParkAuto",
+      "pickEndWallRightIn": -4
+    },
+    {
+      "name": "Partner right of the SCORING FLOWER, our pick 2 in left, NECTARs rolled early",
+      "partner": "PartnerLHoldFireParkAuto",
+      "pickEndWallRightIn": -2,
       "humanAimRolls": "32.1,17,109|8,98.3|24||14.5;32.1,17,109|8,98.3|24||1.5"
     }
   ],
@@ -127,7 +126,7 @@
     "AutoSource": "drafts/r-solo-3tip-gardenstart.pp",
     "SavedBy": "session draft for the mentor, 9 Dec 2026",
     "SimNote": "R-Solo-3TIP-GardenStart draft, 9 Dec 2026: GardenFirst from a start of its own by the GARDEN, GARDEN_START (40.3, 7.7, 90), back on the audience wall facing the HIVE with its right side on the x 48 tile seam, so the camera sees the HIVE at the start. Our preloads at RIGHT by the turret from there (TIP 1), a half turn into the GARDEN gather, the super FLOWER pick (TIP 2), the WALL FLOWER, then RIGHT from NECTAR_RIGHT_CATCH. Drawn for a partner parked on RIGHT_START that holds its four preloads and fires them at RIGHT at 25 s, so TIP 3 is its four plus our WALL FLOWER load and the NECTARs are spare. This request runs it alone: the partner's late volley is not in it.",
-    "SimBranchNote": "Run on claude/r-solo-3tip-test, 40 seeds, realistic (Fruitport). The simulator's super FLOWER pick opens its gate at FLOWER contact with the robot still, and fires its load and the FLOWER's four, as the robot's does. (4th run)"
+    "SimBranchNote": "Run on claude/r-solo-3tip-test, 40 seeds, realistic (Fruitport): the super FLOWER pick biased left of the FLOWER's centre beside a 16 in partner parked right of it."
   },
   "humanAimRolls": "32.1,17,109|8,98.3|24|facing;32.1,17,109|8,98.3|24|facing",
   "robot": "19429"
