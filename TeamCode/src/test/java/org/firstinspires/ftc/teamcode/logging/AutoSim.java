@@ -511,9 +511,6 @@ public final class AutoSim {
      * {@code BIOBUZZ_SIM_GARDEN_S} sets a floor for a what-if.
      */
     static double gardenGatherMinS = Double.parseDouble(System.getenv().getOrDefault("BIOBUZZ_SIM_GARDEN_S", "0"));
-    /** {@link #gardenGatherMinS} for a GardenGatherAlongWall: its own typical time, or {@code BIOBUZZ_SIM_GARDEN_S}. */
-    static double gardenGatherAlongWallMinS = Double.parseDouble(System.getenv().getOrDefault("BIOBUZZ_SIM_GARDEN_S",
-            Double.toString(AutoRegistration.GARDEN_GATHER_ALONG_WALL_TYPICAL_S)));
 
     /** How far a SweepRow creeps at most, inches: a row of 4 POLLEN is 11.2 in long, and it starts a few inches short. */
     static final double SWEEP_ROW_REACH_IN = 18;
@@ -2161,15 +2158,6 @@ public final class AutoSim {
         /** How far off the robot's centre line that FLOWER may be. */
         static final double EXTRACTOR_DEPLOY_ASIDE_IN = 6;
         boolean extractorWanted, extractorBlocked;
-        /**
-         * The FLOWER stick lowered for a GARDEN gather, as master's {@code GardenGather} lowers it: on the drive before
-         * the card ({@link GardenApproach}) or by the card itself. When it went down (sim seconds), NaN while it is not.
-         */
-        double gardenStickSince = Double.NaN;
-        /** When that stick comes back up (the drive back stopped plus {@code raiseAfterStopMs}); NaN until then. */
-        double gardenStickUpAt = Double.NaN;
-        /** Whether the extractor is down for a GARDEN gather rather than a FLOWER: the log's reason when it rises. */
-        private boolean extractorForGarden;
         /** The robot's turn rate in the last loop, rad/s ({@link #move}): master's stick waits for a steady turn. */
         double turnRadPerS;
         /** Draws each seat's lateral error (RobotDesign#seatErrorIn), apart from the field's random so nothing else moves. */
@@ -2256,16 +2244,7 @@ public final class AutoSim {
             // Only a path to a FLOWER brings it down: merely passing one (the far FLOWER at the end of the row sweep)
             // used to drop it and then count it blocked, 7 Oct 2026.
             boolean forFlower = (body.extractorDown > 0 && seated) || (running && pathToFlower);
-            // A GARDEN gather's stick (gardenGather, GardenApproach), as master's GardenGather lowers it: down from the
-            // drive in (once the turn is over and the robot has held facing the GARDEN) or the card, through the
-            // gather, up raiseAfterStopMs after the drive back stops. Display and timing only: a GARDEN's POLLEN go by
-            // the mouth's touch (FieldSim.Bot#gardenGather), and the real design has no bar for them to bounce off.
-            if (!Double.isNaN(gardenStickUpAt) && now >= gardenStickUpAt) {
-                gardenStickSince = Double.NaN;
-                gardenStickUpAt = Double.NaN;
-            }
-            boolean forGarden = running && !Double.isNaN(gardenStickSince);
-            boolean want = forFlower || forGarden;
+            boolean want = forFlower;
             // It cannot swing down onto a FLOWER already at the face: the block lands on it. Down only if it was down
             // before the robot got there; otherwise it stays where it is and takes nothing (FieldSim.inIntake).
             boolean blocked = forFlower && inTheWay && body.extractorDown < 1;
@@ -2275,15 +2254,14 @@ public final class AutoSim {
             }
             if (want != extractorWanted) {
                 extractorWanted = want;
-                // this seat's lateral error (RobotDesign#seatErrorIn); a GARDEN gather has no seat, and draws none
-                if (want && !forGarden && design.seatErrorIn > 0) {
+                // this seat's lateral error (RobotDesign#seatErrorIn)
+                if (want && design.seatErrorIn > 0) {
                     if (seatErrors == null) seatErrors = new java.util.Random(seed * 1_000_003L + index);
                     body.seatErrorIn = (2 * seatErrors.nextDouble() - 1) * design.seatErrorIn;
                     log.putEvent(tag() + String.format(Locale.ROOT, "seat error %.1f in", body.seatErrorIn), us);
                 }
-                log.putEvent(tag() + "extractor " + (want ? (forGarden ? "down: GARDEN gather" : "down: driving to a FLOWER")
-                        : !running ? "up: AUTO ended" : extractorForGarden ? "up: GARDEN gather over" : "up: leaving the FLOWER"), us);
-                extractorForGarden = want && forGarden;
+                log.putEvent(tag() + "extractor " + (want ? "down: driving to a FLOWER"
+                        : !running ? "up: AUTO ended" : "up: leaving the FLOWER"), us);
             }
             double step = LOOP_S / design.extractorDeployS;
             double before = body.extractorDown;
@@ -2476,11 +2454,7 @@ public final class AutoSim {
                     // The robot's grabs (master's AutoRegistration, typical times and all): the endgame guard never
                     // cuts one, and does not start one unless it and the park fit.
                     .grab("PickFlower", typical("PICK_FLOWER", AutoRegistration.PICK_FLOWER_TYPICAL_S), this::pickFlower)
-                    .grab("GardenGather", typical("GARDEN_GATHER", AutoRegistration.GARDEN_GATHER_TYPICAL_S), () -> gardenGather(false),
-                            new GardenApproach(false))
-                    .grab("GardenGatherAlongWall", typical("GARDEN_GATHER_ALONG_WALL",
-                            AutoRegistration.GARDEN_GATHER_ALONG_WALL_TYPICAL_S), () -> gardenGather(true),
-                            new GardenApproach(true))
+                    .grab("GardenGather", typical("GARDEN_GATHER", AutoRegistration.GARDEN_GATHER_TYPICAL_S), this::gardenGather)
                     // A row of loose pieces on the tiles ahead (a partner's preloads left for us, doc/three-tips.md):
                     // sim only, the robot has no such card.
                     .grab("SweepRow", SWEEP_ROW_REACH_IN / sweepRowSpeedInPerS, this::sweepRow)
@@ -2966,52 +2940,28 @@ public final class AutoSim {
         }
 
         /**
-         * GardenGather, as master's {@code GardenGather.command} runs it from an Auto (no line-up): the nearest GARDEN on
-         * the robot's own half within {@code maxRangeIn}; the intake on; a drive in, at {@code inSpeed} of the top
-         * speed, toward master's in pose ({@link #gardenInPose}: the gather pose moved deeper, toward the side wall
-         * and turned {@code intoCornerDeg} into the corner), which the walls stop, so it ends, as the robot's does,
-         * on its stall ({@code stallMs}) with the nose on the wall; a dwell of master's Auto dwell
-         * ({@code GardenGather.dwellMs}: {@code autoDwellMs} when set, else {@code dwellMs}); and a drive back, at
-         * {@code backSpeed}, to where the card started, or handed over once {@code GardenGather.handOverBackIn} out of the
-         * corner (an Auto's {@code autoHandOverBackIn}, or the along-the-wall way in's own). Every number is read from GardenGather, never copied. The
-         * GARDEN's 4 POLLEN start in a line against the audience wall from the side wall ({@link FieldSim#GARDEN_LENGTH_IN},
-         * the field model's staged pieces); through the drive in and the dwell the mouth takes every one of them it
-         * touches at once ({@link FieldSim.Bot#gardenGather}), not one per {@code intakeIntervalS}.
-         *
-         * <p>Checked (19 Nov 2026) against 19429's button gathers of 18 Nov with these values: the routine takes 2.0
-         * to 2.2 s here (in 1.3, dwell 0.16, back 0.68) against the robot's 2.26 to 2.50 s without its line-up (in 1.35
-         * to 1.60, dwell 0.15 to 0.18, back 0.67 to 0.73). By touch it takes 3 POLLEN where 19429 took 4 every time:
-         * the square frame, turned 15° and stopped by both walls, leaves the mouth about 0.9 in short of the corner
-         * piece. 19429's roller FLOWER stick, which the simulator does not model in the GARDEN, takes the rest: with
-         * the Belding calibration, a gather of 19429's that ran to its end fills the lane
-         * ({@link BeldingCalibration#rollerStick}, the mentor's 19 Nov observation); 20245, with the passive stick,
-         * keeps the touch model.
+         * GardenGather, as master's {@code GardenGather.command} runs it from an Auto: the nearest GARDEN on the robot's
+         * own half within {@code start.maxRangeIn}; the intake on; the press onto the side wall
+         * ({@code GardenGather.pressPose}, which the wall stops, so it ends where the frame meets it; skipped within
+         * {@code start.skipWithinIn}); a drive in, at {@code inSpeed} of the top speed, toward master's in pose from
+         * where the press ended ({@link #gardenInPose}: {@code GardenGather.inPoseFrom}), which the walls stop, so it
+         * ends, as the robot's does, on its stall ({@code stallMs}) with the nose on the wall; a dwell of master's Auto
+         * dwell ({@code GardenGather.dwellMs(true)}); and a drive back, at {@code backSpeed}, to where the press ended,
+         * or handed over once {@code GardenGather.handOverBackIn(true)} out of the corner. Every number is read from
+         * GardenGather, never copied. The GARDEN's 4 POLLEN start in a line against the audience wall from the side
+         * wall ({@link FieldSim#GARDEN_LENGTH_IN}, the field model's staged pieces); through the drive in and the dwell
+         * the mouth takes every one of them it touches at once ({@link FieldSim.Bot#gardenGather}), not one per
+         * {@code intakeIntervalS}.
          *
          * <p><b>The corner wheels</b> ({@code CornerWheelSubsystem}, both robots, mentor, 26 Nov 2026; master's gather
          * keeps the FLOWER stick up and lets them rake). The simulator's are {@link FieldSim#rake}: a POLLEN that
          * touches the frame's front in the corner strip beside the mouth stays on that wheel, which rakes one piece at
          * a time inward at {@link RobotDesign#cornerWheelRakeInPerS} and hands it to the mouth, while master's own
-         * rules say the wheels spin ({@link FieldSim#cornerWheelsRaking}). So the corner gather's mouth takes 3 by
-         * touch and the right wheel brings in the corner piece (4), and the along-the-wall gather, whose row runs
-         * down the left corner strip, outside the mouth, takes all 4 off the left wheel in about 1.3 s, inside its
-         * drive in and dwell. Without them (27 Nov 2026) the frame's flat front drove the along-the-wall row into the
-         * side wall, two POLLEN shot out along it and one stayed pinned in the corner: 1 taken. <b>Placeholders until a
-         * match log or a timed gather measures them</b> ({@code doc/corner-wheels.md}): the rake speed (6.3 in/s, the
-         * mentor's clip), where the wheel sits, one piece at a time, and that a piece on a wheel is never lost. The
-         * gather line says how many of its pieces came off the wheels.
-         *
-         * <p>With {@code GardenGather.stick.useStick} on, the FLOWER stick goes down as master's does ({@link GardenApproach}, then the card's own prep): on the drive
-         * in once its turn is over, or by the card, which stands until it has been on its way down {@code stickDownMs};
-         * it stays down the whole gather and rises {@code raiseAfterStopMs} after the drive back stops. It is shown
-         * ({@code Extractor/Down}, the CAD model's stick) and timed, but takes nothing: a GARDEN's POLLEN go by the
-         * mouth's touch alone (so the roller stick's extra pieces are still {@link BeldingCalibration#rollerStick}'s). The gather takes no less than {@link AutoRegistration#GARDEN_GATHER_TYPICAL_S}, which the
-         * guard plans with. No Auto gather on these values is logged yet.
-         *
-         * <p>With {@code alongWall}, master's {@code GardenGatherAlongWall} ({@code GardenGather.AlongWall}): the
-         * GARDEN's way in along the audience wall, facing the side wall ({@code GardenFieldPoints.alongAudienceWall}).
-         * Its drive in is master's push, not a path: it carries on at the speed the drive before it had, with no
-         * braking before the wall ({@code pushPower} of the top speed), and the walls stop it. Its back out hands over
-         * after {@code handOverBackIn}, and the gather takes no less than {@link AutoRegistration#GARDEN_GATHER_ALONG_WALL_TYPICAL_S}.
+         * rules say the wheels spin ({@link FieldSim#cornerWheelsRaking}). So the mouth takes 3 by touch and the right
+         * wheel brings in the corner piece (4). <b>Placeholders until a match log or a timed gather measures them</b>
+         * ({@code doc/corner-wheels.md}): the rake speed (6.3 in/s, the mentor's clip), where the wheel sits, one piece
+         * at a time, and that a piece on a wheel is never lost. The gather line says how many of its pieces came off
+         * the wheels.
          */
         /**
          * SweepRow (sim only; doc/three-tips.md): the robot creeps straight ahead with the intake on, over a row of
@@ -3233,28 +3183,30 @@ public final class AutoSim {
             return best;
         }
 
-        private Command gardenGather(boolean alongWall) {
+        private Command gardenGather() {
             final double[] startedAt = new double[1];
             final double[] phaseFrom = new double[1];
-            // 0 refused, 5 standing for the stick, 1 drive in, 2 dwell, 3 back, 4 standing out the typical time
+            // 0 refused, 5 pressing onto the wall, 1 drive in, 2 dwell, 3 back, 4 standing out the least time
             final int[] phase = new int[1];
+            final GardenFieldPoints.Garden[] garden = new GardenFieldPoints.Garden[1];
             final Pose[] back = new Pose[1];
             final Pose[] inAt = new Pose[1];
-            /** Where the drive in ended: an along-the-wall gather hands over {@code handOverBackIn} out from here. */
+            final Pose[] pressAt = new Pose[1];
+            /** Where the drive in ended: a gather hands over {@code handOverBackIn} out from here. */
             final Pose[] inEndAt = new Pose[1];
             final boolean[] intakeBefore = new boolean[1];
             final double[] speedBefore = new double[1];
-            final double[] decelBefore = new double[1];
             final int[] heldBefore = new int[1];
             final int[] rakedBefore = new int[1];
-            // The drive in's stall: the least distance to the in pose so far, and when it last got that much closer.
+            // A leg's stall: the least distance to its end so far, and when it last got that much closer.
             final double[] closest = new double[1];
             final double[] progressAt = new double[1];
-            final double[] phaseS = new double[3];
+            final double[] phaseS = new double[4];
             final Runnable driveIn = () -> {
-                drive.maxSpeed = speedBefore[0] * (alongWall ? GardenGather.alongWall.pushPower : GardenGather.driveIn.inSpeed);
-                // The along-the-wall push: no braking before the wall, which stops it.
-                if (alongWall) drive.decel = 1e6;
+                double[] at = pedro(drive.pose);
+                back[0] = new Pose(at[0], at[1], at[2]);
+                inAt[0] = gardenInPose(garden[0], back[0]);
+                drive.maxSpeed = speedBefore[0] * GardenGather.driveIn.inSpeed;
                 phase[0] = 1;
                 phaseFrom[0] = now;
                 closest[0] = Double.POSITIVE_INFINITY;
@@ -3265,63 +3217,49 @@ public final class AutoSim {
                     .setStart(() -> {
                         startedAt[0] = now;
                         double[] at = pedro(drive.pose);
-                        GardenFieldPoints.Garden garden = nearestGarden(at[0], at[1]);
+                        garden[0] = nearestGarden(at[0], at[1]);
                         intakeBefore[0] = intakeEnabled;
                         speedBefore[0] = drive.maxSpeed;
                         heldBefore[0] = body.stored.size();
                         rakedBefore[0] = body.rakedIn;
-                        if (garden != null && alongWall) garden = GardenFieldPoints.alongAudienceWall(garden);
-                        gardenStickUpAt = Double.NaN;
-                        decelBefore[0] = drive.decel;
-                        if (garden == null) {
+                        if (garden[0] == null) {
                             phase[0] = 0;
                             drive.hold(drive.pose);
-                            gardenStickUp();
-                            pending.add("GardenGather: no GARDEN on our side within " + (int) GardenGather.driveIn.maxRangeIn + " in: refused");
+                            pending.add("GardenGather: no GARDEN on our side within " + (int) GardenGather.start.maxRangeIn + " in: refused");
                             return;
                         }
-                        inAt[0] = gardenInPose(garden, alongWall);
-                        back[0] = new Pose(at[0], at[1], at[2]);
                         intakeEnabled = true;
                         body.gardenGather = true;
-                        // Master's prep (GrabRoutine): the stick down, if the drive in did not already lower it, and the
-                        // drive in starts once it has been on its way down stickDownMs, counted from when it was lowered
-                        // (GardenGather#readySinceNs), so a stick lowered on the drive in costs no standing at all.
-                        if (!GardenGather.stick.useStick) {
-                            driveIn.run();
-                            return;
-                        }
-                        // Along the wall, with the stick down long enough on the drive in: master's prep waits for no
-                        // slowing (AlongWall.settledInPerSec), so the push carries the drive's speed on at once.
-                        if (alongWall && !Double.isNaN(gardenStickSince)
-                                && now - gardenStickSince >= GardenGather.stick.stickDownMs / 1000.0) {
+                        Pose from = new Pose(at[0], at[1], at[2]);
+                        pressAt[0] = clampToWalls(GardenGather.pressPose(garden[0], from), garden[0]);
+                        double turnDeg = Math.abs(Math.toDegrees(AdvantageScopeFrame.wrap(pressAt[0].heading() - at[2])));
+                        if (Math.hypot(pressAt[0].x() - at[0], pressAt[0].y() - at[1]) <= GardenGather.start.skipWithinIn
+                                && turnDeg <= GardenGather.start.skipWithinDeg) {
                             driveIn.run();
                             return;
                         }
                         phase[0] = 5;
                         phaseFrom[0] = now;
-                        drive.hold(drive.pose);
+                        closest[0] = Double.POSITIVE_INFINITY;
+                        progressAt[0] = now;
+                        drive.follow(Paths.line(from, pressAt[0]).linear(from, pressAt[0]));
                     })
                     .setExecute(() -> {
                         if (phase[0] == 5) {
-                            // The card lowers the stick only with the turn steady (GardenGather#steadyForPrep).
-                            if (Double.isNaN(gardenStickSince) && Math.abs(Math.toDegrees(turnRadPerS)) <= GardenGather.stick.lowerMaxTurnDegPerSec) {
-                                gardenStickDown("GardenGather: stick down at the card");
-                            }
-                            if (!Double.isNaN(gardenStickSince) && now - gardenStickSince >= GardenGather.stick.stickDownMs / 1000.0) {
-                                if (now - phaseFrom[0] > LOOP_S / 2) {
-                                    pending.add(String.format(Locale.ROOT, "GardenGather: stood %.2f s for the stick", now - phaseFrom[0]));
-                                }
+                            // Master's press ends on its path's end, a stall within stallWithinIn (against the wall), or its timeout.
+                            double left = Math.hypot(drive.pose.x() - pressAt[0].x(), drive.pose.y() - pressAt[0].y());
+                            if (drive.pathDone() || (left <= GardenGather.start.stallWithinIn && legStalled(pressAt[0], closest, progressAt))
+                                    || now - phaseFrom[0] >= GardenGather.start.timeoutMs / 1000.0) {
+                                phaseS[3] = now - phaseFrom[0];
                                 driveIn.run();
                             }
-                        } else if (phase[0] == 1 && (gardenDriveInOver(inAt[0], closest, progressAt)
+                        } else if (phase[0] == 1 && (legStalled(inAt[0], closest, progressAt)
                                 || now - phaseFrom[0] >= GardenGather.driveIn.inTimeoutMs / 1000.0)) {
                             phaseS[0] = now - phaseFrom[0];
                             phase[0] = 2;
                             phaseFrom[0] = now;
-                            drive.decel = decelBefore[0];
                             inEndAt[0] = drive.pose;
-                        } else if (phase[0] == 2 && (FieldSim.full(body) || now - phaseFrom[0] >= GardenGather.dwellMs(alongWall, true) / 1000.0)) {
+                        } else if (phase[0] == 2 && (FieldSim.full(body) || now - phaseFrom[0] >= GardenGather.dwellMs(true) / 1000.0)) {
                             phaseS[1] = now - phaseFrom[0];
                             body.gardenGather = false;
                             phase[0] = 3;
@@ -3331,44 +3269,34 @@ public final class AutoSim {
                             Pose from = new Pose(at[0], at[1], at[2]);
                             drive.follow(Paths.line(from, back[0]).linear(from, back[0]));
                         } else if (phase[0] == 3 && (drive.pathDone() || now - phaseFrom[0] >= GardenGather.back.backTimeoutMs / 1000.0
-                                || (GardenGather.handOverBackIn(alongWall, true) > 0
+                                || (GardenGather.handOverBackIn(true) > 0
                                         && Math.hypot(drive.pose.x() - inEndAt[0].x(), drive.pose.y() - inEndAt[0].y())
-                                        >= GardenGather.handOverBackIn(alongWall, true)))) {
+                                        >= GardenGather.handOverBackIn(true)))) {
                             phaseS[2] = now - phaseFrom[0];
                             phase[0] = 4;
                             drive.hold(drive.pose);
                             intakeEnabled = intakeBefore[0];
                             drive.maxSpeed = speedBefore[0];
-                            // The stick stays down the whole way out and rises raiseAfterStopMs after the drive back
-                            // stops (master's stopMechanisms); without a timed raise, master's backs out first: up now.
-                            gardenStickUpAt = now + Math.max(0, GardenGather.stick.raiseAfterStopMs) / 1000.0;
                             // Best case (BIOBUZZ_BELDING_ROBOT=full, or _OURS / _PARTNER for one robot): every load is four,
-                            // a gather's too. The roller stick (19429) fills the lane on a gather that ran to its end, but
-                            // only a gather with the stick down (GardenGather.stick.useStick, off since 26 Nov 2026).
-                            boolean rollerInGarden = GardenGather.stick.useStick && BeldingCalibration.rollerFills(index);
-                            if (BeldingCalibration.on && (BeldingCalibration.fullLoads(index) || rollerInGarden)) {
+                            // a gather's too.
+                            if (BeldingCalibration.on && BeldingCalibration.fullLoads(index)) {
                                 int more = sim.topUpFromGarden(body, 2 * FieldSim.GARDEN_LENGTH_IN, 4, BeldingCalibration.bestCase);
-                                if (more > 0) pending.add("GardenGather: " + more + " more taken, "
-                                        + (BeldingCalibration.fullLoads(index) ? "a full load (best case)" : "the roller stick fills the lane"));
+                                if (more > 0) pending.add("GardenGather: " + more + " more taken, a full load (best case)");
                             }
                             int left = 0;
                             for (FieldSim.Piece q : sim.pieces) {
                                 if (q.where == FieldSim.Where.FIELD && FieldSim.garden(q.x, q.y) != null) left++;
                             }
-                            pending.add(String.format(Locale.ROOT, (alongWall ? "GardenGatherAlongWall" : "GardenGather") + ": took %d in %.1f s (routine: in %.2f, dwell %.2f, back %.2f), %d off the corner wheels, holds %d; %d left in the GARDENs",
-                                    body.stored.size() - heldBefore[0], now - startedAt[0], phaseS[0], phaseS[1], phaseS[2],
+                            pending.add(String.format(Locale.ROOT, "GardenGather: took %d in %.1f s (routine: press %.2f, in %.2f, dwell %.2f, back %.2f), %d off the corner wheels, holds %d; %d left in the GARDENs",
+                                    body.stored.size() - heldBefore[0], now - startedAt[0], phaseS[3], phaseS[0], phaseS[1], phaseS[2],
                                     body.rakedIn - rakedBefore[0], body.stored.size(), left));
                         }
                     })
-                    .setDone(() -> phase[0] == 0 || (phase[0] == 4
-                            && now - startedAt[0] >= (alongWall ? gardenGatherAlongWallMinS : gardenGatherMinS)))
+                    .setDone(() -> phase[0] == 0 || (phase[0] == 4 && now - startedAt[0] >= gardenGatherMinS))
                     .setEnd(end -> {
                         body.gardenGather = false;
-                        // Cut or stopped before its drive back was done: the stick comes up now.
-                        if (Double.isNaN(gardenStickUpAt)) gardenStickUp();
                         intakeEnabled = intakeBefore[0];
                         drive.maxSpeed = speedBefore[0];
-                        drive.decel = decelBefore[0];
                         if (end != EndCondition.NATURALLY) drive.hold(drive.pose);
                     });
         }
@@ -3381,7 +3309,7 @@ public final class AutoSim {
          * the walls ({@link #gardenInPose}), and the drive in still ends only on the stall, not on reaching it, nor on
          * the path's early finish ({@link SimDrive#JOIN_IN}), which would stop the nose short of the wall.
          */
-        private boolean gardenDriveInOver(Pose in, double[] closest, double[] progressAt) {
+        private boolean legStalled(Pose in, double[] closest, double[] progressAt) {
             double d = Math.hypot(drive.pose.x() - in.x(), drive.pose.y() - in.y());
             if (d < closest[0] - GardenGather.driveIn.stallProgressIn) {
                 closest[0] = d;
@@ -3391,42 +3319,37 @@ public final class AutoSim {
         }
 
         /**
-         * Where master's gather drives in to ({@code GardenGather.inPose}, as master computes it): the gather pose,
-         * {@code extraDepthIn} along its heading (and {@code noStickExtraDepthIn} more without the stick), toward the
-         * side wall by {@code laneTowardWallIn} for a curved drive in ({@code curveToWall}) or {@code towardWallIn},
-         * and turned {@code intoCornerDeg} toward the side wall, clockwise. The robot's drive in then stalls on the
-         * walls; here it ends where the turned frame meets them, so its nose is on the audience (or back) wall.
+         * Where master's gather drives in to from {@code from}, where its press ended ({@code GardenGather.inPoseFrom}).
+         * The robot's drive in then stalls on the walls; here it ends where the turned frame meets them, so its nose
+         * is on the audience (or back) wall.
          */
-        private Pose gardenInPose(GardenFieldPoints.Garden garden, boolean alongWall) {
-            Pose g = garden.gather;
-            double h = g.heading();
-            // Toward the wall the robot runs along: its right for both GARDENs, its left along the audience wall.
-            double side = garden.wallSide();
-            // A drive in that ends short (extraDepthIn negative) is seated on the wall by the dwell's push.
-            double deeper = Math.max(0.0, GardenGather.driveIn.extraDepthIn)
-                    + (GardenGather.stick.useStick ? 0.0 : GardenGather.driveIn.noStickExtraDepthIn);
-            double wall = side * (GardenGather.driveIn.curveToWall || alongWall
-                    ? GardenGather.driveIn.laneTowardWallIn : GardenGather.driveIn.towardWallIn);
-            double corner = side * Math.toRadians(Math.max(-15.0, Math.min(15.0,
-                    alongWall ? GardenGather.alongWall.intoCornerDeg : GardenGather.driveIn.intoCornerDeg)));
-            double x = g.x() + deeper * Math.cos(h) + wall * Math.sin(h);
-            double y = g.y() + deeper * Math.sin(h) - wall * Math.cos(h);
-            double heading = h - corner;
+        private Pose gardenInPose(GardenFieldPoints.Garden garden, Pose from) {
+            Pose q = GardenGather.inPoseFrom(garden, from);
+            // A drive in that ends short (extraDepthIn negative) is seated on the wall by the dwell's push, which the
+            // simulator does not model: it drives the whole way.
+            double h = garden.gather.heading();
+            double shortIn = Math.max(GardenGather.MIN_EXTRA_DEPTH_IN, Math.min(0.0, GardenGather.driveIn.extraDepthIn));
+            return clampToWalls(new Pose(q.x() - shortIn * Math.cos(h), q.y() - shortIn * Math.sin(h), q.heading()), garden);
+        }
+
+        /** {@code p} moved off the walls by {@code garden}'s corner so the frame, turned as {@code p}, meets them but goes no further. */
+        private Pose clampToWalls(Pose p, GardenFieldPoints.Garden garden) {
+            double heading = p.heading();
             // How far the turned frame reaches from its centre along x and along y: no closer to a wall than that.
             double halfLength = design.frameIn / 2, halfWidth = design.frameWidthIn / 2;
             double c = Math.abs(Math.cos(heading)), s = Math.abs(Math.sin(heading));
             double reachX = halfLength * c + halfWidth * s, reachY = halfLength * s + halfWidth * c;
             double size = FieldSim.FIELD_SIZE_IN;
-            boolean red = g.x() < FieldFrame.FIELD_CENTRE_INCHES;
-            x = red ? Math.max(x, reachX) : Math.min(x, size - reachX);
-            y = red ? Math.max(y, reachY) : Math.min(y, size - reachY);
+            boolean red = garden.gather.x() < FieldFrame.FIELD_CENTRE_INCHES;
+            double x = red ? Math.max(p.x(), reachX) : Math.min(p.x(), size - reachX);
+            double y = red ? Math.max(p.y(), reachY) : Math.min(p.y(), size - reachY);
             return new Pose(x, y, heading);
         }
 
         /** The GARDEN an Auto's gather from (x, y) goes for, as master's: the nearest on our half within maxRangeIn, or null. */
         private GardenFieldPoints.Garden nearestGarden(double x, double y) {
             GardenFieldPoints.Garden garden = null;
-            double best = GardenGather.driveIn.maxRangeIn;
+            double best = GardenGather.start.maxRangeIn;
             double centre = FieldFrame.FIELD_CENTRE_INCHES;
             for (GardenFieldPoints.Garden g : GardenFieldPoints.ALL) {
                 double d = Math.hypot(g.gather.x() - x, g.gather.y() - y);
@@ -3436,77 +3359,6 @@ public final class AutoSim {
                 }
             }
             return garden;
-        }
-
-        /** The GARDEN gather's stick down (gardenStickSince), with why in the log; nothing if it is down already. */
-        private void gardenStickDown(String why) {
-            gardenStickUpAt = Double.NaN;
-            if (!Double.isNaN(gardenStickSince)) return;
-            gardenStickSince = now;
-            pending.add(why);
-        }
-
-        /** The GARDEN gather's stick up now, if it is down. */
-        private void gardenStickUp() {
-            if (!Double.isNaN(gardenStickSince)) gardenStickUpAt = now;
-        }
-
-        /**
-         * Master's {@code GardenGather.approach}, which AutoKit runs while the path card right before a GardenGather card
-         * drives: the stick down within {@code autoStick.approachLowerWithinIn} of the drive's end, on a drive that ends
-         * facing the GARDEN the gather will go for, once the robot has faced it (to {@code autoStick.approachFacingDeg})
-         * and turned slower than {@code stick.lowerMaxTurnDegPerSec} for {@code autoStick.facingHoldMs} without a break.
-         * A drive that turns all the way in leaves the stick to the card. Cancelled (the gather does not run), the stick
-         * comes up. Every number is read from GardenGather. Master's also starts the intake here; the simulator leaves the
-         * intake to the card, so what the gather takes is as before.
-         */
-        private final class GardenApproach implements AutoRegistry.Approach {
-            /** For a GardenGatherAlongWall card: the way in along the audience wall, facing the side wall. */
-            private final boolean alongWall;
-            private GardenFieldPoints.Garden garden;
-
-            GardenApproach(boolean alongWall) {
-                this.alongWall = alongWall;
-            }
-            private boolean endsFacing, lowered;
-            private double facingSince = Double.NaN;
-
-            private boolean facing(double headingRad) {
-                return Math.abs(Math.toDegrees(AdvantageScopeFrame.wrap(garden.gather.heading() - headingRad)))
-                        <= GardenGather.autoStick.approachFacingDeg;
-            }
-
-            @Override
-            public void started(Pose end) {
-                garden = nearestGarden(end.x(), end.y());
-                if (garden != null && alongWall) garden = GardenFieldPoints.alongAudienceWall(garden);
-                endsFacing = garden != null && facing(end.heading());
-                facingSince = Double.NaN;
-                lowered = false;
-            }
-
-            @Override
-            public void approaching(Pose pose, double remainingIn) {
-                if (lowered || garden == null || !endsFacing
-                        || !GardenGather.stick.useStick || !GardenGather.autoStick.lowerOnDriveIn) return;
-                if (!facing(pose.heading()) || Math.abs(Math.toDegrees(turnRadPerS)) > GardenGather.stick.lowerMaxTurnDegPerSec) {
-                    facingSince = Double.NaN;
-                    return;
-                }
-                if (Double.isNaN(facingSince)) facingSince = now;
-                if (remainingIn > GardenGather.autoStick.approachLowerWithinIn
-                        || (now - facingSince) * 1000 < GardenGather.autoStick.facingHoldMs) return;
-                lowered = true;
-                gardenStickDown(String.format(Locale.ROOT, "GARDEN gather: stick down on the drive in, %.1f in to go", remainingIn));
-            }
-
-            @Override
-            public void cancel() {
-                if (!lowered) return;
-                lowered = false;
-                gardenStickUp();
-                pending.add("GARDEN gather: not running after this drive, stick up");
-            }
         }
 
         /**

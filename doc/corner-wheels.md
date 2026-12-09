@@ -9,8 +9,8 @@ robot's corner, or sits pinned against a wall there, is raked into the intake mo
   (`cornerWheelLeft`, left seen from behind the robot) and **port 2** (`cornerWheelRight`).
 - **Code:** `CornerWheelSubsystem`, `fitted` on in the shared value (section 5). The wheels spin only while the
   intake takes in, the robot holds fewer than 4, no wrong NECTAR may be in, and the FLOWER stick is up.
-- **The GARDEN gather keeps the FLOWER stick up**, in the TeleOp and in every Auto (`GardenGather.stick.useStick`,
-  off): the robot drives into the corner with the intake running and the wheels rake. The stick is still the FLOWER
+- **The GARDEN gather keeps the FLOWER stick up**, in the TeleOp and in every Auto (the stick-down gather was
+  removed on 9 Dec 2026): the robot drives into the corner with the intake running and the wheels rake. The stick is still the FLOWER
   pick's.
 - **Measured from the mentor's clip (26 Nov 2026):** the intake grabs a ball about 1.2 in ahead of the wheel faces,
   and a wheel moves a ball pressed against it inward at about 6.3 in/s. The Visualizer's GARDEN page predicts a
@@ -289,8 +289,8 @@ Otherwise each servo gets 0, one write per loop.
 `rightReversed`). It needs the servos in the XML, not `fitted`. The directions are shared by both robots until the
 bench shows they differ.
 
-**The GARDEN gather** (`GardenGather`, the TeleOp's button and both Auto cards) keeps the stick up and relies on the
-wheels; `GardenGather.stick.useStick` on brings back the old stick-down gather.
+**The GARDEN gather** (`GardenGather`, the TeleOp's button and the Auto card) keeps the stick up and relies on the
+wheels.
 
 **The simulator** (test code: `FieldSim.rake`, `RobotDesign.cornerWheels`) has the wheels on the real robot while
 `CornerWheelSubsystem.fitted` is on, and asks `CornerWheelSubsystem.stopFor` itself whether they spin. What it
