@@ -21,7 +21,7 @@ public final class RSolo3TIPAuto {
     public static final String SOURCE = "r-solo-3tip.pp";
 
     /** When the .pp was saved, Michigan time (empty if unknown); the OpMode's name on the Driver Station ends with it. */
-    public static final String SAVED = "12-09|1:54AM";
+    public static final String SAVED = "12-09|2:00AM";
 
     /** Registered robot commands this Auto uses; checked when the OpMode initialises. */
     public static final String[] COMMANDS = {"CallNectar", "CatchNectar", "GardenGather", "LaunchAll", "LaunchAllAimed", "LaunchOneAimed", "PickFlower", "PickFlowerLaunch", "SpinUp"};
@@ -58,6 +58,7 @@ public final class RSolo3TIPAuto {
         Pose rightAutoHive = p.of(59.2, 20.9, 96.1);
         Pose nectarLeftCatch = p.of(40.2, 120.8, 215);
         Pose zoneExit = p.of(10.5, 88, 270);
+        Pose soloSweepEnd = p.of(12.5, 9.8, 270);
 
         // Other poses the paths need (control points, unnamed endpoints).
         Pose wallFlowerStagingParkControl1 = p.of(18, 62, 0);
@@ -95,7 +96,11 @@ public final class RSolo3TIPAuto {
         Pose gardenStagingToRightParkWallControl2 = p.of(30, 45, 0);
         Pose gardenStagingToRightParkWallControl3 = p.of(16, 62, 0);
         Pose gardenStagingToRightParkWallControl4 = p.of(14, 72, 0);
-        Pose gardenToNectarRightCatchControl1 = p.of(22, 18, 0);
+        Pose smallGardenSweepSoloGardenWallDownOntoTheAudienceWallAnd4InAlongItIntakeAtTheWallControl1 = p.of(11.5, 9.8, 0);
+        Pose smallGardenSweepSoloGardenWallDownOntoTheAudienceWallAnd4InAlongItIntakeAtTheWallControl2 = p.of(11.5, 9.8, 0);
+        Pose gardenSweepEndToNectarRightCatchOffTheWallThenTheIntakeRoundToTheLoadingZoneControl1 = p.of(22, 18, 0);
+        Pose gardenSweepEndToNectarRightCatchOffTheWallThenTheIntakeRoundToTheLoadingZoneSegment1Heading = p.of(32.1, 17, 270);
+        Pose gardenSweepEndToNectarRightCatchOffTheWallThenTheIntakeRoundToTheLoadingZoneSegment2Start = p.of(32.1, 17, 270);
         Pose nectarRightCatchToRightParkWallControl1 = p.of(30, 40, 0);
         Pose nectarRightCatchToRightParkWallControl2 = p.of(16, 62, 0);
         Pose nectarRightCatchToRightParkWallControl3 = p.of(14, 72, 0);
@@ -144,7 +149,8 @@ public final class RSolo3TIPAuto {
         Path nectarLeftCatchPark = Paths.curve(nectarLeftCatch, nectarLeftCatchParkControl1, nectarLeftCatchParkControl2, nectarLeftCatchParkControl3, nectarLeftCatchParkControl4, nectarLeftCatchParkControl5, nectarLeftCatchParkControl6, nectarLeftCatchParkControl7, rightParkWall).heading(Interpolator.piecewise().until(0.2, Interpolator.linear(nectarLeftCatchParkSegment1Start, rightParkWall)).until(1, Interpolator.constant(rightParkWall)));
         Path zoneExitToSoloGardenWallDownTheWallRoundTheWallFlower = Paths.curve(zoneExit, zoneExitToSoloGardenWallDownTheWallRoundTheWallFlowerControl1, zoneExitToSoloGardenWallDownTheWallRoundTheWallFlowerControl2, soloGardenWall).constant(soloGardenWall);
         Path gardenStagingToRightParkWall = Paths.curve(soloGardenWall, gardenStagingToRightParkWallControl1, gardenStagingToRightParkWallControl2, gardenStagingToRightParkWallControl3, gardenStagingToRightParkWallControl4, rightParkWall).heading(Interpolator.piecewise().until(0.3, Interpolator.linear(rightParkWall, rightParkWall)).until(1, Interpolator.constant(rightParkWall)));
-        Path gardenToNectarRightCatch = Paths.curve(soloGardenWall, gardenToNectarRightCatchControl1, nectarRightCatch).linear(soloGardenWall, nectarRightCatch);
+        Path smallGardenSweepSoloGardenWallDownOntoTheAudienceWallAnd4InAlongItIntakeAtTheWall = Paths.curve(soloGardenWall, smallGardenSweepSoloGardenWallDownOntoTheAudienceWallAnd4InAlongItIntakeAtTheWallControl1, smallGardenSweepSoloGardenWallDownOntoTheAudienceWallAnd4InAlongItIntakeAtTheWallControl2, soloSweepEnd).constant(soloSweepEnd);
+        Path gardenSweepEndToNectarRightCatchOffTheWallThenTheIntakeRoundToTheLoadingZone = Paths.curve(soloSweepEnd, gardenSweepEndToNectarRightCatchOffTheWallThenTheIntakeRoundToTheLoadingZoneControl1, nectarRightCatch).heading(Interpolator.piecewise().until(0.3, Interpolator.constant(gardenSweepEndToNectarRightCatchOffTheWallThenTheIntakeRoundToTheLoadingZoneSegment1Heading)).until(0.9, Interpolator.linear(gardenSweepEndToNectarRightCatchOffTheWallThenTheIntakeRoundToTheLoadingZoneSegment2Start, nectarRightCatch)).until(1, Interpolator.constant(nectarRightCatch)));
         Path nectarRightCatchToRightParkWall = Paths.curve(nectarRightCatch, nectarRightCatchToRightParkWallControl1, nectarRightCatchToRightParkWallControl2, nectarRightCatchToRightParkWallControl3, rightParkWall).heading(Interpolator.piecewise().until(0.5, Interpolator.linear(nectarRightCatchToRightParkWallSegment1Start, rightParkWall)).until(1, Interpolator.constant(rightParkWall)));
         Path nectarRightCatchToRightParkWallPath = Paths.curve(nectarRightCatch, nectarRightCatchToRightParkWall_2Control1, nectarRightCatchToRightParkWall_2Control2, nectarRightCatchToRightParkWall_2Control3, rightParkWall).heading(Interpolator.piecewise().until(0.5, Interpolator.linear(nectarRightCatchToRightParkWall_2Segment1Start, rightParkWall)).until(1, Interpolator.constant(rightParkWall)));
         Path nectarRightCatchToRightParkWallPath2 = Paths.curve(nectarRightCatch, nectarRightCatchToRightParkWall_3Control1, nectarRightCatchToRightParkWall_3Control2, nectarRightCatchToRightParkWall_3Control3, rightParkWall).heading(Interpolator.piecewise().until(0.5, Interpolator.linear(nectarRightCatchToRightParkWall_3Segment1Start, rightParkWall)).until(1, Interpolator.constant(rightParkWall)));
@@ -176,7 +182,7 @@ public final class RSolo3TIPAuto {
                                                                 kit.guarded("Timed out", nectarRightCatchToRightParkWallPath4, 2.7,
                                                                         kit.path("ZONE_EXIT to SOLO_GARDEN_WALL (down the wall, round the WALL FLOWER)", zoneExitToSoloGardenWallDownTheWallRoundTheWallFlower, 2.4, gardenStagingToRightParkWall, 2.7),
                                                                         kit.command("GardenGather", 5.5),
-                                                                        kit.path("GARDEN to NECTAR_RIGHT_CATCH", gardenToNectarRightCatch, 1.5, nectarRightCatchToRightParkWall, 2.7),
+                                                                        kit.path("Small GARDEN sweep: SOLO_GARDEN_WALL down onto the audience wall and 4 in along it (intake at the wall) → GARDEN sweep end to NECTAR_RIGHT_CATCH (off the wall, then the intake round to the LOADING ZONE)", Paths.path(smallGardenSweepSoloGardenWallDownOntoTheAudienceWallAnd4InAlongItIntakeAtTheWall, gardenSweepEndToNectarRightCatchOffTheWallThenTheIntakeRoundToTheLoadingZone), 2.7),
                                                                         kit.firstOf("Volley 4 at RIGHT, no camera: no NECTAR came in at the LOADING ZONE, so TIP 2 is in and RIGHT is up",
                                                                                 kit.when("Always").then(
                                                                                         kit.guarded("If Always", nectarRightCatchToRightParkWallPath, 2.7,
