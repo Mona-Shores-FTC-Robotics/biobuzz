@@ -164,4 +164,31 @@ public class GardenGatherTest {
             GardenGather.dwell.autoDwellMs = before;
         }
     }
+    /** Red's sweep: 24 in along the audience wall away from the side wall, half an inch off it, facing it. */
+    @Test
+    public void redsSweepRunsAlongTheAudienceWallAwayFromTheSideWall() {
+        Pose e = GardenGather.sweepEnd(GardenFieldPoints.RED);
+        assertEquals(32.5, e.x(), 1e-6);
+        assertEquals(10.0, e.y(), 1e-6);
+        assertEquals(GardenFieldPoints.RED.gather.heading(), e.heading(), 1e-9);
+    }
+
+    /** Blue's sweep is red's turned half a turn. */
+    @Test
+    public void bluesSweepIsRedsTurned() {
+        Pose e = GardenGather.sweepEnd(GardenFieldPoints.BLUE);
+        assertEquals(S - 32.5, e.x(), 1e-6);
+        assertEquals(S - 10.0, e.y(), 1e-6);
+    }
+
+    @Test
+    public void noLengthMeansNoSweep() {
+        double before = GardenGather.sweep.lengthIn;
+        try {
+            GardenGather.sweep.lengthIn = 0;
+            assertEquals(null, GardenGather.sweepEnd(GardenFieldPoints.RED));
+        } finally {
+            GardenGather.sweep.lengthIn = before;
+        }
+    }
 }

@@ -18,8 +18,8 @@ import java.util.function.Consumer;
  * sequence is {@link GrabRoutine}'s, shared with the FLOWER pick; this class says where a GARDEN is and
  * what the mechanisms do.
  *
- * <p><b>The button does what an Auto's card does.</b> Both run the same four steps, each with its own
- * group of settings:
+ * <p><b>The button does what an Auto's card does.</b> Both run the same steps, each with its own group
+ * of settings:
  * <ol>
  *   <li>{@link Start}: from where the robot is, a strafe onto the side wall, level with the robot (but at
  *       least {@link Start#minBackIn} back from the GARDEN), aimed {@link Start#wallPressIn} into the wall
@@ -28,7 +28,11 @@ import java.util.function.Consumer;
  *       ending {@link DriveIn#extraDepthIn} past the gather pose, turned {@link DriveIn#intoCornerDeg}
  *       toward the side wall. It ends when the robot stops getting closer.</li>
  *   <li>{@link Dwell}: a light push on that line, intake running, until the lane is full or the time is up.</li>
- *   <li>{@link Back}: back up the wall to where the press ended (an Auto may hand over sooner).</li>
+ *   <li>{@link Sweep}: the second chance. Nose on the audience wall, a slide along it away from the side
+ *       wall, intake still running, over the GARDEN's row of POLLEN and whatever the drive in pushed
+ *       along the wall. The button's; an Auto's only with {@link Sweep#inAuto}.</li>
+ *   <li>{@link Back}: back up the wall to where the press ended (an Auto may hand over sooner); after a
+ *       sweep, straight back off the audience wall {@link Sweep#backOffIn}.</li>
  * </ol>
  * The differences: the button runs while held (let go during the dwell or the back means done, a stick
  * moved means stop) and gathers from either GARDEN; an Auto's card runs to the end, only from a GARDEN on
@@ -169,7 +173,41 @@ public final class GardenGather extends GrabRoutine {
     /** See {@link Dwell}. */
     public static Dwell dwell = new Dwell();
 
-    /** Step 4: the back out, up the wall. */
+    /**
+     * Step 4, after the dwell: the slide along the audience wall, the drawn sweep of R-RightUnderHive
+     * (its {@code garden-sweep} path, R_GARDEN_WALL to GARDEN_SWEEP_END at (34, 9.8), facing 270°) made
+     * part of the gather (mentor, 9 Dec 2026: the second chance that makes the gather sure).
+     */
+    public static final class Sweep {
+        /** The TeleOp button's gather sweeps. */
+        public boolean onButton = true;
+        /**
+         * An Auto's {@code GardenGather} card sweeps too. Off: R-RightUnderHive draws its own sweep after
+         * the card, and the card hands over to it; turn this on only with that path redrawn.
+         */
+        public boolean inAuto = false;
+        /**
+         * How far along the audience wall the sweep ends, inches, from the gather pose, away from the side
+         * wall. 24 ends about where R-RightUnderHive's drawn sweep does (red: x 32.5 against its 34).
+         */
+        public double lengthIn = 24.0;
+        /**
+         * How far off the audience wall the robot's centre runs, inches, past the gather pose's 9.5: the
+         * nose just off the wall, so it slides rather than drags. R-RightUnderHive's runs at y 9.8.
+         */
+        public double offWallIn = 0.5;
+        /** Speed cap, a fraction of the robot's top path speed (0 to 1]: slow enough for the intake to take each piece. */
+        public double speed = 0.5;
+        /** The sweep gives up after this long, ms. */
+        public double timeoutMs = 3000;
+        /** After the sweep, the robot backs straight off the audience wall this far, inches, and stops. */
+        public double backOffIn = 8.0;
+    }
+
+    /** See {@link Sweep}. */
+    public static Sweep sweep = new Sweep();
+
+    /** Step 5: the back out, up the wall. */
     public static final class Back {
         /** Speed cap, a fraction of the robot's top path speed (0 to 1]. 0.8 since 6 Nov 2026. */
         public double backSpeed = 0.8;
@@ -358,6 +396,38 @@ public final class GardenGather extends GrabRoutine {
         return new Pose(p.x() + deeper * Math.cos(h) + wall * Math.sin(h),
                 p.y() + deeper * Math.sin(h) - wall * Math.cos(h), h - corner);
     }
+
+    @Override
+    protected Pose sweepPose(Pose from) {
+        if (garden == null || !(inAuto() ? sweep.inAuto : sweep.onButton)) return null;
+        return sweepEnd(garden);
+    }
+
+    /**
+     * Where {@code g}'s sweep ends: {@link Sweep#lengthIn} along the audience wall from the gather pose,
+     * away from the side wall (the robot's left), {@link Sweep#offWallIn} off the audience wall, facing it.
+     * Null for a length of 0 or less.
+     */
+    public static Pose sweepEnd(Garden g) {
+        double along = nn(sweep.lengthIn);
+        if (!(along > 0.0)) return null;
+        Pose p = g.gather;
+        double h = p.heading();
+        double off = Math.max(0.0, nn(sweep.offWallIn));
+        // Left is (-sin h, cos h); off the wall is back along the heading.
+        return new Pose(p.x() - along * Math.sin(h) - off * Math.cos(h),
+                p.y() + along * Math.cos(h) - off * Math.sin(h), h);
+    }
+
+    @Override
+    protected Pose afterSweepBackPose(Pose sweepEnd) {
+        double h = garden.gather.heading();
+        double b = Math.max(0.0, nn(sweep.backOffIn));
+        return new Pose(sweepEnd.x() - b * Math.cos(h), sweepEnd.y() - b * Math.sin(h), h);
+    }
+
+    @Override protected double sweepSpeed() { return sweep.speed; }
+    @Override protected double sweepTimeoutMs() { return sweep.timeoutMs; }
 
     @Override
     protected void prep() {

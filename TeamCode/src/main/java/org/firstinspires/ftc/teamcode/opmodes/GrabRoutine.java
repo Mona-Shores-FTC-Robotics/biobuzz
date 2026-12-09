@@ -114,7 +114,7 @@ import java.util.function.Consumer;
 public abstract class GrabRoutine {
 
     /** Where a grab is. */
-    public enum Phase { IDLE, LINE_UP, PREP, IN, DWELL, BACK_OFF, BACK, DONE, ABORTED, REFUSED }
+    public enum Phase { IDLE, LINE_UP, PREP, IN, DWELL, BACK_OFF, BACK, DONE, ABORTED, REFUSED, SWEEP }
 
     /** Where the In goes, or why there is none. */
     protected static final class InPlan {
@@ -143,6 +143,11 @@ public abstract class GrabRoutine {
     private String target = "";
     private Pose in;
     private Pose home;
+    /** Where the Back drives to: {@link #home}, or after a sweep {@link #afterSweepBackPose}. */
+    private Pose backTo;
+    /** The sweep's end ({@link #sweepPose}), and the least distance to it so far. */
+    private Pose sweepEnd;
+    private double sweepBestIn;
     private boolean prepped;
     private long startNs;
     private long phaseStartNs;
@@ -501,7 +506,7 @@ public abstract class GrabRoutine {
     /** Whether a grab is driving the robot, so the OpMode must leave the drive alone. */
     public boolean active() {
         return phase == Phase.LINE_UP || phase == Phase.PREP || phase == Phase.IN
-                || phase == Phase.DWELL || phase == Phase.BACK_OFF || phase == Phase.BACK;
+                || phase == Phase.DWELL || phase == Phase.BACK_OFF || phase == Phase.SWEEP || phase == Phase.BACK;
     }
 
     /** The grab has ended: done, stopped, or refused. */
@@ -528,7 +533,7 @@ public abstract class GrabRoutine {
                 finishing = true;
                 event.accept(String.format(Locale.US, "%s: let go in %s, %.2f s in: done, backing out",
                         what(), phase, ms(now, phaseStartNs) / 1000.0));
-                if (phase == Phase.DWELL || phase == Phase.BACK_OFF || secondIn) {
+                if (phase == Phase.DWELL || phase == Phase.BACK_OFF || phase == Phase.SWEEP || secondIn) {
                     if (sticksMoved) {
                         abort(now, "sticks moved");
                     } else if (phase == Phase.DWELL) {
@@ -753,13 +758,30 @@ public abstract class GrabRoutine {
                     driveIn(now, pose, in, remaining);
                 }
                 break;
+            case SWEEP: {
+                double toEnd = Math.hypot(sweepEnd.x() - pose.x(), sweepEnd.y() - pose.y());
+                if (toEnd < sweepBestIn - nn(stallProgressIn())) {
+                    sweepBestIn = toEnd;
+                    progressNs = now;
+                }
+                String sweepWhy = robot.drive.pathDone() ? "path done"
+                        : dwellFull() ? "full"
+                        : stalled(now, phaseStartNs) ? String.format(Locale.US, "stalled %.1f in short", toEnd)
+                        : ms(now, phaseStartNs) > nn(sweepTimeoutMs()) ? "timed out" : null;
+                if (sweepWhy != null) {
+                    event.accept(String.format(Locale.US, "%s: sweep %.2f s (%s)", what(),
+                            ms(now, phaseStartNs) / 1000.0, sweepWhy));
+                    startBack(now, pose);
+                }
+                break;
+            }
             case BACK:
                 double backed = Math.hypot(pose.x() - inEnd.x(), pose.y() - inEnd.y());
                 if (!unprepped && backed >= nn(unprepAfterBackIn())) {
                     unprepped = true;
                     unprep();
                 }
-                double toHome = Math.hypot(pose.x() - home.x(), pose.y() - home.y());
+                double toHome = Math.hypot(pose.x() - backTo.x(), pose.y() - backTo.y());
                 if (toHome < backBestIn - nn(stallProgressIn())) {
                     backBestIn = toHome;
                     backProgressNs = now;
@@ -796,7 +818,8 @@ public abstract class GrabRoutine {
      * when it is cut short, which always stops the grab.
      */
     static boolean releaseFinishes(Phase phase, boolean button) {
-        return button && (phase == Phase.DWELL || phase == Phase.BACK_OFF || phase == Phase.BACK);
+        return button && (phase == Phase.DWELL || phase == Phase.BACK_OFF || phase == Phase.SWEEP
+                || phase == Phase.BACK);
     }
 
     /**
@@ -989,17 +1012,34 @@ public abstract class GrabRoutine {
         phaseStartNs = now;
     }
 
-    /** The dwell is over: back out. */
+    /** The dwell is over: sweep, when the subclass gives one ({@link #sweepPose}), else back out. */
     private void endDwell(long now, Pose pose) {
+        Pose sweep = sweepPose(pose);
+        if (sweep != null && Math.hypot(sweep.x() - pose.x(), sweep.y() - pose.y()) >= 1.0) {
+            next(now, Phase.SWEEP);
+            sweepEnd = sweep;
+            sweepBestIn = Math.hypot(sweep.x() - pose.x(), sweep.y() - pose.y());
+            progressNs = now;
+            drivePath(pose, sweep, sweepSpeed());
+            return;
+        }
         startBack(now, pose);
     }
 
     /** The dwell is over (its time, or the button let go): back out to where the In started. */
     private void startBack(long now, Pose pose) {
+        boolean swept = phase == Phase.SWEEP;
         next(now, Phase.BACK);
-        backBestIn = Math.hypot(pose.x() - home.x(), pose.y() - home.y());
+        if (swept) {
+            // Straight back from where the sweep ended; the hand-over and unprep count from there.
+            backTo = afterSweepBackPose(pose);
+            inEnd = pose;
+        } else {
+            backTo = home;
+        }
+        backBestIn = Math.hypot(pose.x() - backTo.x(), pose.y() - backTo.y());
         backProgressNs = now;
-        driveCurve(pose, home, backSpeed(), backControl(pose, home));
+        driveCurve(pose, backTo, backSpeed(), swept ? null : backControl(pose, home));
     }
 
     private void finish(long now) {
@@ -1007,10 +1047,13 @@ public abstract class GrabRoutine {
         stopAll();
         phase = Phase.DONE;
         result = String.format(Locale.US,
-                "Last %s: %.2f s · line-up %.2f, prep %.2f, in %.2f (%s), dwell %.2f, back %.2f%s", what(),
+                "Last %s: %.2f s · line-up %.2f, prep %.2f, in %.2f (%s), dwell %.2f, %sback %.2f%s", what(),
                 ms(now, startNs) / 1000.0, phaseMs[Phase.LINE_UP.ordinal()] / 1000.0,
                 phaseMs[Phase.PREP.ordinal()] / 1000.0, phaseMs[Phase.IN.ordinal()] / 1000.0, inEndWhy,
-                phaseMs[Phase.DWELL.ordinal()] / 1000.0, phaseMs[Phase.BACK.ordinal()] / 1000.0,
+                phaseMs[Phase.DWELL.ordinal()] / 1000.0,
+                phaseMs[Phase.SWEEP.ordinal()] > 0 ? String.format(Locale.US, "sweep %.2f, ",
+                        phaseMs[Phase.SWEEP.ordinal()] / 1000.0) : "",
+                phaseMs[Phase.BACK.ordinal()] / 1000.0,
                 pushes >= 2 ? String.format(Locale.US, " · %d pushes: in and dwell add them all, back-offs %.2f",
                         pushes, phaseMs[Phase.BACK_OFF.ordinal()] / 1000.0)
                         : retried ? String.format(Locale.US, " · pushed once more after stalling short: in adds both, back-off %.2f",
@@ -1144,6 +1187,32 @@ public abstract class GrabRoutine {
      */
     protected Pose inOver(Pose from, Pose to) {
         return null;
+    }
+
+    /**
+     * Where a sweep after the dwell drives to, from {@code from} (where the dwell ended), with the
+     * mechanisms still running; null (the default) for none: the Back starts at once. A GARDEN gather's
+     * slides along the audience wall, over the row of POLLEN. It ends at its path's end, on a stall, on a
+     * full lane ({@link #dwellFull}) or at {@link #sweepTimeoutMs}; letting go of the button during it means
+     * done, as in the dwell. The Back then goes to {@link #afterSweepBackPose}, straight.
+     */
+    protected Pose sweepPose(Pose from) {
+        return null;
+    }
+
+    /** The sweep's speed cap, a fraction of the robot's top path speed. */
+    protected double sweepSpeed() {
+        return 0.5;
+    }
+
+    /** The sweep gives up after this long, ms. */
+    protected double sweepTimeoutMs() {
+        return 3000;
+    }
+
+    /** Where the Back goes after a sweep that ended at {@code sweepEnd}: where the In started, by default. */
+    protected Pose afterSweepBackPose(Pose sweepEnd) {
+        return home;
     }
 
     /** A two-step In's push: forward power, 0 to 1. */
