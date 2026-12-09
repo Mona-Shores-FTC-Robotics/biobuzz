@@ -887,6 +887,13 @@ public final class GardenGather extends GrabRoutine {
      * the gather ends, as the FLOWER pick does it (the stick subsystem holds it down until then).
      */
     private void retractWhenClear() {
+        // A gather refused before it found a GARDEN (none in range, no pose) has nothing to clear: the stick
+        // comes in at once. Without this a refusal threw (mentor, 9 Dec 2026: the TeleOp button pressed away
+        // from a GARDEN crashed the OpMode).
+        if (garden == null) {
+            robot.flowerStick.retract();
+            return;
+        }
         robot.flowerStick.retractWhenClear(garden.gather.x(), garden.gather.y(), nn(stick.retractAfterBackIn));
     }
 
