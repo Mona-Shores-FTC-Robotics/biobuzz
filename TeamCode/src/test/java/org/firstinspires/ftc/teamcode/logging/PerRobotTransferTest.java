@@ -17,13 +17,15 @@ public class PerRobotTransferTest {
     public void bothRobotsResolveByNameWithTheirOwnTransfer() {
         RobotDesign a = AutoStudyTest.designs().get("19429");
         assertNotNull(a);
-        assertEquals(0.82, a.gateToFirstBallS, 1e-9);
-        assertEquals(0.44, a.shotIntervalS, 1e-9);
+        assertEquals(0.57, a.gateToFirstBallS, 1e-9);
+        assertEquals(0.30, a.shotIntervalS, 1e-9);
+        assertEquals(0.39, a.spinUpS, 1e-9);
         assertEquals(0.90, a.stayIn, 1e-9);
         RobotDesign b = AutoStudyTest.designs().get("20245");
         assertNotNull(b);
         assertEquals(0.70, b.gateToFirstBallS, 1e-9);
-        assertEquals(0.31, b.shotIntervalS, 1e-9);
+        assertEquals(0.28, b.shotIntervalS, 1e-9);
+        assertEquals(0.55, b.spinUpS, 1e-9);
         assertEquals(0.90, b.stayIn, 1e-9);
         assertTrue("drawn with the CAD model, as the real robot is", AutoSim.cadModel("19429") && AutoSim.cadModel("20245"));
     }

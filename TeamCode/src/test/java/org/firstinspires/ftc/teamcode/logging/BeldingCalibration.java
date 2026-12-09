@@ -118,6 +118,20 @@ final class BeldingCalibration {
         return !bestCase && feedJamChance > 0 && luck.nextDouble() < feedJamChance;
     }
 
+    /**
+     * The chance that the shot counter misses a ball of a LaunchAll on a robot with the beam behind the gate
+     * ({@code BeamBreakSubsystem.throatBehindGate}): the volley then ends on that beam, {@code gateClearEmptyS} after
+     * it clears, not at its 4th counted shot. 9 of the 15 preload volleys of four in both robots' Auto logs of 7 to
+     * 9 Dec 2026 counted two or three (19429: 6 of 9, each about 0.1 s longer for it; 20245: 3 of 6, each about
+     * 0.7 s longer, its {@code gateClearEmptyS} being 1.2). Never in the best case.
+     */
+    static double gateBeamMiscountChance = 9.0 / 15;
+
+    /** Whether this volley's counter misses a ball ({@link #gateBeamMiscountChance}); never in the best case. */
+    static boolean gateBeamMiscount(java.util.Random luck) {
+        return !bestCase && gateBeamMiscountChance > 0 && luck.nextDouble() < gateBeamMiscountChance;
+    }
+
     /** {@link #wholeFeed()} for one volley: always with {@link #WHOLE_FEED}, else by {@link #wholeFeedChance}; never in the best case. */
     static boolean wholeFeed(java.util.Random luck) {
         if (bestCase) return false;

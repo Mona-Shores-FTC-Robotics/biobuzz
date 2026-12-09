@@ -2,19 +2,19 @@
   "version": 1,
   "facts": {
     "driveSpeed": {
-      "value": 1.0,
-      "source": "measured, 20245 full robot, 1-2 Nov 2026",
-      "note": "Logged drive time \u00f7 the drawing's time; 0.83-1.25 on 2 Nov (1.5 was the light chassis)."
+      "value": 0.87,
+      "source": "measured, 20245, 9 Dec 2026 (logs/2026-12-09-20245-RC, R-Solo-3TIP draft 00-04-24, guard off; checked against its video). TEST BRANCH ONLY: master's value is 1.0",
+      "note": "The drawing's drive time over the logged one (1 = as planned, lower = slower): wall FLOWER to scoring FLOWER 2.6 s drawn against 3.05 s driven. One run."
     },
     "spinUpS": {
-      "value": 1.1,
-      "source": "measured, 20245, 1-2 Nov 2026",
-      "note": "Median of 83 spin-ups to launch speed; 0.9-2.1 s, slowest on a low battery."
+      "value": 0.5,
+      "source": "measured, 20245, 9 Dec 2026 (logs/2026-12-09-20245-RC, R-Solo-3TIP draft 00-04-24, guard off; checked against its video). TEST BRANCH ONLY: master's value is 1.1",
+      "note": "PLAY to the gate opening on the preloads: 0.52 s."
     },
     "volleyS": {
-      "value": 2.5,
-      "source": "plan (mentor, 12 Nov 2026), from the Belding films: the fourth ball leaves 2.0-2.5 s after the gate opens",
-      "note": "A volley that ends on its fourth ball. With the set 3.5 s feed running out, as at Belding when the shot counter undercounted, it measured 3.6-4.6 s, median 4.0."
+      "value": 2.6,
+      "source": "measured, 20245, 9 Dec 2026 (logs/2026-12-09-20245-RC, R-Solo-3TIP draft 00-04-24, guard off; checked against its video). TEST BRANCH ONLY: master's value is 2.5",
+      "note": "Gate open to feed end 2.2 s on both volleys (2.23, 2.18, each with a 1.2 s wait for the gate beam to read clear after the last ball); a later LaunchAllAimed waited 0.82 s more for the turret, so its whole step was 3.0 s. 2.6 splits the two."
     },
     "cellCheckS": {
       "value": 0.75,
@@ -52,14 +52,14 @@
       "note": "4 POLLEN if every shot lands; lower it for misses."
     },
     "pickFlowerS": {
-      "value": 3.6,
-      "source": "measured, 19429 and 20245 Auto logs, 29 Oct-14 Nov 2026 (events/2026-11-belding and logs/*)",
-      "note": "PickFlower step, start to end: median 3.58 s over 107 Auto picks. The lane read full a median 2.6 s after the step began (61 picks, 1.5-4.7 s; 2.7 s at Belding); 43 never read full and ran a median 3.7 s. The guard still plans 4.0 s (AutoRegistration.PICK_FLOWER_TYPICAL_S)."
+      "value": 3.1,
+      "source": "measured, 20245, 9 Dec 2026 (logs/2026-12-09-20245-RC, R-Solo-3TIP draft 00-04-24, guard off; checked against its video). TEST BRANCH ONLY: master's value is 3.6",
+      "note": "The WALL FLOWER pick, start to end: 3.14 s, two pushes."
     },
     "gardenGatherS": {
-      "value": 2.5,
-      "source": "measured, 19429 TeleOp button gathers, 18 Nov 2026 (logs/2026-11-18-19429-RC), with the 19 Nov GardenGather defaults: no Auto gather yet, so re-measure",
-      "note": "Five gathers that ran to the end: 2.26-2.50 s without their line-up, which an Auto's gather does not do. Was 4.4, the median of ten Auto gathers of 3-14 Nov (nine with the old 1.5 s dwell). The guard plans 3.0 s (AutoRegistration.GARDEN_GATHER_TYPICAL_S)."
+      "value": 3.1,
+      "source": "measured, 20245, 9 Dec 2026 (logs/2026-12-09-20245-RC, R-Solo-3TIP draft 00-04-24, guard off; checked against its video). TEST BRANCH ONLY: master's value is 2.5",
+      "note": "GardenGather step: 3.11 s, 1.08 s of it the line-up onto the side wall."
     },
     "partnerTipLagS": {
       "value": 5.5,
@@ -100,7 +100,21 @@
     "l-right-under-hive": "20245",
     "r-left-under-hive": "19429",
     "l-left-under-hive": "20245",
-    "r-solo": "19429"
+    "r-solo": "19429",
+    "r-solo-3tip-wall": "20245",
+    "r-solo-3tip-roll": "20245",
+    "r-solo-3tip-lean": "20245",
+    "r-solo-3tip-detour": "20245",
+    "r-solo-3tip-patrol": "20245",
+    "r-solo-3tip-gardenfirst": "20245",
+    "r-solo-3tip-gardenstart": "20245",
+    "r-pair-3tip-late4": "20245",
+    "r-pair-3tip-left4": "20245",
+    "l-pair-3tip-first": "20245",
+    "r-solo-3tip-gardenstart-left2": "20245",
+    "r-solo-3tip-scoop": "20245",
+    "r-solo-3tip-check": "20245",
+    "r-solo-3tip-scoop-left2": "20245"
   },
   "autoFacts": {
     "l-no-cross": {
@@ -160,6 +174,384 @@
         "value": 2.6,
         "source": "Java simulator, r-no-cross/8715d8860f14471cc1a8e8a091f9d7c5f40ce1da, r-no-cross/22d518b7529b7490e4bf8ac7696d5e4e10c394b2, local r-right-under-hive/8b6765711247, local r-left-under-hive/3edadba3b217, local r-solo/fb966cc5bf3d, as 19429",
         "note": "PickFlower step; median of 15."
+      }
+    },
+    "r-solo-3tip-wall": {
+      "spinUpS": {
+        "value": 0.5,
+        "source": "measured, 20245, 9 Dec 2026 (logs/2026-12-09-20245-RC, R-Solo-3TIP draft 00-04-24, guard off; checked against its video)",
+        "note": "PLAY to the gate opening on the preloads: 0.52 s."
+      },
+      "volleyS": {
+        "value": 2.6,
+        "source": "measured, 20245, 9 Dec 2026 (logs/2026-12-09-20245-RC, R-Solo-3TIP draft 00-04-24, guard off; checked against its video)",
+        "note": "Gate open to feed end 2.2 s on both volleys (2.23, 2.18, each with a 1.2 s wait for the gate beam to read clear after the last ball); a later LaunchAllAimed waited 0.82 s more for the turret, so its whole step was 3.0 s. 2.6 splits the two."
+      },
+      "pickFlowerS": {
+        "value": 3.1,
+        "source": "measured, 20245, 9 Dec 2026 (logs/2026-12-09-20245-RC, R-Solo-3TIP draft 00-04-24, guard off; checked against its video)",
+        "note": "The WALL FLOWER pick, start to end: 3.14 s, two pushes."
+      },
+      "gardenGatherS": {
+        "value": 3.1,
+        "source": "measured, 20245, 9 Dec 2026 (logs/2026-12-09-20245-RC, R-Solo-3TIP draft 00-04-24, guard off; checked against its video)",
+        "note": "GardenGather step: 3.11 s, 1.08 s of it the line-up onto the side wall."
+      },
+      "driveSpeed": {
+        "value": 0.87,
+        "source": "measured, 20245, 9 Dec 2026 (logs/2026-12-09-20245-RC, R-Solo-3TIP draft 00-04-24, guard off; checked against its video)",
+        "note": "The drawing's drive time over the logged one (1 = as planned, lower = slower): wall FLOWER to scoring FLOWER 2.6 s drawn against 3.05 s driven. One run."
+      }
+    },
+    "r-solo-3tip-roll": {
+      "spinUpS": {
+        "value": 0.5,
+        "source": "measured, 20245, 9 Dec 2026 (logs/2026-12-09-20245-RC, R-Solo-3TIP draft 00-04-24, guard off; checked against its video)",
+        "note": "PLAY to the gate opening on the preloads: 0.52 s."
+      },
+      "volleyS": {
+        "value": 2.6,
+        "source": "measured, 20245, 9 Dec 2026 (logs/2026-12-09-20245-RC, R-Solo-3TIP draft 00-04-24, guard off; checked against its video)",
+        "note": "Gate open to feed end 2.2 s on both volleys (2.23, 2.18, each with a 1.2 s wait for the gate beam to read clear after the last ball); a later LaunchAllAimed waited 0.82 s more for the turret, so its whole step was 3.0 s. 2.6 splits the two."
+      },
+      "pickFlowerS": {
+        "value": 3.1,
+        "source": "measured, 20245, 9 Dec 2026 (logs/2026-12-09-20245-RC, R-Solo-3TIP draft 00-04-24, guard off; checked against its video)",
+        "note": "The WALL FLOWER pick, start to end: 3.14 s, two pushes."
+      },
+      "gardenGatherS": {
+        "value": 3.1,
+        "source": "measured, 20245, 9 Dec 2026 (logs/2026-12-09-20245-RC, R-Solo-3TIP draft 00-04-24, guard off; checked against its video)",
+        "note": "GardenGather step: 3.11 s, 1.08 s of it the line-up onto the side wall."
+      },
+      "driveSpeed": {
+        "value": 0.87,
+        "source": "measured, 20245, 9 Dec 2026 (logs/2026-12-09-20245-RC, R-Solo-3TIP draft 00-04-24, guard off; checked against its video)",
+        "note": "The drawing's drive time over the logged one (1 = as planned, lower = slower): wall FLOWER to scoring FLOWER 2.6 s drawn against 3.05 s driven. One run."
+      }
+    },
+    "r-solo-3tip-lean": {
+      "spinUpS": {
+        "value": 0.5,
+        "source": "measured, 20245, 9 Dec 2026 (logs/2026-12-09-20245-RC, R-Solo-3TIP draft 00-04-24, guard off; checked against its video)",
+        "note": "PLAY to the gate opening on the preloads: 0.52 s."
+      },
+      "volleyS": {
+        "value": 2.6,
+        "source": "measured, 20245, 9 Dec 2026 (logs/2026-12-09-20245-RC, R-Solo-3TIP draft 00-04-24, guard off; checked against its video)",
+        "note": "Gate open to feed end 2.2 s on both volleys (2.23, 2.18, each with a 1.2 s wait for the gate beam to read clear after the last ball); a later LaunchAllAimed waited 0.82 s more for the turret, so its whole step was 3.0 s. 2.6 splits the two."
+      },
+      "pickFlowerS": {
+        "value": 3.1,
+        "source": "measured, 20245, 9 Dec 2026 (logs/2026-12-09-20245-RC, R-Solo-3TIP draft 00-04-24, guard off; checked against its video)",
+        "note": "The WALL FLOWER pick, start to end: 3.14 s, two pushes."
+      },
+      "gardenGatherS": {
+        "value": 3.1,
+        "source": "measured, 20245, 9 Dec 2026 (logs/2026-12-09-20245-RC, R-Solo-3TIP draft 00-04-24, guard off; checked against its video)",
+        "note": "GardenGather step: 3.11 s, 1.08 s of it the line-up onto the side wall."
+      },
+      "driveSpeed": {
+        "value": 0.87,
+        "source": "measured, 20245, 9 Dec 2026 (logs/2026-12-09-20245-RC, R-Solo-3TIP draft 00-04-24, guard off; checked against its video)",
+        "note": "The drawing's drive time over the logged one (1 = as planned, lower = slower): wall FLOWER to scoring FLOWER 2.6 s drawn against 3.05 s driven. One run."
+      }
+    },
+    "r-solo-3tip-detour": {
+      "spinUpS": {
+        "value": 0.5,
+        "source": "measured, 20245, 9 Dec 2026 (logs/2026-12-09-20245-RC, R-Solo-3TIP draft 00-04-24, guard off; checked against its video)",
+        "note": "PLAY to the gate opening on the preloads: 0.52 s."
+      },
+      "volleyS": {
+        "value": 2.6,
+        "source": "measured, 20245, 9 Dec 2026 (logs/2026-12-09-20245-RC, R-Solo-3TIP draft 00-04-24, guard off; checked against its video)",
+        "note": "Gate open to feed end 2.2 s on both volleys (2.23, 2.18, each with a 1.2 s wait for the gate beam to read clear after the last ball); a later LaunchAllAimed waited 0.82 s more for the turret, so its whole step was 3.0 s. 2.6 splits the two."
+      },
+      "pickFlowerS": {
+        "value": 3.1,
+        "source": "measured, 20245, 9 Dec 2026 (logs/2026-12-09-20245-RC, R-Solo-3TIP draft 00-04-24, guard off; checked against its video)",
+        "note": "The WALL FLOWER pick, start to end: 3.14 s, two pushes."
+      },
+      "gardenGatherS": {
+        "value": 3.1,
+        "source": "measured, 20245, 9 Dec 2026 (logs/2026-12-09-20245-RC, R-Solo-3TIP draft 00-04-24, guard off; checked against its video)",
+        "note": "GardenGather step: 3.11 s, 1.08 s of it the line-up onto the side wall."
+      },
+      "driveSpeed": {
+        "value": 0.87,
+        "source": "measured, 20245, 9 Dec 2026 (logs/2026-12-09-20245-RC, R-Solo-3TIP draft 00-04-24, guard off; checked against its video)",
+        "note": "The drawing's drive time over the logged one (1 = as planned, lower = slower): wall FLOWER to scoring FLOWER 2.6 s drawn against 3.05 s driven. One run."
+      }
+    },
+    "r-solo-3tip-patrol": {
+      "spinUpS": {
+        "value": 0.5,
+        "source": "measured, 20245, 9 Dec 2026 (logs/2026-12-09-20245-RC, R-Solo-3TIP draft 00-04-24, guard off; checked against its video)",
+        "note": "PLAY to the gate opening on the preloads: 0.52 s."
+      },
+      "volleyS": {
+        "value": 2.6,
+        "source": "measured, 20245, 9 Dec 2026 (logs/2026-12-09-20245-RC, R-Solo-3TIP draft 00-04-24, guard off; checked against its video)",
+        "note": "Gate open to feed end 2.2 s on both volleys (2.23, 2.18, each with a 1.2 s wait for the gate beam to read clear after the last ball); a later LaunchAllAimed waited 0.82 s more for the turret, so its whole step was 3.0 s. 2.6 splits the two."
+      },
+      "pickFlowerS": {
+        "value": 3.1,
+        "source": "measured, 20245, 9 Dec 2026 (logs/2026-12-09-20245-RC, R-Solo-3TIP draft 00-04-24, guard off; checked against its video)",
+        "note": "The WALL FLOWER pick, start to end: 3.14 s, two pushes."
+      },
+      "gardenGatherS": {
+        "value": 3.1,
+        "source": "measured, 20245, 9 Dec 2026 (logs/2026-12-09-20245-RC, R-Solo-3TIP draft 00-04-24, guard off; checked against its video)",
+        "note": "GardenGather step: 3.11 s, 1.08 s of it the line-up onto the side wall."
+      },
+      "driveSpeed": {
+        "value": 0.87,
+        "source": "measured, 20245, 9 Dec 2026 (logs/2026-12-09-20245-RC, R-Solo-3TIP draft 00-04-24, guard off; checked against its video)",
+        "note": "The drawing's drive time over the logged one (1 = as planned, lower = slower): wall FLOWER to scoring FLOWER 2.6 s drawn against 3.05 s driven. One run."
+      }
+    },
+    "r-solo-3tip-gardenfirst": {
+      "spinUpS": {
+        "value": 0.5,
+        "source": "measured, 20245, 9 Dec 2026 (logs/2026-12-09-20245-RC, R-Solo-3TIP draft 00-04-24, guard off; checked against its video)",
+        "note": "PLAY to the gate opening on the preloads: 0.52 s."
+      },
+      "volleyS": {
+        "value": 2.6,
+        "source": "measured, 20245, 9 Dec 2026 (logs/2026-12-09-20245-RC, R-Solo-3TIP draft 00-04-24, guard off; checked against its video)",
+        "note": "Gate open to feed end 2.2 s on both volleys (2.23, 2.18, each with a 1.2 s wait for the gate beam to read clear after the last ball); a later LaunchAllAimed waited 0.82 s more for the turret, so its whole step was 3.0 s. 2.6 splits the two."
+      },
+      "pickFlowerS": {
+        "value": 3.1,
+        "source": "measured, 20245, 9 Dec 2026 (logs/2026-12-09-20245-RC, R-Solo-3TIP draft 00-04-24, guard off; checked against its video)",
+        "note": "The WALL FLOWER pick, start to end: 3.14 s, two pushes."
+      },
+      "gardenGatherS": {
+        "value": 3.1,
+        "source": "measured, 20245, 9 Dec 2026 (logs/2026-12-09-20245-RC, R-Solo-3TIP draft 00-04-24, guard off; checked against its video)",
+        "note": "GardenGather step: 3.11 s, 1.08 s of it the line-up onto the side wall."
+      },
+      "driveSpeed": {
+        "value": 0.87,
+        "source": "measured, 20245, 9 Dec 2026 (logs/2026-12-09-20245-RC, R-Solo-3TIP draft 00-04-24, guard off; checked against its video)",
+        "note": "The drawing's drive time over the logged one (1 = as planned, lower = slower): wall FLOWER to scoring FLOWER 2.6 s drawn against 3.05 s driven. One run."
+      }
+    },
+    "r-solo-3tip-gardenstart": {
+      "spinUpS": {
+        "value": 0.5,
+        "source": "measured, 20245, 9 Dec 2026 (logs/2026-12-09-20245-RC, R-Solo-3TIP draft 00-04-24, guard off; checked against its video)",
+        "note": "PLAY to the gate opening on the preloads: 0.52 s."
+      },
+      "volleyS": {
+        "value": 2.6,
+        "source": "measured, 20245, 9 Dec 2026 (logs/2026-12-09-20245-RC, R-Solo-3TIP draft 00-04-24, guard off; checked against its video)",
+        "note": "Gate open to feed end 2.2 s on both volleys (2.23, 2.18, each with a 1.2 s wait for the gate beam to read clear after the last ball); a later LaunchAllAimed waited 0.82 s more for the turret, so its whole step was 3.0 s. 2.6 splits the two."
+      },
+      "pickFlowerS": {
+        "value": 3.1,
+        "source": "measured, 20245, 9 Dec 2026 (logs/2026-12-09-20245-RC, R-Solo-3TIP draft 00-04-24, guard off; checked against its video)",
+        "note": "The WALL FLOWER pick, start to end: 3.14 s, two pushes."
+      },
+      "gardenGatherS": {
+        "value": 3.1,
+        "source": "measured, 20245, 9 Dec 2026 (logs/2026-12-09-20245-RC, R-Solo-3TIP draft 00-04-24, guard off; checked against its video)",
+        "note": "GardenGather step: 3.11 s, 1.08 s of it the line-up onto the side wall."
+      },
+      "driveSpeed": {
+        "value": 0.87,
+        "source": "measured, 20245, 9 Dec 2026 (logs/2026-12-09-20245-RC, R-Solo-3TIP draft 00-04-24, guard off; checked against its video)",
+        "note": "The drawing's drive time over the logged one (1 = as planned, lower = slower): wall FLOWER to scoring FLOWER 2.6 s drawn against 3.05 s driven. One run."
+      }
+    },
+    "r-pair-3tip-late4": {
+      "spinUpS": {
+        "value": 0.5,
+        "source": "measured, 20245, 9 Dec 2026 (logs/2026-12-09-20245-RC, R-Solo-3TIP draft 00-04-24, guard off; checked against its video)",
+        "note": "PLAY to the gate opening on the preloads: 0.52 s."
+      },
+      "volleyS": {
+        "value": 2.6,
+        "source": "measured, 20245, 9 Dec 2026 (logs/2026-12-09-20245-RC, R-Solo-3TIP draft 00-04-24, guard off; checked against its video)",
+        "note": "Gate open to feed end 2.2 s on both volleys (2.23, 2.18, each with a 1.2 s wait for the gate beam to read clear after the last ball); a later LaunchAllAimed waited 0.82 s more for the turret, so its whole step was 3.0 s. 2.6 splits the two."
+      },
+      "pickFlowerS": {
+        "value": 3.1,
+        "source": "measured, 20245, 9 Dec 2026 (logs/2026-12-09-20245-RC, R-Solo-3TIP draft 00-04-24, guard off; checked against its video)",
+        "note": "The WALL FLOWER pick, start to end: 3.14 s, two pushes."
+      },
+      "gardenGatherS": {
+        "value": 3.1,
+        "source": "measured, 20245, 9 Dec 2026 (logs/2026-12-09-20245-RC, R-Solo-3TIP draft 00-04-24, guard off; checked against its video)",
+        "note": "GardenGather step: 3.11 s, 1.08 s of it the line-up onto the side wall."
+      },
+      "driveSpeed": {
+        "value": 0.87,
+        "source": "measured, 20245, 9 Dec 2026 (logs/2026-12-09-20245-RC, R-Solo-3TIP draft 00-04-24, guard off; checked against its video)",
+        "note": "The drawing's drive time over the logged one (1 = as planned, lower = slower): wall FLOWER to scoring FLOWER 2.6 s drawn against 3.05 s driven. One run."
+      }
+    },
+    "r-pair-3tip-left4": {
+      "spinUpS": {
+        "value": 0.5,
+        "source": "measured, 20245, 9 Dec 2026 (logs/2026-12-09-20245-RC, R-Solo-3TIP draft 00-04-24, guard off; checked against its video)",
+        "note": "PLAY to the gate opening on the preloads: 0.52 s."
+      },
+      "volleyS": {
+        "value": 2.6,
+        "source": "measured, 20245, 9 Dec 2026 (logs/2026-12-09-20245-RC, R-Solo-3TIP draft 00-04-24, guard off; checked against its video)",
+        "note": "Gate open to feed end 2.2 s on both volleys (2.23, 2.18, each with a 1.2 s wait for the gate beam to read clear after the last ball); a later LaunchAllAimed waited 0.82 s more for the turret, so its whole step was 3.0 s. 2.6 splits the two."
+      },
+      "pickFlowerS": {
+        "value": 3.1,
+        "source": "measured, 20245, 9 Dec 2026 (logs/2026-12-09-20245-RC, R-Solo-3TIP draft 00-04-24, guard off; checked against its video)",
+        "note": "The WALL FLOWER pick, start to end: 3.14 s, two pushes."
+      },
+      "gardenGatherS": {
+        "value": 3.1,
+        "source": "measured, 20245, 9 Dec 2026 (logs/2026-12-09-20245-RC, R-Solo-3TIP draft 00-04-24, guard off; checked against its video)",
+        "note": "GardenGather step: 3.11 s, 1.08 s of it the line-up onto the side wall."
+      },
+      "driveSpeed": {
+        "value": 0.87,
+        "source": "measured, 20245, 9 Dec 2026 (logs/2026-12-09-20245-RC, R-Solo-3TIP draft 00-04-24, guard off; checked against its video)",
+        "note": "The drawing's drive time over the logged one (1 = as planned, lower = slower): wall FLOWER to scoring FLOWER 2.6 s drawn against 3.05 s driven. One run."
+      }
+    },
+    "l-pair-3tip-first": {
+      "spinUpS": {
+        "value": 0.5,
+        "source": "measured, 20245, 9 Dec 2026 (logs/2026-12-09-20245-RC, R-Solo-3TIP draft 00-04-24, guard off; checked against its video)",
+        "note": "PLAY to the gate opening on the preloads: 0.52 s."
+      },
+      "volleyS": {
+        "value": 2.6,
+        "source": "measured, 20245, 9 Dec 2026 (logs/2026-12-09-20245-RC, R-Solo-3TIP draft 00-04-24, guard off; checked against its video)",
+        "note": "Gate open to feed end 2.2 s on both volleys (2.23, 2.18, each with a 1.2 s wait for the gate beam to read clear after the last ball); a later LaunchAllAimed waited 0.82 s more for the turret, so its whole step was 3.0 s. 2.6 splits the two."
+      },
+      "pickFlowerS": {
+        "value": 3.1,
+        "source": "measured, 20245, 9 Dec 2026 (logs/2026-12-09-20245-RC, R-Solo-3TIP draft 00-04-24, guard off; checked against its video)",
+        "note": "The WALL FLOWER pick, start to end: 3.14 s, two pushes."
+      },
+      "gardenGatherS": {
+        "value": 3.1,
+        "source": "measured, 20245, 9 Dec 2026 (logs/2026-12-09-20245-RC, R-Solo-3TIP draft 00-04-24, guard off; checked against its video)",
+        "note": "GardenGather step: 3.11 s, 1.08 s of it the line-up onto the side wall."
+      },
+      "driveSpeed": {
+        "value": 0.87,
+        "source": "measured, 20245, 9 Dec 2026 (logs/2026-12-09-20245-RC, R-Solo-3TIP draft 00-04-24, guard off; checked against its video)",
+        "note": "The drawing's drive time over the logged one (1 = as planned, lower = slower): wall FLOWER to scoring FLOWER 2.6 s drawn against 3.05 s driven. One run."
+      }
+    },
+    "r-solo-3tip-gardenstart-left2": {
+      "spinUpS": {
+        "value": 0.5,
+        "source": "measured, 20245, 9 Dec 2026 (logs/2026-12-09-20245-RC, R-Solo-3TIP draft 00-04-24, guard off; checked against its video)",
+        "note": "PLAY to the gate opening on the preloads: 0.52 s."
+      },
+      "volleyS": {
+        "value": 2.6,
+        "source": "measured, 20245, 9 Dec 2026 (logs/2026-12-09-20245-RC, R-Solo-3TIP draft 00-04-24, guard off; checked against its video)",
+        "note": "Gate open to feed end 2.2 s on both volleys (2.23, 2.18, each with a 1.2 s wait for the gate beam to read clear after the last ball); a later LaunchAllAimed waited 0.82 s more for the turret, so its whole step was 3.0 s. 2.6 splits the two."
+      },
+      "pickFlowerS": {
+        "value": 3.1,
+        "source": "measured, 20245, 9 Dec 2026 (logs/2026-12-09-20245-RC, R-Solo-3TIP draft 00-04-24, guard off; checked against its video)",
+        "note": "The WALL FLOWER pick, start to end: 3.14 s, two pushes."
+      },
+      "gardenGatherS": {
+        "value": 3.1,
+        "source": "measured, 20245, 9 Dec 2026 (logs/2026-12-09-20245-RC, R-Solo-3TIP draft 00-04-24, guard off; checked against its video)",
+        "note": "GardenGather step: 3.11 s, 1.08 s of it the line-up onto the side wall."
+      },
+      "driveSpeed": {
+        "value": 0.87,
+        "source": "measured, 20245, 9 Dec 2026 (logs/2026-12-09-20245-RC, R-Solo-3TIP draft 00-04-24, guard off; checked against its video)",
+        "note": "The drawing's drive time over the logged one (1 = as planned, lower = slower): wall FLOWER to scoring FLOWER 2.6 s drawn against 3.05 s driven. One run."
+      }
+    },
+    "r-solo-3tip-scoop": {
+      "spinUpS": {
+        "value": 0.5,
+        "source": "measured, 20245, 9 Dec 2026 (logs/2026-12-09-20245-RC, R-Solo-3TIP draft 00-04-24, guard off; checked against its video)",
+        "note": "PLAY to the gate opening on the preloads: 0.52 s."
+      },
+      "volleyS": {
+        "value": 2.6,
+        "source": "measured, 20245, 9 Dec 2026 (logs/2026-12-09-20245-RC, R-Solo-3TIP draft 00-04-24, guard off; checked against its video)",
+        "note": "Gate open to feed end 2.2 s on both volleys (2.23, 2.18, each with a 1.2 s wait for the gate beam to read clear after the last ball); a later LaunchAllAimed waited 0.82 s more for the turret, so its whole step was 3.0 s. 2.6 splits the two."
+      },
+      "pickFlowerS": {
+        "value": 3.1,
+        "source": "measured, 20245, 9 Dec 2026 (logs/2026-12-09-20245-RC, R-Solo-3TIP draft 00-04-24, guard off; checked against its video)",
+        "note": "The WALL FLOWER pick, start to end: 3.14 s, two pushes."
+      },
+      "gardenGatherS": {
+        "value": 3.1,
+        "source": "measured, 20245, 9 Dec 2026 (logs/2026-12-09-20245-RC, R-Solo-3TIP draft 00-04-24, guard off; checked against its video)",
+        "note": "GardenGather step: 3.11 s, 1.08 s of it the line-up onto the side wall."
+      },
+      "driveSpeed": {
+        "value": 0.87,
+        "source": "measured, 20245, 9 Dec 2026 (logs/2026-12-09-20245-RC, R-Solo-3TIP draft 00-04-24, guard off; checked against its video)",
+        "note": "The drawing's drive time over the logged one (1 = as planned, lower = slower): wall FLOWER to scoring FLOWER 2.6 s drawn against 3.05 s driven. One run."
+      }
+    },
+    "r-solo-3tip-check": {
+      "spinUpS": {
+        "value": 0.5,
+        "source": "measured, 20245, 9 Dec 2026 (logs/2026-12-09-20245-RC, R-Solo-3TIP draft 00-04-24, guard off; checked against its video)",
+        "note": "PLAY to the gate opening on the preloads: 0.52 s."
+      },
+      "volleyS": {
+        "value": 2.6,
+        "source": "measured, 20245, 9 Dec 2026 (logs/2026-12-09-20245-RC, R-Solo-3TIP draft 00-04-24, guard off; checked against its video)",
+        "note": "Gate open to feed end 2.2 s on both volleys (2.23, 2.18, each with a 1.2 s wait for the gate beam to read clear after the last ball); a later LaunchAllAimed waited 0.82 s more for the turret, so its whole step was 3.0 s. 2.6 splits the two."
+      },
+      "pickFlowerS": {
+        "value": 3.1,
+        "source": "measured, 20245, 9 Dec 2026 (logs/2026-12-09-20245-RC, R-Solo-3TIP draft 00-04-24, guard off; checked against its video)",
+        "note": "The WALL FLOWER pick, start to end: 3.14 s, two pushes."
+      },
+      "gardenGatherS": {
+        "value": 3.1,
+        "source": "measured, 20245, 9 Dec 2026 (logs/2026-12-09-20245-RC, R-Solo-3TIP draft 00-04-24, guard off; checked against its video)",
+        "note": "GardenGather step: 3.11 s, 1.08 s of it the line-up onto the side wall."
+      },
+      "driveSpeed": {
+        "value": 0.87,
+        "source": "measured, 20245, 9 Dec 2026 (logs/2026-12-09-20245-RC, R-Solo-3TIP draft 00-04-24, guard off; checked against its video)",
+        "note": "The drawing's drive time over the logged one (1 = as planned, lower = slower): wall FLOWER to scoring FLOWER 2.6 s drawn against 3.05 s driven. One run."
+      }
+    },
+    "r-solo-3tip-scoop-left2": {
+      "spinUpS": {
+        "value": 0.5,
+        "source": "measured, 20245, 9 Dec 2026 (logs/2026-12-09-20245-RC, R-Solo-3TIP draft 00-04-24, guard off; checked against its video)",
+        "note": "PLAY to the gate opening on the preloads: 0.52 s."
+      },
+      "volleyS": {
+        "value": 2.6,
+        "source": "measured, 20245, 9 Dec 2026 (logs/2026-12-09-20245-RC, R-Solo-3TIP draft 00-04-24, guard off; checked against its video)",
+        "note": "Gate open to feed end 2.2 s on both volleys (2.23, 2.18, each with a 1.2 s wait for the gate beam to read clear after the last ball); a later LaunchAllAimed waited 0.82 s more for the turret, so its whole step was 3.0 s. 2.6 splits the two."
+      },
+      "pickFlowerS": {
+        "value": 3.1,
+        "source": "measured, 20245, 9 Dec 2026 (logs/2026-12-09-20245-RC, R-Solo-3TIP draft 00-04-24, guard off; checked against its video)",
+        "note": "The WALL FLOWER pick, start to end: 3.14 s, two pushes."
+      },
+      "gardenGatherS": {
+        "value": 3.1,
+        "source": "measured, 20245, 9 Dec 2026 (logs/2026-12-09-20245-RC, R-Solo-3TIP draft 00-04-24, guard off; checked against its video)",
+        "note": "GardenGather step: 3.11 s, 1.08 s of it the line-up onto the side wall."
+      },
+      "driveSpeed": {
+        "value": 0.87,
+        "source": "measured, 20245, 9 Dec 2026 (logs/2026-12-09-20245-RC, R-Solo-3TIP draft 00-04-24, guard off; checked against its video)",
+        "note": "The drawing's drive time over the logged one (1 = as planned, lower = slower): wall FLOWER to scoring FLOWER 2.6 s drawn against 3.05 s driven. One run."
       }
     }
   }

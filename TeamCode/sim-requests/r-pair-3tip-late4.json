@@ -1,0 +1,52 @@
+{
+  "pp": "TeamCode/autos/drafts/r-pair-3tip-late4.pp",
+  "spec": "RPair3TIPLate4Auto",
+  "design": "19429",
+  "partnerDesign": null,
+  "partnerSpeed": null,
+  "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "partnerSeeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "alliance": "RED",
+  "calibration": "fruitport",
+  "partners": [
+    {
+      "name": "Parked beside RIGHT_START, fires 4 at RIGHT at 25 s",
+      "partner": "PartnerRHoldFireAuto"
+    },
+    {
+      "name": "The same partner, its shots miss",
+      "partner": "PartnerRHoldFireAuto",
+      "fails": "misses"
+    },
+    {
+      "name": "Park late (corner, parks at 25.5 s): no help",
+      "partner": "PartnerCornerParkLateAuto"
+    }
+  ],
+  "metadata": {
+    "AutoSource": "drafts/r-pair-3tip-late4.pp",
+    "SavedBy": "session draft for the mentor, 9 Dec 2026",
+    "SimNote": "R-Pair-3TIP-Late4 draft, 9 Dec 2026: Lean beside a parked partner on the audience wall that fires its four preloads at RIGHT at 25 s. Lean's route, its first path bowed up-field of the partner and its last spot moved to LATE4_CATCH (24, 34): the GARDEN's four land on the partner's four (eight, a TIP without NECTAR), the human player's NECTARs spare.",
+    "SimBranchNote": "Run on claude/r-solo-3tip-test. Best case."
+  },
+  "humanAimRolls": "24,34,104|8,98.3|24|facing;24,34,104|8,98.3|24|facing",
+  "robot": "19429",
+  "scenario": "best"
+}

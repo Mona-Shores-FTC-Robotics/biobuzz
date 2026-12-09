@@ -2,6 +2,7 @@ package org.firstinspires.ftc.teamcode;
 
 import org.firstinspires.ftc.teamcode.hardware.ActiveConfig;
 import org.firstinspires.ftc.teamcode.hardware.RobotIdentity;
+import org.firstinspires.ftc.teamcode.opmodes.FlowerPicker;
 import org.firstinspires.ftc.teamcode.opmodes.GardenGather;
 import org.firstinspires.ftc.teamcode.opmodes.TeleOpConfig;
 import org.firstinspires.ftc.teamcode.opmodes.auto.LaunchCards;
@@ -289,6 +290,20 @@ public final class RobotDifferences {
                         + " stuck feed now feeds on to its set time and nothing reverses",
                 () -> IntakeSubsystem.clearFeedJam = false);
 
+        // TEST BRANCH ONLY (claude/r-solo-3tip-test; mentor, 9 Dec 2026: "turn all the things on"): the time
+        // savings that are built and not yet run on a robot, on together so one run of a three-TIP draft
+        // measures them. None is measured; take these lines out before anything from this branch goes to master.
+        differs(RobotIdentity.TEAM_19429,
+                "TEST BRANCH ONLY, unmeasured (mentor, 9 Dec 2026): an Auto's WALL FLOWER pick pushes once and stays"
+                        + " 1.4 s, where it pushed twice in all 25 logged picks (about 0.7 s hoped for)",
+                () -> {
+                    FlowerPicker.fastPlus.autoPushAgainBelowPieces = 1;
+                    FlowerPicker.fast.fastDwellMs = 1400;
+                });
+        differs(RobotIdentity.TEAM_19429,
+                "TEST BRANCH ONLY, unmeasured (mentor, 9 Dec 2026): a volley that calls the NECTAR holds its feed"
+                        + " open up to 2.5 s for the roll (about 1 to 1.5 s hoped for)",
+                () -> LaunchCards.holdFeedForNectarS = 2.5);
         // ---------------------------------------------------------------- 20245 (Ultraviolet)
         // The shared values were mostly measured on 20245.
         differs(RobotIdentity.TEAM_20245,
@@ -433,6 +448,24 @@ public final class RobotDifferences {
                         + " went in standing still in TeleOp, and the volleys that opened the gate with the robot"
                         + " still rolling (5.8 and 6.0 in from the path end) missed (mentor, 6 Dec 2026 night)",
                 () -> LaunchCards.launchOnApproach = false);
+        // TEST BRANCH ONLY (claude/r-solo-3tip-test; mentor, 9 Dec 2026: "turn all the things on"): the time
+        // savings that are built and not yet run on a robot, on together so one run of a three-TIP draft
+        // measures them. None is measured; take these lines out before anything from this branch goes to master.
+        differs(RobotIdentity.TEAM_20245,
+                "TEST BRANCH ONLY, unmeasured (mentor, 9 Dec 2026): an Auto's WALL FLOWER pick pushes once and stays"
+                        + " 1.4 s, where it pushed twice in all 25 logged picks (about 0.7 s hoped for)",
+                () -> {
+                    FlowerPicker.fastPlus.autoPushAgainBelowPieces = 1;
+                    FlowerPicker.fast.fastDwellMs = 1400;
+                });
+        differs(RobotIdentity.TEAM_20245,
+                "TEST BRANCH ONLY, unmeasured (mentor, 9 Dec 2026): a volley that calls the NECTAR holds its feed"
+                        + " open up to 2.5 s for the roll (about 1 to 1.5 s hoped for)",
+                () -> LaunchCards.holdFeedForNectarS = 2.5);
+        differs(RobotIdentity.TEAM_20245,
+                "TEST BRANCH ONLY, unmeasured (mentor, 9 Dec 2026): an Auto volley with no NECTAR in it ends on the"
+                        + " gate beam after 0.7 s clear, not this robot's 1.2 (about 0.5 s a volley hoped for)",
+                () -> LaunchCards.pollenGateClearEmptyS = 0.7);
         // Corner wheels: both robots have them (mentor, 26 Nov 2026), so CornerWheelSubsystem.fitted is on in
         // the shared value and no robot has a line here. 19429's, mounted sideways like 20245's since
         // 1 Dec 2026, turn the shared way (left not reversed, right reversed; mentor, bench).

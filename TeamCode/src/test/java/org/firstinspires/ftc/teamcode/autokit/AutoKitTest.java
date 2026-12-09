@@ -848,6 +848,62 @@ public class AutoKitTest {
         assertEquals(java.util.Collections.singletonList(park), drive.followed);
     }
 
+    /**
+     * A hold (a wait with a plain command alongside: "intake on until 25.8 s while CatchNectar") is
+     * planned by its time limit, so the look-ahead reaches the checked volley after it: 25.8 + 4.0 =
+     * 29.8 s fits, and the robot holds and fires though the guard's park (4.5 s + margin) no longer
+     * would (R-Solo-3TIP's NECTAR volley, 9 Dec 2026).
+     */
+    @Test
+    public void aHoldBeforeAVolleyIsPlannedByItsTimeLimit() {
+        AutoKit kit = volleyKit(new AutoRegistry()
+                .command("CatchNectar", 2.0, () -> lasting("CatchNectar", 20.0))
+                .trigger("CellUp", () -> true));
+        Path park = line(0, 10);
+        now = 25.0;
+        run(kit.guarded("Auto", park, 4.5,
+                kit.firstOf("Catch both NECTARs", kit.command("CatchNectar"), kit.atMatchSeconds(25.8)),
+                kit.firstOf("RIGHT still up?", kit.when("CellUp").then(kit.command("LaunchAll")), kit.afterMs(750)),
+                kit.path("Park", park, 4.5)), 10);
+        assertTrue(trace.toString(), traced("going for it, not parking"));
+        assertTrue("the hold ran to its limit: " + log, log.contains("CatchNectar INTERRUPTED"));
+        assertTrue("the whole volley: " + log, log.contains("LaunchAll NATURALLY"));
+        assertFalse(trace.toString(), traced("parking now"));
+    }
+
+    /** The same hold to 26.2 s: its volley's last piece would be out at 30.2 s, so the robot parks at once. */
+    @Test
+    public void aHoldWhoseVolleyWouldBeLateStillParks() {
+        AutoKit kit = volleyKit(new AutoRegistry()
+                .command("CatchNectar", 2.0, () -> lasting("CatchNectar", 20.0))
+                .trigger("CellUp", () -> true));
+        Path park = line(0, 10);
+        now = 25.0;
+        run(kit.guarded("Auto", park, 4.5,
+                kit.firstOf("Catch both NECTARs", kit.command("CatchNectar"), kit.atMatchSeconds(26.2)),
+                kit.firstOf("RIGHT still up?", kit.when("CellUp").then(kit.command("LaunchAll")), kit.afterMs(750)),
+                kit.path("Park", park, 4.5)), 10);
+        assertFalse(trace.toString(), traced("going for it, not parking"));
+        assertFalse(log.toString(), log.contains("LaunchAll start"));
+        assertEquals(java.util.Collections.singletonList(park), drive.followed);
+    }
+
+    /** A grab alongside a wait may ask for more time, so that wait is still not planned: the park rule decides. */
+    @Test
+    public void aWaitBesideAGrabIsStillNotPlanned() {
+        AutoKit kit = volleyKit(new AutoRegistry()
+                .grab("GardenGather", 2.0, () -> lasting("GardenGather", 20.0))
+                .trigger("CellUp", () -> true));
+        Path park = line(0, 10);
+        now = 25.0;
+        run(kit.guarded("Auto", park, 4.5,
+                kit.firstOf("Gather until 25.8 s", kit.command("GardenGather"), kit.atMatchSeconds(25.8)),
+                kit.firstOf("RIGHT still up?", kit.when("CellUp").then(kit.command("LaunchAll")), kit.afterMs(750)),
+                kit.path("Park", park, 4.5)), 10);
+        assertFalse(trace.toString(), traced("going for it, not parking"));
+        assertFalse(log.toString(), log.contains("LaunchAll start"));
+    }
+
     /** A card the guard cannot time (a drive with no time given) ends the look-ahead: the park rule decides. */
     @Test
     public void aCardWithNoTimeEndsTheLookAhead() {

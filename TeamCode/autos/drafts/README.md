@@ -273,3 +273,18 @@ The earlier lane study (closed PR #533) is why this is not offered as safe besid
 left partner driving to the park zone or taking the SCORING FLOWER meets R at its left spot, and
 the full R meets a robot left on `LEFT_START`. The robot checks are in
 [robot-todo §3](../../../doc/robot-todo.md).
+
+## The R-Pair / L-Pair 3TIP drafts: three TIPs beside a parked partner (9 Dec 2026, test branch only)
+
+Drawn for the mentor's question (9 Dec 2026): a partner that does not drive, parked on a wall, firing its four
+preloads at a second we choose. Each draft goes with one stand-in in `../partners/`. Built from R-Solo-3TIP-Lean
+by a script, exported with the Visualizer's `export-auto.mjs`, never run on a robot or in the simulator before
+their first push; clearances are from the drawings, frame 15.44 x 16 in. No camera check but L-Pair's first.
+
+| Draft | Beside | What changes from Lean |
+|---|---|---|
+| `r-pair-3tip-late4` | `partner-r-hold-fire` (audience wall beside `RIGHT_START`, fires at RIGHT at 25 s) | Lean's route. The first path leaves the start straight up-field (about 2 in from the partner's front corner: tight), and the last spot is `LATE4_CATCH` (24, 34), up-field of the partner. The GARDEN's four land on the partner's four: eight, a TIP without NECTAR; the NECTARs are spare. |
+| `r-pair-3tip-left4` | `partner-l-hold-fire` (scoring-table wall left of the SCORING FLOWER, fires at LEFT at 10 s) | No WALL FLOWER before TIP 2 and no GARDEN. Preloads from the start, up the outside lane, the super pick from 8 s on the match clock (the FLOWER's four onto the partner's four), down to the WALL FLOWER, its four and two NECTARs at RIGHT from `NECTAR_RIGHT_CATCH`. TIP 3 is 4 POLLEN + 2 NECTAR, no spare. |
+| `l-pair-3tip-first` | `partner-r-fire-stay` (fires at RIGHT from `RIGHT_START` at the start, stays) | Starts `LEFT_START`, waits facing the HIVE for TIP 1 (until 9 s, an INIT row; otherwise parks at `LEFT_PARK`), super pick with our preloads aboard (eight at LEFT), WALL FLOWER, its four and two NECTARs at RIGHT. No GARDEN. |
+
+`r-solo-3tip-gardenstart-left2` (9 Dec 2026, test branch, no OpMode): GardenStart with the spot its paths reach the SCORING FLOWER on moved 2 in left (`SUPER_PICK_LEFT`, 45.2, 119.3), to run in the simulator with the pick's own aim 2 in left (`"pickEndWallRightIn": -2`) beside a partner parked right of the FLOWER. Copied from GardenStart by a script; redraw it from GardenStart if that draft changes.

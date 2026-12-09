@@ -178,6 +178,10 @@ final class RobotDesign {
      * {@link #robot20245()} set it; {@link #real()} does not.
      */
     double stayIn = Double.NaN;
+    /**
+     * From the launcher's spin-up starting at rest to the feed gate being allowed to open, s. 1.0 for the study
+     * designs, a guess. {@link #real()} has the measured 0.5.
+     */
     double spinUpS = 1.0;
     /**
      * How fast the turret turns, rad/s ({@link Launcher#TURRET} only). The 8 Oct 2026 design meeting put the turret
@@ -483,6 +487,10 @@ final class RobotDesign {
         // too quick to the last ball. The set feed time itself is still master's (AutoSim#launchAllFeedS).
         d.gateToFirstBallS = 0.85;
         d.shotIntervalS = 0.46;
+        // Spin-up from rest, measured (9 Dec 2026): an Auto's preload volley opens its gate 0.34 to 0.50 s after
+        // PLAY on 19429 (9 runs, 7 and 8 Dec) and 0.52 to 0.58 s on 20245 (8 runs, 8 and 9 Dec), whose log says
+        // "spin-up from 0 to 1610 ticks/s: in tolerance 361 ms, at speed 515 ms". It was 1.0 s, a guess.
+        d.spinUpS = 0.5;
         d.fixedSetpoint = true;
         // Hood K, both robots from 7 Dec 2026: pitch and exit speed fitted to the speeds the robots send on it.
         d.hoodK = true;
@@ -496,16 +504,20 @@ final class RobotDesign {
     static final String T20245 = "20245";
 
     /**
-     * Team 19429's robot: {@link #real()} with its own transfer. The feed's rhythm, measured (4 Dec 2026) from the
-     * LaunchAll volleys in the 3 and 4 Dec 2026 logs (logs/2026-12-03-19429-RC, logs/2026-12-04-19429-RC) by the shot
-     * counter: the first ball a median 0.82 s after the gate opens, then one every 0.44 s (73 volleys, 165 gaps, most
-     * 0.40 to 0.47). Shots in: 0.90 from any range, the mentor's estimate (4 Dec 2026: about 90% once the POLLEN
-     * shots were dialed in); replace it with counts.
+     * Team 19429's robot: {@link #real()} with its own transfer. The feed's rhythm, measured (9 Dec 2026) from the
+     * Auto volleys in the 7 and 8 Dec 2026 logs (logs/2026-12-07-19429-RC, logs/2026-12-08-19429-RC): the first
+     * counted shot a median 0.57 s after the gate opens (24 volleys, most 0.47 to 0.72), then one every 0.30 s, from
+     * the four volleys whose counter saw all four balls (four out 1.37 to 1.64 s after the gate; a volley that counted
+     * three shows gaps of 0.44, which hold a missed ball, and its feed still ended as if the fourth left by 1.5 s).
+     * The gate opens a median 0.39 s after PLAY (9 preload volleys). The 3 and 4 Dec logs gave 0.82 s and 0.44 s,
+     * which made a volley of four 0.7 s longer than these. Shots in: 0.90 from any range, the mentor's estimate
+     * (4 Dec 2026: about 90% once the POLLEN shots were dialed in); replace it with counts.
      */
     static RobotDesign robot19429() {
         RobotDesign d = real().copy(T19429);
-        d.gateToFirstBallS = 0.82;
-        d.shotIntervalS = 0.44;
+        d.gateToFirstBallS = 0.57;
+        d.shotIntervalS = 0.30;
+        d.spinUpS = 0.39;
         d.stayIn = 0.90;
         return d;
     }
@@ -514,13 +526,18 @@ final class RobotDesign {
      * Team 20245's robot, on its new transfer: {@link #real()} with its own. The feed's rhythm, measured (4 Dec 2026)
      * from the LaunchAll volleys in the 3 Dec 2026 logs (logs/2026-12-03-20245-RC) by the shot counter: the first
      * ball 0.70 s after the gate opens, then one every 0.31 s (245 volleys, gaps median 0.31, most 0.27 to 0.37).
-     * Shots in: 0.90 from any range, the mentor's estimate (4 Dec 2026: about 90% once the POLLEN shots were dialed
-     * in); replace it with counts.
+     * The Auto volleys of 8 and 9 Dec 2026 (logs/2026-12-08-20245-RC, logs/2026-12-09-20245-RC): the first counted
+     * shot a median 0.69 s after the gate (16 volleys), and one every 0.28 s in the five that counted all four (four
+     * out 1.31 to 1.66 s after the gate) and in the super pick's eight (2.63 s), so 0.28 since 9 Dec 2026: the 0.31
+     * holds gaps a missed ball made longer. The gate opens a median 0.55 s after PLAY (8 preload volleys). Shots in:
+     * 0.90 from any range, the mentor's estimate (4 Dec 2026: about 90% once the POLLEN shots were dialed in);
+     * replace it with counts.
      */
     static RobotDesign robot20245() {
         RobotDesign d = real().copy(T20245);
         d.gateToFirstBallS = 0.70;
-        d.shotIntervalS = 0.31;
+        d.shotIntervalS = 0.28;
+        d.spinUpS = 0.55;
         d.stayIn = 0.90;
         return d;
     }

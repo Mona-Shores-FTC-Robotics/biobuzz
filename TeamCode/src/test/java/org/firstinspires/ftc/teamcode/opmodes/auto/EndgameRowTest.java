@@ -24,7 +24,16 @@ public class EndgameRowTest {
     private static final List<BuiltAuto> TIPS_FIRST_ONLY = Arrays.asList(
             new RRightUnderHiveAutoOpMode(), new LRightUnderHiveAutoOpMode(),
             new RLeftUnderHiveAutoOpMode(), new LLeftUnderHiveAutoOpMode(),
-            new RClockwiseAutoOpMode(), new LClockwiseAutoOpMode(), new RSoloAutoOpMode());
+            new RClockwiseAutoOpMode(), new LClockwiseAutoOpMode(), new RSoloAutoOpMode(),
+            new RSolo3TIPRollAutoOpMode(), new RSolo3TIPWallAutoOpMode(),
+            new RSolo3TIPLeanAutoOpMode(), new RSolo3TIPDetourAutoOpMode(),
+            new RSolo3TIPPatrolAutoOpMode(), new RSolo3TIPGardenFirstAutoOpMode(),
+            new RSolo3TIPGardenStartAutoOpMode(),
+            new RPair3TIPLate4AutoOpMode(), new RPair3TIPLeft4AutoOpMode(),
+            new LPair3TIPFirstAutoOpMode(),
+            new RSolo3TIPScoopAutoOpMode(), new RSolo3TIPCheckAutoOpMode(),
+            new PartnerTestLFireParkAutoOpMode(), new PartnerTestRFireAutoOpMode(),
+            new RSolo3TIPScoopLeft2AutoOpMode());
 
     private static final List<BuiltAuto> WITH_ROW = Arrays.asList(
             new RNoCrossAutoOpMode(), new LNoCrossAutoOpMode());

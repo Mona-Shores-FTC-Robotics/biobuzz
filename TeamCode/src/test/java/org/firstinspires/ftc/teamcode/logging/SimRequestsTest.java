@@ -281,10 +281,11 @@ public class SimRequestsTest {
     @Test
     public void anEarlyLastShotFiresFasterFromPlay() {
         RobotDesign real = RobotDesign.real();
-        AutoStudyTest.PartnerTiming t = AutoStudyTest.PartnerTiming.of(null, entry("lastShotS", 2.0));
+        // Sooner than the spin-up (0.5 s) and three of the robot's own intervals (0.46 s) allow.
+        AutoStudyTest.PartnerTiming t = AutoStudyTest.PartnerTiming.of(null, entry("lastShotS", 1.5));
         t.derive(PartnerRLaunchParkAuto.class, real);
         assertEquals(0, t.derivedStartDelayS, 1e-9);
-        assertEquals(2, real.spinUpS + 3 * t.derivedLaunchS, 1e-9);
+        assertEquals(1.5, real.spinUpS + 3 * t.derivedLaunchS, 1e-9);
     }
 
     /** A raw knob given in "timing" wins over the derivation; a still stand-in derives nothing. */
