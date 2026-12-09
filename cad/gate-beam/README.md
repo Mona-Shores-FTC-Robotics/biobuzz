@@ -24,6 +24,27 @@ PETG, 0.2 mm, 4 walls, 40 % gyroid, no supports. Print two of each: the receiver
 are thin, and one may crack the first time. The receiver prints as exported, fingers down; the sled upside down, its
 top face (the one with the boss) on the bed.
 
+## Fully flush, longer, snaps and side screws: `flush_sled_long` (9 Dec 2026)
+
+`flush_sled` (pocket, peg, stronger arms, nothing below the channel, the dome 0.9 mm above the lane floor), made longer
+at both ends: **it reaches 20 mm toward the gate and 52 mm away from the beam's hole** (flush_sled: 7 and 36), 72 mm
+in all. Check the channel has that room each side of the beam's hole.
+
+- **The snaps** moved out to the side-wall holes 16 mm toward the gate and 48 mm away. Those are the nearest holes
+  where each arm still gets its 13 mm to its root without running into a screw.
+- **Four screw places** where flush_sled's snaps were, level with the beam's hole and 32 mm along, two on each side:
+  an **M3 x 8 button head** through the side-wall hole, self-tapping into a 2.5 mm pilot 6 mm deep (a 2.4 mm drill
+  opens one that prints tight). The pilot stops 2 mm short of the sensor's pocket. Use the ones a screwdriver
+  reaches: the open side's two (facing the purple wheels) plus the snaps should hold it; the far side, with the
+  10-hole channel 8 mm away, only if a stubby driver fits.
+
+Fitting: the sensor into the sled first (peg, ribs, hot glue), then push the sled up until the four snaps click, then
+the screws. To take it out: the screws, then push the open side's two snaps in through their holes and pull down.
+
+`flush_sled_long.stl` / `.3mf` / `.step`, made by `flush_sled.py`. Print upside down, top face on the bed.
+
+![flush_sled and flush_sled_long cut at the pins](flush_sled_long.png)
+
 ## Fully flush and screwed: `flush_sled_screwed` (9 Dec 2026)
 
 The pin arms proved weak, so this one has **no pins and no arms on its sides**. It is `flush_sled`'s pocket, peg and

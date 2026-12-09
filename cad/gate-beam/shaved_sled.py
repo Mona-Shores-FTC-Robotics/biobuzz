@@ -48,6 +48,8 @@ PEG_L = 5.0                  # into the hole from the body's face (the hole runs
 ARM_T = 2.0
 ARM_LEN = 13.0               # pin to root; the backup screw's pilot still clears both roots by 0.5
 ARM_GAP = 1.4                # behind each arm: room for its 0.8 mm bend and some
+SIDE_PILOT_DEPTH = 6.0       # the side screws' pilots (flush_sled_long): blind, from the sled's side
+SIDE_SCREW_L = 8.0           # an M3 x 8 button head
 RING = False                 # the locating ring up into the floor's 14 mm hole: off (mentor, 8 Dec 2026), the pins in
                              # the side walls' holes already place the LED on the hole's centre; the top face is flat
 
@@ -58,13 +60,15 @@ HANG = -BODY_BOTTOM - es.POCKET_H                    # the body below the channe
 W = es.W
 
 
-def shaved_sled(FACE_Z=FACE_Z, H=H, min_ledge=1.5, screwed=False):
+def shaved_sled(FACE_Z=FACE_Z, H=H, min_ledge=1.5, screwed=False, snaps=es.PIN_YS, side_screws=()):
     """The sled H tall, the body's LED face (the ledge) at FACE_Z; flush_sled.py passes its own. screwed: no pin arms;
-    emitter_sled's option B outline instead, 75 mm long, held by M3 x 8 screws down through the floor's 4 mm holes."""
+    emitter_sled's option B outline instead, 75 mm long, held by M3 x 8 screws down through the floor's 4 mm holes.
+    snaps: the pairs of pins, along the channel from the beam's hole (side-wall holes are every 8 mm). side_screws:
+    places for an M3 x 8 through a side-wall hole into the sled, both sides, in place of the one backup screw."""
     by0 = -es.LED_FROM_END - es.FIT                   # the body's pocket, LED end
     by1 = es.BODY_L - es.LED_FROM_END + es.FIT        # ...wire end
-    y0 = by0 - es.END_MARGIN
-    y1 = es.PIN_YS[1] + es.ARM_TIP
+    y0 = min(by0 - es.END_MARGIN, snaps[0] - es.ARM_TIP)
+    y1 = snaps[1] + es.ARM_TIP
     if screwed:
         y1 = es.SCREW_Y + es.PILOT_D / 2 + es.END_TAIL
         y0 = -y1
@@ -104,7 +108,7 @@ def shaved_sled(FACE_Z=FACE_Z, H=H, min_ledge=1.5, screwed=False):
             part = part.mirror("XZ")
         return part
     # the arms and pins: emitter_sled's pins, on thicker, longer arms whose slots end round
-    arms = ((es.PIN_YS[0], y0 - ARM_GAP, es.PIN_YS[0] + ARM_LEN), (es.PIN_YS[1], es.PIN_YS[1] - ARM_LEN, y1 + ARM_GAP))
+    arms = ((snaps[0], y0 - ARM_GAP, snaps[0] + ARM_LEN), (snaps[1], snaps[1] - ARM_LEN, y1 + ARM_GAP))
     for pin_y, a0, a1 in arms:
         for side in (1, -1):
             inner = side * (W / 2 - ARM_T)
@@ -117,18 +121,34 @@ def shaved_sled(FACE_Z=FACE_Z, H=H, min_ledge=1.5, screwed=False):
                 p = p.mirror("YZ")
             part = part.union(p.translate((0, pin_y, 0)))
     root0, root1 = arms[0][2] - ARM_GAP / 2, arms[1][1] + ARM_GAP / 2      # the round ends' tips
-    # the backup screw's pilot on the open side
-    part = part.cut(cq.Workplane("YZ").workplane(offset=-W / 2 - 0.1).center(es.BACKUP_Y, es.SIDE_HOLE_Z)
-                    .circle(es.BACKUP_PILOT_D / 2).extrude(es.BACKUP_PILOT_DEPTH + 0.1))
+    if side_screws:
+        # an M3 x 8 button head through a side-wall hole, self-tapping into a blind pilot, on either side: 8 less the
+        # 2.5 wall and 0.2 gap bites 5.3; the pilot is 6.0 deep and stops 2 mm short of the sensor's pocket
+        bx_pocket = es.BODY_W / 2 + es.FIT
+        for sy in side_screws:
+            for side in (1, -1):
+                start = side * (W / 2 + 0.1)
+                part = part.cut(cq.Workplane("YZ").workplane(offset=start - (SIDE_PILOT_DEPTH + 0.1 if side > 0 else 0))
+                                .center(sy, es.SIDE_HOLE_Z).circle(es.BACKUP_PILOT_D / 2)
+                                .extrude(SIDE_PILOT_DEPTH + 0.1))
+            assert root0 + ARM_GAP / 2 < sy - es.BACKUP_PILOT_D / 2 - 1.0 \
+                or sy + es.BACKUP_PILOT_D / 2 + 1.0 < root1 - ARM_GAP / 2, "a side screw's pilot meets an arm's slot"
+            assert all(not (a0 - 1.0 < sy < a1 + 1.0) for _, a0, a1 in arms), "a side screw lands on an arm"
+        assert W / 2 - SIDE_PILOT_DEPTH - bx_pocket >= 1.5, "a side screw's pilot comes near the sensor's pocket"
+        assert SIDE_SCREW_L - es.WALL_T - es.SIDE_FIT + 0.5 <= SIDE_PILOT_DEPTH, "a side screw bottoms in its pilot"
+    else:
+        # the backup screw's pilot on the open side
+        part = part.cut(cq.Workplane("YZ").workplane(offset=-W / 2 - 0.1).center(es.BACKUP_Y, es.SIDE_HOLE_Z)
+                        .circle(es.BACKUP_PILOT_D / 2).extrude(es.BACKUP_PILOT_DEPTH + 0.1))
+        assert root0 + ARM_GAP / 2 < es.BACKUP_Y - es.BACKUP_PILOT_D / 2 - 0.5 \
+            and es.BACKUP_Y + es.BACKUP_PILOT_D / 2 + 0.5 < root1 - ARM_GAP / 2, "the backup pilot meets an arm's slot"
+        assert W / 2 - es.BACKUP_PILOT_DEPTH - es.WIRE_W / 2 >= 1.5, "the backup screw's pilot comes near the wire slot"
 
     assert H <= es.POCKET_H, "the sled hangs below the channel's edges"
     assert -FACE_Z >= min_ledge, "the ledge over the body is too thin"
     assert LED_HOLE_D / 2 < es.BOSS_ID / 2 + 0.01, "the LED's hole cuts into the locating ring"
     assert all(not (8.4 < ry < 11.6) for ry in es.RIB_YS), "a crush rib lands in the body's side groove"
     assert bx < W / 2 - ARM_T - ARM_GAP, "the arm slots run into the sensor pocket"
-    assert root0 + ARM_GAP / 2 < es.BACKUP_Y - es.BACKUP_PILOT_D / 2 - 0.5 \
-        and es.BACKUP_Y + es.BACKUP_PILOT_D / 2 + 0.5 < root1 - ARM_GAP / 2, "the backup pilot meets an arm's slot"
-    assert W / 2 - es.BACKUP_PILOT_DEPTH - es.WIRE_W / 2 >= 1.5, "the backup screw's pilot comes near the wire slot"
     if es.WIRES_TOWARD_GATE:
         part = part.mirror("XZ")
     if es.OPEN_SIDE_MIRRORED:
