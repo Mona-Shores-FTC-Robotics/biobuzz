@@ -226,6 +226,15 @@ public final class GardenGather extends GrabRoutine {
         public double offWallIn = 0.5;
         /** Speed cap, a fraction of the robot's top path speed (0 to 1]: slow enough for the intake to take each piece. */
         public double speed = 0.5;
+        /**
+         * The robot's angle to the audience wall while it sweeps, degrees, at most 15 either way (mentor,
+         * 9 Dec 2026: balls still missed on the sweep). Positive opens the intake toward where it is going:
+         * its leading side off the wall and its trailing side on it, a funnel for a ball hugging the wall.
+         * Negative leads with the side on the wall, a scoop. 0: square to the wall.
+         */
+        public double angleDeg = 0.0;
+        /** How much of the sweep the robot takes to turn to {@link #angleDeg}, 0 to 1. */
+        public double turnFraction = 0.25;
         /** The sweep gives up after this long, ms. */
         public double timeoutMs = 3000;
         /** After the sweep, the robot backs straight off the audience wall this far, inches, and stops. */
@@ -452,9 +461,11 @@ public final class GardenGather extends GrabRoutine {
         Pose p = g.gather;
         double h = p.heading();
         double off = Math.max(0.0, nn(sweep.offWallIn));
-        // Left is (-sin h, cos h); off the wall is back along the heading.
+        double angle = Math.toRadians(Math.max(-15.0, Math.min(15.0, nn(sweep.angleDeg))));
+        // Left is (-sin h, cos h); off the wall is back along the heading. The angle turns the robot CCW,
+        // which swings the intake's leading (left) side off the wall and its trailing side onto it.
         return new Pose(p.x() - along * Math.sin(h) - off * Math.cos(h),
-                p.y() + along * Math.cos(h) - off * Math.sin(h), h);
+                p.y() + along * Math.cos(h) - off * Math.sin(h), h + angle);
     }
 
     @Override
@@ -465,6 +476,7 @@ public final class GardenGather extends GrabRoutine {
     }
 
     @Override protected double sweepSpeed() { return sweep.speed; }
+    @Override protected double sweepTurnFraction() { return sweep.turnFraction; }
     @Override protected double sweepTimeoutMs() { return sweep.timeoutMs; }
 
     @Override

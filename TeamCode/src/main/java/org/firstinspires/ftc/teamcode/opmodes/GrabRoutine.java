@@ -1091,7 +1091,7 @@ public abstract class GrabRoutine {
             sweepEnd = sweep;
             sweepBestIn = Math.hypot(sweep.x() - pose.x(), sweep.y() - pose.y());
             progressNs = now;
-            drivePath(pose, sweep, sweepSpeed());
+            drivePathTurning(pose, sweep, sweepSpeed(), sweepTurnFraction());
             return;
         }
         startBack(now, pose);
@@ -1171,6 +1171,21 @@ public abstract class GrabRoutine {
      * at {@code speed} of the robot's top path speed: the In and the Back, which the Visualizer draws
      * as the same straight lines.
      */
+    /** {@link #drivePath}, turning to {@code to}'s heading over the first {@code turnFraction} of it. */
+    private void drivePathTurning(Pose from, Pose to, double speed, double turnFraction) {
+        double t = Double.isFinite(turnFraction) ? Math.max(0.05, Math.min(1.0, turnFraction)) : 1.0;
+        if (t >= 1.0) {
+            drivePath(from, to, speed);
+            return;
+        }
+        Path path = Paths.line(from, to)
+                .heading(Interpolator.piecewise().until(t, Interpolator.linear(from, to))
+                        .until(1, Interpolator.constant(to)))
+                .with(speedCap(speed));
+        robot.drive.setAccelLimited(true);
+        robot.drive.follow(path);
+    }
+
     private void drivePath(Pose from, Pose to, double speed) {
         Path path = Paths.line(from, to)
                 .heading(Interpolator.piecewise().until(1, Interpolator.linear(from, to)))
@@ -1269,6 +1284,11 @@ public abstract class GrabRoutine {
      */
     protected Pose sweepPose(Pose from) {
         return null;
+    }
+
+    /** How much of the sweep its turn to {@link #sweepPose}'s heading takes, 0 to 1; 1 (the default): all of it. */
+    protected double sweepTurnFraction() {
+        return 1.0;
     }
 
     /** The sweep's speed cap, a fraction of the robot's top path speed. */
