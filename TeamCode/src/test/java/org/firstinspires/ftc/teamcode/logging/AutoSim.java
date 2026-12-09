@@ -2875,7 +2875,7 @@ public final class AutoSim {
         }
 
         /** {@link #pickFlowerLaunch()} ends this long after its pick with nothing more fired, seconds (FlowerVolley.quietEndMs). */
-        private static final double SUPER_PICK_QUIET_S = 1.5;
+        private static final double SUPER_PICK_QUIET_S = 0.8;
 
         private Command pickFlower() {
             final Pose[] square = new Pose[1];

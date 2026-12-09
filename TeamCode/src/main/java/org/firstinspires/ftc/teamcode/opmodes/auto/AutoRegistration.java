@@ -357,10 +357,10 @@ public final class AutoRegistration {
                 // fires the load and the FLOWER's four stream in behind it, eight in one feed, then backs out
                 // (SuperFlowerPick, FlowerVolley). A volley, so the endgame guard plans it and goes for it when its
                 // last piece is out by 30 s. The drive before it lowers the stick on the way in, the intake obeying
-                // the full lane (FlowerPicker.approachKeepingFull), so the load aboard takes no fifth.
+                // the full lane (FlowerPicker.approachKeepingFull), so the load aboard takes no fifth, and aims the turret.
                 .volley("PickFlowerLaunch", PICK_FLOWER_LAUNCH_TYPICAL_S, PICK_FLOWER_LAUNCH_LAST_PIECE_S,
                         () -> SuperFlowerPick.command(robot, setup, matchSeconds, note, superPickFeeding),
-                        robot == null ? null : FlowerPicker.approachKeepingFull(robot, note))
+                        robot == null ? null : SuperFlowerPick.approach(robot, setup, matchSeconds, note))
                 // ---- real: the GARDEN gather, the same routine as the driver's GARDEN gather button. It drives in
                 // onto the side wall from wherever the card is called, down it into the corner and back to where
                 // the press ended (GrabRoutine's contract), the FLOWER stick up and the corner wheels raking. No approach.
