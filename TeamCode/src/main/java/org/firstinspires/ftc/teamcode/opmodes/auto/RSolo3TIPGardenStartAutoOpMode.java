@@ -8,7 +8,7 @@ import org.firstinspires.ftc.teamcode.opmodes.auto.generated.RSolo3TIPGardenStar
  * Runs the R-Solo-3TIP-GardenStart draft ({@link RSolo3TIPGardenStartAuto}; see its {@code SOURCE}) for a test on the robot.
  * A test branch only: a draft has no competition OpMode on master.
  */
-@Autonomous(name = "R-Solo-3TIP-GardenStart (draft) " + RSolo3TIPGardenStartAuto.SAVED, group = "Auto")
+@Autonomous(name = "3TIP-C GardenStart, partner fires RIGHT (draft) " + RSolo3TIPGardenStartAuto.SAVED, group = "Auto")
 public class RSolo3TIPGardenStartAutoOpMode extends BuiltAuto {
     public RSolo3TIPGardenStartAutoOpMode() {
         super(RSolo3TIPGardenStartAuto.SOURCE, RSolo3TIPGardenStartAuto.COMMANDS, RSolo3TIPGardenStartAuto.TRIGGERS, RSolo3TIPGardenStartAuto.DRAWN_FOR,
