@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "timestamp": "2026-12-09T04:38:36.000Z",
+  "timestamp": "2026-12-09T04:54:48.000Z",
   "startPoint": {
     "x": 55.6,
     "y": 7.7,
@@ -438,98 +438,6 @@
     },
     {
       "id": "link-f2",
-      "name": "Link (never driven)",
-      "color": "#6b7280",
-      "kind": "atomic",
-      "endPoint": {
-        "x": 47.2,
-        "y": 119.3
-      },
-      "controlPoints": [],
-      "heading": {
-        "type": "constant",
-        "degrees": 90
-      }
-    },
-    {
-      "id": "l-fl-park-3",
-      "color": "#f28e2b",
-      "name": "SCORING_FLOWER_STAGING park",
-      "locked": false,
-      "waitBeforeMs": 0,
-      "waitAfterMs": 0,
-      "waitBeforeName": "",
-      "waitAfterName": "",
-      "kind": "atomic",
-      "endPoint": {
-        "x": 14.5,
-        "y": 92.5
-      },
-      "controlPoints": [
-        {
-          "x": 38,
-          "y": 121
-        },
-        {
-          "x": 32.5,
-          "y": 106
-        },
-        {
-          "x": 32.5,
-          "y": 86
-        },
-        {
-          "x": 32.5,
-          "y": 76
-        },
-        {
-          "x": 32.5,
-          "y": 72
-        },
-        {
-          "x": 14.5,
-          "y": 70
-        },
-        {
-          "x": 14.5,
-          "y": 80
-        }
-      ],
-      "heading": {
-        "type": "piecewise",
-        "startDeg": 90,
-        "endDeg": -90,
-        "degrees": 0,
-        "reverse": false,
-        "piecewiseHeading": {
-          "segments": [
-            {
-              "startProgress": 0,
-              "endProgress": 0.2,
-              "interpolationType": "linear",
-              "reversed": false,
-              "continueFromPrevious": false,
-              "parameters": {
-                "startDeg": 90,
-                "endDeg": -90
-              }
-            },
-            {
-              "startProgress": 0.2,
-              "endProgress": 1,
-              "interpolationType": "constant",
-              "reversed": false,
-              "continueFromPrevious": false,
-              "parameters": {
-                "degrees": 270
-              }
-            }
-          ]
-        }
-      }
-    },
-    {
-      "id": "link-f3",
       "name": "Link (never driven)",
       "color": "#6b7280",
       "kind": "atomic",
@@ -1323,7 +1231,8 @@
         "LaunchAllAimed",
         "LaunchOneAimed",
         "CatchNectar",
-        "CallNectar"
+        "CallNectar",
+        "PickFlowerLaunch"
       ],
       "conditions": [
         "Empty",
@@ -1414,8 +1323,7 @@
       "line-mw2h249b-qfhry3": "RIGHT_PARK_WALL",
       "line-mwdn0a01-rspfb": "RIGHT_PARK_WALL",
       "line-3tip-right-park-3": "RIGHT_PARK_WALL",
-      "l-fl-park-1": "RIGHT_PARK_WALL",
-      "l-fl-park-3": "RIGHT_PARK_WALL"
+      "l-fl-park-1": "RIGHT_PARK_WALL"
     },
     "cards": [
       {
@@ -1449,7 +1357,7 @@
       {
         "id": "c-s-check-2",
         "kind": "firstOf",
-        "label": "Volley 2, blind: TIP 1 assumed in (Always); the camera does not see the HIVE from the FLOWER",
+        "label": "Super FLOWER pick, blind (Always): TIP 1 assumed in",
         "rows": [
           {
             "when": [
@@ -1457,123 +1365,88 @@
             ],
             "cards": [
               {
-                "id": "c-s-volley2",
+                "id": "c-super-pick",
                 "kind": "action",
-                "name": "LaunchAllAimed"
+                "name": "PickFlowerLaunch",
+                "timeoutS": 8
               },
               {
-                "id": "c-s-pick2",
-                "kind": "action",
-                "name": "PickFlower",
-                "timeoutS": 4.5
+                "id": "c-s-to-garden",
+                "kind": "path",
+                "lineId": "l-aim-to-garden",
+                "park": false
               },
               {
-                "id": "c-s-check-3",
+                "id": "c-3tip-gather",
+                "kind": "action",
+                "name": "GardenGather",
+                "timeoutS": 5.5
+              },
+              {
+                "id": "c-3tip-to-catch",
+                "kind": "path",
+                "lineId": "line-3tip-garden-to-catch",
+                "park": false
+              },
+              {
+                "id": "c-3tip-right-up",
                 "kind": "firstOf",
-                "label": "Volley 3, blind (Always)",
+                "label": "RIGHT up? (TIP 2 in), facing the HIVE",
                 "rows": [
                   {
                     "when": [
-                      "Always"
+                      "RightCellUp"
                     ],
                     "cards": [
                       {
-                        "id": "c-s-volley3",
+                        "id": "c-3tip-turn",
+                        "kind": "path",
+                        "lineId": "line-3tip-turn",
+                        "park": false
+                      },
+                      {
+                        "id": "c-3tip-volley4",
                         "kind": "action",
                         "name": "LaunchAllAimed"
                       },
                       {
-                        "id": "c-s-to-garden",
-                        "kind": "path",
-                        "lineId": "l-aim-to-garden",
-                        "park": false
-                      },
-                      {
-                        "id": "c-3tip-gather",
+                        "id": "c-3tip-call",
                         "kind": "action",
-                        "name": "GardenGather",
-                        "timeoutS": 5.5
+                        "name": "CallNectar"
                       },
                       {
-                        "id": "c-3tip-to-catch",
-                        "kind": "path",
-                        "lineId": "line-3tip-garden-to-catch",
-                        "park": false
-                      },
-                      {
-                        "id": "c-3tip-right-up",
+                        "id": "c-3tip-hold",
                         "kind": "firstOf",
-                        "label": "RIGHT up? (TIP 2 in), facing the HIVE",
+                        "label": "Catch both NECTARs: intake on until 27.4 s",
+                        "alongside": "CatchNectar",
+                        "rows": [
+                          {
+                            "afterMs": 27400,
+                            "matchClock": true,
+                            "cards": []
+                          }
+                        ]
+                      },
+                      {
+                        "id": "c-3tip-nectar-check",
+                        "kind": "firstOf",
+                        "label": "RIGHT still up? (fire the NECTARs at RIGHT)",
                         "rows": [
                           {
                             "when": [
-                              "RightCellUp"
+                              "CellLastSeenUp"
                             ],
                             "cards": [
                               {
-                                "id": "c-3tip-turn",
-                                "kind": "path",
-                                "lineId": "line-3tip-turn",
-                                "park": false
-                              },
-                              {
-                                "id": "c-3tip-volley4",
+                                "id": "c-3tip-nectar-volley",
                                 "kind": "action",
                                 "name": "LaunchAllAimed"
                               },
                               {
-                                "id": "c-3tip-call",
-                                "kind": "action",
-                                "name": "CallNectar"
-                              },
-                              {
-                                "id": "c-3tip-hold",
-                                "kind": "firstOf",
-                                "label": "Catch both NECTARs: intake on until 27.4 s",
-                                "alongside": "CatchNectar",
-                                "rows": [
-                                  {
-                                    "afterMs": 27400,
-                                    "matchClock": true,
-                                    "cards": []
-                                  }
-                                ]
-                              },
-                              {
-                                "id": "c-3tip-nectar-check",
-                                "kind": "firstOf",
-                                "label": "RIGHT still up? (fire the NECTARs at RIGHT)",
-                                "rows": [
-                                  {
-                                    "when": [
-                                      "CellLastSeenUp"
-                                    ],
-                                    "cards": [
-                                      {
-                                        "id": "c-3tip-nectar-volley",
-                                        "kind": "action",
-                                        "name": "LaunchAllAimed"
-                                      },
-                                      {
-                                        "id": "c-3tip-park",
-                                        "kind": "path",
-                                        "lineId": "line-3tip-right-park",
-                                        "park": true
-                                      }
-                                    ]
-                                  },
-                                  {
-                                    "afterMs": 750,
-                                    "cards": [
-                                      {
-                                        "id": "c-3tip-park-3",
-                                        "kind": "path",
-                                        "lineId": "line-3tip-right-park-3",
-                                        "park": true
-                                      }
-                                    ]
-                                  }
-                                ]
+                                "id": "c-3tip-park",
+                                "kind": "path",
+                                "lineId": "line-3tip-right-park",
+                                "park": true
                               }
                             ]
                           },
@@ -1581,9 +1454,9 @@
                             "afterMs": 750,
                             "cards": [
                               {
-                                "id": "c-3tip-park-2",
+                                "id": "c-3tip-park-3",
                                 "kind": "path",
-                                "lineId": "line-3tip-right-park-2",
+                                "lineId": "line-3tip-right-park-3",
                                 "park": true
                               }
                             ]
@@ -1596,9 +1469,9 @@
                     "afterMs": 750,
                     "cards": [
                       {
-                        "id": "c-s-park-3",
+                        "id": "c-3tip-park-2",
                         "kind": "path",
-                        "lineId": "l-fl-park-3",
+                        "lineId": "line-3tip-right-park-2",
                         "park": true
                       }
                     ]
@@ -1663,7 +1536,6 @@
       "link-f1",
       "link-8",
       "link-f2",
-      "link-f3",
       "link-3tip-1",
       "link-3tip-2",
       "link-3tip-3",
