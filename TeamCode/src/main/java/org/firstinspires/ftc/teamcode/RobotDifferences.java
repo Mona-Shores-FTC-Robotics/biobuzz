@@ -158,6 +158,13 @@ public final class RobotDifferences {
                     GardenGather.sweep.speed = 0.8;
                 });
         differs(RobotIdentity.TEAM_19429,
+                "GARDEN gather's press touches the alliance wall 3 to 7 in from the gather pose (6 to 10 shared), so"
+                        + " the slide into the corner is short; set in Panels on the button (mentor, 9 Dec 2026)",
+                () -> {
+                    GardenGather.start.minBackIn = 3.0;
+                    GardenGather.start.maxBackIn = 7.0;
+                });
+        differs(RobotIdentity.TEAM_19429,
                 "GARDEN gather in one motion (mentor, 3 Dec 2026: no settings to change, make it work): an Auto's"
                         + " corner gather hands over 1 in out of the corner instead of backing out to GARDEN_STAGING"
                         + " (0.71 s at 23:54), so R-RightUnderHive goes straight into its wall sweep; and the press onto"
