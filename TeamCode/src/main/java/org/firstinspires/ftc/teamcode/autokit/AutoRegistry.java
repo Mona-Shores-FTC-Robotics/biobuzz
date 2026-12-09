@@ -231,6 +231,14 @@ public final class AutoRegistry {
      * last piece must still be out before AUTO ends, or it does not start ({@link AutoKit#command}).
      * Otherwise as {@link #volley(String, double, double, Supplier)}.
      */
+    public AutoRegistry parkedVolley(String name, double typicalS, double lastPieceS, Supplier<Command> factory,
+                                     Approach approach) {
+        parkedVolley(name, typicalS, lastPieceS, factory);
+        if (approach != null) approaches.put(name, approach);
+        return this;
+    }
+
+    /** {@link #parkedVolley(String, double, double, Supplier, Approach)} with no approach. */
     public AutoRegistry parkedVolley(String name, double typicalS, double lastPieceS, Supplier<Command> factory) {
         volley(name, typicalS, lastPieceS, factory);
         parkedVolleys.add(name);
