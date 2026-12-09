@@ -83,9 +83,11 @@ public final class FlowerVolley {
     /**
      * At the FLOWER, the feed ends when no shot has been counted for this long, ms: the FLOWER gave
      * fewer than four, and waiting out {@link #feedCapS} would be time lost. Not before the robot
-     * has been against the FLOWER this long either. 0: off.
+     * has been against the FLOWER this long either. 0: off. 800: the longest gap between two counted
+     * shots of a full eight was 0.46 s (20245, 9 Dec 2026, R-Solo-3TIP 00-04-24, one ball of the eight
+     * not counted), and at 1500 the robot sat 1.5 s at the FLOWER after its last ball.
      */
-    public static double quietEndMs = 1500;
+    public static double quietEndMs = 800;
     /**
      * The gate opens once the launcher is at speed and the turret is within {@link #aimToleranceDeg};
      * if that has not happened this long after it first could, ms, it opens anyway and the log says

@@ -3,8 +3,12 @@ package org.firstinspires.ftc.teamcode.opmodes.auto;
 import com.pedropathing.ivy.Command;
 import com.pedropathing.ivy.CommandBuilder;
 
+import com.pedropathing.math.Pose;
+
 import org.firstinspires.ftc.teamcode.Robot;
+import org.firstinspires.ftc.teamcode.autokit.AutoRegistry;
 import org.firstinspires.ftc.teamcode.controls.MatchSetup;
+import org.firstinspires.ftc.teamcode.opmodes.FlowerPicker;
 import org.firstinspires.ftc.teamcode.opmodes.FlowerVolley;
 import org.firstinspires.ftc.teamcode.util.Alliance;
 
@@ -73,6 +77,52 @@ final class SuperFlowerPick {
                     aim.done();
                     if (note != null && !refused[0]) note.accept("PickFlowerLaunch: " + volley.line());
                 });
+    }
+
+    /**
+     * The drive in aims the turret from this far out, inches from the drive's end in a straight line: far enough
+     * that the turret is round before the robot is against the FLOWER (it took 1.3 s from the card's start, and
+     * the gate waited 0.55 s on it after contact: 20245, 9 Dec 2026, R-Solo-3TIP 00-04-24), near enough that the
+     * robot is at the FLOWER's end of the field, so the CELL the aim picks is the one the volley fires at.
+     */
+    static final double PRE_AIM_WITHIN_IN = 36.0;
+
+    /**
+     * The card's approach: the stick down over the last stretch with the intake obeying the full lane
+     * ({@link FlowerPicker#approachKeepingFull}), and the turret aimed at the CELL over the last
+     * {@link #PRE_AIM_WITHIN_IN}, so the gate need not wait for it at the FLOWER. The card then aims on from where
+     * the turret is. An approach whose card does not run takes the turret home again.
+     */
+    static AutoRegistry.Approach approach(Robot robot, MatchSetup setup, DoubleSupplier matchSeconds,
+                                          Consumer<String> note) {
+        final AutoRegistry.Approach stick = FlowerPicker.approachKeepingFull(robot, note);
+        final AimedVolley aim = new AimedVolley(robot, setup, matchSeconds);
+        return new AutoRegistry.Approach() {
+            private boolean aiming;
+
+            @Override public void started(Pose end) {
+                stick.started(end);
+                aiming = false;
+            }
+
+            @Override public void approaching(Pose pose, double remainingIn) {
+                stick.approaching(pose, remainingIn);
+                if (remainingIn > PRE_AIM_WITHIN_IN) return;
+                if (!aiming) {
+                    aiming = true;
+                    aim.start();
+                    if (note != null) note.accept("PickFlowerLaunch: turret aiming on the drive in");
+                }
+                aim.aim();
+            }
+
+            @Override public void cancel() {
+                stick.cancel();
+                if (!aiming) return;
+                aiming = false;
+                aim.done();
+            }
+        };
     }
 
     private static Alliance alliance(MatchSetup setup) {
