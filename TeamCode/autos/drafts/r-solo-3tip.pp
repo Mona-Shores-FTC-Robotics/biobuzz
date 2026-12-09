@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "timestamp": "2026-12-09T03:56:16.000Z",
+  "timestamp": "2026-12-09T04:06:55.000Z",
   "startPoint": {
     "x": 55.6,
     "y": 7.7,
@@ -1869,11 +1869,11 @@
                               {
                                 "id": "c-3tip-hold",
                                 "kind": "firstOf",
-                                "label": "Catch both NECTARs: intake on until 27.5 s",
+                                "label": "Catch both NECTARs: intake on until 27.4 s",
                                 "alongside": "CatchNectar",
                                 "rows": [
                                   {
-                                    "afterMs": 27500,
+                                    "afterMs": 27400,
                                     "matchClock": true,
                                     "cards": []
                                   }
