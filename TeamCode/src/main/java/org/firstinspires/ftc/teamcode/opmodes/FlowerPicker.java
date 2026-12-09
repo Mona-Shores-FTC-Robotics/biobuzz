@@ -667,8 +667,19 @@ public final class FlowerPicker extends GrabRoutine {
      */
     static Flower aimedAt(Flower f, boolean auto) {
         if (f == null || !auto) return f;
-        return FlowerFieldPoints.shiftedRight(f,
-                nn(FlowerFieldPoints.onSideWall(f) ? push.autoWallRightIn : push.autoEndWallRightIn));
+        // The end-wall number is signed (left is negative), so it is not read through nn(), which makes a
+        // negative 0: only NaN and a typo past MAX_END_WALL_OFF_CENTRE_IN are stopped.
+        return FlowerFieldPoints.onSideWall(f) ? FlowerFieldPoints.shiftedRight(f, nn(push.autoWallRightIn))
+                : FlowerFieldPoints.shiftedRight(f, offCentre(push.autoEndWallRightIn));
+    }
+
+    /** The furthest {@link Push#autoEndWallRightIn} moves a pick off its FLOWER's centre, either way, inches. */
+    static final double MAX_END_WALL_OFF_CENTRE_IN = 4.0;
+
+    /** A Panels-editable signed offset: NaN reads as 0, and it is held to {@link #MAX_END_WALL_OFF_CENTRE_IN} either way. */
+    static double offCentre(double in) {
+        if (Double.isNaN(in)) return 0.0;
+        return Math.max(-MAX_END_WALL_OFF_CENTRE_IN, Math.min(MAX_END_WALL_OFF_CENTRE_IN, in));
     }
 
     static Flower nearest(double x, double y, boolean ownHalfOnly) {
