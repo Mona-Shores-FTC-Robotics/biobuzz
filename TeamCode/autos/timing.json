@@ -2,9 +2,9 @@
   "version": 1,
   "facts": {
     "driveSpeed": {
-      "value": 1.15,
+      "value": 0.87,
       "source": "measured, 20245, 9 Dec 2026 (logs/2026-12-09-20245-RC, R-Solo-3TIP draft 00-04-24, guard off; checked against its video). TEST BRANCH ONLY: master's value is 1.0",
-      "note": "Logged drive time over the drawing's: wall FLOWER to scoring FLOWER 3.05 s against 2.6 s. One run."
+      "note": "The drawing's drive time over the logged one (1 = as planned, lower = slower): wall FLOWER to scoring FLOWER 2.6 s drawn against 3.05 s driven. One run."
     },
     "spinUpS": {
       "value": 0.5,
@@ -186,9 +186,9 @@
         "note": "GardenGather step: 3.11 s, 1.08 s of it the line-up onto the side wall."
       },
       "driveSpeed": {
-        "value": 1.15,
+        "value": 0.87,
         "source": "measured, 20245, 9 Dec 2026 (logs/2026-12-09-20245-RC, R-Solo-3TIP draft 00-04-24, guard off; checked against its video)",
-        "note": "Logged drive time over the drawing's: wall FLOWER to scoring FLOWER 3.05 s against 2.6 s. One run."
+        "note": "The drawing's drive time over the logged one (1 = as planned, lower = slower): wall FLOWER to scoring FLOWER 2.6 s drawn against 3.05 s driven. One run."
       }
     },
     "r-solo-3tip-roll": {
@@ -213,9 +213,9 @@
         "note": "GardenGather step: 3.11 s, 1.08 s of it the line-up onto the side wall."
       },
       "driveSpeed": {
-        "value": 1.15,
+        "value": 0.87,
         "source": "measured, 20245, 9 Dec 2026 (logs/2026-12-09-20245-RC, R-Solo-3TIP draft 00-04-24, guard off; checked against its video)",
-        "note": "Logged drive time over the drawing's: wall FLOWER to scoring FLOWER 3.05 s against 2.6 s. One run."
+        "note": "The drawing's drive time over the logged one (1 = as planned, lower = slower): wall FLOWER to scoring FLOWER 2.6 s drawn against 3.05 s driven. One run."
       }
     }
   }
