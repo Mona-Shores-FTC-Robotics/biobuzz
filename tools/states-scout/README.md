@@ -5,6 +5,11 @@ AUTO scored this season, the partner archetype it maps to, and what we run besid
 INIT settings and the queue questions. The drive coach looks a partner up on the phone page
 (**States Partner Lookup**, https://claude.ai/artifact/MsF59dauheaGYvYVbNCDUm).
 
+**Divisions.** The event plays as two divisions (`DIVISIONS` in `fetch.py`): Marie Curie (`USMINWCMPMC`) with
+Ultraviolet (20245) and Woodie Flowers (`USMINWCMPWF`) with Infrared (19429). A team partners only inside its own
+division, so each team carries `division` and `partnerOf` (which of our robots it can partner), and the page's robot
+buttons narrow the list, the filters and the verify list to that robot's division.
+
 ```
 python3 tools/states-scout/fetch.py --refetch   # FTCScout REST, cached in cache/ (git-ignored)
 python3 tools/states-scout/analyze.py           # out/analysis.json

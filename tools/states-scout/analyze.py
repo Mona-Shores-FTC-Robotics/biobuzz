@@ -47,7 +47,7 @@ def tip_opr(lam=0.6):
 
 def main():
     opr, neq = tip_opr()
-    out = {'event': stats['event'], 'fetched': stats['fetched'], 'equations': neq, 'teams': {}}
+    out = {'event': stats['event'], 'fetched': stats['fetched'], 'divisions': stats.get('divisions', {}), 'equations': neq, 'teams': {}}
     for t, d in stats['teams'].items():
         ms = d['matches']
         n = len(ms)
@@ -58,7 +58,7 @@ def main():
         al = [m['allianceAuto'] for m in ms]
         solo_tips = [m['allianceTips'] for m in ms if m['partner'] is not None and opr.get(m['partner'], 0) < 0.2]
         out['teams'][t] = {
-            'name': d['name'], 'city': d['city'], 'ours': d['ours'], 'matches': n,
+            'name': d['name'], 'city': d['city'], 'ours': d['ours'], 'division': d.get('division'), 'matches': n,
             'events': [e for e in dict.fromkeys(m['eventName'] for m in ms)],
             'autoOpr': d['autoOpr'], 'autoOprRank': d['autoOprRank'], 'totOpr': d['totOpr'],
             'leave': rate('leave'), 'park': rate('park'),

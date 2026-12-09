@@ -23,7 +23,7 @@ run the steps, report progress in a line or two, and only ask when something bel
 py -3 tools/partner-clips/clips.py index
 ```
 
-Every division team (FTCScout, `USMINWCMP`), its latest event and every match there, qualifiers and playoffs;
+Every team in our two divisions (FTCScout, `USMINWCMPMC` Marie Curie with 20245, `USMINWCMPWF` Woodie Flowers with 19429; `index --event CODE` for one), its latest event and every match there, qualifiers and playoffs;
 the event's YouTube streams (FiM AV's page, or FTCScout's link). Once our qual schedule is on FTCScout, the same
 command puts our partners first and remembers our matches with them; run it again when the schedule appears.
 A match list from a person instead: `--partners 5290,11531,...` in our match order. For partners only,

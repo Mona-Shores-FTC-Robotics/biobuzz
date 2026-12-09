@@ -1,6 +1,6 @@
 # Partner clips
 
-AUTO clips of every team in our States division (`USMINWCMP`), cut from the FiM stream videos, with timings
+AUTO clips of every team in both our States divisions (`USMINWCMPMC` Marie Curie, 20245's; `USMINWCMPWF` Woodie Flowers, 19429's), cut from the FiM stream videos, with timings
 read off them and confirmed by a student: start side, first and last ball, TIP seen (CELL settled), leaves,
 park. For showing partners real evidence and agreeing times. Runs on the mentor's laptop with Claude Code; the
 procedure, including how timings are read, is the `partner-clips` skill (`.claude/skills/partner-clips/SKILL.md`).

@@ -16,6 +16,8 @@ SEASON = 2026
 HERE = os.path.dirname(os.path.abspath(__file__))
 CACHE = os.path.join(HERE, 'cache')
 OURS = {19429, 20245}
+# The event's divisions (FiM, 9 Dec 2026): a team plays and partners only inside its own.
+DIVISIONS = {'USMINWCMPMC': 'Marie Curie', 'USMINWCMPWF': 'Woodie Flowers'}
 
 
 def ctx():
@@ -52,8 +54,14 @@ def main():
     a = ap.parse_args()
     ev = get('event-%s.json' % a.event, '/events/%d/%s' % (SEASON, a.event), a.refetch)
     teams = get('teams-%s.json' % a.event, '/events/%d/%s/teams' % (SEASON, a.event), a.refetch)
-    numbers = sorted(t['teamNumber'] for t in teams)
-    out = {'event': a.event, 'eventName': ev['name'], 'fetched': time.strftime('%Y-%m-%d'), 'teams': {}}
+    division = {}
+    for code in DIVISIONS if a.event == 'USMINWCMP' else ():
+        for t in get('teams-%s.json' % code, '/events/%d/%s/teams' % (SEASON, code), a.refetch):
+            division[t['teamNumber']] = code
+    numbers = sorted({t['teamNumber'] for t in teams} | set(division))
+    out = {'event': a.event, 'eventName': ev['name'], 'fetched': time.strftime('%Y-%m-%d'),
+           'divisions': {c: {'name': nm, 'ours': sorted(n for n in OURS if division.get(n) == c)} for c, nm in DIVISIONS.items()}
+           if division else {}, 'teams': {}}
     events_seen = {}
     for n in numbers:
         tev = get('team-%d-events.json' % n, '/teams/%d/events/%d' % (n, SEASON), a.refetch)
@@ -62,7 +70,7 @@ def main():
         rows = []
         for e in tev:
             code = e['eventCode']
-            if code == a.event:
+            if code.startswith(a.event):
                 continue
             if code not in events_seen:
                 meta = get('event-%s.json' % code, '/events/%d/%s' % (SEASON, code), a.refetch)
@@ -96,11 +104,11 @@ def main():
                 })
         rows.sort(key=lambda r: r['start'])
         out['teams'][str(n)] = {
-            'name': info.get('name'), 'city': info.get('city'), 'ours': n in OURS,
+            'name': info.get('name'), 'city': info.get('city'), 'ours': n in OURS, 'division': division.get(n),
             'autoOpr': round(qs['auto']['value'], 1) if qs and qs.get('auto') else None,
             'autoOprRank': qs['auto']['rank'] if qs and qs.get('auto') else None,
             'totOpr': round(qs['tot']['value'], 1) if qs and qs.get('tot') else None,
-            'events': [e['eventCode'] for e in tev if e['eventCode'] != a.event],
+            'events': [e['eventCode'] for e in tev if not e['eventCode'].startswith(a.event)],
             'matches': rows,
         }
         print(n, info.get('name'), len(rows), 'matches', file=sys.stderr)
