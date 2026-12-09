@@ -212,6 +212,29 @@ public class LauncherSubsystem implements Subsystem {
     // On for both robots from 7 Dec 2026 (mentor): 20245's night of PPNP on K showed it working; 19429 takes it with K.
     public static double nectarInLaneBoostTicksPerSecond = 100.0;
 
+    /**
+     * The automatic boost comes off for the rest of a TeleOp feed once the lane's last NECTAR has left, so the POLLEN
+     * behind it (PNPP's last two) go at the plain speed ({@code opmodes/NectarBoostDrop}; mentor, 9 Dec 2026). The lane
+     * tracker says how many of our NECTAR it holds as the feed starts, not where they are; each NECTAR leaving is a dip
+     * of {@link #nectarDipTicksPerSecond} or more, and after as many as the tracker counted the launch speed drops, to
+     * which the wheels only have to recover, since the NECTAR has pulled them further down than the boost. A deep dip
+     * after the drop (a NECTAR the tracker did not count) puts the boost back for the rest of the feed, as does a piece
+     * coming in during it. Replayed over 20245's 34 NECTAR volleys of 8 Dec 2026: right in 25, the boost left on as
+     * today in 7, dropped a NECTAR early in 2, and 22 of 62 POLLEN at the plain speed. <b>Off (the shared value)</b>:
+     * the whole volley at the boost, and the match log says where it would have dropped; a robot's
+     * {@code RobotDifferences} line turns it on once a PNPP bench shows the POLLEN it saves go in
+     * ({@code doc/robot-todo.md}). The operator's held boost is never dropped.
+     */
+    public static boolean nectarBoostDropsAfterLast = false;
+
+    /**
+     * A NECTAR's dip: the wheels' average at least this far under the target in force, ticks per second. 20245, hood
+     * K, 8 Dec 2026 (13 logs, 55 volleys): a NECTAR pulled the average 146 to 260 under, a POLLEN 40 to 110, with
+     * five dips of 116 to 139 between that could be either. NaN or 0: no dip is a NECTAR's, and
+     * {@link #nectarBoostDropsAfterLast} never drops.
+     */
+    public static double nectarDipTicksPerSecond = 140.0;
+
     /** {@link #nectarInLaneBoostTicksPerSecond}, guarded as {@link #nectarBoost()} is. Pure. */
     public static double nectarInLaneBoost() {
         double boost = nectarInLaneBoostTicksPerSecond;
@@ -584,6 +607,26 @@ public class LauncherSubsystem implements Subsystem {
         double before = target();
         heldTicksPerSecond = ticksPerSecond;
         beginSpinning(before);
+    }
+
+    /**
+     * As {@link #spinUp(double)}, for a launch speed lowered while a piece is in the wheels (the NECTAR boost taken
+     * off as the lane's last NECTAR leaves, {@link #nectarBoostDropsAfterLast}): the shot detector keeps its level,
+     * moved by the change, so the dip in progress is still counted and the next ball's dip is seen. A plain
+     * {@link #spinUp(double)} that far off starts the detector afresh, which would lose both.
+     */
+    public void retargetThroughDip(double ticksPerSecond) {
+        shots.keepLevelThroughNextRetarget();
+        spinUp(ticksPerSecond);
+    }
+
+    /**
+     * How far the wheels' average is under the common target, ticks per second (negative: over it), from the last
+     * {@link #update()}. A NECTAR's dip is {@link #nectarDipTicksPerSecond} of it or more.
+     */
+    public double averageDeficitTicksPerSecond() {
+        double average = right == null ? leftTicksPerSecond : 0.5 * (leftTicksPerSecond + rightTicksPerSecond);
+        return target() - average;
     }
 
     /**
@@ -1383,6 +1426,8 @@ public class LauncherSubsystem implements Subsystem {
         /** When the wheels last left the level's band, ms; -1 while they are in it. */
         private long outSinceMs = -1;
         private double lastTargetSeen = Double.NaN;
+        /** {@link #keepLevelThroughNextRetarget()} was asked for the next update. */
+        private boolean keepLevel;
         private boolean inDip;
         private long dipStartMs;
         private double deepest;
@@ -1414,7 +1459,17 @@ public class LauncherSubsystem implements Subsystem {
             justCounted = false;
             long loopMs = lastUpdateMs < 0 ? 0 : nowMs - lastUpdateMs;
             lastUpdateMs = nowMs;
-            if (!Double.isNaN(lastTargetSeen) && Math.abs(target - lastTargetSeen) > RETARGET_TPS) reset();
+            if (!Double.isNaN(lastTargetSeen) && Math.abs(target - lastTargetSeen) > RETARGET_TPS) {
+                if (keepLevel && !Double.isNaN(leftLevel) && !Double.isNaN(rightLevel)) {
+                    // The level moves with the target: a dip in progress stays one, measured from the new level.
+                    double by = target - lastTargetSeen;
+                    leftLevel += by;
+                    rightLevel += by;
+                } else {
+                    reset();
+                }
+            }
+            keepLevel = false;
             lastTargetSeen = target;
             if (Double.isNaN(leftLevel) || Double.isNaN(rightLevel)) {
                 if (!within) {
@@ -1496,8 +1551,17 @@ public class LauncherSubsystem implements Subsystem {
             outSinceMs = -1;
         }
 
+        /**
+         * The next update's target change, however big, moves the level by as much instead of forgetting it
+         * ({@link LauncherSubsystem#retargetThroughDip}). For that one update only.
+         */
+        void keepLevelThroughNextRetarget() {
+            keepLevel = true;
+        }
+
         /** Forget the level and any dip in progress (spin-down, unjam, a big retarget); the count and the last shot stay. */
         void reset() {
+            keepLevel = false;
             inDip = false;
             justCounted = false;
             leftLevel = Double.NaN;
