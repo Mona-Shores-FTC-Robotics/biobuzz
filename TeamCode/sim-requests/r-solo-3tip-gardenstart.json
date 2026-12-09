@@ -111,6 +111,16 @@
     {
       "name": "Parked left of the SCORING FLOWER, fires 4 at LEFT at 12 s, stays",
       "partner": "PartnerLHoldFireAuto"
+    },
+    {
+      "name": "LEFT partner (left of the FLOWER), NECTARs rolled early, timed off our drive",
+      "partner": "PartnerLHoldFireAuto",
+      "humanAimRolls": "32.1,17,109|8,98.3|24||14.5;32.1,17,109|8,98.3|24||1.5"
+    },
+    {
+      "name": "Corner partner, NECTARs rolled early, timed off our drive",
+      "partner": "PartnerCornerParkLateAuto",
+      "humanAimRolls": "32.1,17,109|8,98.3|24||14.5;32.1,17,109|8,98.3|24||1.5"
     }
   ],
   "metadata": {
