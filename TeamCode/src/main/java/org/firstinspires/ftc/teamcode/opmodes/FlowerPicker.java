@@ -489,7 +489,7 @@ public final class FlowerPicker extends GrabRoutine {
     }
 
     /** The routine a pick runs: in an Auto {@link #autoRoutine} when set, else {@link #routine}; cleared, MASTER. */
-    static Routine routineFor(boolean auto) {
+    public static Routine routineFor(boolean auto) {
         Routine r = auto && autoRoutine != null && autoRoutine.routine != null ? autoRoutine.routine : routine;
         return r == null ? Routine.MASTER : r;
     }
@@ -909,7 +909,7 @@ public final class FlowerPicker extends GrabRoutine {
     }
 
     /** Arrivals under which FAST_PLUS pushes again: {@link FastPlus#autoPushAgainBelowPieces} in an Auto (at least 1), else 1. */
-    static int pushAgainBelowFor(boolean auto) {
+    public static int pushAgainBelowFor(boolean auto) {
         return auto ? Math.max(1, fastPlus.autoPushAgainBelowPieces) : 1;
     }
 

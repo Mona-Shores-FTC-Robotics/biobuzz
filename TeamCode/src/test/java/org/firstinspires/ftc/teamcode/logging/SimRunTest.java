@@ -53,9 +53,11 @@ import java.util.regex.Pattern;
  * {@code "pushable": true} lets our robot push a partner that is not driving ({@link AutoSim#pushable}: a partner with no
  * Auto that we move off the wall and into the LOADING ZONE); without it, touching one is a collision.
  * {@code "humanAimRolls"} has the human player roll each NECTAR a TIP earns at a robot
- * ({@link AutoSim#humanAimRolls}: {@code "spot | from | speed | facing"} per NECTAR, {@code ;} between) instead of
+ * ({@link AutoSim#humanAimRolls}: {@code "spot | from | speed | facing"} per NECTAR, {@code ;} between; {@code light} in place of
+ * {@code facing} rolls it as soon as our robot's light calls, wherever the robot is) instead of
  * dropping it mid-zone, and {@code "launchOneFeedS"} sets a LaunchOne's feed in the simulator (a one-ball launch that
  * ends at its counted shot needs about 1.2; the robot's 0.5 s is not measured). Placeholders both, for the NECTAR study.
+ * {@code "guard": false} runs the Auto without the endgame guard ({@link AutoSim#endgameGuard}), as a draft's test OpMode does.
  * {@code "calibration": "fruitport"} is the Fruitport Qualifier's calibration ({@link FruitportCalibration}) in
  * place of Belding's. With either calibration, {@code "ourInRate"} and {@code "partnerInRate"} (0 to 1) set the share of
  * each robot's launched pieces that stay in, from any range, in place of Belding's rows
@@ -151,6 +153,11 @@ public class SimRunTest {
                 AutoStudyTest.requestHumanAimRolls = (String) request.get("humanAimRolls");
                 out.put("humanAimRolls", AutoStudyTest.requestHumanAimRolls);
             }
+            // "guard": false runs the Auto without the endgame guard, as a draft's test OpMode does.
+            if (Boolean.FALSE.equals(request.get("guard"))) {
+                AutoSim.endgameGuard = false;
+                out.put("guard", false);
+            }
             if (request.get("launchOneFeedS") instanceof Number) {
                 AutoSim.launchOneFeedOverrideS = ((Number) request.get("launchOneFeedS")).doubleValue();
                 out.put("launchOneFeedS", AutoSim.launchOneFeedOverrideS);
@@ -193,6 +200,7 @@ public class SimRunTest {
             BeldingCalibration.dwellOverride = null;
             AutoStudyTest.requestHumanAimRolls = null;
             AutoSim.launchOneFeedOverrideS = Double.NaN;
+            AutoSim.endgameGuard = true;
             BeldingCalibration.partnerInRate = Double.NaN;
             BeldingCalibration.feedJamChance = 0;
             if (!fruitportBefore) FruitportCalibration.restore();

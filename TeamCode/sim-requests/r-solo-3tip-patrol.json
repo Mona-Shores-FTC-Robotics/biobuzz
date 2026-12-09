@@ -1,7 +1,7 @@
 {
   "pp": "TeamCode/autos/drafts/r-solo-3tip-patrol.pp",
   "spec": "RSolo3TIPPatrolAuto",
-  "design": "19429",
+  "design": "20245",
   "partnerDesign": null,
   "partnerSpeed": null,
   "seeds": [
@@ -14,14 +14,49 @@
     7,
     8,
     9,
-    10
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40
   ],
   "partnerSeeds": [
     1,
     2,
     3,
     4,
-    5
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
   ],
   "alliance": "RED",
   "calibration": "fruitport",
@@ -34,8 +69,11 @@
   "metadata": {
     "AutoSource": "drafts/r-solo-3tip-patrol.pp",
     "SavedBy": "session draft for the mentor, 9 Dec 2026",
-    "SimNote": "R-Solo-3TIP-Patrol draft, 9 Dec 2026: Lean as far as volley 4 and the human player's NECTARs at NECTAR_RIGHT_CATCH, then a bonus leg onto the audience wall and along it, intake first, to PATROL_END (50, 9, 0), and a last volley at RIGHT of whatever it took in (TIP 1's spill): one more piece of weight on the third TIP. No wait at the catch spot after volley 4: the draft assumes LaunchCards.holdFeedForNectarS is on, so the NECTARs go out in volley 4's own feed."
+    "SimNote": "R-Solo-3TIP-Patrol draft, 9 Dec 2026: Lean as far as volley 4 and the human player's NECTARs at NECTAR_RIGHT_CATCH, then a bonus leg onto the audience wall and along it, intake first, to PATROL_END (50, 9, 0), and a last volley at RIGHT of whatever it took in (TIP 1's spill): one more piece of weight on the third TIP. No wait at the catch spot after volley 4: the draft assumes LaunchCards.holdFeedForNectarS is on, so the NECTARs go out in volley 4's own feed.",
+    "SimBranchNote": "Run on claude/r-solo-3tip-test after merging claude/sim-times-match-logs: the simulator whose steps match the 9 Dec log, as 20245 with the test branch's unmeasured savings on (one-push wall pick, pollenGateClearEmptyS 0.7, holdFeedForNectarS 2.5, the super pick's 0.8 s end), guard off. Best case, 40 seeds."
   },
-  "humanAimRolls": "32.1,17,109|8,98.3|24|facing;32.1,17,109|8,98.3|24|facing",
-  "robot": "19429"
+  "humanAimRolls": "32.1,17,109|8,98.3|24||17;32.1,17,109|8,98.3|24||2",
+  "robot": "20245",
+  "guard": false,
+  "scenario": "best"
 }

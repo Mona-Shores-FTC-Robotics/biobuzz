@@ -1,7 +1,7 @@
 {
   "pp": "TeamCode/autos/drafts/r-solo-3tip-gardenstart.pp",
   "spec": "RSolo3TIPGardenStartAuto",
-  "design": "19429",
+  "design": "20245",
   "partnerDesign": null,
   "partnerSpeed": null,
   "seeds": [
@@ -56,78 +56,24 @@
     7,
     8,
     9,
-    10,
-    11,
-    12,
-    13,
-    14,
-    15,
-    16,
-    17,
-    18,
-    19,
-    20,
-    21,
-    22,
-    23,
-    24,
-    25,
-    26,
-    27,
-    28,
-    29,
-    30,
-    31,
-    32,
-    33,
-    34,
-    35,
-    36,
-    37,
-    38,
-    39,
-    40
+    10
   ],
   "alliance": "RED",
   "calibration": "fruitport",
   "partners": [
     {
-      "name": "Partner right of the SCORING FLOWER, our pick on the FLOWER's centre",
-      "partner": "PartnerLHoldFireParkAuto"
-    },
-    {
-      "name": "Partner right of the SCORING FLOWER, our pick 1 in left",
-      "partner": "PartnerLHoldFireParkAuto",
-      "pickEndWallRightIn": -1
-    },
-    {
-      "name": "Partner right of the SCORING FLOWER, our pick 2 in left",
-      "partner": "PartnerLHoldFireParkAuto",
-      "pickEndWallRightIn": -2
-    },
-    {
-      "name": "Partner right of the SCORING FLOWER, our pick 3 in left",
-      "partner": "PartnerLHoldFireParkAuto",
-      "pickEndWallRightIn": -3
-    },
-    {
-      "name": "Partner right of the SCORING FLOWER, our pick 4 in left",
-      "partner": "PartnerLHoldFireParkAuto",
-      "pickEndWallRightIn": -4
-    },
-    {
-      "name": "Partner right of the SCORING FLOWER, our pick 2 in left, NECTARs rolled early",
-      "partner": "PartnerLHoldFireParkAuto",
-      "pickEndWallRightIn": -2,
-      "humanAimRolls": "32.1,17,109|8,98.3|24||14.5;32.1,17,109|8,98.3|24||1.5"
+      "name": "Park late (corner, parks at 25.5 s)",
+      "partner": "PartnerCornerParkLateAuto"
     }
   ],
   "metadata": {
     "AutoSource": "drafts/r-solo-3tip-gardenstart.pp",
     "SavedBy": "session draft for the mentor, 9 Dec 2026",
     "SimNote": "R-Solo-3TIP-GardenStart draft, 9 Dec 2026: GardenFirst from a start of its own by the GARDEN, GARDEN_START (40.3, 7.7, 90), back on the audience wall facing the HIVE with its right side on the x 48 tile seam, so the camera sees the HIVE at the start. Our preloads at RIGHT by the turret from there (TIP 1), a half turn into the GARDEN gather, the super FLOWER pick (TIP 2), the WALL FLOWER, then RIGHT from NECTAR_RIGHT_CATCH. Drawn for a partner parked on RIGHT_START that holds its four preloads and fires them at RIGHT at 25 s, so TIP 3 is its four plus our WALL FLOWER load and the NECTARs are spare. This request runs it alone: the partner's late volley is not in it.",
-    "SimBranchNote": "Run on claude/r-solo-3tip-test, 40 seeds, realistic (Fruitport): the super FLOWER pick biased left of the FLOWER's centre beside a 16 in partner parked right of it."
+    "SimBranchNote": "Run on claude/r-solo-3tip-test after merging claude/sim-times-match-logs: the simulator whose steps match the 9 Dec log, as 20245 with the test branch's unmeasured savings on (one-push wall pick, pollenGateClearEmptyS 0.7, holdFeedForNectarS 2.5, the super pick's 0.8 s end), guard off. Best case, 40 seeds."
   },
-  "humanAimRolls": "32.1,17,109|8,98.3|24|facing;32.1,17,109|8,98.3|24|facing",
-  "robot": "19429"
+  "humanAimRolls": "32.1,17,109|8,98.3|24||17;32.1,17,109|8,98.3|24||2",
+  "robot": "20245",
+  "guard": false,
+  "scenario": "best"
 }

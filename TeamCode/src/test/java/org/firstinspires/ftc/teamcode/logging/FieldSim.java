@@ -122,6 +122,23 @@ final class FieldSim {
     // ---- Placeholders: not published, replace with measurements -------------------------------
 
     static final double PLACEHOLDER_WALL_RESTITUTION = 0.45;
+    /**
+     * A piece rolling or skipping into the foot of a field wall keeps this much of its speed, not
+     * {@link #PLACEHOLDER_WALL_RESTITUTION}. From IMG_2579 (9 Dec 2026, 120 fps, 20245's R-Solo-3TIP run, filmed over
+     * the audience wall at the RIGHT end): TIP 1 dumped 3 NECTAR and 3 POLLEN; five reached the audience wall about 2 s
+     * after the rocker moved, still skipping at 30 in/s or so, and all five stopped within a few inches of it inside
+     * a second (2 NECTAR and 2 POLLEN side by side, in front of where the robot started, and they lay there for the
+     * rest of the Auto). At 0.45 a NECTAR left the wall at 15 in/s and, slowing at
+     * {@link #FILMED_NECTAR_ROLLING_DECEL_IN_PER_S2}, crossed the field. One film, one wall: low confidence.
+     */
+    static final double FILMED_WALL_FOOT_RESTITUTION = 0.1;
+    /** A piece whose centre is no higher than this above its own radius meets the wall's foot. */
+    static final double WALL_FOOT_HEIGHT_IN = 4.0;
+    static double wallFootRestitution = FILMED_WALL_FOOT_RESTITUTION;
+
+    static double wallRestitution(Piece p) {
+        return bounce(p.z < p.kind.radius + WALL_FOOT_HEIGHT_IN ? wallFootRestitution : PLACEHOLDER_WALL_RESTITUTION);
+    }
     static final double PLACEHOLDER_PIECE_RESTITUTION = 0.5;
     static final double PLACEHOLDER_HIVE_RESTITUTION = 0.2;
     /**
@@ -2129,25 +2146,25 @@ final class FieldSim {
         }
         if (p.x < r) {
             p.x = r;
-            if (p.vx < 0) p.vx = -p.vx * bounce(PLACEHOLDER_WALL_RESTITUTION);
+            if (p.vx < 0) p.vx = -p.vx * wallRestitution(p);
             hit = true;
             wallHit = true;
         }
         if (p.x > FIELD_SIZE_IN - r) {
             p.x = FIELD_SIZE_IN - r;
-            if (p.vx > 0) p.vx = -p.vx * bounce(PLACEHOLDER_WALL_RESTITUTION);
+            if (p.vx > 0) p.vx = -p.vx * wallRestitution(p);
             hit = true;
             wallHit = true;
         }
         if (p.y < r) {
             p.y = r;
-            if (p.vy < 0) p.vy = -p.vy * bounce(PLACEHOLDER_WALL_RESTITUTION);
+            if (p.vy < 0) p.vy = -p.vy * wallRestitution(p);
             hit = true;
             wallHit = true;
         }
         if (p.y > FIELD_SIZE_IN - r) {
             p.y = FIELD_SIZE_IN - r;
-            if (p.vy > 0) p.vy = -p.vy * bounce(PLACEHOLDER_WALL_RESTITUTION);
+            if (p.vy > 0) p.vy = -p.vy * wallRestitution(p);
             hit = true;
             wallHit = true;
         }
