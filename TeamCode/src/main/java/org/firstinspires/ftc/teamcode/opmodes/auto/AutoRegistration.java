@@ -64,13 +64,8 @@ import java.util.function.Function;
  * all fit before AUTO ends. {@code PickFlower} also
  * has an approach ({@code AutoRegistry.Approach}, {@link FlowerPicker#approach}): the path card
  * right before it lowers the stick over its last 18 in, so the pick's stick wait is over when the
- * card starts. {@code GardenGather} has one too ({@link GardenGather#approach}): the path card right
- * before it lowers the stick over its last 24 in, but only on a drive that ends facing the GARDEN
- * and once the robot has held that facing 0.2 s (a stick swung down while the robot still turned, or
- * faced another way, came down on the wall: 30 Oct and 13 Nov 2026). A drive that turns all the way
- * in leaves the stick to the card. {@code GardenGatherAlongWall} is the same gather the other way in
- * ({@link GardenGather.AlongWall}): along the audience wall into the corner, facing the side wall, handing
- * the robot to the next path without a drive back; its approach waits for that facing instead.
+ * card starts. {@code GardenGather} has none: it never lowers the stick, and it is the TeleOp
+ * button's gather run to the end ({@link GardenGather}).
  *
  * <p>{@code SpinUp}, {@code LaunchAll}, {@code LaunchOne} and {@code Empty} are real since the
  * launcher and feeder landed (#194): see {@link LaunchCards}, including what {@code Empty} means
@@ -240,16 +235,6 @@ public final class AutoRegistration {
     public static final double GARDEN_GATHER_TYPICAL_S = 3.0;
 
     /**
-     * {@code GardenGatherAlongWall}'s typical seconds ({@code GardenGather.AlongWall}): a push on along the
-     * audience wall into the corner from where the drive before it ended, a dwell, and the hand-over 1 in out,
-     * with no drive back. A plan (20 Nov 2026), not a measurement: no Auto has run it. From
-     * {@code GARDEN_GATHER_TYPICAL_S}'s own phases: about 20 in of push at full power with the stall it ends
-     * on (the logged drive ins, 1.35 to 1.60 s, include a curve over to the wall and a start from rest), the
-     * 0.15 s dwell, and no 0.7 s back, about 1.3 s; 2.0 leaves the same room as that one's.
-     */
-    public static final double GARDEN_GATHER_ALONG_WALL_TYPICAL_S = 2.0;
-
-    /**
      * The TIP lag a partner wait allows: seconds from the partner's last ball leaving its launcher to
      * our camera reading the CELL up, added to the partner's last shot
      * ({@link #partnerWaitUntilS}). It is a give-up limit, not a prediction: the wait ends the moment
@@ -355,17 +340,9 @@ public final class AutoRegistration {
                 .grab("PickFlower", PICK_FLOWER_TYPICAL_S, () -> FlowerPicker.command(robot, note, registry::grantGrabSeconds),
                         robot == null ? null : FlowerPicker.approach(robot, note))
                 // ---- real: the GARDEN gather, the same routine as the driver's GARDEN gather button. It drives in
-                // to the GARDEN from wherever the card is called and back there (GrabRoutine's contract), the
-                // FLOWER stick up and the corner wheels raking. Its approach lowers the stick on the drive before
-                // it only with GardenGather.stick.useStick on (off since 26 Nov 2026); otherwise it does nothing.
-                .grab("GardenGather", GARDEN_GATHER_TYPICAL_S, () -> GardenGather.command(robot, note),
-                        robot == null ? null : GardenGather.approach(robot, note))
-                // ---- real: the same gather the other way in (GardenGather.AlongWall): along the audience wall into
-                // the corner, facing the side wall, with no drive back; it hands over to the next path 1 in out.
-                // Stick up as well; its approach, as the corner gather's, acts only with useStick on.
-                .grab("GardenGatherAlongWall", GARDEN_GATHER_ALONG_WALL_TYPICAL_S,
-                        () -> GardenGather.alongWallCommand(robot, note),
-                        robot == null ? null : GardenGather.alongWallApproach(robot, note))
+                // onto the side wall from wherever the card is called, down it into the corner and back to where
+                // the press ended (GrabRoutine's contract), the FLOWER stick up and the corner wheels raking. No approach.
+                .grab("GardenGather", GARDEN_GATHER_TYPICAL_S, () -> GardenGather.command(robot, note))
                 // ---- placeholder (PLACEHOLDERS): our NECTAR in the LOADING ZONE. No mechanism yet: the card
                 // finishes at once and takes nothing. A grab, as the real one will be (it drives in and back), so an
                 // Auto drawn with it is planned by the guard as it will be run. Simulated in AutoSim.pickNectar.

@@ -148,12 +148,12 @@ public final class RobotDifferences {
         differs(RobotIdentity.TEAM_19429,
                 "GARDEN gather in one motion (mentor, 3 Dec 2026: no settings to change, make it work): an Auto's"
                         + " corner gather hands over 1 in out of the corner instead of backing out to GARDEN_STAGING"
-                        + " (0.71 s at 23:54), so R-RightUnderHive goes straight into its wall sweep; and the line-up"
-                        + " (0.69 s) is skipped when the drive in ends within 7 in of it (the Auto's drive ends 4 to 6 in"
+                        + " (0.71 s at 23:54), so R-RightUnderHive goes straight into its wall sweep; and the press onto"
+                        + " the wall (0.69 s) is skipped when the drive in ends within 7 in of it (the Auto's drive ends 4 to 6 in"
                         + " from its pose, which presses 2 in into the side wall; also the TeleOp button's, only when already that close)",
                 () -> {
                     GardenGather.back.autoHandOverBackIn = 1.0;
-                    GardenGather.lineUp.atLineUpIn = 7.0;
+                    GardenGather.start.skipWithinIn = 7.0;
                 });
         differs(RobotIdentity.TEAM_19429,
                 "GARDEN gather presses harder into the alliance wall in the dwell (mentor, 4 Dec 2026: the films show"
@@ -161,8 +161,8 @@ public final class RobotDifferences {
                         + " the frame was touching, x 8.1 to 8.3 for 8.0): the dwell aims about 4.6 in into the wall,"
                         + " so this is a sideways push of about 0.5 power whatever the pose says, against 0.23 before",
                 () -> {
-                    GardenGather.steering.lateralKp = 0.12;
-                    GardenGather.steering.maxCorrection = 0.5;
+                    GardenGather.dwell.lateralKp = 0.12;
+                    GardenGather.dwell.maxCorrection = 0.5;
                 });
         differs(RobotIdentity.TEAM_19429,
                 "Camera mount: fitted from the Belding and Fruitport logs, the camera read -0.92 in"
