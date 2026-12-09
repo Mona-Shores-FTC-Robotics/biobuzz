@@ -70,7 +70,8 @@
     "AutoSource": "drafts/r-solo-3tip-roll.pp",
     "SavedBy": "session draft for the mentor, 8 Dec 2026",
     "SimNote": "R-Solo-3TIP-Roll draft, 9 Dec 2026: as R-Solo-3TIP-Wall to the GARDEN's small sweep (the NECTAR check at LANE_CHECK), then NECTAR_RIGHT_CATCH with the intake at the LOADING ZONE, volley 4 at RIGHT without the camera, the human player's two rolled NECTARs caught and fired boosted. Human rolls: placeholders (24 in/s).",
-    "SimBranchNote": "Run on claude/r-solo-3tip-test after merging claude/sim-times-match-logs: the simulator whose steps match the 9 Dec log, as 20245 with the test branch's unmeasured savings on (one-push wall pick, pollenGateClearEmptyS 0.7, holdFeedForNectarS 2.5, the super pick's 0.8 s end), guard off. Best case, 40 seeds."
+    "SimBranchNote": "Run on claude/r-solo-3tip-test after merging claude/sim-times-match-logs: the simulator whose steps match the 9 Dec log, as 20245 with the test branch's unmeasured savings on (one-push wall pick, pollenGateClearEmptyS 0.7, holdFeedForNectarS 2.5, the super pick's 0.8 s end), guard off. Best case, 40 seeds.",
+    "SimRunTag": "best case, 20245, savings on, 9 Dec evening"
   },
   "humanAimRolls": "32.1,17,109|8,98.3|24|facing;32.1,17,109|8,98.3|24|facing",
   "robot": "20245",
