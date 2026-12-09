@@ -21,7 +21,7 @@ public final class RSolo3TIPAuto {
     public static final String SOURCE = "r-solo-3tip.pp";
 
     /** When the .pp was saved, Michigan time (empty if unknown); the OpMode's name on the Driver Station ends with it. */
-    public static final String SAVED = "12-08|10:56PM";
+    public static final String SAVED = "12-08|11:06PM";
 
     /** Registered robot commands this Auto uses; checked when the OpMode initialises. */
     public static final String[] COMMANDS = {"CallNectar", "CatchNectar", "GardenGather", "LaunchAll", "LaunchAllAimed", "PickFlower", "SpinUp"};
@@ -190,8 +190,8 @@ public final class RSolo3TIPAuto {
                                                                                                 kit.path("NECTAR_RIGHT_CATCH: turn the intake to the LOADING ZONE", nectarRightCatchTurnTheIntakeToTheLoadingZone, 0.3),
                                                                                                 kit.commandAwayFromPark("LaunchAllAimed"),
                                                                                                 kit.command("CallNectar"),
-                                                                                                kit.firstOf("Catch both NECTARs: intake on until 27.5 s", kit.command("CatchNectar"),
-                                                                                                        kit.atMatchSeconds(27.5)),
+                                                                                                kit.firstOf("Catch both NECTARs: intake on until 27.4 s", kit.command("CatchNectar"),
+                                                                                                        kit.atMatchSeconds(27.4)),
                                                                                                 kit.firstOf("RIGHT still up? (fire the NECTARs at RIGHT)",
                                                                                                         kit.when("CellLastSeenUp").then(
                                                                                                                 kit.guarded("If CellLastSeenUp", nectarRightCatchToRightParkWallPath, 2.7,
