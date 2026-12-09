@@ -301,13 +301,13 @@ public class LaunchCardsGateBeamTest {
         cards.volleyCallsNectar(true);
         blockedUntil = 1.6;
         oneShotAt = 0.5;
-        fourShotsAt = 1.95;            // the volley's own end
+        fourShotsAt = 1.96;            // the volley's own end, on the test's 20 ms loop
         nectarFrom = 2.6;              // the roll arrives, and is out of the lane by 3.2 s
         nectarUntil = 3.2;
         double ended = runToEnd(cards.launchAll(), 8);
         assertEquals("0.8 s after the NECTAR was last seen", 4.0, ended, 0.05);
         assertEquals("one feed, one gate", 1, count("feed"));
-        assertEquals(java.util.Arrays.asList("light@0.50", "boost@1.95"), lightsAndBoosts());
+        assertEquals(java.util.Arrays.asList("light@0.50", "boost@1.96"), lightsAndBoosts());
         assertNotNull(notes.toString(), note("the gate stays open for the NECTAR"));
         assertNotNull(notes.toString(), note("which came through"));
     }
