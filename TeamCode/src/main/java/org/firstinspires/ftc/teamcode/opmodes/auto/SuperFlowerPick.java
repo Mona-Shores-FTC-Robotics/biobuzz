@@ -1,0 +1,82 @@
+package org.firstinspires.ftc.teamcode.opmodes.auto;
+
+import com.pedropathing.ivy.Command;
+import com.pedropathing.ivy.CommandBuilder;
+
+import org.firstinspires.ftc.teamcode.Robot;
+import org.firstinspires.ftc.teamcode.controls.MatchSetup;
+import org.firstinspires.ftc.teamcode.opmodes.FlowerVolley;
+import org.firstinspires.ftc.teamcode.util.Alliance;
+
+import java.util.function.Consumer;
+import java.util.function.DoubleSupplier;
+
+/**
+ * An Auto's {@code PickFlowerLaunch}, the super FLOWER pick (mentor, 9 Dec 2026): from the SCORING FLOWER's pick
+ * spot with a load aboard, the pick goes in, stick down, and stays against the FLOWER while the turret, aimed at the
+ * CELL at the robot's end, fires the load and the FLOWER's pieces stream in behind it: eight in one feed, the robot
+ * never moving off the FLOWER. Then the pick backs out, stick up, as any pick.
+ *
+ * <p>The pick and the gate are {@link FlowerVolley}'s (fire all eight); the turret is {@link AimedVolley}'s, the
+ * same aim as {@code LaunchAllAimed}. The intake obeys the full lane, as the driver's does in the TeleOp: with the
+ * load aboard it holds, and once the feed starts emptying the lane it runs (the staying pick never takes in past
+ * full; its approach is {@code FlowerPicker.approachKeepingFull}). The wrong-NECTAR gate rule is the feed gate's own
+ * ({@code FeedGateSubsystem}), whoever feeds.
+ *
+ * <p>It does not start, and the card ends at once with the load kept, without a referenced pose or an alliance
+ * ({@link AimedVolley#refusal()}), or where {@link FlowerVolley} refuses (no FLOWER in reach on our side, or one
+ * whose CELL is too far off square: only the SCORING FLOWER is in). A turret that cannot aim fires nothing: it would
+ * point at nobody's choice from a FLOWER.
+ */
+final class SuperFlowerPick {
+
+    private SuperFlowerPick() {}
+
+    /**
+     * The card. {@code feeding} is set while the gate is open, so the Auto's time limits wait for the feed
+     * ({@code AutoRegistry.holdTimeLimitsWhile}), as a {@code LaunchAll}'s do.
+     *
+     * @param matchSeconds seconds since the Auto's PLAY, NaN before it
+     */
+    static Command command(Robot robot, MatchSetup setup, DoubleSupplier matchSeconds, Consumer<String> note,
+                           boolean[] feeding) {
+        final AimedVolley aim = new AimedVolley(robot, setup, matchSeconds);
+        final FlowerVolley volley = new FlowerVolley(robot, text -> {
+            if (note != null) note.accept(text);
+        });
+        final boolean[] refused = new boolean[1];
+        return new CommandBuilder()
+                .setStart(() -> {
+                    refused[0] = false;
+                    feeding[0] = false;
+                    aim.start();
+                    String why = aim.refusal();
+                    if (why == null && !aim.aim()) why = "the turret cannot aim at the CELL from the FLOWER";
+                    if (why == null) why = volley.start(alliance(setup), 0.0);
+                    if (why != null) {
+                        refused[0] = true;
+                        if (note != null) note.accept("PickFlowerLaunch: not starting, " + why + "; the load stays aboard");
+                    }
+                })
+                .setExecute(() -> {
+                    if (refused[0]) return;
+                    aim.aim();
+                    volley.update();
+                    // FlowerVolley opens the gate once; the feeder is kept feeding while it stays open (as Basic Drive does).
+                    feeding[0] = volley.feeding();
+                    if (feeding[0]) robot.feeder.feed();
+                })
+                .setDone(() -> refused[0] || !volley.active())
+                .setEnd(end -> {
+                    feeding[0] = false;
+                    if (volley.active()) volley.cancel();
+                    aim.done();
+                    if (note != null && !refused[0]) note.accept("PickFlowerLaunch: " + volley.line());
+                });
+    }
+
+    private static Alliance alliance(MatchSetup setup) {
+        Alliance alliance = setup == null ? null : setup.alliance();
+        return alliance == null ? Alliance.UNKNOWN : alliance;
+    }
+}

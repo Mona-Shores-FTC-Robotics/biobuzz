@@ -32,7 +32,8 @@ import java.util.Map;
  * CELL only. An aimed volley may also be fired from the Auto's start, a named spot too (mentor, 6 Dec 2026:
  * R-Solo's preloads from RIGHT_START), its aim inside the arc with margin; the frame check does not apply there. A second exception is {@code LaunchOneAimed} (mentor, 28 Nov 2026): one piece, turret-aimed, from a
  * named spot whose heading need not aim a locked turret, as long as the aim is inside the firing arc with margin
- * ({@code AutoLaunchSpots.aimedShotProblem}).
+ * ({@code AutoLaunchSpots.aimedShotProblem}). A third is {@code PickFlowerLaunch}, the super FLOWER pick (mentor,
+ * 9 Dec 2026): fired from the SCORING FLOWER it picks, so only from {@code SCORING_FLOWER_STAGING}.
  */
 public class AutoVolleySpotsTest {
 
@@ -122,6 +123,12 @@ public class AutoVolleySpotsTest {
                         elsewhere.add(name + " (" + x + ", " + y + ") LaunchAllAimed is fired only from a named spot");
                     } else if (aimedProblem() != null) {
                         elsewhere.add(name + " (" + x + ", " + y + ") LaunchAllAimed " + aimedProblem());
+                    }
+                } else if ("action".equals(kind) && "PickFlowerLaunch".equals(card.get("name"))) {
+                    // The super FLOWER pick (SuperFlowerPick) fires from the SCORING FLOWER it picks, turret-aimed: only
+                    // from its pick spot, where FlowerVolley's range and off-square checks were made.
+                    if (!"SCORING_FLOWER_STAGING".equals(spot)) {
+                        elsewhere.add(name + " (" + x + ", " + y + ") PickFlowerLaunch is fired only from SCORING_FLOWER_STAGING");
                     }
                 } else if ("action".equals(kind) && "LaunchOneAimed".equals(card.get("name"))) {
                     String problem = aimedProblem();

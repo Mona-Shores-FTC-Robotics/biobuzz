@@ -235,6 +235,16 @@ public final class AutoRegistration {
     public static final double GARDEN_GATHER_TYPICAL_S = 3.0;
 
     /**
+     * {@code PickFlowerLaunch} (the super FLOWER pick, {@link SuperFlowerPick}) from its card's start to its last ball
+     * out, seconds: the push to the FLOWER (about 1.0) and eight balls in one feed, the first about 0.75 s after the
+     * gate and one about every 0.45 s after it ({@link AimedVolley#FIRST_BALL_S}, {@link AimedVolley#NEXT_BALL_S}):
+     * 1.0 + 0.75 + 7 x 0.45 = 4.9. An estimate until a run on the robot measures it (mentor, 9 Dec 2026).
+     */
+    public static final double PICK_FLOWER_LAUNCH_LAST_PIECE_S = 4.9;
+    /** {@code PickFlowerLaunch}'s whole card: its last piece out, then the back-out (about 0.6), seconds. An estimate. */
+    public static final double PICK_FLOWER_LAUNCH_TYPICAL_S = 5.5;
+
+    /**
      * The TIP lag a partner wait allows: seconds from the partner's last ball leaving its launcher to
      * our camera reading the CELL up, added to the partner's last shot
      * ({@link #partnerWaitUntilS}). It is a give-up limit, not a prediction: the wait ends the moment
@@ -302,10 +312,13 @@ public final class AutoRegistration {
                         // (LaunchCards.callNectarAtShot; mentor, 7 Dec 2026, L-NoCross).
                         .onCallNectar(() -> robot.indicator.nectarCue(true));
         final AutoRegistry registry = new AutoRegistry();
+        // The super FLOWER pick's gate (SuperFlowerPick): open while its eight are fed.
+        final boolean[] superPickFeeding = new boolean[1];
         return registry
                 // A step's time limit never cuts a feed: it guards the wait for spin-up only, and the
-                // feed runs LaunchCards' set time (one number to tune, not one per step).
-                .holdTimeLimitsWhile(() -> launch != null && launch.feeding())
+                // feed runs LaunchCards' set time (one number to tune, not one per step). The super
+                // FLOWER pick's feed is held the same way.
+                .holdTimeLimitsWhile(() -> launch != null && launch.feeding() || superPickFeeding[0])
                 // Each volley hears whether a CallNectar is drawn right after it (AutoKit), so it can call the
                 // NECTAR itself at its Nth ball and boost a ball past its count (LaunchCards).
                 .onVolleyCallsNectar(on -> {
@@ -339,6 +352,15 @@ public final class AutoRegistration {
                 // (FlowerPicker.Retry, registry.grantGrabSeconds).
                 .grab("PickFlower", PICK_FLOWER_TYPICAL_S, () -> FlowerPicker.command(robot, note, registry::grantGrabSeconds),
                         robot == null ? null : FlowerPicker.approach(robot, note))
+                // ---- real: the super FLOWER pick (mentor, 9 Dec 2026), the Visualizer's "Pick+launch": from the
+                // SCORING FLOWER's pick spot with a load aboard, the pick stays against the FLOWER while the turret
+                // fires the load and the FLOWER's four stream in behind it, eight in one feed, then backs out
+                // (SuperFlowerPick, FlowerVolley). A volley, so the endgame guard plans it and goes for it when its
+                // last piece is out by 30 s. The drive before it lowers the stick on the way in, the intake obeying
+                // the full lane (FlowerPicker.approachKeepingFull), so the load aboard takes no fifth.
+                .volley("PickFlowerLaunch", PICK_FLOWER_LAUNCH_TYPICAL_S, PICK_FLOWER_LAUNCH_LAST_PIECE_S,
+                        () -> SuperFlowerPick.command(robot, setup, matchSeconds, note, superPickFeeding),
+                        robot == null ? null : FlowerPicker.approachKeepingFull(robot, note))
                 // ---- real: the GARDEN gather, the same routine as the driver's GARDEN gather button. It drives in
                 // onto the side wall from wherever the card is called, down it into the corner and back to where
                 // the press ended (GrabRoutine's contract), the FLOWER stick up and the corner wheels raking. No approach.

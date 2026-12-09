@@ -585,7 +585,16 @@ public final class FlowerPicker extends GrabRoutine {
      * stick comes back up.
      */
     public static AutoRegistry.Approach approach(Robot robot, Consumer<String> event) {
-        return new Approach(robot, event);
+        return new Approach(robot, event, autoIgnoresFull);
+    }
+
+    /**
+     * {@link #approach}, for a pick that fires while it picks (an Auto's {@code PickFlowerLaunch},
+     * {@link FlowerVolley}): the intake obeys the full lane, as the TeleOp's does, so a robot that
+     * arrives with four takes nothing more until its feed starts emptying the lane.
+     */
+    public static AutoRegistry.Approach approachKeepingFull(Robot robot, Consumer<String> event) {
+        return new Approach(robot, event, false);
     }
 
     private static final class Approach implements AutoRegistry.Approach {
@@ -594,10 +603,13 @@ public final class FlowerPicker extends GrabRoutine {
         /** The FLOWER the pick after this drive will go for, from where the drive ends; null for none. */
         private Flower flower;
         private boolean lowered;
+        /** The intake takes in past a full lane ({@link #autoIgnoresFull}); false, it obeys it. */
+        private final boolean pastFull;
 
-        Approach(Robot robot, Consumer<String> event) {
+        Approach(Robot robot, Consumer<String> event, boolean pastFull) {
             this.robot = robot;
             this.event = event;
+            this.pastFull = pastFull;
         }
 
         @Override
@@ -611,7 +623,7 @@ public final class FlowerPicker extends GrabRoutine {
             if (lowered || flower == null || !lowerOnApproach(flower, pose, remainingIn)) return;
             lowered = true;
             robot.flowerStick.extend();
-            if (autoIgnoresFull) robot.intake.intakePastFull();
+            if (pastFull) robot.intake.intakePastFull();
             else robot.intake.intake();
             event.accept(String.format(Locale.US, "FLOWER pick: stick down on the drive in, %.1f in to go", remainingIn));
         }
@@ -758,9 +770,14 @@ public final class FlowerPicker extends GrabRoutine {
         else robot.intake.intake();
     }
 
-    /** This pick takes in past a full lane: an Auto's, with {@link #autoIgnoresFull} on. */
+    /**
+     * This pick takes in past a full lane: an Auto's, with {@link #autoIgnoresFull} on, but never one that
+     * stays to fire ({@link #staying}, {@link FlowerVolley}): with a load aboard that would take a fifth piece
+     * in. That pick's intake obeys the full lane, as the TeleOp's does: held while the lane is full, running
+     * once the feed empties it (mentor, 9 Dec 2026: the TeleOp's super pick works this way).
+     */
     private boolean ignoresFull() {
-        return inAuto() && autoIgnoresFull;
+        return inAuto() && autoIgnoresFull && stay == null;
     }
 
     /** A stick already down (lowered on the drive in, or by the driver) has had its time since it was asked out. */

@@ -205,7 +205,7 @@ frame inside the field and short of the centre line; the Visualizer aims a spot 
 is made or moved). **Turret-aimed** (`LaunchAllAimed`, `LaunchOneAimed`; `AimedVolley`, the TeleOp's
 `TurretAimer`, at the near CELL only): any named spot whose heading keeps that CELL inside the firing arc
 (`TurretArc`) by 5 degrees, the frame inside the field and short of the centre line
-(`AutoLaunchSpots.aimedShotProblem`). Never from one of the old Square spots (`LaunchSpots`, kept as field
+(`AutoLaunchSpots.aimedShotProblem`). `PickFlowerLaunch`, the super FLOWER pick (`SuperFlowerPick` running `FlowerVolley`; mentor, 9 Dec 2026), fires only from `SCORING_FLOWER_STAGING`: the pick stays against the FLOWER while the turret fires the load and the FLOWER's four stream in behind it, eight in one feed, then backs out; a volley to the guard, its feed holding time limits as `LaunchAll`'s; a staying pick's intake obeys the full lane, as the TeleOp's does, where an Auto's plain pick takes in past it (`FlowerPicker.autoIgnoresFull`). Never from one of the old Square spots (`LaunchSpots`, kept as field
 facts, no longer driven to); `AutoVolleySpotsTest` fails an Auto that launches anywhere else. An aimed shot keeps two safeguards:
 with no referenced pose it does not fire, and a turret locked forward or that dropped its hold fires from home
 only where home points at the CELL within 3 degrees (a spot that also aims a locked turret); anywhere else the
