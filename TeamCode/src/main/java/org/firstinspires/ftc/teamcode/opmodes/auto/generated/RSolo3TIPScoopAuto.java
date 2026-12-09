@@ -21,7 +21,7 @@ public final class RSolo3TIPScoopAuto {
     public static final String SOURCE = "r-solo-3tip-scoop.pp";
 
     /** When the .pp was saved, Michigan time (empty if unknown); the OpMode's name on the Driver Station ends with it. */
-    public static final String SAVED = "12-09|7:40AM";
+    public static final String SAVED = "12-09|2:13PM";
 
     /** Registered robot commands this Auto uses; checked when the OpMode initialises. */
     public static final String[] COMMANDS = {"GardenGather", "LaunchAllAimed", "PickFlower", "PickFlowerLaunch", "SpinUp"};
@@ -92,28 +92,29 @@ public final class RSolo3TIPScoopAuto {
         Pose gardenLookParkControl3 = p.of(14, 72, 0);
         Pose gardenLookParkSegment1Heading = p.of(14.5, 92.5, 30);
         Pose gardenLookParkSegment2Start = p.of(14.5, 92.5, 30);
+        Pose gardenLookBackToLeftAutoOffsetNoCameraFinishTip2Control1 = p.of(20, 55, 0);
+        Pose gardenLookBackToLeftAutoOffsetNoCameraFinishTip2Control2 = p.of(28, 98, 0);
+        Pose gardenLookBackToLeftAutoOffsetNoCameraFinishTip2Segment1Heading = p.of(40.7, 121.1, 30);
+        Pose gardenLookBackToLeftAutoOffsetNoCameraFinishTip2Segment2Start = p.of(40.7, 121.1, 30);
+        Pose leftAutoOffsetToRightParkWallControl1 = p.of(38, 103, 0);
+        Pose leftAutoOffsetToRightParkWallControl2 = p.of(27, 91, 0);
+        Pose leftAutoOffsetToRightParkWallSegment1Start = p.of(14.5, 92.5, 298.7);
         Pose gardenLookToWallOnOntoTheAudienceWallIntakeAlongItSegment1Start = p.of(20, 8.6, 30);
         Pose wallScoopEndToRightParkWallControl1 = p.of(40, 30, 0);
         Pose wallScoopEndToRightParkWallControl2 = p.of(18, 60, 0);
         Pose wallScoopEndToRightParkWallControl3 = p.of(14, 74, 0);
         Pose wallScoopEndToRightParkWallSegment1Heading = p.of(14.5, 92.5, 0);
         Pose wallScoopEndToRightParkWallSegment2Start = p.of(14.5, 92.5, 0);
-        Pose gardenLookToWallOnOntoTheAudienceWallIntakeAlongIt_2Segment1Start = p.of(20, 8.6, 30);
-        Pose wallScoopEndToRightParkWall_2Control1 = p.of(40, 30, 0);
-        Pose wallScoopEndToRightParkWall_2Control2 = p.of(18, 60, 0);
-        Pose wallScoopEndToRightParkWall_2Control3 = p.of(14, 74, 0);
-        Pose wallScoopEndToRightParkWall_2Segment1Heading = p.of(14.5, 92.5, 0);
-        Pose wallScoopEndToRightParkWall_2Segment2Start = p.of(14.5, 92.5, 0);
         Pose gardenLookBackToLeftAutoOffsetTip2ShortControl1 = p.of(20, 55, 0);
         Pose gardenLookBackToLeftAutoOffsetTip2ShortControl2 = p.of(28, 98, 0);
         Pose gardenLookBackToLeftAutoOffsetTip2ShortSegment1Heading = p.of(40.7, 121.1, 30);
         Pose gardenLookBackToLeftAutoOffsetTip2ShortSegment2Start = p.of(40.7, 121.1, 30);
-        Pose leftAutoOffsetToRightParkWallControl1 = p.of(38, 103, 0);
-        Pose leftAutoOffsetToRightParkWallControl2 = p.of(27, 91, 0);
-        Pose leftAutoOffsetToRightParkWallSegment1Start = p.of(14.5, 92.5, 298.7);
         Pose leftAutoOffsetToRightParkWall_2Control1 = p.of(38, 103, 0);
         Pose leftAutoOffsetToRightParkWall_2Control2 = p.of(27, 91, 0);
         Pose leftAutoOffsetToRightParkWall_2Segment1Start = p.of(14.5, 92.5, 298.7);
+        Pose leftAutoOffsetToRightParkWall_3Control1 = p.of(38, 103, 0);
+        Pose leftAutoOffsetToRightParkWall_3Control2 = p.of(27, 91, 0);
+        Pose leftAutoOffsetToRightParkWall_3Segment1Start = p.of(14.5, 92.5, 298.7);
         Pose scoringFlowerStagingToRightParkWallControl1 = p.of(38, 121, 0);
         Pose scoringFlowerStagingToRightParkWallControl2 = p.of(32.5, 106, 0);
         Pose scoringFlowerStagingToRightParkWallControl3 = p.of(32.5, 86, 0);
@@ -132,15 +133,14 @@ public final class RSolo3TIPScoopAuto {
         Path soloGardenWallPark = Paths.curve(soloGardenWall, soloGardenWallParkControl1, soloGardenWallParkControl2, soloGardenWallParkControl3, soloGardenWallParkControl4, rightParkWall).heading(Interpolator.piecewise().until(0.3, Interpolator.linear(rightParkWall, rightParkWall)).until(1, Interpolator.constant(rightParkWall)));
         Path soloGardenWallToGardenLookOffTheWallRoundToFaceRight = Paths.curve(soloGardenWall, soloGardenWallToGardenLookOffTheWallRoundToFaceRightControl1, gardenLook).heading(Interpolator.piecewise().until(0.1, Interpolator.constant(soloGardenWallToGardenLookOffTheWallRoundToFaceRightSegment1Heading)).until(0.95, Interpolator.linear(soloGardenWallToGardenLookOffTheWallRoundToFaceRightSegment2Start, gardenLook)).until(1, Interpolator.constant(gardenLook)));
         Path gardenLookPark = Paths.curve(gardenLook, gardenLookParkControl1, gardenLookParkControl2, gardenLookParkControl3, rightParkWall).heading(Interpolator.piecewise().until(0.3, Interpolator.constant(gardenLookParkSegment1Heading)).until(0.9, Interpolator.linear(gardenLookParkSegment2Start, rightParkWall)).until(1, Interpolator.constant(rightParkWall)));
+        Path gardenLookBackToLeftAutoOffsetNoCameraFinishTip2 = Paths.curve(gardenLook, gardenLookBackToLeftAutoOffsetNoCameraFinishTip2Control1, gardenLookBackToLeftAutoOffsetNoCameraFinishTip2Control2, leftAutoOffset).heading(Interpolator.piecewise().until(0.1, Interpolator.constant(gardenLookBackToLeftAutoOffsetNoCameraFinishTip2Segment1Heading)).until(0.8, Interpolator.linear(gardenLookBackToLeftAutoOffsetNoCameraFinishTip2Segment2Start, leftAutoOffset)).until(1, Interpolator.constant(leftAutoOffset)));
+        Path leftAutoOffsetToRightParkWall = Paths.curve(leftAutoOffset, leftAutoOffsetToRightParkWallControl1, leftAutoOffsetToRightParkWallControl2, rightParkWall).heading(Interpolator.piecewise().until(0.7, Interpolator.linear(leftAutoOffsetToRightParkWallSegment1Start, rightParkWall)).until(1, Interpolator.constant(rightParkWall)));
         Path gardenLookToWallOnOntoTheAudienceWallIntakeAlongIt = Paths.line(gardenLook, wallOn).heading(Interpolator.piecewise().until(0.7, Interpolator.linear(gardenLookToWallOnOntoTheAudienceWallIntakeAlongItSegment1Start, wallOn)).until(1, Interpolator.constant(wallOn)));
         Path wallOnToWallScoopEndTheScoopAlongTheAudienceWallIntakeFirst = Paths.line(wallOn, wallScoopEnd).linear(wallOn, wallScoopEnd);
         Path wallScoopEndToRightParkWall = Paths.curve(wallScoopEnd, wallScoopEndToRightParkWallControl1, wallScoopEndToRightParkWallControl2, wallScoopEndToRightParkWallControl3, rightParkWall).heading(Interpolator.piecewise().until(0.15, Interpolator.constant(wallScoopEndToRightParkWallSegment1Heading)).until(0.85, Interpolator.linear(wallScoopEndToRightParkWallSegment2Start, rightParkWall)).until(1, Interpolator.constant(rightParkWall)));
-        Path gardenLookToWallOnOntoTheAudienceWallIntakeAlongItPath = Paths.line(gardenLook, wallOn).heading(Interpolator.piecewise().until(0.7, Interpolator.linear(gardenLookToWallOnOntoTheAudienceWallIntakeAlongIt_2Segment1Start, wallOn)).until(1, Interpolator.constant(wallOn)));
-        Path wallOnToWallScoopEndTheScoopAlongTheAudienceWallIntakeFirstPath = Paths.line(wallOn, wallScoopEnd).linear(wallOn, wallScoopEnd);
-        Path wallScoopEndToRightParkWallPath = Paths.curve(wallScoopEnd, wallScoopEndToRightParkWall_2Control1, wallScoopEndToRightParkWall_2Control2, wallScoopEndToRightParkWall_2Control3, rightParkWall).heading(Interpolator.piecewise().until(0.15, Interpolator.constant(wallScoopEndToRightParkWall_2Segment1Heading)).until(0.85, Interpolator.linear(wallScoopEndToRightParkWall_2Segment2Start, rightParkWall)).until(1, Interpolator.constant(rightParkWall)));
         Path gardenLookBackToLeftAutoOffsetTip2Short = Paths.curve(gardenLook, gardenLookBackToLeftAutoOffsetTip2ShortControl1, gardenLookBackToLeftAutoOffsetTip2ShortControl2, leftAutoOffset).heading(Interpolator.piecewise().until(0.1, Interpolator.constant(gardenLookBackToLeftAutoOffsetTip2ShortSegment1Heading)).until(0.8, Interpolator.linear(gardenLookBackToLeftAutoOffsetTip2ShortSegment2Start, leftAutoOffset)).until(1, Interpolator.constant(leftAutoOffset)));
-        Path leftAutoOffsetToRightParkWall = Paths.curve(leftAutoOffset, leftAutoOffsetToRightParkWallControl1, leftAutoOffsetToRightParkWallControl2, rightParkWall).heading(Interpolator.piecewise().until(0.7, Interpolator.linear(leftAutoOffsetToRightParkWallSegment1Start, rightParkWall)).until(1, Interpolator.constant(rightParkWall)));
         Path leftAutoOffsetToRightParkWallPath = Paths.curve(leftAutoOffset, leftAutoOffsetToRightParkWall_2Control1, leftAutoOffsetToRightParkWall_2Control2, rightParkWall).heading(Interpolator.piecewise().until(0.7, Interpolator.linear(leftAutoOffsetToRightParkWall_2Segment1Start, rightParkWall)).until(1, Interpolator.constant(rightParkWall)));
+        Path leftAutoOffsetToRightParkWallPath2 = Paths.curve(leftAutoOffset, leftAutoOffsetToRightParkWall_3Control1, leftAutoOffsetToRightParkWall_3Control2, rightParkWall).heading(Interpolator.piecewise().until(0.7, Interpolator.linear(leftAutoOffsetToRightParkWall_3Segment1Start, rightParkWall)).until(1, Interpolator.constant(rightParkWall)));
         Path scoringFlowerStagingToRightParkWall = Paths.curve(scoringFlowerStaging, scoringFlowerStagingToRightParkWallControl1, scoringFlowerStagingToRightParkWallControl2, scoringFlowerStagingToRightParkWallControl3, scoringFlowerStagingToRightParkWallControl4, scoringFlowerStagingToRightParkWallControl5, scoringFlowerStagingToRightParkWallControl6, scoringFlowerStagingToRightParkWallControl7, rightParkWall).heading(Interpolator.piecewise().until(0.2, Interpolator.linear(scoringFlowerStagingToRightParkWallSegment1Start, rightParkWall)).until(1, Interpolator.constant(rightParkWall)));
 
         return kit.sequence(
@@ -155,33 +155,31 @@ public final class RSolo3TIPScoopAuto {
                                 kit.path("SCORING_FLOWER_STAGING to SOLO_GARDEN_WALL (down the lane)", scoringFlowerStagingToSoloGardenWallDownTheLane, 3.2, soloGardenWallPark, 2.7),
                                 kit.command("GardenGather", 5.5),
                                 kit.path("SOLO_GARDEN_WALL to GARDEN_LOOK (off the wall, round to face RIGHT)", soloGardenWallToGardenLookOffTheWallRoundToFaceRight, 1, gardenLookPark, 2.6),
-                                kit.firstOf("No camera? (cannot look: go on as if TIP 2 is in)",
+                                kit.firstOf("No camera? (cannot look: back to LEFT and fire, no CELL check)",
                                         kit.when("CameraBlind").then(
-                                                kit.guarded("If CameraBlind", wallScoopEndToRightParkWall, 2.9,
+                                                kit.guarded("If CameraBlind", leftAutoOffsetToRightParkWall, 1.9,
+                                                        kit.path("GARDEN_LOOK back to LEFT_AUTO_OFFSET (no camera: finish TIP 2)", gardenLookBackToLeftAutoOffsetNoCameraFinishTip2, 3.2),
                                                         kit.commandAwayFromPark("LaunchAllAimed"),
-                                                        kit.path("GARDEN_LOOK to WALL_ON: onto the audience wall, intake along it", gardenLookToWallOnOntoTheAudienceWallIntakeAlongIt, 1),
-                                                        kit.path("WALL_ON to WALL_SCOOP_END: the scoop along the audience wall, intake first", wallOnToWallScoopEndTheScoopAlongTheAudienceWallIntakeFirst, 1.7),
-                                                        kit.commandAwayFromPark("LaunchAllAimed"),
-                                                        kit.path("WALL_SCOOP_END to RIGHT_PARK_WALL", wallScoopEndToRightParkWall, 2.9))),
+                                                        kit.path("LEFT_AUTO_OFFSET to RIGHT_PARK_WALL", leftAutoOffsetToRightParkWall, 1.9))),
                                         kit.afterMs(20).then(
                                                 kit.firstOf("RIGHT up? (TIP 2 in)",
                                                         kit.when("RightCellUp").then(
-                                                                kit.guarded("If RightCellUp", wallScoopEndToRightParkWallPath, 2.9,
+                                                                kit.guarded("If RightCellUp", wallScoopEndToRightParkWall, 2.9,
                                                                         kit.commandAwayFromPark("LaunchAllAimed"),
-                                                                        kit.path("GARDEN_LOOK to WALL_ON: onto the audience wall, intake along it", gardenLookToWallOnOntoTheAudienceWallIntakeAlongItPath, 1),
-                                                                        kit.path("WALL_ON to WALL_SCOOP_END: the scoop along the audience wall, intake first", wallOnToWallScoopEndTheScoopAlongTheAudienceWallIntakeFirstPath, 1.7),
+                                                                        kit.path("GARDEN_LOOK to WALL_ON: onto the audience wall, intake along it", gardenLookToWallOnOntoTheAudienceWallIntakeAlongIt, 1),
+                                                                        kit.path("WALL_ON to WALL_SCOOP_END: the scoop along the audience wall, intake first", wallOnToWallScoopEndTheScoopAlongTheAudienceWallIntakeFirst, 1.7),
                                                                         kit.commandAwayFromPark("LaunchAllAimed"),
-                                                                        kit.path("WALL_SCOOP_END to RIGHT_PARK_WALL", wallScoopEndToRightParkWallPath, 2.9))),
+                                                                        kit.path("WALL_SCOOP_END to RIGHT_PARK_WALL", wallScoopEndToRightParkWall, 2.9))),
                                                         kit.afterMs(400).then(
                                                                 kit.path("GARDEN_LOOK back to LEFT_AUTO_OFFSET (TIP 2 short)", gardenLookBackToLeftAutoOffsetTip2Short, 3.2),
                                                                 kit.firstOf("LEFT still up?",
                                                                         kit.when("CellUp").then(
-                                                                                kit.guarded("If CellUp", leftAutoOffsetToRightParkWall, 1.9,
+                                                                                kit.guarded("If CellUp", leftAutoOffsetToRightParkWallPath, 1.9,
                                                                                         kit.commandAwayFromPark("LaunchAllAimed"),
-                                                                                        kit.path("LEFT_AUTO_OFFSET to RIGHT_PARK_WALL", leftAutoOffsetToRightParkWall, 1.9))),
+                                                                                        kit.path("LEFT_AUTO_OFFSET to RIGHT_PARK_WALL", leftAutoOffsetToRightParkWallPath, 1.9))),
                                                                         kit.afterMs(750).then(
-                                                                                kit.guarded("Timed out", leftAutoOffsetToRightParkWallPath, 1.9,
-                                                                                        kit.path("LEFT_AUTO_OFFSET to RIGHT_PARK_WALL", leftAutoOffsetToRightParkWallPath, 1.9))))))))),
+                                                                                kit.guarded("Timed out", leftAutoOffsetToRightParkWallPath2, 1.9,
+                                                                                        kit.path("LEFT_AUTO_OFFSET to RIGHT_PARK_WALL", leftAutoOffsetToRightParkWallPath2, 1.9))))))))),
                         kit.afterMs(750).then(
                                 kit.guarded("Timed out", scoringFlowerStagingToRightParkWall, 2.9,
                                         kit.path("SCORING_FLOWER_STAGING to RIGHT_PARK_WALL", scoringFlowerStagingToRightParkWall, 2.9)))));

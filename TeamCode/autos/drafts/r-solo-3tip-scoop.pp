@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "timestamp": "2026-12-09T12:40:47.000Z",
+  "timestamp": "2026-12-09T19:13:05.000Z",
   "startPoint": {
     "x": 55.6,
     "y": 7.7,
@@ -899,7 +899,7 @@
       }
     },
     {
-      "id": "link-42",
+      "id": "link-41",
       "name": "Link (never driven)",
       "color": "#6b7280",
       "kind": "atomic",
@@ -914,9 +914,9 @@
       }
     },
     {
-      "id": "l-43",
+      "id": "l-42",
       "color": "#4e79a7",
-      "name": "GARDEN_LOOK to WALL_ON: onto the audience wall, intake along it",
+      "name": "GARDEN_LOOK back to LEFT_AUTO_OFFSET (no camera: finish TIP 2)",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
@@ -924,37 +924,56 @@
       "waitAfterName": "",
       "kind": "atomic",
       "endPoint": {
-        "x": 20.0,
-        "y": 8.6
+        "x": 40.7,
+        "y": 121.1
       },
-      "controlPoints": [],
+      "controlPoints": [
+        {
+          "x": 20,
+          "y": 55
+        },
+        {
+          "x": 28,
+          "y": 98
+        }
+      ],
       "heading": {
         "type": "piecewise",
         "startDeg": 30.0,
-        "endDeg": 0.0,
+        "endDeg": 298.7,
         "degrees": 0,
         "reverse": false,
         "piecewiseHeading": {
           "segments": [
             {
               "startProgress": 0,
-              "endProgress": 0.7,
+              "endProgress": 0.1,
+              "interpolationType": "constant",
+              "reversed": false,
+              "continueFromPrevious": false,
+              "parameters": {
+                "degrees": 30.0
+              }
+            },
+            {
+              "startProgress": 0.1,
+              "endProgress": 0.8,
               "interpolationType": "linear",
               "reversed": false,
               "continueFromPrevious": false,
               "parameters": {
                 "startDeg": 30.0,
-                "endDeg": 0.0
+                "endDeg": -61.3
               }
             },
             {
-              "startProgress": 0.7,
+              "startProgress": 0.8,
               "endProgress": 1,
               "interpolationType": "constant",
               "reversed": false,
               "continueFromPrevious": false,
               "parameters": {
-                "degrees": 0.0
+                "degrees": 298.7
               }
             }
           ]
@@ -964,28 +983,7 @@
     {
       "id": "l-45",
       "color": "#4e79a7",
-      "name": "WALL_ON to WALL_SCOOP_END: the scoop along the audience wall, intake first",
-      "locked": false,
-      "waitBeforeMs": 0,
-      "waitAfterMs": 0,
-      "waitBeforeName": "",
-      "waitAfterName": "",
-      "kind": "atomic",
-      "endPoint": {
-        "x": 54.0,
-        "y": 8.6
-      },
-      "controlPoints": [],
-      "heading": {
-        "type": "linear",
-        "startDeg": 0.0,
-        "endDeg": 0.0
-      }
-    },
-    {
-      "id": "l-48",
-      "color": "#4e79a7",
-      "name": "WALL_SCOOP_END to RIGHT_PARK_WALL",
+      "name": "LEFT_AUTO_OFFSET to RIGHT_PARK_WALL",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
@@ -998,21 +996,17 @@
       },
       "controlPoints": [
         {
-          "x": 40,
-          "y": 30
+          "x": 38,
+          "y": 103
         },
         {
-          "x": 18,
-          "y": 60
-        },
-        {
-          "x": 14,
-          "y": 74
+          "x": 27,
+          "y": 91
         }
       ],
       "heading": {
         "type": "piecewise",
-        "startDeg": 0.0,
+        "startDeg": 298.7,
         "endDeg": 270,
         "degrees": 0,
         "reverse": false,
@@ -1020,27 +1014,17 @@
           "segments": [
             {
               "startProgress": 0,
-              "endProgress": 0.15,
-              "interpolationType": "constant",
-              "reversed": false,
-              "continueFromPrevious": false,
-              "parameters": {
-                "degrees": 0.0
-              }
-            },
-            {
-              "startProgress": 0.15,
-              "endProgress": 0.85,
+              "endProgress": 0.7,
               "interpolationType": "linear",
               "reversed": false,
               "continueFromPrevious": false,
               "parameters": {
-                "startDeg": 0.0,
-                "endDeg": -90
+                "startDeg": 298.7,
+                "endDeg": 270
               }
             },
             {
-              "startProgress": 0.85,
+              "startProgress": 0.7,
               "endProgress": 1,
               "interpolationType": "constant",
               "reversed": false,
@@ -1054,7 +1038,7 @@
       }
     },
     {
-      "id": "link-51",
+      "id": "link-48",
       "name": "Link (never driven)",
       "color": "#6b7280",
       "kind": "atomic",
@@ -1069,7 +1053,7 @@
       }
     },
     {
-      "id": "l-52",
+      "id": "l-49",
       "color": "#4e79a7",
       "name": "SCORING_FLOWER_STAGING to RIGHT_PARK_WALL",
       "locked": false,
@@ -1391,11 +1375,11 @@
     },
     {
       "kind": "path",
-      "lineId": "link-42"
+      "lineId": "link-41"
     },
     {
       "kind": "path",
-      "lineId": "l-43"
+      "lineId": "l-42"
     },
     {
       "kind": "path",
@@ -1403,15 +1387,11 @@
     },
     {
       "kind": "path",
-      "lineId": "l-48"
+      "lineId": "link-48"
     },
     {
       "kind": "path",
-      "lineId": "link-51"
-    },
-    {
-      "kind": "path",
-      "lineId": "l-52"
+      "lineId": "l-49"
     }
   ],
   "fieldPoints": [],
@@ -1545,10 +1525,9 @@
       "l-33": "WALL_ON",
       "l-35": "WALL_SCOOP_END",
       "l-38": "RIGHT_PARK_WALL",
-      "l-43": "WALL_ON",
-      "l-45": "WALL_SCOOP_END",
-      "l-48": "RIGHT_PARK_WALL",
-      "l-52": "RIGHT_PARK_WALL"
+      "l-42": "LEFT_AUTO_OFFSET",
+      "l-45": "RIGHT_PARK_WALL",
+      "l-49": "RIGHT_PARK_WALL"
     },
     "cards": [
       {
@@ -1580,7 +1559,7 @@
         "park": false
       },
       {
-        "id": "c-54",
+        "id": "c-51",
         "kind": "firstOf",
         "label": "Super FLOWER pick, blind",
         "rows": [
@@ -1614,9 +1593,9 @@
                 "park": false
               },
               {
-                "id": "c-50",
+                "id": "c-47",
                 "kind": "firstOf",
-                "label": "No camera? (cannot look: go on as if TIP 2 is in)",
+                "label": "No camera? (cannot look: back to LEFT and fire, no CELL check)",
                 "rows": [
                   {
                     "when": [
@@ -1624,31 +1603,20 @@
                     ],
                     "cards": [
                       {
-                        "id": "c-41",
-                        "kind": "action",
-                        "name": "LaunchAllAimed"
+                        "id": "c-43",
+                        "kind": "path",
+                        "lineId": "l-42",
+                        "park": false
                       },
                       {
                         "id": "c-44",
-                        "kind": "path",
-                        "lineId": "l-43",
-                        "park": false
+                        "kind": "action",
+                        "name": "LaunchAllAimed"
                       },
                       {
                         "id": "c-46",
                         "kind": "path",
                         "lineId": "l-45",
-                        "park": false
-                      },
-                      {
-                        "id": "c-47",
-                        "kind": "action",
-                        "name": "LaunchAllAimed"
-                      },
-                      {
-                        "id": "c-49",
-                        "kind": "path",
-                        "lineId": "l-48",
                         "park": true
                       }
                     ]
@@ -1755,9 +1723,9 @@
             "afterMs": 750,
             "cards": [
               {
-                "id": "c-53",
+                "id": "c-50",
                 "kind": "path",
-                "lineId": "l-52",
+                "lineId": "l-49",
                 "park": true
               }
             ]
@@ -1773,8 +1741,8 @@
       "link-21",
       "link-27",
       "link-32",
-      "link-42",
-      "link-51"
+      "link-41",
+      "link-48"
     ],
     "parkFrom": {
       "c-4": "l-5",
