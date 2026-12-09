@@ -41,6 +41,7 @@ import org.firstinspires.ftc.teamcode.subsystems.IntakeSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.LaneFull;
 import org.firstinspires.ftc.teamcode.subsystems.EmptyLight;
 import org.firstinspires.ftc.teamcode.subsystems.GateClearToDip;
+import org.firstinspires.ftc.teamcode.subsystems.GateTrain;
 import org.firstinspires.ftc.teamcode.subsystems.FifthByBeams;
 import org.firstinspires.ftc.teamcode.subsystems.NectarAwareFull;
 import org.firstinspires.ftc.teamcode.subsystems.LaneShadow;
@@ -310,6 +311,10 @@ public abstract class RobotOpMode extends OpMode {
     /** When the light shows the lane empty: only after a feed or an eject emptied it, until a piece comes in. */
     private final EmptyLight emptyLight = new EmptyLight();
     private final GateClearToDip gateClearToDip = new GateClearToDip();
+    private final GateTrain gateTrain = new GateTrain();
+    /** The launcher's counted shots as the gate last opened, for {@link #gateTrain}'s line. */
+    private int shotsAtGateOpen;
+    private boolean gateWasFeeding;
     private boolean loggedShadowUnavailable;
     private boolean loggedFullSpotWrong;
     /** Last logged: the colour sensor read FULL and the lane beam refused it. */
@@ -773,6 +778,19 @@ public abstract class RobotOpMode extends OpMode {
     private void stepGateClearToDip() {
         BeamBreak gate = BeamBreakSubsystem.throatBehindGate ? robot.beams.throat() : null;
         if (gate == null) return;
+        // The train's length past the same beam (GateTrain), log only: balls by feeder travel beside the wheels' count.
+        boolean feeding = robot.feedGate.state() == FeedGateSubsystem.State.FEEDING;
+        if (feeding && !gateWasFeeding) shotsAtGateOpen = robot.launcher.shots();
+        gateWasFeeding = feeding;
+        if (gateTrain.step(System.nanoTime() / 1_000_000L, feeding, gate.blocked(), robot.feeder.surfaceInchesPerSecond())) {
+            log.put("/Beam/GateTrainBlockedS", gateTrain.blockedS());
+            log.put("/Beam/GateTrainIn", gateTrain.travelIn());
+            log.put("/Beam/GateTrainBalls", gateTrain.balls());
+            log.event(String.format(Locale.US, "feed: gate beam blocked %.2f s, %.1f in of feeder travel, %.1f balls by"
+                    + " travel (%d train%s); the wheels counted %d", gateTrain.blockedS(), gateTrain.travelIn(),
+                    gateTrain.balls(), gateTrain.trains(), gateTrain.trains() == 1 ? "" : "s",
+                    robot.launcher.shots() - shotsAtGateOpen));
+        }
         if (gateClearToDip.step(System.nanoTime() / 1_000_000L, robot.feedGate.state() == FeedGateSubsystem.State.FEEDING,
                 gate.blocked(), robot.launcher.shots())) {
             log.put("/Beam/GateClearToDipS", gateClearToDip.gapS());
