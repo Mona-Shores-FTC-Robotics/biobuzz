@@ -297,8 +297,15 @@ public class FlowerPickerTest {
         FlowerPicker.Routine was = FlowerPicker.routine;
         FlowerPicker.routine = FlowerPicker.Routine.FAST;
         try {
-            assertEquals(FlowerPicker.fast.fastDwellMs, FlowerPicker.atFlowerCapMs(), EPS);
-            assertEquals(true, FlowerPicker.fast.fastDwellMs < FlowerPicker.dwell.dwellMs);
+            assertEquals("an Auto's pick is planned on its own dwell", FlowerPicker.fast.autoFastDwellMs,
+                    FlowerPicker.atFlowerCapMs(), EPS);
+            assertEquals("the button keeps its own", FlowerPicker.fast.fastDwellMs, FlowerPicker.fastDwellMsFor(false), EPS);
+            double autoWas = FlowerPicker.fast.autoFastDwellMs;
+            FlowerPicker.fast.autoFastDwellMs = 0;
+            assertEquals("0: the button's dwell in an Auto too", FlowerPicker.fast.fastDwellMs,
+                    FlowerPicker.fastDwellMsFor(true), EPS);
+            FlowerPicker.fast.autoFastDwellMs = autoWas;
+            assertEquals(true, FlowerPicker.fast.autoFastDwellMs < FlowerPicker.dwell.dwellMs);
             assertEquals(1, FlowerPicker.pushesInUse());
             // The stick is clear of the FLOWER 10 in back (1 Dec 2026); it may stay down further to catch a late piece.
             assertEquals("never handed over with the stick still in the FLOWER", true,
@@ -313,7 +320,7 @@ public class FlowerPickerTest {
         FlowerPicker.Routine was = FlowerPicker.routine;
         FlowerPicker.routine = FlowerPicker.Routine.FAST_PLUS;
         try {
-            assertEquals("planned as FAST: one push, FAST's dwell", FlowerPicker.fast.fastDwellMs,
+            assertEquals("planned as FAST: one push, FAST's dwell in an Auto", FlowerPicker.fast.autoFastDwellMs,
                     FlowerPicker.atFlowerCapMs(), EPS);
             assertEquals(1, FlowerPicker.pushesInUse());
             assertEquals("a full lane ends the one dwell at once", 0.0, FlowerPicker.fullEndsAfterMs(), EPS);
@@ -375,7 +382,10 @@ public class FlowerPickerTest {
         int saved = FlowerPicker.fastPlus.autoPushAgainBelowPieces;
         try {
             assertEquals("the button: only when nothing came in", 1, FlowerPicker.pushAgainBelowFor(false));
-            assertEquals("an Auto: until 4 arrived (mentor, 6 Dec 2026)", 4, FlowerPicker.pushAgainBelowFor(true));
+            assertEquals("an Auto: the same, from 9 Dec 2026 (it stays longer in place of pushing again)", 1,
+                    FlowerPicker.pushAgainBelowFor(true));
+            FlowerPicker.fastPlus.autoPushAgainBelowPieces = 4;
+            assertEquals("the number is still an Auto's to raise", 4, FlowerPicker.pushAgainBelowFor(true));
             FlowerPicker.fastPlus.autoPushAgainBelowPieces = 0;
             assertEquals("a Panels typo never turns the push again off", 1, FlowerPicker.pushAgainBelowFor(true));
         } finally {

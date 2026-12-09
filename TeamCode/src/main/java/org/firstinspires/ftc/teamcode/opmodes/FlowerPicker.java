@@ -327,6 +327,15 @@ public final class FlowerPicker extends GrabRoutine {
          */
         public double fastDwellMs = 600;
         /**
+         * The same in an Auto's pick, ms, in place of {@link #fastDwellMs}; 0 or NaN uses {@link #fastDwellMs}, and the
+         * button's pick never reads this. 1400 with {@link FastPlus#autoPushAgainBelowPieces} 1 (mentor, 9 Dec 2026):
+         * one longer stay in place of a push, a back-off and a push again. At 600 the Auto asked for its push again
+         * 0.6 s after contact, while a FLOWER takes 1.2 to 1.8 s to empty, so 45 of 48 logged Auto picks pushed twice
+         * (7-9 Dec, both robots) and the second push added about 0.4 pieces. On 20245 on 9 Dec evening four WALL FLOWER
+         * picks at these values took 2.65 to 3.04 s (3.1 s with two pushes); how many each brought is not counted yet.
+         */
+        public double autoFastDwellMs = 1400;
+        /**
          * FAST and MULTI_PUSH: the pick ends once the robot has backed this far from where the push
          * ended, inches, still rolling; the Auto's next drive or the driver has it from there. 10 is
          * where the stick is clear of the FLOWER, so the robot is never handed over with the stick still in
@@ -377,9 +386,10 @@ public final class FlowerPicker extends GrabRoutine {
          * FAST_PLUS in an Auto: it pushes again while fewer than this many pieces arrived at the entrance colour
          * sensor and the lane is not full. 4 (mentor, 6 Dec 2026: 20245's R-Solo WALL FLOWER picks took 1 and 2,
          * each one push and back out, and 20245's entrance sensor never calls full with 4 in, so the lane count of
-         * arrivals is what stops it). 1 is the button's rule, a second push only when nothing came in.
+         * arrivals is what stops it). 1 is the button's rule, a second push only when nothing came in: an Auto's too
+         * from 9 Dec 2026 (mentor), with the longer stay of {@link Fast#autoFastDwellMs}.
          */
-        public int autoPushAgainBelowPieces = 4;
+        public int autoPushAgainBelowPieces = 1;
     }
 
     /** See {@link FastPlus}. */
@@ -513,7 +523,7 @@ public final class FlowerPicker extends GrabRoutine {
     public static double atFlowerCapMs() {
         switch (routineFor(true)) {
             case FAST:
-            case FAST_PLUS: return nn(fast.fastDwellMs); // its push again is asked for as it happens
+            case FAST_PLUS: return fastDwellMsFor(true); // its push again is asked for as it happens
             case MULTI_PUSH: return fullEndsAfterMs() + nn(multiPush.multiLastDwellMs);
             default: return nn(dwell.dwellMs);
         }
@@ -884,7 +894,12 @@ public final class FlowerPicker extends GrabRoutine {
     @Override protected double inTimeoutMs() { return push.pushTimeoutMs; }
     @Override protected double stallProgressIn() { return push.stallProgressIn; }
     @Override protected double stallMs() { return push.stallMs; }
-    @Override protected double dwellMs() { return running == Routine.FAST || running == Routine.FAST_PLUS ? fast.fastDwellMs : dwell.dwellMs; }
+    @Override protected double dwellMs() { return running == Routine.FAST || running == Routine.FAST_PLUS ? fastDwellMsFor(inAuto()) : dwell.dwellMs; }
+
+    /** FAST's dwell cap, ms: an Auto's own ({@link Fast#autoFastDwellMs}) where it is set, else the button's. */
+    static double fastDwellMsFor(boolean auto) {
+        return auto && fast.autoFastDwellMs > 0.0 ? fast.autoFastDwellMs : nn(fast.fastDwellMs);
+    }
     // The routine is read once, as the pick starts (findTarget): a Panels change mid-pick waits for the next.
     @Override protected boolean dwellFromContact() { return running != Routine.MASTER; }
     @Override protected double handOverBackIn() { return running == Routine.MASTER ? 0.0 : fast.handOverBackIn; }
