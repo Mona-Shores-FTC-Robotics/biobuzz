@@ -1,0 +1,48 @@
+{
+  "pp": "TeamCode/autos/drafts/r-pair-3tip-left4.pp",
+  "spec": "RPair3TIPLeft4Auto",
+  "design": "19429",
+  "partnerDesign": null,
+  "partnerSpeed": null,
+  "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "partnerSeeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "alliance": "RED",
+  "calibration": "fruitport",
+  "partners": [
+    {
+      "name": "Parked at the LEFT end, fires 4 at LEFT at 10 s",
+      "partner": "PartnerLHoldFireAuto"
+    },
+    {
+      "name": "The same partner, its shots miss",
+      "partner": "PartnerLHoldFireAuto",
+      "fails": "misses"
+    }
+  ],
+  "metadata": {
+    "AutoSource": "drafts/r-pair-3tip-left4.pp",
+    "SavedBy": "session draft for the mentor, 9 Dec 2026",
+    "SimNote": "R-Pair-3TIP-Left4 draft, 9 Dec 2026: beside a parked partner on the scoring-table wall that fires its four preloads at LEFT at 10 s. Preloads at RIGHT from the start, straight up the outside lane to the super FLOWER pick (from 8 s: the FLOWER's four onto the partner's four, TIP 2), back down to the WALL FLOWER, then its four and the human player's two NECTARs at RIGHT from NECTAR_RIGHT_CATCH (TIP 3). No GARDEN.",
+    "SimBranchNote": "Run on claude/r-solo-3tip-test. Best case."
+  },
+  "humanAimRolls": "32.1,17,109|8,98.3|24|facing;32.1,17,109|8,98.3|24|facing",
+  "robot": "19429",
+  "scenario": "best"
+}

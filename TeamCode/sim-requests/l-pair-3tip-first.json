@@ -1,0 +1,50 @@
+{
+  "pp": "TeamCode/autos/drafts/l-pair-3tip-first.pp",
+  "spec": "LPair3TIPFirstAuto",
+  "design": "19429",
+  "partnerDesign": null,
+  "partnerSpeed": null,
+  "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "partnerSeeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "alliance": "RED",
+  "calibration": "fruitport",
+  "partners": [
+    {
+      "name": "Fires at RIGHT from RIGHT_START at the start, stays",
+      "partner": "PartnerRFireStayAuto",
+      "lastShotS": 2
+    },
+    {
+      "name": "The same partner, its shots miss",
+      "partner": "PartnerRFireStayAuto",
+      "fails": "misses",
+      "lastShotS": 2
+    }
+  ],
+  "metadata": {
+    "AutoSource": "drafts/l-pair-3tip-first.pp",
+    "SavedBy": "session draft for the mentor, 9 Dec 2026",
+    "SimNote": "L-Pair-3TIP-First draft, 9 Dec 2026: beside a partner that fires its preloads at RIGHT from RIGHT_START at the start and stays. From LEFT_START, waits facing the HIVE for TIP 1 (until 9 s, an INIT row; otherwise parks at LEFT_PARK), turns to the SCORING FLOWER and the super pick fires our preloads and the FLOWER's four at LEFT (TIP 2), down the outside lane to the WALL FLOWER, then its four and the human player's two NECTARs at RIGHT from NECTAR_RIGHT_CATCH (TIP 3). No GARDEN.",
+    "SimBranchNote": "Run on claude/r-solo-3tip-test. Best case."
+  },
+  "humanAimRolls": "32.1,17,109|8,98.3|24|facing;32.1,17,109|8,98.3|24|facing",
+  "robot": "19429",
+  "scenario": "best"
+}

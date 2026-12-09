@@ -36,7 +36,7 @@ public final class PartnerRHoldFireAuto {
 
     /** Where the robot starts, for the given alliance. */
     public static Pose startPose(boolean rotated) {
-        return poses(rotated).of(35.5, 10.4, 62.6);
+        return poses(rotated).of(34, 10.6, 61.2);
     }
 
     private static PoseFactory poses(boolean rotated) {
@@ -48,7 +48,7 @@ public final class PartnerRHoldFireAuto {
         PoseFactory p = poses(rotated);
 
         // Named points (x, y in inches, heading in degrees, Pedro field frame).
-        Pose partnerStart = p.of(35.5, 10.4, 62.6);
+        Pose partnerStart = p.of(34, 10.6, 61.2);
 
         return kit.sequence(
                 kit.firstOf("Holds its preloads until 25 s: the RIGHT CELL is back up after TIP 2 (set to the second we give them)",

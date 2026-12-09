@@ -28,7 +28,9 @@ public class EndgameRowTest {
             new RSolo3TIPRollAutoOpMode(), new RSolo3TIPWallAutoOpMode(),
             new RSolo3TIPLeanAutoOpMode(), new RSolo3TIPDetourAutoOpMode(),
             new RSolo3TIPPatrolAutoOpMode(), new RSolo3TIPGardenFirstAutoOpMode(),
-            new RSolo3TIPGardenStartAutoOpMode());
+            new RSolo3TIPGardenStartAutoOpMode(),
+            new RPair3TIPLate4AutoOpMode(), new RPair3TIPLeft4AutoOpMode(),
+            new LPair3TIPFirstAutoOpMode());
 
     private static final List<BuiltAuto> WITH_ROW = Arrays.asList(
             new RNoCrossAutoOpMode(), new LNoCrossAutoOpMode());
