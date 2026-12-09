@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "timestamp": "2026-12-09T05:48:41.000Z",
+  "timestamp": "2026-12-09T06:13:51.000Z",
   "startPoint": {
     "x": 55.6,
     "y": 7.7,
@@ -104,7 +104,7 @@
     {
       "id": "l-w2aim",
       "color": "#b07aa1",
-      "name": "WALL_FLOWER to SCORING_FLOWER_STAGING",
+      "name": "WALL_FLOWER to SCORING_FLOWER_STAGING (nose first after the turn)",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
@@ -126,9 +126,36 @@
         }
       ],
       "heading": {
-        "type": "linear",
+        "type": "piecewise",
         "startDeg": 180,
-        "endDeg": 90
+        "endDeg": 90,
+        "degrees": 0,
+        "reverse": false,
+        "piecewiseHeading": {
+          "segments": [
+            {
+              "startProgress": 0,
+              "endProgress": 0.33,
+              "interpolationType": "linear",
+              "reversed": false,
+              "continueFromPrevious": false,
+              "parameters": {
+                "startDeg": 180,
+                "endDeg": 90
+              }
+            },
+            {
+              "startProgress": 0.33,
+              "endProgress": 1,
+              "interpolationType": "constant",
+              "reversed": false,
+              "continueFromPrevious": false,
+              "parameters": {
+                "degrees": 90
+              }
+            }
+          ]
+        }
       }
     },
     {
@@ -558,7 +585,7 @@
       "waitAfterName": "",
       "kind": "atomic",
       "endPoint": {
-        "x": 10.5,
+        "x": 9.2,
         "y": 18.0
       },
       "controlPoints": [
@@ -647,7 +674,7 @@
       "color": "#6b7280",
       "kind": "atomic",
       "endPoint": {
-        "x": 10.5,
+        "x": 9.2,
         "y": 18.0
       },
       "controlPoints": [],
@@ -1579,7 +1606,7 @@
         85
       ],
       "SOLO_GARDEN_WALL": [
-        10.5,
+        9.2,
         18.0,
         270
       ],
