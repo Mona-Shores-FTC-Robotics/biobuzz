@@ -29,6 +29,15 @@
     {
       "name": "Park late (corner, parks at 25.5 s)",
       "partner": "PartnerCornerParkLateAuto"
+    },
+    {
+      "name": "Parked on RIGHT_START, fires 4 at RIGHT at 25 s",
+      "partner": "PartnerRStartHoldFireAuto"
+    },
+    {
+      "name": "The same partner, its shots miss",
+      "partner": "PartnerRStartHoldFireAuto",
+      "fails": "misses"
     }
   ],
   "metadata": {
