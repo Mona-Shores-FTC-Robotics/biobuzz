@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "timestamp": "2026-12-09T02:35:46.000Z",
+  "timestamp": "2026-12-09T02:41:32.000Z",
   "startPoint": {
     "x": 55.6,
     "y": 7.7,
@@ -113,7 +113,7 @@
       "kind": "atomic",
       "endPoint": {
         "x": 47.2,
-        "y": 119.3
+        "y": 118.7
       },
       "controlPoints": [
         {
@@ -215,7 +215,7 @@
       "kind": "atomic",
       "endPoint": {
         "x": 47.2,
-        "y": 119.3
+        "y": 118.7
       },
       "controlPoints": [],
       "heading": {
@@ -307,7 +307,7 @@
       "kind": "atomic",
       "endPoint": {
         "x": 47.2,
-        "y": 119.3
+        "y": 118.7
       },
       "controlPoints": [],
       "heading": {
@@ -440,7 +440,7 @@
       "kind": "atomic",
       "endPoint": {
         "x": 47.2,
-        "y": 119.3
+        "y": 118.7
       },
       "controlPoints": [],
       "heading": {
@@ -533,7 +533,7 @@
       "kind": "atomic",
       "endPoint": {
         "x": 47.2,
-        "y": 119.3
+        "y": 118.7
       },
       "controlPoints": [],
       "heading": {
@@ -625,7 +625,7 @@
       "kind": "atomic",
       "endPoint": {
         "x": 47.2,
-        "y": 119.3
+        "y": 118.7
       },
       "controlPoints": [],
       "heading": {
@@ -1377,7 +1377,7 @@
       ],
       "SOLO_SCORING_AIM": [
         47.2,
-        119.3,
+        118.7,
         290
       ]
     },

@@ -34,7 +34,7 @@
   "metadata": {
     "AutoSource": "drafts/r-solo-3tip.pp",
     "SavedBy": "session draft for the mentor, 8 Dec 2026",
-    "SimNote": "R-Solo-3TIP draft, redrawn 9 Dec 2026: volleys 2 and 3 at LEFT from SOLO_SCORING_AIM (the scoring FLOWER's staging point, facing LEFT), the scoring FLOWER pick between them, then straight to the GARDEN, volley 4 at RIGHT from NECTAR_RIGHT_CATCH with two NECTARs called as it feeds, park if there is time. Human rolls: placeholders (24 in/s from the LOADING ZONE)."
+    "SimNote": "R-Solo-3TIP draft, redrawn 9 Dec 2026: volleys 2 and 3 at LEFT from SOLO_SCORING_AIM (the scoring FLOWER's staging point, facing LEFT), the scoring FLOWER pick between them, then straight to the GARDEN, volley 4 at RIGHT from NECTAR_RIGHT_CATCH with two NECTARs called as it feeds, park if there is time. Human rolls: placeholders (24 in/s from the LOADING ZONE). Fix: SOLO_SCORING_AIM 0.6 in from the FLOWER's staging point, so the two turns are not zero-length lines."
   },
   "humanAimRolls": "32.1,17,109|8,98.3|24|facing;32.1,17,109|8,98.3|24|facing",
   "robot": "19429"
