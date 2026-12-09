@@ -208,7 +208,9 @@ public final class LaunchCards {
     /**
      * A {@code LaunchAllAimed} whose lane holds our own NECTAR as it starts ({@link Launcher#holdsOwnNectar}) fires
      * the whole volley at the NECTAR boost for its range ({@link LauncherSubsystem#nectarBoost()}, as
-     * {@code LaunchOneAimed}'s), decided before the feed and kept through it, as the TeleOp's automatic boost is
+     * {@code LaunchOneAimed}'s), decided before the feed and kept through it, as the TeleOp's automatic boost is;
+     * and one whose lane takes our NECTAR in while it feeds (the human player's roll, early) goes to the boost from
+     * then on
      * (mentor, 9 Dec 2026: boost a mixed lane; a NECTAR at the plain speed falls short, and a POLLEN in the same
      * volley going long is the price). Off: the plain speed, as before.
      */
@@ -734,7 +736,19 @@ public final class LaunchCards {
                 .setExecute(() -> {
                     if (refused[0]) return;
                     boolean aiming = shot.aim();
-                    if (volley.fed()) return;
+                    if (volley.fed()) {
+                        // Our NECTAR came into the lane while the volley feeds (the human player's roll, early):
+                        // the rest of the volley at the boosted speed, so it is not fired short.
+                        if (!(boost[0] > 0.0) && boostVolleyWithNectar && launcher.holdsOwnNectar()) {
+                            boost[0] = LauncherSubsystem.nectarBoost();
+                            if (boost[0] > 0.0) {
+                                launcher.spinUpBoosted(boost[0]);
+                                note.accept("LaunchAllAimed: our NECTAR came into the lane during the feed,"
+                                        + " the rest of the volley at the NECTAR boost");
+                            }
+                        }
+                        return;
+                    }
                     String why = shot.refusal();
                     if (why != null) {
                         refused[0] = true;
