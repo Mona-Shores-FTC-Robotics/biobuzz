@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "timestamp": "2026-12-09T06:42:18.000Z",
+  "timestamp": "2026-12-09T06:45:42.000Z",
   "startPoint": {
     "x": 55.6,
     "y": 7.7,
@@ -694,7 +694,7 @@
       "waitAfterName": "",
       "kind": "atomic",
       "endPoint": {
-        "x": 45.3,
+        "x": 34.0,
         "y": 9.8
       },
       "controlPoints": [
@@ -767,7 +767,7 @@
       "color": "#6b7280",
       "kind": "atomic",
       "endPoint": {
-        "x": 45.3,
+        "x": 34.0,
         "y": 9.8
       },
       "controlPoints": [],
@@ -891,7 +891,7 @@
       "color": "#6b7280",
       "kind": "atomic",
       "endPoint": {
-        "x": 45.3,
+        "x": 34.0,
         "y": 9.8
       },
       "controlPoints": [],
@@ -1458,7 +1458,7 @@
         270
       ],
       "WALL_SHOT": [
-        45.3,
+        34.0,
         9.8,
         270
       ],

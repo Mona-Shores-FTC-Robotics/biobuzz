@@ -21,7 +21,7 @@ public final class RSolo3TIPZoneAuto {
     public static final String SOURCE = "r-solo-3tip-zone.pp";
 
     /** When the .pp was saved, Michigan time (empty if unknown); the OpMode's name on the Driver Station ends with it. */
-    public static final String SAVED = "12-09|1:42AM";
+    public static final String SAVED = "12-09|1:45AM";
 
     /** Registered robot commands this Auto uses; checked when the OpMode initialises. */
     public static final String[] COMMANDS = {"GardenGather", "LaunchAll", "LaunchAllAimed", "LaunchOneAimed", "PickFlower", "PickFlowerLaunch", "SpinUp"};
@@ -57,7 +57,7 @@ public final class RSolo3TIPZoneAuto {
         Pose rightAutoHive = p.of(59.2, 20.9, 96.1);
         Pose nectarLeftCatch = p.of(40.2, 120.8, 215);
         Pose zoneExit = p.of(10.5, 88, 270);
-        Pose wallShot = p.of(45.3, 9.8, 270);
+        Pose wallShot = p.of(34, 9.8, 270);
         Pose wallScoopEnd = p.of(60, 9.8, 270);
 
         // Other poses the paths need (control points, unnamed endpoints).
@@ -174,11 +174,11 @@ public final class RSolo3TIPZoneAuto {
                                         kit.afterMs(50).then(
                                                 kit.path("ZONE_EXIT to SOLO_GARDEN_WALL (down the wall, round the WALL FLOWER)", zoneExitToSoloGardenWallDownTheWallRoundTheWallFlower, 2.4, gardenStagingToRightParkWall, 2.7),
                                                 kit.command("GardenGather", 5.5),
-                                                kit.path("GARDEN sweep: SOLO_GARDEN_WALL down onto the audience wall and along it to WALL_SHOT (intake at the wall)", gardenSweepSoloGardenWallDownOntoTheAudienceWallAndAlongItToWallShotIntakeAtTheWall, 1.9, wallShotToRightParkWall, 2.8),
+                                                kit.path("GARDEN sweep: SOLO_GARDEN_WALL down onto the audience wall and along it to WALL_SHOT (intake at the wall)", gardenSweepSoloGardenWallDownOntoTheAudienceWallAndAlongItToWallShotIntakeAtTheWall, 1.7, wallShotToRightParkWall, 2.8),
                                                 kit.firstOf("Volley 4 at RIGHT, no camera: no NECTAR came in at the LOADING ZONE, so TIP 2 is in and RIGHT is up",
                                                         kit.when("Always").then(
                                                                 kit.commandAwayFromPark("LaunchAllAimed"),
-                                                                kit.path("Sweep on along the audience wall, WALL_SHOT to WALL_SCOOP_END (intake at the wall)", sweepOnAlongTheAudienceWallWallShotToWallScoopEndIntakeAtTheWall, 1.1),
+                                                                kit.path("Sweep on along the audience wall, WALL_SHOT to WALL_SCOOP_END (intake at the wall)", sweepOnAlongTheAudienceWallWallShotToWallScoopEndIntakeAtTheWall, 1.5),
                                                                 kit.firstOf("What the scoop took (TIP 1's dump, the human player's NECTARs), at RIGHT: no camera, as volley 4",
                                                                         kit.when("Always").then(
                                                                                 kit.guarded("If Always", wallScoopEndToRightParkWall, 3,
