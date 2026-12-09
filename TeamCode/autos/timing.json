@@ -103,7 +103,8 @@
     "r-solo": "19429",
     "r-solo-3tip-wall": "20245",
     "r-solo-3tip-roll": "20245",
-    "r-solo-3tip-lean": "20245"
+    "r-solo-3tip-lean": "20245",
+    "r-solo-3tip-detour": "20245"
   },
   "autoFacts": {
     "l-no-cross": {
@@ -220,6 +221,33 @@
       }
     },
     "r-solo-3tip-lean": {
+      "spinUpS": {
+        "value": 0.5,
+        "source": "measured, 20245, 9 Dec 2026 (logs/2026-12-09-20245-RC, R-Solo-3TIP draft 00-04-24, guard off; checked against its video)",
+        "note": "PLAY to the gate opening on the preloads: 0.52 s."
+      },
+      "volleyS": {
+        "value": 2.6,
+        "source": "measured, 20245, 9 Dec 2026 (logs/2026-12-09-20245-RC, R-Solo-3TIP draft 00-04-24, guard off; checked against its video)",
+        "note": "Gate open to feed end 2.2 s on both volleys (2.23, 2.18, each with a 1.2 s wait for the gate beam to read clear after the last ball); a later LaunchAllAimed waited 0.82 s more for the turret, so its whole step was 3.0 s. 2.6 splits the two."
+      },
+      "pickFlowerS": {
+        "value": 3.1,
+        "source": "measured, 20245, 9 Dec 2026 (logs/2026-12-09-20245-RC, R-Solo-3TIP draft 00-04-24, guard off; checked against its video)",
+        "note": "The WALL FLOWER pick, start to end: 3.14 s, two pushes."
+      },
+      "gardenGatherS": {
+        "value": 3.1,
+        "source": "measured, 20245, 9 Dec 2026 (logs/2026-12-09-20245-RC, R-Solo-3TIP draft 00-04-24, guard off; checked against its video)",
+        "note": "GardenGather step: 3.11 s, 1.08 s of it the line-up onto the side wall."
+      },
+      "driveSpeed": {
+        "value": 0.87,
+        "source": "measured, 20245, 9 Dec 2026 (logs/2026-12-09-20245-RC, R-Solo-3TIP draft 00-04-24, guard off; checked against its video)",
+        "note": "The drawing's drive time over the logged one (1 = as planned, lower = slower): wall FLOWER to scoring FLOWER 2.6 s drawn against 3.05 s driven. One run."
+      }
+    },
+    "r-solo-3tip-detour": {
       "spinUpS": {
         "value": 0.5,
         "source": "measured, 20245, 9 Dec 2026 (logs/2026-12-09-20245-RC, R-Solo-3TIP draft 00-04-24, guard off; checked against its video)",
