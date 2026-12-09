@@ -34,7 +34,7 @@
   "metadata": {
     "AutoSource": "drafts/r-solo-3tip.pp",
     "SavedBy": "session draft for the mentor, 8 Dec 2026",
-    "SimNote": "R-Solo-3TIP draft: R-Solo through volley 3 at LEFT, 3B (fire a rolled NECTAR at LEFT, no CELL check), GARDEN gather, volley 4 at RIGHT from NECTAR_RIGHT_CATCH with two NECTARs called as it feeds, park if there is time. Human rolls: placeholders (24 in/s from the LOADING ZONE)."
+    "SimNote": "R-Solo-3TIP draft: R-Solo through volley 3 at LEFT, 3B (fire a rolled NECTAR at LEFT, no CELL check), GARDEN gather, volley 4 at RIGHT from NECTAR_RIGHT_CATCH with two NECTARs called as it feeds, park if there is time. Human rolls: placeholders (24 in/s from the LOADING ZONE). 9 Dec 2026: 3B hold shortened from 1.5 s to 0.5 s, so the guard's plan to volley 4's last ball might fit by 30 s."
   },
   "humanAimRolls": "40.2,120.8,215|8,98.3|24|facing;32.1,17,109|8,98.3|24|facing;32.1,17,109|8,98.3|24|facing",
   "robot": "19429"

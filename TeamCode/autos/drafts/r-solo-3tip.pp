@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "timestamp": "2026-12-08T22:43:46.000Z",
+  "timestamp": "2026-12-09T00:28:46.000Z",
   "startPoint": {
     "x": 55.6,
     "y": 7.7,
@@ -1652,10 +1652,10 @@
                       {
                         "id": "c-rsn-hold",
                         "kind": "firstOf",
-                        "label": "3B: hold for a NECTAR (the human rolls one only if LEFT still needs it): fire it if it comes, at most 1.5 s",
+                        "label": "3B: hold for a NECTAR (the human rolls one only if LEFT still needs it): fire it if it comes, at most 0.5 s",
                         "rows": [
                           {
-                            "afterMs": 1500,
+                            "afterMs": 500,
                             "cards": []
                           },
                           {

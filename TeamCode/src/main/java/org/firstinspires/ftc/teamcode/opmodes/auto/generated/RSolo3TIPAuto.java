@@ -21,7 +21,7 @@ public final class RSolo3TIPAuto {
     public static final String SOURCE = "r-solo-3tip.pp";
 
     /** When the .pp was saved, Michigan time (empty if unknown); the OpMode's name on the Driver Station ends with it. */
-    public static final String SAVED = "12-08|5:43PM";
+    public static final String SAVED = "12-08|7:28PM";
 
     /** Registered robot commands this Auto uses; checked when the OpMode initialises. */
     public static final String[] COMMANDS = {"CallNectar", "CatchNectar", "GardenGather", "LaunchAll", "LaunchAllAimed", "LaunchOneAimed", "PickFlower", "SpinUp"};
@@ -167,8 +167,8 @@ public final class RSolo3TIPAuto {
                                                                 kit.guarded("If CellLastSeenUp", nectarRightCatchToRightParkWallPath2, 2.7,
                                                                         kit.commandAwayFromPark("LaunchAllAimed"),
                                                                         kit.command("CallNectar"),
-                                                                        kit.firstOf("3B: hold for a NECTAR (the human rolls one only if LEFT still needs it): fire it if it comes, at most 1.5 s", kit.command("CatchNectar"),
-                                                                                kit.afterMs(1500),
+                                                                        kit.firstOf("3B: hold for a NECTAR (the human rolls one only if LEFT still needs it): fire it if it comes, at most 0.5 s", kit.command("CatchNectar"),
+                                                                                kit.afterMs(500),
                                                                                 kit.when("NectarIn").then(
                                                                                         kit.command("LaunchOneAimed"))),
                                                                         kit.path("NECTAR_LEFT_CATCH to GARDEN_STAGING", nectarLeftCatchToGardenStaging, 3.2, gardenStagingToRightParkWall, 2.6),
