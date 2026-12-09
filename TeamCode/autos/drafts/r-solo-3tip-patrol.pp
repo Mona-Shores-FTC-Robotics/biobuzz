@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "timestamp": "2026-12-09T12:08:06.000Z",
+  "timestamp": "2026-12-09T12:15:24.000Z",
   "startPoint": {
     "x": 55.6,
     "y": 7.7,
@@ -1758,11 +1758,11 @@
                       {
                         "id": "c-b-hold-d",
                         "kind": "firstOf",
-                        "label": "Hold for the human player's NECTARs, intake on: until the first is in, at most 1.5 s (with the feed held open they are already out); then the patrol",
+                        "label": "Hold for the human player's NECTARs, intake on: no wait (LaunchCards.holdFeedForNectarS on: the volley's own feed has already waited for them and fired them); one still in the lane is fired first, then the patrol",
                         "alongside": "CatchNectar",
                         "rows": [
                           {
-                            "afterMs": 1500,
+                            "afterMs": 100,
                             "cards": [
                               {
                                 "id": "c-p-leg-b",
