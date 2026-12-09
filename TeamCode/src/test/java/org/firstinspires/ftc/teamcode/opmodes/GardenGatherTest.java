@@ -191,4 +191,23 @@ public class GardenGatherTest {
             GardenGather.sweep.lengthIn = before;
         }
     }
+
+    /** The button's press from far up the wall ends near the corner; an Auto's stays level with the robot. */
+    @Test
+    public void theButtonsPressEndsNearTheCornerFromFarUpTheWall() {
+        Pose g = GardenFieldPoints.RED.gather;
+        Pose from = new Pose(30.0, 40.0, Math.toRadians(270));
+        Pose button = GardenGather.pressPose(GardenFieldPoints.RED, from, 10.0);
+        Pose auto = GardenGather.pressPose(GardenFieldPoints.RED, from);
+        assertEquals("10 in back from the gather pose", g.y() + 10.0, button.y(), 1e-6);
+        assertEquals("level with the robot", 40.0, auto.y(), 1e-6);
+        assertEquals("the same wall line", auto.x(), button.x(), 1e-9);
+    }
+
+    @Test
+    public void theButtonsPressNeverEndsCloserThanMinBack() {
+        Pose g = GardenFieldPoints.RED.gather;
+        Pose button = GardenGather.pressPose(GardenFieldPoints.RED, new Pose(30.0, 40.0, 0), 2.0);
+        assertEquals(g.y() + GardenGather.start.minBackIn, button.y(), 1e-6);
+    }
 }

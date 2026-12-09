@@ -141,10 +141,22 @@ public final class RobotDifferences {
                         + " the backward drive that must pass first)",
                 () -> IntakeSubsystem.holdsLoadDrivingBackward = true);
         differs(RobotIdentity.TEAM_19429,
-                "GARDEN gather's drive in ends 1 in short of the wall, not 3: at 20245's -3 it did not"
-                        + " go deep enough into the corner, likely its roller FLOWER stick meeting the wall"
-                        + " sooner; -1 was good in Panels (mentor, 21 Nov 2026)",
-                () -> GardenGather.driveIn.extraDepthIn = -1.0);
+                "GARDEN gather's drive in ends at the wall, not 3 in short: at 20245's -3 it did not"
+                        + " go deep enough into the corner (-1 from 21 Nov 2026); 0 with the faster drive in, set"
+                        + " in Panels on the button (mentor, 9 Dec 2026)",
+                () -> GardenGather.driveIn.extraDepthIn = 0.0);
+        differs(RobotIdentity.TEAM_19429,
+                "GARDEN gather made faster on the button, set in Panels (mentor, 9 Dec 2026): the drive in at 0.8"
+                        + " (0.6 shared); the powered press at 0.6, which stopped the bounce off the alliance wall at 0.9,"
+                        + " aimed 0.5 in past the wall (2 shared) and going on 50 ms after contact (100 shared); the sweep"
+                        + " at 0.8 (0.5 shared). The drive in and the wall aim apply to an Auto's gather too",
+                () -> {
+                    GardenGather.driveIn.inSpeed = 0.8;
+                    GardenGather.start.pressPower = 0.6;
+                    GardenGather.start.wallPressIn = 0.5;
+                    GardenGather.start.pressContactMs = 50;
+                    GardenGather.sweep.speed = 0.8;
+                });
         differs(RobotIdentity.TEAM_19429,
                 "GARDEN gather in one motion (mentor, 3 Dec 2026: no settings to change, make it work): an Auto's"
                         + " corner gather hands over 1 in out of the corner instead of backing out to GARDEN_STAGING"
