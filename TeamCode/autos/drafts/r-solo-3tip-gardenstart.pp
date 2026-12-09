@@ -1,17 +1,17 @@
 {
   "version": "2.0.0",
-  "timestamp": "2026-12-09T12:53:46.000Z",
+  "timestamp": "2026-12-09T12:59:28.000Z",
   "startPoint": {
-    "x": 30.0,
-    "y": 7.9,
+    "x": 31.7,
+    "y": 7.7,
     "locked": false,
-    "headingDeg": 0
+    "headingDeg": 90
   },
   "lines": [
     {
       "id": "l-start-to-garden",
       "color": "#4e79a7",
-      "name": "GARDEN_START to SOLO_GARDEN_WALL (off the audience wall, a quarter turn, the intake to the audience wall)",
+      "name": "GARDEN_START to SOLO_GARDEN_WALL (off the audience wall, nose round by the side wall, the intake to the audience wall)",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
@@ -24,17 +24,17 @@
       },
       "controlPoints": [
         {
-          "x": 29,
-          "y": 20
+          "x": 32,
+          "y": 25
         },
         {
-          "x": 16,
-          "y": 21
+          "x": 18,
+          "y": 22
         }
       ],
       "heading": {
         "type": "piecewise",
-        "startDeg": 360,
+        "startDeg": 90,
         "endDeg": 270,
         "degrees": 0,
         "reverse": false,
@@ -42,27 +42,27 @@
           "segments": [
             {
               "startProgress": 0,
-              "endProgress": 0.25,
+              "endProgress": 0.15,
               "interpolationType": "constant",
               "reversed": false,
               "continueFromPrevious": false,
               "parameters": {
-                "degrees": 360
+                "degrees": 90
               }
             },
             {
-              "startProgress": 0.25,
-              "endProgress": 0.75,
+              "startProgress": 0.15,
+              "endProgress": 0.8,
               "interpolationType": "linear",
               "reversed": false,
               "continueFromPrevious": false,
               "parameters": {
-                "startDeg": 360,
+                "startDeg": 90,
                 "endDeg": 270
               }
             },
             {
-              "startProgress": 0.75,
+              "startProgress": 0.8,
               "endProgress": 1,
               "interpolationType": "constant",
               "reversed": false,
@@ -1083,9 +1083,9 @@
         109
       ],
       "GARDEN_START": [
-        30.0,
-        7.9,
-        0
+        31.7,
+        7.7,
+        90
       ]
     },
     "pathEnds": {
