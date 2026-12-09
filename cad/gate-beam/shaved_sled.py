@@ -49,7 +49,8 @@ ARM_T = 2.0
 ARM_LEN = 13.0               # pin to root; the backup screw's pilot still clears both roots by 0.5
 ARM_GAP = 1.4                # behind each arm: room for its 0.8 mm bend and some
 SIDE_PILOT_DEPTH = 6.0       # the side screws' pilots (flush_sled_long): blind, from the sled's side
-SIDE_SCREW_L = 8.0           # an M3 x 8 button head
+SIDE_SCREW_L = 8.0           # an M4 x 8 button head (mentor, 9 Dec 2026: M4, through the 4 mm side-wall holes)
+SIDE_PILOT_D = 3.5           # ...self-tapping into a 3.5 mm pilot (mentor)
 RING = False                 # the locating ring up into the floor's 14 mm hole: off (mentor, 8 Dec 2026), the pins in
                              # the side walls' holes already place the LED on the hole's centre; the top face is flat
 
@@ -122,17 +123,17 @@ def shaved_sled(FACE_Z=FACE_Z, H=H, min_ledge=1.5, screwed=False, snaps=es.PIN_Y
             part = part.union(p.translate((0, pin_y, 0)))
     root0, root1 = arms[0][2] - ARM_GAP / 2, arms[1][1] + ARM_GAP / 2      # the round ends' tips
     if side_screws:
-        # an M3 x 8 button head through a side-wall hole, self-tapping into a blind pilot, on either side: 8 less the
+        # an M4 x 8 button head through a side-wall hole, self-tapping into a blind pilot, on either side: 8 less the
         # 2.5 wall and 0.2 gap bites 5.3; the pilot is 6.0 deep and stops 2 mm short of the sensor's pocket
         bx_pocket = es.BODY_W / 2 + es.FIT
         for sy in side_screws:
             for side in (1, -1):
                 start = side * (W / 2 + 0.1)
                 part = part.cut(cq.Workplane("YZ").workplane(offset=start - (SIDE_PILOT_DEPTH + 0.1 if side > 0 else 0))
-                                .center(sy, es.SIDE_HOLE_Z).circle(es.BACKUP_PILOT_D / 2)
+                                .center(sy, es.SIDE_HOLE_Z).circle(SIDE_PILOT_D / 2)
                                 .extrude(SIDE_PILOT_DEPTH + 0.1))
-            assert root0 + ARM_GAP / 2 < sy - es.BACKUP_PILOT_D / 2 - 1.0 \
-                or sy + es.BACKUP_PILOT_D / 2 + 1.0 < root1 - ARM_GAP / 2, "a side screw's pilot meets an arm's slot"
+            assert root0 + ARM_GAP / 2 < sy - SIDE_PILOT_D / 2 - 1.0 \
+                or sy + SIDE_PILOT_D / 2 + 1.0 < root1 - ARM_GAP / 2, "a side screw's pilot meets an arm's slot"
             assert all(not (a0 - 1.0 < sy < a1 + 1.0) for _, a0, a1 in arms), "a side screw lands on an arm"
         assert W / 2 - SIDE_PILOT_DEPTH - bx_pocket >= 1.5, "a side screw's pilot comes near the sensor's pocket"
         assert SIDE_SCREW_L - es.WALL_T - es.SIDE_FIT + 0.5 <= SIDE_PILOT_DEPTH, "a side screw bottoms in its pilot"

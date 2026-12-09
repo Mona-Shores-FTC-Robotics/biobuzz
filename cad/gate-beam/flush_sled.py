@@ -12,7 +12,7 @@ model is 8.1) would stand the dome 0.9 mm higher still.
 **`flush_sled_long`** (mentor, 9 Dec 2026): flush_sled made longer, 20 mm toward the gate and 52 mm away from the
 beam's hole (flush_sled: 7 and 36), its snaps moved out to the side-wall holes 16 mm toward the gate and 48 mm away
 (each arm needs 13 mm to its root), and where flush_sled's snaps were, level with the beam's hole and 32 mm along,
-four places for an M3 x 8 button head through a side-wall hole into the sled, two on each side. Use the ones a
+four places for an M4 x 8 button head through a side-wall hole into a 3.5 mm pilot in the sled, two on each side. Use the ones a
 screwdriver reaches (the open side's two at least).
 
 **`flush_sled_screwed`** (the pin arms proved weak, 9 Dec 2026): no arms or pins; emitter_sled's option B outline,

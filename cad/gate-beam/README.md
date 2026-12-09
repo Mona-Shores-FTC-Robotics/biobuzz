@@ -33,8 +33,8 @@ in all. Check the channel has that room each side of the beam's hole.
 - **The snaps** moved out to the side-wall holes 16 mm toward the gate and 48 mm away. Those are the nearest holes
   where each arm still gets its 13 mm to its root without running into a screw.
 - **Four screw places** where flush_sled's snaps were, level with the beam's hole and 32 mm along, two on each side:
-  an **M3 x 8 button head** through the side-wall hole, self-tapping into a 2.5 mm pilot 6 mm deep (a 2.4 mm drill
-  opens one that prints tight). The pilot stops 2 mm short of the sensor's pocket. Use the ones a screwdriver
+  an **M4 x 8 button head** through the side-wall hole, self-tapping into a 3.5 mm pilot 6 mm deep (a 3.4 mm drill
+  opens one that prints tight). Not M4 x 10: it would reach the sensor's pocket. The pilot stops 2 mm short of the sensor's pocket. Use the ones a screwdriver
   reaches: the open side's two (facing the purple wheels) plus the snaps should hold it; the far side, with the
   10-hole channel 8 mm away, only if a stubby driver fits.
 
