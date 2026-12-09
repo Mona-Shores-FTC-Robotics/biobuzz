@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "timestamp": "2026-12-09T06:54:55.000Z",
+  "timestamp": "2026-12-09T07:00:02.000Z",
   "startPoint": {
     "x": 55.6,
     "y": 7.7,
@@ -684,9 +684,38 @@
       }
     },
     {
+      "id": "l-small-sweep",
+      "color": "#b07aa1",
+      "name": "Small GARDEN sweep: SOLO_GARDEN_WALL down onto the audience wall and 4 in along it (intake at the wall)",
+      "locked": false,
+      "waitBeforeMs": 0,
+      "waitAfterMs": 0,
+      "waitBeforeName": "",
+      "waitAfterName": "",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 12.5,
+        "y": 9.8
+      },
+      "controlPoints": [
+        {
+          "x": 11.5,
+          "y": 9.8
+        },
+        {
+          "x": 11.5,
+          "y": 9.8
+        }
+      ],
+      "heading": {
+        "type": "constant",
+        "degrees": 270
+      }
+    },
+    {
       "id": "line-3tip-garden-to-catch",
       "color": "#4e79a7",
-      "name": "GARDEN to NECTAR_RIGHT_CATCH",
+      "name": "GARDEN sweep end to NECTAR_RIGHT_CATCH (off the wall, then the intake round to the LOADING ZONE)",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
@@ -704,9 +733,46 @@
         }
       ],
       "heading": {
-        "type": "linear",
+        "type": "piecewise",
         "startDeg": 270,
-        "endDeg": 109
+        "endDeg": 109,
+        "degrees": 0,
+        "reverse": false,
+        "piecewiseHeading": {
+          "segments": [
+            {
+              "startProgress": 0,
+              "endProgress": 0.3,
+              "interpolationType": "constant",
+              "reversed": false,
+              "continueFromPrevious": false,
+              "parameters": {
+                "degrees": 270
+              }
+            },
+            {
+              "startProgress": 0.3,
+              "endProgress": 0.9,
+              "interpolationType": "linear",
+              "reversed": false,
+              "continueFromPrevious": false,
+              "parameters": {
+                "startDeg": 270,
+                "endDeg": 109
+              }
+            },
+            {
+              "startProgress": 0.9,
+              "endProgress": 1,
+              "interpolationType": "constant",
+              "reversed": false,
+              "continueFromPrevious": false,
+              "parameters": {
+                "degrees": 109
+              }
+            }
+          ]
+        }
       }
     },
     {
@@ -1598,6 +1664,11 @@
         10.5,
         88.0,
         270
+      ],
+      "SOLO_SWEEP_END": [
+        12.5,
+        9.8,
+        270
       ]
     },
     "pathEnds": {
@@ -1619,7 +1690,8 @@
       "l-zone-park-1": "RIGHT_PARK_WALL",
       "l-zone-to-garden": "SOLO_GARDEN_WALL",
       "l-zone-to-leftcatch": "NECTAR_LEFT_CATCH",
-      "l-lc-park-2": "RIGHT_PARK_WALL"
+      "l-lc-park-2": "RIGHT_PARK_WALL",
+      "l-small-sweep": "SOLO_SWEEP_END"
     },
     "cards": [
       {
@@ -1715,6 +1787,13 @@
                         "kind": "action",
                         "name": "GardenGather",
                         "timeoutS": 5.5
+                      },
+                      {
+                        "id": "c-r-sweep",
+                        "kind": "path",
+                        "lineId": "l-small-sweep",
+                        "park": false,
+                        "through": true
                       },
                       {
                         "id": "c-3tip-to-catch",
