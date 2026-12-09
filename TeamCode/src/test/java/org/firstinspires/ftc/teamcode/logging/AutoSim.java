@@ -215,6 +215,12 @@ public final class AutoSim {
     /** A request's {@code "launchOneFeedS"}: a LaunchOne's feed time in the simulator, s; NaN leaves the robot's ({@code Bot.launchOneFeedS}). */
     static double launchOneFeedOverrideS = Double.NaN;
     static double humanAimReactS = 0.5;
+    /**
+     * A request's {@code "guard": false}: the Auto runs without the endgame guard, as a draft's test OpMode does
+     * ({@code BuiltAuto.guarded()} false): every card runs, nothing parks for time and no volley is refused for the
+     * park. A ball that leaves after 30 s still scores nothing in AUTO.
+     */
+    static boolean endgameGuard = true;
     static final double HUMAN_AIM_AT_SPOT_IN = 4, HUMAN_AIM_FACING_DEG = 12;
     /** How many aimed NECTAR each side's human has released, and since when the robot has faced the next one's roll. */
     private final int[] aimedEntries = new int[2];
@@ -1631,7 +1637,8 @@ public final class AutoSim {
             // The drive team's INIT picks, as the robot's InitOptions hands them over: the partner wait, if set.
             final String waitOption = matchSecondsOption(autoClass);
             final double waitUntil = partnerWaitUntilS;
-            AutoKit kit = new AutoKit(drive, registry, () -> now).trace(pending::add)
+            if (!endgameGuard) pending.add("endgame guard OFF (the request's \"guard\": false): every card runs, no park for time");
+            AutoKit kit = new AutoKit(drive, registry, () -> now).trace(pending::add).guard(endgameGuard)
                     // The Endgame row as the request picks it ("picks": {"Endgame": "PARK FIRST"}), else
                     // TIPS FIRST, the robot's default: a volley whose last piece is out by 30 s may take the park's time.
                     .picks(new AutoKit.Picks() {
