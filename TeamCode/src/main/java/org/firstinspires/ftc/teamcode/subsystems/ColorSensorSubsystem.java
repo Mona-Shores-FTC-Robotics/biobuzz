@@ -332,7 +332,8 @@ public class ColorSensorSubsystem implements Subsystem {
     /**
      * Whether a wrong piece at the entrance is spat out ({@link NectarReject}): the other alliance's
      * NECTAR, or a piece the reading is not sure of. The roller, the stars and the prefeed reverse for
-     * {@link #rejectBurstS}, the whole lane. Off: colours are logged only, and the feed gate is never
+     * {@link #rejectBurstS}, the whole lane, the prefeed only until the piece has passed back out past
+     * this sensor ({@code PrefeedSubsystem.holdOnceRejectedOut}). Off: colours are logged only, and the feed gate is never
      * held shut. Read every loop, so a Panels edit applies at once.
      */
     public static boolean rejectEnemyNectar = true;
@@ -953,6 +954,14 @@ public class ColorSensorSubsystem implements Subsystem {
     /** The reject itself, for the match log's bursts. */
     public NectarReject reject() {
         return reject;
+    }
+
+    /**
+     * A reject burst is running and its wrong piece has already passed back out past this sensor: the lane behind it
+     * need not back out any further ({@code PrefeedSubsystem.holdOnceRejectedOut}).
+     */
+    public boolean rejectedPieceOut() {
+        return reject.rejecting() && reject.wrongPieceSeenLeaving();
     }
 
     /** The colour of the latest reading ({@link LaneTracker#classify}), for the match log. */

@@ -391,6 +391,14 @@ public final class NectarReject {
         return suspect;
     }
 
+    /**
+     * Whether the wrong piece has been seen passing back out past the sensor (a clean reading after it, while backing
+     * out), and the lane is still suspect: during a burst, the piece is out of the lane and in the roller and stars.
+     */
+    public boolean wrongPieceSeenLeaving() {
+        return suspect && leftOutward;
+    }
+
     /** Whether the last {@link #step} made the lane suspect, for one match-log event. */
     public boolean justSuspected() {
         return justSuspected;

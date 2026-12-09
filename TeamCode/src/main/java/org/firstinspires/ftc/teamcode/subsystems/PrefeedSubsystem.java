@@ -86,6 +86,16 @@ public class PrefeedSubsystem implements Subsystem {
      */
     public static boolean stopWhenFull = true;
 
+    /**
+     * Whether a reject burst stops backing the prefeed out once its wrong NECTAR has passed back out past the entrance
+     * sensor ({@code ColorSensorSubsystem.rejectedPieceOut}), the roller and stars still throwing it clear for the rest
+     * of the burst. Without it the prefeed backs out the whole burst and drags the lane's pieces after it: on 20245, 8 Dec
+     * 2026 18:36, a red NECTAR left 0.09 s into the burst and the prefeed pulled a second piece out behind it, which
+     * stopped at the intake's back beam, out of the lane and no longer counted (mentor, 9 Dec 2026). A NECTAR the sensor
+     * never sees leave (got past the stars, 5 Nov 2026) still backs the prefeed out the whole burst. Read every loop.
+     */
+    public static boolean holdOnceRejectedOut = true;
+
     private final CRServo servo;
     private final IntakeSubsystem intake;
     private final FeederSubsystem feeder;
@@ -99,6 +109,8 @@ public class PrefeedSubsystem implements Subsystem {
     private boolean stoppedForFull;
     /** Whether the lane is full; never until {@link #laneFull} is called. */
     private BooleanSupplier laneFull = () -> false;
+    /** Whether a reject burst's wrong piece has passed back out of the lane; never until {@link #rejectedPieceOutWhile} is called. */
+    private BooleanSupplier rejectedOut = () -> false;
 
     /**
      * Looks the servo up once. A missing servo fails init with the SDK's own message.
@@ -110,6 +122,14 @@ public class PrefeedSubsystem implements Subsystem {
         servo = hardwareMap.get(CRServo.class, DeviceNames.PREFEED);
         this.intake = intake;
         this.feeder = feeder;
+    }
+
+    /**
+     * Where to read whether a reject burst's wrong piece has passed back out of the lane, for
+     * {@link #holdOnceRejectedOut}. Wired once by {@code Robot} to the colour sensor.
+     */
+    public void rejectedPieceOutWhile(BooleanSupplier out) {
+        rejectedOut = out;
     }
 
     /**
@@ -189,6 +209,10 @@ public class PrefeedSubsystem implements Subsystem {
             boolean full = stopWhenFull && laneFull.getAsBoolean() && !intake.pastFull();
             // A reject burst backs the stars out, so the prefeed backs out with them: the whole lane.
             state = requestFor(intake.starsState(), feeder.state(), full);
+            // Once the rejected NECTAR has left the lane, the lane behind it stays put (holdOnceRejectedOut).
+            state = afterRejectedOut(state, intake.rejecting(), rejectedOut.getAsBoolean(),
+                    intake.requested() == IntakeSubsystem.State.OUT || feeder.state() == FeederSubsystem.State.REVERSE,
+                    holdOnceRejectedOut);
             stoppedForFull = full && requestFor(intake.starsState(), feeder.state()) != state;
         }
         boolean feeding = override == null && feeder.state() == FeederSubsystem.State.FEED;
@@ -256,6 +280,20 @@ public class PrefeedSubsystem implements Subsystem {
             return State.IN;
         }
         return State.IDLE;
+    }
+
+    /**
+     * The prefeed during a reject burst ({@link #holdOnceRejectedOut}): backing out with the stars until the wrong piece
+     * has passed back out of the lane, then still, unless an eject or the feeder reversing asks it out anyway. Pure.
+     *
+     * @param asked            what {@link #requestFor} said
+     * @param rejecting        a reject burst is running
+     * @param pieceOut         its wrong piece has passed back out past the entrance sensor
+     * @param backingOutAnyway the OpMode's own eject, or the feeder reversing
+     * @param on               {@link #holdOnceRejectedOut}
+     */
+    static State afterRejectedOut(State asked, boolean rejecting, boolean pieceOut, boolean backingOutAnyway, boolean on) {
+        return on && asked == State.OUT && rejecting && pieceOut && !backingOutAnyway ? State.IDLE : asked;
     }
 
     /**
