@@ -751,15 +751,15 @@ public final class LaunchCards {
                 .setDone(() -> refused[0] || volley.done(secondsNow.getAsDouble()))
                 .setEnd(end -> {
                     shot.done();
-                    // A NECTAR volley's boost comes off as it ends, fed or not: the next volley's speed is plain.
+                    if (volley.fed()) {
+                        volley.end(end);
+                        if (end == EndCondition.NATURALLY) launchAllsCompleted++;
+                    } else if (!refused[0]) {
+                        note.accept("LaunchAllAimed ended before the gate opened (" + end + "): nothing fed");
+                    }
+                    // A NECTAR volley's boost comes off once the gate is shut, fed or not: the next volley's speed is plain.
                     if (boost[0] > 0.0) launcher.endBoost();
                     boost[0] = 0.0;
-                    if (!volley.fed()) {
-                        if (!refused[0]) note.accept("LaunchAllAimed ended before the gate opened (" + end + "): nothing fed");
-                        return;
-                    }
-                    volley.end(end);
-                    if (end == EndCondition.NATURALLY) launchAllsCompleted++;
                 });
     }
 
