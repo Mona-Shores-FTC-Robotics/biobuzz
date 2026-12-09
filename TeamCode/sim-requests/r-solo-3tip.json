@@ -34,8 +34,10 @@
   "metadata": {
     "AutoSource": "drafts/r-solo-3tip.pp",
     "SavedBy": "session draft for the mentor, 8 Dec 2026",
-    "SimNote": "R-Solo-3TIP draft, 9 Dec 2026 (deep sweep, then the catch spot): as R-Solo-3TIP-Zone to volley 4 at (34, 9), then the wall swept empty to (56, 9), round to NECTAR_RIGHT_CATCH with the intake at the LOADING ZONE, what the sweep took fired at RIGHT, and the human player's rolled NECTARs caught and fired there. Human rolls: placeholders (24 in/s)."
+    "SimNote": "R-Solo-3TIP draft, 9 Dec 2026 (deep sweep, then the catch spot): as R-Solo-3TIP-Zone to volley 4 at (34, 9), then the wall swept empty to (56, 9), round to NECTAR_RIGHT_CATCH with the intake at the LOADING ZONE, what the sweep took fired at RIGHT, and the human player's rolled NECTARs caught and fired there. Human rolls: placeholders (24 in/s).",
+    "SimBranchNote": "Run on claude/r-solo-3tip-test: PickFlowerLaunch with SuperPickAll, the hold-planning kit change and the LaunchAllAimed NECTAR boost. Best case."
   },
   "humanAimRolls": "32.1,17,109|8,98.3|24|facing;32.1,17,109|8,98.3|24|facing",
-  "robot": "19429"
+  "robot": "19429",
+  "scenario": "best"
 }
