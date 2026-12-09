@@ -41,9 +41,11 @@ final class SuperFlowerPick {
      * ({@code AutoRegistry.holdTimeLimitsWhile}), as a {@code LaunchAll}'s do.
      *
      * @param matchSeconds seconds since the Auto's PLAY, NaN before it
+     * @param countedAll   set as the card ends: the launcher counted all eight ({@code SuperPickAll}); false from
+     *                     the card's start, and after a card that did not start
      */
     static Command command(Robot robot, MatchSetup setup, DoubleSupplier matchSeconds, Consumer<String> note,
-                           boolean[] feeding) {
+                           boolean[] feeding, boolean[] countedAll) {
         final AimedVolley aim = new AimedVolley(robot, setup, matchSeconds);
         final FlowerVolley volley = new FlowerVolley(robot, text -> {
             if (note != null) note.accept(text);
@@ -53,6 +55,7 @@ final class SuperFlowerPick {
                 .setStart(() -> {
                     refused[0] = false;
                     feeding[0] = false;
+                    countedAll[0] = false;
                     aim.start();
                     String why = aim.refusal();
                     if (why == null && !aim.aim()) why = "the turret cannot aim at the CELL from the FLOWER";
@@ -73,6 +76,7 @@ final class SuperFlowerPick {
                 .setDone(() -> refused[0] || !volley.active())
                 .setEnd(end -> {
                     feeding[0] = false;
+                    countedAll[0] = !refused[0] && volley.countedAll();
                     if (volley.active()) volley.cancel();
                     aim.done();
                     if (note != null && !refused[0]) note.accept("PickFlowerLaunch: " + volley.line());
