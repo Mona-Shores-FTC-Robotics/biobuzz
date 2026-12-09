@@ -207,7 +207,7 @@ public class BasicDriveTeleOp extends RobotOpMode {
     private final FeedHold cellHold = new FeedHold();
     /** The at-speed gate's give-up ({@link TeleOpConfig#atSpeedGiveUpS}). */
     private final SpeedGiveUp speedGiveUp = new SpeedGiveUp();
-    /** This loop's not-at-speed light (orange, flashing): a held fire waiting for, or feeding without, launch speed ({@link #speedLight()}). */
+    /** This loop's not-at-speed light (orange, flashing): a held fire whose first ball waits for launch speed ({@link #speedLight()}). */
     private boolean speedLightShown;
     /** The practice readout (TeleOpConfig.practiceReadout): pick-ups and cycles timed as they end. */
     private CycleReadout readout;
@@ -1712,9 +1712,12 @@ public class BasicDriveTeleOp extends RobotOpMode {
         boolean arcWaiting = arcTurning && outsideArc;
         // The at-speed gate gives up after TeleOpConfig.atSpeedGiveUpS (SpeedGiveUp), except for a
         // press that spun the launcher up from idle.
+        // Speed only gates a feed's start (FeederSubsystem.requestFor), so the clock stops once the
+        // feeder runs: a volley's dips never count toward a give-up (mentor, 9 Dec 2026).
         boolean atSpeed = robot.launcher.atSpeed();
+        boolean feeding = robot.feeder.state() == FeederSubsystem.State.FEED;
         boolean speedGaveUp = speedGiveUp.update(fireHeld, atSpeed,
-                TeleOpConfig.enforceAtSpeedGate && launcherOwner.spinning() && !spunUpByFire,
+                TeleOpConfig.enforceAtSpeedGate && launcherOwner.spinning() && !spunUpByFire && !feeding,
                 System.nanoTime() / 1e9, TeleOpConfig.atSpeedGiveUpS);
         if (speedGiveUp.justGaveUp()) {
             log.event(String.format(Locale.US,
@@ -1793,10 +1796,10 @@ public class BasicDriveTeleOp extends RobotOpMode {
         if (arcBlocked && feed == FeederSubsystem.State.FEED) feed = FeederSubsystem.State.IDLE;
         // The match is over (MatchEnd): nothing feeds, not a press, a Square shot or an unjam.
         if (launchingEnded()) feed = FeederSubsystem.State.IDLE;
-        // Orange, flashing: a held fire waiting for launch speed, or feeding without it after the give-up. A
-        // normal volley's dips, with the feed going and the gate not given up, show nothing.
-        speedLightShown = fireHeld && launcherOwner.spinning() && !atSpeed
-                && (feed != FeederSubsystem.State.FEED || speedGaveUp);
+        // Orange, flashing: a held fire whose first ball waits for launch speed. Once the feeder runs,
+        // nothing waits for speed, so a volley's dips show nothing (mentor, 9 Dec 2026).
+        speedLightShown = SpeedGiveUp.light(fireHeld, launcherOwner.spinning(), atSpeed,
+                feed == FeederSubsystem.State.FEED);
         switch (feed) {
             case FEED:
                 robot.feeder.feed();
