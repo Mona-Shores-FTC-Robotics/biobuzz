@@ -41,6 +41,8 @@ public class LaunchCardsTest {
     private boolean readyOnApproach;
     /** The lane's jam clear is backing a piece out ({@code Launcher.laneJamClearing}). */
     private boolean jamClearing;
+    /** Our NECTAR is in the lane ({@code Launcher.holdsOwnNectar}). */
+    private boolean ownNectarInLane;
     private final List<String> notes = new ArrayList<>();
     private LaunchCards cards;
 
@@ -53,6 +55,8 @@ public class LaunchCardsTest {
         settled = true;
         readyOnApproach = false;
         jamClearing = false;
+        ownNectarInLane = false;
+        LaunchCards.boostVolleyWithNectar = true;
         LaunchCards.jamClearGraceS = 1.0;
         shots = -1;
         toSpeedS = Double.NaN;
@@ -80,6 +84,7 @@ public class LaunchCardsTest {
                         return Double.isNaN(toSpeedS) ? Double.POSITIVE_INFINITY : toSpeedS;
                     }
                     @Override public boolean laneJamClearing() { return jamClearing; }
+                    @Override public boolean holdsOwnNectar() { return ownNectarInLane; }
                 },
                 new LaunchCards.Feeder() {
                     @Override public void feed() { log.add(String.format(java.util.Locale.US, "feed@%.2f", now)); }
@@ -262,6 +267,39 @@ public class LaunchCardsTest {
         shot.onTarget = true;
         finish(card, 5);
         assertEquals(0.4, timeOf(first("feed")), 0.05);
+    }
+
+    // ------------------------------------------------ LaunchAllAimed with our NECTAR in the lane (9 Dec 2026)
+
+    @Test
+    public void anAimedVolleyWithOurNectarInTheLaneFiresBoostedAndTakesTheBoostOff() {
+        ownNectarInLane = true;
+        FakeShot shot = new FakeShot();
+        shot.onTarget = true;
+        atSpeed = true;
+        run(cards.launchAllAimed(shot), 5);
+        assertEquals("the boosted speed, and only that", "spinUpBoosted(110)", log.get(0));
+        assertTrue(log.toString(), log.stream().noneMatch(e -> e.equals("spinUp")));
+        assertTrue("the boost comes off after the feed ends: " + log, log.indexOf("endBoost") > log.indexOf(first("idle")));
+        assertTrue(notes.toString(), notes.stream().anyMatch(n -> n.startsWith("LaunchAllAimed: our NECTAR in the lane")));
+    }
+
+    @Test
+    public void anAimedVolleyOfPollenOnlyOrWithTheSwitchOffIsPlain() {
+        FakeShot shot = new FakeShot();
+        shot.onTarget = true;
+        atSpeed = true;
+        run(cards.launchAllAimed(shot), 5);
+        assertEquals("spinUp", log.get(0));
+        assertTrue(log.toString(), log.stream().noneMatch(e -> e.startsWith("spinUpBoosted") || e.equals("endBoost")));
+        log.clear();
+        ownNectarInLane = true;
+        LaunchCards.boostVolleyWithNectar = false;
+        FakeShot again = new FakeShot();
+        again.onTarget = true;
+        run(cards.launchAllAimed(again), 5);
+        assertEquals("spinUp", log.get(0));
+        assertTrue(log.toString(), log.stream().noneMatch(e -> e.startsWith("spinUpBoosted") || e.equals("endBoost")));
     }
 
     // ------------------------------------------------ LaunchOneAimed's NECTAR boost (4 Dec 2026)
