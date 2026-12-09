@@ -20,7 +20,9 @@ import java.util.Locale;
  *   <li>a piece <b>leaving</b> under the sensor while the lane runs outward (eject, unjam) takes
  *       the back piece;</li>
  *   <li>an OpMode <b>eject</b> ({@link #ejected}) empties the count at once, since it clears the
- *       whole lane.</li>
+ *       whole lane;</li>
+ *   <li>the gate beam calling the lane <b>empty</b> after a feed ({@link #emptied}) empties the count
+ *       too, so a shot the launcher did not count leaves no ghost piece at the front.</li>
  * </ul>
  *
  * <p>Presence has hysteresis: it starts above {@code presentAbove} and ends below
@@ -54,6 +56,7 @@ public final class LaneTracker {
     private double brightest = Double.NEGATIVE_INFINITY;
     private int overflows;
     private int underflows;
+    private int ghosts;
     private String event;
     private boolean arrived;
 
@@ -71,6 +74,23 @@ public final class LaneTracker {
         count = 0;
         namingBack = false;
         ejecting = true;
+    }
+
+    /**
+     * The lane is empty by another witness (the gate beam, {@code Robot.laneEmptyByBeam}, once a feed or an eject has
+     * let the lane out): any piece still counted is a ghost, so the count goes to zero. A shot the launcher did not
+     * count leaves its piece at the front, and every later piece queues behind it: 20245's logs of 8 Dec 2026 still
+     * counted pieces after 43 of 94 feeds the gate beam called empty, and dropped 15 real arrivals as "the lane
+     * counted full". Call it after {@link #step}, so its event is kept.
+     */
+    public void emptied() {
+        if (count == 0) return;
+        event = String.format(Locale.US, "lane: empty by the gate beam, %d counted piece(s) dropped (%s)",
+                count, lettersFrontToBack());
+        ghosts += count;
+        for (int i = 0; i < SLOTS; i++) slots[i] = null;
+        count = 0;
+        namingBack = false;
     }
 
     /**
@@ -185,6 +205,16 @@ public final class LaneTracker {
         return false;
     }
 
+    /** How many slots hold {@code alliance}'s own NECTAR, as the lane last saw them; no alliance: 0. */
+    public int ownNectarCount(org.firstinspires.ftc.teamcode.util.Alliance alliance) {
+        Piece ours = alliance == org.firstinspires.ftc.teamcode.util.Alliance.RED ? Piece.RED_NECTAR
+                : alliance == org.firstinspires.ftc.teamcode.util.Alliance.BLUE ? Piece.BLUE_NECTAR : null;
+        if (ours == null) return 0;
+        int n = 0;
+        for (int i = 0; i < SLOTS; i++) if (slot(i) == ours) n++;
+        return n;
+    }
+
     public Piece slot(int i) {
         return i >= 0 && i < count ? slots[i] : null;
     }
@@ -202,6 +232,11 @@ public final class LaneTracker {
     /** Shots or outward pieces with the lane already counted empty. */
     public int underflows() {
         return underflows;
+    }
+
+    /** Pieces still counted when another witness called the lane empty ({@link #emptied}). */
+    public int ghosts() {
+        return ghosts;
     }
 
     /** This loop's change, for the match log's events; null when nothing changed. */
