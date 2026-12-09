@@ -206,6 +206,25 @@ public final class LaunchCards {
     public static boolean boostPastCount = true;
 
     /**
+     * Such a volley keeps its feed open for the roll (mentor, 9 Dec 2026: the NECTARs out in the volley's own feed,
+     * no second spin-up, wait and gate): where its feed would end (the count, the empty lane, its set time), the gate
+     * stays open, the feeder on and the launcher at the NECTAR boost, until our NECTAR has come through or this many
+     * seconds after the NECTAR light went on with none seen, whichever is first. 0 or NaN (the shared value): off, the
+     * volley ends as before and the hold card after it catches the roll. <b>Not measured</b>: try 2.5 on the bench.
+     */
+    public static double holdFeedForNectarS = 0.0;
+
+    /**
+     * {@link #holdFeedForNectarS}: once our NECTAR has been seen in the lane or a ball at the gate beam behind the
+     * gate during the hold, the feed ends when neither has been seen for this long, seconds: longer than the gap
+     * between the human player's two NECTARs. <b>Not measured.</b>
+     */
+    public static double nectarHoldQuietS = 0.8;
+
+    /** {@link #holdFeedForNectarS}: the hold never lasts longer than this, seconds, whatever the lane reads. */
+    public static double nectarHoldMaxS = 3.0;
+
+    /**
      * A {@code LaunchAllAimed} whose lane holds our own NECTAR as it starts ({@link Launcher#holdsOwnNectar}) fires
      * the whole volley at the NECTAR boost for its range ({@link LauncherSubsystem#nectarBoost()}, as
      * {@code LaunchOneAimed}'s), decided before the feed and kept through it, as the TeleOp's automatic boost is;
@@ -989,6 +1008,12 @@ public final class LaunchCards {
         private boolean calledNectar;
         /** This feed has asked for the NECTAR boost for a ball past its count ({@link #boostPastCount}). */
         private boolean boostedPastCount;
+        /** When this feed turned the NECTAR light on; NaN: not yet. */
+        private double calledAt = Double.NaN;
+        /** When this feed's own end came and it stayed open for the roll ({@link #holdFeedForNectarS}); NaN: not holding. */
+        private double nectarHoldAt = Double.NaN;
+        /** When our NECTAR, or a ball at the gate beam, was last seen during that hold; NaN: none yet. */
+        private double nectarLastAt = Double.NaN;
 
         /** A one-ball launch that ends at its first counted shot ({@code LaunchOneAimed}), not on {@code LaunchOne}'s timer alone. */
         private final boolean oneCounted;
@@ -1020,6 +1045,9 @@ public final class LaunchCards {
             callsNectar = false;
             calledNectar = false;
             boostedPastCount = false;
+            calledAt = Double.NaN;
+            nectarHoldAt = Double.NaN;
+            nectarLastAt = Double.NaN;
             watch.stop();
         }
 
@@ -1033,6 +1061,7 @@ public final class LaunchCards {
         private void callNectarNow(String why) {
             if (!callsNectar || calledNectar) return;
             calledNectar = true;
+            calledAt = secondsNow.getAsDouble();
             callNectar.run();
             note.accept(name + ": NECTAR light on, " + why);
         }
@@ -1077,8 +1106,47 @@ public final class LaunchCards {
             return volleyCard ? launchAllEndAfterShots : 1;
         }
 
+        /** Whether this volley stays open for the roll where its own feed ends ({@link #holdFeedForNectarS}). */
+        private boolean holdsForNectar() {
+            return callsNectar && callNectarAtShot >= 1 && holdFeedForNectarS > 0.0;
+        }
+
         boolean done(double now) {
             if (!fed()) return false;
+            if (!Double.isNaN(nectarHoldAt)) return nectarHoldDone(now);
+            if (!ownEnd(now)) return false;
+            if (!holdsForNectar()) return true;
+            // The volley's own end, and a roll on its way: the gate stays open and the wheels go to the NECTAR's speed.
+            callNectarNow(String.format(Locale.US, "the volley's own feed ended with %d counted",
+                    Math.max(0, launcher.shots() - shotsAtFeed)));
+            nectarHoldAt = now;
+            double boost = LauncherSubsystem.nectarBoost();
+            if (boost > 0.0) launcher.spinUpBoosted(boost);
+            note.accept(String.format(Locale.US, "%s: its own feed is over %.2f s in%s; the gate stays open for the NECTAR,"
+                    + " at most until %.1f s after the light", name, now - fedAt, endWhy, holdFeedForNectarS));
+            return nectarHoldDone(now);
+        }
+
+        /** The hold for the roll: over once our NECTAR has come through, or none came in time. */
+        private boolean nectarHoldDone(double now) {
+            if (launcher.holdsOwnNectar() || launcher.gateClearS() == 0.0) nectarLastAt = now;
+            if (now - nectarHoldAt >= nonNegative(nectarHoldMaxS)) {
+                endWhy = String.format(Locale.US, ", then held open for the NECTAR to its %.1f s limit", nectarHoldMaxS);
+                return true;
+            }
+            if (!Double.isNaN(nectarLastAt)) {
+                if (now - nectarLastAt < nonNegative(nectarHoldQuietS)) return false;
+                endWhy = String.format(Locale.US, ", then held open %.2f s for the NECTAR, which came through",
+                        now - nectarHoldAt);
+                return true;
+            }
+            if (now - calledAt < holdFeedForNectarS) return false;
+            endWhy = String.format(Locale.US, ", then held open %.2f s for a NECTAR that never came", now - nectarHoldAt);
+            return true;
+        }
+
+        /** The volley's own end: its count, the empty lane, its set time. */
+        private boolean ownEnd(double now) {
             int balls = launcher.throatBalls();
             if (phase == 1) {
                 if (now - phaseAt < nonNegative(unjamReverseS)) return false;
