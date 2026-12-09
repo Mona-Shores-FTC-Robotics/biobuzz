@@ -127,4 +127,36 @@ public class GrabRoutineTest {
         assertEquals("no room behind: the In started here", false,
                 GrabRoutine.pushAgain(true, 1, 1, false, "dwellMs", true, 2.0, 0.2));
     }
+
+    /** Red's press faces 270° (the audience wall); the side wall is at low x, the robot's right. */
+    @Test
+    public void aPoweredPressStrafesRightIntoTheWallAtItsPower() {
+        Pose aim = new Pose(6.0, 20.0, Math.toRadians(270));
+        double[] v = GrabRoutine.pressCommand(new Pose(20.0, 20.0, Math.toRadians(270)), aim, 0.9, 0.05, 0.25);
+        assertEquals("no along error, no forward", 0.0, v[0], 1e-9);
+        assertEquals("right is negative left", -0.9, v[1], 1e-9);
+    }
+
+    @Test
+    public void aPoweredPressFacingAnotherWayStillGoesTowardTheWall() {
+        Pose aim = new Pose(6.0, 20.0, Math.toRadians(270));
+        // Facing the side wall (180°): toward it is straight ahead.
+        double[] v = GrabRoutine.pressCommand(new Pose(20.0, 20.0, Math.toRadians(180)), aim, 0.9, 0.05, 0.25);
+        assertEquals(0.9, v[0], 1e-9);
+        assertEquals(0.0, v[1], 1e-9);
+    }
+
+    @Test
+    public void aPoweredPressNeverAsksMoreThanFullPower() {
+        Pose aim = new Pose(6.0, 0.0, Math.toRadians(270));
+        double[] v = GrabRoutine.pressCommand(new Pose(20.0, 40.0, Math.toRadians(225)), aim, 1.0, 1.0, 1.0);
+        assertEquals(true, Math.abs(v[0]) <= 1.0 + 1e-9 && Math.abs(v[1]) <= 1.0 + 1e-9);
+    }
+
+    @Test
+    public void thePressMeasuresOnlyTheDistanceAcrossTheWall() {
+        Pose aim = new Pose(6.0, 20.0, Math.toRadians(270));
+        assertEquals(14.0, GrabRoutine.pressToWallIn(new Pose(20.0, 20.0, 0), aim), 1e-9);
+        assertEquals("along the wall does not count", 14.0, GrabRoutine.pressToWallIn(new Pose(20.0, 35.0, 0), aim), 1e-9);
+    }
 }

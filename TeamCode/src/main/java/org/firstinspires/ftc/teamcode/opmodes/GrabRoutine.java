@@ -180,6 +180,10 @@ public abstract class GrabRoutine {
     private long dwellFromNs;
     /** When the line-up's path was first done, or -1. */
     private long lineUpDoneNs = -1;
+    /** This grab's line-up is a powered press ({@link #pressPower}) rather than a Pedro path. */
+    private boolean poweredPress;
+    /** The powered press's best distance to its pose across the wall's line, inches. */
+    private double pressBestIn;
     /** This grab's line-up gives up after this long: the button's, or an Auto's square-up's. */
     private double lineUpLimitMs;
     /** Let go during the dwell or the back-out: the grab runs to its end without the button. */
@@ -259,6 +263,38 @@ public abstract class GrabRoutine {
      */
     protected double lineUpStallWithinIn() {
         return 0.0;
+    }
+
+    /**
+     * Power for a powered press, 0 to 1: the line-up driven straight at the wall at this power, turning
+     * to face the way in on the way, instead of a Pedro path that brakes as it nears its end. It ends at
+     * the wall ({@link #pressContactMs}). 0, the default: the line-up is a path.
+     */
+    protected double pressPower() {
+        return 0.0;
+    }
+
+    /**
+     * A powered press is at the wall once it has made no {@link #stallProgressIn} toward it for this long,
+     * ms, within {@link #lineUpStallWithinIn} of its pose.
+     */
+    protected double pressContactMs() {
+        return 100.0;
+    }
+
+    /** A powered press counts no contact before this long, ms: the robot starting from rest is not a wall. */
+    protected double pressMinMs() {
+        return 150.0;
+    }
+
+    /** A powered press's turn power per radian of heading error, and the most it may ask for. */
+    protected double pressTurnKp() {
+        return 1.5;
+    }
+
+    /** See {@link #pressTurnKp}. */
+    protected double pressMaxTurn() {
+        return 0.6;
     }
 
     /** An Auto's square-up gives up after this long, ms. The button's line-up time by default. */
@@ -577,12 +613,29 @@ public abstract class GrabRoutine {
                     bestRemainingIn = remaining;
                     progressNs = now;
                 }
-                if (!robot.drive.pathDone() && remaining <= nn(lineUpStallWithinIn()) && stalled(now, phaseStartNs)) {
+                if (poweredPress) {
+                    // Progress is toward the wall only: across the wall's line to the press pose.
+                    double toWall = pressToWallIn(pose, in);
+                    if (toWall < pressBestIn - nn(stallProgressIn())) {
+                        pressBestIn = toWall;
+                        progressNs = now;
+                    }
+                    if (lineUpDoneNs < 0 && ms(now, phaseStartNs) > nn(pressMinMs())
+                            && ms(now, progressNs) > nn(pressContactMs()) && toWall <= nn(lineUpStallWithinIn())) {
+                        event.accept(String.format(Locale.US, "%s: press at the wall, %.1f in short of its aim, %.2f s in",
+                                what(), toWall, ms(now, phaseStartNs) / 1000.0));
+                        robot.drive.setAccelLimited(true);
+                        robot.drive.hold(new Pose(pose.x(), pose.y(), in.heading()));
+                        lineUpDoneNs = now;
+                    } else if (lineUpDoneNs < 0) {
+                        press(pose);
+                    }
+                } else if (!robot.drive.pathDone() && remaining <= nn(lineUpStallWithinIn()) && stalled(now, phaseStartNs)) {
                     event.accept(String.format(Locale.US, "%s: line-up stalled %.1f in short, %.2f s in: against the wall, going on",
                             what(), remaining, ms(now, phaseStartNs) / 1000.0));
                     robot.drive.hold(new Pose(pose.x(), pose.y(), in.heading()));
                 }
-                boolean pathDone = robot.drive.pathDone();
+                boolean pathDone = poweredPress ? lineUpDoneNs >= 0 : robot.drive.pathDone();
                 if (pathDone && lineUpDoneNs < 0) lineUpDoneNs = now;
                 boolean facing = Math.abs(Math.toDegrees(wrapRad(in.heading() - pose.heading())))
                         <= nn(atLineUpDeg());
@@ -909,6 +962,7 @@ public abstract class GrabRoutine {
         retryBackingOff = false;
         finishing = false;
         lineUpDoneNs = -1;
+        poweredPress = false;
         dwell.reset();
         dwellEndWhy = "";
         inEnd = null;
@@ -963,10 +1017,17 @@ public abstract class GrabRoutine {
             there = atPose(pose, lineUpPose, nn(atLineUpIn()), nn(atLineUpDeg())) && mayPrepAt(pose);
             if (!there) {
                 in = lineUpPose; // what "remaining" measures until the line-up is done
-                // The same call shape as the generated Autos' paths.
-                robot.drive.setAccelLimited(true);
-                robot.drive.follow(Paths.line(pose, lineUpPose).heading(
-                        Interpolator.piecewise().until(1, Interpolator.linear(pose, lineUpPose))));
+                poweredPress = nn(pressPower()) > 0.0;
+                if (poweredPress) {
+                    pressBestIn = Double.MAX_VALUE;
+                    robot.drive.setAccelLimited(false); // straight to the press power, no ramp
+                    press(pose);
+                } else {
+                    // The same call shape as the generated Autos' paths.
+                    robot.drive.setAccelLimited(true);
+                    robot.drive.follow(Paths.line(pose, lineUpPose).heading(
+                            Interpolator.piecewise().until(1, Interpolator.linear(pose, lineUpPose))));
+                }
             }
         }
         if (there) {
@@ -1223,6 +1284,43 @@ public abstract class GrabRoutine {
     /** Pedro's per-path cap on speed, as a fraction of the active robot's top path speed. */
     private static Modifier speedCap(double fraction) {
         return Constants.forActiveRobot().foresightConfig.maxPathSpeed.at(unitFraction(fraction));
+    }
+
+    /**
+     * One loop of a powered press toward {@code aim}: {@link #pressPower} across the wall's line, the
+     * along-the-wall error closed as {@link #lateralKp} closes the dwell's, turning to {@code aim}'s heading.
+     */
+    private void press(Pose pose) {
+        Pose aim = in;
+        double[] v = pressCommand(pose, aim, nn(pressPower()), lateralKp(), maxCorrection());
+        double turn = clamp(pressTurnKp() * wrapRad(aim.heading() - pose.heading()), pressMaxTurn());
+        robot.drive.driveRobotCentric(v[0], v[1], turn);
+    }
+
+    /**
+     * A powered press's robot-centric {forward, left} at {@code pose}: {@code power} toward {@code aim}
+     * across the wall's line (the robot's right as it faces {@code aim}'s heading), plus a correction
+     * along the wall toward {@code aim}, at most {@code maxAlong}; scaled down so neither exceeds 1.
+     */
+    static double[] pressCommand(Pose pose, Pose aim, double power, double kAlong, double maxAlong) {
+        double h = aim.heading();
+        // Field unit vectors: into the wall is the aim's right, (sin h, -cos h); along is (cos h, sin h).
+        double wx = Math.sin(h), wy = -Math.cos(h);
+        double ax = Math.cos(h), ay = Math.sin(h);
+        double along = (aim.x() - pose.x()) * ax + (aim.y() - pose.y()) * ay;
+        double a = clamp(kAlong * along, maxAlong);
+        double fx = power * wx + a * ax, fy = power * wy + a * ay;
+        double th = pose.heading();
+        double forward = fx * Math.cos(th) + fy * Math.sin(th);
+        double left = -fx * Math.sin(th) + fy * Math.cos(th);
+        double big = Math.max(1.0, Math.max(Math.abs(forward), Math.abs(left)));
+        return new double[] {forward / big, left / big};
+    }
+
+    /** How far {@code pose} is from {@code aim} across the wall's line, inches: positive short of it. */
+    static double pressToWallIn(Pose pose, Pose aim) {
+        double h = aim.heading();
+        return (aim.x() - pose.x()) * Math.sin(h) - (aim.y() - pose.y()) * Math.cos(h);
     }
 
     /** Robot-centric drive at {@code forward}, steering back onto the line into the In and square to it. */
