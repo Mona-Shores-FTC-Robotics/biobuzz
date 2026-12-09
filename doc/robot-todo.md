@@ -58,6 +58,10 @@ the CELL at speed. The left stick still drives. Every number below is a starting
 - [ ] **The turn:** Square from 90° off, both ways, pose referenced. **Good:** it turns onto the CELL without
       swinging past and stops within about 1.5°; the left stick still drives while it turns. **Bad** (swings past):
       lower `chassisAimMaxTurn`; (stalls short): raise `chassisAimMinTurn` (Square uses the chassis aim's gains).
+- [ ] **Held still** (PR: Square settles, 9 Dec 2026; 19429 first, it wiggled): hold Square 5 s once it has turned on.
+      **Good:** the robot stops and stays stopped (the match log's `/Controls/SquareSettled` 1, `/Controls/SquareTurnDeg`
+      0), and the volley waits for it. **Bad** (still twitches): raise `squareReaimDeg` (3 or 4); (settles a few degrees
+      off and the turret cannot take it up): lower it. A shot that never comes: `squareFeedMaxTurnDegPerSec` too low.
 - [ ] **The search:** a pose that is off (drive a while without a reset, or start TeleOp with "start fresh") and
       Square facing away. **Good:** the Match page's shot line reads `NO TAGS`, the robot sweeps
       (`squareSearchSpanDeg` 45, `squareSearchTurn` 0.3) and locks on the first tag it sees, then reads
