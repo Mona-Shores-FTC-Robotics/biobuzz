@@ -41,6 +41,13 @@ PEG_FROM_LED = 10.0
 PEG_D = 2.8                  # the peg's core, in the 3.0 mm hole...
 PEG_RIB_D = 3.2              # ...its three ribs' tips: 0.1 mm of crush a side
 PEG_L = 5.0                  # into the hole from the body's face (the hole runs the body's full 8.1)
+# The pin arms, stronger than emitter_sled's (mentor, 9 Dec 2026: its 1.4 mm arms proved weak). Stiffness goes as the
+# cube of thickness: 2.0 mm is 2.9 times as stiff, so the pins hold harder. Bending the pin's 0.8 mm into the wall,
+# the root's strain is 3 t d / 2 L^2: 1.4 % at 2.0 mm over 13 mm (emitter_sled's: 1.2 % over 12), well inside PETG's.
+# The slot behind each arm ends in a full round, not a square corner, where a printed arm cracks.
+ARM_T = 2.0
+ARM_LEN = 13.0               # pin to root; the backup screw's pilot still clears both roots by 0.5
+ARM_GAP = 1.4                # behind each arm: room for its 0.8 mm bend and some
 RING = False                 # the locating ring up into the floor's 14 mm hole: off (mentor, 8 Dec 2026), the pins in
                              # the side walls' holes already place the LED on the hole's centre; the top face is flat
 
@@ -96,17 +103,20 @@ def shaved_sled(FACE_Z=FACE_Z, H=H, min_ledge=1.5, screwed=False):
         if es.WIRES_TOWARD_GATE:
             part = part.mirror("XZ")
         return part
-    # the arms and pins, exactly emitter_sled's
-    arms = ((es.PIN_YS[0], y0 - 0.1, es.PIN_YS[0] + es.ARM_LEN), (es.PIN_YS[1], es.PIN_YS[1] - es.ARM_LEN, y1 + 0.1))
+    # the arms and pins: emitter_sled's pins, on thicker, longer arms whose slots end round
+    arms = ((es.PIN_YS[0], y0 - ARM_GAP, es.PIN_YS[0] + ARM_LEN), (es.PIN_YS[1], es.PIN_YS[1] - ARM_LEN, y1 + ARM_GAP))
     for pin_y, a0, a1 in arms:
         for side in (1, -1):
-            inner = side * (W / 2 - es.ARM_T)
-            back = inner - side * es.ARM_GAP
-            part = part.cut(box(min(inner, back), max(inner, back), a0, a1, -H - 0.1, 0.1))
+            inner = side * (W / 2 - ARM_T)
+            back = inner - side * ARM_GAP
+            slot = (cq.Workplane("XY").workplane(offset=-H - 0.1).center((inner + back) / 2, (a0 + a1) / 2)
+                    .slot2D(a1 - a0, ARM_GAP, angle=90).extrude(H + 0.2))
+            part = part.cut(slot)
             p = es.pin(-1, square_under=side < 0)
             if side > 0:
                 p = p.mirror("YZ")
             part = part.union(p.translate((0, pin_y, 0)))
+    root0, root1 = arms[0][2] - ARM_GAP / 2, arms[1][1] + ARM_GAP / 2      # the round ends' tips
     # the backup screw's pilot on the open side
     part = part.cut(cq.Workplane("YZ").workplane(offset=-W / 2 - 0.1).center(es.BACKUP_Y, es.SIDE_HOLE_Z)
                     .circle(es.BACKUP_PILOT_D / 2).extrude(es.BACKUP_PILOT_DEPTH + 0.1))
@@ -115,7 +125,10 @@ def shaved_sled(FACE_Z=FACE_Z, H=H, min_ledge=1.5, screwed=False):
     assert -FACE_Z >= min_ledge, "the ledge over the body is too thin"
     assert LED_HOLE_D / 2 < es.BOSS_ID / 2 + 0.01, "the LED's hole cuts into the locating ring"
     assert all(not (8.4 < ry < 11.6) for ry in es.RIB_YS), "a crush rib lands in the body's side groove"
-    assert bx < W / 2 - es.ARM_T - es.ARM_GAP, "the arm slots run into the sensor pocket"
+    assert bx < W / 2 - ARM_T - ARM_GAP, "the arm slots run into the sensor pocket"
+    assert root0 + ARM_GAP / 2 < es.BACKUP_Y - es.BACKUP_PILOT_D / 2 - 0.5 \
+        and es.BACKUP_Y + es.BACKUP_PILOT_D / 2 + 0.5 < root1 - ARM_GAP / 2, "the backup pilot meets an arm's slot"
+    assert W / 2 - es.BACKUP_PILOT_DEPTH - es.WIRE_W / 2 >= 1.5, "the backup screw's pilot comes near the wire slot"
     if es.WIRES_TOWARD_GATE:
         part = part.mirror("XZ")
     if es.OPEN_SIDE_MIRRORED:

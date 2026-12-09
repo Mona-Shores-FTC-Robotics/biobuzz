@@ -49,6 +49,11 @@ below the channel. The LED's dome then stands 0.9 mm above the lane floor**, up 
 waiting at the gate rests on it (about 0.5 mm high), and a ball rolling over the hole's centre rides over a 1.6 mm
 bump. The mentor's call (dragging is worse). Fitting as `shaved_sled`; the ledge over the body is 1.4 mm.
 
+**Stronger pin arms** (both this and `shaved_sled`; mentor, 9 Dec 2026: the emitter sled's arms proved weak): the
+same pins, on arms 2.0 mm thick instead of 1.4 (about 3 times as stiff, so the pins hold harder) and 13 mm long
+instead of 12, and the slot behind each arm ends in a round instead of a square corner, where a printed arm cracks.
+The bend into the wall strains the arm's root 1.4 %, well inside PETG's. They take a firmer push to click in.
+
 **How it holds** (both this and `shaved_sled`): nothing stops the sensor from below, and a ball riding over the dome
 pushes it down. So the ledge has a ribbed **peg** that goes into the sensor's 3 mm screw hole as it is pushed up
 (line the hole up with the peg; it is 10 mm from the LED), and the crush ribs grip its sides: two press fits. **Add a
