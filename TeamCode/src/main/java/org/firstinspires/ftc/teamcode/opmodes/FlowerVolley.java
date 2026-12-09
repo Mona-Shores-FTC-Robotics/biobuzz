@@ -20,8 +20,11 @@ import java.util.Locale;
 import java.util.function.Consumer;
 
 /**
- * <b>Shelved (mentor, 18 Nov 2026): no OpMode runs it,</b> since the turret cannot shoot back over the robot.
- * Kept, with its test, in case that changes.
+ * <b>An Auto's {@code PickFlowerLaunch}, the super FLOWER pick (mentor, 9 Dec 2026):</b> run by
+ * {@code opmodes.auto.SuperFlowerPick}, which aims the turret ({@code AimedVolley}) and keeps the feeder feeding while
+ * {@link #feeding()}. Shelved from 18 Nov 2026 while the turret could not shoot back over the robot; both robots'
+ * turrets now turn 180 each side. The staying pick's intake obeys the full lane ({@code FlowerPicker.ignoresFull}),
+ * as the TeleOp's does, so the load aboard takes no fifth until the feed empties the lane.
  *
  * <p>The FLOWER 8-shot: a robot that arrives at a FLOWER with a load fires it from the FLOWER while
  * the stick and the intake bring the FLOWER's pieces in behind it, so eight go up in one feed with
@@ -40,8 +43,10 @@ import java.util.function.Consumer;
  * about 80° off square, which no shot makes; {@link #start} refuses it.
  *
  * <p><b>G407 (four pieces at most) is the open question.</b> A FLOWER piece
- * that comes in while all four of the load are still aboard is a fifth. So the gate opens as the
- * push starts ({@link #feedStart}), about as long before contact as the first ball takes to leave,
+ * that comes in while all four of the load are still aboard is a fifth. The intake is held by the full
+ * lane until the feed starts emptying it ({@code FlowerPicker.ignoresFull}), and the gate opens once the
+ * robot is against the FLOWER ({@link #feedStart} CONTACT, as the drive team's TeleOp super pick; PUSH
+ * opens it as the push starts, about as long before contact as the first ball takes to leave),
  * and the match log says for each run when each shot left against when the robot touched the
  * FLOWER, and how many times the lane's count went past four ({@code LaneTracker.overflows()}).
  * Film it: the film, not the count, decides whether a fifth piece was ever in the robot.
@@ -62,8 +67,12 @@ public final class FlowerVolley {
         CONTACT
     }
 
-    /** When the gate may open; see {@link FeedStart}. A cleared Panels field is {@code PUSH}. */
-    public static FeedStart feedStart = FeedStart.PUSH;
+    /**
+     * When the gate may open; see {@link FeedStart}. A cleared Panels field is {@code PUSH}. {@code CONTACT} since
+     * 9 Dec 2026 (mentor): the drive team's TeleOp super pick fires once the robot is fully engaged against the FLOWER,
+     * 4 aboard, and shoots 8 in a row.
+     */
+    public static FeedStart feedStart = FeedStart.CONTACT;
     /** The feed ends once the launcher has counted this many shots since the gate opened. 0 or NaN: off. */
     public static double endAfterShots = 8;
     /**
