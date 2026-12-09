@@ -2866,7 +2866,9 @@ public final class AutoSim {
                     .setExecute(() -> {
                         if (!picking[0]) return;
                         pick.execute();
-                        if (!streaming && pickAtFlower) {
+                        // ...and standing still against it: a first ball let go 0.1 s before the push stopped hit the
+                        // HIVE's frame in every run ("shot-hive"), which a gate that opens at contact does not do.
+                        if (!streaming && pickAtFlower && body.speed() < 1.0) {
                             streaming = true;
                             nextShotAt = Math.max(nextShotAt, now);
                         }
