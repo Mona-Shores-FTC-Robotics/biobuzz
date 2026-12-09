@@ -49,6 +49,9 @@ public class LaunchCardsGateBeamTest {
     private boolean laneClearBefore;
     private double callAtShotBefore;
     private boolean boostPastCountBefore;
+    private double holdForNectarBefore;
+    /** Our NECTAR is in the lane over [nectarFrom, nectarUntil) (NaN: never). */
+    private double nectarFrom = Double.NaN, nectarUntil = Double.NaN;
 
     @Before
     public void setUp() {
@@ -94,6 +97,9 @@ public class LaunchCardsGateBeamTest {
                     }
                     // No throatBalls(): a beam behind the gate counts nothing (-1, the default).
                     @Override public FeedWatch.Lane lane() { return lane; }
+                    @Override public boolean holdsOwnNectar() {
+                        return !Double.isNaN(nectarFrom) && now >= nectarFrom - 1e-9 && now < nectarUntil;
+                    }
                     @Override public double gateClearS() {
                         if (deadBeam) return -1.0;
                         if (now < blockedUntil) return 0.0;
@@ -117,6 +123,13 @@ public class LaunchCardsGateBeamTest {
         boostPastCountBefore = LaunchCards.boostPastCount;
         LaunchCards.callNectarAtShot = 1;
         LaunchCards.boostPastCount = true;
+        holdForNectarBefore = LaunchCards.holdFeedForNectarS;
+        LaunchCards.holdFeedForNectarS = 0.0;
+        LaunchCards.nectarHoldQuietS = 0.8;
+        LaunchCards.nectarHoldMaxS = 3.0;
+        nectarFrom = Double.NaN;
+        nectarUntil = Double.NaN;
+        LaunchCards.pollenGateClearEmptyS = 0.0;
     }
 
     @After
@@ -129,6 +142,8 @@ public class LaunchCardsGateBeamTest {
         IntakeSubsystem.clearFeedJam = laneClearBefore;
         LaunchCards.callNectarAtShot = callAtShotBefore;
         LaunchCards.boostPastCount = boostPastCountBefore;
+        LaunchCards.holdFeedForNectarS = holdForNectarBefore;
+        LaunchCards.pollenGateClearEmptyS = 0.0;
         BeamBreakSubsystem.throatBehindGate = behindGateBefore;
     }
 
@@ -278,6 +293,96 @@ public class LaunchCardsGateBeamTest {
         fourShotsAt = 1.95;
         runToEnd(cards.launchAll(), 5);
         assertEquals("off: the light waits for the CallNectar card", java.util.Collections.emptyList(), lightsAndBoosts());
+    }
+
+    // ------------------------------------------------ a shorter clear time for a volley with no NECTAR (mentor, 9 Dec 2026)
+
+    @Test
+    public void aPollenVolleyEndsOnItsOwnShorterClearTime() {
+        BeamBreakSubsystem.gateClearEmptyS = 1.2;      // 20245's
+        LaunchCards.pollenGateClearEmptyS = 0.7;
+        blockedUntil = 1.0;
+        double ended = runToEnd(cards.launchAll(), 5);
+        assertEquals("0.7 s after the last ball cleared the gate, not 1.2", 1.7, ended, 0.03);
+    }
+
+    @Test
+    public void aVolleyWithOurNectarInItKeepsTheLongClearTime() {
+        BeamBreakSubsystem.gateClearEmptyS = 1.2;
+        LaunchCards.pollenGateClearEmptyS = 0.7;
+        blockedUntil = 1.0;
+        nectarFrom = 0.0;              // in the lane as the feed starts, launched by 0.6 s
+        nectarUntil = 0.6;
+        double ended = runToEnd(cards.launchAll(), 5);
+        assertEquals("1.2 s after the last ball cleared the gate", 2.2, ended, 0.03);
+    }
+
+    @Test
+    public void theShorterClearTimeIsOffShared() {
+        BeamBreakSubsystem.gateClearEmptyS = 1.2;
+        blockedUntil = 1.0;
+        assertEquals(2.2, runToEnd(cards.launchAll(), 5), 0.03);
+    }
+
+    // ------------------------------------------------ the feed held open for the roll (mentor, 9 Dec 2026)
+
+    @Test
+    public void heldOpenTheNectarGoesOutInTheVolleysOwnFeed() {
+        LaunchCards.holdFeedForNectarS = 2.5;
+        cards.volleyCallsNectar(true);
+        blockedUntil = 1.6;
+        oneShotAt = 0.5;
+        fourShotsAt = 1.96;            // the volley's own end, on the test's 20 ms loop
+        nectarFrom = 2.6;              // the roll arrives, and is out of the lane by 3.2 s
+        nectarUntil = 3.2;
+        double ended = runToEnd(cards.launchAll(), 8);
+        assertEquals("0.8 s after the NECTAR was last seen", 4.0, ended, 0.05);
+        assertEquals("one feed, one gate", 1, count("feed"));
+        assertEquals(java.util.Arrays.asList("light@0.50", "boost@1.96"), lightsAndBoosts());
+        assertNotNull(notes.toString(), note("the gate stays open for the NECTAR"));
+        assertNotNull(notes.toString(), note("which came through"));
+    }
+
+    @Test
+    public void heldOpenWithNoNectarItEndsThatLongAfterTheLight() {
+        LaunchCards.holdFeedForNectarS = 2.5;
+        cards.volleyCallsNectar(true);
+        blockedUntil = 1.6;
+        oneShotAt = 0.5;
+        fourShotsAt = 1.95;
+        double ended = runToEnd(cards.launchAll(), 8);
+        assertEquals("2.5 s after the light at 0.5 s", 3.0, ended, 0.05);
+        assertNotNull(notes.toString(), note("a NECTAR that never came"));
+    }
+
+    @Test
+    public void aNectarThatNeverLeavesTheLaneEndsTheHoldAtItsLimit() {
+        LaunchCards.holdFeedForNectarS = 2.5;
+        cards.volleyCallsNectar(true);
+        blockedUntil = 1.6;
+        oneShotAt = 0.5;
+        fourShotsAt = 1.95;
+        nectarFrom = 2.6;
+        nectarUntil = 99;
+        double ended = runToEnd(cards.launchAll(), 8);
+        assertEquals("3.0 s after the volley's own end", 4.95, ended, 0.05);
+    }
+
+    @Test
+    public void theHoldIsOffSharedAndOnlyForAVolleyThatCallsTheNectar() {
+        cards.volleyCallsNectar(true);
+        blockedUntil = 1.6;
+        oneShotAt = 0.5;
+        fourShotsAt = 1.95;
+        assertEquals("off: the volley ends at its count", 1.95, runToEnd(cards.launchAll(), 8), 0.05);
+
+        setUp();
+        LaunchCards.holdFeedForNectarS = 2.5;
+        cards.volleyCallsNectar(false);
+        blockedUntil = 1.6;
+        oneShotAt = 0.5;
+        fourShotsAt = 1.95;
+        assertEquals("no CallNectar after it: no hold", 1.95, runToEnd(cards.launchAll(), 8), 0.05);
     }
 
     private List<String> lightsAndBoosts() {

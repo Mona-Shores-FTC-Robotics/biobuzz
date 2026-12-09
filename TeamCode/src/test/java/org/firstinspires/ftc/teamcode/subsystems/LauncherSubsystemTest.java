@@ -243,6 +243,51 @@ public class LauncherSubsystemTest {
     }
 
     @Test
+    public void aTargetLoweredThroughADipKeepsTheDipAndSeesTheNextOne() {
+        // The NECTAR boost dropped as the lane's last NECTAR leaves (retargetThroughDip): 1500 down to 1420.
+        ShotDetector d = settled(TARGET);
+        at(d, 1500);
+        assertFalse(at(d, 1340));                                   // the NECTAR hits
+        assertFalse(at(d, 1290));
+        assertTrue(d.inDip());
+        d.keepLevelThroughNextRetarget();
+        assertFalse(pair(d, 1420, 1300, 1300, true, DIP));          // the target drops mid-dip
+        assertTrue("still the same dip", d.inDip());
+        assertFalse(pair(d, 1420, 1360, 1360, true, DIP));
+        assertTrue("back at the lower target: the NECTAR is counted", pair(d, 1420, 1410, 1410, true, DIP));
+        assertEquals(1, d.shots());
+        for (int i = 0; i < 5; i++) pair(d, 1420, 1420, 1420, true, DIP);
+        assertFalse(pair(d, 1420, 1260, 1260, true, DIP));          // the POLLEN behind it
+        assertFalse(pair(d, 1420, 1250, 1250, true, DIP));
+        assertTrue(pair(d, 1420, 1410, 1410, true, DIP));
+        assertEquals(2, d.shots());
+    }
+
+    @Test
+    public void aTargetLoweredPlainlyThroughADipLosesIt() {
+        // Why retargetThroughDip exists: a big retarget starts the detector afresh.
+        ShotDetector d = settled(TARGET);
+        at(d, 1500);
+        at(d, 1340);
+        at(d, 1290);
+        assertFalse(pair(d, 1420, 1300, 1300, true, DIP));
+        assertFalse(d.inDip());
+        assertFalse(pair(d, 1420, 1410, 1410, true, DIP));
+        assertEquals(0, d.shots());
+    }
+
+    @Test
+    public void keepingTheLevelIsForOneUpdateOnly() {
+        ShotDetector d = settled(TARGET);
+        d.keepLevelThroughNextRetarget();
+        at(d, 1500);                                                // no retarget this update: the ask is spent
+        at(d, 1340);
+        assertTrue(d.inDip());
+        pair(d, 1420, 1300, 1300, true, DIP);
+        assertFalse("a later big retarget starts afresh, as ever", d.inDip());
+    }
+
+    @Test
     public void spinUpIsNotAShot() {
         ShotDetector d = new ShotDetector();
         for (double v : new double[] {0, 300, 800, 1200, 1400}) assertFalse(at(d, v));
