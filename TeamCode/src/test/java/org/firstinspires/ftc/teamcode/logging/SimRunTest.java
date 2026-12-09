@@ -52,7 +52,8 @@ import java.util.regex.Pattern;
  * {@code "pushable": true} lets our robot push a partner that is not driving ({@link AutoSim#pushable}: a partner with no
  * Auto that we move off the wall and into the LOADING ZONE); without it, touching one is a collision.
  * {@code "humanAimRolls"} has the human player roll each NECTAR a TIP earns at a robot
- * ({@link AutoSim#humanAimRolls}: {@code "spot | from | speed | facing"} per NECTAR, {@code ;} between) instead of
+ * ({@link AutoSim#humanAimRolls}: {@code "spot | from | speed | facing"} per NECTAR, {@code ;} between; {@code light} in place of
+ * {@code facing} rolls it as soon as our robot's light calls, wherever the robot is) instead of
  * dropping it mid-zone, and {@code "launchOneFeedS"} sets a LaunchOne's feed in the simulator (a one-ball launch that
  * ends at its counted shot needs about 1.2; the robot's 0.5 s is not measured). Placeholders both, for the NECTAR study.
  * {@code "calibration": "fruitport"} is the Fruitport Qualifier's calibration ({@link FruitportCalibration}) in

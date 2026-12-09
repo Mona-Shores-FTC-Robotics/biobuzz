@@ -181,7 +181,9 @@ public final class AutoSim {
      * tile it is released ("x,y"), its speed (in/s), and "facing" when the human holds it until one of our robots
      * stands within {@link #HUMAN_AIM_AT_SPOT_IN} of that spot with its intake within {@link #HUMAN_AIM_FACING_DEG}
      * of the spot's heading, its light calling the roll if its Auto calls ({@code Bot.callingNectar}, 4 Dec 2026:
-     * L-NoCross stands there for its preloads long before it calls), and then {@link #humanAimReactS} more; and, optionally, the least seconds after the TIP before it is released (1 s when left out).
+     * L-NoCross stands there for its preloads long before it calls), and then {@link #humanAimReactS} more ("light" in
+     * its place: released {@link #humanAimReactS} after one of our robots' lights starts calling, wherever that robot is,
+     * as the playbook's "roll as soon as the light starts" reads; not drilled); and, optionally, the least seconds after the TIP before it is released (1 s when left out).
      * {@code BIOBUZZ_AUTO_HUMAN_AIM_ROLLS="40.7,121.1,195|8,112|15|facing;RIGHT_AUTO_OFFSET|5.5,95|21"}.
      * Null: the one {@link #humanAimSpot} for every NECTAR, released as soon as it is owed. Placeholders all: no
      * drill has timed a human's release or measured a roll's speed and spread.
@@ -848,6 +850,18 @@ public final class AutoSim {
             if (roll.length > 1) fromRed = new double[] {Double.parseDouble(roll[1].split(",")[0].trim()), Double.parseDouble(roll[1].split(",")[1].trim())};
             if (roll.length > 2) rollSpeed = Double.parseDouble(roll[2].trim());
             whenFacing = roll.length > 3 && "facing".equals(roll[3].trim());
+            // "light": released on the light alone, wherever the calling robot is (the playbook's "as soon as the
+            // light starts"), so a robot that calls on its way to the spot has the NECTAR rolling while it drives.
+            if (roll.length > 3 && "light".equals(roll[3].trim())) {
+                boolean calling = false;
+                for (Bot b : bots) calling |= b.alliance == a && b.callingNectar;
+                if (!calling) {
+                    aimFacingSince[side] = Double.NaN;
+                    return;
+                }
+                if (Double.isNaN(aimFacingSince[side])) aimFacingSince[side] = now;
+                if (now - aimFacingSince[side] < humanAimReactS) return;
+            }
             // A fifth field: released no sooner than this long after the TIP (a slow human: the NECTAR comes late).
             if (roll.length > 4 && !roll[4].trim().isEmpty()
                     && now < due.get(0) - HUMAN_ROLL_DELAY_S + Double.parseDouble(roll[4].trim())) return;
