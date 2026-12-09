@@ -1,6 +1,6 @@
 {
-  "pp": "TeamCode/autos/drafts/r-solo-3tip.pp",
-  "spec": "RSolo3TIPAuto",
+  "pp": "TeamCode/autos/drafts/r-solo-3tip-wall.pp",
+  "spec": "RSolo3TIPWallAuto",
   "design": "19429",
   "partnerDesign": null,
   "partnerSpeed": null,
@@ -32,9 +32,9 @@
     }
   ],
   "metadata": {
-    "AutoSource": "drafts/r-solo-3tip.pp",
+    "AutoSource": "drafts/r-solo-3tip-wall.pp",
     "SavedBy": "session draft for the mentor, 8 Dec 2026",
-    "SimNote": "R-Solo-3TIP draft, 9 Dec 2026 (deep sweep, then the catch spot): as R-Solo-3TIP-Zone to volley 4 at (34, 9), then the wall swept empty to (56, 9), round to NECTAR_RIGHT_CATCH with the intake at the LOADING ZONE, what the sweep took fired at RIGHT, and the human player's rolled NECTARs caught and fired there. Human rolls: placeholders (24 in/s).",
+    "SimNote": "R-Solo-3TIP-Wall draft, 9 Dec 2026 (wall version): super FLOWER pick; all eight counted (SuperPickAll), straight to the GARDEN, else through the LOADING ZONE (a NECTAR picked up there sends it back to fire at LEFT and park); gather, a small sweep, the intake down the audience wall, volley 4 at RIGHT from (34, 9), a drive on to (56, 9) for what TIP 1 dumped there, and a last volley, boosted if it holds our NECTAR.",
     "SimBranchNote": "Run on claude/r-solo-3tip-test: PickFlowerLaunch with SuperPickAll, the hold-planning kit change and the LaunchAllAimed NECTAR boost. Best case."
   },
   "humanAimRolls": "32.1,17,109|8,98.3|24|facing;32.1,17,109|8,98.3|24|facing",
