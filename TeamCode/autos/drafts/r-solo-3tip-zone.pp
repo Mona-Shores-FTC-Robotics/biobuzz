@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "timestamp": "2026-12-09T06:45:42.000Z",
+  "timestamp": "2026-12-09T06:47:20.000Z",
   "startPoint": {
     "x": 55.6,
     "y": 7.7,
@@ -684,9 +684,9 @@
       }
     },
     {
-      "id": "l-g2wall",
-      "color": "#4e79a7",
-      "name": "GARDEN sweep: SOLO_GARDEN_WALL down onto the audience wall and along it to WALL_SHOT (intake at the wall)",
+      "id": "l-small-sweep",
+      "color": "#b07aa1",
+      "name": "Small GARDEN sweep: SOLO_GARDEN_WALL down onto the audience wall and 4 in along it (intake at the wall)",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
@@ -694,7 +694,7 @@
       "waitAfterName": "",
       "kind": "atomic",
       "endPoint": {
-        "x": 34.0,
+        "x": 12.5,
         "y": 9.8
       },
       "controlPoints": [
@@ -705,23 +705,78 @@
         {
           "x": 11.5,
           "y": 9.8
-        },
-        {
-          "x": 13,
-          "y": 9.8
-        },
-        {
-          "x": 16,
-          "y": 9.8
-        },
-        {
-          "x": 20,
-          "y": 9.8
         }
       ],
       "heading": {
         "type": "constant",
         "degrees": 270
+      }
+    },
+    {
+      "id": "l-g2wall",
+      "color": "#4e79a7",
+      "name": "GARDEN_SWEEP_END to WALL_SHOT: off the wall, turn the intake down the wall (0 deg), side on the wall",
+      "locked": false,
+      "waitBeforeMs": 0,
+      "waitAfterMs": 0,
+      "waitBeforeName": "",
+      "waitAfterName": "",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 34.0,
+        "y": 9.0
+      },
+      "controlPoints": [
+        {
+          "x": 16,
+          "y": 17
+        },
+        {
+          "x": 26,
+          "y": 11
+        }
+      ],
+      "heading": {
+        "type": "piecewise",
+        "startDeg": 270,
+        "endDeg": 360,
+        "degrees": 0,
+        "reverse": false,
+        "piecewiseHeading": {
+          "segments": [
+            {
+              "startProgress": 0,
+              "endProgress": 0.1,
+              "interpolationType": "constant",
+              "reversed": false,
+              "continueFromPrevious": false,
+              "parameters": {
+                "degrees": 270
+              }
+            },
+            {
+              "startProgress": 0.1,
+              "endProgress": 0.7,
+              "interpolationType": "linear",
+              "reversed": false,
+              "continueFromPrevious": false,
+              "parameters": {
+                "startDeg": 270,
+                "endDeg": 360
+              }
+            },
+            {
+              "startProgress": 0.7,
+              "endProgress": 1,
+              "interpolationType": "constant",
+              "reversed": false,
+              "continueFromPrevious": false,
+              "parameters": {
+                "degrees": 360
+              }
+            }
+          ]
+        }
       }
     },
     {
@@ -757,8 +812,36 @@
         }
       ],
       "heading": {
-        "type": "constant",
-        "degrees": 270
+        "type": "piecewise",
+        "startDeg": 360,
+        "endDeg": 270,
+        "degrees": 0,
+        "reverse": false,
+        "piecewiseHeading": {
+          "segments": [
+            {
+              "startProgress": 0,
+              "endProgress": 0.3,
+              "interpolationType": "linear",
+              "reversed": false,
+              "continueFromPrevious": false,
+              "parameters": {
+                "startDeg": 360,
+                "endDeg": 270
+              }
+            },
+            {
+              "startProgress": 0.3,
+              "endProgress": 1,
+              "interpolationType": "constant",
+              "reversed": false,
+              "continueFromPrevious": false,
+              "parameters": {
+                "degrees": 270
+              }
+            }
+          ]
+        }
       }
     },
     {
@@ -768,18 +851,18 @@
       "kind": "atomic",
       "endPoint": {
         "x": 34.0,
-        "y": 9.8
+        "y": 9.0
       },
       "controlPoints": [],
       "heading": {
         "type": "constant",
-        "degrees": 270
+        "degrees": 0
       }
     },
     {
       "id": "l-wall-scoop",
       "color": "#59a14f",
-      "name": "Sweep on along the audience wall, WALL_SHOT to WALL_SCOOP_END (intake at the wall)",
+      "name": "WALL_SHOT to WALL_SCOOP_END: along the audience wall, intake first",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
@@ -788,12 +871,12 @@
       "kind": "atomic",
       "endPoint": {
         "x": 60.0,
-        "y": 9.8
+        "y": 9.0
       },
       "controlPoints": [],
       "heading": {
         "type": "constant",
-        "degrees": 270
+        "degrees": 0
       }
     },
     {
@@ -829,8 +912,36 @@
         }
       ],
       "heading": {
-        "type": "constant",
-        "degrees": 270
+        "type": "piecewise",
+        "startDeg": 360,
+        "endDeg": 270,
+        "degrees": 0,
+        "reverse": false,
+        "piecewiseHeading": {
+          "segments": [
+            {
+              "startProgress": 0,
+              "endProgress": 0.3,
+              "interpolationType": "linear",
+              "reversed": false,
+              "continueFromPrevious": false,
+              "parameters": {
+                "startDeg": 360,
+                "endDeg": 270
+              }
+            },
+            {
+              "startProgress": 0.3,
+              "endProgress": 1,
+              "interpolationType": "constant",
+              "reversed": false,
+              "continueFromPrevious": false,
+              "parameters": {
+                "degrees": 270
+              }
+            }
+          ]
+        }
       }
     },
     {
@@ -840,12 +951,12 @@
       "kind": "atomic",
       "endPoint": {
         "x": 60.0,
-        "y": 9.8
+        "y": 9.0
       },
       "controlPoints": [],
       "heading": {
         "type": "constant",
-        "degrees": 270
+        "degrees": 0
       }
     },
     {
@@ -881,8 +992,36 @@
         }
       ],
       "heading": {
-        "type": "constant",
-        "degrees": 270
+        "type": "piecewise",
+        "startDeg": 360,
+        "endDeg": 270,
+        "degrees": 0,
+        "reverse": false,
+        "piecewiseHeading": {
+          "segments": [
+            {
+              "startProgress": 0,
+              "endProgress": 0.3,
+              "interpolationType": "linear",
+              "reversed": false,
+              "continueFromPrevious": false,
+              "parameters": {
+                "startDeg": 360,
+                "endDeg": 270
+              }
+            },
+            {
+              "startProgress": 0.3,
+              "endProgress": 1,
+              "interpolationType": "constant",
+              "reversed": false,
+              "continueFromPrevious": false,
+              "parameters": {
+                "degrees": 270
+              }
+            }
+          ]
+        }
       }
     },
     {
@@ -892,12 +1031,12 @@
       "kind": "atomic",
       "endPoint": {
         "x": 34.0,
-        "y": 9.8
+        "y": 9.0
       },
       "controlPoints": [],
       "heading": {
         "type": "constant",
-        "degrees": 270
+        "degrees": 0
       }
     },
     {
@@ -933,8 +1072,36 @@
         }
       ],
       "heading": {
-        "type": "constant",
-        "degrees": 270
+        "type": "piecewise",
+        "startDeg": 360,
+        "endDeg": 270,
+        "degrees": 0,
+        "reverse": false,
+        "piecewiseHeading": {
+          "segments": [
+            {
+              "startProgress": 0,
+              "endProgress": 0.3,
+              "interpolationType": "linear",
+              "reversed": false,
+              "continueFromPrevious": false,
+              "parameters": {
+                "startDeg": 360,
+                "endDeg": 270
+              }
+            },
+            {
+              "startProgress": 0.3,
+              "endProgress": 1,
+              "interpolationType": "constant",
+              "reversed": false,
+              "continueFromPrevious": false,
+              "parameters": {
+                "degrees": 270
+              }
+            }
+          ]
+        }
       }
     },
     {
@@ -1459,11 +1626,16 @@
       ],
       "WALL_SHOT": [
         34.0,
-        9.8,
-        270
+        9.0,
+        0
       ],
       "WALL_SCOOP_END": [
         60.0,
+        9.0,
+        0
+      ],
+      "SOLO_SWEEP_END": [
+        12.5,
         9.8,
         270
       ]
@@ -1487,7 +1659,8 @@
       "l-ws-park-1": "RIGHT_PARK_WALL",
       "l-ws-park-2": "RIGHT_PARK_WALL",
       "l-we-park-1": "RIGHT_PARK_WALL",
-      "l-we-park-2": "RIGHT_PARK_WALL"
+      "l-we-park-2": "RIGHT_PARK_WALL",
+      "l-small-sweep": "SOLO_SWEEP_END"
     },
     "cards": [
       {
@@ -1583,6 +1756,13 @@
                         "kind": "action",
                         "name": "GardenGather",
                         "timeoutS": 5.5
+                      },
+                      {
+                        "id": "c-w-sweep",
+                        "kind": "path",
+                        "lineId": "l-small-sweep",
+                        "park": false,
+                        "through": true
                       },
                       {
                         "id": "c-w-to-shot",
