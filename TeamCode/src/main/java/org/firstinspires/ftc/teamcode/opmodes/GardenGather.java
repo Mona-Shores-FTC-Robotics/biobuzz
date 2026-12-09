@@ -88,6 +88,22 @@ public final class GardenGather extends GrabRoutine {
         public double skipWithinDeg = 5.0;
         /** The press gives up after this long, ms. */
         public double timeoutMs = 4000;
+        /**
+         * The button's press is driven at this power straight at the wall, 0 to 1, turning on the way,
+         * rather than a Pedro path that brakes as it nears the wall and waits {@link DriveIn#stallMs} there
+         * (mentor, 9 Dec 2026: "there's no way we are strafing max speed"). 0: the path, as an Auto's press
+         * always is.
+         */
+        public double pressPower = 0.9;
+        /**
+         * The powered press is at the wall once it has made no {@link DriveIn#stallProgressIn} toward it for
+         * this long, ms (a path's press waits {@link DriveIn#stallMs}, after twice that from its start).
+         */
+        public double pressContactMs = 100;
+        /** The powered press's turn power per radian of heading error. */
+        public double pressTurnKp = 1.5;
+        /** The most turn power the powered press may ask for. */
+        public double pressMaxTurn = 0.6;
     }
 
     /** See {@link Start}. */
@@ -454,6 +470,10 @@ public final class GardenGather extends GrabRoutine {
     @Override protected double atLineUpIn() { return start.skipWithinIn; }
     @Override protected double atLineUpDeg() { return start.skipWithinDeg; }
     @Override protected double lineUpStallWithinIn() { return start.stallWithinIn; }
+    @Override protected double pressPower() { return inAuto() ? 0.0 : start.pressPower; }
+    @Override protected double pressContactMs() { return start.pressContactMs; }
+    @Override protected double pressTurnKp() { return start.pressTurnKp; }
+    @Override protected double pressMaxTurn() { return start.pressMaxTurn; }
     @Override protected double lineUpTimeoutMs() { return start.timeoutMs; }
     @Override protected double settledInPerSec() { return driveIn.settledInPerSec; }
     @Override protected double inSpeed() { return driveIn.inSpeed; }
