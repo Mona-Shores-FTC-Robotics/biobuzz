@@ -14,8 +14,10 @@ import org.firstinspires.ftc.teamcode.controls.Display;
 import org.firstinspires.ftc.teamcode.localization.StartMatch;
 import org.firstinspires.ftc.teamcode.localization.StartPosition;
 import org.firstinspires.ftc.teamcode.localization.StartPositions;
+import org.firstinspires.ftc.teamcode.opmodes.FlowerPicker;
 import org.firstinspires.ftc.teamcode.opmodes.LanePanels;
 import org.firstinspires.ftc.teamcode.opmodes.RobotOpMode;
+import org.firstinspires.ftc.teamcode.subsystems.BeamBreakSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.FeedGateSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.IntakeSubsystem;
 import org.firstinspires.ftc.teamcode.util.Alliance;
@@ -244,8 +246,42 @@ public abstract class BuiltAuto extends RobotOpMode {
         return rotated ? rotatedStart : drawnStart;
     }
 
+    /**
+     * TEST BRANCH ONLY (mentor, 9 Dec 2026: no setting by hand at the robot). A three-TIP draft under test (an OpMode
+     * that runs without the guard by itself, {@link #guarded()}) turns on, at INIT, the settings its plan counts on;
+     * any other Auto's INIT puts them back to what they were when the first Auto of this app run was initialised, so
+     * a draft never leaves them on for a match Auto. A value typed in Panels lasts until the next Auto's INIT.
+     * Order: pollenGateClearEmptyS, holdFeedForNectarS, autoPushAgainBelowPieces, fastDwellMs.
+     */
+    private static double[] settingsBeforeDrafts;
+
+    private void applyDraftSettings() {
+        if (settingsBeforeDrafts == null) {
+            settingsBeforeDrafts = new double[] {LaunchCards.pollenGateClearEmptyS, LaunchCards.holdFeedForNectarS,
+                    FlowerPicker.fastPlus.autoPushAgainBelowPieces, FlowerPicker.fast.fastDwellMs};
+        }
+        boolean draft = endgameGuard && !guarded();
+        if (draft) {
+            // The shorter POLLEN wait only where it is shorter than the robot's own (20245's 1.2 s; 19429's is 0.6).
+            LaunchCards.pollenGateClearEmptyS = BeamBreakSubsystem.gateClearEmptyS > 0.7 ? 0.7 : settingsBeforeDrafts[0];
+            LaunchCards.holdFeedForNectarS = 2.5;
+            FlowerPicker.fastPlus.autoPushAgainBelowPieces = 1;
+            FlowerPicker.fast.fastDwellMs = 1400;
+        } else {
+            LaunchCards.pollenGateClearEmptyS = settingsBeforeDrafts[0];
+            LaunchCards.holdFeedForNectarS = settingsBeforeDrafts[1];
+            FlowerPicker.fastPlus.autoPushAgainBelowPieces = (int) settingsBeforeDrafts[2];
+            FlowerPicker.fast.fastDwellMs = settingsBeforeDrafts[3];
+        }
+        log.event(String.format(java.util.Locale.US, "draft settings %s: pollenGateClearEmptyS %.1f, holdFeedForNectarS %.1f,"
+                + " autoPushAgainBelowPieces %d, fastDwellMs %.0f", draft ? "ON (three-TIP draft)" : "as before any draft",
+                LaunchCards.pollenGateClearEmptyS, LaunchCards.holdFeedForNectarS,
+                FlowerPicker.fastPlus.autoPushAgainBelowPieces, FlowerPicker.fast.fastDwellMs));
+    }
+
     @Override
     protected void onInit() {
+        applyDraftSettings();
         panels = panelsTelemetry();
         settle = PathEndSettle.forRobot(robot, line -> log.event(line));
         registry = AutoRegistration.forRobot(robot, setup, settle, line -> log.event(line),
