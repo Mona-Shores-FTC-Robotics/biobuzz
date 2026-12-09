@@ -297,6 +297,16 @@ public abstract class GrabRoutine {
         return 0.6;
     }
 
+    /** A powered press's power toward its spot along the wall, per inch off it. */
+    protected double pressAlongKp() {
+        return 0.1;
+    }
+
+    /** The most power a powered press may put along the wall. */
+    protected double pressMaxAlong() {
+        return 0.6;
+    }
+
     /** An Auto's square-up gives up after this long, ms. The button's line-up time by default. */
     protected double autoLineUpTimeoutMs() {
         return lineUpTimeoutMs();
@@ -1292,7 +1302,7 @@ public abstract class GrabRoutine {
      */
     private void press(Pose pose) {
         Pose aim = in;
-        double[] v = pressCommand(pose, aim, nn(pressPower()), lateralKp(), maxCorrection());
+        double[] v = pressCommand(pose, aim, nn(pressPower()), nn(pressAlongKp()), nn(pressMaxAlong()));
         double turn = clamp(pressTurnKp() * wrapRad(aim.heading() - pose.heading()), pressMaxTurn());
         robot.drive.driveRobotCentric(v[0], v[1], turn);
     }
