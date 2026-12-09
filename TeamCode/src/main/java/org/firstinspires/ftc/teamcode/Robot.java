@@ -173,6 +173,8 @@ public class Robot {
         intake.rejectWhile(colorSensor::rejecting);
         // Then the roller and stars stop a moment, so the piece rolls clear rather than back in.
         intake.holdOffWhile(colorSensor::holdingOffAfterReject);
+        // Once the rejected piece has passed back out past the entrance sensor, the prefeed stops backing the lane out.
+        prefeed.rejectedPieceOutWhile(colorSensor::rejectedPieceOut);
         // And no feed opens the gate while a wrong NECTAR may still be in the lane (NectarReject.suspect).
         feedGate.shutWhile(colorSensor::wrongNectarMayBeIn);
         colorSensor.releaseFullWhile(() -> feedGate.state() == FeedGateSubsystem.State.FEEDING);

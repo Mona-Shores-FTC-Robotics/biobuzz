@@ -206,6 +206,15 @@ public final class LaunchCards {
     public static boolean boostPastCount = true;
 
     /**
+     * A {@code LaunchAllAimed} whose lane holds our own NECTAR as it starts ({@link Launcher#holdsOwnNectar}) fires
+     * the whole volley at the NECTAR boost for its range ({@link LauncherSubsystem#nectarBoost()}, as
+     * {@code LaunchOneAimed}'s), decided before the feed and kept through it, as the TeleOp's automatic boost is
+     * (mentor, 9 Dec 2026: boost a mixed lane; a NECTAR at the plain speed falls short, and a POLLEN in the same
+     * volley going long is the price). Off: the plain speed, as before.
+     */
+    public static boolean boostVolleyWithNectar = true;
+
+    /**
      * The longest a launch card waits for the launcher to reach speed, seconds; after that it feeds
      * at whatever speed the wheels have reached and says so in the match log. A slightly slow shot
      * beats none: on 1 Nov 2026 (20245) R Quals' first LaunchAll never fed, its right wheel stuck at
@@ -306,6 +315,12 @@ public final class LaunchCards {
          * {@link #jamClearGraceS}. False by default.
          */
         default boolean laneJamClearing() { return false; }
+        /**
+         * Our own NECTAR is in the lane, as the TeleOp's automatic boost sees it (the lane tracker, or the full
+         * spot's witness on a robot that has it): a {@code LaunchAllAimed} then fires boosted
+         * ({@link #boostVolleyWithNectar}). False by default.
+         */
+        default boolean holdsOwnNectar() { return false; }
     }
 
     /** What a launch card needs from the feeder. {@code FeederSubsystem} has both methods. */
@@ -554,6 +569,10 @@ public final class LaunchCards {
             @Override public FeedWatch.Lane lane() { return robot.laneHolds(); }
             @Override public double gateClearS() { return robot.beams.gateClearS(); }
             @Override public boolean laneJamClearing() { return robot.intake.feedJamming(); }
+            @Override public boolean holdsOwnNectar() {
+                Alliance ours = alliance == null ? null : alliance.get();
+                return robot.colorSensor.lane().holdsOwnNectar(ours) || robot.colorSensor.fullSpotSawOwnNectar();
+            }
         };
         Feeder feeder = new Feeder() {
             @Override public void feed() { robot.feeder.feed(); }
@@ -690,9 +709,11 @@ public final class LaunchCards {
         final Volley volley = new Volley("LaunchAllAimed", true);
         final boolean[] refused = new boolean[1];
         final double[] startedAt = new double[1];
+        final double[] boost = new double[1];
         return new CommandBuilder()
                 .setStart(() -> {
                     volley.reset();
+                    boost[0] = 0.0;
                     startedAt[0] = secondsNow.getAsDouble();
                     String why = shot.refusal();
                     refused[0] = why != null;
@@ -700,7 +721,14 @@ public final class LaunchCards {
                         note.accept("LaunchAllAimed: not firing, " + why + "; staying parked");
                         return;
                     }
-                    launcher.spinUp();
+                    // Our NECTAR in the lane: the whole volley at the boosted speed, one speed for one volley.
+                    boost[0] = boostVolleyWithNectar && launcher.holdsOwnNectar() ? LauncherSubsystem.nectarBoost() : 0.0;
+                    if (boost[0] > 0.0) {
+                        launcher.spinUpBoosted(boost[0]);
+                        note.accept("LaunchAllAimed: our NECTAR in the lane, the volley at the NECTAR boost by range");
+                    } else {
+                        launcher.spinUp();
+                    }
                     shot.start();
                 })
                 .setExecute(() -> {
@@ -723,6 +751,9 @@ public final class LaunchCards {
                 .setDone(() -> refused[0] || volley.done(secondsNow.getAsDouble()))
                 .setEnd(end -> {
                     shot.done();
+                    // A NECTAR volley's boost comes off as it ends, fed or not: the next volley's speed is plain.
+                    if (boost[0] > 0.0) launcher.endBoost();
+                    boost[0] = 0.0;
                     if (!volley.fed()) {
                         if (!refused[0]) note.accept("LaunchAllAimed ended before the gate opened (" + end + "): nothing fed");
                         return;
