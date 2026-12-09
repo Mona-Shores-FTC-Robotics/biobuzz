@@ -33,11 +33,41 @@ One link each, always the latest on `master` (the Visualizer reads the file from
 | L-NoCross | <https://mona-shores-ftc-robotics.github.io/Visualizer/#team=master/l-no-cross.pp> |
 | R-Solo | <https://mona-shores-ftc-robotics.github.io/Visualizer/#team=master/r-solo.pp> |
 | R-NoCross | <https://mona-shores-ftc-robotics.github.io/Visualizer/#team=master/r-no-cross.pp> |
+| R-ShootStay | <https://mona-shores-ftc-robotics.github.io/Visualizer/#team=master/r-shoot-stay.pp> |
+| L-ShootParkLate | <https://mona-shores-ftc-robotics.github.io/Visualizer/#team=master/l-shoot-park-late.pp> |
+| R-Tip2ShootStay | <https://mona-shores-ftc-robotics.github.io/Visualizer/#team=master/r-tip2-shoot-stay.pp> |
+| R-Tip2ShootPark | <https://mona-shores-ftc-robotics.github.io/Visualizer/#team=master/r-tip2-shoot-park.pp> |
 | L-Clockwise + R-Clockwise (a pair) | <https://mona-shores-ftc-robotics.github.io/Visualizer/#team=master/r-clockwise.pp,l-clockwise.pp> |
 | R-LeftUnderHive + L-LeftUnderHive (a pair) | <https://mona-shores-ftc-robotics.github.io/Visualizer/#team=master/r-left-under-hive.pp,l-left-under-hive.pp> |
 | R-RightUnderHive + L-RightUnderHive (a pair) | <https://mona-shores-ftc-robotics.github.io/Visualizer/#team=master/r-right-under-hive.pp,l-right-under-hive.pp> |
 
 A pair also opens by its name in `pairs.json` (`#team=master/RightUnderHive`, `LeftUnderHive`, `Clockwise`, `NoCross`), and in a checkout the Visualizer's **Compare with partner** picks the other half from it. Add a pair there when you add one.
+
+**The four sit-still Autos** (9 Dec 2026, mentor; never driven) are for a match beside a partner whose
+Auto wants the field: preloads only, fired turret-aimed (`LaunchAllAimed`) from the start, no pickup, no
+NECTAR, no Endgame row, and nothing over the centre line.
+
+| Auto | Start | What it does |
+|---|---|---|
+| R-ShootStay | `RIGHT_START` | Spins up and fires its 4 preloads at RIGHT (TIP 1), then stays on its start to the end. No LEAVE, no PARK |
+| L-ShootParkLate | `LEFT_START` | Spins up and waits for the LEFT CELL up (the partner's TIP 1), until 24 s. Seen up: it fires its 4 at LEFT. Either way it holds on its start until 25.5 s, then drives nose first to `LEFT_PARK` (2.1 s, bent through (56, 118) round the SCORING FLOWER), done by about 27.8 s. It never fires at a down CELL |
+| R-Tip2ShootStay | `RIGHT_START` | Holds its preloads for TIP 2: waits to see RIGHT go down (`Tip`, until 24 s), then spins up and waits for RIGHT back up (`CellUp`, until 27 s) and fires its 4. Stays on its start whatever happens |
+| R-Tip2ShootPark | `RIGHT_START` | The same two waits, but the wait for RIGHT back up ends at 24 s (the one INIT row, "waiting for TIP 2 until 24 s"). Then, shot or not, it drives under the HIVE to `LEFT_PARK` (4 s, backing in) |
+
+- **Why `Tip` before `CellUp`** on the two TIP-2 Autos: RIGHT starts up, so `CellUp` alone is true from the
+  first frame and the preloads would go at once, into TIP 1. If the camera never sees TIP 1, neither Auto shoots.
+- **R-Tip2ShootPark parks at `LEFT_PARK`, not `RIGHT_PARK`:** a curve from the under-HIVE corridor to
+  `RIGHT_PARK` (14.5, 96) clips the HIVE frame's foot bar; the road to `LEFT_PARK` is the one L-NoCross and
+  L-LeftUnderHive already take. A partner that parks at `LEFT_PARK` takes `RIGHT_PARK` instead (agree it in the queue).
+- **R-Tip2ShootPark shoots only when TIP 2 is seen by 24 s.** A volley's last piece leaves about
+  2.3 s after RIGHT is seen up and the park takes 4 s; the guard starts no volley the park would not fit after. Beside R-Solo (our fastest two TIPs alone) the simulator's TIP 2 came at
+  22.6 to 25.8 s, so it fired in 3 of 10 runs and parked in 10 of 10; R-Tip2ShootStay, with nothing to save
+  time for, fired in 7 of 10. Moving the INIT row later trades the park for the shot.
+- **Simulated** (10 seeds each, the real robot, best case and the Fruitport calibration alike): R-ShootStay made
+  TIP 1 in 9 of 10 (last ball 3.3 s, CELL down by 5.7 to 8.9 s); L-ShootParkLate beside it or beside
+  `partner-r-launch-park` fired its 4 in 9 of 10 (last ball 8.0 to 11.2 s) and parked by 27.8 s in 10 of 10; alone,
+  the two TIP-2 Autos never shoot (nobody tips RIGHT). No piece at a down CELL, no contact with the HIVE or a
+  partner, nothing over the centre line in any run. The checks that wait on a robot are in `doc/robot-todo.md`.
 
 The Belding work order is **L-NoCross, R-NoCross, then R-Solo-Nudge**. R-Solo stays the
 existing reference. The Infraviolet pair was retired on 16 Nov 2026 (mentor); its drawings and
@@ -538,7 +568,7 @@ row has it selected already.
 | The partner wait | the second the wait for the partner's TIP gives up, on the match clock, 1 s a press. The page reads "waiting for TIP 1 until 9 s": the TIP is the one the builder's *It waits for* names (an Auto that names none reads "partner's TIP"). Left to 0 does not wait | a Wait step set to *until the match clock reads …* with *The drive team can change it in INIT* ticked (one per Auto) |
 | Park | the PARK spot: `LEFT_PARK` or `RIGHT_PARK` | a Park step with *Drive team may pick in INIT* ticked; no Auto on master does (below) |
 | A route choice (Clockwise's Pickup, L-NoCross's `if no TIP 1`, R-NoCross's `if no TIP 2`) | the leg the robot drives | a *Choose in INIT* step (`clockwise.md`); in a wait's Otherwise, each leg may end with a check whose every outcome parks (L-NoCross) |
-| Endgame | TIPS FIRST (the default) or PARK FIRST (`doc/drive-coach-checklist.md`) | R-Solo, L-NoCross and R-NoCross only: the kit adds it, never drawn. The paired three-TIP Autos (RightUnderHive, LeftUnderHive, Clockwise) have none and always run TIPS FIRST (mentor, 28 Nov 2026; their OpMode passes `BuiltAuto.Endgame.TIPS_FIRST_ONLY`) |
+| Endgame | TIPS FIRST (the default) or PARK FIRST (`doc/drive-coach-checklist.md`) | L-NoCross and R-NoCross only: the kit adds it, never drawn. The paired three-TIP Autos (RightUnderHive, LeftUnderHive, Clockwise; mentor, 28 Nov 2026), R-Solo (mentor, 7 Dec 2026) and the four sit-still Autos have none and always run TIPS FIRST (their OpMode passes `BuiltAuto.Endgame.TIPS_FIRST_ONLY`) |
 
 - **Nothing touched, the Auto runs as drawn.** The INIT page shows the options on one line, green
   as drawn and amber once changed; PLAY locks them, and the match log records them
@@ -562,8 +592,8 @@ row has it selected already.
 - **Where the drawn 9 s comes from:** a partner's preloads are away by about 3.5 s, and
   `AutoRegistration.PARTNER_TIP_LAG_S` (5.5 s, `partnerTipLagS` below) is the TIP lag a wait
   allows after that ([timing-terms.md](timing-terms.md)).
-- Today: L-NoCross offers its wait for the partner's TIP (drawn: until 9 s). No Auto offers another
-  park.
+- Today: L-NoCross offers its wait for the partner's TIP (drawn: until 9 s), and R-Tip2ShootPark its
+  wait for TIP 2 (drawn: until 24 s). No Auto offers another park.
 
 ## Timing: two sets of numbers
 

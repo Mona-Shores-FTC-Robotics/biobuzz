@@ -17,7 +17,10 @@ import java.util.List;
  * three-TIP Autos (RightUnderHive, LeftUnderHive, Clockwise) and R-Solo (mentor, 7 Dec 2026: parked by 23.6 s in
  * every simulated case, so the two picks ran the same) have none and always run TIPS FIRST; the NoCross pair keeps
  * it, because the States plan picks PARK FIRST for it in qualifiers
- * ({@code TeamCode/autos/states-partners.json}, {@code doc/drive-coach-checklist.md}).
+ * ({@code TeamCode/autos/states-partners.json}, {@code doc/drive-coach-checklist.md}). The four sit-still Autos
+ * (R-ShootStay, L-ShootParkLate, R-Tip2ShootStay, R-Tip2ShootPark; 9 Dec 2026) have none either: two never park,
+ * L-ShootParkLate's volley and park both fit, and R-Tip2ShootPark's wait for TIP 2 ends at 24 s, which is what
+ * leaves its park time, so the two picks ran the same in 10 of 10 simulated runs beside a two-TIP partner.
  */
 public class EndgameRowTest {
 
@@ -33,7 +36,9 @@ public class EndgameRowTest {
             new LPair3TIPFirstAutoOpMode(),
             new RSolo3TIPScoopAutoOpMode(), new RSolo3TIPCheckAutoOpMode(),
             new PartnerTestLFireParkAutoOpMode(), new PartnerTestRFireAutoOpMode(),
-            new RSolo3TIPScoopLeft2AutoOpMode());
+            new RSolo3TIPScoopLeft2AutoOpMode(),
+            new RShootStayAutoOpMode(), new LShootParkLateAutoOpMode(),
+            new RTip2ShootStayAutoOpMode(), new RTip2ShootParkAutoOpMode());
 
     private static final List<BuiltAuto> WITH_ROW = Arrays.asList(
             new RNoCrossAutoOpMode(), new LNoCrossAutoOpMode());
@@ -44,7 +49,7 @@ public class EndgameRowTest {
     }
 
     @Test
-    public void thePairedThreeTipAutosHaveNoEndgameRow() {
+    public void theTipsFirstOnlyAutosHaveNoEndgameRow() {
         for (BuiltAuto auto : TIPS_FIRST_ONLY) {
             String name = auto.getClass().getSimpleName();
             assertFalse(name + " has an Endgame row", hasRow(auto, AutoOption.ENDGAME));
@@ -53,7 +58,7 @@ public class EndgameRowTest {
     }
 
     @Test
-    public void theNoCrossPairKeepsTheEndgameRow() {
+    public void theAutosWithTheEndgameRowEndTheirMenuWithIt() {
         for (BuiltAuto auto : WITH_ROW) {
             AutoOption[] menu = auto.menu();
             AutoOption last = menu[menu.length - 1];
