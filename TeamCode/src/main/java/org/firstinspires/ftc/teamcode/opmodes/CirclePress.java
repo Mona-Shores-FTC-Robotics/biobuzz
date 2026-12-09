@@ -16,12 +16,53 @@ package org.firstinspires.ftc.teamcode.opmodes;
  * </ul>
  * Letting go stops the turn and the feed. A stick moved after the press ({@link FreshSticks})
  * hands the turn back to the driver and ends this press's fire too, until Circle is let go.
+ *
+ * <p>On a robot whose Square shoots anywhere ({@code TeleOpConfig.fruitportControls}), the
+ * driver's Square is the same press ({@link Button#SQUARE}) with no firing arc ({@link #arcDeg}): the
+ * turret takes the shortest way round to any aim and the robot never turns for the arc. Circle's
+ * press keeps the TeleOp's arc ({@code TeleOpConfig.teleOpArcDeg()}), and turns the CELL into it.
  */
 final class CirclePress {
 
     enum Kind { FIRE, AIM_AND_FIRE }
 
+    /** The button a shot press is on. */
+    enum Button { CIRCLE, SQUARE }
+
+    /** No firing arc: the turret's limits at 180 either side ({@code TurretArc}). */
+    static final double NO_ARC_DEG = 180.0;
+
     private CirclePress() {}
+
+    /**
+     * The button a new press starts on: Circle when it is down, else Square when it is down on a robot
+     * whose Square shoots anywhere ({@code squareShootsAnywhere}); null for none. Circle wins when
+     * both go down together.
+     */
+    static Button pressButton(boolean circle, boolean square, boolean squareShootsAnywhere) {
+        if (circle) return Button.CIRCLE;
+        return square && squareShootsAnywhere ? Button.SQUARE : null;
+    }
+
+    /** Whether the press on {@code button} is still held: its own button, whatever the other does. */
+    static boolean held(Button button, boolean circle, boolean square) {
+        return button == Button.CIRCLE ? circle : button == Button.SQUARE && square;
+    }
+
+    /**
+     * The firing arc the TeleOp holds the turret to this loop, degrees either side of the aim trim:
+     * none ({@link #NO_ARC_DEG}) for a Square press that shoots anywhere, else {@code teleOpArcDeg}
+     * (NaN: the turret's own), and none either for a Circle press whose arc turn gave up
+     * ({@code TeleOpConfig.arcTurnGiveUpS}).
+     */
+    static double arcDeg(Button press, double teleOpArcDeg, boolean arcTurnGaveUp) {
+        return press == Button.SQUARE || (press == Button.CIRCLE && arcTurnGaveUp) ? NO_ARC_DEG : teleOpArcDeg;
+    }
+
+    /** {@link #arcDeg(Button, double, boolean)} with no give-up. */
+    static double arcDeg(Button press, double teleOpArcDeg) {
+        return arcDeg(press, teleOpArcDeg, false);
+    }
 
     /** The press's kind, from the turret as Circle goes down. */
     static Kind kindFor(boolean turretLockedForward, boolean turretAiming) {

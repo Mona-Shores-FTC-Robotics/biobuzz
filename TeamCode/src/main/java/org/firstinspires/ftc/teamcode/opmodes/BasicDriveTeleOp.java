@@ -91,6 +91,14 @@ import java.util.Map;
  * camera fixes correct a pose that drifted without anyone seeing it. With the turret LOCKED it
  * only faces the HIVE; Circle shoots.
  *
+ * <p>On a robot whose turret shoots well only near its forward (19429; mentor, 9 Dec 2026) the
+ * TeleOp keeps a firing arc of its own ({@link TeleOpConfig#fruitportControls}, a Panels
+ * switch: 85, where Fruitport ran 90): Circle in AIM turns the CELL into it ({@link ArcTurn}) and the turret holds at its
+ * edge. Square there shoots anywhere instead ({@link TeleOpConfig#fruitportControls}): the same
+ * press as Circle's ({@link CirclePress.Button#SQUARE}) with no arc, the turret taking the shortest
+ * way round and the robot never turning for it, every other feed gate kept. An Auto keeps the
+ * turret's own arc.
+ *
  * <p>While LOCKED, the chassis aim trusts the camera: it turns the robot onto the UP
  * CELL of ours the camera sees, aims and ranges to where the camera last saw it when the camera is
  * not on it, and uses the odometry only with neither ({@link ChassisAimTarget}). The driver's
@@ -207,6 +215,8 @@ public class BasicDriveTeleOp extends RobotOpMode {
     private final FeedHold cellHold = new FeedHold();
     /** The at-speed gate's give-up ({@link TeleOpConfig#atSpeedGiveUpS}). */
     private final SpeedGiveUp speedGiveUp = new SpeedGiveUp();
+    /** The arc turn's give-up (TeleOpConfig.arcTurnGiveUpS): "at speed" there is the aim inside the arc. */
+    private final SpeedGiveUp arcGiveUp = new SpeedGiveUp();
     /** This loop's not-at-speed light (orange, flashing): a held fire whose first ball waits for launch speed ({@link #speedLight()}). */
     private boolean speedLightShown;
     /** The practice readout (TeleOpConfig.practiceReadout): pick-ups and cycles timed as they end. */
@@ -309,6 +319,13 @@ public class BasicDriveTeleOp extends RobotOpMode {
     private boolean arcTurnCancelled;
     /** Circle was held last loop, to see a press start. */
     private boolean lastCircle;
+    /**
+     * The button this loop's shot press is on ({@link CirclePress#pressButton}): Circle, or Square on a
+     * robot whose Square shoots anywhere ({@link TeleOpConfig#fruitportControls}); null with none.
+     */
+    private CirclePress.Button shotButton;
+    /** A shot press is held this loop: Circle, or Square shooting anywhere. Read as Circle is everywhere below. */
+    private boolean shotHeld;
     /** The driver's slow button this loop, for the Robot page. */
     private boolean slowHeld;
     /**
@@ -351,6 +368,10 @@ public class BasicDriveTeleOp extends RobotOpMode {
     private double nectarInLaneTps;
     /** The boost in the launch speed last sent to the wheels ({@link #sendLaunchSpeed()}). */
     private double sentNectarBoostTps;
+    /** When the automatic boost comes off inside a feed: the lane's last NECTAR has left ({@link NectarBoostDrop}). */
+    private final NectarBoostDrop boostDrop = new NectarBoostDrop();
+    /** The automatic boost is off this loop because {@link #boostDrop} dropped it. */
+    private boolean boostDroppedNow;
     /** This fire hold has had its arc-refusal rumble: once per hold, however often the arc flaps. */
     private boolean arcRumbled;
     private String poseNote;
@@ -431,7 +452,11 @@ public class BasicDriveTeleOp extends RobotOpMode {
         controls.note(Action.DRIVER_UNJAM);
         controls.note(Action.HEADING_LOCK);
         controls.note(Action.SLOW);
-        controls.note(Action.FACE_HIVE);
+        if (TeleOpConfig.squareShootsAnywhere()) {
+            controls.note(Action.FACE_HIVE, Action.SHOOT_ANYWHERE_LABEL, Action.SHOOT_ANYWHERE_DESCRIPTION);
+        } else {
+            controls.note(Action.FACE_HIVE);
+        }
         controls.note(Action.GARDEN_GATHER);
         controls.note(Action.RESET_HEADING);
         controls.note(Action.CAMERA_RELOCALIZE);
@@ -618,12 +643,20 @@ public class BasicDriveTeleOp extends RobotOpMode {
             return;
         }
         double was = sentLaunchTps;
-        sendLaunchSpeed();
+        if (boostDroppedNow && now < was && robot.feeder.state() == FeederSubsystem.State.FEED) {
+            // The NECTAR's dip is still in the wheels: the shot detector keeps it, and sees the next ball's.
+            sentNectarBoostTps = nectarBoostTps;
+            sentLaunchTps = now;
+            robot.launcher.retargetThroughDip(now);
+        } else {
+            sendLaunchSpeed();
+        }
         // Even a boost inside the at-speed tolerance is waited for before a feed starts. Not under a feed
         // already running, which would stall on it.
         if (boostMoved && robot.feeder.state() != FeederSubsystem.State.FEED) robot.launcher.rearmAtSpeed();
         log.event(String.format(Locale.US, "launcher: launch speed %.0f ticks/s, was %.0f (%s)", now, was,
-                boostMoved ? nectarBoostTps > 0.0 ? "the NECTAR boost held" : "the NECTAR boost let go"
+                boostMoved ? boostDroppedNow ? "the lane's last NECTAR is out"
+                        : nectarBoostTps > 0.0 ? "the NECTAR boost held" : "the NECTAR boost let go"
                         : "a setting changed while spinning"));
     }
 
@@ -651,13 +684,39 @@ public class BasicDriveTeleOp extends RobotOpMode {
             nectarInLane = inLane;
             nectarInLaneTps = inLaneTps;
         }
-        nectarBoostTps = boostFor(held ? LauncherSubsystem.nectarBoost(tableRangeIn) : 0.0, nectarInLane ? nectarInLaneTps : 0.0);
+        boostDroppedNow = stepBoostDrop();
+        nectarBoostTps = boostFor(held ? LauncherSubsystem.nectarBoost(tableRangeIn) : 0.0,
+                nectarInLane && !boostDroppedNow ? nectarInLaneTps : 0.0);
         if (held != nectarBoostHeld) {
             nectarBoostHeld = held;
             log.event(held ? String.format(Locale.US, "NECTAR boost held: +%.0f ticks/s, launch speed %.0f%s",
                     nectarBoostTps, launchSpeed(), nectarBoostTps > 0.0 ? "" : " (the boost is 0: the button does nothing)")
                     : String.format(Locale.US, "NECTAR boost let go: launch speed %.0f", launchSpeed()));
         }
+    }
+
+    /**
+     * One loop of {@link NectarBoostDrop}: whether the automatic boost is off this loop because the lane's last NECTAR
+     * has left in this feed. With {@code LauncherSubsystem.nectarBoostDropsAfterLast} off it never is, and the match
+     * log says where it would have been, so ordinary runs show whether the switch is worth turning on.
+     */
+    private boolean stepBoostDrop() {
+        boolean on = LauncherSubsystem.nectarBoostDropsAfterLast;
+        boostDrop.step(System.nanoTime() / 1_000_000L,
+                nectarInLane && robot.feeder.state() == FeederSubsystem.State.FEED,
+                robot.colorSensor.lane().ownNectarCount(setup.alliance()), robot.colorSensor.lane().pieceArrived(),
+                robot.launcher.averageDeficitTicksPerSecond(), LauncherSubsystem.nectarDipTicksPerSecond);
+        if (boostDrop.justDropped()) {
+            log.event(String.format(Locale.US, "NECTAR boost %s: deep dip %d of the %d NECTAR the lane counted,"
+                            + " wheels %.0f under %.0f ticks/s, +%.0f off for the rest of the feed",
+                    on ? "dropped" : "would drop (log only)", boostDrop.deepDips(), boostDrop.expected(),
+                    robot.launcher.averageDeficitTicksPerSecond(), robot.launcher.target(), nectarInLaneTps));
+        } else if (boostDrop.justBack()) {
+            log.event(String.format(Locale.US, "NECTAR boost %s: %s after the drop (the lane counted %d NECTAR)",
+                    on ? "back" : "would be back (log only)",
+                    boostDrop.pieceCameIn() ? "a piece came in" : "another deep dip", boostDrop.expected()));
+        }
+        return on && boostDrop.dropped();
     }
 
     /** The boost a launch takes: the operator's held one or the lane's automatic one, whichever is bigger; never both. Pure. */
@@ -1051,8 +1110,36 @@ public class BasicDriveTeleOp extends RobotOpMode {
         endOfMatch();
         updateHeadingLock(forward, strafe, turn);
 
-        // The firing arc is centred on the aim trim: the trim is where the robot's real forward
-        // reads on a turret zeroed off its mark (TurretArc).
+        // Circle is the driver's, and follows the operator's turret mode as it goes down
+        // (CirclePress): AIM, it fires as FIRE does; LOCKED (or a locked-forward turret), it turns
+        // the robot onto the CELL and fires once on it. On a robot whose Square shoots anywhere
+        // (TeleOpConfig.fruitportControls), Square is the same press with no firing arc.
+        boolean circleDown = controls.held(Action.CHASSIS_AIM);
+        boolean squareDown = controls.held(Action.FACE_HIVE);
+        CirclePress.Button button = shotButton != null && CirclePress.held(shotButton, circleDown, squareDown)
+                ? shotButton : CirclePress.pressButton(circleDown, squareDown, TeleOpConfig.squareShootsAnywhere());
+        boolean circle = button != null;
+        if (circle && (!lastCircle || button != shotButton)) {
+            CirclePress.Kind kind = CirclePress.kindFor(TurretSubsystem.lockedForward, turretMode == TurretMode.AIM);
+            circleFires = kind == CirclePress.Kind.FIRE;
+            circleAimFires = kind == CirclePress.Kind.AIM_AND_FIRE;
+            log.event((button == CirclePress.Button.SQUARE ? "driver fire (Square, anywhere): pressed, turret "
+                    : "driver fire (Circle): pressed, turret ") + turretMode
+                    + (circleFires ? ": fires" : ": turns onto the CELL, then fires"));
+        }
+        if (!circle) {
+            circleFires = false;
+            circleAimFires = false;
+        }
+        lastCircle = circle;
+        shotButton = button;
+        shotHeld = circle;
+        // The firing arc this loop: the TeleOp's own (TeleOpConfig.teleOpArcDeg(); NaN, the turret's),
+        // none for Square shooting anywhere, nor for a Circle whose arc turn gave up (last loop's
+        // verdict, fire() below). Centred on the aim trim: the trim is where the robot's real
+        // forward reads on a turret zeroed off its mark (TurretArc).
+        robot.turret.teleOpArc(CirclePress.arcDeg(button, TeleOpConfig.teleOpArcDeg(),
+                circle && arcGiveUp.gaveUp()));
         robot.turret.arcCentre(arcCentre());
         // Where a shot would go, every loop: the turret aims there in AIM; LOCKED, the chassis aim
         // and the aim gate use it.
@@ -1063,22 +1150,6 @@ public class BasicDriveTeleOp extends RobotOpMode {
             holdStraightAtTrim();
         }
         double aimDeg = aimer.aimDeg();
-        // Circle is the driver's, and follows the operator's turret mode as it goes down
-        // (CirclePress): AIM, it fires as FIRE does; LOCKED (or a locked-forward turret), it turns
-        // the robot onto the CELL and fires once on it.
-        boolean circle = controls.held(Action.CHASSIS_AIM);
-        if (circle && !lastCircle) {
-            CirclePress.Kind kind = CirclePress.kindFor(TurretSubsystem.lockedForward, turretMode == TurretMode.AIM);
-            circleFires = kind == CirclePress.Kind.FIRE;
-            circleAimFires = kind == CirclePress.Kind.AIM_AND_FIRE;
-            log.event("driver fire (Circle): pressed, turret " + turretMode
-                    + (circleFires ? ": fires" : ": turns onto the CELL, then fires"));
-        }
-        if (!circle) {
-            circleFires = false;
-            circleAimFires = false;
-        }
-        lastCircle = circle;
         // The chassis aim (Circle) is camera first: the CELL the camera sees, then where the camera
         // last saw it (the anchor), and only then the odometry's aim above (ChassisAimTarget). It
         // runs every loop, held or not, so the anchor is ready when the press starts.
@@ -1284,8 +1355,10 @@ public class BasicDriveTeleOp extends RobotOpMode {
             arcTurning = false;
         } else {
             double aim = aimer.aimDeg();
-            arcTurnErrorDeg = ArcTurn.errorDeg(aim, arcCentre(), TeleOpConfig.arcTurnMarginDeg);
-            boolean outside = !Double.isNaN(aim) && !TurretArc.contains(aim, arcCentre());
+            arcTurnErrorDeg = ArcTurn.errorDeg(aim, arcCentre(), robot.turret.arcLeftDegrees(),
+                    robot.turret.arcRightDegrees(), TeleOpConfig.arcTurnMarginDegNow());
+            boolean outside = !Double.isNaN(aim) && !TurretArc.contains(aim, arcCentre(),
+                    robot.turret.arcLeftDegrees(), robot.turret.arcRightDegrees());
             boolean wants = ArcTurn.turning(was, arcTurnErrorDeg, outside, 0.5 * TeleOpConfig.aimToleranceDeg);
             if (wants && rightStick && !arcTurnCancelled) {
                 arcTurnCancelled = true;
@@ -1299,7 +1372,7 @@ public class BasicDriveTeleOp extends RobotOpMode {
             log.event(String.format(Locale.US, "arc turn: aim %.0f° is behind the firing arc, turning %+.0f° to bring it in",
                     TurretEncoder.wrap180(aimer.aimDeg()), arcTurnErrorDeg));
         } else if (!arcTurning && was) {
-            log.event(circleFiresNow() && !arcTurnCancelled ? "arc turn: aim inside the firing arc" : "arc turn: stopped");
+            log.event(arcGiveUp.gaveUp() ? "arc turn: stopped, gave up" : circleFiresNow() && !arcTurnCancelled ? "arc turn: aim inside the firing arc" : "arc turn: stopped");
         }
         return arcTurning;
     }
@@ -1361,7 +1434,7 @@ public class BasicDriveTeleOp extends RobotOpMode {
      * at each change of where its heading comes from, and as it is let go.
      */
     private void updateSquare(double nowS) {
-        boolean held = controls.held(Action.FACE_HIVE) && !grabActive();
+        boolean held = controls.held(Action.FACE_HIVE) && !grabActive() && !TeleOpConfig.squareShootsAnywhere();
         HiveCell cell = aimer.cell();
         CellSighting sighting = cell == null ? null : freshSighting(cell);
         squareCameraRange = TurretAimer.aimsFromCamera(sighting, true);
@@ -1704,12 +1777,25 @@ public class BasicDriveTeleOp extends RobotOpMode {
         // The firing arc is enforced for every feed unless this robot's drivers make the call
         // (TeleOpConfig.enforceFiringArc): behind it a ball goes back over the robot.
         outsideArc = !TurretArc.allowsFeed(TurretSubsystem.lockedForward ? 0.0 : robot.turret.angleDegrees(),
-                turretMode == TurretMode.AIM ? aimer.aimDeg() : Double.NaN, arcCentre());
+                turretMode == TurretMode.AIM ? aimer.aimDeg() : Double.NaN, arcCentre(),
+                robot.turret.arcLeftDegrees(), robot.turret.arcRightDegrees());
         arcBlocked = TeleOpConfig.enforceFiringArc && outsideArc;
         // TeleOpConfig.circleTurnsIntoArc: a Circle press in AIM waits for the aim to come inside
         // the arc, on every robot, while the arc turn brings it there (ArcTurn). It is not a refusal:
         // no rumble, no refusal line, no light.
         boolean arcWaiting = arcTurning && outsideArc;
+        // The arc turn's give-up (TeleOpConfig.arcTurnGiveUpS): a Circle in AIM held with the aim
+        // outside the arc that long lifts the arc for the rest of the press (the turret's arc above,
+        // from the next loop), so a robot that cannot turn still shoots.
+        arcGiveUp.update(fireHeld, !outsideArc,
+                shotButton == CirclePress.Button.CIRCLE && circleFires && TeleOpConfig.circleTurnsIntoArc,
+                System.nanoTime() / 1e9, TeleOpConfig.arcTurnGiveUpS);
+        if (arcGiveUp.justGaveUp()) {
+            log.event(String.format(Locale.US,
+                    "arc turn: gave up after %.2f s outside the firing arc, the turret goes the rest of the way: turret %.0f°, aim %s",
+                    TeleOpConfig.arcTurnGiveUpS, TurretEncoder.wrap180(robot.turret.angleDegrees()),
+                    Double.isNaN(aimer.aimDeg()) ? "none" : String.format(Locale.US, "%.0f°", TurretEncoder.wrap180(aimer.aimDeg()))));
+        }
         // The at-speed gate gives up after TeleOpConfig.atSpeedGiveUpS (SpeedGiveUp), except for a
         // press that spun the launcher up from idle.
         // Speed only gates a feed's start (FeederSubsystem.requestFor), so the clock stops once the
@@ -1762,7 +1848,7 @@ public class BasicDriveTeleOp extends RobotOpMode {
             log.event(String.format(Locale.US, "fire: refused, outside the firing arc (turret %.0f°, aim %s, arc +%.0f/-%.0f° about %.1f°, the aim trim)",
                     TurretEncoder.wrap180(robot.turret.angleDegrees()),
                     Double.isNaN(aimer.aimDeg()) ? "none" : String.format(Locale.US, "%.0f°", TurretEncoder.wrap180(aimer.aimDeg())),
-                    TurretArc.left(), TurretArc.right(), arcCentre()));
+                    robot.turret.arcLeftDegrees(), robot.turret.arcRightDegrees(), arcCentre()));
             // Once per hold: a turret at the arc's edge flaps in and out of it, and each re-entry
             // would buzz again.
             if (!arcRumbled) gamepad1.rumble(1.0, 1.0, ARC_RUMBLE_MS);
@@ -1895,7 +1981,7 @@ public class BasicDriveTeleOp extends RobotOpMode {
 
     /** Circle is held as the chassis aim: a press that began with the turret LOCKED. */
     private boolean circleAimHeld() {
-        return controls.held(Action.CHASSIS_AIM) && !circleFires;
+        return shotHeld && !circleFires;
     }
 
     /** Unjam on either pad: it reverses the feeder as well as the intake. */

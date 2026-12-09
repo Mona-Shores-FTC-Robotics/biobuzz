@@ -203,6 +203,58 @@ public final class TeleOpConfig {
     public static double arcTurnMarginDeg = 10.0;
 
     /**
+     * {@link #circleTurnsIntoArc}'s give-up: a Circle held in AIM with the aim still outside the
+     * firing arc this long, s, lifts the arc for the rest of the press, so the turret swings the rest
+     * of the way round and the shot goes, as Square shooting anywhere does (mentor, 9 Dec 2026: a
+     * robot that cannot turn, pinned or stuck, must never sit on a held Circle). The clock counts only
+     * while the aim is outside the arc, and starts again if it comes inside; every other feed gate
+     * stays. 1 s is the mentor's pick, <b>not measured</b> against a full turn (a CELL straight behind
+     * turns about 95 degrees before it is inside 85 at {@link #chassisAimMaxTurn}). NaN or negative:
+     * waits as long as held.
+     */
+    public static double arcTurnGiveUpS = 1.0;
+
+    /**
+     * The Fruitport controls, one Panels switch (mentor, 9 Dec 2026: for a turret that does not shoot
+     * well all the way round). On:
+     * <ul>
+     *   <li>the TeleOp keeps a firing arc of {@link #fruitportArcDeg} either side of the aim trim, in
+     *       place of the turret's own ({@code TurretSubsystem.arcLeftDeg}, {@code arcRightDeg}, which
+     *       an Auto keeps): the turret holds at its edge, no fire feeds behind it, and the driver's
+     *       Circle turns the CELL to {@link #fruitportArcMarginDeg} inside it
+     *       ({@link #circleTurnsIntoArc}), giving up after {@link #arcTurnGiveUpS};</li>
+     *   <li>the driver's Square shoots anywhere instead of facing the HIVE ({@link HiveFace}): a Circle
+     *       press with no arc, the turret taking the shortest way round and the robot never turning
+     *       for it (LOCKED, it turns onto the CELL as Circle does), every other feed gate kept.</li>
+     * </ul>
+     * Off, the shared value: neither (the turret's own arc, 180 on both robots, and Square faces the
+     * HIVE). Read every loop, so a flip in Panels takes effect at once; the Controls page's Square
+     * label follows it from the next INIT.
+     */
+    public static boolean fruitportControls = false;
+
+    /** {@link #fruitportControls}: the TeleOp's firing arc, degrees either side; Fruitport ran 90. Clamped to [0, 180]. */
+    public static double fruitportArcDeg = 85.0;
+
+    /** {@link #fruitportControls}: the arc turn's margin in place of {@link #arcTurnMarginDeg}, so Circle turns the CELL to 80. */
+    public static double fruitportArcMarginDeg = 5.0;
+
+    /** The TeleOp's firing arc this loop, degrees either side: {@link #fruitportArcDeg} with {@link #fruitportControls}, else NaN (the turret's own). */
+    public static double teleOpArcDeg() {
+        return fruitportControls ? fruitportArcDeg : Double.NaN;
+    }
+
+    /** Whether the driver's Square shoots anywhere this loop ({@link #fruitportControls}) rather than facing the HIVE. */
+    public static boolean squareShootsAnywhere() {
+        return fruitportControls;
+    }
+
+    /** The arc turn's margin this loop: {@link #fruitportArcMarginDeg} with {@link #fruitportControls}, else {@link #arcTurnMarginDeg}. */
+    public static double arcTurnMarginDegNow() {
+        return fruitportControls ? fruitportArcMarginDeg : arcTurnMarginDeg;
+    }
+
+    /**
      * Basic Drive starts at PLAY with the turret aiming (AIM) rather than LOCKED straight ahead, on
      * a robot whose turret aims ({@code TurretSubsystem.lockedForward} off: both robots). The
      * operator's Triangle, held 0.5 s, still toggles it (the driver's R1 until 25 Nov 2026, now the

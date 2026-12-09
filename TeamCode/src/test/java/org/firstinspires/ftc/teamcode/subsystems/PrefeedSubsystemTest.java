@@ -134,4 +134,25 @@ public class PrefeedSubsystemTest {
             assertEquals(feeder.toString(), State.OUT, PrefeedSubsystem.requestFor(IntakeSubsystem.State.OUT, feeder, true));
         }
     }
+
+    @Test
+    public void aRejectStopsBackingTheLaneOutOnceItsPieceHasLeft() {
+        // 20245, 8 Dec 2026 18:36: the red NECTAR left 0.09 s in, and the rest of the burst dragged a piece after it.
+        assertEquals("before the piece leaves: the whole lane backs out",
+                State.OUT, PrefeedSubsystem.afterRejectedOut(State.OUT, true, false, false, true));
+        assertEquals("once it has left: the lane behind it stays put",
+                State.IDLE, PrefeedSubsystem.afterRejectedOut(State.OUT, true, true, false, true));
+    }
+
+    @Test
+    public void anEjectOrAReversingFeederStillBacksOut() {
+        assertEquals(State.OUT, PrefeedSubsystem.afterRejectedOut(State.OUT, true, true, true, true));
+    }
+
+    @Test
+    public void offOrNoRejectChangesNothing() {
+        assertEquals(State.OUT, PrefeedSubsystem.afterRejectedOut(State.OUT, true, true, false, false));
+        assertEquals(State.OUT, PrefeedSubsystem.afterRejectedOut(State.OUT, false, true, false, true));
+        assertEquals(State.IN, PrefeedSubsystem.afterRejectedOut(State.IN, true, true, false, true));
+    }
 }

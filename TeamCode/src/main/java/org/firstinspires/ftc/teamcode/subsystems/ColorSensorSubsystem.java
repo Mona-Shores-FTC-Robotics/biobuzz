@@ -326,13 +326,24 @@ public class ColorSensorSubsystem implements Subsystem {
      */
     public static boolean fullSpotWitnessesNectar = false;
 
+    /**
+     * The gate beam's empty, once a feed or an eject has let the lane out ({@code EmptyLight}'s white), empties the lane
+     * tracker's count ({@link LaneTracker#emptied}). The tracker loses a piece only per shot the launcher counts, and that
+     * count runs under: on 20245 on 8 Dec 2026 the tracker still counted pieces after 43 of 94 feeds the beam called
+     * empty, so the next load queued behind ghosts and its order was wrong (a NECTAR in the right slot 25 times of 50;
+     * replayed with this reset, 35). On for both robots; a robot with no gate beam never gets the signal. Off: the
+     * tracker as before.
+     */
+    public static boolean emptyResetsLane = true;
+
     /** {@link #fullSpotWitnessesNectar}: the brightness a full spot reading needs before its hue counts. */
     public static double fullSpotNectarAbove = 0.3;
 
     /**
      * Whether a wrong piece at the entrance is spat out ({@link NectarReject}): the other alliance's
      * NECTAR, or a piece the reading is not sure of. The roller, the stars and the prefeed reverse for
-     * {@link #rejectBurstS}, the whole lane. Off: colours are logged only, and the feed gate is never
+     * {@link #rejectBurstS}, the whole lane, the prefeed only until the piece has passed back out past
+     * this sensor ({@code PrefeedSubsystem.holdOnceRejectedOut}). Off: colours are logged only, and the feed gate is never
      * held shut. Read every loop, so a Panels edit applies at once.
      */
     public static boolean rejectEnemyNectar = true;
@@ -454,6 +465,8 @@ public class ColorSensorSubsystem implements Subsystem {
     private final PrefeedSubsystem prefeed;
     private final FeederSubsystem feeder;
     private final LaneTracker lane = new LaneTracker();
+    /** {@link #laneEmptied()} was called since the last update. */
+    private boolean laneEmptied;
     private final LaneFull laneFull = new LaneFull();
     /** The full-spot sensor ({@link #fullSpotCallsFull}); null while it is off. */
     private final NormalizedColorSensor fullSpotSensor;
@@ -627,6 +640,11 @@ public class ColorSensorSubsystem implements Subsystem {
         if (ejecting) {
             lane.ejected();
             laneFull.clear();
+        }
+        // The gate beam called the lane empty after a feed (RobotOpMode): what the tracker still counts is ghosts.
+        if (laneEmptied) {
+            laneEmptied = false;
+            if (emptyResetsLane) lane.emptied();
         }
         // Seen above leaveBelow, not presentAbove: a NECTAR at the edge of the spot still counts.
         double seenAbove = Double.isNaN(leaveBelow) ? presentAbove : Math.min(leaveBelow, presentAbove);
@@ -955,9 +973,26 @@ public class ColorSensorSubsystem implements Subsystem {
         return reject;
     }
 
+    /**
+     * A reject burst is running and its wrong piece has already passed back out past this sensor: the lane behind it
+     * need not back out any further ({@code PrefeedSubsystem.holdOnceRejectedOut}).
+     */
+    public boolean rejectedPieceOut() {
+        return reject.rejecting() && reject.wrongPieceSeenLeaving();
+    }
+
     /** The colour of the latest reading ({@link LaneTracker#classify}), for the match log. */
     public LaneTracker.Piece lastPiece() {
         return lastPiece;
+    }
+
+    /**
+     * The lane is empty by the gate beam, after a feed or an eject let it out ({@code EmptyLight}'s white): with
+     * {@link #emptyResetsLane} on, the tracker's count goes to zero at the next {@link #update()}. Called by
+     * {@code RobotOpMode} while that holds and the tracker still counts a piece.
+     */
+    public void laneEmptied() {
+        laneEmptied = true;
     }
 
     /** What it thinks is in the lane. Data only: never decide anything from it. */

@@ -74,7 +74,8 @@ import org.firstinspires.ftc.teamcode.util.Throttle;
  * entrance is the other alliance's NECTAR, and holding one is a big penalty. The prefeed follows
  * the stars out ({@code PrefeedSubsystem.requestFor}), so the whole lane backs out, as an eject
  * does: losing a POLLEN costs far less than keeping the NECTAR (mentor, 5 Nov 2026; holding the
- * prefeed still left a NECTAR that had got past the stars in the lane). The OpMode's own eject and
+ * prefeed still left a NECTAR that had got past the stars in the lane), until the entrance sensor
+ * sees the NECTAR pass back out, when the prefeed stops ({@code PrefeedSubsystem.holdOnceRejectedOut}). The OpMode's own eject and
  * the feeder reversing back everything out anyway, so they are unchanged.
  * {@link #rejecting()} says when it is happening. After each burst the roller and the stars stay
  * stopped for a hold-off ({@link #holdOffWhile}, {@link #holdingOff()}) over a request to take in
