@@ -51,8 +51,8 @@ public final class PartnerLHoldFireAuto {
         Pose partnerStart = p.of(22, 130.5, 309.3);
 
         return kit.sequence(
-                kit.firstOf("Holds its preloads until 10 s: the LEFT CELL is up after TIP 1 (set to the second we give them)",
-                        kit.atMatchSeconds(10)),
+                kit.firstOf("Holds its preloads until 12 s: the LEFT CELL is up after TIP 1 (set to the second we give them)",
+                        kit.atMatchSeconds(12)),
                 kit.command("SpinUp"),
                 kit.command("LaunchAll", 15),
                 kit.firstOf("Stays where it is to the end of AUTO",

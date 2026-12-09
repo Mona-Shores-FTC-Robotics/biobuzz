@@ -38,6 +38,14 @@
       "name": "The same partner, its shots miss",
       "partner": "PartnerRStartHoldFireAuto",
       "fails": "misses"
+    },
+    {
+      "name": "Parked right of the SCORING FLOWER, fires 4 at LEFT at 12 s, parks from 22 s (pick not biased: expect contact)",
+      "partner": "PartnerLHoldFireParkAuto"
+    },
+    {
+      "name": "Parked left of the SCORING FLOWER, fires 4 at LEFT at 12 s, stays",
+      "partner": "PartnerLHoldFireAuto"
     }
   ],
   "metadata": {
