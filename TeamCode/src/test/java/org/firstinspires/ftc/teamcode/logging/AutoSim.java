@@ -2849,9 +2849,13 @@ public final class AutoSim {
             final double[] pickEndedAt = new double[1];
             final int[] storedAtPickEnd = new int[1];
             final int[] firedAtStart = new int[1];
+            final int[] shotsSeen = new int[1];
+            final double[] lastShotSeenAt = new double[1];
             return new CommandBuilder()
                     .setStart(() -> {
                         superPickAll = false;
+                        shotsSeen[0] = shotsFired;
+                        lastShotSeenAt[0] = now;
                         firedAtStart[0] = shotsFired;
                         spinUp();
                         fireStepBegins();
@@ -2864,6 +2868,10 @@ public final class AutoSim {
                         pick.start();
                     })
                     .setExecute(() -> {
+                        if (shotsFired != shotsSeen[0]) {
+                            shotsSeen[0] = shotsFired;
+                            lastShotSeenAt[0] = now;
+                        }
                         if (!picking[0]) {
                             // The robot stays against the FLOWER until its eight are out (FlowerVolley's shot count),
                             // where the simulated pick backs out on its own clock: with every FLOWER pick assumed
@@ -2886,8 +2894,10 @@ public final class AutoSim {
                             storedAtPickEnd[0] = body.stored.size();
                         }
                     })
+                    // Quiet is no shot for SUPER_PICK_QUIET_S, not a lane that is no emptier: the FLOWER's pieces keep
+                    // it full while they come in behind the load.
                     .setDone(() -> !picking[0] && (body.stored.isEmpty()
-                            || now - pickEndedAt[0] >= SUPER_PICK_QUIET_S && body.stored.size() >= storedAtPickEnd[0]))
+                            || now - Math.max(pickEndedAt[0], lastShotSeenAt[0]) >= SUPER_PICK_QUIET_S))
                     .setEnd(end -> {
                         if (picking[0]) pick.end(end);
                         picking[0] = false;

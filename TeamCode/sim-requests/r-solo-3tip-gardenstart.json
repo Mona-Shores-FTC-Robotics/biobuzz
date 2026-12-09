@@ -127,7 +127,7 @@
     "AutoSource": "drafts/r-solo-3tip-gardenstart.pp",
     "SavedBy": "session draft for the mentor, 9 Dec 2026",
     "SimNote": "R-Solo-3TIP-GardenStart draft, 9 Dec 2026: GardenFirst from a start of its own by the GARDEN, GARDEN_START (40.3, 7.7, 90), back on the audience wall facing the HIVE with its right side on the x 48 tile seam, so the camera sees the HIVE at the start. Our preloads at RIGHT by the turret from there (TIP 1), a half turn into the GARDEN gather, the super FLOWER pick (TIP 2), the WALL FLOWER, then RIGHT from NECTAR_RIGHT_CATCH. Drawn for a partner parked on RIGHT_START that holds its four preloads and fires them at RIGHT at 25 s, so TIP 3 is its four plus our WALL FLOWER load and the NECTARs are spare. This request runs it alone: the partner's late volley is not in it.",
-    "SimBranchNote": "Run on claude/r-solo-3tip-test, 40 seeds, realistic (Fruitport). The simulator's super FLOWER pick opens its gate at FLOWER contact with the robot still, and fires its load and the FLOWER's four, as the robot's does."
+    "SimBranchNote": "Run on claude/r-solo-3tip-test, 40 seeds, realistic (Fruitport). The simulator's super FLOWER pick opens its gate at FLOWER contact with the robot still, and fires its load and the FLOWER's four, as the robot's does. (4th run)"
   },
   "humanAimRolls": "32.1,17,109|8,98.3|24|facing;32.1,17,109|8,98.3|24|facing",
   "robot": "19429"
