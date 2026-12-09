@@ -16,6 +16,9 @@ package org.firstinspires.ftc.teamcode.opmodes;
  * the TeleOp counts a press as eligible only until the feeder runs (mentor, 9 Dec 2026: a volley's dips
  * ran the clock, "gave up" mid-volley to no effect and flashed the light orange while every ball went).
  *
+ * <p>The arc turn's give-up ({@link TeleOpConfig#arcTurnGiveUpS}) is a second instance, "at speed"
+ * there being "the aim inside the firing arc".
+ *
  * <p>Pure: no SDK, no allocation, so a test drives it.
  */
 final class SpeedGiveUp {

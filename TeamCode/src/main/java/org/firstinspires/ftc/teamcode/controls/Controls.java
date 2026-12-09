@@ -69,6 +69,17 @@ public final class Controls {
         }
     }
 
+    /**
+     * {@link #note(Action)} with the text a behaviour switch gives {@code action} on this robot, in place
+     * of its own (the driver's Square on a robot whose Square shoots anywhere).
+     */
+    public void note(Action action, String shortLabel, String description) {
+        Input input = layout.get(action);
+        if (input != null) {
+            bindingsFor(action).note(input.label, description, input.shortLabel, shortLabel);
+        }
+    }
+
     /** Whether {@code action}'s input is pressed now. False for one the layout leaves out, or a stick. */
     public boolean held(Action action) {
         Input input = layout.get(action);
