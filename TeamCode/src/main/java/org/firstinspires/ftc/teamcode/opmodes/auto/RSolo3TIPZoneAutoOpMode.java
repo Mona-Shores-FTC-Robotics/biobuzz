@@ -15,4 +15,10 @@ public class RSolo3TIPZoneAutoOpMode extends BuiltAuto {
                 RSolo3TIPZoneAuto::startPose, RSolo3TIPZoneAuto::build, RSolo3TIPZoneAuto.OPTIONS,
                 Endgame.TIPS_FIRST_ONLY);
     }
+
+    /** A draft under test: every card runs, so the log shows what the whole plan takes. Never on master. */
+    @Override
+    protected boolean guarded() {
+        return false;
+    }
 }
