@@ -34,7 +34,7 @@
   "metadata": {
     "AutoSource": "drafts/r-solo-3tip.pp",
     "SavedBy": "session draft for the mentor, 8 Dec 2026",
-    "SimNote": "R-Solo-3TIP draft, 9 Dec 2026: volleys 2 and 3 at LEFT from SOLO_SCORING_AIM with the scoring FLOWER pick between; TIP 1 late: R-Solo's fix at RIGHT from RIGHT_AUTO_HIVE; the drive to the GARDEN down an x~26 lane clear of the HIVE frame's feet, handing the gather over at SOLO_GARDEN_WALL (2 in off the alliance wall, facing the audience wall); volley 4 at RIGHT from NECTAR_RIGHT_CATCH, its first ball calling the NECTARs; the intake on until 27.4 s on the match clock to catch both; then a CellLastSeenUp check and one LaunchAllAimed for both NECTARs (the guard plans its last piece at 29.9 s, so it goes for it once the kit plans a hold by its time limit (claude/guard-plans-holds)). Human rolls: placeholders (24 in/s from the LOADING ZONE)."
+    "SimNote": "R-Solo-3TIP draft, 9 Dec 2026: super FLOWER pick, through the LOADING ZONE (a NECTAR picked up there sends it back to fire at LEFT and park), down the wall to the GARDEN, then NECTAR_RIGHT_CATCH with the intake at the LOADING ZONE: volley 4 at RIGHT without the camera, the human player's two rolled NECTARs caught and fired boosted (LaunchOneAimed twice). Human rolls: placeholders (24 in/s)."
   },
   "humanAimRolls": "32.1,17,109|8,98.3|24|facing;32.1,17,109|8,98.3|24|facing",
   "robot": "19429"
