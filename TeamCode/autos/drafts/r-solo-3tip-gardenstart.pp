@@ -1,8 +1,8 @@
 {
   "version": "2.0.0",
-  "timestamp": "2026-12-09T12:59:28.000Z",
+  "timestamp": "2026-12-09T13:01:14.000Z",
   "startPoint": {
-    "x": 31.7,
+    "x": 40.3,
     "y": 7.7,
     "locked": false,
     "headingDeg": 90
@@ -24,11 +24,11 @@
       },
       "controlPoints": [
         {
-          "x": 32,
+          "x": 40,
           "y": 25
         },
         {
-          "x": 18,
+          "x": 20,
           "y": 22
         }
       ],
@@ -42,7 +42,7 @@
           "segments": [
             {
               "startProgress": 0,
-              "endProgress": 0.15,
+              "endProgress": 0.12,
               "interpolationType": "constant",
               "reversed": false,
               "continueFromPrevious": false,
@@ -51,8 +51,8 @@
               }
             },
             {
-              "startProgress": 0.15,
-              "endProgress": 0.8,
+              "startProgress": 0.12,
+              "endProgress": 0.75,
               "interpolationType": "linear",
               "reversed": false,
               "continueFromPrevious": false,
@@ -62,7 +62,7 @@
               }
             },
             {
-              "startProgress": 0.8,
+              "startProgress": 0.75,
               "endProgress": 1,
               "interpolationType": "constant",
               "reversed": false,
@@ -1083,7 +1083,7 @@
         109
       ],
       "GARDEN_START": [
-        31.7,
+        40.3,
         7.7,
         90
       ]
