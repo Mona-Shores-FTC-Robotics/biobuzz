@@ -21,7 +21,7 @@ public final class RSolo3TIPZoneAuto {
     public static final String SOURCE = "r-solo-3tip-zone.pp";
 
     /** When the .pp was saved, Michigan time (empty if unknown); the OpMode's name on the Driver Station ends with it. */
-    public static final String SAVED = "12-09|12:48AM";
+    public static final String SAVED = "12-09|1:13AM";
 
     /** Registered robot commands this Auto uses; checked when the OpMode initialises. */
     public static final String[] COMMANDS = {"CallNectar", "CatchNectar", "GardenGather", "LaunchAll", "LaunchAllAimed", "LaunchOneAimed", "PickFlower", "PickFlowerLaunch", "SpinUp"};
@@ -55,7 +55,7 @@ public final class RSolo3TIPZoneAuto {
         Pose rightParkWall = p.of(14.5, 92.5, 270);
         Pose nectarRightCatch = p.of(32.1, 17, 109);
         Pose nectarRightCatchApproach = p.of(32.1, 16.4, 85);
-        Pose soloGardenWall = p.of(10.5, 18, 270);
+        Pose soloGardenWall = p.of(9.2, 18, 270);
         Pose rightAutoHive = p.of(59.2, 20.9, 96.1);
         Pose nectarLeftCatch = p.of(40.2, 120.8, 215);
         Pose zoneExit = p.of(10.5, 88, 270);
@@ -64,8 +64,9 @@ public final class RSolo3TIPZoneAuto {
         Pose wallFlowerStagingParkControl1 = p.of(18, 62, 0);
         Pose wallFlowerStagingParkControl2 = p.of(14.5, 74, 0);
         Pose wallFlowerStagingParkSegment1Start = p.of(14.5, 92.5, 180);
-        Pose wallFlowerToScoringFlowerStagingControl1 = p.of(26, 70, 0);
-        Pose wallFlowerToScoringFlowerStagingControl2 = p.of(28, 100, 0);
+        Pose wallFlowerToScoringFlowerStagingNoseFirstAfterTheTurnControl1 = p.of(26, 70, 0);
+        Pose wallFlowerToScoringFlowerStagingNoseFirstAfterTheTurnControl2 = p.of(28, 100, 0);
+        Pose wallFlowerToScoringFlowerStagingNoseFirstAfterTheTurnSegment1Start = p.of(47.2, 119.3, 180);
         Pose scoringFlowerStagingParkControl1 = p.of(38, 121, 0);
         Pose scoringFlowerStagingParkControl2 = p.of(32.5, 106, 0);
         Pose scoringFlowerStagingParkControl3 = p.of(32.5, 86, 0);
@@ -136,7 +137,7 @@ public final class RSolo3TIPZoneAuto {
         // Paths, written as the stock Visualizer export writes them.
         Path toWallFlowerStaging = Paths.line(rightStart, wallFlowerStaging).linear(rightStart, wallFlowerStaging);
         Path wallFlowerStagingPark = Paths.curve(wallFlowerStaging, wallFlowerStagingParkControl1, wallFlowerStagingParkControl2, rightParkWall).heading(Interpolator.piecewise().until(0.4, Interpolator.linear(wallFlowerStagingParkSegment1Start, rightParkWall)).until(1, Interpolator.constant(rightParkWall)));
-        Path wallFlowerToScoringFlowerStaging = Paths.curve(wallFlowerStaging, wallFlowerToScoringFlowerStagingControl1, wallFlowerToScoringFlowerStagingControl2, scoringFlowerStaging).linear(wallFlowerStaging, scoringFlowerStaging);
+        Path wallFlowerToScoringFlowerStagingNoseFirstAfterTheTurn = Paths.curve(wallFlowerStaging, wallFlowerToScoringFlowerStagingNoseFirstAfterTheTurnControl1, wallFlowerToScoringFlowerStagingNoseFirstAfterTheTurnControl2, scoringFlowerStaging).heading(Interpolator.piecewise().until(0.33, Interpolator.linear(wallFlowerToScoringFlowerStagingNoseFirstAfterTheTurnSegment1Start, scoringFlowerStaging)).until(1, Interpolator.constant(scoringFlowerStaging)));
         Path scoringFlowerStagingPark = Paths.curve(scoringFlowerStaging, scoringFlowerStagingParkControl1, scoringFlowerStagingParkControl2, scoringFlowerStagingParkControl3, scoringFlowerStagingParkControl4, scoringFlowerStagingParkControl5, scoringFlowerStagingParkControl6, scoringFlowerStagingParkControl7, rightParkWall).heading(Interpolator.piecewise().until(0.2, Interpolator.linear(scoringFlowerStagingParkSegment1Start, rightParkWall)).until(1, Interpolator.constant(rightParkWall)));
         Path scoringFlowerStagingThroughTheLoadingZoneToZoneExit = Paths.curve(scoringFlowerStaging, scoringFlowerStagingThroughTheLoadingZoneToZoneExitControl1, scoringFlowerStagingThroughTheLoadingZoneToZoneExitControl2, scoringFlowerStagingThroughTheLoadingZoneToZoneExitControl3, zoneExit).heading(Interpolator.piecewise().until(0.6, Interpolator.linear(scoringFlowerStagingThroughTheLoadingZoneToZoneExitSegment1Start, zoneExit)).until(1, Interpolator.constant(zoneExit)));
         Path zoneExitPark = Paths.line(zoneExit, rightParkWall).constant(rightParkWall);
@@ -161,7 +162,7 @@ public final class RSolo3TIPZoneAuto {
                         kit.commandAwayFromPark("LaunchAllAimed"),
                         kit.path("to WALL_FLOWER_STAGING", toWallFlowerStaging, 2.1, wallFlowerStagingPark, 2),
                         kit.command("PickFlower", 4.5),
-                        kit.path("WALL_FLOWER to SCORING_FLOWER_STAGING", wallFlowerToScoringFlowerStaging, 2.6, scoringFlowerStagingPark, 2.9),
+                        kit.path("WALL_FLOWER to SCORING_FLOWER_STAGING (nose first after the turn)", wallFlowerToScoringFlowerStagingNoseFirstAfterTheTurn, 2.6, scoringFlowerStagingPark, 2.9),
                         kit.firstOf("Super FLOWER pick, blind (Always): TIP 1 assumed in",
                                 kit.when("Always").then(
                                         kit.guarded("If Always", zoneExitPark, 0.7,
