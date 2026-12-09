@@ -51,12 +51,16 @@ HANG = -BODY_BOTTOM - es.POCKET_H                    # the body below the channe
 W = es.W
 
 
-def shaved_sled(FACE_Z=FACE_Z, H=H, min_ledge=1.5):
-    """The sled H tall, the body's LED face (the ledge) at FACE_Z; flush_sled.py passes its own."""
+def shaved_sled(FACE_Z=FACE_Z, H=H, min_ledge=1.5, screwed=False):
+    """The sled H tall, the body's LED face (the ledge) at FACE_Z; flush_sled.py passes its own. screwed: no pin arms;
+    emitter_sled's option B outline instead, 75 mm long, held by M3 x 8 screws down through the floor's 4 mm holes."""
     by0 = -es.LED_FROM_END - es.FIT                   # the body's pocket, LED end
     by1 = es.BODY_L - es.LED_FROM_END + es.FIT        # ...wire end
     y0 = by0 - es.END_MARGIN
     y1 = es.PIN_YS[1] + es.ARM_TIP
+    if screwed:
+        y1 = es.SCREW_Y + es.PILOT_D / 2 + es.END_TAIL
+        y0 = -y1
     bx = es.BODY_W / 2 + es.FIT
     part = box(-W / 2, W / 2, y0, y1, -H, 0)
     # the locating ring up into the floor's 14 mm hole, whole (off: the pins place the sled)
@@ -81,6 +85,17 @@ def shaved_sled(FACE_Z=FACE_Z, H=H, min_ledge=1.5):
             tip = side * (es.BODY_W / 2 - es.RIB_CRUSH)
             pts = [(side * (bx + 0.1), ry - es.RIB_BASE / 2), (tip, ry), (side * (bx + 0.1), ry + es.RIB_BASE / 2)]
             part = part.union(cq.Workplane("XY").workplane(offset=-H).polyline(pts).close().extrude(FACE_Z + H))
+    if screwed:
+        for sx in (-es.SCREW_X, es.SCREW_X):
+            for sy in (-es.SCREW_Y, es.SCREW_Y):
+                part = part.cut(cq.Workplane("XY").workplane(offset=-es.PILOT_DEPTH).center(sx, sy)
+                                .circle(es.PILOT_D / 2).extrude(es.PILOT_DEPTH + 0.1))
+        assert H - es.PILOT_DEPTH >= 1.5, "a pilot hole comes too near the sled's bottom"
+        assert es.SCREW_X - es.PILOT_D / 2 - es.WIRE_W / 2 >= es.BOSS_WALL, "a pilot hole is near the wire slot"
+        assert es.SCREW_Y - es.PILOT_D / 2 - by1 >= es.BOSS_WALL, "a pilot hole is near the sensor pocket"
+        if es.WIRES_TOWARD_GATE:
+            part = part.mirror("XZ")
+        return part
     # the arms and pins, exactly emitter_sled's
     arms = ((es.PIN_YS[0], y0 - 0.1, es.PIN_YS[0] + es.ARM_LEN), (es.PIN_YS[1], es.PIN_YS[1] - es.ARM_LEN, y1 + 0.1))
     for pin_y, a0, a1 in arms:

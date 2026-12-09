@@ -24,6 +24,24 @@ PETG, 0.2 mm, 4 walls, 40 % gyroid, no supports. Print two of each: the receiver
 are thin, and one may crack the first time. The receiver prints as exported, fingers down; the sled upside down, its
 top face (the one with the boss) on the bed.
 
+## Fully flush and screwed: `flush_sled_screwed` (9 Dec 2026)
+
+The pin arms proved weak, so this one has **no pins and no arms on its sides**. It is `flush_sled`'s pocket, peg and
+height (nothing below the channel, the dome 0.9 mm above the lane floor) in the emitter sled's option B outline:
+75 mm long, held by **M3 x 8 button heads down from the lane through the floor's 4 mm holes**, 9.4 mm either side of
+the centre line and 33.4 mm each way along the channel from the beam's hole, self-tapping into 2.5 mm pilots (open
+one with a 2.4 mm drill if it prints tight). Use any two, one each end, or all four; the two at the gate end on the
+wheel side sit under the purple wheels. No ball rolls over the heads. The holes place the LED on the beam hole's centre.
+
+1. Press the sensor up into the pocket from below, its screw hole onto the peg, until its face stops; a bead of hot
+   glue along the bottom edges, level with the bottom.
+2. Hold the sled up in the channel under the beam's hole, wires away from the gate, and drive the screws down from
+   the lane into it. Tightening them pulls it flat against the floor.
+
+`flush_sled_screwed.stl` / `.3mf` / `.step`, made by `flush_sled.py`. Print upside down, top face on the bed, no supports.
+
+![The screwed flush sled, cut through](flush_sled_screwed.png)
+
 ## Fully flush: `flush_sled` (9 Dec 2026)
 
 `shaved_sled` with the sensor's body bottom level with the channel's bottom edges, and the sled's too: **nothing

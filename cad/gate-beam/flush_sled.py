@@ -9,6 +9,10 @@ model is 8.1) would stand the dome 0.9 mm higher still.
     pip install cadquery
     python3 cad/gate-beam/flush_sled.py     # writes flush_sled.step, .stl and .3mf next to this file
 
+**`flush_sled_screwed`** (the pin arms proved weak, 9 Dec 2026): no arms or pins; emitter_sled's option B outline,
+75 mm long, held by M3 x 8 button heads down from the lane through the floor's 4 mm holes (9.4 mm either side of the
+centre line, 33.4 mm each way from the beam's hole), self-tapping into 2.5 mm pilots. Any two, one each end, or all four.
+
 Everything else, fitting included, is shaved_sled's: the body pushed up from below until its face stops on the
 ledge (1.4 mm thick here), crush ribs, the pins, arms and backup screw, no locating ring.
 """
@@ -27,6 +31,7 @@ DOME_PROUD = FACE_Z + es.DOME_H - es.FLOOR_T
 def main():
     es.HERE = HERE
     es.export(ss.shaved_sled(FACE_Z=FACE_Z, H=H, min_ledge=1.2), "flush_sled")
+    es.export(ss.shaved_sled(FACE_Z=FACE_Z, H=H, min_ledge=1.2, screwed=True), "flush_sled_screwed")
     print(f"sled and body {H:.1f} mm, level with the channel's edges; dome {DOME_PROUD:.1f} mm ABOVE the lane floor; "
           f"ledge {-FACE_Z:.1f} mm thick")
 
