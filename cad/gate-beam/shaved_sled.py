@@ -44,7 +44,8 @@ HANG = -BODY_BOTTOM - es.POCKET_H                    # the body below the channe
 W = es.W
 
 
-def shaved_sled():
+def shaved_sled(FACE_Z=FACE_Z, H=H, min_ledge=1.5):
+    """The sled H tall, the body's LED face (the ledge) at FACE_Z; flush_sled.py passes its own."""
     by0 = -es.LED_FROM_END - es.FIT                   # the body's pocket, LED end
     by1 = es.BODY_L - es.LED_FROM_END + es.FIT        # ...wire end
     y0 = by0 - es.END_MARGIN
@@ -82,8 +83,7 @@ def shaved_sled():
                     .circle(es.BACKUP_PILOT_D / 2).extrude(es.BACKUP_PILOT_DEPTH + 0.1))
 
     assert H <= es.POCKET_H, "the sled hangs below the channel's edges"
-    assert DOME_CLEAR >= 0.7, "a ball rolling over the hole's centre would touch the dome"
-    assert -FACE_Z >= 1.5, "the ledge over the body is too thin"
+    assert -FACE_Z >= min_ledge, "the ledge over the body is too thin"
     assert LED_HOLE_D / 2 < es.BOSS_ID / 2 + 0.01, "the LED's hole cuts into the locating ring"
     assert all(not (8.4 < ry < 11.6) for ry in es.RIB_YS), "a crush rib lands in the body's side groove"
     assert bx < W / 2 - es.ARM_T - es.ARM_GAP, "the arm slots run into the sensor pocket"
@@ -92,6 +92,9 @@ def shaved_sled():
     if es.OPEN_SIDE_MIRRORED:
         part = part.mirror("YZ")
     return part
+
+
+assert DOME_CLEAR >= 0.7, "a ball rolling over the hole's centre would touch the dome"
 
 
 def main():

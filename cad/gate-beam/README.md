@@ -24,6 +24,16 @@ PETG, 0.2 mm, 4 walls, 40 % gyroid, no supports. Print two of each: the receiver
 are thin, and one may crack the first time. The receiver prints as exported, fingers down; the sled upside down, its
 top face (the one with the boss) on the bed.
 
+## Fully flush: `flush_sled` (9 Dec 2026)
+
+`shaved_sled` with the sensor's body bottom level with the channel's bottom edges, and the sled's too: **nothing
+below the channel. The LED's dome then stands 0.9 mm above the lane floor**, up through the 14 mm hole: the ball
+waiting at the gate rests on it (about 0.5 mm high), and a ball rolling over the hole's centre rides over a 1.6 mm
+bump. The mentor's call (dragging is worse). Fitting as `shaved_sled`; the ledge over the body is 1.4 mm.
+`flush_sled.stl` / `.3mf` / `.step`, made by `flush_sled.py`.
+
+![The flush sled, cut through](flush_sled.png)
+
 ## The shaved emitter sled: `shaved_sled` (8 Dec 2026)
 
 The emitter sled with its bottom cut off flush with the channel, for the same Adafruit emitter. The sled stands 0.2 mm

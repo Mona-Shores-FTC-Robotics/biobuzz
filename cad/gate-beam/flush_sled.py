@@ -1,0 +1,35 @@
+"""The gate beam's emitter sled fully flush (mentor, 9 Dec 2026: "dragging is worse, just get it flush"): shaved_sled
+with the Adafruit 2168 emitter's body bottom level with the floor channel's bottom edges, and the sled's too.
+**Nothing is below the channel. The LED's dome stands DOME_PROUD (0.9 mm) above the lane floor's top face** instead,
+up through the floor's 14 mm hole, where the balls roll: the waiting ball rests on it (about 0.5 mm high), and a ball
+rolling over the hole's centre rides over a 1.6 mm bump. There is no way round it with this sensor: its body and dome
+are 12.9 mm, and the channel's edges to the lane floor's top face 12.0. A 9 mm body (the datasheet's; the mentor's
+model is 8.1) would stand the dome 0.9 mm higher still.
+
+    pip install cadquery
+    python3 cad/gate-beam/flush_sled.py     # writes flush_sled.step, .stl and .3mf next to this file
+
+Everything else, fitting included, is shaved_sled's: the body pushed up from below until its face stops on the
+ledge (1.4 mm thick here), crush ribs, the pins, arms and backup screw, no locating ring.
+"""
+import os
+
+import emitter_sled as es
+import shaved_sled as ss
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+
+H = es.POCKET_H                       # the sled's bottom on the channel's edges
+FACE_Z = -es.POCKET_H + es.BODY_T     # the body's bottom there too
+DOME_PROUD = FACE_Z + es.DOME_H - es.FLOOR_T
+
+
+def main():
+    es.HERE = HERE
+    es.export(ss.shaved_sled(FACE_Z=FACE_Z, H=H, min_ledge=1.2), "flush_sled")
+    print(f"sled and body {H:.1f} mm, level with the channel's edges; dome {DOME_PROUD:.1f} mm ABOVE the lane floor; "
+          f"ledge {-FACE_Z:.1f} mm thick")
+
+
+if __name__ == "__main__":
+    main()
