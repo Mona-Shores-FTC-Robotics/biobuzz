@@ -18,6 +18,7 @@ import org.firstinspires.ftc.teamcode.autokit.AutoRegistry;
 import org.firstinspires.ftc.teamcode.localization.FlowerFieldPoints;
 import org.firstinspires.ftc.teamcode.localization.GardenFieldPoints;
 import org.firstinspires.ftc.teamcode.opmodes.FlowerPicker;
+import org.firstinspires.ftc.teamcode.opmodes.FlowerVolley;
 import org.firstinspires.ftc.teamcode.opmodes.GardenGather;
 import org.firstinspires.ftc.teamcode.opmodes.auto.AutoRegistration;
 import org.firstinspires.ftc.teamcode.opmodes.auto.LaunchCards;
@@ -2854,7 +2855,10 @@ public final class AutoSim {
                         firedAtStart[0] = shotsFired;
                         spinUp();
                         fireStepBegins();
-                        streaming = true;
+                        // The gate opens as the robot's does (FlowerVolley.feedStart): at the card's start for PUSH,
+                        // once against the FLOWER for CONTACT (the robot's since 9 Dec 2026: 20245's eight left from
+                        // the FLOWER, 43 in from the CELL, not from the staging spot 36 in from it).
+                        streaming = FlowerVolley.feedStart != FlowerVolley.FeedStart.CONTACT;
                         nextShotAt = Math.max(nextShotAt, now);
                         picking[0] = true;
                         pick.start();
@@ -2862,9 +2866,14 @@ public final class AutoSim {
                     .setExecute(() -> {
                         if (!picking[0]) return;
                         pick.execute();
+                        if (!streaming && pickAtFlower) {
+                            streaming = true;
+                            nextShotAt = Math.max(nextShotAt, now);
+                        }
                         if (pick.done()) {
                             pick.end(EndCondition.NATURALLY);
                             picking[0] = false;
+                            streaming = true;  // a pick that never reached the FLOWER still fires its load
                             pickEndedAt[0] = now;
                             storedAtPickEnd[0] = body.stored.size();
                         }
@@ -2881,6 +2890,9 @@ public final class AutoSim {
 
         /** The robot's {@code SuperPickAll}: the last {@link #pickFlowerLaunch()} fired its eight. */
         private boolean superPickAll;
+
+        /** Whether the running {@link #pickFlower()} has reached its FLOWER (its dwell has begun). */
+        private boolean pickAtFlower;
 
         /** {@link #pickFlowerLaunch()} ends this long after its pick with nothing more fired, seconds (FlowerVolley.quietEndMs). */
         private static final double SUPER_PICK_QUIET_S = 0.8;
@@ -2927,6 +2939,7 @@ public final class AutoSim {
                         pickFlowerAt[0] = flower.x;
                         pickFlowerAt[1] = flower.y;
                         reachedDwell[0] = false;
+                        pickAtFlower = false;
                         intakeEnabled = true;
                         Pose from = new Pose(at[0], at[1], at[2]);
                         double turn = Math.abs(Math.IEEEremainder(at[2] - square[0].heading(), 2 * Math.PI));
@@ -2954,6 +2967,7 @@ public final class AutoSim {
                         } else if (phase[0] == 1 && drive.pathDone()) {
                             phase[0] = 2;
                             reachedDwell[0] = true;
+                            pickAtFlower = true;
                             dwellFrom[0] = now;
                         } else if (phase[0] == 2 && (Double.isNaN(pickS)
                                 // The robot's own numbers, by FlowerPicker.routine: one dwell, or MULTI_PUSH's dwells
