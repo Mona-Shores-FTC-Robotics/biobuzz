@@ -821,6 +821,11 @@ public final class FlowerPicker extends GrabRoutine {
      * stick subsystem holds it down until then, after this pick is over.
      */
     private void retractWhenClear() {
+        // A pick refused before it found a FLOWER has nothing to clear: the stick comes in at once (as GardenGather's).
+        if (flower == null) {
+            robot.flowerStick.retract();
+            return;
+        }
         double contact = contactStandoffIn(flower);
         double nearest = Math.max(contact, closestOnInIn(flower.x, flower.y, contact));
         robot.flowerStick.retractWhenClear(flower.x, flower.y, nearest + retractAfterBackInUse(),

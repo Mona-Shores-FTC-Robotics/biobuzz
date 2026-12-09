@@ -16,7 +16,7 @@ import java.util.function.BooleanSupplier;
  * continuous-rotation servo. <b>Both robots have them</b> (mentor, 26 Nov 2026, after robot testing: "worked
  * very, very well"), on Expansion Hub servo ports 1 ({@code cornerWheelLeft}) and 2 ({@code cornerWheelRight}),
  * so {@link #fitted} is on in the shared value. The GARDEN gather relies on them, with the FLOWER stick up
- * ({@code GardenGather.Stick#useStick}).
+ * ({@code GardenGather}).
  *
  * <p>With {@link #fitted} on, the constructor asks for each servo and the OpMode refuses to start if the XML
  * lacks one. A robot without them (a new chassis) gets a {@code RobotDifferences} line,

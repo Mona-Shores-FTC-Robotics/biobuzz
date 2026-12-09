@@ -93,7 +93,7 @@ public final class Tunables {
     }
 
     /**
-     * Every tunable on {@code cls} as {key, value}: its own knobs ({@code GardenGather.useStick}),
+     * Every tunable on {@code cls} as {key, value}: its own knobs ({@code IntakeSubsystem.inPower}),
      * and the knobs of each of its groups ({@link #isGroup}) under the group's name
      * ({@code GardenGather.driveIn.extraDepthIn}). Never throws: an unreadable value is written as such.
      */

@@ -61,11 +61,11 @@ public class CornerWheelSimTest {
         return row;
     }
 
-    /** An Auto's GardenGatherAlongWall: from WALL_GARDEN_STAGING (28, 9, 180°) along the audience wall into the corner. */
+    /** Along the audience wall into red's corner, facing the side wall: the corner wheels' physics, not a gather the robot runs. */
     private static FieldSim alongWall(boolean wheels, boolean stickDown) throws Exception {
         FieldSim sim = field(wheels);
         assertEquals("the staged row", 4, redGarden(sim).size());
-        Pose in = GardenFieldPoints.alongAudienceWall(GardenFieldPoints.RED).gather;
+        Pose in = new Pose(9.5, 8.5, Math.toRadians(180));
         sim.main.gardenGather = true;
         sim.main.extractorDown = stickDown ? 1 : 0;
         // The four come off the wheel one at a time, about 0.33 s each: 1.5 s covers it (the gather has about 1.6).
