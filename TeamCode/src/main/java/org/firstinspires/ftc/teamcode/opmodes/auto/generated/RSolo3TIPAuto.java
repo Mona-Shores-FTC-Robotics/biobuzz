@@ -21,13 +21,13 @@ public final class RSolo3TIPAuto {
     public static final String SOURCE = "r-solo-3tip.pp";
 
     /** When the .pp was saved, Michigan time (empty if unknown); the OpMode's name on the Driver Station ends with it. */
-    public static final String SAVED = "12-08|7:28PM";
+    public static final String SAVED = "12-08|9:35PM";
 
     /** Registered robot commands this Auto uses; checked when the OpMode initialises. */
-    public static final String[] COMMANDS = {"CallNectar", "CatchNectar", "GardenGather", "LaunchAll", "LaunchAllAimed", "LaunchOneAimed", "PickFlower", "SpinUp"};
+    public static final String[] COMMANDS = {"CallNectar", "CatchNectar", "GardenGather", "LaunchAllAimed", "LaunchOneAimed", "PickFlower", "SpinUp"};
 
     /** Registered robot triggers this Auto uses; checked when the OpMode initialises. */
-    public static final String[] TRIGGERS = {"CellLastSeenUp", "CellUp", "NectarIn", "RightCellUp"};
+    public static final String[] TRIGGERS = {"CellUp", "NectarIn", "RightCellUp"};
 
     /** The alliance the Auto was drawn for ("RED" or "BLUE"); the other alliance runs it rotated half a turn about the field centre. */
     public static final String DRAWN_FOR = "RED";
@@ -53,28 +53,25 @@ public final class RSolo3TIPAuto {
         Pose wallFlowerStaging = p.of(23.1, 47.2, 180);
         Pose scoringFlowerStaging = p.of(47.2, 119.3, 90);
         Pose gardenStaging = p.of(11.5, 22.1, 270);
-        Pose rightAutoHive = p.of(59.2, 20.9, 96.1);
         Pose rightParkWall = p.of(14.5, 92.5, 270);
-        Pose nectarLeftCatch = p.of(40.2, 120.8, 215);
-        Pose soloLeftHive45 = p.of(61.9, 125.4, 268.4);
         Pose nectarRightCatch = p.of(32.1, 17, 109);
         Pose nectarRightCatchApproach = p.of(32.1, 16.4, 85);
+        Pose soloScoringAim = p.of(47.2, 119.3, 290);
 
         // Other poses the paths need (control points, unnamed endpoints).
         Pose wallFlowerStagingParkControl1 = p.of(18, 62, 0);
         Pose wallFlowerStagingParkControl2 = p.of(14.5, 74, 0);
         Pose wallFlowerStagingParkSegment1Start = p.of(14.5, 92.5, 180);
-        Pose backwardToSoloLeftHive45Control1 = p.of(29.2986, 127.3052, 0);
-        Pose backwardToSoloLeftHive45Segment1Start = p.of(61.9, 125.4, 180);
-        Pose leftAutoHiveParkControl1 = p.of(32, 121, 0);
-        Pose leftAutoHiveParkControl2 = p.of(33, 104, 0);
-        Pose leftAutoHiveParkControl3 = p.of(33, 86, 0);
-        Pose leftAutoHiveParkControl4 = p.of(33, 76, 0);
-        Pose leftAutoHiveParkControl5 = p.of(33, 72, 0);
-        Pose leftAutoHiveParkControl6 = p.of(14.5, 70, 0);
-        Pose leftAutoHiveParkControl7 = p.of(14.5, 80, 0);
-        Pose leftAutoHiveParkSegment1Start = p.of(14.5, 92.5, 273);
-        Pose toScoringFlowerStagingStart = p.of(61.9, 125.4, -91.9);
+        Pose wallFlowerToSoloScoringAimFaceLeftControl1 = p.of(30, 70, 0);
+        Pose wallFlowerToSoloScoringAimFaceLeftControl2 = p.of(33, 100, 0);
+        Pose soloScoringAimToRightParkWallControl1 = p.of(38, 118, 0);
+        Pose soloScoringAimToRightParkWallControl2 = p.of(32.5, 106, 0);
+        Pose soloScoringAimToRightParkWallControl3 = p.of(32.5, 86, 0);
+        Pose soloScoringAimToRightParkWallControl4 = p.of(32.5, 76, 0);
+        Pose soloScoringAimToRightParkWallControl5 = p.of(32.5, 72, 0);
+        Pose soloScoringAimToRightParkWallControl6 = p.of(14.5, 70, 0);
+        Pose soloScoringAimToRightParkWallControl7 = p.of(14.5, 80, 0);
+        Pose soloScoringAimToRightParkWallSegment1Start = p.of(14.5, 92.5, 290);
         Pose scoringFlowerStagingParkControl1 = p.of(38, 121, 0);
         Pose scoringFlowerStagingParkControl2 = p.of(32.5, 106, 0);
         Pose scoringFlowerStagingParkControl3 = p.of(32.5, 86, 0);
@@ -83,11 +80,19 @@ public final class RSolo3TIPAuto {
         Pose scoringFlowerStagingParkControl6 = p.of(14.5, 70, 0);
         Pose scoringFlowerStagingParkControl7 = p.of(14.5, 80, 0);
         Pose scoringFlowerStagingParkSegment1Start = p.of(14.5, 92.5, 90);
-        Pose nectarLeftCatchToGardenStagingControl1 = p.of(33, 104, 0);
-        Pose nectarLeftCatchToGardenStagingControl2 = p.of(33, 80, 0);
-        Pose nectarLeftCatchToGardenStagingControl3 = p.of(33, 50, 0);
-        Pose nectarLeftCatchToGardenStagingControl4 = p.of(30, 30, 0);
-        Pose nectarLeftCatchToGardenStagingControl5 = p.of(20, 24, 0);
+        Pose soloScoringAimToRightParkWall_2Control1 = p.of(38, 118, 0);
+        Pose soloScoringAimToRightParkWall_2Control2 = p.of(32.5, 106, 0);
+        Pose soloScoringAimToRightParkWall_2Control3 = p.of(32.5, 86, 0);
+        Pose soloScoringAimToRightParkWall_2Control4 = p.of(32.5, 76, 0);
+        Pose soloScoringAimToRightParkWall_2Control5 = p.of(32.5, 72, 0);
+        Pose soloScoringAimToRightParkWall_2Control6 = p.of(14.5, 70, 0);
+        Pose soloScoringAimToRightParkWall_2Control7 = p.of(14.5, 80, 0);
+        Pose soloScoringAimToRightParkWall_2Segment1Start = p.of(14.5, 92.5, 290);
+        Pose soloScoringAimToGardenStagingControl1 = p.of(33, 100, 0);
+        Pose soloScoringAimToGardenStagingControl2 = p.of(33, 70, 0);
+        Pose soloScoringAimToGardenStagingControl3 = p.of(32, 45, 0);
+        Pose soloScoringAimToGardenStagingControl4 = p.of(28, 30, 0);
+        Pose soloScoringAimToGardenStagingControl5 = p.of(20, 24, 0);
         Pose gardenStagingToRightParkWallControl1 = p.of(28, 30, 0);
         Pose gardenStagingToRightParkWallControl2 = p.of(30, 45, 0);
         Pose gardenStagingToRightParkWallControl3 = p.of(16, 62, 0);
@@ -105,73 +110,61 @@ public final class RSolo3TIPAuto {
         Pose nectarRightCatchToRightParkWall_3Control2 = p.of(16, 62, 0);
         Pose nectarRightCatchToRightParkWall_3Control3 = p.of(14, 72, 0);
         Pose nectarRightCatchToRightParkWall_3Segment1Start = p.of(14.5, 92.5, 85);
-        Pose nectarLeftCatchToRightParkWallControl1 = p.of(32, 121, 0);
-        Pose nectarLeftCatchToRightParkWallControl2 = p.of(33, 104, 0);
-        Pose nectarLeftCatchToRightParkWallControl3 = p.of(33, 86, 0);
-        Pose nectarLeftCatchToRightParkWallControl4 = p.of(33, 76, 0);
-        Pose nectarLeftCatchToRightParkWallControl5 = p.of(33, 72, 0);
-        Pose nectarLeftCatchToRightParkWallControl6 = p.of(14.5, 70, 0);
-        Pose nectarLeftCatchToRightParkWallControl7 = p.of(14.5, 80, 0);
-        Pose nectarLeftCatchToRightParkWallSegment1Start = p.of(14.5, 92.5, 215);
-        Pose toRightAutoHiveControl1 = p.of(58.7683, 101.5686, 0);
-        Pose toRightAutoHiveControl2 = p.of(65.2005, 71.9052, 0);
-        Pose toRightAutoHiveControl3 = p.of(56, 40, 0);
-        Pose toRightAutoHiveSegment1Start = p.of(59.2, 20.9, 268.4);
-        Pose toRightAutoHiveSegment1End = p.of(59.2, 20.9, 270);
-        Pose toRightAutoHiveSegment2Start = p.of(59.2, 20.9, 270);
-        Pose toRightParkWallControl1 = p.of(30, 40, 0);
-        Pose toRightParkWallControl2 = p.of(16, 62, 0);
-        Pose toRightParkWallControl3 = p.of(14, 72, 0);
-        Pose toRightParkWallSegment1Start = p.of(14.5, 92.5, 96.1);
-        Pose toRightParkWall_2Control1 = p.of(30, 40, 0);
-        Pose toRightParkWall_2Control2 = p.of(16, 62, 0);
-        Pose toRightParkWall_2Control3 = p.of(14, 72, 0);
-        Pose toRightParkWall_2Segment1Start = p.of(14.5, 92.5, 96.1);
+        Pose soloScoringAimToRightParkWall_3Control1 = p.of(38, 118, 0);
+        Pose soloScoringAimToRightParkWall_3Control2 = p.of(32.5, 106, 0);
+        Pose soloScoringAimToRightParkWall_3Control3 = p.of(32.5, 86, 0);
+        Pose soloScoringAimToRightParkWall_3Control4 = p.of(32.5, 76, 0);
+        Pose soloScoringAimToRightParkWall_3Control5 = p.of(32.5, 72, 0);
+        Pose soloScoringAimToRightParkWall_3Control6 = p.of(14.5, 70, 0);
+        Pose soloScoringAimToRightParkWall_3Control7 = p.of(14.5, 80, 0);
+        Pose soloScoringAimToRightParkWall_3Segment1Start = p.of(14.5, 92.5, 290);
+        Pose soloScoringAimToRightParkWall_4Control1 = p.of(38, 118, 0);
+        Pose soloScoringAimToRightParkWall_4Control2 = p.of(32.5, 106, 0);
+        Pose soloScoringAimToRightParkWall_4Control3 = p.of(32.5, 86, 0);
+        Pose soloScoringAimToRightParkWall_4Control4 = p.of(32.5, 76, 0);
+        Pose soloScoringAimToRightParkWall_4Control5 = p.of(32.5, 72, 0);
+        Pose soloScoringAimToRightParkWall_4Control6 = p.of(14.5, 70, 0);
+        Pose soloScoringAimToRightParkWall_4Control7 = p.of(14.5, 80, 0);
+        Pose soloScoringAimToRightParkWall_4Segment1Start = p.of(14.5, 92.5, 290);
 
         // Paths, written as the stock Visualizer export writes them.
         Path toWallFlowerStaging = Paths.line(rightStart, wallFlowerStaging).linear(rightStart, wallFlowerStaging);
         Path wallFlowerStagingPark = Paths.curve(wallFlowerStaging, wallFlowerStagingParkControl1, wallFlowerStagingParkControl2, rightParkWall).heading(Interpolator.piecewise().until(0.4, Interpolator.linear(wallFlowerStagingParkSegment1Start, rightParkWall)).until(1, Interpolator.constant(rightParkWall)));
-        Path backwardToSoloLeftHive45 = Paths.curve(wallFlowerStaging, backwardToSoloLeftHive45Control1, soloLeftHive45).heading(Interpolator.piecewise().until(0.35, Interpolator.linear(backwardToSoloLeftHive45Segment1Start, soloLeftHive45)).until(1, Interpolator.constant(soloLeftHive45)));
-        Path leftAutoHivePark = Paths.curve(soloLeftHive45, leftAutoHiveParkControl1, leftAutoHiveParkControl2, leftAutoHiveParkControl3, leftAutoHiveParkControl4, leftAutoHiveParkControl5, leftAutoHiveParkControl6, leftAutoHiveParkControl7, rightParkWall).heading(Interpolator.piecewise().until(0.2, Interpolator.linear(leftAutoHiveParkSegment1Start, rightParkWall)).until(1, Interpolator.constant(rightParkWall)));
-        Path toScoringFlowerStaging = Paths.line(toScoringFlowerStagingStart, scoringFlowerStaging).linear(toScoringFlowerStagingStart, scoringFlowerStaging);
+        Path wallFlowerToSoloScoringAimFaceLeft = Paths.curve(wallFlowerStaging, wallFlowerToSoloScoringAimFaceLeftControl1, wallFlowerToSoloScoringAimFaceLeftControl2, soloScoringAim).linear(wallFlowerStaging, soloScoringAim);
+        Path soloScoringAimToRightParkWall = Paths.curve(soloScoringAim, soloScoringAimToRightParkWallControl1, soloScoringAimToRightParkWallControl2, soloScoringAimToRightParkWallControl3, soloScoringAimToRightParkWallControl4, soloScoringAimToRightParkWallControl5, soloScoringAimToRightParkWallControl6, soloScoringAimToRightParkWallControl7, rightParkWall).heading(Interpolator.piecewise().until(0.2, Interpolator.linear(soloScoringAimToRightParkWallSegment1Start, rightParkWall)).until(1, Interpolator.constant(rightParkWall)));
+        Path soloScoringAimTurnToTheScoringFlower = Paths.line(soloScoringAim, scoringFlowerStaging).linear(soloScoringAim, scoringFlowerStaging);
         Path scoringFlowerStagingPark = Paths.curve(scoringFlowerStaging, scoringFlowerStagingParkControl1, scoringFlowerStagingParkControl2, scoringFlowerStagingParkControl3, scoringFlowerStagingParkControl4, scoringFlowerStagingParkControl5, scoringFlowerStagingParkControl6, scoringFlowerStagingParkControl7, rightParkWall).heading(Interpolator.piecewise().until(0.2, Interpolator.linear(scoringFlowerStagingParkSegment1Start, rightParkWall)).until(1, Interpolator.constant(rightParkWall)));
-        Path toNectarLeftCatch = Paths.line(scoringFlowerStaging, nectarLeftCatch).linear(scoringFlowerStaging, nectarLeftCatch);
-        Path nectarLeftCatchToGardenStaging = Paths.curve(nectarLeftCatch, nectarLeftCatchToGardenStagingControl1, nectarLeftCatchToGardenStagingControl2, nectarLeftCatchToGardenStagingControl3, nectarLeftCatchToGardenStagingControl4, nectarLeftCatchToGardenStagingControl5, gardenStaging).linear(nectarLeftCatch, gardenStaging);
+        Path scoringFlowerTurnToFaceLeft = Paths.line(scoringFlowerStaging, soloScoringAim).linear(scoringFlowerStaging, soloScoringAim);
+        Path soloScoringAimToRightParkWallPath = Paths.curve(soloScoringAim, soloScoringAimToRightParkWall_2Control1, soloScoringAimToRightParkWall_2Control2, soloScoringAimToRightParkWall_2Control3, soloScoringAimToRightParkWall_2Control4, soloScoringAimToRightParkWall_2Control5, soloScoringAimToRightParkWall_2Control6, soloScoringAimToRightParkWall_2Control7, rightParkWall).heading(Interpolator.piecewise().until(0.2, Interpolator.linear(soloScoringAimToRightParkWall_2Segment1Start, rightParkWall)).until(1, Interpolator.constant(rightParkWall)));
+        Path soloScoringAimToGardenStaging = Paths.curve(soloScoringAim, soloScoringAimToGardenStagingControl1, soloScoringAimToGardenStagingControl2, soloScoringAimToGardenStagingControl3, soloScoringAimToGardenStagingControl4, soloScoringAimToGardenStagingControl5, gardenStaging).linear(soloScoringAim, gardenStaging);
         Path gardenStagingToRightParkWall = Paths.curve(gardenStaging, gardenStagingToRightParkWallControl1, gardenStagingToRightParkWallControl2, gardenStagingToRightParkWallControl3, gardenStagingToRightParkWallControl4, rightParkWall).heading(Interpolator.piecewise().until(0.3, Interpolator.linear(rightParkWall, rightParkWall)).until(1, Interpolator.constant(rightParkWall)));
         Path gardenToNectarRightCatch = Paths.curve(gardenStaging, gardenToNectarRightCatchControl1, nectarRightCatchApproach).linear(gardenStaging, nectarRightCatchApproach);
         Path nectarRightCatchToRightParkWall = Paths.curve(nectarRightCatchApproach, nectarRightCatchToRightParkWallControl1, nectarRightCatchToRightParkWallControl2, nectarRightCatchToRightParkWallControl3, rightParkWall).heading(Interpolator.piecewise().until(0.5, Interpolator.linear(nectarRightCatchToRightParkWallSegment1Start, rightParkWall)).until(1, Interpolator.constant(rightParkWall)));
         Path nectarRightCatchTurnTheIntakeToTheLoadingZone = Paths.line(nectarRightCatchApproach, nectarRightCatch).linear(nectarRightCatchApproach, nectarRightCatch);
         Path nectarRightCatchToRightParkWallPath = Paths.curve(nectarRightCatch, nectarRightCatchToRightParkWall_2Control1, nectarRightCatchToRightParkWall_2Control2, nectarRightCatchToRightParkWall_2Control3, rightParkWall).heading(Interpolator.piecewise().until(0.5, Interpolator.linear(nectarRightCatchToRightParkWall_2Segment1Start, rightParkWall)).until(1, Interpolator.constant(rightParkWall)));
         Path nectarRightCatchToRightParkWallPath2 = Paths.curve(nectarRightCatchApproach, nectarRightCatchToRightParkWall_3Control1, nectarRightCatchToRightParkWall_3Control2, nectarRightCatchToRightParkWall_3Control3, rightParkWall).heading(Interpolator.piecewise().until(0.5, Interpolator.linear(nectarRightCatchToRightParkWall_3Segment1Start, rightParkWall)).until(1, Interpolator.constant(rightParkWall)));
-        Path nectarLeftCatchToRightParkWall = Paths.curve(nectarLeftCatch, nectarLeftCatchToRightParkWallControl1, nectarLeftCatchToRightParkWallControl2, nectarLeftCatchToRightParkWallControl3, nectarLeftCatchToRightParkWallControl4, nectarLeftCatchToRightParkWallControl5, nectarLeftCatchToRightParkWallControl6, nectarLeftCatchToRightParkWallControl7, rightParkWall).heading(Interpolator.piecewise().until(0.2, Interpolator.linear(nectarLeftCatchToRightParkWallSegment1Start, rightParkWall)).until(1, Interpolator.constant(rightParkWall)));
-        Path toRightAutoHive = Paths.curve(soloLeftHive45, toRightAutoHiveControl1, toRightAutoHiveControl2, toRightAutoHiveControl3, rightAutoHive).heading(Interpolator.piecewise().until(0.8, Interpolator.linear(toRightAutoHiveSegment1Start, toRightAutoHiveSegment1End)).until(1, Interpolator.linear(toRightAutoHiveSegment2Start, rightAutoHive)));
-        Path toRightParkWall = Paths.curve(rightAutoHive, toRightParkWallControl1, toRightParkWallControl2, toRightParkWallControl3, rightParkWall).heading(Interpolator.piecewise().until(0.5, Interpolator.linear(toRightParkWallSegment1Start, rightParkWall)).until(1, Interpolator.constant(rightParkWall)));
-        Path toRightParkWallPath = Paths.curve(rightAutoHive, toRightParkWall_2Control1, toRightParkWall_2Control2, toRightParkWall_2Control3, rightParkWall).heading(Interpolator.piecewise().until(0.5, Interpolator.linear(toRightParkWall_2Segment1Start, rightParkWall)).until(1, Interpolator.constant(rightParkWall)));
+        Path soloScoringAimToRightParkWallPath2 = Paths.curve(scoringFlowerStaging, soloScoringAimToRightParkWall_3Control1, soloScoringAimToRightParkWall_3Control2, soloScoringAimToRightParkWall_3Control3, soloScoringAimToRightParkWall_3Control4, soloScoringAimToRightParkWall_3Control5, soloScoringAimToRightParkWall_3Control6, soloScoringAimToRightParkWall_3Control7, rightParkWall).heading(Interpolator.piecewise().until(0.2, Interpolator.linear(soloScoringAimToRightParkWall_3Segment1Start, rightParkWall)).until(1, Interpolator.constant(rightParkWall)));
+        Path soloScoringAimToRightParkWallPath3 = Paths.curve(scoringFlowerStaging, soloScoringAimToRightParkWall_4Control1, soloScoringAimToRightParkWall_4Control2, soloScoringAimToRightParkWall_4Control3, soloScoringAimToRightParkWall_4Control4, soloScoringAimToRightParkWall_4Control5, soloScoringAimToRightParkWall_4Control6, soloScoringAimToRightParkWall_4Control7, rightParkWall).heading(Interpolator.piecewise().until(0.2, Interpolator.linear(soloScoringAimToRightParkWall_4Segment1Start, rightParkWall)).until(1, Interpolator.constant(rightParkWall)));
 
         return kit.sequence(
-                kit.guarded("Auto", leftAutoHivePark, 2.9,
+                kit.guarded("Auto", soloScoringAimToRightParkWallPath3, 2.5,
                         kit.command("SpinUp"),
                         kit.commandAwayFromPark("LaunchAllAimed"),
                         kit.path("to WALL_FLOWER_STAGING", toWallFlowerStaging, 2.1, wallFlowerStagingPark, 2),
                         kit.command("PickFlower", 4.5),
-                        kit.path("BACKWARD to SOLO_LEFT_HIVE_45", backwardToSoloLeftHive45, 3, leftAutoHivePark, 2.9),
-                        kit.firstOf("Wait for TIP or CELL up",
+                        kit.path("WALL_FLOWER to SOLO_SCORING_AIM (face LEFT)", wallFlowerToSoloScoringAimFaceLeft, 2.6, soloScoringAimToRightParkWall, 2.5),
+                        kit.firstOf("LEFT up? (TIP 1 in), facing the HIVE",
                                 kit.when("CellUp").then(
-                                        kit.guarded("If CellUp", nectarLeftCatchToRightParkWall, 2.5,
-                                                kit.command("LaunchAll"),
-                                                kit.path("to SCORING_FLOWER_STAGING", toScoringFlowerStaging, 1.4, scoringFlowerStagingPark, 2.9),
+                                        kit.guarded("If CellUp", soloScoringAimToRightParkWallPath2, 2.5,
+                                                kit.commandAwayFromPark("LaunchAllAimed"),
+                                                kit.path("SOLO_SCORING_AIM: turn to the scoring FLOWER", soloScoringAimTurnToTheScoringFlower, 0, scoringFlowerStagingPark, 2.9),
                                                 kit.command("PickFlower", 4.5),
-                                                kit.path("to NECTAR_LEFT_CATCH", toNectarLeftCatch, 0.9),
-                                                kit.firstOf("LEFT CELL still up?",
-                                                        kit.when("CellLastSeenUp").then(
-                                                                kit.guarded("If CellLastSeenUp", nectarRightCatchToRightParkWallPath2, 2.7,
+                                                kit.path("scoring FLOWER: turn to face LEFT", scoringFlowerTurnToFaceLeft, 0, soloScoringAimToRightParkWallPath, 2.5),
+                                                kit.firstOf("LEFT still up? (volley 3), facing the HIVE",
+                                                        kit.when("CellUp").then(
+                                                                kit.guarded("If CellUp", nectarRightCatchToRightParkWallPath2, 2.7,
                                                                         kit.commandAwayFromPark("LaunchAllAimed"),
-                                                                        kit.command("CallNectar"),
-                                                                        kit.firstOf("3B: hold for a NECTAR (the human rolls one only if LEFT still needs it): fire it if it comes, at most 0.5 s", kit.command("CatchNectar"),
-                                                                                kit.afterMs(500),
-                                                                                kit.when("NectarIn").then(
-                                                                                        kit.command("LaunchOneAimed"))),
-                                                                        kit.path("NECTAR_LEFT_CATCH to GARDEN_STAGING", nectarLeftCatchToGardenStaging, 3.2, gardenStagingToRightParkWall, 2.6),
+                                                                        kit.path("SOLO_SCORING_AIM to GARDEN_STAGING", soloScoringAimToGardenStaging, 3.2, gardenStagingToRightParkWall, 2.6),
                                                                         kit.command("GardenGather", 5.5),
                                                                         kit.path("GARDEN to NECTAR_RIGHT_CATCH", gardenToNectarRightCatch, 1.5, nectarRightCatchToRightParkWall, 2.7),
                                                                         kit.firstOf("RIGHT up? (TIP 2 in), facing the HIVE",
@@ -194,18 +187,10 @@ public final class RSolo3TIPAuto {
                                                                                         kit.guarded("Timed out", nectarRightCatchToRightParkWallPath2, 2.7,
                                                                                                 kit.path("NECTAR_RIGHT_CATCH to RIGHT_PARK_WALL", nectarRightCatchToRightParkWallPath2, 2.7)))))),
                                                         kit.afterMs(750).then(
-                                                                kit.guarded("Timed out", nectarLeftCatchToRightParkWall, 2.5,
-                                                                        kit.path("NECTAR_LEFT_CATCH to RIGHT_PARK_WALL", nectarLeftCatchToRightParkWall, 2.5)))))),
+                                                                kit.guarded("Timed out", soloScoringAimToRightParkWallPath2, 2.5,
+                                                                        kit.path("SOLO_SCORING_AIM to RIGHT_PARK_WALL", soloScoringAimToRightParkWallPath2, 2.5)))))),
                                 kit.afterMs(750).then(
-                                        kit.guarded("Timed out", toRightParkWallPath, 2.9,
-                                                kit.path("to RIGHT_AUTO_HIVE", toRightAutoHive, 3.4),
-                                                kit.firstOf("RIGHT CELL still up?",
-                                                        kit.when("CellUp").then(
-                                                                kit.guarded("If CellUp", toRightParkWall, 2.9,
-                                                                        kit.command("LaunchAll"),
-                                                                        kit.path("to RIGHT_PARK_WALL", toRightParkWall, 2.9))),
-                                                        kit.afterMs(750).then(
-                                                                kit.guarded("Timed out", toRightParkWallPath, 2.9,
-                                                                        kit.path("to RIGHT_PARK_WALL", toRightParkWallPath, 2.9)))))))));
+                                        kit.guarded("Timed out", soloScoringAimToRightParkWallPath3, 2.5,
+                                                kit.path("SOLO_SCORING_AIM to RIGHT_PARK_WALL", soloScoringAimToRightParkWallPath3, 2.5))))));
     }
 }
