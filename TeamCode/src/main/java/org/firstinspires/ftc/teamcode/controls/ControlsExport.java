@@ -20,7 +20,9 @@ import java.util.Map;
  * drill reads that file, so the drill's buttons are the robot's and never typed in by hand.
  *
  * <p>The driver's Square (face the near CELL and shoot, {@code HiveFace}) is the {@code square…}
- * switches under {@code teleOp}: it drives to no spot, so there are no spots to export.
+ * switches under {@code teleOp}: it drives to no spot, so there are no spots to export. On a robot
+ * with {@code squareShootsAnywhere} it is Circle's shot with no arc instead, and Circle keeps
+ * {@code teleOpArcDeg} (null: the turret's own, {@code turretArcLeftDeg}/{@code turretArcRightDeg}).
  *
  * <p>Shared values only: a robot's {@code RobotDifferences} lines are not applied here (they can be
  * applied once per app run), so a drill that needs a per-robot value says so where it uses it.
@@ -64,6 +66,8 @@ public final class ControlsExport {
                 {"circleTurnsIntoArc", String.valueOf(TeleOpConfig.circleTurnsIntoArc)},
                 {"arcTurnMarginDeg", num(TeleOpConfig.arcTurnMarginDeg)},
                 {"enforceFiringArc", String.valueOf(TeleOpConfig.enforceFiringArc)},
+                {"teleOpArcDeg", num(TeleOpConfig.teleOpArcDeg)},
+                {"squareShootsAnywhere", String.valueOf(TeleOpConfig.squareShootsAnywhere)},
                 {"enforceAtSpeedGate", String.valueOf(TeleOpConfig.enforceAtSpeedGate)},
                 {"enforceAimGate", String.valueOf(TeleOpConfig.enforceAimGate)},
                 {"aimToleranceDeg", num(TeleOpConfig.aimToleranceDeg)},
@@ -140,7 +144,9 @@ public final class ControlsExport {
         return out;
     }
 
+    /** {@code v} as a JSON number; NaN (a value that means "not set") is null. */
     private static String num(double v) {
+        if (Double.isNaN(v)) return "null";
         return v == Math.rint(v) && Math.abs(v) < 1e9 ? String.format(Locale.ROOT, "%.1f", v) : String.valueOf(v);
     }
 

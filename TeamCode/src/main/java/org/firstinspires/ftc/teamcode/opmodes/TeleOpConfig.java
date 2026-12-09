@@ -203,6 +203,28 @@ public final class TeleOpConfig {
     public static double arcTurnMarginDeg = 10.0;
 
     /**
+     * The firing arc the TeleOp keeps, degrees either side of the aim trim, in place of the turret's
+     * own ({@code TurretSubsystem.arcLeftDeg}, {@code arcRightDeg}, which an Auto keeps): the turret
+     * holds at its edge, the driver's Circle turns the CELL into it ({@link #circleTurnsIntoArc}) and
+     * no fire feeds behind it ({@link #enforceFiringArc}). The driver's Square on a robot with
+     * {@link #squareShootsAnywhere} lifts it for the press. NaN, the shared value: the turret's own,
+     * 180 on both robots, so no arc. A robot whose turret shoots well only near its forward gets a
+     * {@code RobotDifferences} line. Clamped to [0, 180]. Read every loop.
+     */
+    public static double teleOpArcDeg = Double.NaN;
+
+    /**
+     * The driver's Square, held, shoots anywhere instead of facing the HIVE ({@link HiveFace}): it
+     * is a Circle press with no firing arc, the turret taking the shortest way round to any aim and
+     * the robot never turning for it (LOCKED, it turns onto the CELL as Circle does). Its feed keeps
+     * every gate Circle's has (at speed and its give-up, the aim gate, wrong NECTAR, the optional
+     * holds, the match's end); only the arc is gone. Off, the shared value: Square faces the HIVE and
+     * shoots on the camera's range. On for a robot whose Circle keeps an arc ({@link #teleOpArcDeg}),
+     * so its driver still has a shot behind it, by its {@code RobotDifferences} line.
+     */
+    public static boolean squareShootsAnywhere = false;
+
+    /**
      * Basic Drive starts at PLAY with the turret aiming (AIM) rather than LOCKED straight ahead, on
      * a robot whose turret aims ({@code TurretSubsystem.lockedForward} off: both robots). The
      * operator's Triangle, held 0.5 s, still toggles it (the driver's R1 until 25 Nov 2026, now the

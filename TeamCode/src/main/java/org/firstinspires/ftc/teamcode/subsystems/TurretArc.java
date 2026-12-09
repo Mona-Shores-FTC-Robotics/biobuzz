@@ -35,6 +35,14 @@ public final class TurretArc {
         return guard(TurretSubsystem.arcRightDeg);
     }
 
+    /**
+     * A limit, degrees, guarded as {@link #left()}: for an arc other than the robot's own, the
+     * TeleOp's ({@code TeleOpConfig.teleOpArcDeg}, {@link TurretSubsystem#teleOpArc}).
+     */
+    public static double limit(double deg) {
+        return guard(deg);
+    }
+
     /** Whether an arc is set: both limits are numbers, and they leave some of the back closed. */
     public static boolean active() {
         return active(left(), right());
@@ -90,7 +98,8 @@ public final class TurretArc {
         return contains(deg, 0.0, left, right);
     }
 
-    static boolean contains(double deg, double centre, double left, double right) {
+    /** {@link #contains(double, double)} with the limits passed in ({@link #limit}). */
+    public static boolean contains(double deg, double centre, double left, double right) {
         if (!active(left, right)) return true;
         if (Double.isNaN(deg)) return false;
         double w = rel(deg, centre);
@@ -101,7 +110,8 @@ public final class TurretArc {
         return hold(deg, lastEdge, 0.0, left, right);
     }
 
-    static double hold(double deg, double lastEdge, double centre, double left, double right) {
+    /** {@link #hold(double, double, double)} with the limits passed in ({@link #limit}). */
+    public static double hold(double deg, double lastEdge, double centre, double left, double right) {
         if (Double.isNaN(deg) || contains(deg, centre, left, right)) return deg;
         double c = Double.isNaN(centre) ? 0.0 : centre;
         double leftEdge = TurretEncoder.wrap180(c + left), rightEdge = TurretEncoder.wrap180(c - right);
@@ -116,7 +126,8 @@ public final class TurretArc {
         return errorDeg(targetDeg, angleDeg, 0.0, left, right);
     }
 
-    static double errorDeg(double targetDeg, double angleDeg, double centre, double left, double right) {
+    /** {@link #errorDeg(double, double, double)} with the limits passed in ({@link #limit}). */
+    public static double errorDeg(double targetDeg, double angleDeg, double centre, double left, double right) {
         if (!active(left, right)) return TurretServoControl.shortestErrorDeg(targetDeg, angleDeg);
         return rel(targetDeg, centre) - rel(angleDeg, centre);
     }
@@ -125,7 +136,8 @@ public final class TurretArc {
         return allowsFeed(turretDeg, aimDeg, 0.0, left, right);
     }
 
-    static boolean allowsFeed(double turretDeg, double aimDeg, double centre, double left, double right) {
+    /** {@link #allowsFeed(double, double, double)} with the limits passed in ({@link #limit}). */
+    public static boolean allowsFeed(double turretDeg, double aimDeg, double centre, double left, double right) {
         if (!active(left, right)) return true;
         // A turret with no reading (no encoder) is not held back for it: the aim still decides.
         if (!Double.isNaN(turretDeg) && !contains(turretDeg, centre, left, right)) return false;

@@ -78,6 +78,16 @@ public class ArcTurnTest {
     }
 
     @Test
+    public void fruitportsArcTurnsTheCellToEighty() {
+        // 19429's TeleOp arc (TeleOpConfig.teleOpArcDeg 90) and the shared 10 margin, as at Fruitport:
+        // a CELL 150 deg left is turned to 80; one 85 deg right is inside the arc, so no turn starts.
+        assertEquals(70.0, ArcTurn.errorDeg(150.0, 0.0, 90.0, 90.0, TeleOpConfig.arcTurnMarginDeg), EPS);
+        double inside = ArcTurn.errorDeg(-85.0, 0.0, 90.0, 90.0, TeleOpConfig.arcTurnMarginDeg);
+        assertFalse(ArcTurn.turning(false, inside, false, 1.5));
+        assertEquals(10.0, TeleOpConfig.arcTurnMarginDeg, 0.0);
+    }
+
+    @Test
     public void onByDefault() {
         assertTrue(TeleOpConfig.circleTurnsIntoArc);
     }

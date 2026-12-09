@@ -347,6 +347,8 @@ public class TurretSubsystem implements Subsystem {
     private double arcEdgeDeg = Double.NaN;
     /** The firing arc's centre, degrees in this turret's frame: the operator's aim trim ({@link TurretArc}). */
     private double arcCentreDeg = 0.0;
+    /** The TeleOp's own firing arc, degrees either side of the centre ({@link #teleOpArc}); NaN: the robot's. */
+    private double teleOpArcDeg = Double.NaN;
 
     private long counts;
     private long zeroCounts;
@@ -494,7 +496,7 @@ public class TurretSubsystem implements Subsystem {
         }
         // Behind the firing arc the turret holds at the edge, still, and does not chase round the back.
         askedDeg = deg;
-        double hold = TurretArc.hold(deg, arcEdgeDeg, arcCentreDeg);
+        double hold = TurretArc.hold(deg, arcEdgeDeg, arcCentreDeg, arcLeftDegrees(), arcRightDegrees());
         arcEdgeDeg = hold == deg ? Double.NaN : hold;
         targetDeg = hold;
         targetRateDps = hold != deg || Double.isNaN(rateDps) ? 0.0 : rateDps;
@@ -518,6 +520,27 @@ public class TurretSubsystem implements Subsystem {
     /** The firing arc's centre, degrees in this turret's frame. */
     public double arcCentreDegrees() {
         return arcCentreDeg;
+    }
+
+    /**
+     * The TeleOp's firing arc in place of the robot's ({@link #arcLeftDeg}, {@link #arcRightDeg}),
+     * {@code deg} either side of the centre: what the TeleOp holds the turret to and turns the CELL
+     * into ({@code TeleOpConfig.teleOpArcDeg}); 180 is none, for the driver's shot that goes anywhere
+     * ({@code TeleOpConfig.squareShootsAnywhere}). NaN goes back to the robot's own. Applies from the
+     * next {@link #aim}; an Auto never sets it, so an Auto keeps the robot's arc.
+     */
+    public void teleOpArc(double deg) {
+        teleOpArcDeg = deg;
+    }
+
+    /** The left limit this turret holds to: the TeleOp's ({@link #teleOpArc}) if set, else the robot's ({@link TurretArc#left()}). */
+    public double arcLeftDegrees() {
+        return Double.isNaN(teleOpArcDeg) ? TurretArc.left() : TurretArc.limit(teleOpArcDeg);
+    }
+
+    /** The right limit, a positive number, as {@link #arcLeftDegrees()}. */
+    public double arcRightDegrees() {
+        return Double.isNaN(teleOpArcDeg) ? TurretArc.right() : TurretArc.limit(teleOpArcDeg);
     }
 
     /** Hold straight ahead. */
@@ -779,7 +802,7 @@ public class TurretSubsystem implements Subsystem {
             rateDps = encoderRateDps;
         }
         errorDeg = !lockedForward && mode == Mode.HOLD
-                ? TurretArc.errorDeg(targetDeg, angleDeg, arcCentreDeg) : Double.NaN;
+                ? TurretArc.errorDeg(targetDeg, angleDeg, arcCentreDeg, arcLeftDegrees(), arcRightDegrees()) : Double.NaN;
 
         // Locked, the turret holds 0 whatever was asked; the loop is the same one.
         boolean holding = (lockedForward || mode == Mode.HOLD) && faultNote == null && zeroed && encoder != null;
@@ -794,7 +817,7 @@ public class TurretSubsystem implements Subsystem {
             // Inside the firing arc the way there never crosses the back (TurretArc.errorDeg).
             power = TurretServoControl.power(lockedForward
                             ? TurretServoControl.shortestErrorDeg(want, encoderAngleDeg)
-                            : TurretArc.errorDeg(want, encoderAngleDeg, arcCentreDeg),
+                            : TurretArc.errorDeg(want, encoderAngleDeg, arcCentreDeg, arcLeftDegrees(), arcRightDegrees()),
                     encoderRateDps, wantRate, gains);
         }
         // Before PLAY the servo is not written, unless an Autonomous's INIT holds it (holdAtInit).

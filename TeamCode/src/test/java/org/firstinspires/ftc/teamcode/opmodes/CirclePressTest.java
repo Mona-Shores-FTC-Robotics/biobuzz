@@ -2,8 +2,10 @@ package org.firstinspires.ftc.teamcode.opmodes;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 
+import org.firstinspires.ftc.teamcode.subsystems.TurretArc;
 import org.junit.Test;
 
 /** The driver's Circle follows the operator's turret mode: AIM fires, LOCKED turns onto the CELL and then fires. */
@@ -61,6 +63,49 @@ public class CirclePressTest {
     public void aFirePressIsTheOperatorsFire() {
         assertTrue(CirclePress.mayFeed(CirclePress.Kind.FIRE, true, FireGates.Verdict.BLOCK, false));
         assertFalse(CirclePress.mayFeed(CirclePress.Kind.FIRE, false, FireGates.Verdict.PASS, true));
+    }
+
+    @Test
+    public void squareIsAShotPressOnlyWhereItShootsAnywhere() {
+        // Shared (20245): Square faces the HIVE, never a shot press of Circle's kind.
+        assertNull(CirclePress.pressButton(false, true, false));
+        assertEquals(CirclePress.Button.CIRCLE, CirclePress.pressButton(true, true, false));
+        // 19429 (TeleOpConfig.squareShootsAnywhere): Square is the same press, Circle winning a tie.
+        assertEquals(CirclePress.Button.SQUARE, CirclePress.pressButton(false, true, true));
+        assertEquals(CirclePress.Button.CIRCLE, CirclePress.pressButton(true, true, true));
+        assertEquals(CirclePress.Button.CIRCLE, CirclePress.pressButton(true, false, true));
+        assertNull(CirclePress.pressButton(false, false, true));
+    }
+
+    @Test
+    public void aPressLastsWhileItsOwnButtonIsHeld() {
+        assertTrue(CirclePress.held(CirclePress.Button.SQUARE, false, true));
+        assertTrue("Circle joining a Square press changes nothing", CirclePress.held(CirclePress.Button.SQUARE, true, true));
+        assertFalse("Square let go ends it, Circle or not", CirclePress.held(CirclePress.Button.SQUARE, true, false));
+        assertTrue(CirclePress.held(CirclePress.Button.CIRCLE, true, false));
+        assertFalse(CirclePress.held(CirclePress.Button.CIRCLE, false, true));
+        assertFalse(CirclePress.held(null, true, true));
+    }
+
+    @Test
+    public void squareShootingAnywhereHasNoArcAndCircleKeepsTheTeleOpsArc() {
+        // 19429: the TeleOp's arc is 90; Circle keeps it, Square lifts it for its press.
+        assertEquals(90.0, CirclePress.arcDeg(CirclePress.Button.CIRCLE, 90.0), 0.0);
+        assertEquals(90.0, CirclePress.arcDeg(null, 90.0), 0.0);
+        assertEquals(CirclePress.NO_ARC_DEG, CirclePress.arcDeg(CirclePress.Button.SQUARE, 90.0), 0.0);
+        // Square's arc is none: the arc turn never starts and no aim is behind it.
+        double none = TurretArc.limit(CirclePress.arcDeg(CirclePress.Button.SQUARE, 90.0));
+        assertTrue(Double.isNaN(ArcTurn.errorDeg(150.0, 0.0, none, none, 10.0)));
+        assertTrue(TurretArc.allowsFeed(170.0, 170.0, 0.0, none, none));
+        // Shared (NaN): the turret's own arc.
+        assertTrue(Double.isNaN(CirclePress.arcDeg(CirclePress.Button.CIRCLE, Double.NaN)));
+    }
+
+    @Test
+    public void bothSwitchesAreOffShared() {
+        // 19429's are its RobotDifferences lines; the shared values leave 20245 as it is.
+        assertFalse(TeleOpConfig.squareShootsAnywhere);
+        assertTrue(Double.isNaN(TeleOpConfig.teleOpArcDeg));
     }
 
     private static boolean feed(FireGates gates) {

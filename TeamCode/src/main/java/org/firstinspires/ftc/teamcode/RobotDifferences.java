@@ -131,6 +131,16 @@ public final class RobotDifferences {
                         + " 0.02 came in fast and hunted; 0.008 set in Panels by the mentor (20 Nov 2026)",
                 () -> TurretSubsystem.kP = 0.008);
         differs(RobotIdentity.TEAM_19429,
+                "TeleOp firing arc 90 either side, as at Fruitport: the turret does not shoot well all the way"
+                        + " round, so the driver's Circle turns the CELL to 80 (the arc less arcTurnMarginDeg)"
+                        + " and shoots, and the turret holds at the arc's edge (mentor, 9 Dec 2026; the Auto"
+                        + " keeps the turret's own 180)",
+                () -> TeleOpConfig.teleOpArcDeg = 90.0);
+        differs(RobotIdentity.TEAM_19429,
+                "Square shoots anywhere in place of facing the HIVE: Circle as it was before the arc above,"
+                        + " the turret all the way round with no turn of the robot (mentor, 9 Dec 2026)",
+                () -> TeleOpConfig.squareShootsAnywhere = true);
+        differs(RobotIdentity.TEAM_19429,
                 "Early gate: the Auto opens the feed gate 0.1 s ahead of launch speed (LaunchCards"
                         + " gateLeadS), set in Panels with the speed and aim lines here (mentor, 18 Nov 2026)",
                 () -> LaunchCards.gateLeadS = 0.1);

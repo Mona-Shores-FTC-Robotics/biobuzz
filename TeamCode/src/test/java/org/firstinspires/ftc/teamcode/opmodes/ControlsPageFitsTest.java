@@ -27,6 +27,11 @@ public class ControlsPageFitsTest {
 
     /** The page's height, in screen rows, with the lines kept for a failure's message. */
     private double page(boolean turretLocked, boolean initializing) {
+        return page(turretLocked, initializing, false);
+    }
+
+    /** {@code squareAnywhere}: as on a robot whose Square shoots anywhere, which Basic Drive lists so. */
+    private double page(boolean turretLocked, boolean initializing, boolean squareAnywhere) {
         lines.clear();
         Display display = new Display(lines::add);
         while (display.page() != Display.Page.CONTROLS) display.nextPage();
@@ -37,7 +42,11 @@ public class ControlsPageFitsTest {
         for (Action action : Action.values()) {
             if (action == Action.DRIVE || action == Action.TURN) continue;
             if (action == Action.OPERATOR_INTAKE && TeleOpConfig.intakeAlwaysOn) continue;
-            controls.note(action);
+            if (action == Action.FACE_HIVE && squareAnywhere) {
+                controls.note(action, Action.SHOOT_ANYWHERE_LABEL, Action.SHOOT_ANYWHERE_DESCRIPTION);
+            } else {
+                controls.note(action);
+            }
         }
         display.header();
         RobotOpMode.describeControls(display, initializing, driver, operator);
@@ -58,6 +67,19 @@ public class ControlsPageFitsTest {
                 assertFits(locked, init);
             }
         }
+    }
+
+    @Test
+    public void squareShootingAnywhereFitsAndSaysSo() {
+        for (boolean locked : new boolean[] {false, true}) {
+            for (boolean init : new boolean[] {true, false}) {
+                double used = page(locked, init, true);
+                assertTrue(String.format("Square anywhere, turret locked %s, INIT %s: %.1f rows:%n%s",
+                        locked, init, used, String.join("\n", lines)), used <= Display.SCREEN_LINES);
+            }
+        }
+        page(false, false, true);
+        assertTrue(String.join("\n", lines), String.join("\n", lines).contains("<b>Square</b> " + Action.SHOOT_ANYWHERE_LABEL));
     }
 
     /** The pairs stay together: each row is one pair of buttons, as the page is meant to read. */
