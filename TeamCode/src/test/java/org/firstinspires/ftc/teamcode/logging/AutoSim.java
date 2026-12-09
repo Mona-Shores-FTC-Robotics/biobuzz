@@ -11,6 +11,7 @@ import com.pedropathing.paths.Path;
 
 import org.firstinspires.ftc.teamcode.autokit.AutoDrive;
 import org.firstinspires.ftc.teamcode.subsystems.BeamBreakSubsystem;
+import org.firstinspires.ftc.teamcode.subsystems.ColorSensorSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.FlowerStickSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.TurretArc;
 import org.firstinspires.ftc.teamcode.autokit.AutoKit;
@@ -18,6 +19,7 @@ import org.firstinspires.ftc.teamcode.autokit.AutoRegistry;
 import org.firstinspires.ftc.teamcode.localization.FlowerFieldPoints;
 import org.firstinspires.ftc.teamcode.localization.GardenFieldPoints;
 import org.firstinspires.ftc.teamcode.opmodes.FlowerPicker;
+import org.firstinspires.ftc.teamcode.opmodes.FlowerVolley;
 import org.firstinspires.ftc.teamcode.opmodes.GardenGather;
 import org.firstinspires.ftc.teamcode.opmodes.auto.AutoRegistration;
 import org.firstinspires.ftc.teamcode.opmodes.auto.LaunchCards;
@@ -110,6 +112,22 @@ public final class AutoSim {
      * of 0.15 s on 19429, 0.26 s on 20245; 0.5 to 0.6 s with no sharing).
      */
     static final double TURN_SHARE_RAD_PER_S = Math.toRadians(130);
+
+    /**
+     * With the beam behind the gate: how long before a ball's counted shot that ball leaves the beam, s. The robots'
+     * volleys that ended on the beam (7 to 9 Dec 2026 Auto logs) ended a median 0.20 s after their last counted shot
+     * on 19429 ({@code gateClearEmptyS} 0.6: 0.41 s) and 0.72 s on 20245 (1.2: 0.49 s).
+     */
+    static final double GATE_BEAM_CLEAR_TO_SHOT_S = 0.45;
+
+    /**
+     * How near its end a path before a grab (a FLOWER pick, the super pick, a GARDEN gather) is handed over, inches.
+     * The robot's grabs start where the path was drawn to end, still rolling: 20245's R-Solo-3TIP run of 9 Dec 2026
+     * (00:04) began its WALL FLOWER pick 0.6 in from WALL_FLOWER_STAGING at 9 in/s, its super pick 0.6 in from
+     * SCORING_FLOWER_STAGING and its gather 0.6 in from SOLO_GARDEN_WALL. {@link SimDrive#JOIN_IN} (4 in) started a
+     * pick 4 in short and to one side, so it lined up where the robot was already square and pushed 14 in for 10.
+     */
+    static final double GRAB_HAND_OVER_IN = 1.0;
 
     // Mechanisms: not measured, like the rest of the simulated robot.
     /** How long after a TIP a drive-team member gets a NECTAR into the LOADING ZONE. */
@@ -1705,8 +1723,9 @@ public final class AutoSim {
         void launcher(WpiLog log, Result result, long us) throws IOException {
             trackTurret();
             // A LaunchAll with nothing to fire still opens its gate and feeds, where the calibration says so
-            // (BeldingCalibration.shortVolleysRunTheFeed): the robot has no way to know it is empty.
-            if (firing && feedingAll && body.stored.isEmpty() && shortVolleyRunsFeed() && launcherReady()
+            // (BeldingCalibration.shortVolleysRunTheFeed): the robot has no way to know it is empty. With the gate
+            // beam it opens the gate too, and the beam then ends the feed (emptyStepOver).
+            if (firing && feedingAll && body.stored.isEmpty() && (shortVolleyRunsFeed() || gateBeam()) && launcherReady()
                     && Double.isNaN(activeFeedAt) && drive.speedNow <= SimDrive.FIRE_SPEED_IN_PER_S) {
                 gateOpenAt = now;
                 activeFeedAt = now;
@@ -2453,12 +2472,12 @@ public final class AutoSim {
                     .command("CatchIn", 1.0, () -> catchCard(false))
                     // The robot's grabs (master's AutoRegistration, typical times and all): the endgame guard never
                     // cuts one, and does not start one unless it and the park fit.
-                    .grab("PickFlower", typical("PICK_FLOWER", AutoRegistration.PICK_FLOWER_TYPICAL_S), this::pickFlower)
+                    .grab("PickFlower", typical("PICK_FLOWER", AutoRegistration.PICK_FLOWER_TYPICAL_S), this::pickFlower, grabApproach)
                     // The robot's PickFlowerLaunch (the super FLOWER pick, SuperFlowerPick): the pick, streaming the
                     // load and the FLOWER's pieces as they come in, a volley with master's planned times.
                     .volley("PickFlowerLaunch", AutoRegistration.PICK_FLOWER_LAUNCH_TYPICAL_S,
-                            AutoRegistration.PICK_FLOWER_LAUNCH_LAST_PIECE_S, this::pickFlowerLaunch)
-                    .grab("GardenGather", typical("GARDEN_GATHER", AutoRegistration.GARDEN_GATHER_TYPICAL_S), this::gardenGather)
+                            AutoRegistration.PICK_FLOWER_LAUNCH_LAST_PIECE_S, this::pickFlowerLaunch, grabApproach)
+                    .grab("GardenGather", typical("GARDEN_GATHER", AutoRegistration.GARDEN_GATHER_TYPICAL_S), this::gardenGather, grabApproach)
                     // A row of loose pieces on the tiles ahead (a partner's preloads left for us, doc/three-tips.md):
                     // sim only, the robot has no such card.
                     .grab("SweepRow", SWEEP_ROW_REACH_IN / sweepRowSpeedInPerS, this::sweepRow)
@@ -2542,7 +2561,7 @@ public final class AutoSim {
             String v = System.getenv("BIOBUZZ_SIM_LAUNCH_ALL_FEED_S");
             if (v != null && !v.isEmpty()) return Double.parseDouble(v);
             // The throat beam ends a volley at its last ball, so the set time is only its backstop.
-            if (BeamBreakSubsystem.throatFitted) return LaunchCards.throatBackstopS;
+            if (countingThroat()) return LaunchCards.throatBackstopS;
             return first ? LaunchCards.firstLaunchAllFeedS : LaunchCards.launchAllFeedS;
         }
 
@@ -2558,17 +2577,37 @@ public final class AutoSim {
             return v != null && !v.isEmpty() ? Double.parseDouble(v) : LaunchCards.launchOneFeedS;
         }
 
+        /** The throat beam past the gate, which counts each ball ({@code BeamBreakSubsystem.countingThroat()}). */
+        private boolean countingThroat() {
+            return BeamBreakSubsystem.throatFitted && !BeamBreakSubsystem.throatBehindGate;
+        }
+
+        /** The throat beam behind the gate, under the ball that waits there: both robots' ({@code RobotDifferences}). */
+        private boolean gateBeam() {
+            return BeamBreakSubsystem.throatFitted && BeamBreakSubsystem.throatBehindGate;
+        }
+
         /**
-         * Whether a fire step with nothing left to fire is over. Without the throat beam the robot has
+         * Whether a fire step with nothing left to fire is over. Without a throat beam the robot has
          * no way to know it is empty, and the simulator lets it stop at once (its shot counter ending
-         * the feed, as {@code LaunchCards} does at its 4th shot). With the beam
-         * ({@code BeamBreakSubsystem.throatFitted}) the robot sees the lane run dry the way
+         * the feed, as {@code LaunchCards} does at its 4th shot). With the counting beam
+         * ({@code BeamBreakSubsystem.countingThroat()}) the robot sees the lane run dry the way
          * {@code FeedWatch} does: {@code BeamBreakSubsystem.quietS} after the last ball, or
-         * {@code firstBallWithinS} after the gate with no ball at all.
+         * {@code firstBallWithinS} after the gate with no ball at all. With the beam behind the gate
+         * ({@code throatBehindGate}) a LaunchAll that did not count its 4th shot ends as
+         * {@code FeedWatch.stepBehindGate} ends it: once that beam has been clear {@code gateClearEmptyS}, and the
+         * beam clears {@link #GATE_BEAM_CLEAR_TO_SHOT_S} before the last ball's shot (from the gate opening, with
+         * no ball at all).
          */
         private boolean emptyStepOver() {
+            if (gateBeam() && feedingAll) {
+                if (Double.isNaN(activeFeedAt)) return false;  // the gate has not opened yet
+                double clearSince = shotsFired == shotsAtStep ? activeFeedAt
+                        : Math.max(activeFeedAt, lastShotFiredAt - GATE_BEAM_CLEAR_TO_SHOT_S);
+                return now - clearSince >= BeamBreakSubsystem.gateClearEmptyS;
+            }
             if (shortVolleyRunsFeed() && feedingAll) return false;  // the set feed time ends it, as on the robot
-            if (!BeamBreakSubsystem.throatFitted || Double.isNaN(activeFeedAt)) return true;
+            if (!countingThroat() || Double.isNaN(activeFeedAt)) return true;
             if (shotsFired == shotsAtStep) return now - activeFeedAt >= BeamBreakSubsystem.firstBallWithinS;
             return now - lastShotFiredAt >= BeamBreakSubsystem.quietS;
         }
@@ -2618,6 +2657,22 @@ public final class AutoSim {
 
         private final LaunchApproach launchApproach = new LaunchApproach();
 
+        /**
+         * A grab's approach: the path before it is handed over {@link AutoSim#GRAB_HAND_OVER_IN} from its end, where
+         * the robot's grabs start, not {@link SimDrive#JOIN_IN} short. (The stick's own approach is {@link #extractor}.)
+         */
+        private final AutoRegistry.Approach grabApproach = new AutoRegistry.Approach() {
+            @Override public void started(Pose pathEnd) {
+                drive.doneWithinIn = GRAB_HAND_OVER_IN;
+            }
+
+            @Override public void approaching(Pose pose, double remainingIn) { }
+
+            @Override public void cancel() {
+                drive.doneWithinIn = SimDrive.JOIN_IN;
+            }
+        };
+
         /** Whether the fire step under way is a LaunchAll (not a LaunchOne). */
         private boolean feedingAll;
 
@@ -2645,8 +2700,11 @@ public final class AutoSim {
             feedJammed = BeldingCalibration.on && count == Integer.MAX_VALUE && !body.stored.isEmpty()
                     && BeldingCalibration.feedJams(jamLuck);
             if (feedJammed) pending.add("feed jam: nothing fed this volley; " + body.stored.size() + " stay in the lane");
+            // With the beam behind the gate a volley whose counter misses a ball (any volley, the first included)
+            // does not run its whole feed: the beam ends it, gateClearEmptyS after it clears (emptyStepOver).
             boolean wholeFeed = BeldingCalibration.on && count == Integer.MAX_VALUE
-                    && launchAllsStarted++ > 0 && !BeamBreakSubsystem.throatFitted && BeldingCalibration.wholeFeed(feedLuck);
+                    && (gateBeam() ? BeldingCalibration.gateBeamMiscount(feedLuck)
+                        : launchAllsStarted++ > 0 && !BeamBreakSubsystem.throatFitted && BeldingCalibration.wholeFeed(feedLuck));
             shotsAtStep = shotsFired;
             // LaunchOneAimed adds master's NECTAR boost for its range, as LaunchCards does.
             body.boostNectar = aimedOne;
@@ -2708,8 +2766,9 @@ public final class AutoSim {
                         }
                         beginLaunch(count);
                     })
-                    .setDone(() -> (body.stored.isEmpty() && shotTarget != Integer.MAX_VALUE && emptyStepOver()) || shotsFired >= shotTarget
-                            || (body.stored.isEmpty() && Double.isNaN(activeFeedAt) && !(shortVolleyRunsFeed() && feedingAll))
+                    .setDone(() -> (body.stored.isEmpty() && (shotTarget != Integer.MAX_VALUE || (gateBeam() && feedingAll)) && emptyStepOver())
+                            || shotsFired >= shotTarget
+                            || (body.stored.isEmpty() && Double.isNaN(activeFeedAt) && !((shortVolleyRunsFeed() || gateBeam()) && feedingAll))
                             || (!Double.isNaN(activeFeedAt) && now - activeFeedAt >= activeFeedLimit))
                     .setEnd(end -> {
                         firing = false;
@@ -2838,170 +2897,356 @@ public final class AutoSim {
         }
 
         /**
-         * The robot's {@code PickFlowerLaunch}: {@link #pickFlower()} with the launcher streaming (as {@code StreamOn})
-         * from the card's start, so the load goes while the FLOWER's pieces come in behind it; it ends once the pick has
-         * backed out and the lane is empty, or {@link #SUPER_PICK_QUIET_S} after the pick with nothing more fired.
+         * The robot's {@code PickFlowerLaunch}, as {@code SuperFlowerPick} and {@code FlowerVolley} run it: the
+         * launcher spins up as the card starts and the turret aims on the drive in; the pick pushes in and stays
+         * against the FLOWER ({@link FlowerPick}, a staying pick: one push, never a second); the gate opens once the
+         * robot is against the FLOWER ({@code FlowerVolley.feedStart} CONTACT), spun up and aimed, or
+         * {@code gateWaitMs} after contact whatever; the load goes, {@link RobotDesign#gateToFirstBallS} to the first
+         * ball, with the FLOWER's pieces coming in behind it; and the robot stays until {@code FlowerVolley.over}
+         * says leave: {@code endAfterShots} counted, {@code feedCapS} of feed, or no shot for {@code quietEndMs}
+         * (and at the FLOWER that long). Then the gate shuts and the pick backs out. Every number is read from
+         * FlowerVolley, never copied.
+         *
+         * <p>Until 9 Dec 2026 this was a plain pick with the launcher streaming from the card's start, which took
+         * 2.4 s where 20245's first run of it took 6.1 s (logs/2026-12-09-20245-RC, 00:04: in 0.66, gate 0.55 s after
+         * contact, seven shots counted over 2.6 s, 1.5 s of quiet at the {@code quietEndMs} of that night, back 0.67),
+         * and fired its first balls on the drive in, from a range no speed row covers.
          */
         private Command pickFlowerLaunch() {
-            final Command pick = pickFlower();
-            final boolean[] picking = new boolean[1];
-            final double[] pickEndedAt = new double[1];
-            final int[] storedAtPickEnd = new int[1];
+            final FlowerPick[] pick = new FlowerPick[1];
             final int[] firedAtStart = new int[1];
+            final boolean[] armed = new boolean[1];
+            pick[0] = new FlowerPick(() -> flowerVolleyOver(pick[0].contactAt));
             return new CommandBuilder()
                     .setStart(() -> {
                         superPickAll = false;
                         firedAtStart[0] = shotsFired;
+                        armed[0] = false;
                         spinUp();
-                        fireStepBegins();
-                        streaming = true;
-                        nextShotAt = Math.max(nextShotAt, now);
-                        picking[0] = true;
-                        pick.start();
+                        pick[0].start();
                     })
                     .setExecute(() -> {
-                        if (!picking[0]) return;
-                        pick.execute();
-                        if (pick.done()) {
-                            pick.end(EndCondition.NATURALLY);
-                            picking[0] = false;
-                            pickEndedAt[0] = now;
-                            storedAtPickEnd[0] = body.stored.size();
+                        if (!armed[0] && pick[0].atFlower()) {
+                            armed[0] = true;
+                            beginFlowerVolley();
                         }
+                        // The gate opens with nothing aboard too, and after gateWaitMs whatever the aim (the
+                        // launcher itself still waits for the turret before a piece leaves).
+                        if (armed[0] && firing && Double.isNaN(activeFeedAt)
+                                && ((body.stored.isEmpty() && launcherReady())
+                                    || now - pick[0].contactAt >= FlowerVolley.gateWaitMs / 1000.0)) {
+                            gateOpenAt = now;
+                            activeFeedAt = now;
+                        }
+                        pick[0].execute();
                     })
-                    .setDone(() -> !picking[0] && (body.stored.isEmpty()
-                            || now - pickEndedAt[0] >= SUPER_PICK_QUIET_S && body.stored.size() >= storedAtPickEnd[0]))
+                    .setDone(() -> pick[0].done())
                     .setEnd(end -> {
-                        if (picking[0]) pick.end(end);
-                        picking[0] = false;
-                        streaming = false;
-                        superPickAll = shotsFired - firedAtStart[0] >= 8;
+                        pick[0].end(end);
+                        int counted = shotsFired - firedAtStart[0];
+                        if (armed[0] && flowerVolleyMiscounted && counted > 0) counted--;
+                        if (armed[0]) pending.add(String.format(Locale.ROOT, "PickFlowerLaunch: %d shots counted%s, holds %d", counted,
+                                flowerVolleyMiscounted ? " (one missed by the counter)" : "", body.stored.size()));
+                        firing = false;
+                        gateOpenAt = Double.NaN;
+                        activeFeedAt = Double.NaN;
+                        superPickAll = FlowerVolley.trustFullCount && FlowerVolley.endAfterShots >= 1
+                                && counted >= FlowerVolley.endAfterShots;
                     });
         }
 
         /** The robot's {@code SuperPickAll}: the last {@link #pickFlowerLaunch()} fired its eight. */
         private boolean superPickAll;
 
-        /** {@link #pickFlowerLaunch()} ends this long after its pick with nothing more fired, seconds (FlowerVolley.quietEndMs). */
-        private static final double SUPER_PICK_QUIET_S = 0.8;
+        /** A super pick's feed begins: the gate may open from now, as a launch card's does, up to {@code endAfterShots}. */
+        private void beginFlowerVolley() {
+            feedingAll = false;
+            wideNow = false;
+            feedJammed = false;
+            aimedOne = false;
+            shotsAtStep = shotsFired;
+            fireStepBegins();
+            firing = true;
+            gateOpenAt = Double.NaN;
+            activeFeedAt = Double.NaN;
+            activeFeedLimit = FlowerVolley.feedCapS;
+            nextShotAt = Math.max(nextShotAt, now);
+            // The counter misses a ball as often as a LaunchAll's does (never in the best case): the stay then ends
+            // on its quiet rule, quietEndMs after the last ball, and the count is not the full eight (SuperPickAll).
+            if (feedLuck == null) feedLuck = new java.util.Random((seed + 7) * 0xD1B54A32D192ED03L + index);
+            flowerVolleyMiscounted = BeldingCalibration.on
+                    && (gateBeam() ? BeldingCalibration.gateBeamMiscount(feedLuck) : BeldingCalibration.wholeFeed(feedLuck));
+            shotTarget = FlowerVolley.endAfterShots >= 1 && !flowerVolleyMiscounted
+                    ? shotsFired + (int) FlowerVolley.endAfterShots : Integer.MAX_VALUE;
+        }
+
+        /** The super pick under way does not count every ball ({@link #beginFlowerVolley}). */
+        private boolean flowerVolleyMiscounted;
+
+        /** {@code FlowerVolley.over}: whether a super pick, against its FLOWER since {@code contactAt}, leaves now; it shuts the gate. */
+        private boolean flowerVolleyOver(double contactAt) {
+            if (Double.isNaN(activeFeedAt)) return false;  // before the gate opens it stays
+            int shots = shotsFired - shotsAtStep;
+            double quietS = FlowerVolley.quietEndMs / 1000.0;
+            double sinceShot = now - (shots > 0 ? Math.max(lastShotFiredAt, activeFeedAt) : activeFeedAt);
+            boolean over = (FlowerVolley.endAfterShots >= 1 && shots >= FlowerVolley.endAfterShots && !flowerVolleyMiscounted)
+                    || now - activeFeedAt >= FlowerVolley.feedCapS
+                    || (quietS > 0 && now - contactAt >= quietS && sinceShot >= quietS);
+            if (over) {
+                firing = false;
+                gateOpenAt = Double.NaN;
+            }
+            return over;
+        }
 
         private Command pickFlower() {
-            final Pose[] square = new Pose[1];
-            final Pose[] contact = new Pose[1];
-            final int[] phase = new int[1];  // 0 refused, 4 square up, 1 push, 2 dwell, 3 back, 5 square-up timed out
-            final double[] dwellFrom = new double[1];
-            final double[] squareFrom = new double[1];
-            final boolean[] intakeBefore = new boolean[1];
-            final double[] pickFlowerAt = new double[2];
-            final boolean[] reachedDwell = new boolean[1];
-            final int[] heldAtStart = new int[1];
-            final double flip = design.intakeAtBack ? Math.PI : 0.0;
-            return new CommandBuilder()
-                    .setStart(() -> {
-                        heldAtStart[0] = body.stored.size();
-                        double[] at = pedro(drive.pose);
-                        Pose here = new Pose(at[0], at[1], at[2] + flip); // the intake's heading
-                        FlowerFieldPoints.Flower flower = null;
-                        double best = FlowerPicker.lineUp.maxRangeIn;
-                        double centre = FieldFrame.FIELD_CENTRE_INCHES;
-                        for (FlowerFieldPoints.Flower f : FlowerFieldPoints.ALL) {
-                            double d = Math.hypot(f.x - at[0], f.y - at[1]);
-                            if ((at[0] < centre) == (f.x < centre) && d <= best) {
-                                best = d;
-                                flower = f;
-                            }
-                        }
-                        String refusal = flower == null
-                                ? "no FLOWER on our side within " + (int) FlowerPicker.lineUp.maxRangeIn + " in"
-                                : FlowerPicker.squareUpRefusal(flower, here, FlowerPicker.autoSquareUp.autoMaxOffIn, FlowerPicker.autoSquareUp.autoMaxOffDeg);
-                        if (refusal != null) {
-                            phase[0] = 0;
-                            pending.add("PickFlower: " + refusal + ": refused");
-                            return;
-                        }
-                        Pose sq = FlowerPicker.squareUpPose(flower, here, FlowerPicker.autoSquareUp.minAutoStartIn, FlowerPicker.lineUp.approachStandoffIn);
-                        Pose in = FlowerFieldPoints.standoff(flower, FlowerPicker.contactStandoffIn(flower));
-                        square[0] = new Pose(sq.x(), sq.y(), sq.heading() - flip);
-                        contact[0] = new Pose(in.x(), in.y(), in.heading() - flip);
-                        intakeBefore[0] = intakeEnabled;
-                        pickFlowerAt[0] = flower.x;
-                        pickFlowerAt[1] = flower.y;
-                        reachedDwell[0] = false;
-                        intakeEnabled = true;
-                        Pose from = new Pose(at[0], at[1], at[2]);
-                        double turn = Math.abs(Math.IEEEremainder(at[2] - square[0].heading(), 2 * Math.PI));
-                        if (Math.hypot(at[0] - square[0].x(), at[1] - square[0].y()) <= FlowerPicker.lineUp.atApproachIn
-                                && Math.toDegrees(turn) <= FlowerPicker.lineUp.atApproachDeg
-                                && Math.hypot(flower.x - at[0], flower.y - at[1]) >= FlowerPicker.autoSquareUp.minAutoStartIn - 0.5) {
-                            square[0] = from; // already square: the robot pushes from here and comes back here
-                            phase[0] = 1;
-                            drive.follow(Paths.line(from, contact[0]).linear(from, contact[0]));
-                        } else {
-                            phase[0] = 4;
-                            squareFrom[0] = now;
-                            drive.follow(Paths.line(from, square[0]).linear(from, square[0]));
-                        }
-                    })
-                    .setExecute(() -> {
-                        if (phase[0] == 4 && !drive.pathDone() && now - squareFrom[0] > FlowerPicker.autoSquareUp.autoSquareTimeoutMs / 1000.0) {
-                            phase[0] = 5; // the robot's "square-up timed out": no push, nothing picked
-                            intakeEnabled = intakeBefore[0];
-                            drive.hold(drive.pose);
-                            pending.add("PickFlower: square-up timed out");
-                        } else if (phase[0] == 4 && drive.pathDone()) {
-                            phase[0] = 1;
-                            drive.follow(Paths.line(square[0], contact[0]).constant(square[0].heading()));
-                        } else if (phase[0] == 1 && drive.pathDone()) {
-                            phase[0] = 2;
-                            reachedDwell[0] = true;
-                            dwellFrom[0] = now;
-                        } else if (phase[0] == 2 && (Double.isNaN(pickS)
-                                // The robot's own numbers, by FlowerPicker.routine: one dwell, or MULTI_PUSH's dwells
-                                // and the moves between them, which a full lane cannot cut before the last. FAST's
-                                // early hand-over on the back-out is not modelled: the drive back runs to its end.
-                                ? (FieldSim.full(body) && now - dwellFrom[0] >= FlowerPicker.fullEndsAfterMs() / 1000.0
-                                        && (!BeldingCalibration.on || now - dwellFrom[0] >= BeldingCalibration.PICK_DWELL_S))
-                                    || now - dwellFrom[0] >= FlowerPicker.atFlowerCapMs() / 1000.0
-                                    || emptyDwellOver(dwellFrom[0], heldAtStart[0])
-                                : now - dwellFrom[0] >= pickS)) {
-                            phase[0] = 3;
-                            double[] at = pedro(drive.pose);
-                            drive.follow(Paths.line(new Pose(at[0], at[1], at[2]), square[0]).constant(square[0].heading()));
-                        }
-                    })
-                    .setDone(() -> phase[0] == 0 || phase[0] == 5 || (phase[0] == 3 && drive.pathDone()))
-                    .setEnd(end -> {
-                        if (phase[0] == 0) return;
-                        // The Belding calibration: of the pieces picked, only as many as that robot's next volley
-                        // fired there get as far as the launcher (a short pick, a wedge, a jam on the feed side).
-                        boolean full = BeldingCalibration.on && BeldingCalibration.fullLoads(index);
-                        if ((BeldingCalibration.flowerPickFills(index) || full) && end == EndCondition.NATURALLY) {
-                            // The roller stick (19429), or every load four (the best case): a pick that reached the FLOWER fills the lane.
-                            if (reachedDwell[0]) {
-                                int more = sim.topUpFromFlower(body, pickFlowerAt[0], pickFlowerAt[1], 4);
-                                if (more > 0) pending.add("PickFlower: " + more + " more taken, "
-                                        + (full ? "a full load (best case)" : BeldingCalibration.flowerPicksFull
-                                        ? "a full load (FLOWER picks assumed 4 of 4)" : "the roller stick fills the lane"));
-                            }
-                        }
-                        // Otherwise the robot keeps every piece the pick collected: pickup, feed and scoring are separate
-                        // (mentor, 28 Nov 2026). A volley that fires short is a feed jam (BeldingCalibration.feedJamChance)
-                        // and leaves its pieces in the lane, never a pick that loses them.
-                        intakeEnabled = intakeBefore[0];
-                        if (end != EndCondition.NATURALLY) drive.hold(drive.pose);
-                    });
+            final FlowerPick pick = new FlowerPick(null);
+            return new CommandBuilder().setStart(pick::start).setExecute(pick::execute).setDone(pick::done).setEnd(pick::end);
+        }
+
+        /**
+         * The robot's FLOWER pick ({@code FlowerPicker}, {@code GrabRoutine}) from an Auto, phase by phase, on the
+         * robot's own numbers:
+         * <ul>
+         *   <li><b>Line-up</b>: to the square-up pose, unless the robot is already square.</li>
+         *   <li><b>In</b>: to the contact pose at {@code push.pushSpeed}. The robot is against the FLOWER once it
+         *       gets there; a plain pick's push then waits out {@code push.stallMs}, as the robot's does (every
+         *       logged pick "stalled" an inch or two short, the FLOWER holding it), before its dwell is called.</li>
+         *   <li><b>Dwell</b>: the routine's cap, counted from contact ({@code FlowerPicker.atFlowerCapMs()}); a full
+         *       lane ends it sooner only where the robot's would ({@code autoIgnoresFull} off).</li>
+         *   <li><b>Push again</b> (FAST_PLUS): while fewer than {@code FlowerPicker.pushAgainBelowFor(true)} pieces
+         *       came in and the lane is not full, it backs off {@code multiPush.multiBackOffIn} at
+         *       {@code back.backSpeed}, pushes in again and dwells {@code multiPush.multiLastDwellMs} from contact.
+         *       Once.</li>
+         *   <li><b>Back</b>: toward where the push began at {@code back.backSpeed}, handed over still rolling
+         *       {@code fast.handOverBackIn} out (MASTER backs all the way).</li>
+         * </ul>
+         * A staying pick ({@code stayOver}, the super pick) pushes once, calls no stall, and its dwell lasts until
+         * {@code stayOver} says leave.
+         *
+         * <p>Checked against both robots' Auto picks of 8 and 9 Dec 2026 ({@code SimStepTimesTest}): a WALL FLOWER
+         * pick, already square, took 2.95 to 3.35 s there, always with the second push (in 1.5 s over both pushes,
+         * dwell 0.5, back-off 0.4, back 0.65). Until 9 Dec 2026 the pick here was one push that ended
+         * {@link SimDrive#JOIN_IN} short of the FLOWER, one dwell and a full-speed drive back: 2.1 s.
+         */
+        private final class FlowerPick {
+            private static final int REFUSED = 0, IN = 1, DWELL = 2, BACK = 3, LINE_UP = 4, TIMED_OUT = 5, BACK_OFF = 6;
+            /** Null for a plain pick; a staying pick's "leave now". */
+            private final java.util.function.BooleanSupplier stayOver;
+            private final double flip = design.intakeAtBack ? Math.PI : 0.0;
+            private final double[] flowerAt = new double[2];
+            /** Seconds spent: line-up, in, dwell, back-offs, back. */
+            private final double[] spent = new double[5];
+            private Pose square, contact;
+            private int phase, pushes, heldAtStart;
+            /** When the robot came against the FLOWER on the push under way. */
+            double contactAt = Double.NaN;
+            private double phaseFrom, startedAt, speedBefore, backFromX, backFromY;
+            private boolean intakeBefore, reachedDwell;
+
+            FlowerPick(java.util.function.BooleanSupplier stayOver) {
+                this.stayOver = stayOver;
+            }
+
+            /** Against the FLOWER: the dwell of any push. */
+            boolean atFlower() {
+                return phase == DWELL;
+            }
+
+            private double fraction(double f) {
+                return f > 0 && f <= 1 ? f : 1;
+            }
+
+            void start() {
+                heldAtStart = body.stored.size();
+                startedAt = phaseFrom = now;
+                java.util.Arrays.fill(spent, 0);
+                pushes = 0;
+                contactAt = Double.NaN;
+                speedBefore = drive.maxSpeed;
+                drive.doneWithinIn = SimDrive.JOIN_IN;
+                double[] at = pedro(drive.pose);
+                Pose here = new Pose(at[0], at[1], at[2] + flip); // the intake's heading
+                FlowerFieldPoints.Flower flower = null;
+                double best = FlowerPicker.lineUp.maxRangeIn;
+                double centre = FieldFrame.FIELD_CENTRE_INCHES;
+                for (FlowerFieldPoints.Flower f : FlowerFieldPoints.ALL) {
+                    double d = Math.hypot(f.x - at[0], f.y - at[1]);
+                    if ((at[0] < centre) == (f.x < centre) && d <= best) {
+                        best = d;
+                        flower = f;
+                    }
+                }
+                String refusal = flower == null
+                        ? "no FLOWER on our side within " + (int) FlowerPicker.lineUp.maxRangeIn + " in"
+                        : FlowerPicker.squareUpRefusal(flower, here, FlowerPicker.autoSquareUp.autoMaxOffIn, FlowerPicker.autoSquareUp.autoMaxOffDeg);
+                if (refusal != null) {
+                    phase = REFUSED;
+                    pending.add("PickFlower: " + refusal + ": refused");
+                    return;
+                }
+                Pose sq = FlowerPicker.squareUpPose(flower, here, FlowerPicker.autoSquareUp.minAutoStartIn, FlowerPicker.lineUp.approachStandoffIn);
+                Pose in = FlowerFieldPoints.standoff(flower, FlowerPicker.contactStandoffIn(flower));
+                square = new Pose(sq.x(), sq.y(), sq.heading() - flip);
+                contact = new Pose(in.x(), in.y(), in.heading() - flip);
+                intakeBefore = intakeEnabled;
+                flowerAt[0] = flower.x;
+                flowerAt[1] = flower.y;
+                reachedDwell = false;
+                intakeEnabled = true;
+                Pose from = new Pose(at[0], at[1], at[2]);
+                double turn = Math.abs(Math.IEEEremainder(at[2] - square.heading(), 2 * Math.PI));
+                if (Math.hypot(at[0] - square.x(), at[1] - square.y()) <= FlowerPicker.lineUp.atApproachIn
+                        && Math.toDegrees(turn) <= FlowerPicker.lineUp.atApproachDeg
+                        && Math.hypot(flower.x - at[0], flower.y - at[1]) >= FlowerPicker.autoSquareUp.minAutoStartIn - 0.5) {
+                    square = from; // already square: the robot pushes from here and comes back here
+                    pushIn(Paths.line(from, contact).linear(from, contact));
+                } else {
+                    phase = LINE_UP;
+                    drive.follow(Paths.line(from, square).linear(from, square));
+                }
+            }
+
+            /**
+             * The push, along {@code path} to the contact pose at {@code push.pushSpeed}. The FLOWER stops the robot,
+             * not its brakes (a plain pick's push ends on its stall, short of the pose and still driving), so the
+             * path is followed without braking into its end ({@link SimDrive#followInto}).
+             */
+            private void pushIn(Path path) {
+                phase = IN;
+                pushes++;
+                drive.maxSpeed = speedBefore * fraction(FlowerPicker.push.pushSpeed);
+                drive.followInto(path);
+            }
+
+            /** Whether the dwell under way, {@code since} s from contact, is over (a plain pick's; a staying pick asks {@link #stayOver}). */
+            private boolean dwellOver(double since, double stallS) {
+                if (stayOver != null) return stayOver.getAsBoolean();
+                if (!Double.isNaN(pickS)) return since >= pickS;
+                boolean full = FieldSim.full(body) && !FlowerPicker.autoIgnoresFull;
+                if (pushes >= 2) return full || since >= FlowerPicker.multiPush.multiLastDwellMs / 1000.0;
+                // The robot's own numbers, by FlowerPicker's routine: one dwell, or MULTI_PUSH's dwells and the
+                // moves between them, which a full lane cannot cut before the last. MASTER's counts from its stall call.
+                double from = FlowerPicker.routineFor(true) == FlowerPicker.Routine.MASTER ? stallS : 0;
+                return (full && since - from >= FlowerPicker.fullEndsAfterMs() / 1000.0
+                            && (!BeldingCalibration.on || since - from >= BeldingCalibration.PICK_DWELL_S))
+                        || since - from >= FlowerPicker.atFlowerCapMs() / 1000.0
+                        || emptyDwellOver(contactAt + from, heldAtStart);
+            }
+
+            /** FAST_PLUS's push again, in an Auto: too few came in, the lane is not full, and it has not pushed again yet. */
+            private boolean pushesAgain() {
+                return stayOver == null && Double.isNaN(pickS) && pushes < 2
+                        && FlowerPicker.routineFor(true) == FlowerPicker.Routine.FAST_PLUS
+                        && body.stored.size() - heldAtStart < FlowerPicker.pushAgainBelowFor(true) && !FieldSim.full(body);
+            }
+
+            void execute() {
+                if (phase == LINE_UP && !drive.pathDone() && now - phaseFrom > FlowerPicker.autoSquareUp.autoSquareTimeoutMs / 1000.0) {
+                    spent[0] += now - phaseFrom;
+                    phase = TIMED_OUT; // the robot's "square-up timed out": no push, nothing picked
+                    intakeEnabled = intakeBefore;
+                    drive.hold(drive.pose);
+                    pending.add("PickFlower: square-up timed out");
+                } else if (phase == LINE_UP && drive.pathDone()) {
+                    spent[0] += now - phaseFrom;
+                    phaseFrom = now;
+                    // From where the line-up ended, still rolling: a path from the square pose itself would stop first.
+                    double[] at = pedro(drive.pose);
+                    pushIn(Paths.line(new Pose(at[0], at[1], at[2]), contact).constant(square.heading()));
+                } else if (phase == IN && drive.arrived()) {
+                    phase = DWELL;
+                    reachedDwell = true;
+                    contactAt = now;
+                } else if (phase == DWELL) {
+                    // A plain pick's push is held short by the FLOWER and the robot calls its stall stallMs later;
+                    // the logged "in" holds that wait, so it is counted there.
+                    double stallS = stayOver == null ? Math.max(0, FlowerPicker.push.stallMs) / 1000.0 : 0;
+                    double since = now - contactAt;
+                    if (since < stallS || !dwellOver(since, stallS)) return;
+                    spent[1] += contactAt + stallS - phaseFrom;
+                    spent[2] += now - (contactAt + stallS);
+                    phaseFrom = now;
+                    double[] at = pedro(drive.pose);
+                    Pose here = new Pose(at[0], at[1], at[2]);
+                    double home = Math.hypot(square.x() - at[0], square.y() - at[1]);
+                    drive.maxSpeed = speedBefore * fraction(FlowerPicker.back.backSpeed);
+                    if (pushesAgain() && home > 1e-6) {
+                        phase = BACK_OFF;
+                        double off = Math.min(Math.max(0, FlowerPicker.multiPush.multiBackOffIn), home) / home;
+                        Pose to = new Pose(at[0] + (square.x() - at[0]) * off, at[1] + (square.y() - at[1]) * off, at[2]);
+                        pending.add(String.format(Locale.ROOT, "PickFlower: %d came in, pushing again", body.stored.size() - heldAtStart));
+                        drive.follow(Paths.line(here, to).constant(at[2]));
+                    } else {
+                        phase = BACK;
+                        backFromX = at[0];
+                        backFromY = at[1];
+                        drive.follow(Paths.line(here, square).constant(square.heading()));
+                    }
+                } else if (phase == BACK_OFF && (drive.arrived()
+                        || now - phaseFrom >= FlowerPicker.multiPush.multiBackOffTimeoutMs / 1000.0)) {
+                    spent[3] += now - phaseFrom;
+                    phaseFrom = now;
+                    double[] at = pedro(drive.pose);
+                    pushIn(Paths.line(new Pose(at[0], at[1], at[2]), contact).constant(at[2]));
+                }
+            }
+
+            /** The Back is over: at its end, or handed over still rolling {@code fast.handOverBackIn} out (not MASTER's). */
+            private boolean backDone() {
+                if (drive.arrived()) return true;
+                double handOver = FlowerPicker.routineFor(true) == FlowerPicker.Routine.MASTER ? 0 : FlowerPicker.fast.handOverBackIn;
+                double[] at = pedro(drive.pose);
+                return handOver > 0 && Math.hypot(at[0] - backFromX, at[1] - backFromY) >= handOver;
+            }
+
+            boolean done() {
+                return phase == REFUSED || phase == TIMED_OUT || (phase == BACK && backDone());
+            }
+
+            void end(EndCondition end) {
+                if (phase == REFUSED) return;
+                drive.maxSpeed = speedBefore;
+                if (phase == BACK) spent[4] += now - phaseFrom;
+                // The Belding calibration: of the pieces picked, only as many as that robot's next volley
+                // fired there get as far as the launcher (a short pick, a wedge, a jam on the feed side).
+                boolean full = BeldingCalibration.on && BeldingCalibration.fullLoads(index);
+                if (stayOver == null && (BeldingCalibration.flowerPickFills(index) || full) && end == EndCondition.NATURALLY) {
+                    // The roller stick (19429), or every load four (the best case): a pick that reached the FLOWER fills the lane.
+                    if (reachedDwell) {
+                        int more = sim.topUpFromFlower(body, flowerAt[0], flowerAt[1], 4);
+                        if (more > 0) pending.add("PickFlower: " + more + " more taken, "
+                                + (full ? "a full load (best case)" : BeldingCalibration.flowerPicksFull
+                                ? "a full load (FLOWER picks assumed 4 of 4)" : "the roller stick fills the lane"));
+                    }
+                }
+                // Otherwise the robot keeps every piece the pick collected: pickup, feed and scoring are separate
+                // (mentor, 28 Nov 2026). A volley that fires short is a feed jam (BeldingCalibration.feedJamChance)
+                // and leaves its pieces in the lane, never a pick that loses them.
+                intakeEnabled = intakeBefore;
+                if (end != EndCondition.NATURALLY) drive.hold(drive.pose);
+                // The robot's own summary line ("Last FLOWER pick: ..."), so a run reads against a match log.
+                if (phase != TIMED_OUT) pending.add(String.format(Locale.ROOT,
+                        "PickFlower: %.2f s (line-up %.2f, in %.2f, dwell %.2f, back %.2f%s)", now - startedAt,
+                        spent[0], spent[1], spent[2], spent[4],
+                        pushes > 1 ? String.format(Locale.ROOT, "; %d pushes, back-offs %.2f", pushes, spent[3]) : ""));
+            }
         }
 
         /**
          * GardenGather, as master's {@code GardenGather.command} runs it from an Auto: the nearest GARDEN on the robot's
          * own half within {@code start.maxRangeIn}; the intake on; the press onto the side wall
-         * ({@code GardenGather.pressPose}, which the wall stops, so it ends where the frame meets it; skipped within
-         * {@code start.skipWithinIn}); a drive in, at {@code inSpeed} of the top speed, toward master's in pose from
-         * where the press ended ({@link #gardenInPose}: {@code GardenGather.inPoseFrom}), which the walls stop, so it
-         * ends, as the robot's does, on its stall ({@code stallMs}) with the nose on the wall; a dwell of master's Auto
-         * dwell ({@code GardenGather.dwellMs(true)}); and a drive back, at {@code backSpeed}, to where the press ended,
-         * or handed over once {@code GardenGather.handOverBackIn(true)} out of the corner. Every number is read from
-         * GardenGather, never copied. The GARDEN's 4 POLLEN start in a line against the audience wall from the side
+         * ({@code GardenGather.pressPose}; where that pose lies past the wall the press ends, as the robot's does, on
+         * its stall with the frame on the wall, and it is skipped within {@code start.skipWithinIn}); a drive in, at
+         * {@code inSpeed} of the top speed, to master's in pose from where the press ended
+         * ({@code GardenGather.inPoseFrom}): reached, or where the walls stop it first, ended on its stall
+         * ({@code stallMs}) with the nose on the wall; a dwell of master's Auto dwell
+         * ({@code GardenGather.dwellMs(true)}), which pushes a drive in that ended short on to the wall
+         * ({@link #gardenSeatPose}) and which a full lane ends sooner, {@link #gardenFullLagS()} after the last
+         * piece came in; and a drive back, at {@code backSpeed}, to where the press ended, or handed over once
+         * {@code GardenGather.handOverBackIn(true)} out of the corner. Every number is read from GardenGather, never
+         * copied. Checked against 20245's gather of 9 Dec 2026 ({@code SimStepTimesTest}: 3.04 s; line-up 1.08, in
+         * 0.52, dwell 0.87, back 0.53), where the press here used to end the tick it began and the dwell with it. The GARDEN's 4 POLLEN start in a line against the audience wall from the side
          * wall ({@link FieldSim#GARDEN_LENGTH_IN}, the field model's staged pieces); through the drive in and the dwell
          * the mouth takes every one of them it touches at once ({@link FieldSim.Bot#gardenGather}), not one per
          * {@code intakeIntervalS}.
@@ -3236,6 +3481,18 @@ public final class AutoSim {
             return best;
         }
 
+        /**
+         * How long after the last piece came in a full lane can end a GARDEN gather's dwell, seconds: the piece's
+         * trip from the mouth to the 4th ball's place ({@link RobotDesign#intakeIntervalS}, a placeholder) and the
+         * back beam's hold there ({@code ColorSensorSubsystem.intakeBackFullHoldS}). The simulated mouth takes every
+         * GARDEN piece it touches at once, so without it a gather's dwell ended the tick it began; the robots'
+         * logged Auto dwells ran 0.73 s (19429, 7 Dec 2026, ended on full) and 0.86 to 0.87 s (the cap; 19429 4 Dec,
+         * 20245 9 Dec).
+         */
+        private double gardenFullLagS() {
+            return design.intakeIntervalS + ColorSensorSubsystem.intakeBackFullHoldS;
+        }
+
         private Command gardenGather() {
             final double[] startedAt = new double[1];
             final double[] phaseFrom = new double[1];
@@ -3255,10 +3512,21 @@ public final class AutoSim {
             final double[] closest = new double[1];
             final double[] progressAt = new double[1];
             final double[] phaseS = new double[4];
+            // Whether the walls stop the leg under way short of its pose: it then ends on its stall, never on its end.
+            final boolean[] wallStops = new boolean[1];
+            // The lane's count, and when it last grew: the full signal lags the last piece in (gardenFullLagS).
+            final int[] heldLast = new int[1];
+            final double[] gainedAt = new double[1];
             final Runnable driveIn = () -> {
                 double[] at = pedro(drive.pose);
                 back[0] = new Pose(at[0], at[1], at[2]);
-                inAt[0] = gardenInPose(garden[0], back[0]);
+                Pose aim = GardenGather.inPoseFrom(garden[0], back[0]);
+                inAt[0] = clampToWalls(aim, garden[0]);
+                // Only a wall ahead stops the drive in; the side wall the press ended on is beside it.
+                double h = garden[0].gather.heading();
+                wallStops[0] = (aim.x() - inAt[0].x()) * Math.cos(h) + (aim.y() - inAt[0].y()) * Math.sin(h) > 0.05;
+                pending.add(String.format(Locale.ROOT, "GardenGather: drive in %.1f in from (%.1f, %.1f)%s",
+                        Math.hypot(inAt[0].x() - at[0], inAt[0].y() - at[1]), at[0], at[1], wallStops[0] ? ", onto the wall" : ""));
                 drive.maxSpeed = speedBefore[0] * GardenGather.driveIn.inSpeed;
                 phase[0] = 1;
                 phaseFrom[0] = now;
@@ -3274,7 +3542,10 @@ public final class AutoSim {
                         intakeBefore[0] = intakeEnabled;
                         speedBefore[0] = drive.maxSpeed;
                         heldBefore[0] = body.stored.size();
+                        heldLast[0] = heldBefore[0];
+                        gainedAt[0] = Double.NEGATIVE_INFINITY;
                         rakedBefore[0] = body.rakedIn;
+                        drive.doneWithinIn = SimDrive.JOIN_IN;
                         if (garden[0] == null) {
                             phase[0] = 0;
                             drive.hold(drive.pose);
@@ -3284,7 +3555,12 @@ public final class AutoSim {
                         intakeEnabled = true;
                         body.gardenGather = true;
                         Pose from = new Pose(at[0], at[1], at[2]);
-                        pressAt[0] = clampToWalls(GardenGather.pressPose(garden[0], from), garden[0]);
+                        Pose press = GardenGather.pressPose(garden[0], from);
+                        pressAt[0] = clampToWalls(press, garden[0]);
+                        wallStops[0] = Math.hypot(press.x() - pressAt[0].x(), press.y() - pressAt[0].y()) > 0.05;
+                        pending.add(String.format(Locale.ROOT, "GardenGather: from (%.1f, %.1f, %.0f deg), press %.1f in to go%s",
+                                at[0], at[1], Math.toDegrees(at[2]), Math.hypot(press.x() - at[0], press.y() - at[1]),
+                                wallStops[0] ? String.format(Locale.ROOT, ", the wall %.1f in short of it", Math.hypot(press.x() - pressAt[0].x(), press.y() - pressAt[0].y())) : ""));
                         double turnDeg = Math.abs(Math.toDegrees(AdvantageScopeFrame.wrap(pressAt[0].heading() - at[2])));
                         if (Math.hypot(pressAt[0].x() - at[0], pressAt[0].y() - at[1]) <= GardenGather.start.skipWithinIn
                                 && turnDeg <= GardenGather.start.skipWithinDeg) {
@@ -3295,24 +3571,43 @@ public final class AutoSim {
                         phaseFrom[0] = now;
                         closest[0] = Double.POSITIVE_INFINITY;
                         progressAt[0] = now;
+                        // The robot arrives still rolling along the wall lane and sheds that before it moves sideways
+                        // (20245, 9 Dec 2026: 17 in/s at the gather's start, 0.3 s before the press crept in).
+                        double rolling = drive.speedNow;
                         drive.follow(Paths.line(from, pressAt[0]).linear(from, pressAt[0]));
+                        drive.slow(rolling / drive.decel);
                     })
                     .setExecute(() -> {
+                        if (body.stored.size() > heldLast[0]) gainedAt[0] = now;
+                        heldLast[0] = body.stored.size();
                         if (phase[0] == 5) {
-                            // Master's press ends on its path's end, a stall within stallWithinIn (against the wall), or its timeout.
+                            // Master's press ends on its path's end; where the wall stops it short of its pose (the pose
+                            // lies past the wall), on a stall within stallWithinIn; or on its timeout. Never on the
+                            // path's early finish (SimDrive.JOIN_IN): the robot's press of 3.4 in took 1.08 s.
                             double left = Math.hypot(drive.pose.x() - pressAt[0].x(), drive.pose.y() - pressAt[0].y());
-                            if (drive.pathDone() || (left <= GardenGather.start.stallWithinIn && legStalled(pressAt[0], closest, progressAt))
+                            if ((wallStops[0] ? left <= GardenGather.start.stallWithinIn && legStalled(pressAt[0], closest, progressAt, phaseFrom[0])
+                                        : drive.arrived())
                                     || now - phaseFrom[0] >= GardenGather.start.timeoutMs / 1000.0) {
                                 phaseS[3] = now - phaseFrom[0];
                                 driveIn.run();
                             }
-                        } else if (phase[0] == 1 && (legStalled(inAt[0], closest, progressAt)
+                        } else if (phase[0] == 1 && ((wallStops[0] ? legStalled(inAt[0], closest, progressAt, phaseFrom[0]) : drive.arrived())
                                 || now - phaseFrom[0] >= GardenGather.driveIn.inTimeoutMs / 1000.0)) {
                             phaseS[0] = now - phaseFrom[0];
                             phase[0] = 2;
                             phaseFrom[0] = now;
                             inEndAt[0] = drive.pose;
-                        } else if (phase[0] == 2 && (FieldSim.full(body) || now - phaseFrom[0] >= GardenGather.dwellMs(true) / 1000.0)) {
+                            // A drive in that ends short of the wall (extraDepthIn negative) is seated on it by the
+                            // dwell's push (dwell.dwellPushPower): the nose goes on to where the frame meets the walls.
+                            Pose seat = gardenSeatPose(garden[0], back[0]);
+                            double[] at = pedro(drive.pose);
+                            if (GardenGather.dwell.dwellPushPower > 0 && Math.hypot(seat.x() - at[0], seat.y() - at[1]) > 0.05) {
+                                Pose from = new Pose(at[0], at[1], at[2]);
+                                drive.maxSpeed = speedBefore[0] * Math.min(1, GardenGather.dwell.dwellPushPower);
+                                drive.followInto(Paths.line(from, seat).linear(from, seat));
+                            }
+                        } else if (phase[0] == 2 && ((FieldSim.full(body) && now - gainedAt[0] >= gardenFullLagS())
+                                || now - phaseFrom[0] >= GardenGather.dwellMs(true) / 1000.0)) {
                             phaseS[1] = now - phaseFrom[0];
                             body.gardenGather = false;
                             phase[0] = 3;
@@ -3355,31 +3650,30 @@ public final class AutoSim {
         }
 
         /**
-         * Whether a GARDEN gather's drive in is over, as the robot's ends: stalled, having got no more than
-         * {@code stallProgressIn} closer to the in pose in {@code stallMs}. Master's in pose lies past the walls (19429,
-         * 18 Nov 2026: every drive in "stalled 15 to 17 in short"), so the robot's always ends on its stall, and its
-         * logged drive in includes the {@code stallMs} it waits to see it. Here the in pose is where the frame meets
-         * the walls ({@link #gardenInPose}), and the drive in still ends only on the stall, not on reaching it, nor on
-         * the path's early finish ({@link SimDrive#JOIN_IN}), which would stop the nose short of the wall.
+         * Whether a GARDEN gather's leg toward {@code in}, begun at {@code legFrom}, has stalled, as the robot calls
+         * it ({@code GrabRoutine.stalled}): no more than {@code stallProgressIn} closer in {@code stallMs}, and not in
+         * the leg's first {@code 2 * stallMs}. A leg whose pose lies past a wall ends only so: the robot's logged leg
+         * includes the {@code stallMs} it waits to see it.
          */
-        private boolean legStalled(Pose in, double[] closest, double[] progressAt) {
+        private boolean legStalled(Pose in, double[] closest, double[] progressAt, double legFrom) {
             double d = Math.hypot(drive.pose.x() - in.x(), drive.pose.y() - in.y());
             if (d < closest[0] - GardenGather.driveIn.stallProgressIn) {
                 closest[0] = d;
                 progressAt[0] = now;
             }
-            return now - progressAt[0] >= GardenGather.driveIn.stallMs / 1000.0;
+            // GrabRoutine.stalled: not in a leg's first moments (twice stallMs), then stallMs without progress.
+            double stallS = GardenGather.driveIn.stallMs / 1000.0;
+            return now - legFrom > 2 * stallS && now - progressAt[0] >= stallS;
         }
 
         /**
-         * Where master's gather drives in to from {@code from}, where its press ended ({@code GardenGather.inPoseFrom}).
-         * The robot's drive in then stalls on the walls; here it ends where the turned frame meets them, so its nose
-         * is on the audience (or back) wall.
+         * Where a gather that drove in from {@code from} (where its press ended) is seated: master's in pose
+         * ({@code GardenGather.inPoseFrom}) without its {@code extraDepthIn} held back, moved off the walls so the
+         * turned frame meets them: the nose on the audience (or back) wall. A drive in whose own pose lies past the
+         * walls stalls there; one that ends short of them is pushed on to here by the dwell.
          */
-        private Pose gardenInPose(GardenFieldPoints.Garden garden, Pose from) {
+        private Pose gardenSeatPose(GardenFieldPoints.Garden garden, Pose from) {
             Pose q = GardenGather.inPoseFrom(garden, from);
-            // A drive in that ends short (extraDepthIn negative) is seated on the wall by the dwell's push, which the
-            // simulator does not model: it drives the whole way.
             double h = garden.gather.heading();
             double shortIn = Math.max(GardenGather.MIN_EXTRA_DEPTH_IN, Math.min(0.0, GardenGather.driveIn.extraDepthIn));
             return clampToWalls(new Pose(q.x() - shortIn * Math.cos(h), q.y() - shortIn * Math.sin(h), q.heading()), garden);
@@ -3851,6 +4145,12 @@ public final class AutoSim {
          * onto the new direction. (Mentor review, 1 Oct 2026: the old dead stop was pessimistic.)
          */
         static final double JOIN_IN = 4.0;
+        /**
+         * How near its end the path under way is called done, inches: {@link #JOIN_IN}, or a grab's
+         * {@link AutoSim#GRAB_HAND_OVER_IN} while the path before a grab drives (the grab's approach sets it, and
+         * the grab, or the approach's cancel, puts it back).
+         */
+        double doneWithinIn = JOIN_IN;
         /** The launcher waits until the robot has nearly stopped, as it did when paths stopped dead. */
         static final double FIRE_SPEED_IN_PER_S = 6.0;
         private double entrySpeed;
@@ -3897,7 +4197,7 @@ public final class AutoSim {
                 }
                 limits[i] = limit;
             }
-            limits[n] = 0;
+            if (!intoEnd) limits[n] = 0;
             for (int i = n - 1; i >= 0; i--) {
                 limits[i] = Math.min(limits[i], Math.sqrt(limits[i + 1] * limits[i + 1] + 2 * decel * limitStep));
             }
@@ -3912,6 +4212,19 @@ public final class AutoSim {
             return limits[i] + (limits[i + 1] - limits[i]) * (f - i);
         }
         private double dirX, dirY;
+
+        /** The path being planned does not brake into its end ({@link #followInto}). */
+        private boolean intoEnd;
+
+        /**
+         * Follows {@code path} without braking into its end: something there stops the robot (the FLOWER a pick
+         * pushes into, which holds the robot an inch or two short of its pose while it still drives).
+         */
+        void followInto(Path path) {
+            intoEnd = true;
+            follow(path);
+            intoEnd = false;
+        }
 
         @Override
         public void follow(Path path) {
@@ -3942,6 +4255,15 @@ public final class AutoSim {
         @Override
         public boolean pathDone() {
             return done;
+        }
+
+        /**
+         * Whether the robot has come to the end of its path, not merely within {@link #JOIN_IN} of it (or follows
+         * none): a grab's short moves (a push into a FLOWER, a 2 in back-off) end there, as the robot's do, where
+         * {@link #pathDone()} would call them over before they began.
+         */
+        boolean arrived() {
+            return current == null || travelled >= leadIn + length - 1e-6;
         }
 
         /** Where the path being followed ends (x, y, heading), or null without one. */
@@ -4022,7 +4344,7 @@ public final class AutoSim {
             }
             Pose end = current.get(1);
             boolean facing = Math.abs(AdvantageScopeFrame.wrap(end.heading() - heading)) < Math.toRadians(arrived ? 1 : 5);
-            if (!done && facing && (arrived || total - s <= JOIN_IN)) done = true;
+            if (!done && facing && (arrived || total - s <= doneWithinIn)) done = true;
         }
 
         /** Turns in place toward {@code target} for {@code dt} seconds (an aim); only while idle. */
