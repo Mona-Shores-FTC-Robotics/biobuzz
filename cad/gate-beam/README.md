@@ -30,6 +30,14 @@ top face (the one with the boss) on the bed.
 below the channel. The LED's dome then stands 0.9 mm above the lane floor**, up through the 14 mm hole: the ball
 waiting at the gate rests on it (about 0.5 mm high), and a ball rolling over the hole's centre rides over a 1.6 mm
 bump. The mentor's call (dragging is worse). Fitting as `shaved_sled`; the ledge over the body is 1.4 mm.
+
+**How it holds** (both this and `shaved_sled`): nothing stops the sensor from below, and a ball riding over the dome
+pushes it down. So the ledge has a ribbed **peg** that goes into the sensor's 3 mm screw hole as it is pushed up
+(line the hole up with the peg; it is 10 mm from the LED), and the crush ribs grip its sides: two press fits. **Add a
+bead of hot glue along the bottom edges, sensor to sled**, flush, not proud: in a match this is the one thing that
+lets go, and hot glue comes off with isopropyl when the sensor has to come out. The sled itself holds in the channel
+by its four pins; **put the backup M3 x 10 screw in** (the open side's wall hole, halfway between the pins), since a
+ball pushing down on the dome now pushes the whole sled down too.
 `flush_sled.stl` / `.3mf` / `.step`, made by `flush_sled.py`.
 
 ![The flush sled, cut through](flush_sled.png)

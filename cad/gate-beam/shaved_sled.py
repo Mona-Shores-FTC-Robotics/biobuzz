@@ -34,6 +34,13 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 DOME_CLEAR = 0.7             # the dome's top under the lane floor's top face (a ball crossing the hole's centre: 0.70)
 RING_CLEAR = 0.7             # the locating ring's top under it: clears a POLLEN rolling over the hole's centre
 LED_HOLE_D = 9.4             # through the ledge for the LED's 8 mm ring and its dome
+PEG = True                   # a ribbed peg down from the ledge into the body's 3 mm screw hole (10 mm from the LED,
+                             # straight through, on the centre line): the body presses up onto it, so friction on the
+                             # peg as well as the crush ribs holds it against a ball pushing the dome down
+PEG_FROM_LED = 10.0
+PEG_D = 2.8                  # the peg's core, in the 3.0 mm hole...
+PEG_RIB_D = 3.2              # ...its three ribs' tips: 0.1 mm of crush a side
+PEG_L = 5.0                  # into the hole from the body's face (the hole runs the body's full 8.1)
 RING = False                 # the locating ring up into the floor's 14 mm hole: off (mentor, 8 Dec 2026), the pins in
                              # the side walls' holes already place the LED on the hole's centre; the top face is flat
 
@@ -59,6 +66,13 @@ def shaved_sled(FACE_Z=FACE_Z, H=H, min_ledge=1.5):
     # the body's pocket, open at the bottom, up to the ledge; the LED's hole on up through the top
     part = part.cut(box(-bx, bx, by0, by1, -H - 0.1, FACE_Z))
     part = part.cut(cq.Workplane("XY").workplane(offset=FACE_Z - 0.1).circle(LED_HOLE_D / 2).extrude(-FACE_Z + 0.2))
+    if PEG:
+        peg = cq.Workplane("XY").workplane(offset=FACE_Z).circle(PEG_D / 2).extrude(-PEG_L)
+        for i in range(3):
+            rib = (cq.Workplane("XY").workplane(offset=FACE_Z)
+                   .polyline([(0, -0.35), (PEG_RIB_D / 2, 0), (0, 0.35)]).close().extrude(-(PEG_L - 1.0)))
+            peg = peg.union(rib.rotate((0, 0, 0), (0, 0, 1), 90 + i * 120))
+        part = part.union(peg.translate((0, PEG_FROM_LED, 0)))   # its last 1 mm plain: the lead-in
     # the wire slot out of the body's far end, open at the bottom too
     part = part.cut(box(-es.WIRE_W / 2, es.WIRE_W / 2, by1 - 0.1, y1 + 0.1, -H - 0.1, FACE_Z))
     # crush ribs on the pocket's long sides, full height
