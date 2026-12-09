@@ -1,7 +1,10 @@
 package org.firstinspires.ftc.teamcode.opmodes.auto;
 
+import com.pedropathing.math.Pose;
+
 import org.firstinspires.ftc.teamcode.Robot;
 import org.firstinspires.ftc.teamcode.autokit.AutoKit;
+import org.firstinspires.ftc.teamcode.autokit.AutoRegistry;
 import org.firstinspires.ftc.teamcode.controls.MatchSetup;
 import org.firstinspires.ftc.teamcode.opmodes.TurretAimer;
 import org.firstinspires.ftc.teamcode.subsystems.TurretArc;
@@ -142,6 +145,45 @@ final class AimedVolley implements LaunchCards.AimedShot {
         aimer.off();
         if (aiming || !robot.turret.holding()) robot.turret.home();
         aiming = false;
+    }
+
+    /**
+     * The drive in to an aimed volley aims the turret from this far out, inches from the drive's end in a straight
+     * line: the turret needs about a second to come round, and the card's gate waited 0.82 s on it after a drive
+     * that left it at home (20245, 9 Dec 2026, R-Solo-3TIP 00-04-24). Near enough that the robot is at the end of
+     * the field it fires from, so the CELL the aim picks is the volley's.
+     */
+    static final double PRE_AIM_WITHIN_IN = 36.0;
+
+    /**
+     * {@code LaunchAllAimed}'s approach: the turret aimed at the CELL over the last {@link #PRE_AIM_WITHIN_IN} of
+     * the drive in, so the card's gate need not wait for it. It opens no gate and spins nothing up; the card then
+     * aims on from where the turret is. An approach whose card does not run takes the turret home again.
+     */
+    static AutoRegistry.Approach approach(Robot robot, MatchSetup setup, DoubleSupplier matchSeconds) {
+        final AimedVolley aim = new AimedVolley(robot, setup, matchSeconds);
+        return new AutoRegistry.Approach() {
+            private boolean aiming;
+
+            @Override public void started(Pose end) {
+                aiming = false;
+            }
+
+            @Override public void approaching(Pose pose, double remainingIn) {
+                if (remainingIn > PRE_AIM_WITHIN_IN) return;
+                if (!aiming) {
+                    aiming = true;
+                    aim.start();
+                }
+                aim.aim();
+            }
+
+            @Override public void cancel() {
+                if (!aiming) return;
+                aiming = false;
+                aim.done();
+            }
+        };
     }
 
     private Alliance alliance() {

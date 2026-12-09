@@ -302,6 +302,24 @@ public class LaunchCardsTest {
         assertTrue(log.toString(), log.stream().noneMatch(e -> e.startsWith("spinUpBoosted") || e.equals("endBoost")));
     }
 
+    @Test
+    public void anAimedVolleyGoesToTheBoostWhenOurNectarComesInWhileItFeeds() {
+        FakeShot shot = new FakeShot();
+        shot.onTarget = true;
+        atSpeed = true;
+        Command card = cards.launchAllAimed(shot);
+        card.schedule();
+        step(0.5);
+        assertEquals("plain to begin with", "spinUp", log.get(0));
+        assertTrue(log.toString(), log.stream().noneMatch(e -> e.startsWith("spinUpBoosted")));
+        ownNectarInLane = true;
+        step(0.2);
+        assertTrue("boosted once it is in: " + log, log.contains("spinUpBoosted(110)"));
+        finish(card, 5);
+        assertEquals("asked once", 1, log.stream().filter(e -> e.startsWith("spinUpBoosted")).count());
+        assertTrue("and taken off after the feed: " + log, log.indexOf("endBoost") > log.indexOf(first("idle")));
+    }
+
     // ------------------------------------------------ LaunchOneAimed's NECTAR boost (4 Dec 2026)
 
     @Test

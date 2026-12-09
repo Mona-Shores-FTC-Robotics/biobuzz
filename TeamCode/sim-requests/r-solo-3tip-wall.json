@@ -34,8 +34,8 @@
   "metadata": {
     "AutoSource": "drafts/r-solo-3tip-wall.pp",
     "SavedBy": "session draft for the mentor, 8 Dec 2026",
-    "SimNote": "R-Solo-3TIP-Wall draft, 9 Dec 2026 (wall version): super FLOWER pick; all eight counted (SuperPickAll), straight to the GARDEN, else through the LOADING ZONE (a NECTAR picked up there sends it back to fire at LEFT and park); gather, a small sweep, the intake down the audience wall, volley 4 at RIGHT from (34, 9), a drive on to (56, 9) for what TIP 1 dumped there, and a last volley, boosted if it holds our NECTAR.",
-    "SimBranchNote": "Run on claude/sim-times-match-logs (cut from claude/r-solo-3tip-test; the simulator's step times matched to the 7 to 9 Dec logs): PickFlowerLaunch with SuperPickAll, the hold-planning kit change and the LaunchAllAimed NECTAR boost. Best case. Renamed Wall."
+    "SimNote": "R-Solo-3TIP-Wall draft, 9 Dec 2026: super FLOWER pick; the robot leaves at once, its intake round past the LOADING ZONE, and checks at LANE_CHECK (26.5, 88) for a NECTAR the human player rolled at it (TIP 2 short): aboard, back to NECTAR_LEFT_CATCH, fire it at LEFT, park; none, down the lane to the GARDEN, gather, a small sweep, the intake down the audience wall, volley 4 at RIGHT from (34, 9), on to (56, 9) for TIP 1's dump, a last volley.",
+    "SimBranchNote": "Run on claude/r-solo-3tip-test. Best case. 4:37AM build: the NECTAR check at LANE_CHECK."
   },
   "humanAimRolls": "32.1,17,109|8,98.3|24|facing;32.1,17,109|8,98.3|24|facing",
   "robot": "19429",

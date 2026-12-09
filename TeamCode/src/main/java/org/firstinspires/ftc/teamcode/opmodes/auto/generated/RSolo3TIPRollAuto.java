@@ -21,13 +21,13 @@ public final class RSolo3TIPRollAuto {
     public static final String SOURCE = "r-solo-3tip-roll.pp";
 
     /** When the .pp was saved, Michigan time (empty if unknown); the OpMode's name on the Driver Station ends with it. */
-    public static final String SAVED = "12-09|2:31AM";
+    public static final String SAVED = "12-09|4:37AM";
 
     /** Registered robot commands this Auto uses; checked when the OpMode initialises. */
     public static final String[] COMMANDS = {"CallNectar", "CatchNectar", "GardenGather", "LaunchAll", "LaunchAllAimed", "LaunchOneAimed", "PickFlower", "PickFlowerLaunch", "SpinUp"};
 
     /** Registered robot triggers this Auto uses; checked when the OpMode initialises. */
-    public static final String[] TRIGGERS = {"Always", "CellUp", "NectarIn", "SuperPickAll"};
+    public static final String[] TRIGGERS = {"Always", "CellUp", "NectarIn"};
 
     /** The alliance the Auto was drawn for ("RED" or "BLUE"); the other alliance runs it rotated half a turn about the field centre. */
     public static final String DRAWN_FOR = "RED";
@@ -56,9 +56,9 @@ public final class RSolo3TIPRollAuto {
         Pose soloGardenWall = p.of(7, 20.5, 270);
         Pose rightAutoHive = p.of(59.2, 20.9, 96.1);
         Pose nectarLeftCatch = p.of(40.2, 120.8, 215);
-        Pose zoneExit = p.of(10.5, 88, 270);
         Pose soloSweepEnd = p.of(12.5, 9.8, 270);
         Pose nectarRightCatch = p.of(32.1, 17, 109);
+        Pose laneCheck = p.of(26.5, 88, 255);
 
         // Other poses the paths need (control points, unnamed endpoints).
         Pose wallFlowerStagingParkControl1 = p.of(18, 62, 0);
@@ -75,12 +75,24 @@ public final class RSolo3TIPRollAuto {
         Pose scoringFlowerStagingParkControl6 = p.of(14.5, 70, 0);
         Pose scoringFlowerStagingParkControl7 = p.of(14.5, 80, 0);
         Pose scoringFlowerStagingParkSegment1Start = p.of(14.5, 92.5, 90);
-        Pose scoringFlowerStagingStraightToSoloGardenWallAllEightCountedNoLoadingZoneControl1 = p.of(32, 112, 0);
-        Pose scoringFlowerStagingStraightToSoloGardenWallAllEightCountedNoLoadingZoneControl2 = p.of(26, 95, 0);
-        Pose scoringFlowerStagingStraightToSoloGardenWallAllEightCountedNoLoadingZoneControl3 = p.of(26, 60, 0);
-        Pose scoringFlowerStagingStraightToSoloGardenWallAllEightCountedNoLoadingZoneControl4 = p.of(20, 40, 0);
-        Pose scoringFlowerStagingStraightToSoloGardenWallAllEightCountedNoLoadingZoneControl5 = p.of(10, 34, 0);
-        Pose scoringFlowerStagingStraightToSoloGardenWallAllEightCountedNoLoadingZoneSegment1Start = p.of(7, 20.5, 90);
+        Pose scoringFlowerStagingToLaneCheckTheIntakeRoundPastTheLoadingZoneAsItLeavesControl1 = p.of(34, 114, 0);
+        Pose scoringFlowerStagingToLaneCheckTheIntakeRoundPastTheLoadingZoneAsItLeavesControl2 = p.of(28, 102, 0);
+        Pose scoringFlowerStagingToLaneCheckTheIntakeRoundPastTheLoadingZoneAsItLeavesSegment1Start = p.of(26.5, 88, 90);
+        Pose laneCheckBackToNectarLeftCatchNectarAboardControl1 = p.of(28, 104, 0);
+        Pose laneCheckBackToNectarLeftCatchNectarAboardControl2 = p.of(34, 116, 0);
+        Pose laneCheckBackToNectarLeftCatchNectarAboardSegment1Start = p.of(40.2, 120.8, 255);
+        Pose nectarLeftCatchParkControl1 = p.of(36, 116, 0);
+        Pose nectarLeftCatchParkControl2 = p.of(32.5, 106, 0);
+        Pose nectarLeftCatchParkControl3 = p.of(32.5, 86, 0);
+        Pose nectarLeftCatchParkControl4 = p.of(32.5, 76, 0);
+        Pose nectarLeftCatchParkControl5 = p.of(32.5, 72, 0);
+        Pose nectarLeftCatchParkControl6 = p.of(14.5, 70, 0);
+        Pose nectarLeftCatchParkControl7 = p.of(14.5, 80, 0);
+        Pose nectarLeftCatchParkSegment1Start = p.of(14.5, 92.5, 215);
+        Pose laneCheckToSoloGardenWallDownTheLaneControl1 = p.of(26, 60, 0);
+        Pose laneCheckToSoloGardenWallDownTheLaneControl2 = p.of(20, 40, 0);
+        Pose laneCheckToSoloGardenWallDownTheLaneControl3 = p.of(10, 34, 0);
+        Pose laneCheckToSoloGardenWallDownTheLaneSegment1Start = p.of(7, 20.5, 255);
         Pose gardenStagingToRightParkWallControl1 = p.of(28, 30, 0);
         Pose gardenStagingToRightParkWallControl2 = p.of(30, 45, 0);
         Pose gardenStagingToRightParkWallControl3 = p.of(16, 62, 0);
@@ -102,27 +114,6 @@ public final class RSolo3TIPRollAuto {
         Pose nectarRightCatchToRightParkWall_3Control2 = p.of(16, 62, 0);
         Pose nectarRightCatchToRightParkWall_3Control3 = p.of(14, 72, 0);
         Pose nectarRightCatchToRightParkWall_3Segment1Start = p.of(14.5, 92.5, 109);
-        Pose scoringFlowerStagingThroughTheLoadingZoneToZoneExitControl1 = p.of(30, 122, 0);
-        Pose scoringFlowerStagingThroughTheLoadingZoneToZoneExitControl2 = p.of(10.5, 122, 0);
-        Pose scoringFlowerStagingThroughTheLoadingZoneToZoneExitControl3 = p.of(10.5, 104, 0);
-        Pose scoringFlowerStagingThroughTheLoadingZoneToZoneExitSegment1Start = p.of(10.5, 88, 90);
-        Pose zoneExitBackToNectarLeftCatchNectarAboardControl1 = p.of(13, 104, 0);
-        Pose zoneExitBackToNectarLeftCatchNectarAboardControl2 = p.of(26, 118, 0);
-        Pose zoneExitBackToNectarLeftCatchNectarAboardSegment1Start = p.of(40.2, 120.8, 270);
-        Pose nectarLeftCatchParkControl1 = p.of(36, 116, 0);
-        Pose nectarLeftCatchParkControl2 = p.of(32.5, 106, 0);
-        Pose nectarLeftCatchParkControl3 = p.of(32.5, 86, 0);
-        Pose nectarLeftCatchParkControl4 = p.of(32.5, 76, 0);
-        Pose nectarLeftCatchParkControl5 = p.of(32.5, 72, 0);
-        Pose nectarLeftCatchParkControl6 = p.of(14.5, 70, 0);
-        Pose nectarLeftCatchParkControl7 = p.of(14.5, 80, 0);
-        Pose nectarLeftCatchParkSegment1Start = p.of(14.5, 92.5, 215);
-        Pose zoneExitToSoloGardenWallDownTheWallRoundTheWallFlowerControl1 = p.of(18.5, 66, 0);
-        Pose zoneExitToSoloGardenWallDownTheWallRoundTheWallFlowerControl2 = p.of(18.5, 40, 0);
-        Pose gardenStagingToRightParkWall_2Control1 = p.of(28, 30, 0);
-        Pose gardenStagingToRightParkWall_2Control2 = p.of(30, 45, 0);
-        Pose gardenStagingToRightParkWall_2Control3 = p.of(16, 62, 0);
-        Pose gardenStagingToRightParkWall_2Control4 = p.of(14, 72, 0);
         Pose scoringFlowerStagingToRightAutoHiveTip1LateControl1 = p.of(60, 114, 0);
         Pose scoringFlowerStagingToRightAutoHiveTip1LateControl2 = p.of(64, 98, 0);
         Pose scoringFlowerStagingToRightAutoHiveTip1LateControl3 = p.of(64, 72, 0);
@@ -145,19 +136,17 @@ public final class RSolo3TIPRollAuto {
         Path wallFlowerStagingPark = Paths.curve(wallFlowerStaging, wallFlowerStagingParkControl1, wallFlowerStagingParkControl2, rightParkWall).heading(Interpolator.piecewise().until(0.4, Interpolator.linear(wallFlowerStagingParkSegment1Start, rightParkWall)).until(1, Interpolator.constant(rightParkWall)));
         Path wallFlowerToScoringFlowerStagingNoseFirstAfterTheTurn = Paths.curve(wallFlowerStaging, wallFlowerToScoringFlowerStagingNoseFirstAfterTheTurnControl1, wallFlowerToScoringFlowerStagingNoseFirstAfterTheTurnControl2, scoringFlowerStaging).heading(Interpolator.piecewise().until(0.33, Interpolator.linear(wallFlowerToScoringFlowerStagingNoseFirstAfterTheTurnSegment1Start, scoringFlowerStaging)).until(1, Interpolator.constant(scoringFlowerStaging)));
         Path scoringFlowerStagingPark = Paths.curve(scoringFlowerStaging, scoringFlowerStagingParkControl1, scoringFlowerStagingParkControl2, scoringFlowerStagingParkControl3, scoringFlowerStagingParkControl4, scoringFlowerStagingParkControl5, scoringFlowerStagingParkControl6, scoringFlowerStagingParkControl7, rightParkWall).heading(Interpolator.piecewise().until(0.2, Interpolator.linear(scoringFlowerStagingParkSegment1Start, rightParkWall)).until(1, Interpolator.constant(rightParkWall)));
-        Path scoringFlowerStagingStraightToSoloGardenWallAllEightCountedNoLoadingZone = Paths.curve(scoringFlowerStaging, scoringFlowerStagingStraightToSoloGardenWallAllEightCountedNoLoadingZoneControl1, scoringFlowerStagingStraightToSoloGardenWallAllEightCountedNoLoadingZoneControl2, scoringFlowerStagingStraightToSoloGardenWallAllEightCountedNoLoadingZoneControl3, scoringFlowerStagingStraightToSoloGardenWallAllEightCountedNoLoadingZoneControl4, scoringFlowerStagingStraightToSoloGardenWallAllEightCountedNoLoadingZoneControl5, soloGardenWall).heading(Interpolator.piecewise().until(0.8, Interpolator.linear(scoringFlowerStagingStraightToSoloGardenWallAllEightCountedNoLoadingZoneSegment1Start, soloGardenWall)).until(1, Interpolator.constant(soloGardenWall)));
+        Path scoringFlowerStagingToLaneCheckTheIntakeRoundPastTheLoadingZoneAsItLeaves = Paths.curve(scoringFlowerStaging, scoringFlowerStagingToLaneCheckTheIntakeRoundPastTheLoadingZoneAsItLeavesControl1, scoringFlowerStagingToLaneCheckTheIntakeRoundPastTheLoadingZoneAsItLeavesControl2, laneCheck).heading(Interpolator.piecewise().until(0.6, Interpolator.linear(scoringFlowerStagingToLaneCheckTheIntakeRoundPastTheLoadingZoneAsItLeavesSegment1Start, laneCheck)).until(1, Interpolator.constant(laneCheck)));
+        Path laneCheckPark = Paths.line(laneCheck, rightParkWall).constant(rightParkWall);
+        Path laneCheckBackToNectarLeftCatchNectarAboard = Paths.curve(laneCheck, laneCheckBackToNectarLeftCatchNectarAboardControl1, laneCheckBackToNectarLeftCatchNectarAboardControl2, nectarLeftCatch).heading(Interpolator.piecewise().until(0.8, Interpolator.linear(laneCheckBackToNectarLeftCatchNectarAboardSegment1Start, nectarLeftCatch)).until(1, Interpolator.constant(nectarLeftCatch)));
+        Path nectarLeftCatchPark = Paths.curve(nectarLeftCatch, nectarLeftCatchParkControl1, nectarLeftCatchParkControl2, nectarLeftCatchParkControl3, nectarLeftCatchParkControl4, nectarLeftCatchParkControl5, nectarLeftCatchParkControl6, nectarLeftCatchParkControl7, rightParkWall).heading(Interpolator.piecewise().until(0.2, Interpolator.linear(nectarLeftCatchParkSegment1Start, rightParkWall)).until(1, Interpolator.constant(rightParkWall)));
+        Path laneCheckToSoloGardenWallDownTheLane = Paths.curve(laneCheck, laneCheckToSoloGardenWallDownTheLaneControl1, laneCheckToSoloGardenWallDownTheLaneControl2, laneCheckToSoloGardenWallDownTheLaneControl3, soloGardenWall).heading(Interpolator.piecewise().until(0.3, Interpolator.linear(laneCheckToSoloGardenWallDownTheLaneSegment1Start, soloGardenWall)).until(1, Interpolator.constant(soloGardenWall)));
         Path gardenStagingToRightParkWall = Paths.curve(soloGardenWall, gardenStagingToRightParkWallControl1, gardenStagingToRightParkWallControl2, gardenStagingToRightParkWallControl3, gardenStagingToRightParkWallControl4, rightParkWall).heading(Interpolator.piecewise().until(0.3, Interpolator.linear(rightParkWall, rightParkWall)).until(1, Interpolator.constant(rightParkWall)));
         Path smallGardenSweepSoloGardenWallDownOntoTheAudienceWallAnd4InAlongItIntakeAtTheWall = Paths.curve(soloGardenWall, smallGardenSweepSoloGardenWallDownOntoTheAudienceWallAnd4InAlongItIntakeAtTheWallControl1, smallGardenSweepSoloGardenWallDownOntoTheAudienceWallAnd4InAlongItIntakeAtTheWallControl2, soloSweepEnd).constant(soloSweepEnd);
         Path gardenSweepEndToNectarRightCatchOffTheWallThenTheIntakeRoundToTheLoadingZone = Paths.curve(soloSweepEnd, gardenSweepEndToNectarRightCatchOffTheWallThenTheIntakeRoundToTheLoadingZoneControl1, nectarRightCatch).heading(Interpolator.piecewise().until(0.3, Interpolator.constant(gardenSweepEndToNectarRightCatchOffTheWallThenTheIntakeRoundToTheLoadingZoneSegment1Heading)).until(0.9, Interpolator.linear(gardenSweepEndToNectarRightCatchOffTheWallThenTheIntakeRoundToTheLoadingZoneSegment2Start, nectarRightCatch)).until(1, Interpolator.constant(nectarRightCatch)));
         Path nectarRightCatchToRightParkWall = Paths.curve(nectarRightCatch, nectarRightCatchToRightParkWallControl1, nectarRightCatchToRightParkWallControl2, nectarRightCatchToRightParkWallControl3, rightParkWall).heading(Interpolator.piecewise().until(0.3, Interpolator.linear(nectarRightCatchToRightParkWallSegment1Start, rightParkWall)).until(1, Interpolator.constant(rightParkWall)));
         Path nectarRightCatchToRightParkWallPath = Paths.curve(nectarRightCatch, nectarRightCatchToRightParkWall_2Control1, nectarRightCatchToRightParkWall_2Control2, nectarRightCatchToRightParkWall_2Control3, rightParkWall).heading(Interpolator.piecewise().until(0.3, Interpolator.linear(nectarRightCatchToRightParkWall_2Segment1Start, rightParkWall)).until(1, Interpolator.constant(rightParkWall)));
         Path nectarRightCatchToRightParkWallPath2 = Paths.curve(nectarRightCatch, nectarRightCatchToRightParkWall_3Control1, nectarRightCatchToRightParkWall_3Control2, nectarRightCatchToRightParkWall_3Control3, rightParkWall).heading(Interpolator.piecewise().until(0.3, Interpolator.linear(nectarRightCatchToRightParkWall_3Segment1Start, rightParkWall)).until(1, Interpolator.constant(rightParkWall)));
-        Path scoringFlowerStagingThroughTheLoadingZoneToZoneExit = Paths.curve(scoringFlowerStaging, scoringFlowerStagingThroughTheLoadingZoneToZoneExitControl1, scoringFlowerStagingThroughTheLoadingZoneToZoneExitControl2, scoringFlowerStagingThroughTheLoadingZoneToZoneExitControl3, zoneExit).heading(Interpolator.piecewise().until(0.6, Interpolator.linear(scoringFlowerStagingThroughTheLoadingZoneToZoneExitSegment1Start, zoneExit)).until(1, Interpolator.constant(zoneExit)));
-        Path zoneExitPark = Paths.line(zoneExit, rightParkWall).constant(rightParkWall);
-        Path zoneExitBackToNectarLeftCatchNectarAboard = Paths.curve(zoneExit, zoneExitBackToNectarLeftCatchNectarAboardControl1, zoneExitBackToNectarLeftCatchNectarAboardControl2, nectarLeftCatch).heading(Interpolator.piecewise().until(0.8, Interpolator.linear(zoneExitBackToNectarLeftCatchNectarAboardSegment1Start, nectarLeftCatch)).until(1, Interpolator.constant(nectarLeftCatch)));
-        Path nectarLeftCatchPark = Paths.curve(nectarLeftCatch, nectarLeftCatchParkControl1, nectarLeftCatchParkControl2, nectarLeftCatchParkControl3, nectarLeftCatchParkControl4, nectarLeftCatchParkControl5, nectarLeftCatchParkControl6, nectarLeftCatchParkControl7, rightParkWall).heading(Interpolator.piecewise().until(0.2, Interpolator.linear(nectarLeftCatchParkSegment1Start, rightParkWall)).until(1, Interpolator.constant(rightParkWall)));
-        Path zoneExitToSoloGardenWallDownTheWallRoundTheWallFlower = Paths.curve(zoneExit, zoneExitToSoloGardenWallDownTheWallRoundTheWallFlowerControl1, zoneExitToSoloGardenWallDownTheWallRoundTheWallFlowerControl2, soloGardenWall).constant(soloGardenWall);
-        Path gardenStagingToRightParkWallPath = Paths.curve(soloGardenWall, gardenStagingToRightParkWall_2Control1, gardenStagingToRightParkWall_2Control2, gardenStagingToRightParkWall_2Control3, gardenStagingToRightParkWall_2Control4, rightParkWall).heading(Interpolator.piecewise().until(0.3, Interpolator.linear(rightParkWall, rightParkWall)).until(1, Interpolator.constant(rightParkWall)));
         Path scoringFlowerStagingToRightAutoHiveTip1Late = Paths.curve(scoringFlowerStaging, scoringFlowerStagingToRightAutoHiveTip1LateControl1, scoringFlowerStagingToRightAutoHiveTip1LateControl2, scoringFlowerStagingToRightAutoHiveTip1LateControl3, scoringFlowerStagingToRightAutoHiveTip1LateControl4, rightAutoHive).heading(Interpolator.piecewise().until(0.2, Interpolator.linear(scoringFlowerStagingToRightAutoHiveTip1LateSegment1Start, scoringFlowerStagingToRightAutoHiveTip1LateSegment1End)).until(0.8, Interpolator.constant(scoringFlowerStagingToRightAutoHiveTip1LateSegment2Heading)).until(1, Interpolator.linear(scoringFlowerStagingToRightAutoHiveTip1LateSegment3Start, rightAutoHive)));
         Path toRightParkWall = Paths.curve(rightAutoHive, toRightParkWallControl1, toRightParkWallControl2, toRightParkWallControl3, rightParkWall).heading(Interpolator.piecewise().until(0.5, Interpolator.linear(toRightParkWallSegment1Start, rightParkWall)).until(1, Interpolator.constant(rightParkWall)));
         Path toRightParkWallPath = Paths.curve(rightAutoHive, toRightParkWall_2Control1, toRightParkWall_2Control2, toRightParkWall_2Control3, rightParkWall).heading(Interpolator.piecewise().until(0.5, Interpolator.linear(toRightParkWall_2Segment1Start, rightParkWall)).until(1, Interpolator.constant(rightParkWall)));
@@ -171,59 +160,36 @@ public final class RSolo3TIPRollAuto {
                         kit.path("WALL_FLOWER to SCORING_FLOWER_STAGING (nose first after the turn)", wallFlowerToScoringFlowerStagingNoseFirstAfterTheTurn, 2.6, scoringFlowerStagingPark, 2.9),
                         kit.firstOf("Super FLOWER pick, blind (Always): TIP 1 assumed in",
                                 kit.when("Always").then(
-                                        kit.command("PickFlowerLaunch", 8),
-                                        kit.firstOf("All eight counted? Straight to the GARDEN; fewer, through the LOADING ZONE for the human player's NECTAR",
-                                                kit.when("SuperPickAll").then(
-                                                        kit.guarded("If SuperPickAll", nectarRightCatchToRightParkWallPath2, 2.8,
-                                                                kit.path("SCORING_FLOWER_STAGING straight to SOLO_GARDEN_WALL (all eight counted: no LOADING ZONE)", scoringFlowerStagingStraightToSoloGardenWallAllEightCountedNoLoadingZone, 3.2, gardenStagingToRightParkWall, 2.7),
-                                                                kit.command("GardenGather", 5.5),
-                                                                kit.path("Small GARDEN sweep: SOLO_GARDEN_WALL down onto the audience wall and 4 in along it (intake at the wall) → GARDEN sweep end to NECTAR_RIGHT_CATCH (off the wall, then the intake round to the LOADING ZONE)", Paths.path(smallGardenSweepSoloGardenWallDownOntoTheAudienceWallAnd4InAlongItIntakeAtTheWall, gardenSweepEndToNectarRightCatchOffTheWallThenTheIntakeRoundToTheLoadingZone), 2.7),
-                                                                kit.firstOf("Volley 4 at RIGHT, no camera (TIP 2 is in, or the NECTAR would have been in the LOADING ZONE); then the human player's NECTARs",
-                                                                        kit.when("Always").then(
-                                                                                kit.guarded("If Always", nectarRightCatchToRightParkWall, 2.8,
-                                                                                        kit.commandAwayFromPark("LaunchAllAimed"),
-                                                                                        kit.command("CallNectar"),
-                                                                                        kit.firstOf("Hold for the human player's NECTARs, intake on: until the first is in, at most 2.5 s", kit.command("CatchNectar"),
-                                                                                                kit.afterMs(2500).then(
-                                                                                                        kit.guarded("Timed out", nectarRightCatchToRightParkWall, 2.8,
-                                                                                                                kit.path("NECTAR_RIGHT_CATCH to RIGHT_PARK_WALL", nectarRightCatchToRightParkWall, 2.8))),
-                                                                                                kit.when("NectarIn").then(
-                                                                                                        kit.guarded("If NectarIn", nectarRightCatchToRightParkWallPath, 2.8,
-                                                                                                                kit.commandAwayFromPark("LaunchAllAimed"),
-                                                                                                                kit.path("NECTAR_RIGHT_CATCH to RIGHT_PARK_WALL", nectarRightCatchToRightParkWallPath, 2.8)))))),
-                                                                        kit.afterMs(750).then(
-                                                                                kit.guarded("Timed out", nectarRightCatchToRightParkWallPath2, 2.8,
-                                                                                        kit.path("NECTAR_RIGHT_CATCH to RIGHT_PARK_WALL", nectarRightCatchToRightParkWallPath2, 2.8)))))),
-                                                kit.afterMs(50).then(
-                                                        kit.guarded("Timed out", zoneExitPark, 0.7,
-                                                                kit.path("SCORING_FLOWER_STAGING through the LOADING ZONE to ZONE_EXIT", scoringFlowerStagingThroughTheLoadingZoneToZoneExit, 2.4, zoneExitPark, 0.7),
-                                                                kit.firstOf("Picked up a NECTAR in the LOADING ZONE (TIP 2 short)? Back to LEFT with it; none in 0.2 s, on to the 3 TIPs",
-                                                                        kit.when("NectarIn").then(
-                                                                                kit.guarded("If NectarIn", nectarLeftCatchPark, 2.5,
-                                                                                        kit.path("ZONE_EXIT back to NECTAR_LEFT_CATCH (NECTAR aboard)", zoneExitBackToNectarLeftCatchNectarAboard, 2),
-                                                                                        kit.command("LaunchOneAimed"),
-                                                                                        kit.path("NECTAR_LEFT_CATCH park", nectarLeftCatchPark, 2.5))),
-                                                                        kit.afterMs(200).then(
-                                                                                kit.guarded("Timed out", nectarRightCatchToRightParkWallPath2, 2.8,
-                                                                                        kit.path("ZONE_EXIT to SOLO_GARDEN_WALL (down the wall, round the WALL FLOWER)", zoneExitToSoloGardenWallDownTheWallRoundTheWallFlower, 2.4, gardenStagingToRightParkWallPath, 2.7),
-                                                                                        kit.command("GardenGather", 5.5),
-                                                                                        kit.path("Small GARDEN sweep: SOLO_GARDEN_WALL down onto the audience wall and 4 in along it (intake at the wall) → GARDEN sweep end to NECTAR_RIGHT_CATCH (off the wall, then the intake round to the LOADING ZONE)", Paths.path(smallGardenSweepSoloGardenWallDownOntoTheAudienceWallAnd4InAlongItIntakeAtTheWall, gardenSweepEndToNectarRightCatchOffTheWallThenTheIntakeRoundToTheLoadingZone), 2.7),
-                                                                                        kit.firstOf("Volley 4 at RIGHT, no camera (TIP 2 is in, or the NECTAR would have been in the LOADING ZONE); then the human player's NECTARs",
-                                                                                                kit.when("Always").then(
-                                                                                                        kit.guarded("If Always", nectarRightCatchToRightParkWall, 2.8,
-                                                                                                                kit.commandAwayFromPark("LaunchAllAimed"),
-                                                                                                                kit.command("CallNectar"),
-                                                                                                                kit.firstOf("Hold for the human player's NECTARs, intake on: until the first is in, at most 2.5 s", kit.command("CatchNectar"),
-                                                                                                                        kit.afterMs(2500).then(
-                                                                                                                                kit.guarded("Timed out", nectarRightCatchToRightParkWall, 2.8,
-                                                                                                                                        kit.path("NECTAR_RIGHT_CATCH to RIGHT_PARK_WALL", nectarRightCatchToRightParkWall, 2.8))),
-                                                                                                                        kit.when("NectarIn").then(
-                                                                                                                                kit.guarded("If NectarIn", nectarRightCatchToRightParkWallPath, 2.8,
-                                                                                                                                        kit.commandAwayFromPark("LaunchAllAimed"),
-                                                                                                                                        kit.path("NECTAR_RIGHT_CATCH to RIGHT_PARK_WALL", nectarRightCatchToRightParkWallPath, 2.8)))))),
-                                                                                                kit.afterMs(750).then(
-                                                                                                        kit.guarded("Timed out", nectarRightCatchToRightParkWallPath2, 2.8,
-                                                                                                                kit.path("NECTAR_RIGHT_CATCH to RIGHT_PARK_WALL", nectarRightCatchToRightParkWallPath2, 2.8))))))))))),
+                                        kit.guarded("If Always", laneCheckPark, 1.1,
+                                                kit.command("PickFlowerLaunch", 8),
+                                                kit.path("SCORING_FLOWER_STAGING to LANE_CHECK (the intake round past the LOADING ZONE as it leaves)", scoringFlowerStagingToLaneCheckTheIntakeRoundPastTheLoadingZoneAsItLeaves, 2, laneCheckPark, 1.1),
+                                                kit.firstOf("A NECTAR aboard (the human player rolled it: TIP 2 short)? Back to LEFT with it; none, on to the GARDEN",
+                                                        kit.when("NectarIn").then(
+                                                                kit.guarded("If NectarIn", nectarLeftCatchPark, 2.5,
+                                                                        kit.path("LANE_CHECK back to NECTAR_LEFT_CATCH (NECTAR aboard)", laneCheckBackToNectarLeftCatchNectarAboard, 1.8),
+                                                                        kit.command("LaunchOneAimed"),
+                                                                        kit.path("NECTAR_LEFT_CATCH park", nectarLeftCatchPark, 2.5))),
+                                                        kit.afterMs(100).then(
+                                                                kit.guarded("Timed out", nectarRightCatchToRightParkWallPath2, 2.8,
+                                                                        kit.path("LANE_CHECK to SOLO_GARDEN_WALL (down the lane)", laneCheckToSoloGardenWallDownTheLane, 2.5, gardenStagingToRightParkWall, 2.7),
+                                                                        kit.command("GardenGather", 5.5),
+                                                                        kit.path("Small GARDEN sweep: SOLO_GARDEN_WALL down onto the audience wall and 4 in along it (intake at the wall) → GARDEN sweep end to NECTAR_RIGHT_CATCH (off the wall, then the intake round to the LOADING ZONE)", Paths.path(smallGardenSweepSoloGardenWallDownOntoTheAudienceWallAnd4InAlongItIntakeAtTheWall, gardenSweepEndToNectarRightCatchOffTheWallThenTheIntakeRoundToTheLoadingZone), 2.7),
+                                                                        kit.firstOf("Volley 4 at RIGHT, no camera (TIP 2 is in, or the NECTAR would have come aboard); then the human player's NECTARs",
+                                                                                kit.when("Always").then(
+                                                                                        kit.guarded("If Always", nectarRightCatchToRightParkWall, 2.8,
+                                                                                                kit.commandAwayFromPark("LaunchAllAimed"),
+                                                                                                kit.command("CallNectar"),
+                                                                                                kit.firstOf("Hold for the human player's NECTARs, intake on: until the first is in, at most 2.5 s", kit.command("CatchNectar"),
+                                                                                                        kit.afterMs(2500).then(
+                                                                                                                kit.guarded("Timed out", nectarRightCatchToRightParkWall, 2.8,
+                                                                                                                        kit.path("NECTAR_RIGHT_CATCH to RIGHT_PARK_WALL", nectarRightCatchToRightParkWall, 2.8))),
+                                                                                                        kit.when("NectarIn").then(
+                                                                                                                kit.guarded("If NectarIn", nectarRightCatchToRightParkWallPath, 2.8,
+                                                                                                                        kit.commandAwayFromPark("LaunchAllAimed"),
+                                                                                                                        kit.path("NECTAR_RIGHT_CATCH to RIGHT_PARK_WALL", nectarRightCatchToRightParkWallPath, 2.8)))))),
+                                                                                kit.afterMs(750).then(
+                                                                                        kit.guarded("Timed out", nectarRightCatchToRightParkWallPath2, 2.8,
+                                                                                                kit.path("NECTAR_RIGHT_CATCH to RIGHT_PARK_WALL", nectarRightCatchToRightParkWallPath2, 2.8))))))))),
                                 kit.afterMs(750).then(
                                         kit.guarded("Timed out", toRightParkWallPath, 2.9,
                                                 kit.path("SCORING_FLOWER_STAGING to RIGHT_AUTO_HIVE (TIP 1 late)", scoringFlowerStagingToRightAutoHiveTip1Late, 3.7),
