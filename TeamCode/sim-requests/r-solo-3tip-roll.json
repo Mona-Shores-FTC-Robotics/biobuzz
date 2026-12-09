@@ -34,10 +34,8 @@
   "metadata": {
     "AutoSource": "drafts/r-solo-3tip-roll.pp",
     "SavedBy": "session draft for the mentor, 8 Dec 2026",
-    "SimNote": "R-Solo-3TIP-Roll draft, 9 Dec 2026: super FLOWER pick; all eight counted, straight to the GARDEN, else through the LOADING ZONE (a NECTAR picked up there is fired at LEFT, then park); gather, a small sweep, NECTAR_RIGHT_CATCH with the intake at the LOADING ZONE, volley 4 at RIGHT without the camera, the human player's two rolled NECTARs caught and fired boosted. Human rolls: placeholders (24 in/s).",
-    "SimBranchNote": "Run on claude/r-solo-3tip-test: PickFlowerLaunch with SuperPickAll, the hold-planning kit change and the LaunchAllAimed NECTAR boost. Best case."
+    "SimNote": "R-Solo-3TIP-Roll draft, 9 Dec 2026: as R-Solo-3TIP-Wall to the GARDEN's small sweep (the NECTAR check at LANE_CHECK), then NECTAR_RIGHT_CATCH with the intake at the LOADING ZONE, volley 4 at RIGHT without the camera, the human player's two rolled NECTARs caught and fired boosted. Human rolls: placeholders (24 in/s)."
   },
   "humanAimRolls": "32.1,17,109|8,98.3|24|facing;32.1,17,109|8,98.3|24|facing",
-  "robot": "19429",
-  "scenario": "best"
+  "robot": "19429"
 }
