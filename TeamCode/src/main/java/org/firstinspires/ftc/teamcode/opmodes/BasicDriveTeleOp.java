@@ -92,9 +92,9 @@ import java.util.Map;
  * only faces the HIVE; Circle shoots.
  *
  * <p>On a robot whose turret shoots well only near its forward (19429; mentor, 9 Dec 2026) the
- * TeleOp keeps a firing arc of its own ({@link TeleOpConfig#teleOpArcDeg}, 85 there; 90 at
- * Fruitport): Circle in AIM turns the CELL into it ({@link ArcTurn}) and the turret holds at its
- * edge. Square there shoots anywhere instead ({@link TeleOpConfig#squareShootsAnywhere}): the same
+ * TeleOp keeps a firing arc of its own ({@link TeleOpConfig#fruitportControls}, a Panels
+ * switch: 85, where Fruitport ran 90): Circle in AIM turns the CELL into it ({@link ArcTurn}) and the turret holds at its
+ * edge. Square there shoots anywhere instead ({@link TeleOpConfig#fruitportControls}): the same
  * press as Circle's ({@link CirclePress.Button#SQUARE}) with no arc, the turret taking the shortest
  * way round and the robot never turning for it, every other feed gate kept. An Auto keeps the
  * turret's own arc.
@@ -318,7 +318,7 @@ public class BasicDriveTeleOp extends RobotOpMode {
     private boolean lastCircle;
     /**
      * The button this loop's shot press is on ({@link CirclePress#pressButton}): Circle, or Square on a
-     * robot whose Square shoots anywhere ({@link TeleOpConfig#squareShootsAnywhere}); null with none.
+     * robot whose Square shoots anywhere ({@link TeleOpConfig#fruitportControls}); null with none.
      */
     private CirclePress.Button shotButton;
     /** A shot press is held this loop: Circle, or Square shooting anywhere. Read as Circle is everywhere below. */
@@ -445,7 +445,7 @@ public class BasicDriveTeleOp extends RobotOpMode {
         controls.note(Action.DRIVER_UNJAM);
         controls.note(Action.HEADING_LOCK);
         controls.note(Action.SLOW);
-        if (TeleOpConfig.squareShootsAnywhere) {
+        if (TeleOpConfig.squareShootsAnywhere()) {
             controls.note(Action.FACE_HIVE, Action.SHOOT_ANYWHERE_LABEL, Action.SHOOT_ANYWHERE_DESCRIPTION);
         } else {
             controls.note(Action.FACE_HIVE);
@@ -1072,11 +1072,11 @@ public class BasicDriveTeleOp extends RobotOpMode {
         // Circle is the driver's, and follows the operator's turret mode as it goes down
         // (CirclePress): AIM, it fires as FIRE does; LOCKED (or a locked-forward turret), it turns
         // the robot onto the CELL and fires once on it. On a robot whose Square shoots anywhere
-        // (TeleOpConfig.squareShootsAnywhere), Square is the same press with no firing arc.
+        // (TeleOpConfig.fruitportControls), Square is the same press with no firing arc.
         boolean circleDown = controls.held(Action.CHASSIS_AIM);
         boolean squareDown = controls.held(Action.FACE_HIVE);
         CirclePress.Button button = shotButton != null && CirclePress.held(shotButton, circleDown, squareDown)
-                ? shotButton : CirclePress.pressButton(circleDown, squareDown, TeleOpConfig.squareShootsAnywhere);
+                ? shotButton : CirclePress.pressButton(circleDown, squareDown, TeleOpConfig.squareShootsAnywhere());
         boolean circle = button != null;
         if (circle && (!lastCircle || button != shotButton)) {
             CirclePress.Kind kind = CirclePress.kindFor(TurretSubsystem.lockedForward, turretMode == TurretMode.AIM);
@@ -1093,11 +1093,11 @@ public class BasicDriveTeleOp extends RobotOpMode {
         lastCircle = circle;
         shotButton = button;
         shotHeld = circle;
-        // The firing arc this loop: the TeleOp's own (TeleOpConfig.teleOpArcDeg; NaN, the turret's),
+        // The firing arc this loop: the TeleOp's own (TeleOpConfig.teleOpArcDeg(); NaN, the turret's),
         // none for Square shooting anywhere, nor for a Circle whose arc turn gave up (last loop's
         // verdict, fire() below). Centred on the aim trim: the trim is where the robot's real
         // forward reads on a turret zeroed off its mark (TurretArc).
-        robot.turret.teleOpArc(CirclePress.arcDeg(button, TeleOpConfig.teleOpArcDeg,
+        robot.turret.teleOpArc(CirclePress.arcDeg(button, TeleOpConfig.teleOpArcDeg(),
                 circle && arcGiveUp.gaveUp()));
         robot.turret.arcCentre(arcCentre());
         // Where a shot would go, every loop: the turret aims there in AIM; LOCKED, the chassis aim
@@ -1313,7 +1313,7 @@ public class BasicDriveTeleOp extends RobotOpMode {
         } else {
             double aim = aimer.aimDeg();
             arcTurnErrorDeg = ArcTurn.errorDeg(aim, arcCentre(), robot.turret.arcLeftDegrees(),
-                    robot.turret.arcRightDegrees(), TeleOpConfig.arcTurnMarginDeg);
+                    robot.turret.arcRightDegrees(), TeleOpConfig.arcTurnMarginDegNow());
             boolean outside = !Double.isNaN(aim) && !TurretArc.contains(aim, arcCentre(),
                     robot.turret.arcLeftDegrees(), robot.turret.arcRightDegrees());
             boolean wants = ArcTurn.turning(was, arcTurnErrorDeg, outside, 0.5 * TeleOpConfig.aimToleranceDeg);
@@ -1391,7 +1391,7 @@ public class BasicDriveTeleOp extends RobotOpMode {
      * at each change of where its heading comes from, and as it is let go.
      */
     private void updateSquare(double nowS) {
-        boolean held = controls.held(Action.FACE_HIVE) && !grabActive() && !TeleOpConfig.squareShootsAnywhere;
+        boolean held = controls.held(Action.FACE_HIVE) && !grabActive() && !TeleOpConfig.squareShootsAnywhere();
         HiveCell cell = aimer.cell();
         CellSighting sighting = cell == null ? null : freshSighting(cell);
         squareCameraRange = TurretAimer.aimsFromCamera(sighting, true);

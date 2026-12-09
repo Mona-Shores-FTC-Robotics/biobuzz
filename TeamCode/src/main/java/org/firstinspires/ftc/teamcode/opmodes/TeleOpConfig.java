@@ -215,26 +215,44 @@ public final class TeleOpConfig {
     public static double arcTurnGiveUpS = 1.0;
 
     /**
-     * The firing arc the TeleOp keeps, degrees either side of the aim trim, in place of the turret's
-     * own ({@code TurretSubsystem.arcLeftDeg}, {@code arcRightDeg}, which an Auto keeps): the turret
-     * holds at its edge, the driver's Circle turns the CELL into it ({@link #circleTurnsIntoArc}) and
-     * no fire feeds behind it ({@link #enforceFiringArc}). The driver's Square on a robot with
-     * {@link #squareShootsAnywhere} lifts it for the press. NaN, the shared value: the turret's own,
-     * 180 on both robots, so no arc. A robot whose turret shoots well only near its forward gets a
-     * {@code RobotDifferences} line. Clamped to [0, 180]. Read every loop.
+     * The Fruitport controls, one Panels switch (mentor, 9 Dec 2026: for a turret that does not shoot
+     * well all the way round). On:
+     * <ul>
+     *   <li>the TeleOp keeps a firing arc of {@link #fruitportArcDeg} either side of the aim trim, in
+     *       place of the turret's own ({@code TurretSubsystem.arcLeftDeg}, {@code arcRightDeg}, which
+     *       an Auto keeps): the turret holds at its edge, no fire feeds behind it, and the driver's
+     *       Circle turns the CELL to {@link #fruitportArcMarginDeg} inside it
+     *       ({@link #circleTurnsIntoArc}), giving up after {@link #arcTurnGiveUpS};</li>
+     *   <li>the driver's Square shoots anywhere instead of facing the HIVE ({@link HiveFace}): a Circle
+     *       press with no arc, the turret taking the shortest way round and the robot never turning
+     *       for it (LOCKED, it turns onto the CELL as Circle does), every other feed gate kept.</li>
+     * </ul>
+     * Off, the shared value: neither (the turret's own arc, 180 on both robots, and Square faces the
+     * HIVE). Read every loop, so a flip in Panels takes effect at once; the Controls page's Square
+     * label follows it from the next INIT.
      */
-    public static double teleOpArcDeg = Double.NaN;
+    public static boolean fruitportControls = false;
 
-    /**
-     * The driver's Square, held, shoots anywhere instead of facing the HIVE ({@link HiveFace}): it
-     * is a Circle press with no firing arc, the turret taking the shortest way round to any aim and
-     * the robot never turning for it (LOCKED, it turns onto the CELL as Circle does). Its feed keeps
-     * every gate Circle's has (at speed and its give-up, the aim gate, wrong NECTAR, the optional
-     * holds, the match's end); only the arc is gone. Off, the shared value: Square faces the HIVE and
-     * shoots on the camera's range. On for a robot whose Circle keeps an arc ({@link #teleOpArcDeg}),
-     * so its driver still has a shot behind it, by its {@code RobotDifferences} line.
-     */
-    public static boolean squareShootsAnywhere = false;
+    /** {@link #fruitportControls}: the TeleOp's firing arc, degrees either side; Fruitport ran 90. Clamped to [0, 180]. */
+    public static double fruitportArcDeg = 85.0;
+
+    /** {@link #fruitportControls}: the arc turn's margin in place of {@link #arcTurnMarginDeg}, so Circle turns the CELL to 80. */
+    public static double fruitportArcMarginDeg = 5.0;
+
+    /** The TeleOp's firing arc this loop, degrees either side: {@link #fruitportArcDeg} with {@link #fruitportControls}, else NaN (the turret's own). */
+    public static double teleOpArcDeg() {
+        return fruitportControls ? fruitportArcDeg : Double.NaN;
+    }
+
+    /** Whether the driver's Square shoots anywhere this loop ({@link #fruitportControls}) rather than facing the HIVE. */
+    public static boolean squareShootsAnywhere() {
+        return fruitportControls;
+    }
+
+    /** The arc turn's margin this loop: {@link #fruitportArcMarginDeg} with {@link #fruitportControls}, else {@link #arcTurnMarginDeg}. */
+    public static double arcTurnMarginDegNow() {
+        return fruitportControls ? fruitportArcMarginDeg : arcTurnMarginDeg;
+    }
 
     /**
      * Basic Drive starts at PLAY with the turret aiming (AIM) rather than LOCKED straight ahead, on

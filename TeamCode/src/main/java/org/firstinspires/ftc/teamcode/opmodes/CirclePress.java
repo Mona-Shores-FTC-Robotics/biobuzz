@@ -17,10 +17,10 @@ package org.firstinspires.ftc.teamcode.opmodes;
  * Letting go stops the turn and the feed. A stick moved after the press ({@link FreshSticks})
  * hands the turn back to the driver and ends this press's fire too, until Circle is let go.
  *
- * <p>On a robot whose Square shoots anywhere ({@code TeleOpConfig.squareShootsAnywhere}), the
+ * <p>On a robot whose Square shoots anywhere ({@code TeleOpConfig.fruitportControls}), the
  * driver's Square is the same press ({@link Button#SQUARE}) with no firing arc ({@link #arcDeg}): the
  * turret takes the shortest way round to any aim and the robot never turns for the arc. Circle's
- * press keeps the TeleOp's arc ({@code TeleOpConfig.teleOpArcDeg}), and turns the CELL into it.
+ * press keeps the TeleOp's arc ({@code TeleOpConfig.teleOpArcDeg()}), and turns the CELL into it.
  */
 final class CirclePress {
 

@@ -525,8 +525,8 @@ public class TurretSubsystem implements Subsystem {
     /**
      * The TeleOp's firing arc in place of the robot's ({@link #arcLeftDeg}, {@link #arcRightDeg}),
      * {@code deg} either side of the centre: what the TeleOp holds the turret to and turns the CELL
-     * into ({@code TeleOpConfig.teleOpArcDeg}); 180 is none, for the driver's shot that goes anywhere
-     * ({@code TeleOpConfig.squareShootsAnywhere}). NaN goes back to the robot's own. Applies from the
+     * into ({@code TeleOpConfig.teleOpArcDeg()}); 180 is none, for the driver's shot that goes anywhere
+     * ({@code TeleOpConfig.fruitportControls}). NaN goes back to the robot's own. Applies from the
      * next {@link #aim}; an Auto never sets it, so an Auto keeps the robot's arc.
      */
     public void teleOpArc(double deg) {

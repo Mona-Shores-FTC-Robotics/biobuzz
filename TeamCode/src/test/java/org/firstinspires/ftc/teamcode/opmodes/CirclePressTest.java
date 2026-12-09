@@ -70,7 +70,7 @@ public class CirclePressTest {
         // Shared (20245): Square faces the HIVE, never a shot press of Circle's kind.
         assertNull(CirclePress.pressButton(false, true, false));
         assertEquals(CirclePress.Button.CIRCLE, CirclePress.pressButton(true, true, false));
-        // 19429 (TeleOpConfig.squareShootsAnywhere): Square is the same press, Circle winning a tie.
+        // The Fruitport controls (TeleOpConfig.fruitportControls): Square is the same press, Circle winning a tie.
         assertEquals(CirclePress.Button.SQUARE, CirclePress.pressButton(false, true, true));
         assertEquals(CirclePress.Button.CIRCLE, CirclePress.pressButton(true, true, true));
         assertEquals(CirclePress.Button.CIRCLE, CirclePress.pressButton(true, false, true));
@@ -130,10 +130,21 @@ public class CirclePressTest {
     }
 
     @Test
-    public void bothSwitchesAreOffShared() {
-        // 19429's are its RobotDifferences lines; the shared values leave 20245 as it is.
-        assertFalse(TeleOpConfig.squareShootsAnywhere);
-        assertTrue(Double.isNaN(TeleOpConfig.teleOpArcDeg));
+    public void fruitportControlsAreOffUntilSwitchedInPanels() {
+        // Off: the controls as before (no TeleOp arc, Square faces the HIVE, margin 10).
+        assertFalse(TeleOpConfig.fruitportControls);
+        assertFalse(TeleOpConfig.squareShootsAnywhere());
+        assertTrue(Double.isNaN(TeleOpConfig.teleOpArcDeg()));
+        assertEquals(TeleOpConfig.arcTurnMarginDeg, TeleOpConfig.arcTurnMarginDegNow(), 0.0);
+        // On: one switch gives all three.
+        TeleOpConfig.fruitportControls = true;
+        try {
+            assertTrue(TeleOpConfig.squareShootsAnywhere());
+            assertEquals(85.0, TeleOpConfig.teleOpArcDeg(), 0.0);
+            assertEquals(5.0, TeleOpConfig.arcTurnMarginDegNow(), 0.0);
+        } finally {
+            TeleOpConfig.fruitportControls = false;
+        }
     }
 
     private static boolean feed(FireGates gates) {

@@ -12,20 +12,20 @@ public enum Action {
     // pair is one pair of buttons (Circle and Cross, R2 and L2, ...).
     CHASSIS_AIM(Pad.DRIVER, "Shoot",
             "Shoot (hold; with the turret LOCKED, or the CELL out of the turret's reach, the robot turns to aim first;"
-                    + " on 19429 the reach is 85\u00b0 either side of forward, and the robot turns the CELL to 80\u00b0)"),
+                    + " with the Fruitport controls, a Panels switch, the reach is 85\u00b0 either side of forward, and the robot turns the CELL to 80\u00b0)"),
     FLOWER_PICK(Pad.DRIVER, "Pick FLOWER", "Pick FLOWER (hold)"),
     INTAKE(Pad.DRIVER, "Intake past full", "Intake past full (hold; the intake runs by itself until the lane is full)"),
     DRIVER_UNJAM(Pad.DRIVER, "Unjam", "Unjam (hold)"),
     HEADING_LOCK(Pad.DRIVER, "Heading lock", "Heading lock (hold; turns to the nearest 90\u00b0 and drives dead straight)"),
     SLOW(Pad.DRIVER, "Slow", "Slow (hold)"),
     /**
-     * The driver's Square. On a robot whose Square shoots anywhere ({@code TeleOpConfig.squareShootsAnywhere},
-     * 19429's) the TeleOp lists it as {@link #SHOOT_ANYWHERE_LABEL} instead; the printed sheet and the
+     * The driver's Square. On a robot whose Square shoots anywhere ({@code TeleOpConfig.fruitportControls},
+     * a Panels switch) the TeleOp lists it as {@link #SHOOT_ANYWHERE_LABEL} instead; the printed sheet and the
      * drill, made from the shared values, say both.
      */
     FACE_HIVE(Pad.DRIVER, "Face + shoot",
             "*Face HIVE + shoot (hold; turns until the camera sees the CELL, shoots from here;"
-                    + " on 19429: shoot anywhere, the turret all the way round and the robot never turning for it)"),
+                    + " with the Fruitport controls: shoot anywhere, the turret all the way round and the robot never turning for it)"),
     GARDEN_GATHER(Pad.DRIVER, "Corner gather", "*Corner gather (hold)"),
     RESET_HEADING(Pad.DRIVER, "Gyro reset", "Gyro reset (hold 0.5\u00a0s; forward = the way the robot faces)"),
     CAMERA_RELOCALIZE(Pad.DRIVER, "Camera reset", "Camera reset (hold 0.5\u00a0s, robot still; works in INIT too)"),
@@ -63,7 +63,7 @@ public enum Action {
     /** The bench's fire (Bench: Launch Test); never in the match layout, where the driver's Circle fires. */
     FIRE(Pad.OPERATOR, "Fire (hold)", "Fire (hold; spins up first if idle)");
 
-    /** {@link #FACE_HIVE}'s Controls page label on a robot whose Square shoots anywhere ({@code TeleOpConfig.squareShootsAnywhere}). */
+    /** {@link #FACE_HIVE}'s Controls page label on a robot whose Square shoots anywhere ({@code TeleOpConfig.fruitportControls}). */
     public static final String SHOOT_ANYWHERE_LABEL = "Shoot 360\u00b0";
 
     /** {@link #FACE_HIVE}'s full text there, as {@link #description}. */

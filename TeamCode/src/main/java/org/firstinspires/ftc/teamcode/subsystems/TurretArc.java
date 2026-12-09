@@ -37,7 +37,7 @@ public final class TurretArc {
 
     /**
      * A limit, degrees, guarded as {@link #left()}: for an arc other than the robot's own, the
-     * TeleOp's ({@code TeleOpConfig.teleOpArcDeg}, {@link TurretSubsystem#teleOpArc}).
+     * TeleOp's ({@code TeleOpConfig.teleOpArcDeg()}, {@link TurretSubsystem#teleOpArc}).
      */
     public static double limit(double deg) {
         return guard(deg);
