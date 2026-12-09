@@ -703,8 +703,9 @@ public final class LaunchCards {
      * or with a dropped hold, holds home and fires from there, the park spot facing the CELL); then it
      * feeds as {@link #launchAll()} does, until the last
      * counted shot or {@link #launchAllFeedS}. Until the gate opens, a {@link AimedShot#refusal()}
-     * ends it with nothing fed, and it says why: the robot stays where it parked. No settle, no
-     * approach: the robot is not driving. Counts toward {@code Empty} like a {@code LaunchAll}.
+     * ends it with nothing fed, and it says why: the robot stays where it parked. No settle, and
+     * its approach only turns the turret onto the CELL on the drive in ({@code AimedVolley.approach}): no gate opens
+     * before the card. Counts toward {@code Empty} like a {@code LaunchAll}.
      */
     public Command launchAllAimed(AimedShot shot) {
         if (shot == null) throw new IllegalArgumentException("LaunchAllAimed needs a turret to aim");
