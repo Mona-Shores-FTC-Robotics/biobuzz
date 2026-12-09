@@ -36,7 +36,7 @@ public final class PartnerRFireStayAuto {
 
     /** Where the robot starts, for the given alliance. */
     public static Pose startPose(boolean rotated) {
-        return poses(rotated).of(55.6, 9, 90);
+        return poses(rotated).of(55.6, 8, 90);
     }
 
     private static PoseFactory poses(boolean rotated) {
@@ -48,7 +48,7 @@ public final class PartnerRFireStayAuto {
         PoseFactory p = poses(rotated);
 
         // Named points (x, y in inches, heading in degrees, Pedro field frame).
-        Pose partnerStart = p.of(55.6, 9, 90);
+        Pose partnerStart = p.of(55.6, 8, 90);
 
         return kit.sequence(
                 kit.command("SpinUp"),

@@ -36,7 +36,7 @@ public final class PartnerLHoldFireParkAuto {
 
     /** Where the robot starts, for the given alliance. */
     public static Pose startPose(boolean rotated) {
-        return poses(rotated).of(61.7, 132.5, 270);
+        return poses(rotated).of(62, 133.5, 270);
     }
 
     private static PoseFactory poses(boolean rotated) {
@@ -48,7 +48,7 @@ public final class PartnerLHoldFireParkAuto {
         PoseFactory p = poses(rotated);
 
         // Named points (x, y in inches, heading in degrees, Pedro field frame).
-        Pose partnerStart = p.of(61.7, 132.5, 270);
+        Pose partnerStart = p.of(62, 133.5, 270);
         Pose partnerPark = p.of(9.8, 117.4, 0);
 
         // Other poses the paths need (control points, unnamed endpoints).
