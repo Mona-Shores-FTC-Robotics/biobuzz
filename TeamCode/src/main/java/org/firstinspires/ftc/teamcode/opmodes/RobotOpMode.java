@@ -761,6 +761,8 @@ public abstract class RobotOpMode extends OpMode {
                 || (gate != null && gate.blocked()) || robot.colorSensor.lane().present();
         emptyLight.step(System.nanoTime() / 1_000_000L, released, robot.laneEmptyByBeam(), newPiece,
                 IndicatorSubsystem.emptyArmAfterFeedS);
+        // The same empty tells the lane tracker: a piece it still counts is a ghost (ColorSensorSubsystem.emptyResetsLane).
+        if (emptyLight.white() && robot.colorSensor.lane().count() > 0) robot.colorSensor.laneEmptied();
     }
 
     /**

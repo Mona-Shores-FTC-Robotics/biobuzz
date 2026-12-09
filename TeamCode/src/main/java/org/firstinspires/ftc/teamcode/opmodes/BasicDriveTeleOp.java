@@ -368,6 +368,10 @@ public class BasicDriveTeleOp extends RobotOpMode {
     private double nectarInLaneTps;
     /** The boost in the launch speed last sent to the wheels ({@link #sendLaunchSpeed()}). */
     private double sentNectarBoostTps;
+    /** When the automatic boost comes off inside a feed: the lane's last NECTAR has left ({@link NectarBoostDrop}). */
+    private final NectarBoostDrop boostDrop = new NectarBoostDrop();
+    /** The automatic boost is off this loop because {@link #boostDrop} dropped it. */
+    private boolean boostDroppedNow;
     /** This fire hold has had its arc-refusal rumble: once per hold, however often the arc flaps. */
     private boolean arcRumbled;
     private String poseNote;
@@ -639,12 +643,20 @@ public class BasicDriveTeleOp extends RobotOpMode {
             return;
         }
         double was = sentLaunchTps;
-        sendLaunchSpeed();
+        if (boostDroppedNow && now < was && robot.feeder.state() == FeederSubsystem.State.FEED) {
+            // The NECTAR's dip is still in the wheels: the shot detector keeps it, and sees the next ball's.
+            sentNectarBoostTps = nectarBoostTps;
+            sentLaunchTps = now;
+            robot.launcher.retargetThroughDip(now);
+        } else {
+            sendLaunchSpeed();
+        }
         // Even a boost inside the at-speed tolerance is waited for before a feed starts. Not under a feed
         // already running, which would stall on it.
         if (boostMoved && robot.feeder.state() != FeederSubsystem.State.FEED) robot.launcher.rearmAtSpeed();
         log.event(String.format(Locale.US, "launcher: launch speed %.0f ticks/s, was %.0f (%s)", now, was,
-                boostMoved ? nectarBoostTps > 0.0 ? "the NECTAR boost held" : "the NECTAR boost let go"
+                boostMoved ? boostDroppedNow ? "the lane's last NECTAR is out"
+                        : nectarBoostTps > 0.0 ? "the NECTAR boost held" : "the NECTAR boost let go"
                         : "a setting changed while spinning"));
     }
 
@@ -672,13 +684,39 @@ public class BasicDriveTeleOp extends RobotOpMode {
             nectarInLane = inLane;
             nectarInLaneTps = inLaneTps;
         }
-        nectarBoostTps = boostFor(held ? LauncherSubsystem.nectarBoost(tableRangeIn) : 0.0, nectarInLane ? nectarInLaneTps : 0.0);
+        boostDroppedNow = stepBoostDrop();
+        nectarBoostTps = boostFor(held ? LauncherSubsystem.nectarBoost(tableRangeIn) : 0.0,
+                nectarInLane && !boostDroppedNow ? nectarInLaneTps : 0.0);
         if (held != nectarBoostHeld) {
             nectarBoostHeld = held;
             log.event(held ? String.format(Locale.US, "NECTAR boost held: +%.0f ticks/s, launch speed %.0f%s",
                     nectarBoostTps, launchSpeed(), nectarBoostTps > 0.0 ? "" : " (the boost is 0: the button does nothing)")
                     : String.format(Locale.US, "NECTAR boost let go: launch speed %.0f", launchSpeed()));
         }
+    }
+
+    /**
+     * One loop of {@link NectarBoostDrop}: whether the automatic boost is off this loop because the lane's last NECTAR
+     * has left in this feed. With {@code LauncherSubsystem.nectarBoostDropsAfterLast} off it never is, and the match
+     * log says where it would have been, so ordinary runs show whether the switch is worth turning on.
+     */
+    private boolean stepBoostDrop() {
+        boolean on = LauncherSubsystem.nectarBoostDropsAfterLast;
+        boostDrop.step(System.nanoTime() / 1_000_000L,
+                nectarInLane && robot.feeder.state() == FeederSubsystem.State.FEED,
+                robot.colorSensor.lane().ownNectarCount(setup.alliance()), robot.colorSensor.lane().pieceArrived(),
+                robot.launcher.averageDeficitTicksPerSecond(), LauncherSubsystem.nectarDipTicksPerSecond);
+        if (boostDrop.justDropped()) {
+            log.event(String.format(Locale.US, "NECTAR boost %s: deep dip %d of the %d NECTAR the lane counted,"
+                            + " wheels %.0f under %.0f ticks/s, +%.0f off for the rest of the feed",
+                    on ? "dropped" : "would drop (log only)", boostDrop.deepDips(), boostDrop.expected(),
+                    robot.launcher.averageDeficitTicksPerSecond(), robot.launcher.target(), nectarInLaneTps));
+        } else if (boostDrop.justBack()) {
+            log.event(String.format(Locale.US, "NECTAR boost %s: %s after the drop (the lane counted %d NECTAR)",
+                    on ? "back" : "would be back (log only)",
+                    boostDrop.pieceCameIn() ? "a piece came in" : "another deep dip", boostDrop.expected()));
+        }
+        return on && boostDrop.dropped();
     }
 
     /** The boost a launch takes: the operator's held one or the lane's automatic one, whichever is bigger; never both. Pure. */

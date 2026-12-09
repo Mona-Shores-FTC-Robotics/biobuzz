@@ -51,6 +51,50 @@ public class LaneTrackerTest {
     }
 
     @Test
+    public void emptyByTheGateBeamDropsTheGhostsAShotCountLeftBehind() {
+        // 20245, 8 Dec 2026, 22:31 at 81.7 s: PPPR held, four fired, the launcher counted two.
+        read(FAR, Piece.UNKNOWN);
+        pass(Piece.POLLEN);
+        pass(Piece.POLLEN);
+        pass(Piece.POLLEN);
+        pass(Piece.RED_NECTAR);
+        shot();
+        shot();
+        assertEquals("PR__", lane.lettersFrontToBack());
+        lane.emptied();
+        assertEquals(0, lane.count());
+        assertEquals("____", lane.lettersFrontToBack());
+        assertEquals("lane: empty by the gate beam, 2 counted piece(s) dropped (PR__)", lane.event());
+        assertEquals(2, lane.ghosts());
+        assertFalse(lane.holdsOwnNectar(org.firstinspires.ftc.teamcode.util.Alliance.RED));
+        // The next load is its own, front first, not queued behind the ghosts.
+        pass(Piece.RED_NECTAR);
+        pass(Piece.POLLEN);
+        assertEquals("RP__", lane.lettersFrontToBack());
+        assertEquals(0, lane.overflows());
+    }
+
+    @Test
+    public void emptyWithNothingCountedSaysNothing() {
+        read(FAR, Piece.UNKNOWN);
+        lane.emptied();
+        assertNull(lane.event());
+        assertEquals(0, lane.ghosts());
+    }
+
+    @Test
+    public void ownNectarIsCountedByAlliance() {
+        read(FAR, Piece.UNKNOWN);
+        pass(Piece.RED_NECTAR);
+        pass(Piece.POLLEN);
+        pass(Piece.RED_NECTAR);
+        pass(Piece.BLUE_NECTAR);
+        assertEquals(2, lane.ownNectarCount(org.firstinspires.ftc.teamcode.util.Alliance.RED));
+        assertEquals(1, lane.ownNectarCount(org.firstinspires.ftc.teamcode.util.Alliance.BLUE));
+        assertEquals(0, lane.ownNectarCount(null));
+    }
+
+    @Test
     public void theFourthPieceStaysUnderTheSensorAndTheLaneIsFull() {
         read(FAR, Piece.UNKNOWN);
         pass(Piece.POLLEN);
