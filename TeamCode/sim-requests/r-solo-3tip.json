@@ -34,9 +34,10 @@
   "metadata": {
     "AutoSource": "drafts/r-solo-3tip.pp",
     "SavedBy": "session draft for the mentor, 8 Dec 2026",
-    "SimNote": "R-Solo-3TIP draft, 9 Dec 2026: wall FLOWER, straight to SCORING_FLOWER_STAGING, a blind (Always) super FLOWER pick there (PickFlowerLaunch: the load and the FLOWER's four, 8 in one feed), then the GARDEN by the wall lane, handed over at SOLO_GARDEN_WALL; volley 4 at RIGHT from NECTAR_RIGHT_CATCH, the intake on until 27.4 s, then a CellLastSeenUp check and one LaunchAllAimed for the NECTARs. Human rolls: placeholders (24 in/s from the LOADING ZONE).",
+    "SimNote": "R-Solo-3TIP draft, 9 Dec 2026: wall FLOWER, straight to SCORING_FLOWER_STAGING, a blind (Always) super FLOWER pick there (PickFlowerLaunch: the load and the FLOWER's four, 8 in one feed), then the GARDEN by the wall lane, handed over at SOLO_GARDEN_WALL; volley 4 at RIGHT from NECTAR_RIGHT_CATCH, the intake on until 27.4 s, then a CellLastSeenUp check and one LaunchAllAimed for the NECTARs. Human rolls: placeholders (24 in/s from the LOADING ZONE). 9 Dec 2026: best case (every shot in), after the drive team scored 8 of 8 super FLOWER picks in TeleOp four times.",
     "SimBranchNote": "Run on claude/r-solo-3tip-test: the draft with the kit change that plans a hold by its time limit."
   },
   "humanAimRolls": "32.1,17,109|8,98.3|24|facing;32.1,17,109|8,98.3|24|facing",
-  "robot": "19429"
+  "robot": "19429",
+  "scenario": "best"
 }
