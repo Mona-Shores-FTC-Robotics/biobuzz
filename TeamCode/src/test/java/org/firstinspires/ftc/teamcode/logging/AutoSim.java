@@ -2864,7 +2864,13 @@ public final class AutoSim {
                         pick.start();
                     })
                     .setExecute(() -> {
-                        if (!picking[0]) return;
+                        if (!picking[0]) {
+                            // The robot stays against the FLOWER until its eight are out (FlowerVolley's shot count),
+                            // where the simulated pick backs out on its own clock: with every FLOWER pick assumed
+                            // four, the FLOWER's pieces the full lane had no room for still come in as it empties.
+                            if (lastPickFilled) sim.topUpFromFlower(body, lastPickAt[0], lastPickAt[1], 4);
+                            return;
+                        }
                         pick.execute();
                         // ...and standing still against it: a first ball let go 0.1 s before the push stopped hit the
                         // HIVE's frame in every run ("shot-hive"), which a gate that opens at contact does not do.
@@ -2895,6 +2901,10 @@ public final class AutoSim {
 
         /** Whether the running {@link #pickFlower()} has reached its FLOWER (its dwell has begun). */
         private boolean pickAtFlower;
+
+        /** Whether the last {@link #pickFlower()} was topped up from its FLOWER (every pick assumed four), and that FLOWER's place. */
+        private boolean lastPickFilled;
+        private final double[] lastPickAt = new double[2];
 
         /** {@link #pickFlowerLaunch()} ends this long after its pick with nothing more fired, seconds (FlowerVolley.quietEndMs). */
         private static final double SUPER_PICK_QUIET_S = 0.8;
@@ -2942,6 +2952,7 @@ public final class AutoSim {
                         pickFlowerAt[1] = flower.y;
                         reachedDwell[0] = false;
                         pickAtFlower = false;
+                        lastPickFilled = false;
                         intakeEnabled = true;
                         Pose from = new Pose(at[0], at[1], at[2]);
                         double turn = Math.abs(Math.IEEEremainder(at[2] - square[0].heading(), 2 * Math.PI));
@@ -2995,6 +3006,9 @@ public final class AutoSim {
                             // The roller stick (19429), or every load four (the best case): a pick that reached the FLOWER fills the lane.
                             if (reachedDwell[0]) {
                                 int more = sim.topUpFromFlower(body, pickFlowerAt[0], pickFlowerAt[1], 4);
+                                lastPickFilled = true;
+                                lastPickAt[0] = pickFlowerAt[0];
+                                lastPickAt[1] = pickFlowerAt[1];
                                 if (more > 0) pending.add("PickFlower: " + more + " more taken, "
                                         + (full ? "a full load (best case)" : BeldingCalibration.flowerPicksFull
                                         ? "a full load (FLOWER picks assumed 4 of 4)" : "the roller stick fills the lane"));

@@ -114,7 +114,7 @@
     "AutoSource": "drafts/r-solo-3tip-lean.pp",
     "SavedBy": "session draft for the mentor, 8 Dec 2026",
     "SimNote": "R-Solo-3TIP-Lean draft, 9 Dec 2026: Roll with its two protections taken out. Super FLOWER pick, straight down the lane to the GARDEN (no LOADING ZONE drive, whatever the count), gather, straight to NECTAR_RIGHT_CATCH (no sweep), volley 4 at RIGHT without the camera, the human player's two rolled NECTARs caught and fired boosted.",
-    "SimBranchNote": "Run on claude/r-solo-3tip-test, 40 seeds, realistic (Fruitport). The simulator's super FLOWER pick opens its gate at FLOWER contact with the robot still, as the robot's does."
+    "SimBranchNote": "Run on claude/r-solo-3tip-test, 40 seeds, realistic (Fruitport). The simulator's super FLOWER pick opens its gate at FLOWER contact with the robot still, and fires its load and the FLOWER's four, as the robot's does."
   },
   "humanAimRolls": "32.1,17,109|8,98.3|24|facing;32.1,17,109|8,98.3|24|facing",
   "robot": "19429"
