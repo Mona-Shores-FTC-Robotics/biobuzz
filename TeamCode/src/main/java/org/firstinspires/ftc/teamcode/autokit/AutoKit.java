@@ -250,6 +250,8 @@ public final class AutoKit {
     }
 
     private final Map<Command, Plan> plans = new IdentityHashMap<>();
+    /** Every grab card ({@link AutoRegistry#isGrab}): what one takes may grow ({@link #grantGrabSeconds}). */
+    private final Set<Command> grabCards = Collections.newSetFromMap(new IdentityHashMap<>());
     /** Every {@link #guarded} list, and the volley's plan of each whose first card is a volley. */
     private final Set<Command> guards = Collections.newSetFromMap(new IdentityHashMap<>());
     private final Map<Command, Plan> guardedVolleys = new IdentityHashMap<>();
@@ -626,6 +628,7 @@ public final class AutoKit {
                     }
                 });
         if (card != null) commandCards.put(command, card);
+        if (grab) grabCards.add(command);
         plans.put(command, registry.isVolley(name)
                 ? Plan.volley(registry.typicalSeconds(name), registry.lastPieceSeconds(name), parkedVolley)
                 : Plan.lasting(registry.typicalSeconds(name)));
@@ -679,6 +682,16 @@ public final class AutoKit {
             spotParkSeconds = parkSeconds;
             if (!Double.isNaN(guardParkSeconds)) guardParkSeconds = parkSeconds;
         }, card)));
+    }
+
+    /**
+     * Whether {@code alongside}, run beside a wait, leaves the wait's own time limit as all it takes: a
+     * registered command that is neither a volley (a feed is never cut, so it may run past the limit)
+     * nor a grab (which may ask for more time). CatchNectar beside a NECTAR hold is one.
+     */
+    private boolean holdsOnly(Command alongside) {
+        Plan plan = plans.get(alongside);
+        return plan != null && !plan.isVolley() && !grabCards.contains(alongside);
     }
 
     /** Remembers what the guard can know ahead of {@code command}: see {@link Plan}. */
@@ -786,7 +799,7 @@ public final class AutoKit {
             }
             if (chosen[0] != null) chosen[0].end(end);
         });
-        Plan plan = waitPlan(alongside, rows);
+        Plan plan = waitPlan(alongside == null || holdsOnly(alongside), rows);
         if (plan != null) return planned(plan, card);
         plan = checkPlan(rows);
         if (plan == null) return card;
@@ -849,10 +862,14 @@ public final class AutoKit {
 
     /**
      * A plain wait's plan: the earliest of its time limits. Null (no plan) for a wait with no time
-     * limit, with cards in a row or with a command alongside: what it takes is not known ahead.
+     * limit, with cards in a row, or with a command alongside that is not a plain hold
+     * ({@link #holdsOnly}): what it takes is not known ahead. A hold ("intake on until 27.5 s",
+     * CatchNectar alongside) is planned by its time limit, since its first row to fire stops what
+     * runs alongside: so a volley after it can be gone for on TIPS FIRST (9 Dec 2026: R-Solo-3TIP's
+     * NECTAR volley after volley 4 was parked away, the look-ahead stopping at the hold).
      */
-    private static Plan waitPlan(Command alongside, Row[] rows) {
-        if (alongside != null) return null;
+    private static Plan waitPlan(boolean alongsidePlanned, Row[] rows) {
+        if (!alongsidePlanned) return null;
         boolean limited = false;
         for (Row row : rows) {
             if (row.cards.length > 0) return null;
