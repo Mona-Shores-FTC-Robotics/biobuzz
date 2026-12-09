@@ -92,7 +92,7 @@ import java.util.Map;
  * only faces the HIVE; Circle shoots.
  *
  * <p>On a robot whose turret shoots well only near its forward (19429; mentor, 9 Dec 2026) the
- * TeleOp keeps a firing arc of its own ({@link TeleOpConfig#teleOpArcDeg}, 90 there, as at
+ * TeleOp keeps a firing arc of its own ({@link TeleOpConfig#teleOpArcDeg}, 85 there; 90 at
  * Fruitport): Circle in AIM turns the CELL into it ({@link ArcTurn}) and the turret holds at its
  * edge. Square there shoots anywhere instead ({@link TeleOpConfig#squareShootsAnywhere}): the same
  * press as Circle's ({@link CirclePress.Button#SQUARE}) with no arc, the turret taking the shortest
