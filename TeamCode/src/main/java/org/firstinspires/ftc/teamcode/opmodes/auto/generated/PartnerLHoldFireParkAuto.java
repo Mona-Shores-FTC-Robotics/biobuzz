@@ -63,8 +63,8 @@ public final class PartnerLHoldFireParkAuto {
                                 kit.atMatchSeconds(12)),
                         kit.command("SpinUp"),
                         kit.command("LaunchAll", 15),
-                        kit.firstOf("Parks from 22 s: stays on its start until we have left the far end",
-                                kit.atMatchSeconds(22)),
+                        kit.firstOf("Parks from 27 s: stays on its start until our NECTARs are rolled (never in the LOADING ZONE while the human player rolls)",
+                                kit.atMatchSeconds(27)),
                         kit.path("to PARTNER_PARK", toPartnerPark, 2.2)));
     }
 }

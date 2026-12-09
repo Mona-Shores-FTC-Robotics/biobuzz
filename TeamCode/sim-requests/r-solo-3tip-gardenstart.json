@@ -105,7 +105,7 @@
       "fails": "misses"
     },
     {
-      "name": "Parked right of the SCORING FLOWER, fires 4 at LEFT at 12 s, parks from 22 s (pick not biased: expect contact)",
+      "name": "Parked right of the SCORING FLOWER, fires 4 at LEFT at 12 s, parks from 27 s (pick not biased: expect contact)",
       "partner": "PartnerLHoldFireParkAuto"
     },
     {
