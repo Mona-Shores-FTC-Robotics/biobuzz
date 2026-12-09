@@ -162,12 +162,14 @@ public final class FlowerPicker extends GrabRoutine {
         public double endWallStandoffIn = 9.0;
         /**
          * An Auto's pick at a side-wall (WALL) FLOWER aims this far to the robot's right of the FLOWER's centre,
-         * inches (negative: left): its square-up, push and back-out all run on that line instead. -1.5 (mentor,
-         * 8 Dec 2026), to try on R-Solo's WALL pick: 1.5 in toward the audience wall on red (y down), the same
-         * side of the FLOWER on blue (the field turned half a turn, so y up there); 0 puts it back on the centre. The button never moves; the end-wall
-         * FLOWERs have their own number, below. The Visualizer and the simulator still draw the pick on the centre.
+         * inches (negative: left): its square-up, push and back-out all run on that line instead. On red, left is
+         * toward the audience wall (y down); the same side of the FLOWER on blue (the field turned half a turn).
+         * 0: the centre. It was set to -1.5 on 8 Dec 2026 to try on R-Solo's WALL pick, but was read through nn(),
+         * which makes a negative 0, so that offset never ran; now read signed, and back at 0 until it is tried
+         * (mentor, 9 Dec 2026). The button never moves; the end-wall FLOWERs have their own number, below. The
+         * Visualizer and the simulator still draw the pick on the centre.
          */
-        public double autoWallRightIn = -1.5;
+        public double autoWallRightIn = 0.0;
         /**
          * The same for an Auto's pick at an end-wall FLOWER (red's SCORING FLOWER, the super FLOWER pick's included):
          * inches to the robot's right of the FLOWER's centre, negative left. On red, left is away from the HIVE
@@ -667,19 +669,19 @@ public final class FlowerPicker extends GrabRoutine {
      */
     static Flower aimedAt(Flower f, boolean auto) {
         if (f == null || !auto) return f;
-        // The end-wall number is signed (left is negative), so it is not read through nn(), which makes a
-        // negative 0: only NaN and a typo past MAX_END_WALL_OFF_CENTRE_IN are stopped.
-        return FlowerFieldPoints.onSideWall(f) ? FlowerFieldPoints.shiftedRight(f, nn(push.autoWallRightIn))
-                : FlowerFieldPoints.shiftedRight(f, offCentre(push.autoEndWallRightIn));
+        // Both numbers are signed (left is negative), so neither is read through nn(), which makes a negative 0:
+        // only NaN and a typo past MAX_OFF_CENTRE_IN are stopped.
+        return FlowerFieldPoints.shiftedRight(f,
+                offCentre(FlowerFieldPoints.onSideWall(f) ? push.autoWallRightIn : push.autoEndWallRightIn));
     }
 
-    /** The furthest {@link Push#autoEndWallRightIn} moves a pick off its FLOWER's centre, either way, inches. */
-    static final double MAX_END_WALL_OFF_CENTRE_IN = 4.0;
+    /** The furthest {@link Push#autoWallRightIn} or {@link Push#autoEndWallRightIn} moves a pick off its FLOWER's centre, either way, inches. */
+    static final double MAX_OFF_CENTRE_IN = 4.0;
 
-    /** A Panels-editable signed offset: NaN reads as 0, and it is held to {@link #MAX_END_WALL_OFF_CENTRE_IN} either way. */
+    /** A Panels-editable signed offset: NaN reads as 0, and it is held to {@link #MAX_OFF_CENTRE_IN} either way. */
     static double offCentre(double in) {
         if (Double.isNaN(in)) return 0.0;
-        return Math.max(-MAX_END_WALL_OFF_CENTRE_IN, Math.min(MAX_END_WALL_OFF_CENTRE_IN, in));
+        return Math.max(-MAX_OFF_CENTRE_IN, Math.min(MAX_OFF_CENTRE_IN, in));
     }
 
     static Flower nearest(double x, double y, boolean ownHalfOnly) {
