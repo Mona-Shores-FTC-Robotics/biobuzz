@@ -132,10 +132,14 @@ public final class RobotDifferences {
                 () -> TurretSubsystem.kP = 0.008);
         differs(RobotIdentity.TEAM_19429,
                 "TeleOp firing arc 85 either side (Fruitport ran 90; mentor chose 85): the turret does not shoot well all the way"
-                        + " round, so the driver's Circle turns the CELL to 75 (the arc less arcTurnMarginDeg)"
+                        + " round, so the driver's Circle turns the CELL to 80 (the arc less 19429's arcTurnMarginDeg, below)"
                         + " and shoots, and the turret holds at the arc's edge (mentor, 9 Dec 2026; the Auto"
                         + " keeps the turret's own 180)",
                 () -> TeleOpConfig.teleOpArcDeg = 85.0);
+        differs(RobotIdentity.TEAM_19429,
+                "Arc turn margin 5, from the shared 10: with the 85 arc above, the driver's Circle turns the"
+                        + " CELL to 80 off forward (mentor, 9 Dec 2026)",
+                () -> TeleOpConfig.arcTurnMarginDeg = 5.0);
         differs(RobotIdentity.TEAM_19429,
                 "Square shoots anywhere in place of facing the HIVE: Circle as it was before the arc above,"
                         + " the turret all the way round with no turn of the robot (mentor, 9 Dec 2026)",

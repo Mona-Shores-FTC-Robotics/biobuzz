@@ -12,7 +12,7 @@ public enum Action {
     // pair is one pair of buttons (Circle and Cross, R2 and L2, ...).
     CHASSIS_AIM(Pad.DRIVER, "Shoot",
             "Shoot (hold; with the turret LOCKED, or the CELL out of the turret's reach, the robot turns to aim first;"
-                    + " on 19429 the reach is 85\u00b0 either side of forward, and the robot turns the CELL to 75\u00b0)"),
+                    + " on 19429 the reach is 85\u00b0 either side of forward, and the robot turns the CELL to 80\u00b0)"),
     FLOWER_PICK(Pad.DRIVER, "Pick FLOWER", "Pick FLOWER (hold)"),
     INTAKE(Pad.DRIVER, "Intake past full", "Intake past full (hold; the intake runs by itself until the lane is full)"),
     DRIVER_UNJAM(Pad.DRIVER, "Unjam", "Unjam (hold)"),
