@@ -44,10 +44,10 @@
   "metadata": {
     "AutoSource": "drafts/r-solo-3tip-scoop.pp",
     "SavedBy": "session draft for the mentor, 9 Dec 2026",
-    "SimNote": "R-Solo-3TIP-Scoop draft, 9 Dec 2026: Lean as far as the GARDEN gather, then off the wall to GARDEN_LOOK. TIP 2 in (the camera reads RIGHT up within 0.4 s): the GARDEN load at RIGHT from GARDEN_LOOK (50 in), then onto the audience wall at WALL_ON and straight along it to WALL_SCOOP_END, intake first, taking TIP 1's dump and the NECTARs the human player rolled to the wall, and what it took at RIGHT. RIGHT not up (TIP 2 short): the GARDEN load goes back to LEFT_AUTO_OFFSET and is fired at LEFT if it is still up. No camera to look with: the GARDEN load goes back to LEFT_AUTO_OFFSET and is fired at LEFT with no CELL check (mentor, 9 Dec 2026), so a short TIP 2 is finished and no third TIP is tried. The human player rolls each NECTAR at the foot of the audience wall as soon as its TIP earns it, no light and no timing with the robot (placeholder, not drilled). Run with the endgame guard off, as a draft's test OpMode: no park.",
+    "SimNote": "R-Solo-3TIP-Scoop draft, 9 Dec 2026: Lean as far as the super pick. Leaving it the robot turns its intake past the LOADING ZONE, and the human player, who counted the eight POLLEN into LEFT, rolls NECTAR 1 gently at it (12 in/s to a point 17 in out; never rolled if the eight did not go in). The robot stops at LANE_CHECK, 43 in down the lane and short of TIP 1's dump: a NECTAR aboard there says TIP 2 is made. Then the GARDEN gather and off the wall to GARDEN_LOOK. NECTAR aboard at the check: the load at RIGHT from GARDEN_LOOK (50 in) with no look, then onto the audience wall at WALL_ON and along it to WALL_SCOOP_END, intake first (TIP 1's dump and NECTAR 2, rolled to the foot of the wall), and what it took at RIGHT. No NECTAR at the check: the camera looks at RIGHT for 0.4 s; up, the same; not up, the load goes back to LEFT_AUTO_OFFSET and is fired at LEFT if it is still up. No NECTAR and no camera: back to LEFT_AUTO_OFFSET and fired with no CELL check (mentor, 9 Dec 2026). The rolls are placeholders, not drilled. Run with the endgame guard off, as a draft's test OpMode: no park.",
     "SimBranchNote": "Run on claude/sim-times-match-logs. Best case, 20245."
   },
-  "humanAimRolls": "30,12,270|8,98.3|28||4;34,12,270|8,98.3|28",
+  "humanAimRolls": "25,95|8,98.3|12|counted;34,12,270|8,98.3|28",
   "robot": "20245",
   "scenario": "best",
   "guard": false
