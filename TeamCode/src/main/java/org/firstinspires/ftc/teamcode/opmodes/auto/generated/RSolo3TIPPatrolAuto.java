@@ -21,7 +21,7 @@ public final class RSolo3TIPPatrolAuto {
     public static final String SOURCE = "r-solo-3tip-patrol.pp";
 
     /** When the .pp was saved, Michigan time (empty if unknown); the OpMode's name on the Driver Station ends with it. */
-    public static final String SAVED = "12-09|7:08AM";
+    public static final String SAVED = "12-09|7:15AM";
 
     /** Registered robot commands this Auto uses; checked when the OpMode initialises. */
     public static final String[] COMMANDS = {"CallNectar", "CatchNectar", "GardenGather", "LaunchAll", "LaunchAllAimed", "PickFlower", "PickFlowerLaunch", "SpinUp"};
@@ -167,8 +167,8 @@ public final class RSolo3TIPPatrolAuto {
                                                         kit.when("Always").then(
                                                                 kit.commandAwayFromPark("LaunchAllAimed"),
                                                                 kit.command("CallNectar"),
-                                                                kit.firstOf("Hold for the human player's NECTARs, intake on: until the first is in, at most 1.5 s (with the feed held open they are already out); then the patrol", kit.command("CatchNectar"),
-                                                                        kit.afterMs(1500).then(
+                                                                kit.firstOf("Hold for the human player's NECTARs, intake on: no wait (LaunchCards.holdFeedForNectarS on: the volley's own feed has already waited for them and fired them); one still in the lane is fired first, then the patrol", kit.command("CatchNectar"),
+                                                                        kit.afterMs(100).then(
                                                                                 kit.guarded("Timed out", patrolEndToRightParkWallPath, 2.9,
                                                                                         kit.path("NECTAR_RIGHT_CATCH to PATROL_END (onto the audience wall, then along it intake first)", nectarRightCatchToPatrolEndOntoTheAudienceWallThenAlongItIntakeFirst, 1.5),
                                                                                         kit.firstOf("Bonus volley at RIGHT: whatever the patrol took in (TIP 1's spill), no camera",
