@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "timestamp": "2026-12-09T03:29:17.000Z",
+  "timestamp": "2026-12-09T03:56:16.000Z",
   "startPoint": {
     "x": 55.6,
     "y": 7.7,
@@ -1269,6 +1269,82 @@
           ]
         }
       }
+    },
+    {
+      "id": "link-3tip-4",
+      "name": "Link (never driven)",
+      "color": "#6b7280",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 32.1,
+        "y": 17
+      },
+      "controlPoints": [],
+      "heading": {
+        "type": "constant",
+        "degrees": 109
+      }
+    },
+    {
+      "id": "line-3tip-right-park-3",
+      "color": "#b07aa1",
+      "name": "NECTAR_RIGHT_CATCH to RIGHT_PARK_WALL",
+      "locked": false,
+      "waitBeforeMs": 0,
+      "waitAfterMs": 0,
+      "waitBeforeName": "",
+      "waitAfterName": "",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 14.5,
+        "y": 92.5
+      },
+      "controlPoints": [
+        {
+          "x": 30,
+          "y": 40
+        },
+        {
+          "x": 16,
+          "y": 62
+        },
+        {
+          "x": 14,
+          "y": 72
+        }
+      ],
+      "heading": {
+        "type": "piecewise",
+        "startDeg": 109,
+        "endDeg": 270,
+        "degrees": 0,
+        "reverse": false,
+        "piecewiseHeading": {
+          "segments": [
+            {
+              "startProgress": 0,
+              "endProgress": 0.5,
+              "interpolationType": "linear",
+              "reversed": false,
+              "continueFromPrevious": false,
+              "parameters": {
+                "startDeg": 109,
+                "endDeg": 270
+              }
+            },
+            {
+              "startProgress": 0.5,
+              "endProgress": 1,
+              "interpolationType": "constant",
+              "reversed": false,
+              "continueFromPrevious": false,
+              "parameters": {
+                "degrees": 270
+              }
+            }
+          ]
+        }
+      }
     }
   ],
   "shapes": [
@@ -1666,7 +1742,8 @@
       "l-aim-park-4": "RIGHT_PARK_WALL",
       "l-aim-to-right-hive": "RIGHT_AUTO_HIVE",
       "line-mw2h249b-qfhry3": "RIGHT_PARK_WALL",
-      "line-mwdn0a01-rspfb": "RIGHT_PARK_WALL"
+      "line-mwdn0a01-rspfb": "RIGHT_PARK_WALL",
+      "line-3tip-right-park-3": "RIGHT_PARK_WALL"
     },
     "cards": [
       {
@@ -1785,68 +1862,58 @@
                                 "name": "LaunchAllAimed"
                               },
                               {
-                                "id": "c-3tip-call-2",
+                                "id": "c-3tip-call",
                                 "kind": "action",
                                 "name": "CallNectar"
                               },
                               {
-                                "id": "c-3tip-hold-1",
+                                "id": "c-3tip-hold",
                                 "kind": "firstOf",
-                                "label": "NECTAR 1 at RIGHT: hold until it is in, at most 4 s",
+                                "label": "Catch both NECTARs: intake on until 27.5 s",
                                 "alongside": "CatchNectar",
                                 "rows": [
                                   {
-                                    "afterMs": 4000,
+                                    "afterMs": 27500,
+                                    "matchClock": true,
                                     "cards": []
-                                  },
-                                  {
-                                    "when": [
-                                      "NectarIn"
-                                    ],
-                                    "cards": [
-                                      {
-                                        "id": "c-3tip-fire-1",
-                                        "kind": "action",
-                                        "name": "LaunchOneAimed"
-                                      }
-                                    ]
                                   }
                                 ]
                               },
                               {
-                                "id": "c-3tip-call-3",
-                                "kind": "action",
-                                "name": "CallNectar"
-                              },
-                              {
-                                "id": "c-3tip-hold-2",
+                                "id": "c-3tip-nectar-check",
                                 "kind": "firstOf",
-                                "label": "NECTAR 2 at RIGHT: hold until it is in, at most 4 s",
-                                "alongside": "CatchNectar",
+                                "label": "RIGHT still up? (fire the NECTARs at RIGHT)",
                                 "rows": [
                                   {
-                                    "afterMs": 4000,
-                                    "cards": []
-                                  },
-                                  {
                                     "when": [
-                                      "NectarIn"
+                                      "CellLastSeenUp"
                                     ],
                                     "cards": [
                                       {
-                                        "id": "c-3tip-fire-2",
+                                        "id": "c-3tip-nectar-volley",
                                         "kind": "action",
-                                        "name": "LaunchOneAimed"
+                                        "name": "LaunchAllAimed"
+                                      },
+                                      {
+                                        "id": "c-3tip-park",
+                                        "kind": "path",
+                                        "lineId": "line-3tip-right-park",
+                                        "park": true
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "afterMs": 750,
+                                    "cards": [
+                                      {
+                                        "id": "c-3tip-park-3",
+                                        "kind": "path",
+                                        "lineId": "line-3tip-right-park-3",
+                                        "park": true
                                       }
                                     ]
                                   }
                                 ]
-                              },
-                              {
-                                "id": "c-3tip-park",
-                                "kind": "path",
-                                "lineId": "line-3tip-right-park",
-                                "park": true
                               }
                             ]
                           },
@@ -1942,7 +2009,8 @@
       "link-s5",
       "link-3tip-1",
       "link-3tip-2",
-      "link-3tip-3"
+      "link-3tip-3",
+      "link-3tip-4"
     ],
     "parkFrom": {
       "c-mw0be8id-e596r": "line-mw0cnl7i-qkksz9",
