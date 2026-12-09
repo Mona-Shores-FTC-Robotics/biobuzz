@@ -177,7 +177,7 @@ public final class FlowerPicker extends GrabRoutine {
          * the centre); the same side on blue, the field turned half a turn. 0, the centre, until a run on the
          * robot shows a pick off the centre fires about as many as one on it. The one offset to try is -2, judged
          * against the centred pick's average, not against 8 (mentor, 9 Dec 2026: -3 and -4 are too far off to
-         * work; {@code doc/robot-todo.md} row 15).
+         * work; {@code doc/robot-todo.md} row 17).
          */
         public double autoEndWallRightIn = 0.0;
         /**
