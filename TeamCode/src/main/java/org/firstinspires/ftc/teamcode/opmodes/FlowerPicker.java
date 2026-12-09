@@ -85,9 +85,9 @@ public final class FlowerPicker extends GrabRoutine {
          * Either way it waits until the robot's centre is this much further from the FLOWER's centre
          * than the nearest the push got (never nearer than {@link FlowerPicker#contactStandoffIn(Flower)}), so it never
          * swings up while still in the FLOWER, however deep the push aimed or how short it stopped.
-         * 13, 19429's from 4 Dec 2026 (was 10), on both robots from 6 Dec 2026 (mentor).
+         * 6 on both robots from 9 Dec 2026 (mentor; was 13 from 6 Dec 2026, 19429's from 4 Dec 2026).
          */
-        public double retractAfterBackIn = 13.0;
+        public double retractAfterBackIn = 6.0;
         /**
          * The same in an Auto's {@code PickFlower}, inches: the stick stays down this much further out
          * than the nearest the push got, on the back-out and into the Auto's next drive, so a piece
@@ -319,7 +319,7 @@ public final class FlowerPicker extends GrabRoutine {
          * ended, inches, still rolling; the Auto's next drive or the driver has it from there. 10 is
          * where the stick is clear of the FLOWER, so the robot is never handed over with the stick still in
          * it (it was 6 with the stick lifting at 6, until 1 Dec 2026); the stick may stay down further
-         * ({@link Stick#retractAfterBackIn} 13, 14 in an Auto, from 6 Dec 2026) to catch a late piece, and
+         * ({@link Stick#retractAfterBackIn}, 16 in an Auto) to catch a late piece, and
          * lifts on its own in the next drive. Go lower only once the stick's reach is measured.
          * 0 backs all the way, as MASTER does.
          */
