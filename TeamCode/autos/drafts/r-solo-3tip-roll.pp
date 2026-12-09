@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "timestamp": "2026-12-09T07:19:18.000Z",
+  "timestamp": "2026-12-09T07:29:12.000Z",
   "startPoint": {
     "x": 55.6,
     "y": 7.7,
@@ -2588,6 +2588,6 @@
       "SCORING_FLOWER_STAGING",
       "WALL_FLOWER_STAGING"
     ],
-    "exportName": "R-Solo-3TIP"
+    "exportName": "R-Solo-3TIP-Roll"
   }
 }
