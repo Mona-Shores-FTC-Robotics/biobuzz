@@ -304,6 +304,22 @@ public final class TeleOpConfig {
     public static double squareSearchTurn = 0.3;
 
     /**
+     * Square: a new camera frame moves the heading the robot faces only when it disagrees with it by
+     * more than this, degrees ({@link HiveFace}). Why (mentor, 9 Dec 2026: the robot wiggled after Square
+     * was held, "it has to be rock solid for the shot"): the bearing jitters by about a degree from frame to
+     * frame, and steering on every frame kept the robot moving. The turret aims the last degrees. 2 is a
+     * starting point, <b>not measured</b>. Clamped to [0, 10]; NaN is 2.
+     */
+    public static double squareReaimDeg = 2.0;
+
+    /**
+     * Square feeds only while the robot turns slower than this, degrees a second, and has settled on the
+     * CELL ({@link HiveFace}): a shot from a turning chassis is not a steady shot. 10 is a starting point,
+     * <b>not measured</b>. 0 or NaN: no limit on the turn rate (settled still applies).
+     */
+    public static double squareFeedMaxTurnDegPerSec = 10.0;
+
+    /**
      * A drive stick already off centre when the FLOWER pick or the GARDEN gather is pressed
      * does not cancel the press until it has been centred once, or has stayed off centre this many
      * seconds after the press ({@link FreshSticks}); a stick moved after the press cancels at once,

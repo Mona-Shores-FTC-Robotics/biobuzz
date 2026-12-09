@@ -253,6 +253,9 @@ public class BasicDriveTeleOp extends RobotOpMode {
     private boolean squareHeld;
     /** This loop's Square turn, degrees, + left; NaN when Square is up. */
     private double squareTurnDeg = Double.NaN;
+    /** The heading over the last loops, so Square reads each camera frame against the heading it was taken at. */
+    private final org.firstinspires.ftc.teamcode.util.HeadingHistory headingHistory =
+            new org.firstinspires.ftc.teamcode.util.HeadingHistory(64);
     /**
      * The camera has a fresh range to the CELL the turret aims at, from two or more of its tags
      * ({@link TurretAimer#aimsFromCamera}): what a Square shot waits for.
@@ -1369,8 +1372,11 @@ public class BasicDriveTeleOp extends RobotOpMode {
         }
         boolean headingOk = robot.drive.hasHeading() && robot.drive.pinpointTrust() != PinpointTrust.State.FAULTED;
         double headingDeg = headingOk ? Math.toDegrees(robot.drive.heading()) : Double.NaN;
-        squareTurnDeg = hiveFace.update(held, cameraDeg, odometryDeg, headingDeg, nowS, squareFaceOffsetDeg(),
-                0.5 * TeleOpConfig.aimToleranceDeg, squareSearchAfterS(), squareSearchSpanDeg());
+        headingHistory.record(System.nanoTime(), headingDeg);
+        double cameraHeadingDeg = sighting == null ? Double.NaN : headingHistory.at(sighting.captureTimeNs());
+        squareTurnDeg = hiveFace.update(held, cameraDeg, cameraHeadingDeg, odometryDeg, headingDeg, nowS,
+                squareFaceOffsetDeg(), 0.5 * TeleOpConfig.aimToleranceDeg, TeleOpConfig.aimToleranceDeg,
+                squareReaimDeg(), squareSearchAfterS(), squareSearchSpanDeg());
         if (held && !squareHeld) {
             squareSinceS = nowS;
             squareFed = false;
@@ -1392,6 +1398,8 @@ public class BasicDriveTeleOp extends RobotOpMode {
         squareHeld = held;
         if (held && robot.feeder.state() == FeederSubsystem.State.FEED) squareFed = true;
         log.put("/Controls/SquareTurnDeg", squareTurnDeg);
+        log.put("/Controls/SquareErrorDeg", hiveFace.errorDeg());
+        log.put("/Controls/SquareSettled", hiveFace.settled() ? 1 : 0);
         log.put("/Controls/SquareSource", hiveFace.source().ordinal());
         log.put("/Controls/SquareCameraRange", squareCameraRange ? 1 : 0);
     }
@@ -1732,7 +1740,7 @@ public class BasicDriveTeleOp extends RobotOpMode {
         // Square: only on the camera's range, with the turret on the CELL and at launch speed (HiveFace).
         if (squareFires) {
             open = open && HiveFace.mayFeed(squareShoots(), squareCameraRange,
-                    gates.verdict(FireGates.Gate.AIM_ON_TARGET) == FireGates.Verdict.PASS, speedOk);
+                    gates.verdict(FireGates.Gate.AIM_ON_TARGET) == FireGates.Verdict.PASS, speedOk, squareSteady());
         }
         // Circle alone in LOCKED: the feed waits until the robot is on the CELL and at speed.
         if (circleAimShot()) {
@@ -2176,6 +2184,24 @@ public class BasicDriveTeleOp extends RobotOpMode {
      */
     private static double unitRange(double value) {
         return value > 0.0 ? Math.min(value, 1.0) : 0.0;
+    }
+
+    /**
+     * Square's robot is steady enough to shoot: settled on the CELL ({@link HiveFace#settled}) and turning
+     * slower than {@link TeleOpConfig#squareFeedMaxTurnDegPerSec}. An unknown turn rate (no Pinpoint) does
+     * not hold it back.
+     */
+    private boolean squareSteady() {
+        double rate = robot.drive.odometryTurnRadPerSec();
+        double max = TeleOpConfig.squareFeedMaxTurnDegPerSec;
+        boolean slow = Double.isNaN(rate) || !(max > 0.0) || Math.abs(Math.toDegrees(rate)) <= max;
+        return hiveFace.settled() && slow;
+    }
+
+    /** {@link TeleOpConfig#squareReaimDeg}, guarded: [0, 10]°, NaN is 2. */
+    static double squareReaimDeg() {
+        double v = TeleOpConfig.squareReaimDeg;
+        return Double.isNaN(v) ? 2.0 : Math.max(0.0, Math.min(10.0, v));
     }
 
     /** {@link TeleOpConfig#squareFaceOffsetDeg}, guarded: [-30, 30]°, NaN is 0. */
