@@ -175,7 +175,8 @@ public final class FlowerPicker extends GrabRoutine {
          * inches to the robot's right of the FLOWER's centre, negative left. On red, left is away from the HIVE
          * and from a partner still on LEFT_START (whose frame's near edge is 1.3 in inside ours with the pick on
          * the centre); the same side on blue, the field turned half a turn. 0, the centre, until a run on the
-         * robot shows how far off the centre a pick still takes its four (mentor, 9 Dec 2026: try about -1).
+         * robot shows a pick still takes its four off the centre. The one offset to try is -2 (mentor, 9 Dec 2026:
+         * -3 and -4 are too far off to work; {@code doc/robot-todo.md} row 15).
          */
         public double autoEndWallRightIn = 0.0;
         /**
