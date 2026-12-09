@@ -2454,6 +2454,10 @@ public final class AutoSim {
                     // The robot's grabs (master's AutoRegistration, typical times and all): the endgame guard never
                     // cuts one, and does not start one unless it and the park fit.
                     .grab("PickFlower", typical("PICK_FLOWER", AutoRegistration.PICK_FLOWER_TYPICAL_S), this::pickFlower)
+                    // The robot's PickFlowerLaunch (the super FLOWER pick, SuperFlowerPick): the pick, streaming the
+                    // load and the FLOWER's pieces as they come in, a volley with master's planned times.
+                    .volley("PickFlowerLaunch", AutoRegistration.PICK_FLOWER_LAUNCH_TYPICAL_S,
+                            AutoRegistration.PICK_FLOWER_LAUNCH_LAST_PIECE_S, this::pickFlowerLaunch)
                     .grab("GardenGather", typical("GARDEN_GATHER", AutoRegistration.GARDEN_GATHER_TYPICAL_S), this::gardenGather)
                     // A row of loose pieces on the tiles ahead (a partner's preloads left for us, doc/three-tips.md):
                     // sim only, the robot has no such card.
@@ -2463,6 +2467,7 @@ public final class AutoSim {
                     // (AutoRegistration.PLACEHOLDERS): only the simulator runs it.
                     .grab("PickNectar", typical("PICK_NECTAR", AutoRegistration.PICK_NECTAR_TYPICAL_S), this::pickNectar)
                     .trigger("IntakeFull", this::fullSensed)
+                    .trigger("SuperPickAll", () -> superPickAll)
                     // The robot's NectarIn: the lane holds a NECTAR of our own alliance.
                     .trigger("NectarIn", () -> {
                         FieldSim.Kind ours = alliance == Alliance.BLUE ? FieldSim.Kind.BLUE_NECTAR : FieldSim.Kind.RED_NECTAR;
@@ -2831,6 +2836,54 @@ public final class AutoSim {
             return FlowerPicker.routine == FlowerPicker.Routine.MASTER && emptyMs > 0
                     && body.stored.size() <= heldAtStart && now - dwellFrom >= emptyMs / 1000.0;
         }
+
+        /**
+         * The robot's {@code PickFlowerLaunch}: {@link #pickFlower()} with the launcher streaming (as {@code StreamOn})
+         * from the card's start, so the load goes while the FLOWER's pieces come in behind it; it ends once the pick has
+         * backed out and the lane is empty, or {@link #SUPER_PICK_QUIET_S} after the pick with nothing more fired.
+         */
+        private Command pickFlowerLaunch() {
+            final Command pick = pickFlower();
+            final boolean[] picking = new boolean[1];
+            final double[] pickEndedAt = new double[1];
+            final int[] storedAtPickEnd = new int[1];
+            final int[] firedAtStart = new int[1];
+            return new CommandBuilder()
+                    .setStart(() -> {
+                        superPickAll = false;
+                        firedAtStart[0] = shotsFired;
+                        spinUp();
+                        fireStepBegins();
+                        streaming = true;
+                        nextShotAt = Math.max(nextShotAt, now);
+                        picking[0] = true;
+                        pick.start();
+                    })
+                    .setExecute(() -> {
+                        if (!picking[0]) return;
+                        pick.execute();
+                        if (pick.done()) {
+                            pick.end(EndCondition.NATURALLY);
+                            picking[0] = false;
+                            pickEndedAt[0] = now;
+                            storedAtPickEnd[0] = body.stored.size();
+                        }
+                    })
+                    .setDone(() -> !picking[0] && (body.stored.isEmpty()
+                            || now - pickEndedAt[0] >= SUPER_PICK_QUIET_S && body.stored.size() >= storedAtPickEnd[0]))
+                    .setEnd(end -> {
+                        if (picking[0]) pick.end(end);
+                        picking[0] = false;
+                        streaming = false;
+                        superPickAll = shotsFired - firedAtStart[0] >= 8;
+                    });
+        }
+
+        /** The robot's {@code SuperPickAll}: the last {@link #pickFlowerLaunch()} fired its eight. */
+        private boolean superPickAll;
+
+        /** {@link #pickFlowerLaunch()} ends this long after its pick with nothing more fired, seconds (FlowerVolley.quietEndMs). */
+        private static final double SUPER_PICK_QUIET_S = 0.8;
 
         private Command pickFlower() {
             final Pose[] square = new Pose[1];

@@ -7,6 +7,8 @@ import org.firstinspires.ftc.teamcode.Robot;
 import org.firstinspires.ftc.teamcode.localization.FlowerFieldPoints;
 import org.firstinspires.ftc.teamcode.localization.FlowerFieldPoints.Flower;
 import org.firstinspires.ftc.teamcode.localization.HiveFieldPoints;
+import org.firstinspires.ftc.teamcode.subsystems.BeamBreak;
+import org.firstinspires.ftc.teamcode.subsystems.BeamBreakSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.LaunchSpeedTable;
 import org.firstinspires.ftc.teamcode.subsystems.LauncherSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.TurretAim;
@@ -20,8 +22,11 @@ import java.util.Locale;
 import java.util.function.Consumer;
 
 /**
- * <b>Shelved (mentor, 18 Nov 2026): no OpMode runs it,</b> since the turret cannot shoot back over the robot.
- * Kept, with its test, in case that changes.
+ * <b>An Auto's {@code PickFlowerLaunch}, the super FLOWER pick (mentor, 9 Dec 2026):</b> run by
+ * {@code opmodes.auto.SuperFlowerPick}, which aims the turret ({@code AimedVolley}) and keeps the feeder feeding while
+ * {@link #feeding()}. Shelved from 18 Nov 2026 while the turret could not shoot back over the robot; both robots'
+ * turrets now turn 180 each side. The staying pick's intake obeys the full lane ({@code FlowerPicker.ignoresFull}),
+ * as the TeleOp's does, so the load aboard takes no fifth until the feed empties the lane.
  *
  * <p>The FLOWER 8-shot: a robot that arrives at a FLOWER with a load fires it from the FLOWER while
  * the stick and the intake bring the FLOWER's pieces in behind it, so eight go up in one feed with
@@ -40,8 +45,10 @@ import java.util.function.Consumer;
  * about 80° off square, which no shot makes; {@link #start} refuses it.
  *
  * <p><b>G407 (four pieces at most) is the open question.</b> A FLOWER piece
- * that comes in while all four of the load are still aboard is a fifth. So the gate opens as the
- * push starts ({@link #feedStart}), about as long before contact as the first ball takes to leave,
+ * that comes in while all four of the load are still aboard is a fifth. The intake is held by the full
+ * lane until the feed starts emptying it ({@code FlowerPicker.ignoresFull}), and the gate opens once the
+ * robot is against the FLOWER ({@link #feedStart} CONTACT, as the drive team's TeleOp super pick; PUSH
+ * opens it as the push starts, about as long before contact as the first ball takes to leave),
  * and the match log says for each run when each shot left against when the robot touched the
  * FLOWER, and how many times the lane's count went past four ({@code LaneTracker.overflows()}).
  * Film it: the film, not the count, decides whether a fifth piece was ever in the robot.
@@ -62,8 +69,12 @@ public final class FlowerVolley {
         CONTACT
     }
 
-    /** When the gate may open; see {@link FeedStart}. A cleared Panels field is {@code PUSH}. */
-    public static FeedStart feedStart = FeedStart.PUSH;
+    /**
+     * When the gate may open; see {@link FeedStart}. A cleared Panels field is {@code PUSH}. {@code CONTACT} since
+     * 9 Dec 2026 (mentor): the drive team's TeleOp super pick fires once the robot is fully engaged against the FLOWER,
+     * 4 aboard, and shoots 8 in a row.
+     */
+    public static FeedStart feedStart = FeedStart.CONTACT;
     /** The feed ends once the launcher has counted this many shots since the gate opened. 0 or NaN: off. */
     public static double endAfterShots = 8;
     /**
@@ -74,9 +85,28 @@ public final class FlowerVolley {
     /**
      * At the FLOWER, the feed ends when no shot has been counted for this long, ms: the FLOWER gave
      * fewer than four, and waiting out {@link #feedCapS} would be time lost. Not before the robot
-     * has been against the FLOWER this long either. 0: off.
+     * has been against the FLOWER this long either. 0: off. 800: the longest gap between two counted
+     * shots of a full eight was 0.46 s (20245, 9 Dec 2026, R-Solo-3TIP 00-04-24, one ball of the eight
+     * not counted), and at 1500 the robot sat 1.5 s at the FLOWER after its last ball. 1200 from 9 Dec 2026 evening:
+     * the wheels count under (1 of about 3 balls in 20245's Lean run, 17:48), so two missed in a row is a 0.9 s gap.
+     * 1500 again the same evening (mentor): at 1200 the 17:54 Lean run left with seven fired and no TIP, and 1500 is
+     * the value that fired eight on 9 Dec 00:04. A ball at the gate beam or the entrance sensor also holds the pick.
      */
     public static double quietEndMs = 1500;
+    /**
+     * Until the first shot is counted, {@link #quietEndMs} is at least this, ms: the first ball takes longer to
+     * register than the gap between two (0.75 and 0.85 s after the gate on 20245, 9 Dec 2026 evening). At 800 the
+     * 17:48 Lean run's super pick ended "no more shots" 0.85 s after its gate opened, in the same loop as its first
+     * counted shot, and drove off with a full lane.
+     */
+    public static double firstShotWithinMs = 2000;
+    /**
+     * A full count is believed: an Auto whose super FLOWER pick counted all eight ({@code SuperPickAll}) skips its
+     * drive through the LOADING ZONE. Off: the count is never called full, so such an Auto always drives through
+     * the zone. That is how to try the NECTAR leg on the field (set a NECTAR down on the drop mark and run), and
+     * the switch for a day the count is not to be trusted.
+     */
+    public static boolean trustFullCount = true;
     /**
      * The gate opens once the launcher is at speed and the turret is within {@link #aimToleranceDeg};
      * if that has not happened this long after it first could, ms, it opens anyway and the log says
@@ -256,11 +286,30 @@ public final class FlowerVolley {
                 shotsSeen = shots;
                 lastShotNs = now;
             }
+            // A ball still on its way counts as a shot coming: one at the gate beam behind the gate (the gate is open,
+            // so it is passing), or a piece at the entrance sensor (the FLOWER's next). The wheels count under, and
+            // 20245's Lean run of 9 Dec 2026 17:54 left on "no more shots" 1.2 s after its 5th counted shot with the
+            // FLOWER's last ball still to come: seven at LEFT, no TIP, the eighth swallowed on the way out.
+            BeamBreak gateBeam = BeamBreakSubsystem.throatBehindGate ? robot.beams.throat() : null;
+            if ((gateBeam != null && gateBeam.blocked()) || robot.colorSensor.lane().present()) lastShotNs = now;
         }
         if (picker.finished()) end(now);
     }
 
     /** Whether the gate is open now: Basic Drive keeps the feeder feeding while it is. */
+    /** Shots counted in the volley under way, or in the last one once it is over; 0 before the first. */
+    public int shotsCounted() {
+        return shotsSeen;
+    }
+
+    /**
+     * Whether that count has reached the volley's full number ({@link #endAfterShots}, eight): an Auto's
+     * {@code SuperPickAll}. Never with {@link #trustFullCount} off.
+     */
+    public boolean countedAll() {
+        return trustFullCount && endAfterShots >= 1 && shotsSeen >= endAfterShots;
+    }
+
     public boolean feeding() {
         return !ended && fedNs != 0 && !gateClosed;
     }
@@ -368,7 +417,9 @@ public final class FlowerVolley {
         if (!fed) return null;
         if (endAfterShots >= 1 && shots >= endAfterShots) return shots + " shots counted";
         if (fedForS >= feedCapS) return "the feed's cap";
-        if (quietEndMs > 0 && atFlowerMs >= quietEndMs && sinceShotMs >= quietEndMs) return "no more shots";
+        // No shot counted yet: the first ball takes longer than the gap between two, so the quiet end waits longer.
+        double quietMs = quietEndMs > 0 && shots == 0 ? Math.max(quietEndMs, firstShotWithinMs) : quietEndMs;
+        if (quietMs > 0 && atFlowerMs >= quietMs && sinceShotMs >= quietMs) return "no more shots";
         return null;
     }
 

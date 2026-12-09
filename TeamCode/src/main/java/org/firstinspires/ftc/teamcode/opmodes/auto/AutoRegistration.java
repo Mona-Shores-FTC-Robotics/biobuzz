@@ -235,6 +235,21 @@ public final class AutoRegistration {
     public static final double GARDEN_GATHER_TYPICAL_S = 3.0;
 
     /**
+     * {@code PickFlowerLaunch} (the super FLOWER pick, {@link SuperFlowerPick}) from its card's start to its last ball
+     * out, seconds. Measured once (20245, 9 Dec 2026, R-Solo-3TIP 00-04-24): the push to the FLOWER 0.75, the gate
+     * 0.55 after contact, the eighth ball 2.8 after the gate (seven counted by 2.63, about 0.3 apart): 4.1. The
+     * turret now aims on the drive in, which should take most of the 0.55 off; the number stays at the measured
+     * one until a run shows it.
+     */
+    public static final double PICK_FLOWER_LAUNCH_LAST_PIECE_S = 4.1;
+    /**
+     * {@code PickFlowerLaunch}'s whole card, seconds: its last piece out, the quiet wait that ends the feed
+     * ({@code FlowerVolley.quietEndMs}, 0.8) and the back-out (about 0.6). That run's card was 6.14 with the
+     * quiet wait at 1.5.
+     */
+    public static final double PICK_FLOWER_LAUNCH_TYPICAL_S = 5.5;
+
+    /**
      * The TIP lag a partner wait allows: seconds from the partner's last ball leaving its launcher to
      * our camera reading the CELL up, added to the partner's last shot
      * ({@link #partnerWaitUntilS}). It is a give-up limit, not a prediction: the wait ends the moment
@@ -302,10 +317,15 @@ public final class AutoRegistration {
                         // (LaunchCards.callNectarAtShot; mentor, 7 Dec 2026, L-NoCross).
                         .onCallNectar(() -> robot.indicator.nectarCue(true));
         final AutoRegistry registry = new AutoRegistry();
+        // The super FLOWER pick's gate (SuperFlowerPick): open while its eight are fed.
+        final boolean[] superPickFeeding = new boolean[1];
+        // SuperPickAll: the last super FLOWER pick counted all eight.
+        final boolean[] superPickAll = new boolean[1];
         return registry
                 // A step's time limit never cuts a feed: it guards the wait for spin-up only, and the
-                // feed runs LaunchCards' set time (one number to tune, not one per step).
-                .holdTimeLimitsWhile(() -> launch != null && launch.feeding())
+                // feed runs LaunchCards' set time (one number to tune, not one per step). The super
+                // FLOWER pick's feed is held the same way.
+                .holdTimeLimitsWhile(() -> launch != null && launch.feeding() || superPickFeeding[0])
                 // Each volley hears whether a CallNectar is drawn right after it (AutoKit), so it can call the
                 // NECTAR itself at its Nth ball and boost a ball past its count (LaunchCards).
                 .onVolleyCallsNectar(on -> {
@@ -341,6 +361,15 @@ public final class AutoRegistration {
                 // (FlowerPicker.Retry, registry.grantGrabSeconds).
                 .grab("PickFlower", PICK_FLOWER_TYPICAL_S, () -> FlowerPicker.command(robot, note, registry::grantGrabSeconds),
                         robot == null ? null : FlowerPicker.approach(robot, note))
+                // ---- real: the super FLOWER pick (mentor, 9 Dec 2026), the Visualizer's "Pick+launch": from the
+                // SCORING FLOWER's pick spot with a load aboard, the pick stays against the FLOWER while the turret
+                // fires the load and the FLOWER's four stream in behind it, eight in one feed, then backs out
+                // (SuperFlowerPick, FlowerVolley). A volley, so the endgame guard plans it and goes for it when its
+                // last piece is out by 30 s. The drive before it lowers the stick on the way in, the intake obeying
+                // the full lane (FlowerPicker.approachKeepingFull), so the load aboard takes no fifth, and aims the turret.
+                .volley("PickFlowerLaunch", PICK_FLOWER_LAUNCH_TYPICAL_S, PICK_FLOWER_LAUNCH_LAST_PIECE_S,
+                        () -> SuperFlowerPick.command(robot, setup, matchSeconds, note, superPickFeeding, superPickAll),
+                        robot == null ? null : SuperFlowerPick.approach(robot, setup, matchSeconds, note))
                 // ---- real: the GARDEN gather, the same routine as the driver's GARDEN gather button. It drives in
                 // onto the side wall from wherever the card is called, down it into the corner and back to where
                 // the press ended (GrabRoutine's contract), the FLOWER stick up and the corner wheels raking. No approach.
@@ -371,6 +400,11 @@ public final class AutoRegistration {
                 // ---- real: the lane holds a NECTAR of our own alliance (the entrance colour sensor's class).
                 .trigger("NectarIn", () -> robot != null && setup != null
                         && ownNectarHeld(robot.colorSensor.lane(), setup.alliance()))
+                // ---- real: the last super FLOWER pick (PickFlowerLaunch) counted all eight of its shots, so the
+                // Auto need not go looking for the human player's NECTAR that covers a short one (mentor, 9 Dec
+                // 2026: if we see 8 we shot 8). The count misses a ball now and then, and never invents one, so
+                // false only costs the detour. False until a super pick has ended.
+                .trigger("SuperPickAll", () -> superPickAll[0])
                 // ---- real: the camera, through our HIVE's tracker. See the class comment.
                 .trigger("LeftCellUp", () -> cellUp(ourHive(robot, setup), true))
                 .trigger("RightCellUp", () -> cellUp(ourHive(robot, setup), false))
