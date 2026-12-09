@@ -1,0 +1,41 @@
+{
+  "pp": "TeamCode/autos/drafts/r-solo-3tip-patrol.pp",
+  "spec": "RSolo3TIPPatrolAuto",
+  "design": "19429",
+  "partnerDesign": null,
+  "partnerSpeed": null,
+  "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "partnerSeeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "alliance": "RED",
+  "calibration": "fruitport",
+  "partners": [
+    {
+      "name": "Park late (corner, parks at 25.5 s)",
+      "partner": "PartnerCornerParkLateAuto"
+    }
+  ],
+  "metadata": {
+    "AutoSource": "drafts/r-solo-3tip-patrol.pp",
+    "SavedBy": "session draft for the mentor, 9 Dec 2026",
+    "SimNote": "R-Solo-3TIP-Patrol draft, 9 Dec 2026: Lean as far as volley 4 and the human player's NECTARs at NECTAR_RIGHT_CATCH, then a bonus leg onto the audience wall and along it, intake first, to PATROL_END (50, 9, 0), and a last volley at RIGHT of whatever it took in (TIP 1's spill): one more piece of weight on the third TIP."
+  },
+  "humanAimRolls": "32.1,17,109|8,98.3|24|facing;32.1,17,109|8,98.3|24|facing",
+  "robot": "19429"
+}
