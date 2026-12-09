@@ -191,6 +191,9 @@ in an empty CELL.
 | Q-7, 20245 | Our second volley at RIGHT | Past it: six POLLEN on two or three | 19.93 | 20.89 | 20.70 | 22.10 | 22.25 | 2.17 |
 | Q-31, 20245 | Our second volley at RIGHT | Past it: about seven POLLEN on three | 18.44 | 19.80 | 19.65 | 20.95 | | 2.51 |
 | M-3, 20245 | Partner's three onto our eight, LEFT | Past it: about eleven | 25.3 (video) | | 26.07 | 27.67 | | 2.37 |
+| Practice 9 Dec, 20245 | Our preloads, RIGHT | At weight: three POLLEN on three (`startLoad`: the third tips it) | 1.89 | 2.79 | about 5.7 | 6.82 | | 4.93 |
+
+The practice row (9 Dec 2026, R-Solo-3TIP draft, standing at RIGHT_START; `logs/2026-12-09-20245-RC`, the mentor's phone video at 120 frames a second) was lined up by its three balls leaving the launcher against the log's wheel dips (1.05, 1.60, 1.89 s; the same 0.55 and 0.29 s gaps on video), to ±0.1 s; the rising CELL's edge stops on the frame at 6.82 s. It agrees with the films and with the preview (feed end + 4.2 s = 7.0 s). Beside it, 7 Dec's RightUnderHive pair, from the logs alone, was quicker: 19429's last ball 2.07 s, 20245's camera watching the LEFT CELL settle at about 5.2 s (read up 5.27 s), 3.1 s; the load there is not known.
 
 Volleys at a raised CELL that did not tip it: four in an empty LEFT CELL (five films); five (Q-26,
 M-4); seven fired with at least five in (M-10, 19429; Q-19); eight in, held 7 s (M-3).
