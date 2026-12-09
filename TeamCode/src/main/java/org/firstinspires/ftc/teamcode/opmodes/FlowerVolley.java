@@ -7,6 +7,8 @@ import org.firstinspires.ftc.teamcode.Robot;
 import org.firstinspires.ftc.teamcode.localization.FlowerFieldPoints;
 import org.firstinspires.ftc.teamcode.localization.FlowerFieldPoints.Flower;
 import org.firstinspires.ftc.teamcode.localization.HiveFieldPoints;
+import org.firstinspires.ftc.teamcode.subsystems.BeamBreak;
+import org.firstinspires.ftc.teamcode.subsystems.BeamBreakSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.LaunchSpeedTable;
 import org.firstinspires.ftc.teamcode.subsystems.LauncherSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.TurretAim;
@@ -87,8 +89,10 @@ public final class FlowerVolley {
      * shots of a full eight was 0.46 s (20245, 9 Dec 2026, R-Solo-3TIP 00-04-24, one ball of the eight
      * not counted), and at 1500 the robot sat 1.5 s at the FLOWER after its last ball. 1200 from 9 Dec 2026 evening:
      * the wheels count under (1 of about 3 balls in 20245's Lean run, 17:48), so two missed in a row is a 0.9 s gap.
+     * 1500 again the same evening (mentor): at 1200 the 17:54 Lean run left with seven fired and no TIP, and 1500 is
+     * the value that fired eight on 9 Dec 00:04. A ball at the gate beam or the entrance sensor also holds the pick.
      */
-    public static double quietEndMs = 1200;
+    public static double quietEndMs = 1500;
     /**
      * Until the first shot is counted, {@link #quietEndMs} is at least this, ms: the first ball takes longer to
      * register than the gap between two (0.75 and 0.85 s after the gate on 20245, 9 Dec 2026 evening). At 800 the
@@ -282,6 +286,12 @@ public final class FlowerVolley {
                 shotsSeen = shots;
                 lastShotNs = now;
             }
+            // A ball still on its way counts as a shot coming: one at the gate beam behind the gate (the gate is open,
+            // so it is passing), or a piece at the entrance sensor (the FLOWER's next). The wheels count under, and
+            // 20245's Lean run of 9 Dec 2026 17:54 left on "no more shots" 1.2 s after its 5th counted shot with the
+            // FLOWER's last ball still to come: seven at LEFT, no TIP, the eighth swallowed on the way out.
+            BeamBreak gateBeam = BeamBreakSubsystem.throatBehindGate ? robot.beams.throat() : null;
+            if ((gateBeam != null && gateBeam.blocked()) || robot.colorSensor.lane().present()) lastShotNs = now;
         }
         if (picker.finished()) end(now);
     }
