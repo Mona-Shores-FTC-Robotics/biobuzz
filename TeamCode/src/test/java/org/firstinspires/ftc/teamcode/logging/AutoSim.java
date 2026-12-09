@@ -183,7 +183,14 @@ public final class AutoSim {
      * of the spot's heading, its light calling the roll if its Auto calls ({@code Bot.callingNectar}, 4 Dec 2026:
      * L-NoCross stands there for its preloads long before it calls), and then {@link #humanAimReactS} more ("light" in
      * its place: released {@link #humanAimReactS} after one of our robots' lights starts calling, wherever that robot is,
-     * as the playbook's "roll as soon as the light starts" reads; not drilled); and, optionally, the least seconds after the TIP before it is released (1 s when left out).
+     * as the playbook's "roll as soon as the light starts" reads; not drilled; "counted" in its place: held until the
+     * human player has counted the next TIP's fill into the raised CELL ({@link #HUMAN_COUNTED_PIECES} pieces lying in
+     * it, or the HIVE already tipping), then {@link #humanAimReactS}, and until one of our robots is within
+     * {@link #HUMAN_COUNTED_ROBOT_WITHIN_IN} of the release point, coming off the SCORING FLOWER toward the LOADING ZONE:
+     * a NECTAR that reaches the robot then tells it the next TIP is made, and it is never rolled if the fill falls
+     * short; "short" is the other way about: rolled as the robot comes off the SCORING FLOWER only if the fill fell short,
+     * the NECTAR being the piece that finishes the TIP, and with the fill all in this NECTAR takes the next setting);
+     * and, optionally, the least seconds after the TIP before it is released (1 s when left out).
      * {@code BIOBUZZ_AUTO_HUMAN_AIM_ROLLS="40.7,121.1,195|8,112|15|facing;RIGHT_AUTO_OFFSET|5.5,95|21"}.
      * Null: the one {@link #humanAimSpot} for every NECTAR, released as soon as it is owed. Placeholders all: no
      * drill has timed a human's release or measured a roll's speed and spread.
@@ -225,7 +232,16 @@ public final class AutoSim {
     /** How many aimed NECTAR each side's human has released, and since when the robot has faced the next one's roll. */
     private final int[] aimedEntries = new int[2];
     private final double[] aimFacingSince = {Double.NaN, Double.NaN};
+    /** A "short" roll whose fill went all in: that NECTAR, and those after it, take the next setting. */
+    private final int[] aimSkip = {0, 0};
     static final double HUMAN_AIM_CLEAR_IN = 12;
+    /**
+     * A "counted" roll ({@link #humanAimRolls}): the pieces the human player counts into the raised CELL before rolling
+     * (a TIP's fill of POLLEN), and how near the release point our robot must be, which from (8, 98.3) is the robot
+     * 2.5 in off SCORING_FLOWER_STAGING on its way down the lane. Placeholders: no drill has timed this roll.
+     */
+    static final int HUMAN_COUNTED_PIECES = 8;
+    static final double HUMAN_COUNTED_ROBOT_WITHIN_IN = 42;
     /** A frame-fixed launcher launches once the robot faces the CELL this closely. */
     static double AIM_TOLERANCE_RAD = Math.toRadians(2);
     /** Fire only once the robot is still (under 1 in/s and 2 deg/s): "known positions, no disruption" (mentor, 6 Oct 2026). */
@@ -851,7 +867,7 @@ public final class AutoSim {
         double rollSpeed = humanAimSpeedInPerS;
         boolean whenFacing = false;
         if (humanAimRolls != null && humanAimRolls.length > 0) {
-            String[] roll = humanAimRolls[Math.min(aimedEntries[side], humanAimRolls.length - 1)].split("\\|");
+            String[] roll = humanAimRolls[Math.min(aimedEntries[side] + aimSkip[side], humanAimRolls.length - 1)].split("\\|");
             spotName = roll[0].trim();
             if (roll.length > 1) fromRed = new double[] {Double.parseDouble(roll[1].split(",")[0].trim()), Double.parseDouble(roll[1].split(",")[1].trim())};
             if (roll.length > 2) rollSpeed = Double.parseDouble(roll[2].trim());
@@ -868,9 +884,55 @@ public final class AutoSim {
                 if (Double.isNaN(aimFacingSince[side])) aimFacingSince[side] = now;
                 if (now - aimFacingSince[side] < humanAimReactS) return;
             }
+            // "counted": held until the human player has counted the next TIP's fill into the raised CELL, and our
+            // robot has come off the SCORING FLOWER toward the LOADING ZONE. Never rolled if the fill falls short.
+            if (roll.length > 3 && "counted".equals(roll[3].trim())) {
+                FieldSim.Rocker hive = sim.rocker(a);
+                int inCell = 0;
+                for (FieldSim.Piece held : sim.pieces) {
+                    if (held.where == FieldSim.Where.FIELD && held.cell != null && held.cell.alliance() == hive.alliance) inCell++;
+                }
+                boolean counted = hive.tipsStarted > aimedEntries[side] + 1
+                        || (hive.state() != HiveState.TRANSITION && inCell >= HUMAN_COUNTED_PIECES);
+                if (!counted) {
+                    aimFacingSince[side] = Double.NaN;  // a ball that bounced out again: not counted
+                    return;
+                }
+                if (Double.isNaN(aimFacingSince[side])) aimFacingSince[side] = now;
+                double[] release = forAlliance(fromRed, a == Alliance.RED);
+                boolean near = false;
+                for (Bot b : bots) {
+                    double[] pose = pedro(b.drive.pose);
+                    near |= b.alliance == a && Math.hypot(pose[0] - release[0], pose[1] - release[1]) < HUMAN_COUNTED_ROBOT_WITHIN_IN;
+                }
+                if (!near || now - aimFacingSince[side] < humanAimReactS) return;
+            }
             // A fifth field: released no sooner than this long after the TIP (a slow human: the NECTAR comes late).
             if (roll.length > 4 && !roll[4].trim().isEmpty()
                     && now < due.get(0) - HUMAN_ROLL_DELAY_S + Double.parseDouble(roll[4].trim())) return;
+            // "short": the human player counts the next TIP's fill and rolls this way only if it fell short (a shot
+            // missed), as our robot comes off the SCORING FLOWER: the NECTAR is the piece that finishes the TIP. Fill
+            // all in: this NECTAR goes the next setting's way instead.
+            if (roll.length > 3 && "short".equals(roll[3].trim())) {
+                double[] release = forAlliance(fromRed, a == Alliance.RED);
+                boolean near = false;
+                for (Bot b : bots) {
+                    double[] pose = pedro(b.drive.pose);
+                    near |= b.alliance == a && Math.hypot(pose[0] - release[0], pose[1] - release[1]) < HUMAN_COUNTED_ROBOT_WITHIN_IN;
+                }
+                if (!near) return;
+                FieldSim.Rocker hive = sim.rocker(a);
+                int inCell = 0;
+                for (FieldSim.Piece held : sim.pieces) {
+                    if (held.where == FieldSim.Where.FIELD && held.cell != null && held.cell.alliance() == hive.alliance) inCell++;
+                }
+                boolean filled = hive.tipsStarted > aimedEntries[side] + 1 || hive.state() == HiveState.TRANSITION
+                        || inCell >= HUMAN_COUNTED_PIECES;
+                if (filled) {
+                    aimSkip[side] = 1;
+                    return;
+                }
+            }
         }
         if (whenFacing) {
             double[] want = forAlliance(aimSpot(spotName), a == Alliance.RED);
