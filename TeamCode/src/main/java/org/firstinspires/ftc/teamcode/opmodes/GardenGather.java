@@ -65,6 +65,14 @@ public final class GardenGather extends GrabRoutine {
          */
         public double minBackIn = 6.0;
         /**
+         * The button's press ends at most this far back from the gather pose along the wall, inches: from
+         * further up the wall the robot strafes to the wall and closes on the corner at once, rather than
+         * pressing level with where it is and running the whole way down the wall (mentor, 9 Dec 2026:
+         * "start a lot closer to where it needs to be"). 0: level with the robot, however far. An Auto's
+         * press is always level with it.
+         */
+        public double maxBackIn = 10.0;
+        /**
          * How far past the side wall the press aims, inches: more than the robot can go, so the wall stops
          * it and the robot starts the drive in on the real wall however far off the pose is. 2 since
          * 20 Nov 2026 (mentor, on 20245: "perfect" this way).
@@ -104,6 +112,10 @@ public final class GardenGather extends GrabRoutine {
         public double pressTurnKp = 1.5;
         /** The most turn power the powered press may ask for. */
         public double pressMaxTurn = 0.6;
+        /** The powered press's power toward its spot along the wall, per inch it is off it. */
+        public double pressAlongKp = 0.1;
+        /** The most power the powered press may put along the wall. */
+        public double pressMaxAlong = 0.6;
     }
 
     /** See {@link Start}. */
@@ -322,7 +334,7 @@ public final class GardenGather extends GrabRoutine {
     /** The button's press: the same as an Auto's ({@link #pressPose}), from where the button was pressed. */
     @Override
     protected Pose lineUpPose() {
-        return pressPose(garden, startPose);
+        return pressPose(garden, startPose, start.maxBackIn);
     }
 
     /** An Auto's press: {@link #pressPose} from where the drive before the card left the robot. */
@@ -337,11 +349,21 @@ public final class GardenGather extends GrabRoutine {
      * facing the gather heading.
      */
     public static Pose pressPose(Garden g, Pose from) {
+        return pressPose(g, from, 0.0);
+    }
+
+    /**
+     * {@link #pressPose(Garden, Pose)}, but at most {@code maxBackIn} back from the gather pose along the
+     * wall (0 or less: no limit), and never less than {@link Start#minBackIn}.
+     */
+    public static Pose pressPose(Garden g, Pose from, double maxBackIn) {
         Pose p = g.gather;
         double h = p.heading();
         double cos = Math.cos(h), sin = Math.sin(h);
         double along = (from.x() - p.x()) * cos + (from.y() - p.y()) * sin;
-        along = Math.min(along, -Math.max(0.0, nn(start.minBackIn)));
+        double minBack = Math.max(0.0, nn(start.minBackIn));
+        along = Math.min(along, -minBack);
+        if (nn(maxBackIn) > 0.0) along = Math.max(along, -Math.max(nn(maxBackIn), minBack));
         // Toward the wall is the robot's right as it faces the gather heading: (sin h, -cos h).
         double wall = nn(start.wallPressIn);
         return new Pose(p.x() + along * cos + wall * sin, p.y() + along * sin - wall * cos, h);
@@ -474,6 +496,8 @@ public final class GardenGather extends GrabRoutine {
     @Override protected double pressContactMs() { return start.pressContactMs; }
     @Override protected double pressTurnKp() { return start.pressTurnKp; }
     @Override protected double pressMaxTurn() { return start.pressMaxTurn; }
+    @Override protected double pressAlongKp() { return start.pressAlongKp; }
+    @Override protected double pressMaxAlong() { return start.pressMaxAlong; }
     @Override protected double lineUpTimeoutMs() { return start.timeoutMs; }
     @Override protected double settledInPerSec() { return driveIn.settledInPerSec; }
     @Override protected double inSpeed() { return driveIn.inSpeed; }
