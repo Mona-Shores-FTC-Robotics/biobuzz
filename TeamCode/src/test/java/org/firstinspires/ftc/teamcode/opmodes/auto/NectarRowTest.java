@@ -15,6 +15,8 @@ public class NectarRowTest {
             new RSoloAutoOpMode(), new LNoCrossAutoOpMode(), new RNoCrossAutoOpMode(), new RLeftUnderHiveAutoOpMode(),
             new LLeftUnderHiveAutoOpMode(), new RRightUnderHiveAutoOpMode(), new LRightUnderHiveAutoOpMode(),
             new RClockwiseAutoOpMode(), new LClockwiseAutoOpMode(),
+            new RShootStayAutoOpMode(), new LShootParkLateAutoOpMode(),
+            new RTip2ShootStayAutoOpMode(), new RTip2ShootParkAutoOpMode(),
     };
 
     @Test

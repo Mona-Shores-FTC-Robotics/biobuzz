@@ -8,8 +8,12 @@ import com.pedropathing.math.Pose;
 import org.firstinspires.ftc.teamcode.localization.StartPosition;
 import org.firstinspires.ftc.teamcode.localization.StartPositions;
 import org.firstinspires.ftc.teamcode.opmodes.auto.generated.LNoCrossAuto;
+import org.firstinspires.ftc.teamcode.opmodes.auto.generated.LShootParkLateAuto;
 import org.firstinspires.ftc.teamcode.opmodes.auto.generated.RNoCrossAuto;
+import org.firstinspires.ftc.teamcode.opmodes.auto.generated.RShootStayAuto;
 import org.firstinspires.ftc.teamcode.opmodes.auto.generated.RSoloAuto;
+import org.firstinspires.ftc.teamcode.opmodes.auto.generated.RTip2ShootParkAuto;
+import org.firstinspires.ftc.teamcode.opmodes.auto.generated.RTip2ShootStayAuto;
 import org.firstinspires.ftc.teamcode.util.Alliance;
 import org.junit.Test;
 
@@ -26,6 +30,10 @@ public class AutoStartPositionsTest {
         assertOnAStart("R-Solo", RSoloAuto.startPose(false));
         assertOnAStart("R-NoCross", RNoCrossAuto.startPose(false));
         assertOnAStart("L-NoCross", LNoCrossAuto.startPose(false));
+        assertOnAStart("R-ShootStay", RShootStayAuto.startPose(false));
+        assertOnAStart("L-ShootParkLate", LShootParkLateAuto.startPose(false));
+        assertOnAStart("R-Tip2ShootStay", RTip2ShootStayAuto.startPose(false));
+        assertOnAStart("R-Tip2ShootPark", RTip2ShootParkAuto.startPose(false));
     }
 
     private static void assertOnAStart(String auto, Pose drawn) {
