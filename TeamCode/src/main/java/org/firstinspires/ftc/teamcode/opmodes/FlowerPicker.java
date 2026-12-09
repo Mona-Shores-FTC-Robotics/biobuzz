@@ -164,10 +164,18 @@ public final class FlowerPicker extends GrabRoutine {
          * An Auto's pick at a side-wall (WALL) FLOWER aims this far to the robot's right of the FLOWER's centre,
          * inches (negative: left): its square-up, push and back-out all run on that line instead. -1.5 (mentor,
          * 8 Dec 2026), to try on R-Solo's WALL pick: 1.5 in toward the audience wall on red (y down), the same
-         * side of the FLOWER on blue (the field turned half a turn, so y up there); 0 puts it back on the centre. The button and the end-wall
-         * FLOWERs never move. The Visualizer and the simulator still draw the pick on the centre.
+         * side of the FLOWER on blue (the field turned half a turn, so y up there); 0 puts it back on the centre. The button never moves; the end-wall
+         * FLOWERs have their own number, below. The Visualizer and the simulator still draw the pick on the centre.
          */
         public double autoWallRightIn = -1.5;
+        /**
+         * The same for an Auto's pick at an end-wall FLOWER (red's SCORING FLOWER, the super FLOWER pick's included):
+         * inches to the robot's right of the FLOWER's centre, negative left. On red, left is away from the HIVE
+         * and from a partner still on LEFT_START (whose frame's near edge is 1.3 in inside ours with the pick on
+         * the centre); the same side on blue, the field turned half a turn. 0, the centre, until a run on the
+         * robot shows how far off the centre a pick still takes its four (mentor, 9 Dec 2026: try about -1).
+         */
+        public double autoEndWallRightIn = 0.0;
         /**
          * The push starts once the robot has slowed below this after the drive before it, inches/s: the
          * pick's hand-over speed. Pedro calls a path done at its parametric end and brakes in HOLD, with
@@ -655,11 +663,12 @@ public final class FlowerPicker extends GrabRoutine {
      */
     /**
      * Where a pick at this FLOWER aims: in an Auto, a side-wall FLOWER moved {@link Push#autoWallRightIn} to the
-     * robot's right; otherwise the FLOWER itself. Null stays null.
+     * robot's right and an end-wall one {@link Push#autoEndWallRightIn}; otherwise the FLOWER itself. Null stays null.
      */
     static Flower aimedAt(Flower f, boolean auto) {
-        if (f == null || !auto || !FlowerFieldPoints.onSideWall(f)) return f;
-        return FlowerFieldPoints.shiftedRight(f, nn(push.autoWallRightIn));
+        if (f == null || !auto) return f;
+        return FlowerFieldPoints.shiftedRight(f,
+                nn(FlowerFieldPoints.onSideWall(f) ? push.autoWallRightIn : push.autoEndWallRightIn));
     }
 
     static Flower nearest(double x, double y, boolean ownHalfOnly) {
