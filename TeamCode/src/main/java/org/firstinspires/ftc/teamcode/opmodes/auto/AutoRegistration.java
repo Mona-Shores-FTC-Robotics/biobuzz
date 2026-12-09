@@ -236,12 +236,17 @@ public final class AutoRegistration {
 
     /**
      * {@code PickFlowerLaunch} (the super FLOWER pick, {@link SuperFlowerPick}) from its card's start to its last ball
-     * out, seconds: the push to the FLOWER (about 1.0) and eight balls in one feed, the first about 0.75 s after the
-     * gate and one about every 0.45 s after it ({@link AimedVolley#FIRST_BALL_S}, {@link AimedVolley#NEXT_BALL_S}):
-     * 1.0 + 0.75 + 7 x 0.45 = 4.9. An estimate until a run on the robot measures it (mentor, 9 Dec 2026).
+     * out, seconds. Measured once (20245, 9 Dec 2026, R-Solo-3TIP 00-04-24): the push to the FLOWER 0.75, the gate
+     * 0.55 after contact, the eighth ball 2.8 after the gate (seven counted by 2.63, about 0.3 apart): 4.1. The
+     * turret now aims on the drive in, which should take most of the 0.55 off; the number stays at the measured
+     * one until a run shows it.
      */
-    public static final double PICK_FLOWER_LAUNCH_LAST_PIECE_S = 4.9;
-    /** {@code PickFlowerLaunch}'s whole card: its last piece out, then the back-out (about 0.6), seconds. An estimate. */
+    public static final double PICK_FLOWER_LAUNCH_LAST_PIECE_S = 4.1;
+    /**
+     * {@code PickFlowerLaunch}'s whole card, seconds: its last piece out, the quiet wait that ends the feed
+     * ({@code FlowerVolley.quietEndMs}, 0.8) and the back-out (about 0.6). That run's card was 6.14 with the
+     * quiet wait at 1.5.
+     */
     public static final double PICK_FLOWER_LAUNCH_TYPICAL_S = 5.5;
 
     /**
