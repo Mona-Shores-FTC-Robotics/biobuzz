@@ -12,6 +12,9 @@ package org.firstinspires.ftc.teamcode.opmodes;
  * <p>The clock counts only while the press is <b>eligible</b> (the launcher was already spinning, not
  * spun up from idle by this press: that one always waits for speed) and not at speed; reaching speed
  * resets it, so each dip gets its own half second. Once it gives up, the press feeds until let go.
+ * Speed only gates a feed's start ({@code FeederSubsystem.requestFor}: a held button keeps feeding), so
+ * the TeleOp counts a press as eligible only until the feeder runs (mentor, 9 Dec 2026: a volley's dips
+ * ran the clock, "gave up" mid-volley to no effect and flashed the light orange while every ball went).
  *
  * <p>The arc turn's give-up ({@link TeleOpConfig#arcTurnGiveUpS}) is a second instance, "at speed"
  * there being "the aim inside the firing arc".
@@ -62,6 +65,14 @@ final class SpeedGiveUp {
     /** It gave up this loop: the one log line. */
     boolean justGaveUp() {
         return justGaveUp;
+    }
+
+    /**
+     * The robot's orange flash for speed: a held fire, the launcher spinning, not at speed, and the feeder
+     * not running, which is the only time anything waits for speed. Once feeding, a dip shows nothing.
+     */
+    static boolean light(boolean fireHeld, boolean spinning, boolean atSpeed, boolean feeding) {
+        return fireHeld && spinning && !atSpeed && !feeding;
     }
 
     /** The press is waiting for speed this loop (held, eligible, not at speed, not given up). */

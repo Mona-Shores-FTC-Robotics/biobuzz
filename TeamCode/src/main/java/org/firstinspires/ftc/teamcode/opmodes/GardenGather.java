@@ -18,8 +18,8 @@ import java.util.function.Consumer;
  * sequence is {@link GrabRoutine}'s, shared with the FLOWER pick; this class says where a GARDEN is and
  * what the mechanisms do.
  *
- * <p><b>The button does what an Auto's card does.</b> Both run the same four steps, each with its own
- * group of settings:
+ * <p><b>The button does what an Auto's card does.</b> Both run the same steps, each with its own group
+ * of settings:
  * <ol>
  *   <li>{@link Start}: from where the robot is, a strafe onto the side wall, level with the robot (but at
  *       least {@link Start#minBackIn} back from the GARDEN), aimed {@link Start#wallPressIn} into the wall
@@ -28,7 +28,11 @@ import java.util.function.Consumer;
  *       ending {@link DriveIn#extraDepthIn} past the gather pose, turned {@link DriveIn#intoCornerDeg}
  *       toward the side wall. It ends when the robot stops getting closer.</li>
  *   <li>{@link Dwell}: a light push on that line, intake running, until the lane is full or the time is up.</li>
- *   <li>{@link Back}: back up the wall to where the press ended (an Auto may hand over sooner).</li>
+ *   <li>{@link Sweep}: the second chance. Nose on the audience wall, a slide along it away from the side
+ *       wall, intake still running, over the GARDEN's row of POLLEN and whatever the drive in pushed
+ *       along the wall. The button's; an Auto's only with {@link Sweep#inAuto}.</li>
+ *   <li>{@link Back}: back up the wall to where the press ended (an Auto may hand over sooner); after a
+ *       sweep, straight back off the audience wall {@link Sweep#backOffIn}.</li>
  * </ol>
  * The differences: the button runs while held (let go during the dwell or the back means done, a stick
  * moved means stop) and gathers from either GARDEN; an Auto's card runs to the end, only from a GARDEN on
@@ -61,6 +65,14 @@ public final class GardenGather extends GrabRoutine {
          */
         public double minBackIn = 6.0;
         /**
+         * The button's press ends at most this far back from the gather pose along the wall, inches: from
+         * further up the wall the robot strafes to the wall and closes on the corner at once, rather than
+         * pressing level with where it is and running the whole way down the wall (mentor, 9 Dec 2026:
+         * "start a lot closer to where it needs to be"). 0: level with the robot, however far. An Auto's
+         * press is always level with it.
+         */
+        public double maxBackIn = 10.0;
+        /**
          * How far past the side wall the press aims, inches: more than the robot can go, so the wall stops
          * it and the robot starts the drive in on the real wall however far off the pose is. 2 since
          * 20 Nov 2026 (mentor, on 20245: "perfect" this way).
@@ -84,6 +96,26 @@ public final class GardenGather extends GrabRoutine {
         public double skipWithinDeg = 5.0;
         /** The press gives up after this long, ms. */
         public double timeoutMs = 4000;
+        /**
+         * The button's press is driven at this power straight at the wall, 0 to 1, turning on the way,
+         * rather than a Pedro path that brakes as it nears the wall and waits {@link DriveIn#stallMs} there
+         * (mentor, 9 Dec 2026: "there's no way we are strafing max speed"). 0: the path, as an Auto's press
+         * always is.
+         */
+        public double pressPower = 0.9;
+        /**
+         * The powered press is at the wall once it has made no {@link DriveIn#stallProgressIn} toward it for
+         * this long, ms (a path's press waits {@link DriveIn#stallMs}, after twice that from its start).
+         */
+        public double pressContactMs = 100;
+        /** The powered press's turn power per radian of heading error. */
+        public double pressTurnKp = 1.5;
+        /** The most turn power the powered press may ask for. */
+        public double pressMaxTurn = 0.6;
+        /** The powered press's power toward its spot along the wall, per inch it is off it. */
+        public double pressAlongKp = 0.1;
+        /** The most power the powered press may put along the wall. */
+        public double pressMaxAlong = 0.6;
     }
 
     /** See {@link Start}. */
@@ -169,7 +201,50 @@ public final class GardenGather extends GrabRoutine {
     /** See {@link Dwell}. */
     public static Dwell dwell = new Dwell();
 
-    /** Step 4: the back out, up the wall. */
+    /**
+     * Step 4, after the dwell: the slide along the audience wall, the drawn sweep of R-RightUnderHive
+     * (its {@code garden-sweep} path, R_GARDEN_WALL to GARDEN_SWEEP_END at (34, 9.8), facing 270°) made
+     * part of the gather (mentor, 9 Dec 2026: the second chance that makes the gather sure).
+     */
+    public static final class Sweep {
+        /** The TeleOp button's gather sweeps. */
+        public boolean onButton = true;
+        /**
+         * An Auto's {@code GardenGather} card sweeps too. Off: R-RightUnderHive draws its own sweep after
+         * the card, and the card hands over to it; turn this on only with that path redrawn.
+         */
+        public boolean inAuto = false;
+        /**
+         * How far along the audience wall the sweep ends, inches, from the gather pose, away from the side
+         * wall. 24 ends about where R-RightUnderHive's drawn sweep does (red: x 32.5 against its 34).
+         */
+        public double lengthIn = 24.0;
+        /**
+         * How far off the audience wall the robot's centre runs, inches, past the gather pose's 9.5: the
+         * nose just off the wall, so it slides rather than drags. R-RightUnderHive's runs at y 9.8.
+         */
+        public double offWallIn = 0.5;
+        /** Speed cap, a fraction of the robot's top path speed (0 to 1]: slow enough for the intake to take each piece. */
+        public double speed = 0.5;
+        /**
+         * The robot's angle to the audience wall while it sweeps, degrees, at most 15 either way (mentor,
+         * 9 Dec 2026: balls still missed on the sweep). Positive opens the intake toward where it is going:
+         * its leading side off the wall and its trailing side on it, a funnel for a ball hugging the wall.
+         * Negative leads with the side on the wall, a scoop. 0: square to the wall.
+         */
+        public double angleDeg = 0.0;
+        /** How much of the sweep the robot takes to turn to {@link #angleDeg}, 0 to 1. */
+        public double turnFraction = 0.25;
+        /** The sweep gives up after this long, ms. */
+        public double timeoutMs = 3000;
+        /** After the sweep, the robot backs straight off the audience wall this far, inches, and stops. */
+        public double backOffIn = 8.0;
+    }
+
+    /** See {@link Sweep}. */
+    public static Sweep sweep = new Sweep();
+
+    /** Step 5: the back out, up the wall. */
     public static final class Back {
         /** Speed cap, a fraction of the robot's top path speed (0 to 1]. 0.8 since 6 Nov 2026. */
         public double backSpeed = 0.8;
@@ -268,7 +343,7 @@ public final class GardenGather extends GrabRoutine {
     /** The button's press: the same as an Auto's ({@link #pressPose}), from where the button was pressed. */
     @Override
     protected Pose lineUpPose() {
-        return pressPose(garden, startPose);
+        return pressPose(garden, startPose, start.maxBackIn);
     }
 
     /** An Auto's press: {@link #pressPose} from where the drive before the card left the robot. */
@@ -283,11 +358,21 @@ public final class GardenGather extends GrabRoutine {
      * facing the gather heading.
      */
     public static Pose pressPose(Garden g, Pose from) {
+        return pressPose(g, from, 0.0);
+    }
+
+    /**
+     * {@link #pressPose(Garden, Pose)}, but at most {@code maxBackIn} back from the gather pose along the
+     * wall (0 or less: no limit), and never less than {@link Start#minBackIn}.
+     */
+    public static Pose pressPose(Garden g, Pose from, double maxBackIn) {
         Pose p = g.gather;
         double h = p.heading();
         double cos = Math.cos(h), sin = Math.sin(h);
         double along = (from.x() - p.x()) * cos + (from.y() - p.y()) * sin;
-        along = Math.min(along, -Math.max(0.0, nn(start.minBackIn)));
+        double minBack = Math.max(0.0, nn(start.minBackIn));
+        along = Math.min(along, -minBack);
+        if (nn(maxBackIn) > 0.0) along = Math.max(along, -Math.max(nn(maxBackIn), minBack));
         // Toward the wall is the robot's right as it faces the gather heading: (sin h, -cos h).
         double wall = nn(start.wallPressIn);
         return new Pose(p.x() + along * cos + wall * sin, p.y() + along * sin - wall * cos, h);
@@ -360,6 +445,41 @@ public final class GardenGather extends GrabRoutine {
     }
 
     @Override
+    protected Pose sweepPose(Pose from) {
+        if (garden == null || !(inAuto() ? sweep.inAuto : sweep.onButton)) return null;
+        return sweepEnd(garden);
+    }
+
+    /**
+     * Where {@code g}'s sweep ends: {@link Sweep#lengthIn} along the audience wall from the gather pose,
+     * away from the side wall (the robot's left), {@link Sweep#offWallIn} off the audience wall, facing it.
+     * Null for a length of 0 or less.
+     */
+    public static Pose sweepEnd(Garden g) {
+        double along = nn(sweep.lengthIn);
+        if (!(along > 0.0)) return null;
+        Pose p = g.gather;
+        double h = p.heading();
+        double off = Math.max(0.0, nn(sweep.offWallIn));
+        double angle = Math.toRadians(Math.max(-15.0, Math.min(15.0, nn(sweep.angleDeg))));
+        // Left is (-sin h, cos h); off the wall is back along the heading. The angle turns the robot CCW,
+        // which swings the intake's leading (left) side off the wall and its trailing side onto it.
+        return new Pose(p.x() - along * Math.sin(h) - off * Math.cos(h),
+                p.y() + along * Math.cos(h) - off * Math.sin(h), h + angle);
+    }
+
+    @Override
+    protected Pose afterSweepBackPose(Pose sweepEnd) {
+        double h = garden.gather.heading();
+        double b = Math.max(0.0, nn(sweep.backOffIn));
+        return new Pose(sweepEnd.x() - b * Math.cos(h), sweepEnd.y() - b * Math.sin(h), h);
+    }
+
+    @Override protected double sweepSpeed() { return sweep.speed; }
+    @Override protected double sweepTurnFraction() { return sweep.turnFraction; }
+    @Override protected double sweepTimeoutMs() { return sweep.timeoutMs; }
+
+    @Override
     protected void prep() {
         robot.flowerStick.retract();
         robot.intake.intake();
@@ -384,6 +504,12 @@ public final class GardenGather extends GrabRoutine {
     @Override protected double atLineUpIn() { return start.skipWithinIn; }
     @Override protected double atLineUpDeg() { return start.skipWithinDeg; }
     @Override protected double lineUpStallWithinIn() { return start.stallWithinIn; }
+    @Override protected double pressPower() { return inAuto() ? 0.0 : start.pressPower; }
+    @Override protected double pressContactMs() { return start.pressContactMs; }
+    @Override protected double pressTurnKp() { return start.pressTurnKp; }
+    @Override protected double pressMaxTurn() { return start.pressMaxTurn; }
+    @Override protected double pressAlongKp() { return start.pressAlongKp; }
+    @Override protected double pressMaxAlong() { return start.pressMaxAlong; }
     @Override protected double lineUpTimeoutMs() { return start.timeoutMs; }
     @Override protected double settledInPerSec() { return driveIn.settledInPerSec; }
     @Override protected double inSpeed() { return driveIn.inSpeed; }

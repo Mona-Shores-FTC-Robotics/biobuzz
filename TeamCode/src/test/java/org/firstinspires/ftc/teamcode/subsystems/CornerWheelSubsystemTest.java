@@ -79,6 +79,16 @@ public class CornerWheelSubsystemTest {
     }
 
     @Test
+    public void theDriversR2RakesPastAFullLane() {
+        assertTrue("full, no R2", CornerWheelSubsystem.fullStops(true, false, true));
+        assertFalse("full, driver's R2", CornerWheelSubsystem.fullStops(true, true, true));
+        assertTrue("full, driver's R2, switch off", CornerWheelSubsystem.fullStops(true, true, false));
+        assertFalse("not full", CornerWheelSubsystem.fullStops(false, false, true));
+        assertEquals("R2 past full never rakes in a wrong NECTAR", Why.WRONG_NECTAR,
+                CornerWheelSubsystem.stopFor(true, true, CornerWheelSubsystem.fullStops(true, true, true), true, false));
+    }
+
+    @Test
     public void stopWhileAWrongNectarMayBeIn() {
         assertEquals(Why.WRONG_NECTAR, CornerWheelSubsystem.stopFor(true, true, false, true, false));
     }

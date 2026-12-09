@@ -39,7 +39,9 @@ import java.util.function.BooleanSupplier;
  *       herds a piece, which is CONTROL, so a 5th raked in is CONTROL of 5 (G407). Never the lane tracker's
  *       count (mentor, 3 Dec 2026): it assumes 4 preloads at an Auto's start and misses shots (19429's preload
  *       volleys counted 2 of 4), so it stopped the wheels with the lane empty, and before the GARDEN at all
- *       in an Auto run without preloads. The driver's R2 past a full lane runs the intake, never these.</li>
+ *       in an Auto run without preloads. The one exception is the driver's R2 ({@link #rakePastFull()},
+       {@link #driverR2RakesPastFull}): it says the full is false, so the wheels rake past it with the intake. An
+       Auto's FLOWER pick past full does not: only the driver can make that call.</li>
  *   <li><b>No wrong NECTAR may be in the lane</b> ({@code ColorSensorSubsystem.wrongNectarMayBeIn()}) and none is
  *       being spat out: a wheel raking the opponent's NECTAR CONTROLs it (G408).</li>
  *   <li><b>The FLOWER stick is up</b>, only with {@link #spinWithStickDown} off (it is on). A pick lowers it, and a spinning wheel on a FLOWER's side could pull
@@ -71,6 +73,13 @@ public class CornerWheelSubsystem implements Subsystem {
      * FLOWER's side, so G418 does not apply). Off brings back the stick-down rule below.
      */
     public static boolean spinWithStickDown = true;
+
+    /**
+     * The driver's R2, held past a full lane, rakes too (mentor, 9 Dec 2026: R2 is for a false full, and the wheels
+     * should help it take pieces in). Off: R2 past full runs the intake only, the wheels stop on full as for
+     * everyone else. A wrong NECTAR still stops them either way.
+     */
+    public static boolean driverR2RakesPastFull = true;
 
     /** Servo power while raking, 0 to 1. Full: the TPU flaps should throw a ball, not nudge it. Not tuned. */
     public static double power = 1.0;
@@ -113,6 +122,7 @@ public class CornerWheelSubsystem implements Subsystem {
     private BooleanSupplier wrongNectar = () -> false;
     private BooleanSupplier stickDown = () -> false;
     private boolean started;
+    private boolean pastFullAsked;
     private Why why = Why.NOT_FITTED;
 
     /**
@@ -168,9 +178,19 @@ public class CornerWheelSubsystem implements Subsystem {
         this.stickDown = stickDown;
     }
 
+    /**
+     * The driver's R2 holds the intake past a full lane this loop: rake past the full too (with
+     * {@link #driverR2RakesPastFull} on). Asked every loop while it holds, from {@code onLoop()}; the next
+     * {@link #update()} reads it and forgets it, so it ends the loop R2 is let go.
+     */
+    public void rakePastFull() {
+        pastFullAsked = true;
+    }
+
     @Override
     public void initialize() {
         started = false;
+        pastFullAsked = false;
     }
 
     @Override
@@ -180,11 +200,14 @@ public class CornerWheelSubsystem implements Subsystem {
 
     @Override
     public void update() {
+        boolean pastFull = pastFullAsked;
+        pastFullAsked = false;
         if (left == null) {
             why = Why.NOT_FITTED;
             return;
         }
-        why = stopFor(started, takingIn.getAsBoolean(), laneFull.getAsBoolean(),
+        why = stopFor(started, takingIn.getAsBoolean(),
+                fullStops(laneFull.getAsBoolean(), pastFull, driverR2RakesPastFull),
                 wrongNectar.getAsBoolean(), stickStops(stickDown.getAsBoolean(), spinWithStickDown));
         if (!started) return;
         boolean on = why == Why.RAKING;
@@ -226,6 +249,14 @@ public class CornerWheelSubsystem implements Subsystem {
             return;
         }
         display.status("Corner wheels", Display.Level.OK, why.label);
+    }
+
+    /**
+     * Whether a full lane stops the wheels: full, unless the driver's R2 asked past it this loop and
+     * {@link #driverR2RakesPastFull} is on. Pure, so a test can check it.
+     */
+    static boolean fullStops(boolean laneFull, boolean driverPastFull, boolean driverR2RakesPastFull) {
+        return laneFull && !(driverPastFull && driverR2RakesPastFull);
     }
 
     /** Whether the stick being down stops the wheels: down, unless {@link #spinWithStickDown} is on. */

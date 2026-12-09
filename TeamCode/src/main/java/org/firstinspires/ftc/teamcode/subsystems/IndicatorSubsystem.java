@@ -30,8 +30,9 @@ import org.firstinspires.ftc.teamcode.util.Throttle;
  *       shoots into itself)</td></tr>
  *   <tr><td>After PLAY, Circle's arc turn has just started ({@code ArcTurn})</td><td>orange, one solid
  *       pulse of {@link #ARC_TURN_PULSE_MS}</td><td>lets the robot turn itself</td></tr>
- *   <tr><td>After PLAY, a fire held with the launcher spinning but not at launch speed: waiting for it,
- *       or feeding without it once {@code TeleOpConfig.atSpeedGiveUpS} has passed ({@code SpeedGiveUp})</td>
+ *   <tr><td>After PLAY, a fire held with the launcher spinning but not at launch speed and the feeder
+ *       not yet running: the first ball waits for speed, at most {@code TeleOpConfig.atSpeedGiveUpS} ({@code SpeedGiveUp});
+ *       a volley's dips once feeding show nothing (9 Dec 2026)</td>
  *       <td>orange, flashing (as the arc's flash: a fire held back)</td><td>knows the launcher is slow (a flywheel stalled or recovering) and the
  *       shot may go short; nothing to do, the robot fires after half a second (mentor, 8 Dec 2026; orange, not purple, 8 Dec)</td></tr>
  *   <tr><td>After PLAY, an Auto calls for the human player's NECTAR ({@code CallNectar}, as the robot
@@ -87,7 +88,7 @@ public class IndicatorSubsystem implements Subsystem {
         NECTAR_CUE_BLUE,
         /** The lane is empty, by the gate beam ({@code Robot.laneEmptyByBeam}): white, steady. */
         EMPTY,
-        /** A fire held with the launcher not at speed, waiting for it or feeding without it ({@code SpeedGiveUp}): orange, flashing. */
+        /** A fire held with the launcher not at speed, the feeder not yet running ({@code SpeedGiveUp}): orange, flashing. */
         FIRE_NOT_AT_SPEED
     }
 
@@ -251,7 +252,7 @@ public class IndicatorSubsystem implements Subsystem {
      * The same, with a fire held and the launcher not at speed after PLAY: below the firing arc's
      * flash and pulse, above the NECTAR cue, a full lane and the rest (mentor, 8 Dec 2026).
      *
-     * @param notAtSpeed a held fire waits for launch speed or feeds without it ({@code SpeedGiveUp})
+     * @param notAtSpeed a held fire's first ball waits for launch speed ({@code SpeedGiveUp.light})
      */
     public static Signal choose(boolean init, boolean warnings, boolean full, Alliance alliance,
                                 boolean outsideArc, boolean firingThere, boolean arcTurnPulse,

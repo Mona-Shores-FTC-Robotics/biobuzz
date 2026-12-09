@@ -201,7 +201,7 @@ public class FlowerPickerTest {
     public void lettingGoFinishesOnlyFromTheDwellOn() {
         for (GrabRoutine.Phase phase : GrabRoutine.Phase.values()) {
             boolean dwellOrBack = phase == GrabRoutine.Phase.DWELL || phase == GrabRoutine.Phase.BACK_OFF
-                    || phase == GrabRoutine.Phase.BACK;
+                    || phase == GrabRoutine.Phase.SWEEP || phase == GrabRoutine.Phase.BACK;
             assertEquals(phase.toString(), dwellOrBack, GrabRoutine.releaseFinishes(phase, true));
             assertEquals("an Auto's card cut short always stops: " + phase, false,
                     GrabRoutine.releaseFinishes(phase, false));
@@ -222,7 +222,7 @@ public class FlowerPickerTest {
     public void fastPlusIsTheDefaultAndMasterStaysOneDwellLong() {
         assertEquals("FAST_PLUS on both robots (mentor, 6 Dec 2026)", FlowerPicker.Routine.FAST_PLUS,
                 FlowerPicker.routine);
-        assertEquals(13.0, FlowerPicker.stick.retractAfterBackIn, EPS);
+        assertEquals(6.0, FlowerPicker.stick.retractAfterBackIn, EPS);
         assertEquals(16.0, FlowerPicker.retractAfterBackInFor(true), EPS);
         assertEquals(2.0, FlowerPicker.multiPush.multiBackOffIn, EPS);
         assertEquals("an Auto's pick keeps taking in past full", true, FlowerPicker.autoIgnoresFull);

@@ -53,4 +53,18 @@ public class SpeedGiveUpTest {
         assertFalse(g.update(false, false, true, 0.0, 0.5));
         assertFalse(g.waiting());
     }
+
+    @Test
+    public void aVolleysDipsNeitherGiveUpNorLight() {
+        // 9 Dec 2026, 19429: the feed had started and the dips ran the clock to a give-up mid-volley.
+        SpeedGiveUp g = new SpeedGiveUp();
+        assertFalse("feeding: not eligible", g.update(true, false, false, 0.0, 0.5));
+        assertFalse(g.update(true, false, false, 0.6, 0.5));
+        assertFalse(g.gaveUp());
+        assertFalse("no light while feeding", SpeedGiveUp.light(true, true, false, true));
+        assertTrue("the first ball held for speed lights", SpeedGiveUp.light(true, true, false, false));
+        assertFalse("at speed: no light", SpeedGiveUp.light(true, true, true, false));
+        assertFalse("not held: no light", SpeedGiveUp.light(false, true, false, false));
+        assertFalse("launcher idle: no light", SpeedGiveUp.light(true, false, false, false));
+    }
 }

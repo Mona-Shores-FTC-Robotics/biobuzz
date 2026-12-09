@@ -164,4 +164,68 @@ public class GardenGatherTest {
             GardenGather.dwell.autoDwellMs = before;
         }
     }
+    /** Red's sweep: 24 in along the audience wall away from the side wall, half an inch off it, facing it. */
+    @Test
+    public void redsSweepRunsAlongTheAudienceWallAwayFromTheSideWall() {
+        Pose e = GardenGather.sweepEnd(GardenFieldPoints.RED);
+        assertEquals(32.5, e.x(), 1e-6);
+        assertEquals(10.0, e.y(), 1e-6);
+        assertEquals(GardenFieldPoints.RED.gather.heading(), e.heading(), 1e-9);
+    }
+
+    /** Blue's sweep is red's turned half a turn. */
+    @Test
+    public void bluesSweepIsRedsTurned() {
+        Pose e = GardenGather.sweepEnd(GardenFieldPoints.BLUE);
+        assertEquals(S - 32.5, e.x(), 1e-6);
+        assertEquals(S - 10.0, e.y(), 1e-6);
+    }
+
+    @Test
+    public void noLengthMeansNoSweep() {
+        double before = GardenGather.sweep.lengthIn;
+        try {
+            GardenGather.sweep.lengthIn = 0;
+            assertEquals(null, GardenGather.sweepEnd(GardenFieldPoints.RED));
+        } finally {
+            GardenGather.sweep.lengthIn = before;
+        }
+    }
+
+    /** The button's press from far up the wall ends near the corner; an Auto's stays level with the robot. */
+    @Test
+    public void theButtonsPressEndsNearTheCornerFromFarUpTheWall() {
+        Pose g = GardenFieldPoints.RED.gather;
+        Pose from = new Pose(30.0, 40.0, Math.toRadians(270));
+        Pose button = GardenGather.pressPose(GardenFieldPoints.RED, from, 10.0);
+        Pose auto = GardenGather.pressPose(GardenFieldPoints.RED, from);
+        assertEquals("10 in back from the gather pose", g.y() + 10.0, button.y(), 1e-6);
+        assertEquals("level with the robot", 40.0, auto.y(), 1e-6);
+        assertEquals("the same wall line", auto.x(), button.x(), 1e-9);
+    }
+
+    @Test
+    public void theButtonsPressNeverEndsCloserThanMinBack() {
+        Pose g = GardenFieldPoints.RED.gather;
+        Pose button = GardenGather.pressPose(GardenFieldPoints.RED, new Pose(30.0, 40.0, 0), 2.0);
+        assertEquals(g.y() + GardenGather.start.minBackIn, button.y(), 1e-6);
+    }
+
+    /** A positive sweep angle turns the robot CCW (red: 270° to 275°); the end point does not move. */
+    @Test
+    public void theSweepAngleTurnsTheRobotNotTheEnd() {
+        double before = GardenGather.sweep.angleDeg;
+        try {
+            Pose square = GardenGather.sweepEnd(GardenFieldPoints.RED);
+            GardenGather.sweep.angleDeg = 5.0;
+            Pose angled = GardenGather.sweepEnd(GardenFieldPoints.RED);
+            assertEquals(square.x(), angled.x(), 1e-9);
+            assertEquals(square.y(), angled.y(), 1e-9);
+            assertEquals(Math.toRadians(275), angled.heading(), 1e-9);
+            GardenGather.sweep.angleDeg = 40.0;
+            assertEquals("held to 15", Math.toRadians(285), GardenGather.sweepEnd(GardenFieldPoints.RED).heading(), 1e-9);
+        } finally {
+            GardenGather.sweep.angleDeg = before;
+        }
+    }
 }
