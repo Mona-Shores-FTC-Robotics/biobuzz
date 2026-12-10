@@ -19,16 +19,15 @@ import java.util.Set;
  * <p><b>The driver owns every shot</b> (mentor, 18 Nov 2026): the driver's Circle fires. The
  * operator has no fire button and no launcher toggle in a match ({@link #BENCH_ONLY}); they keep the
  * launcher's trim, the aim trim and zero (Circle held makes both trims step finer, {@link #MATCH_ONLY}),
- * the turret mode (Triangle held 0.5 s, AIM or LOCKED, which sets what the driver's Circle does;
- * the bench's too), the NECTAR boost (Cross, held: the launch speed plus
+ * the NECTAR boost (Cross, held: the launch speed plus
  * {@code LauncherSubsystem.nectarBoostTicksPerSecond} for a load of NECTAR, since no sensor can say which the
  * lane holds; {@link #MATCH_ONLY}), the FLOWER stick, and the intake and unjam.
  *
  * <p>The driver's R1 is the heading lock (mentor, 25 Nov 2026), held: the robot snaps to the
  * nearest field cardinal and the left stick drives dead straight along an axis, for the cycle
  * between pickup and launch spot. The turret mode it had (18 to 25 Nov) was never used in a match,
- * so it moved to the operator's Triangle, a hold so a brush does not change what Circle does; a
- * robot whose turret fails still reaches LOCKED there.
+ * so it moved to the operator's Triangle, a hold so a brush does not change what Circle does; held
+ * by accident all the same, it left the match pads for the bench (mentor, 10 Dec 2026).
  *
  * <p>A layout leaves out what does nothing on this robot, so the Controls page and the cheat
  * sheet show only buttons that work: {@link #NOT_BOUND} always, and {@link #TURRET_ACTIONS} while
@@ -58,11 +57,14 @@ public final class ControlScheme {
      * pad, and the base {@link #layout(Input)}): the operator's FIRE (Circle) and the launcher's spin
      * up / idle toggle (Cross; in a match the launcher idles at speed by itself and nobody used the
      * toggle: mentor, 4 Dec 2026). The match TeleOp's layout leaves them out and gives those two inputs
-     * to {@link #MATCH_ONLY}, so the cheat sheet never lists a bench button. The turret mode (Triangle
-     * held) is the same on both (mentor, 5 Dec 2026: it replaced the bench's setup layer there).
+     * to {@link #MATCH_ONLY}, so the cheat sheet never lists a bench button. Also the turret mode
+     * (Triangle held, AIM or LOCKED; the bench's since 5 Dec 2026): off the match pads since students
+     * held it without meaning to and lost matches to a LOCKED turret (mentor, 10 Dec 2026). A match
+     * TeleOp starts AIM ({@code TeleOpConfig.startTurretAiming}) and stays there; a robot whose turret
+     * fails is put LOCKED by turning that off in Panels before PLAY.
      */
     public static final Set<Action> BENCH_ONLY = Collections.unmodifiableSet(EnumSet.of(Action.FIRE,
-            Action.LAUNCHER_TOGGLE));
+            Action.LAUNCHER_TOGGLE, Action.TURRET_LOCK));
 
     /**
      * Bound only in the match layout ({@link #layout(Input, boolean)}), on an input the

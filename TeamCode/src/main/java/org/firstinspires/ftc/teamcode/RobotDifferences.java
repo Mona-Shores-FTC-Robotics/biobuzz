@@ -262,6 +262,14 @@ public final class RobotDifferences {
                     BeamBreakSubsystem.throatBehindGate = true;
                 });
         differs(RobotIdentity.TEAM_19429,
+                "Fruitport controls in the TeleOp: 19429's turret does not shoot well all the way round, so Circle keeps"
+                        + " a 65 degree arc and turns the robot to bring the CELL inside it (to 60), and Square shoots anywhere"
+                        + " (mentor, 10 Dec 2026, after trying it in Panels; the arc 85 until that evening; Autos unchanged)",
+                () -> {
+                    TeleOpConfig.fruitportControls = true;
+                    TeleOpConfig.fruitportArcDeg = 65.0;
+                });
+        differs(RobotIdentity.TEAM_19429,
                 "The gate beam latches a ball until the gate opens or an eject: it is slightly misaligned, and on the"
                         + " Basic Drive bench of 6 Dec 2026 20:42 it read clear up to 15 s at a time with 2 to 4 balls behind"
                         + " the shut gate, the lane called empty (white) with 4 in (mentor, 6 Dec 2026). Realign it too",
@@ -380,6 +388,13 @@ public final class RobotDifferences {
                         + " the beam last cleared; 0.6 s with the entrance quiet would have ended both feeds before it (by"
                         + " 0.22 and 0.08 s). 1.2 s still ends them about 1 s before the 4 s backstop (mentor, 8 Dec 2026)",
                 () -> BeamBreakSubsystem.gateClearEmptyS = 1.2);
+        differs(RobotIdentity.TEAM_20245,
+                "An Auto volley with none of our NECTAR in it ends on the gate beam after 0.7 s clear, not the 1.2 s above,"
+                        + " which is the NECTAR's: in its 8-9 Dec logs the last ball reached the wheels within 0.63 s of the"
+                        + " beam clearing in 63 of 64 volleys (median 0.52), and on 9 Dec evening, set by the three-TIP drafts,"
+                        + " its POLLEN volleys ended 0.70 to 0.73 s after the beam cleared in four Autos (17:41 to 18:05); not"
+                        + " yet checked against video for a ball left behind (mentor, 9 Dec 2026)",
+                () -> LaunchCards.pollenGateClearEmptyS = 0.7);
         differs(RobotIdentity.TEAM_20245,
                 "The intake's back beam, where the 4th ball rests, calls full: the entrance colour sensor never holds the"
                         + " 4th ball, so 20245 almost never called full; the back beam read FULL before 26 of 31 volleys of 4 in"

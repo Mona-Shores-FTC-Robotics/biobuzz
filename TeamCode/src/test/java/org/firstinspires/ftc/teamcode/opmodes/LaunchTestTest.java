@@ -23,11 +23,12 @@ public class LaunchTestTest {
     private static final double EPS = 1e-9;
 
     @Test
-    public void theTurretModeIsTriangleAsInAMatch() {
+    public void theTurretModeIsTheBenchsTriangleAndNoMatchButton() {
         Map<Action, Input> bench = ControlScheme.layout(ControlScheme.DEFAULT_FLOWER_PICK);
         Map<Action, Input> match = ControlScheme.layout(ControlScheme.DEFAULT_FLOWER_PICK, false);
         assertEquals(Input.TRIANGLE, bench.get(LaunchTest.TURRET_MODE));
-        assertEquals(match.get(LaunchTest.TURRET_MODE), bench.get(LaunchTest.TURRET_MODE));
+        // Off the match pads: students held it by accident (mentor, 10 Dec 2026).
+        assertNull(match.get(LaunchTest.TURRET_MODE));
     }
 
     @Test

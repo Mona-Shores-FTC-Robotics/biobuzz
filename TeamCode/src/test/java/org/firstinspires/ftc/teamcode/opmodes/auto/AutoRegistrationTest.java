@@ -37,6 +37,19 @@ public class AutoRegistrationTest {
     }
 
     /**
+     * The super FLOWER pick (SuperFlowerPick) is a volley, so the endgame guard plans it to its last piece and goes for
+     * it on TIPS FIRST, its last piece before its whole card (the back-out after it).
+     */
+    @Test
+    public void theSuperFlowerPickIsAVolley() {
+        org.firstinspires.ftc.teamcode.autokit.AutoRegistry registry = AutoRegistration.forRobot(null, null, null, null);
+        assertTrue(registry.isVolley("PickFlowerLaunch"));
+        assertEquals(AutoRegistration.PICK_FLOWER_LAUNCH_LAST_PIECE_S, registry.lastPieceSeconds("PickFlowerLaunch"), 1e-9);
+        assertEquals(AutoRegistration.PICK_FLOWER_LAUNCH_TYPICAL_S, registry.typicalSeconds("PickFlowerLaunch"), 1e-9);
+        assertTrue(AutoRegistration.PICK_FLOWER_LAUNCH_LAST_PIECE_S < AutoRegistration.PICK_FLOWER_LAUNCH_TYPICAL_S);
+    }
+
+    /**
      * The one placeholder is PickNectar (our NECTAR in the LOADING ZONE: simulated, no robot mechanism yet), and it
      * is registered, so an Auto drawn with it initialises and the Driver Station lists it at INIT.
      */

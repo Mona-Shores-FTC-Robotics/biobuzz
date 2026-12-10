@@ -106,6 +106,21 @@ public abstract class BuiltAuto extends RobotOpMode {
      */
     public static boolean endgameGuard = true;
 
+    /**
+     * Whether this Auto runs the endgame guard: the shared practice switch above, unless an OpMode overrides this to
+     * run without it whatever the switch says (R-Solo-Scoop, to try its whole plan; mentor, 9 Dec 2026). The shared
+     * switch is never written, so the next Auto has its guard.
+     */
+    protected boolean guarded() {
+        return endgameGuard;
+    }
+
+    /** What the Driver Station says while the guard is off: how to get it back. */
+    private String guardOffNote() {
+        return endgameGuard ? "practice only: no park for time. This Auto's OpMode always runs without the guard"
+                : "practice only: no park for time. Panels → BuiltAuto.endgameGuard to turn it back on";
+    }
+
 
 
     /** How many of the Auto's latest trace lines the Match page shows. */
@@ -260,9 +275,8 @@ public abstract class BuiltAuto extends RobotOpMode {
         }
         options.update(gamepad1.dpad_left, gamepad1.dpad_right, gamepad1.dpad_up, gamepad1.dpad_down);
         options.describe(display);
-        if (!endgameGuard) {
-            display.status("Endgame guard OFF", Display.Level.FAULT,
-                    "practice only: no park for time. Panels → BuiltAuto.endgameGuard to turn it back on");
+        if (!guarded()) {
+            display.status("Endgame guard OFF", Display.Level.FAULT, guardOffNote());
         }
         if (!placeholders.isEmpty()) {
             display.status("Placeholders", Display.Level.WARN, String.join(", ", placeholders)
@@ -338,8 +352,8 @@ public abstract class BuiltAuto extends RobotOpMode {
                 .trace(trace)
                 .watchPaths(both(pathLog, settle))
                 .picks(options)
-                .guard(endgameGuard);
-        if (!endgameGuard) log.event("Endgame guard OFF (practice): every card runs, no park for time");
+                .guard(guarded());
+        if (!guarded()) log.event("Endgame guard OFF (practice): every card runs, no park for time");
         Command auto = build.apply(kit, rotated);
         pathLog.plan(kit.paths());
         auto.schedule();
@@ -365,9 +379,8 @@ public abstract class BuiltAuto extends RobotOpMode {
             return;
         }
         settle.update();
-        if (!endgameGuard) {
-            display.status("Endgame guard OFF", Display.Level.FAULT,
-                    "practice only: no park for time. Panels → BuiltAuto.endgameGuard to turn it back on");
+        if (!guarded()) {
+            display.status("Endgame guard OFF", Display.Level.FAULT, guardOffNote());
         }
         recordShot();
         if (volleys.volleys() > 0) {

@@ -162,12 +162,24 @@ public final class FlowerPicker extends GrabRoutine {
         public double endWallStandoffIn = 9.0;
         /**
          * An Auto's pick at a side-wall (WALL) FLOWER aims this far to the robot's right of the FLOWER's centre,
-         * inches (negative: left): its square-up, push and back-out all run on that line instead. -1.5 (mentor,
-         * 8 Dec 2026), to try on R-Solo's WALL pick: 1.5 in toward the audience wall on red (y down), the same
-         * side of the FLOWER on blue (the field turned half a turn, so y up there); 0 puts it back on the centre. The button and the end-wall
-         * FLOWERs never move. The Visualizer and the simulator still draw the pick on the centre.
+         * inches (negative: left): its square-up, push and back-out all run on that line instead. On red, left is
+         * toward the audience wall (y down); the same side of the FLOWER on blue (the field turned half a turn).
+         * 0: the centre. It was set to -1.5 on 8 Dec 2026 to try on R-Solo's WALL pick, but was read through nn(),
+         * which makes a negative 0, so that offset never ran; now read signed, and back at 0 until it is tried
+         * (mentor, 9 Dec 2026). The button never moves; the end-wall FLOWERs have their own number, below. The
+         * Visualizer and the simulator still draw the pick on the centre.
          */
-        public double autoWallRightIn = -1.5;
+        public double autoWallRightIn = 0.0;
+        /**
+         * The same for an Auto's pick at an end-wall FLOWER (red's SCORING FLOWER, the super FLOWER pick's included):
+         * inches to the robot's right of the FLOWER's centre, negative left. On red, left is away from the HIVE
+         * and from a partner still on LEFT_START (whose frame's near edge is 1.3 in inside ours with the pick on
+         * the centre); the same side on blue, the field turned half a turn. 0, the centre, until a run on the
+         * robot shows a pick off the centre fires about as many as one on it. The one offset to try is -2, judged
+         * against the centred pick's average, not against 8 (mentor, 9 Dec 2026: -3 and -4 are too far off to
+         * work; {@code doc/robot-todo.md} row 15).
+         */
+        public double autoEndWallRightIn = 0.0;
         /**
          * The push starts once the robot has slowed below this after the drive before it, inches/s: the
          * pick's hand-over speed. Pedro calls a path done at its parametric end and brakes in HOLD, with
@@ -315,6 +327,15 @@ public final class FlowerPicker extends GrabRoutine {
          */
         public double fastDwellMs = 600;
         /**
+         * The same in an Auto's pick, ms, in place of {@link #fastDwellMs}; 0 or NaN uses {@link #fastDwellMs}, and the
+         * button's pick never reads this. 1400 with {@link FastPlus#autoPushAgainBelowPieces} 1 (mentor, 9 Dec 2026):
+         * one longer stay in place of a push, a back-off and a push again. At 600 the Auto asked for its push again
+         * 0.6 s after contact, while a FLOWER takes 1.2 to 1.8 s to empty, so 45 of 48 logged Auto picks pushed twice
+         * (7-9 Dec, both robots) and the second push added about 0.4 pieces. On 20245 on 9 Dec evening four WALL FLOWER
+         * picks at these values took 2.65 to 3.04 s (3.1 s with two pushes); how many each brought is not counted yet.
+         */
+        public double autoFastDwellMs = 1400;
+        /**
          * FAST and MULTI_PUSH: the pick ends once the robot has backed this far from where the push
          * ended, inches, still rolling; the Auto's next drive or the driver has it from there. 10 is
          * where the stick is clear of the FLOWER, so the robot is never handed over with the stick still in
@@ -365,9 +386,10 @@ public final class FlowerPicker extends GrabRoutine {
          * FAST_PLUS in an Auto: it pushes again while fewer than this many pieces arrived at the entrance colour
          * sensor and the lane is not full. 4 (mentor, 6 Dec 2026: 20245's R-Solo WALL FLOWER picks took 1 and 2,
          * each one push and back out, and 20245's entrance sensor never calls full with 4 in, so the lane count of
-         * arrivals is what stops it). 1 is the button's rule, a second push only when nothing came in.
+         * arrivals is what stops it). 1 is the button's rule, a second push only when nothing came in: an Auto's too
+         * from 9 Dec 2026 (mentor), with the longer stay of {@link Fast#autoFastDwellMs}.
          */
-        public int autoPushAgainBelowPieces = 4;
+        public int autoPushAgainBelowPieces = 1;
     }
 
     /** See {@link FastPlus}. */
@@ -501,7 +523,7 @@ public final class FlowerPicker extends GrabRoutine {
     public static double atFlowerCapMs() {
         switch (routineFor(true)) {
             case FAST:
-            case FAST_PLUS: return nn(fast.fastDwellMs); // its push again is asked for as it happens
+            case FAST_PLUS: return fastDwellMsFor(true); // its push again is asked for as it happens
             case MULTI_PUSH: return fullEndsAfterMs() + nn(multiPush.multiLastDwellMs);
             default: return nn(dwell.dwellMs);
         }
@@ -585,7 +607,16 @@ public final class FlowerPicker extends GrabRoutine {
      * stick comes back up.
      */
     public static AutoRegistry.Approach approach(Robot robot, Consumer<String> event) {
-        return new Approach(robot, event);
+        return new Approach(robot, event, autoIgnoresFull);
+    }
+
+    /**
+     * {@link #approach}, for a pick that fires while it picks (an Auto's {@code PickFlowerLaunch},
+     * {@link FlowerVolley}): the intake obeys the full lane, as the TeleOp's does, so a robot that
+     * arrives with four takes nothing more until its feed starts emptying the lane.
+     */
+    public static AutoRegistry.Approach approachKeepingFull(Robot robot, Consumer<String> event) {
+        return new Approach(robot, event, false);
     }
 
     private static final class Approach implements AutoRegistry.Approach {
@@ -594,10 +625,13 @@ public final class FlowerPicker extends GrabRoutine {
         /** The FLOWER the pick after this drive will go for, from where the drive ends; null for none. */
         private Flower flower;
         private boolean lowered;
+        /** The intake takes in past a full lane ({@link #autoIgnoresFull}); false, it obeys it. */
+        private final boolean pastFull;
 
-        Approach(Robot robot, Consumer<String> event) {
+        Approach(Robot robot, Consumer<String> event, boolean pastFull) {
             this.robot = robot;
             this.event = event;
+            this.pastFull = pastFull;
         }
 
         @Override
@@ -611,7 +645,7 @@ public final class FlowerPicker extends GrabRoutine {
             if (lowered || flower == null || !lowerOnApproach(flower, pose, remainingIn)) return;
             lowered = true;
             robot.flowerStick.extend();
-            if (autoIgnoresFull) robot.intake.intakePastFull();
+            if (pastFull) robot.intake.intakePastFull();
             else robot.intake.intake();
             event.accept(String.format(Locale.US, "FLOWER pick: stick down on the drive in, %.1f in to go", remainingIn));
         }
@@ -643,11 +677,23 @@ public final class FlowerPicker extends GrabRoutine {
      */
     /**
      * Where a pick at this FLOWER aims: in an Auto, a side-wall FLOWER moved {@link Push#autoWallRightIn} to the
-     * robot's right; otherwise the FLOWER itself. Null stays null.
+     * robot's right and an end-wall one {@link Push#autoEndWallRightIn}; otherwise the FLOWER itself. Null stays null.
      */
     static Flower aimedAt(Flower f, boolean auto) {
-        if (f == null || !auto || !FlowerFieldPoints.onSideWall(f)) return f;
-        return FlowerFieldPoints.shiftedRight(f, nn(push.autoWallRightIn));
+        if (f == null || !auto) return f;
+        // Both numbers are signed (left is negative), so neither is read through nn(), which makes a negative 0:
+        // only NaN and a typo past MAX_OFF_CENTRE_IN are stopped.
+        return FlowerFieldPoints.shiftedRight(f,
+                offCentre(FlowerFieldPoints.onSideWall(f) ? push.autoWallRightIn : push.autoEndWallRightIn));
+    }
+
+    /** The furthest {@link Push#autoWallRightIn} or {@link Push#autoEndWallRightIn} moves a pick off its FLOWER's centre, either way, inches. */
+    static final double MAX_OFF_CENTRE_IN = 4.0;
+
+    /** A Panels-editable signed offset: NaN reads as 0, and it is held to {@link #MAX_OFF_CENTRE_IN} either way. */
+    static double offCentre(double in) {
+        if (Double.isNaN(in)) return 0.0;
+        return Math.max(-MAX_OFF_CENTRE_IN, Math.min(MAX_OFF_CENTRE_IN, in));
     }
 
     static Flower nearest(double x, double y, boolean ownHalfOnly) {
@@ -758,9 +804,14 @@ public final class FlowerPicker extends GrabRoutine {
         else robot.intake.intake();
     }
 
-    /** This pick takes in past a full lane: an Auto's, with {@link #autoIgnoresFull} on. */
+    /**
+     * This pick takes in past a full lane: an Auto's, with {@link #autoIgnoresFull} on, but never one that
+     * stays to fire ({@link #staying}, {@link FlowerVolley}): with a load aboard that would take a fifth piece
+     * in. That pick's intake obeys the full lane, as the TeleOp's does: held while the lane is full, running
+     * once the feed empties it (mentor, 9 Dec 2026: the TeleOp's super pick works this way).
+     */
     private boolean ignoresFull() {
-        return inAuto() && autoIgnoresFull;
+        return inAuto() && autoIgnoresFull && stay == null;
     }
 
     /** A stick already down (lowered on the drive in, or by the driver) has had its time since it was asked out. */
@@ -843,7 +894,12 @@ public final class FlowerPicker extends GrabRoutine {
     @Override protected double inTimeoutMs() { return push.pushTimeoutMs; }
     @Override protected double stallProgressIn() { return push.stallProgressIn; }
     @Override protected double stallMs() { return push.stallMs; }
-    @Override protected double dwellMs() { return running == Routine.FAST || running == Routine.FAST_PLUS ? fast.fastDwellMs : dwell.dwellMs; }
+    @Override protected double dwellMs() { return running == Routine.FAST || running == Routine.FAST_PLUS ? fastDwellMsFor(inAuto()) : dwell.dwellMs; }
+
+    /** FAST's dwell cap, ms: an Auto's own ({@link Fast#autoFastDwellMs}) where it is set, else the button's. */
+    static double fastDwellMsFor(boolean auto) {
+        return auto && fast.autoFastDwellMs > 0.0 ? fast.autoFastDwellMs : nn(fast.fastDwellMs);
+    }
     // The routine is read once, as the pick starts (findTarget): a Panels change mid-pick waits for the next.
     @Override protected boolean dwellFromContact() { return running != Routine.MASTER; }
     @Override protected double handOverBackIn() { return running == Routine.MASTER ? 0.0 : fast.handOverBackIn; }

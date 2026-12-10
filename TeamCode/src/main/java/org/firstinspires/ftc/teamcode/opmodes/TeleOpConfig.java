@@ -256,9 +256,10 @@ public final class TeleOpConfig {
 
     /**
      * Basic Drive starts at PLAY with the turret aiming (AIM) rather than LOCKED straight ahead, on
-     * a robot whose turret aims ({@code TurretSubsystem.lockedForward} off: both robots). The
-     * operator's Triangle, held 0.5 s, still toggles it (the driver's R1 until 25 Nov 2026, now the
-     * heading lock). On since 18 Nov 2026 (mentor).
+     * a robot whose turret aims ({@code TurretSubsystem.lockedForward} off: both robots). Nothing in a
+     * match toggles it since 10 Dec 2026 (mentor: the operator's Triangle, held by accident, lost
+     * matches), so a robot whose turret fails is put LOCKED by turning this off in Panels before PLAY.
+     * On since 18 Nov 2026 (mentor).
      */
     public static boolean startTurretAiming = true;
 

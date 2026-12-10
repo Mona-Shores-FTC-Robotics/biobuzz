@@ -41,7 +41,8 @@ import java.util.function.BooleanSupplier;
  *       volleys counted 2 of 4), so it stopped the wheels with the lane empty, and before the GARDEN at all
  *       in an Auto run without preloads. The one exception is the driver's R2 ({@link #rakePastFull()},
        {@link #driverR2RakesPastFull}): it says the full is false, so the wheels rake past it with the intake. An
-       Auto's FLOWER pick past full does not: only the driver can make that call.</li>
+       Auto's GARDEN gather asks the same way ({@code GardenGather.dwell.autoIgnoresFull}; mentor, 9 Dec 2026: a
+       false full on two pieces left the GARDEN with nothing); an Auto's FLOWER pick past full does not.</li>
  *   <li><b>No wrong NECTAR may be in the lane</b> ({@code ColorSensorSubsystem.wrongNectarMayBeIn()}) and none is
  *       being spat out: a wheel raking the opponent's NECTAR CONTROLs it (G408).</li>
  *   <li><b>The FLOWER stick is up</b>, only with {@link #spinWithStickDown} off (it is on). A pick lowers it, and a spinning wheel on a FLOWER's side could pull
