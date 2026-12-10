@@ -228,4 +228,19 @@ public class GardenGatherTest {
             GardenGather.sweep.angleDeg = before;
         }
     }
+
+    /** An Auto's gather ignores a full lane with the switch on; the button's never does. */
+    @Test
+    public void onlyAnAutosGatherIgnoresFull() {
+        boolean was = GardenGather.dwell.autoIgnoresFull;
+        try {
+            GardenGather.dwell.autoIgnoresFull = true;
+            org.junit.Assert.assertTrue(GardenGather.ignoresFull(true));
+            org.junit.Assert.assertFalse(GardenGather.ignoresFull(false));
+            GardenGather.dwell.autoIgnoresFull = false;
+            org.junit.Assert.assertFalse(GardenGather.ignoresFull(true));
+        } finally {
+            GardenGather.dwell.autoIgnoresFull = was;
+        }
+    }
 }

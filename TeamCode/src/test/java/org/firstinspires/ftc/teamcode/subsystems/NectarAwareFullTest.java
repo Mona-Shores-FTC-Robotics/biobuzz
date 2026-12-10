@@ -77,4 +77,12 @@ public class NectarAwareFullTest {
         assertFalse("a negative hold: the full spot is never a witness", f.step(true, 1, 3, 0, HOLD, 5.0, -1));
         assertTrue(f.step(true, 1, 4, 0, HOLD, Double.NaN, SPOT));
     }
+
+    /** 20245, 9 Dec 2026 7:06 p.m.: one NECTAR alone, held at the back beam and under the full spot, is not a full lane. */
+    @Test
+    public void aLoneNectarIsNotItsOwnFourth() {
+        NectarAwareFull f = new NectarAwareFull();
+        assertFalse("the NECTAR is the only piece counted", f.step(true, 1, 1, 0, HOLD, 3.0, SPOT));
+        assertTrue("a second piece counted: the full spot is a witness again", f.step(true, 1, 2, 0, HOLD, 3.0, SPOT));
+    }
 }

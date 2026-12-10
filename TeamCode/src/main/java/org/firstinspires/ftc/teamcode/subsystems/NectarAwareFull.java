@@ -13,6 +13,9 @@ package org.firstinspires.ftc.teamcode.subsystems;
  *       back beam toward the intake) held on a ball {@link ColorSensorSubsystem#nectarFullSpotHoldS}: on 20245's 7 Dec bench it
  *       saw the 4th in every load of four and nothing with 3 pieces and 1 NECTAR in any order (PPN, PNP, NPP; it does see a
  *       ball with 1 POLLEN + 2 NECTAR, so it is no witness there). It also caught a 4th the tracker missed.</li>
+ *       Never with that NECTAR the only piece the tracker counts: the ball the full spot sees is then the NECTAR itself
+ *       (20245's R-Solo-Scoop, 9 Dec 2026 7:06 p.m.: one NECTAR alone called full 0.5 s after it came in, the intake
+ *       stopped with it at the back beam, and its shot reached the wheels after the feed had ended).</li>
  * </ul>
  * The front beam's own count of pieces in is not used: replayed over 20245's 5 to 7 Dec loads it counted too many (a ball
  * rocking in the beam), and left 36 of 64 NECTAR false fulls; the tracker's count left 2. With 1 NECTAR neither the front
@@ -56,7 +59,8 @@ public final class NectarAwareFull {
             why = 4;
             return true;
         }
-        if (nectar == 1 && spotHoldS >= 0 && spotHeldS >= spotHoldS) {
+        // With the NECTAR the only piece counted, the ball at the full spot is that NECTAR on its way in, not a 4th.
+        if (nectar == 1 && trackerCount >= 2 && spotHoldS >= 0 && spotHeldS >= spotHoldS) {
             why = 6;
             return true;
         }
