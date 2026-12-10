@@ -54,17 +54,17 @@ public final class RDragatronsWithPartnerAuto {
         Pose scoringFlowerStaging = p.of(47.2, 119.3, 90);
         Pose rightPark = p.of(14.5, 96, 0);
         Pose rightAutoOffset = p.of(32.1, 16.4, 61);
+        Pose dragLeftShot = p.of(36, 99, 330);
 
         // Other poses the paths need (control points, unnamed endpoints).
         Pose rightStartToSoloGardenWallTheGardenControl1 = p.of(40, 24, 0);
         Pose rightStartToSoloGardenWallTheGardenControl2 = p.of(20, 24, 0);
-        Pose gardenUpTheOuterLaneToLeftAutoOffsetControl1 = p.of(18, 20, 0);
-        Pose gardenUpTheOuterLaneToLeftAutoOffsetControl2 = p.of(30, 34, 0);
-        Pose gardenUpTheOuterLaneToLeftAutoOffsetControl3 = p.of(32, 70, 0);
-        Pose gardenUpTheOuterLaneToLeftAutoOffsetControl4 = p.of(30, 100, 0);
-        Pose leftAutoOffsetToRightParkWallControl1 = p.of(34, 100, 0);
+        Pose gardenUpTheOuterLaneToDragLeftShotBesideTheHiveAsSeenAtMidlandControl1 = p.of(18, 20, 0);
+        Pose gardenUpTheOuterLaneToDragLeftShotBesideTheHiveAsSeenAtMidlandControl2 = p.of(30, 34, 0);
+        Pose gardenUpTheOuterLaneToDragLeftShotBesideTheHiveAsSeenAtMidlandControl3 = p.of(32, 70, 0);
         Pose scoringFlowerWestThenDownTheWallToRightParkControl1 = p.of(30, 119, 0);
         Pose scoringFlowerWestThenDownTheWallToRightParkControl2 = p.of(20, 112, 0);
+        Pose leftAutoOffsetToRightParkWallControl1 = p.of(34, 100, 0);
         Pose leftAutoOffsetDownTheOuterLaneToRightAutoOffsetControl1 = p.of(30, 100, 0);
         Pose leftAutoOffsetDownTheOuterLaneToRightAutoOffsetControl2 = p.of(30, 60, 0);
         Pose leftAutoOffsetDownTheOuterLaneToRightAutoOffsetControl3 = p.of(30, 32, 0);
@@ -73,26 +73,27 @@ public final class RDragatronsWithPartnerAuto {
 
         // Paths, written as the stock Visualizer export writes them.
         Path rightStartToSoloGardenWallTheGarden = Paths.curve(rightStart, rightStartToSoloGardenWallTheGardenControl1, rightStartToSoloGardenWallTheGardenControl2, soloGardenWall).linear(rightStart, soloGardenWall);
-        Path gardenUpTheOuterLaneToLeftAutoOffset = Paths.curve(soloGardenWall, gardenUpTheOuterLaneToLeftAutoOffsetControl1, gardenUpTheOuterLaneToLeftAutoOffsetControl2, gardenUpTheOuterLaneToLeftAutoOffsetControl3, gardenUpTheOuterLaneToLeftAutoOffsetControl4, leftAutoOffset).linear(soloGardenWall, leftAutoOffset);
-        Path leftAutoOffsetToRightParkWall = Paths.curve(leftAutoOffset, leftAutoOffsetToRightParkWallControl1, rightPark).linear(leftAutoOffset, rightPark);
-        Path leftAutoOffsetStraightIntoTheScoringFlower = Paths.line(leftAutoOffset, scoringFlowerStaging).linear(leftAutoOffset, scoringFlowerStaging);
+        Path gardenUpTheOuterLaneToDragLeftShotBesideTheHiveAsSeenAtMidland = Paths.curve(soloGardenWall, gardenUpTheOuterLaneToDragLeftShotBesideTheHiveAsSeenAtMidlandControl1, gardenUpTheOuterLaneToDragLeftShotBesideTheHiveAsSeenAtMidlandControl2, gardenUpTheOuterLaneToDragLeftShotBesideTheHiveAsSeenAtMidlandControl3, dragLeftShot).linear(soloGardenWall, dragLeftShot);
+        Path dragLeftShotToRightParkLeftNeverCameUp = Paths.line(dragLeftShot, rightPark).linear(dragLeftShot, rightPark);
+        Path leftAutoOffsetStraightIntoTheScoringFlower = Paths.line(dragLeftShot, scoringFlowerStaging).linear(dragLeftShot, scoringFlowerStaging);
         Path scoringFlowerWestThenDownTheWallToRightPark = Paths.curve(scoringFlowerStaging, scoringFlowerWestThenDownTheWallToRightParkControl1, scoringFlowerWestThenDownTheWallToRightParkControl2, rightPark).linear(scoringFlowerStaging, rightPark);
         Path backOutOfTheScoringFlowerToLeftAutoOffsetTurnedToFaceLeft = Paths.line(scoringFlowerStaging, leftAutoOffset).linear(scoringFlowerStaging, leftAutoOffset);
+        Path leftAutoOffsetToRightParkWall = Paths.curve(leftAutoOffset, leftAutoOffsetToRightParkWallControl1, rightPark).linear(leftAutoOffset, rightPark);
         Path leftAutoOffsetDownTheOuterLaneToRightAutoOffset = Paths.curve(leftAutoOffset, leftAutoOffsetDownTheOuterLaneToRightAutoOffsetControl1, leftAutoOffsetDownTheOuterLaneToRightAutoOffsetControl2, leftAutoOffsetDownTheOuterLaneToRightAutoOffsetControl3, rightAutoOffset).linear(leftAutoOffset, rightAutoOffset);
         Path rightAutoOffsetToRightPark = Paths.curve(rightAutoOffset, rightAutoOffsetToRightParkControl1, rightAutoOffsetToRightParkControl2, rightPark).linear(rightAutoOffset, rightPark);
 
         return kit.sequence(
-                kit.guarded("Auto", leftAutoOffsetToRightParkWall, 1.8,
+                kit.guarded("Auto", dragLeftShotToRightParkLeftNeverCameUp, 1.4,
                         kit.command("SpinUp"),
                         kit.commandAwayFromPark("LaunchAllAimed"),
                         kit.path("RIGHT_START to SOLO_GARDEN_WALL (the GARDEN)", rightStartToSoloGardenWallTheGarden, 2.1),
                         kit.command("GardenGather", 5.5),
-                        kit.path("GARDEN up the outer lane to LEFT_AUTO_OFFSET", gardenUpTheOuterLaneToLeftAutoOffset, 3.3, leftAutoOffsetToRightParkWall, 1.8),
+                        kit.path("GARDEN up the outer lane to DRAG_LEFT_SHOT (beside the HIVE, as seen at Midland)", gardenUpTheOuterLaneToDragLeftShotBesideTheHiveAsSeenAtMidland, 2.8, dragLeftShotToRightParkLeftNeverCameUp, 1.4),
                         kit.firstOf("LEFT up? (TIP: the GARDEN load at LEFT)",
                                 kit.when("CellUp").then(
                                         kit.guarded("If CellUp", leftAutoOffsetToRightParkWall, 1.8,
                                                 kit.commandAwayFromPark("LaunchAllAimed"),
-                                                kit.path("LEFT_AUTO_OFFSET straight into the SCORING FLOWER", leftAutoOffsetStraightIntoTheScoringFlower, 1, scoringFlowerWestThenDownTheWallToRightPark, 1.9),
+                                                kit.path("LEFT_AUTO_OFFSET straight into the SCORING FLOWER", leftAutoOffsetStraightIntoTheScoringFlower, 1.4, scoringFlowerWestThenDownTheWallToRightPark, 1.9),
                                                 kit.command("PickFlower", 4.5),
                                                 kit.path("back out of the SCORING FLOWER to LEFT_AUTO_OFFSET, turned to face LEFT", backOutOfTheScoringFlowerToLeftAutoOffsetTurnedToFaceLeft, 1, leftAutoOffsetToRightParkWall, 1.8),
                                                 kit.firstOf("LEFT still up? (the FLOWER load at LEFT, else at RIGHT)",
@@ -112,7 +113,7 @@ public final class RDragatronsWithPartnerAuto {
                                                                                         kit.guarded("Timed out", rightAutoOffsetToRightPark, 2.7,
                                                                                                 kit.path("RIGHT_AUTO_OFFSET to RIGHT_PARK", rightAutoOffsetToRightPark, 2.7))))))))),
                                 kit.afterMs(750).then(
-                                        kit.guarded("Timed out", leftAutoOffsetToRightParkWall, 1.8,
-                                                kit.path("LEFT_AUTO_OFFSET to RIGHT_PARK_WALL", leftAutoOffsetToRightParkWall, 1.8))))));
+                                        kit.guarded("Timed out", dragLeftShotToRightParkLeftNeverCameUp, 1.4,
+                                                kit.path("DRAG_LEFT_SHOT to RIGHT_PARK (LEFT never came up)", dragLeftShotToRightParkLeftNeverCameUp, 1.4))))));
     }
 }
