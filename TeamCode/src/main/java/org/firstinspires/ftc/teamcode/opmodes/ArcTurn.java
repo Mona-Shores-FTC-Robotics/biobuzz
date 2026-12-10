@@ -58,6 +58,19 @@ final class ArcTurn {
         return wasTurning ? Math.abs(errorDeg) > done : outsideArc;
     }
 
+    /**
+     * The R1 heading lock's turn, or none once this Circle press's arc turn has turned the robot:
+     * the lock would turn it back to its cardinal, put the aim outside the arc again and start the
+     * arc turn over, round and round (19429, 10 Dec 2026: five cycles in 3.4 s with R1 and Circle
+     * held). The robot keeps where the arc turn left it until Circle is let go; the lock then takes over.
+     *
+     * @param lockTurn           {@code HeadingLock.turn()} this loop
+     * @param arcTurnedThisPress the arc turn has run during this Circle press
+     */
+    static double headingLockTurn(double lockTurn, boolean arcTurnedThisPress) {
+        return arcTurnedThisPress ? 0.0 : lockTurn;
+    }
+
     /** {@link #errorDeg} with the robot's arc ({@link TurretArc}). */
     static double errorDeg(double aimDeg, double centreDeg, double marginDeg) {
         return errorDeg(aimDeg, centreDeg, TurretArc.left(), TurretArc.right(), marginDeg);
