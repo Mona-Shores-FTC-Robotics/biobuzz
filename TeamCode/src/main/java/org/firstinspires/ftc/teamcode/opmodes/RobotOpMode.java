@@ -293,6 +293,7 @@ public abstract class RobotOpMode extends OpMode {
     /** Whether the match log last said the lane sensor's INIT warning was on. */
     private boolean loggedLaneSensorWarning;
     private String loggedTurretMarkWarning;
+    private boolean loggedGateBeamWarning;
     /** When INIT was pressed, System.nanoTime: the camera's first frame has a grace period from it. */
     private long initStartNs;
     /** What went wrong with the Pinpoint this INIT: a hard fault is kept once seen, a bad read only while it holds. */
@@ -588,6 +589,7 @@ public abstract class RobotOpMode extends OpMode {
         initWarnings.gamepads(assigned(gamepad1), assigned(gamepad2));
         laneSensorWarning();
         turretMarkWarning();
+        gateBeamWarning();
         watchGamepads();
         beginPage(true);
         // With no handoff and a declared start, the start line says where the robot is; the
@@ -706,6 +708,24 @@ public abstract class RobotOpMode extends OpMode {
         if (!Objects.equals(warning, loggedTurretMarkWarning)) {
             log.event(warning != null ? "INIT warning: " + warning : "INIT warning cleared: turret on its mark");
             loggedTurretMarkWarning = warning;
+        }
+    }
+
+    /**
+     * The gate beam's INIT warning, an Autonomous's only ({@link InitWarnings#gateBeam}), and an event in the
+     * match log each time it comes or goes.
+     */
+    private void gateBeamWarning() {
+        BeamBreak gate = BeamBreakSubsystem.throatBehindGate ? robot.beams.throat() : null;
+        BeamBreak back = robot.beams.intakeBack();
+        boolean fitted = gate != null && back != null;
+        initWarnings.gateBeam(isAutonomous(), fitted, fitted ? back.blockedForMs() : 0.0,
+                fitted && !robot.beams.gateBallLatched() ? gate.clearForMs() : 0.0);
+        boolean warning = initWarnings.has(InitWarnings.Kind.GATE_BEAM);
+        if (warning != loggedGateBeamWarning) {
+            log.event(warning ? "INIT warning: " + initWarnings.what(InitWarnings.Kind.GATE_BEAM)
+                    : "INIT warning cleared: the gate beam sees the ball at the gate");
+            loggedGateBeamWarning = warning;
         }
     }
 
