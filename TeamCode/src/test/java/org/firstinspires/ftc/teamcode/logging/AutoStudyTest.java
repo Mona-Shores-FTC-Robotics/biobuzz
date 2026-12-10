@@ -180,6 +180,11 @@ public class AutoStudyTest {
         if (byName != null || !partner.getSimpleName().contains("Stage")) return byName;
         com.pedropathing.math.Pose start = (com.pedropathing.math.Pose) partner.getMethod("startPose", boolean.class).invoke(null, false);
         // The stand-ins are the real robot's size (RobotDesign.real): the row touches that frame.
+        // StageBack: the row across its back, left as it drives forward (a partner backed up to the scoring-table
+        // wall, its preloads between it and the wall; mentor, 10 Dec 2026).
+        if (partner.getSimpleName().contains("StageBack")) {
+            return acrossFront(new double[] {start.x(), start.y(), Math.toDegrees(start.heading()) + 180}, RobotDesign.REAL_FRAME_IN / 2);
+        }
         if (partner.getSimpleName().contains("StageFront")) {
             return acrossFront(new double[] {start.x(), start.y(), Math.toDegrees(start.heading())}, RobotDesign.REAL_FRAME_IN / 2);
         }

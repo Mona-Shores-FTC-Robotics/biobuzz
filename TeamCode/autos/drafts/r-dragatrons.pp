@@ -117,13 +117,13 @@
       "waitAfterName": "",
       "kind": "atomic",
       "endPoint": {
-        "x": 26.0,
-        "y": 132.3
+        "x": 30.0,
+        "y": 133.3
       },
       "controlPoints": [
         {
-          "x": 34,
-          "y": 130
+          "x": 36,
+          "y": 131
         }
       ],
       "heading": {
@@ -144,7 +144,7 @@
       "kind": "atomic",
       "endPoint": {
         "x": 13.0,
-        "y": 132.3
+        "y": 133.3
       },
       "controlPoints": [],
       "heading": {
@@ -556,13 +556,13 @@
         298.7
       ],
       "DRAG_CORNER_IN": [
-        26.0,
-        132.3,
+        30.0,
+        133.3,
         180
       ],
       "DRAG_CORNER": [
         13.0,
-        132.3,
+        133.3,
         180
       ],
       "SCORING_FLOWER_STAGING": [

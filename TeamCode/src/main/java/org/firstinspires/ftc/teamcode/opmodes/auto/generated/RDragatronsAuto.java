@@ -51,8 +51,8 @@ public final class RDragatronsAuto {
         Pose rightStart = p.of(55.6, 7.7, 90);
         Pose soloGardenWall = p.of(7, 20.5, 270);
         Pose leftAutoOffset = p.of(40.7, 121.1, 298.7);
-        Pose dragCornerIn = p.of(26, 132.3, 180);
-        Pose dragCorner = p.of(13, 132.3, 180);
+        Pose dragCornerIn = p.of(30, 133.3, 180);
+        Pose dragCorner = p.of(13, 133.3, 180);
         Pose scoringFlowerStaging = p.of(47.2, 119.3, 90);
         Pose wallFlowerStaging = p.of(23.1, 47.2, 180);
         Pose rightParkWall = p.of(14.5, 92.5, 270);
@@ -64,7 +64,7 @@ public final class RDragatronsAuto {
         Pose gardenUpTheOuterLaneToLeftAutoOffsetControl2 = p.of(30, 34, 0);
         Pose gardenUpTheOuterLaneToLeftAutoOffsetControl3 = p.of(32, 70, 0);
         Pose gardenUpTheOuterLaneToLeftAutoOffsetControl4 = p.of(30, 100, 0);
-        Pose toDragCornerInAlongTheScoringTableWallIntakeTowardTheAllianceWallControl1 = p.of(34, 130, 0);
+        Pose toDragCornerInAlongTheScoringTableWallIntakeTowardTheAllianceWallControl1 = p.of(36, 131, 0);
         Pose dragCornerToScoringFlowerStagingControl1 = p.of(28, 128, 0);
         Pose scoringFlowerStagingDownTheOuterLaneToWallFlowerStagingControl1 = p.of(28, 100, 0);
         Pose scoringFlowerStagingDownTheOuterLaneToWallFlowerStagingControl2 = p.of(26, 70, 0);
@@ -97,8 +97,8 @@ public final class RDragatronsAuto {
                                 kit.when("CellUp").then(
                                         kit.guarded("If CellUp", scoringFlowerStagingToRightParkWall, 1.9,
                                                 kit.commandAwayFromPark("LaunchAllAimed"),
-                                                kit.path("to DRAG_CORNER_IN: along the scoring-table wall, intake toward the alliance wall", toDragCornerInAlongTheScoringTableWallIntakeTowardTheAllianceWall, 1.3),
-                                                kit.path("DRAG_CORNER: into the partner's 4 POLLEN in the corner", dragCornerIntoThePartnerS4PollenInTheCorner, 1.1),
+                                                kit.path("to DRAG_CORNER_IN: along the scoring-table wall, intake toward the alliance wall", toDragCornerInAlongTheScoringTableWallIntakeTowardTheAllianceWall, 1.2),
+                                                kit.path("DRAG_CORNER: into the partner's 4 POLLEN in the corner", dragCornerIntoThePartnerS4PollenInTheCorner, 1.2),
                                                 kit.firstOf("The partner's 4 POLLEN: intake on in the corner until full, at most 1.5 s", kit.command("CatchNectar"),
                                                         kit.when("IntakeFull"),
                                                         kit.afterMs(1500)),
