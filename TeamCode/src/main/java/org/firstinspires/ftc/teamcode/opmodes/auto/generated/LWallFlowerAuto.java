@@ -112,6 +112,8 @@ public final class LWallFlowerAuto {
                                 kit.firstOf("RIGHT up before 22 s, otherwise park, then fire at LEFT from the park if it is up",
                                         kit.atMatchSeconds(22).then(
                                                 kit.guarded("Timed out", lWfScoringWallBacksOffTheWallIntakeToTheAllianceWallToLeftAutoPark, 2,
+                                                        kit.firstOf("The partner has left the SCORING FLOWER: up to the scoring-table wall at 23 s",
+                                                                kit.atMatchSeconds(23)),
                                                         kit.path("RIGHT_AUTO_HIVE up between the HIVE's feet to L_WF_SCORING_WALL (intake first: fishing for TIP 2's spill)", rightAutoHiveUpBetweenTheHiveSFeetToLWfScoringWallIntakeFirstFishingForTip2SSpill, 3.3),
                                                         kit.path("L_WF_SCORING_WALL backs off the wall, intake to the alliance wall, to LEFT_AUTO_PARK", lWfScoringWallBacksOffTheWallIntakeToTheAllianceWallToLeftAutoPark, 2),
                                                         kit.firstOf("LEFT up before 27.5 s, otherwise stay parked",
@@ -121,6 +123,8 @@ public final class LWallFlowerAuto {
                                         kit.when("RightCellUp").then(
                                                 kit.guarded("If RightCellUp", lWfScoringWallBacksOffTheWallIntakeToTheAllianceWallToLeftAutoPark, 2,
                                                         kit.command("LaunchAll", 1),
+                                                        kit.firstOf("The partner has left the SCORING FLOWER: up to the scoring-table wall at 23 s",
+                                                                kit.atMatchSeconds(23)),
                                                         kit.path("RIGHT_AUTO_HIVE up between the HIVE's feet to L_WF_SCORING_WALL (intake first: fishing for TIP 2's spill)", rightAutoHiveUpBetweenTheHiveSFeetToLWfScoringWallIntakeFirstFishingForTip2SSpill, 3.3),
                                                         kit.path("L_WF_SCORING_WALL backs off the wall, intake to the alliance wall, to LEFT_AUTO_PARK", lWfScoringWallBacksOffTheWallIntakeToTheAllianceWallToLeftAutoPark, 2),
                                                         kit.firstOf("LEFT up before 27.5 s, otherwise stay parked",

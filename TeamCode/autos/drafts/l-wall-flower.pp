@@ -778,6 +778,18 @@
                     "matchClock": true,
                     "cards": [
                       {
+                        "id": "card-l-under-hive-park-timeout-wf-hold",
+                        "kind": "firstOf",
+                        "label": "The partner has left the SCORING FLOWER: up to the scoring-table wall at 23 s",
+                        "rows": [
+                          {
+                            "afterMs": 23000,
+                            "matchClock": true,
+                            "cards": []
+                          }
+                        ]
+                      },
+                      {
                         "id": "card-l-under-hive-park-timeout-wf-up",
                         "kind": "path",
                         "lineId": "l-wf-up",
@@ -826,6 +838,18 @@
                         "kind": "action",
                         "name": "LaunchAll",
                         "timeoutS": 1
+                      },
+                      {
+                        "id": "card-l-under-hive-park-wf-hold",
+                        "kind": "firstOf",
+                        "label": "The partner has left the SCORING FLOWER: up to the scoring-table wall at 23 s",
+                        "rows": [
+                          {
+                            "afterMs": 23000,
+                            "matchClock": true,
+                            "cards": []
+                          }
+                        ]
                       },
                       {
                         "id": "card-l-under-hive-park-wf-up",
