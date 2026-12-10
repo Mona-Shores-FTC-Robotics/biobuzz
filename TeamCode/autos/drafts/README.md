@@ -18,6 +18,19 @@ now R-Solo's own).
 - Drafts: `l-clockwise-backward`, `l-clockwise-close`, `l-clockwise-flower`, `l-clockwise-garden`, `l-clockwise-next`, `l-pair-flowers`, `l-three-tip` (likewise reused), `l-under-hive-fix`, `l-under-hive-park-shot` (became l-under-hive.pp), `partner-nudge-test`, `r-clockwise-19429` (rebuilt on 20 Nov 2026 as `r-clockwise-backwards`, below), `r-clockwise-backward`, `r-clockwise-close`, `r-clockwise-flower`, `r-clockwise-garden`, `r-clockwise-next`, `r-outside-lane-fix`, `r-pair-garden`, `r-pair-garden-sweep`, `r-solo-19429` (brought back on 20 Nov 2026 as `r-solo-backwards`, whose backward leg is now R-Solo's, below), `r-solo-human-player`, `r-solo-nudge`, `r-three-tip` (the name now holds the new ThreeTip draft below), `r-three-tip-still`, `r-three-tip-stream`, `r-two-tip`, `r-two-tip-with`.
 - Stand-ins in `partners/`: `partner-l-fill-hide-park`, `partner-l-stage-leave-park`, `partner-l-timed-fill-hide-park`, `partner-r-launch-stay`, `partner-r-tip-far-park`.
 
+## L-Dragatrons: our left robot beside a Dragatrons-like partner (10 Dec 2026)
+
+`l-dragatrons.pp` (mentor's drawing, 10 Dec 2026) is for a right-start partner that runs like 10653 Dragatrons,
+or our own `r-dragatrons.pp`: it takes the GARDEN, so we take the WALL FLOWER. Built from L-LeftUnderHive: the
+preloads at LEFT from `LEFT_START` once TIP 1 raises it (else, at 10 s, the rescue under the HIVE to RIGHT), under the
+HIVE to the WALL FLOWER, RIGHT from its own `RIGHT_50` if up before 22 s, then up the corridor to `LEFT_SWEEP` against
+the scoring-table wall (fishing for TIP 2's spill) and park at `LEFT_PARK`. A draft, not on the Driver Station.
+Beside R-Dragatrons (`claude/corner-gather-1796938070`, 346f2a9; 20 runs): 56 points every run, both parked, no HIVE
+hit, 1 contact (the run with TIP 2 early, at 17.5 s: the drive up to `LEFT_SWEEP` at about 20 s beside its super
+FLOWER pick at the SCORING FLOWER). RIGHT reads up at about 24.6 s in the other 19, so the WALL FLOWER load is
+fired in AUTO only when TIP 2 comes early. `l-spill.pp` was the first try (TIP 1's spill only); it scored no
+better.
+
 ## Clockwise-Nectar-Challenger: promoted into the Clockwise pair (28 Nov 2026)
 
 `r-clockwise-nectar-challenger.pp` and `l-clockwise-nectar-challenger.pp` (draft PR #797) gave each Clockwise robot one
