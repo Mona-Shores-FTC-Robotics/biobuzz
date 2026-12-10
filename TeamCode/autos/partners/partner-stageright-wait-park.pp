@@ -2,18 +2,43 @@
   "version": "2.0.0",
   "timestamp": "2026-12-10T00:00:00.000Z",
   "startPoint": {
-    "x": 12.0,
-    "y": 129.3,
+    "x": 12.1,
+    "y": 133.4,
     "headingDeg": 270,
     "locked": false
   },
   "lines": [
     {
       "kind": "atomic",
-      "id": "line-sback-south",
+      "id": "line-sr-south",
       "endPoint": {
-        "x": 12.0,
-        "y": 113.0
+        "x": 10.0,
+        "y": 75.0
+      },
+      "controlPoints": [
+        {
+          "x": 12.1,
+          "y": 110
+        }
+      ],
+      "heading": {
+        "type": "constant",
+        "degrees": 270
+      },
+      "color": "#9c755f",
+      "locked": false,
+      "waitBeforeMs": 0,
+      "waitAfterMs": 0,
+      "waitBeforeName": "",
+      "waitAfterName": "",
+      "name": "forward (south) past the LOADING ZONE to PARTNER_SOUTH_WAIT, out of the NECTAR's way"
+    },
+    {
+      "kind": "atomic",
+      "id": "line-sr-park",
+      "endPoint": {
+        "x": 10.0,
+        "y": 88.0
       },
       "controlPoints": [],
       "heading": {
@@ -26,7 +51,7 @@
       "waitAfterMs": 0,
       "waitBeforeName": "",
       "waitAfterName": "",
-      "name": "forward (south) to PARTNER_SOUTH_PARK, its 4 POLLEN left against the scoring-table wall"
+      "name": "up into the LOADING ZONE's south end at PARTNER_ZONE_PARK"
     }
   ],
   "shapes": [
@@ -194,7 +219,11 @@
   "sequence": [
     {
       "kind": "path",
-      "lineId": "line-sback-south"
+      "lineId": "line-sr-south"
+    },
+    {
+      "kind": "path",
+      "lineId": "line-sr-park"
     }
   ],
   "fieldPoints": [],
@@ -253,25 +282,31 @@
       }
     },
     "points": {
-      "PARTNER_WALL_START": [
-        12.0,
-        129.3,
+      "PARTNER_CORNER_START": [
+        12.1,
+        133.4,
         270
       ],
-      "PARTNER_SOUTH_PARK": [
-        12.0,
-        113.0,
+      "PARTNER_SOUTH_WAIT": [
+        10.0,
+        75.0,
+        270
+      ],
+      "PARTNER_ZONE_PARK": [
+        10.0,
+        88.0,
         270
       ]
     },
     "pathEnds": {
-      "line-sback-south": "PARTNER_SOUTH_PARK"
+      "line-sr-south": "PARTNER_SOUTH_WAIT",
+      "line-sr-park": "PARTNER_ZONE_PARK"
     },
     "cards": [
       {
-        "id": "c-sback-wait",
+        "id": "c-sr-wait",
         "kind": "firstOf",
-        "label": "Backed to the scoring-table wall, its 4 POLLEN behind it: waits 0.5 s",
+        "label": "Backed against the scoring-table wall 4 in off the alliance wall, its 4 POLLEN between it and the alliance wall: waits 0.5 s",
         "rows": [
           {
             "when": [
@@ -286,13 +321,30 @@
         ]
       },
       {
-        "id": "c-sback-park",
+        "id": "c-sr-south",
         "kind": "path",
-        "lineId": "line-sback-south",
+        "lineId": "line-sr-south"
+      },
+      {
+        "id": "c-sr-hold",
+        "kind": "firstOf",
+        "label": "Sits south of the LOADING ZONE, out of the NECTAR's way, until 27.5 s",
+        "rows": [
+          {
+            "afterMs": 27500,
+            "matchClock": true,
+            "cards": []
+          }
+        ]
+      },
+      {
+        "id": "c-sr-park",
+        "kind": "path",
+        "lineId": "line-sr-park",
         "park": true
       }
     ],
-    "startAt": "PARTNER_WALL_START",
-    "exportName": "Partner-StageBack-South-Park"
+    "startAt": "PARTNER_CORNER_START",
+    "exportName": "Partner-StageRight-Wait-Park"
   }
 }

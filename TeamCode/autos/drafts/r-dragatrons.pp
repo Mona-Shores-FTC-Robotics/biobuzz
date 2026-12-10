@@ -88,16 +88,12 @@
       "kind": "atomic",
       "endPoint": {
         "x": 14.5,
-        "y": 92.5
+        "y": 118.0
       },
       "controlPoints": [
         {
-          "x": 38,
-          "y": 103
-        },
-        {
-          "x": 27,
-          "y": 91
+          "x": 28,
+          "y": 114
         }
       ],
       "heading": {
@@ -109,7 +105,7 @@
     {
       "id": "l-corner-in",
       "color": "#4e79a7",
-      "name": "to DRAG_CORNER_IN: along the scoring-table wall, intake toward the alliance wall",
+      "name": "to DRAG_CORNER_IN: across to the alliance wall below the corner, intake turned north",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
@@ -117,25 +113,25 @@
       "waitAfterName": "",
       "kind": "atomic",
       "endPoint": {
-        "x": 30.0,
-        "y": 133.3
+        "x": 8.4,
+        "y": 110.0
       },
       "controlPoints": [
         {
-          "x": 36,
-          "y": 131
+          "x": 26,
+          "y": 112
         }
       ],
       "heading": {
         "type": "linear",
         "startDeg": 298.7,
-        "endDeg": 180
+        "endDeg": 90
       }
     },
     {
       "id": "l-corner",
       "color": "#4e79a7",
-      "name": "DRAG_CORNER: into the partner's 4 POLLEN in the corner",
+      "name": "DRAG_CORNER: up the alliance wall into the partner's 4 POLLEN",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
@@ -143,14 +139,13 @@
       "waitAfterName": "",
       "kind": "atomic",
       "endPoint": {
-        "x": 13.0,
-        "y": 133.3
+        "x": 8.4,
+        "y": 132.5
       },
       "controlPoints": [],
       "heading": {
-        "type": "linear",
-        "startDeg": 180,
-        "endDeg": 180
+        "type": "constant",
+        "degrees": 90
       }
     },
     {
@@ -169,14 +164,13 @@
       },
       "controlPoints": [
         {
-          "x": 28,
-          "y": 128
+          "x": 26,
+          "y": 136
         }
       ],
       "heading": {
-        "type": "linear",
-        "startDeg": 180,
-        "endDeg": 90
+        "type": "constant",
+        "degrees": 90
       }
     },
     {
@@ -191,16 +185,12 @@
       "kind": "atomic",
       "endPoint": {
         "x": 14.5,
-        "y": 92.5
+        "y": 118.0
       },
       "controlPoints": [
         {
-          "x": 36,
-          "y": 110
-        },
-        {
-          "x": 27,
-          "y": 95
+          "x": 30,
+          "y": 112
         }
       ],
       "heading": {
@@ -225,12 +215,12 @@
       },
       "controlPoints": [
         {
-          "x": 28,
+          "x": 38,
           "y": 100
         },
         {
-          "x": 26,
-          "y": 70
+          "x": 38,
+          "y": 68
         }
       ],
       "heading": {
@@ -251,16 +241,16 @@
       "kind": "atomic",
       "endPoint": {
         "x": 14.5,
-        "y": 92.5
+        "y": 118.0
       },
       "controlPoints": [
         {
-          "x": 18,
-          "y": 62
+          "x": 38,
+          "y": 60
         },
         {
-          "x": 14.5,
-          "y": 74
+          "x": 36,
+          "y": 104
         }
       ],
       "heading": {
@@ -556,14 +546,14 @@
         298.7
       ],
       "DRAG_CORNER_IN": [
-        30.0,
-        133.3,
-        180
+        8.4,
+        110.0,
+        90
       ],
       "DRAG_CORNER": [
-        13.0,
-        133.3,
-        180
+        8.4,
+        132.5,
+        90
       ],
       "SCORING_FLOWER_STAGING": [
         47.2,
@@ -575,22 +565,22 @@
         47.2,
         180
       ],
-      "RIGHT_PARK_WALL": [
+      "DRAG_PARK": [
         14.5,
-        92.5,
+        118.0,
         270
       ]
     },
     "pathEnds": {
       "l-garden": "SOLO_GARDEN_WALL",
       "l-up": "LEFT_AUTO_OFFSET",
-      "l-park-left": "RIGHT_PARK_WALL",
+      "l-park-left": "DRAG_PARK",
       "l-corner-in": "DRAG_CORNER_IN",
       "l-corner": "DRAG_CORNER",
       "l-sflower": "SCORING_FLOWER_STAGING",
-      "l-park-sf": "RIGHT_PARK_WALL",
+      "l-park-sf": "DRAG_PARK",
       "l-wflower": "WALL_FLOWER_STAGING",
-      "l-park-wf": "RIGHT_PARK_WALL"
+      "l-park-wf": "DRAG_PARK"
     },
     "cards": [
       {
