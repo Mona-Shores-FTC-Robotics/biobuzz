@@ -285,18 +285,41 @@
       },
       "controlPoints": [
         {
-          "x": 38,
+          "x": 35,
           "y": 60
         },
         {
-          "x": 36,
+          "x": 35,
           "y": 104
+        },
+        {
+          "x": 30,
+          "y": 114
         }
       ],
       "heading": {
-        "type": "linear",
-        "startDeg": 180,
-        "endDeg": 270
+        "type": "piecewise",
+        "piecewiseHeading": {
+          "segments": [
+            {
+              "startProgress": 0,
+              "endProgress": 0.7,
+              "interpolationType": "constant",
+              "parameters": {
+                "degrees": 180
+              }
+            },
+            {
+              "startProgress": 0.7,
+              "endProgress": 1,
+              "interpolationType": "linear",
+              "parameters": {
+                "startDeg": 180,
+                "endDeg": 270
+              }
+            }
+          ]
+        }
       }
     }
   ],

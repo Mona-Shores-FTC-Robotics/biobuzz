@@ -12,32 +12,7 @@
       "kind": "atomic",
       "id": "line-sr-south",
       "endPoint": {
-        "x": 9.0,
-        "y": 78.0
-      },
-      "controlPoints": [
-        {
-          "x": 12.1,
-          "y": 110
-        }
-      ],
-      "heading": {
-        "type": "constant",
-        "degrees": 270
-      },
-      "color": "#9c755f",
-      "locked": false,
-      "waitBeforeMs": 0,
-      "waitAfterMs": 0,
-      "waitBeforeName": "",
-      "waitAfterName": "",
-      "name": "forward (south) past the LOADING ZONE to PARTNER_SOUTH_WAIT, out of the NECTAR's way"
-    },
-    {
-      "kind": "atomic",
-      "id": "line-sr-park",
-      "endPoint": {
-        "x": 9.0,
+        "x": 12.1,
         "y": 88.0
       },
       "controlPoints": [],
@@ -51,7 +26,7 @@
       "waitAfterMs": 0,
       "waitBeforeName": "",
       "waitAfterName": "",
-      "name": "up into the LOADING ZONE's south end at PARTNER_ZONE_PARK"
+      "name": "forward (south) into the LOADING ZONE's south end at PARTNER_ZONE_PARK"
     }
   ],
   "shapes": [
@@ -220,10 +195,6 @@
     {
       "kind": "path",
       "lineId": "line-sr-south"
-    },
-    {
-      "kind": "path",
-      "lineId": "line-sr-park"
     }
   ],
   "fieldPoints": [],
@@ -287,20 +258,14 @@
         133.4,
         270
       ],
-      "PARTNER_SOUTH_WAIT": [
-        9.0,
-        78.0,
-        270
-      ],
       "PARTNER_ZONE_PARK": [
-        9.0,
+        12.1,
         88.0,
         270
       ]
     },
     "pathEnds": {
-      "line-sr-south": "PARTNER_SOUTH_WAIT",
-      "line-sr-park": "PARTNER_ZONE_PARK"
+      "line-sr-south": "PARTNER_ZONE_PARK"
     },
     "cards": [
       {
@@ -321,30 +286,13 @@
         ]
       },
       {
-        "id": "c-sr-south",
-        "kind": "path",
-        "lineId": "line-sr-south"
-      },
-      {
-        "id": "c-sr-hold",
-        "kind": "firstOf",
-        "label": "Sits south of the LOADING ZONE, out of the NECTAR's way, until 27.5 s",
-        "rows": [
-          {
-            "afterMs": 27500,
-            "matchClock": true,
-            "cards": []
-          }
-        ]
-      },
-      {
         "id": "c-sr-park",
         "kind": "path",
-        "lineId": "line-sr-park",
+        "lineId": "line-sr-south",
         "park": true
       }
     ],
     "startAt": "PARTNER_CORNER_START",
-    "exportName": "Partner-StageRight-Wait-Park"
+    "exportName": "Partner-StageRight-Park"
   }
 }
