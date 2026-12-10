@@ -41,7 +41,7 @@
     {
       "id": "l-up",
       "color": "#4e79a7",
-      "name": "GARDEN up the outer lane to LEFT_AUTO_OFFSET",
+      "name": "GARDEN up the outer lane to DRAG_LEFT_SHOT, back by the scoring-table wall (as seen at Midland)",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
@@ -49,8 +49,8 @@
       "waitAfterName": "",
       "kind": "atomic",
       "endPoint": {
-        "x": 40.7,
-        "y": 121.1
+        "x": 34,
+        "y": 128.5
       },
       "controlPoints": [
         {
@@ -66,20 +66,20 @@
           "y": 70
         },
         {
-          "x": 30,
-          "y": 100
+          "x": 32,
+          "y": 112
         }
       ],
       "heading": {
         "type": "linear",
         "startDeg": 270,
-        "endDeg": 298.7
+        "endDeg": 315
       }
     },
     {
-      "id": "l-park-left",
+      "id": "l-park-drag",
       "color": "#4e79a7",
-      "name": "LEFT_AUTO_OFFSET to RIGHT_PARK_WALL",
+      "name": "DRAG_LEFT_SHOT to RIGHT_PARK (LEFT never came up)",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
@@ -92,20 +92,35 @@
       },
       "controlPoints": [
         {
-          "x": 34,
-          "y": 100
+          "x": 30,
+          "y": 112
         }
       ],
       "heading": {
         "type": "linear",
-        "startDeg": 298.7,
-        "endDeg": 0
+        "startDeg": 315,
+        "endDeg": 360
+      }
+    },
+    {
+      "id": "link-drag-a",
+      "name": "Link (never driven)",
+      "color": "#6b7280",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 34,
+        "y": 128.5
+      },
+      "controlPoints": [],
+      "heading": {
+        "type": "constant",
+        "degrees": 315
       }
     },
     {
       "id": "l-sflower-direct",
       "color": "#4e79a7",
-      "name": "LEFT_AUTO_OFFSET straight into the SCORING FLOWER",
+      "name": "DRAG_LEFT_SHOT into the SCORING FLOWER",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
@@ -119,7 +134,7 @@
       "controlPoints": [],
       "heading": {
         "type": "linear",
-        "startDeg": 298.7,
+        "startDeg": 315,
         "endDeg": 90
       }
     },
@@ -154,6 +169,21 @@
       }
     },
     {
+      "id": "link-drag-b",
+      "name": "Link (never driven)",
+      "color": "#6b7280",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 47.2,
+        "y": 119.3
+      },
+      "controlPoints": [],
+      "heading": {
+        "type": "constant",
+        "degrees": 90
+      }
+    },
+    {
       "id": "l-back-left",
       "color": "#4e79a7",
       "name": "back out of the SCORING FLOWER to LEFT_AUTO_OFFSET, turned to face LEFT",
@@ -172,6 +202,47 @@
         "type": "linear",
         "startDeg": 90,
         "endDeg": 298.7
+      }
+    },
+    {
+      "id": "l-park-left",
+      "color": "#4e79a7",
+      "name": "LEFT_AUTO_OFFSET to RIGHT_PARK_WALL",
+      "locked": false,
+      "waitBeforeMs": 0,
+      "waitAfterMs": 0,
+      "waitBeforeName": "",
+      "waitAfterName": "",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 14.5,
+        "y": 96.0
+      },
+      "controlPoints": [
+        {
+          "x": 34,
+          "y": 100
+        }
+      ],
+      "heading": {
+        "type": "linear",
+        "startDeg": 298.7,
+        "endDeg": 0
+      }
+    },
+    {
+      "id": "link-drag-c",
+      "name": "Link (never driven)",
+      "color": "#6b7280",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 40.7,
+        "y": 121.1
+      },
+      "controlPoints": [],
+      "heading": {
+        "type": "constant",
+        "degrees": 298.7
       }
     },
     {
@@ -412,7 +483,11 @@
     },
     {
       "kind": "path",
-      "lineId": "l-park-left"
+      "lineId": "l-park-drag"
+    },
+    {
+      "kind": "path",
+      "lineId": "link-drag-a"
     },
     {
       "kind": "path",
@@ -424,7 +499,19 @@
     },
     {
       "kind": "path",
+      "lineId": "link-drag-b"
+    },
+    {
+      "kind": "path",
       "lineId": "l-back-left"
+    },
+    {
+      "kind": "path",
+      "lineId": "l-park-left"
+    },
+    {
+      "kind": "path",
+      "lineId": "link-drag-c"
     },
     {
       "kind": "path",
@@ -536,17 +623,23 @@
         32.1,
         16.4,
         61
+      ],
+      "DRAG_LEFT_SHOT": [
+        34,
+        128.5,
+        315
       ]
     },
     "pathEnds": {
       "l-garden": "SOLO_GARDEN_WALL",
-      "l-up": "LEFT_AUTO_OFFSET",
+      "l-up": "DRAG_LEFT_SHOT",
       "l-park-left": "RIGHT_PARK",
       "l-sflower-direct": "SCORING_FLOWER_STAGING",
       "l-park-sf": "RIGHT_PARK",
       "l-back-left": "LEFT_AUTO_OFFSET",
       "l-to-right": "RIGHT_AUTO_OFFSET",
-      "l-park-off": "RIGHT_PARK"
+      "l-park-off": "RIGHT_PARK",
+      "l-park-drag": "RIGHT_PARK"
     },
     "cards": [
       {
@@ -690,7 +783,7 @@
               {
                 "id": "c-l-park-left",
                 "kind": "path",
-                "lineId": "l-park-left",
+                "lineId": "l-park-drag",
                 "park": true
               }
             ]
@@ -708,10 +801,15 @@
     ],
     "exportName": "R-DragatronsWithPartner",
     "parkFrom": {
-      "c-l-up": "l-park-left",
+      "c-l-up": "l-park-drag",
       "c-l-sflower": "l-park-sf",
       "c-back": "l-park-left",
       "c-to-right": "l-park-off"
-    }
+    },
+    "linkPaths": [
+      "link-drag-a",
+      "link-drag-b",
+      "link-drag-c"
+    ]
   }
 }
