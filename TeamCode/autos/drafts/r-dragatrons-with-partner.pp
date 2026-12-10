@@ -50,7 +50,7 @@
       "kind": "atomic",
       "endPoint": {
         "x": 34,
-        "y": 132.5
+        "y": 128.5
       },
       "controlPoints": [
         {
@@ -73,7 +73,7 @@
       "heading": {
         "type": "linear",
         "startDeg": 270,
-        "endDeg": 270
+        "endDeg": 315
       }
     },
     {
@@ -98,7 +98,7 @@
       ],
       "heading": {
         "type": "linear",
-        "startDeg": 270,
+        "startDeg": 315,
         "endDeg": 360
       }
     },
@@ -109,12 +109,12 @@
       "kind": "atomic",
       "endPoint": {
         "x": 34,
-        "y": 132.5
+        "y": 128.5
       },
       "controlPoints": [],
       "heading": {
         "type": "constant",
-        "degrees": 270
+        "degrees": 315
       }
     },
     {
@@ -133,28 +133,9 @@
       },
       "controlPoints": [],
       "heading": {
-        "type": "piecewise",
-        "piecewiseHeading": {
-          "segments": [
-            {
-              "startProgress": 0,
-              "endProgress": 0.35,
-              "interpolationType": "constant",
-              "parameters": {
-                "degrees": 270
-              }
-            },
-            {
-              "startProgress": 0.35,
-              "endProgress": 1,
-              "interpolationType": "linear",
-              "parameters": {
-                "startDeg": 270,
-                "endDeg": 90
-              }
-            }
-          ]
-        }
+        "type": "linear",
+        "startDeg": 315,
+        "endDeg": 90
       }
     },
     {
@@ -632,8 +613,8 @@
       ],
       "DRAG_LEFT_SHOT": [
         34,
-        132.5,
-        270
+        128.5,
+        315
       ],
       "WALL_FLOWER_STAGING": [
         23.1,

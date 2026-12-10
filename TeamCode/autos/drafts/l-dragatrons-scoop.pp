@@ -212,19 +212,19 @@
       "kind": "atomic",
       "id": "ls-to-look",
       "endPoint": {
-        "x": 48.0,
-        "y": 28.0
+        "x": 46,
+        "y": 19
       },
       "controlPoints": [
         {
-          "x": 46,
-          "y": 14
+          "x": 42,
+          "y": 12
         }
       ],
       "heading": {
         "type": "linear",
         "startDeg": 180,
-        "endDeg": 71
+        "endDeg": 72.8
       },
       "color": "#b07aa1",
       "locked": false,
@@ -232,20 +232,20 @@
       "waitAfterMs": 0,
       "waitBeforeName": "",
       "waitAfterName": "",
-      "name": "L_SCOOP_REPUSH up to L_SCOOP_LOOK, south of the HIVE's RIGHT end, facing the CELL (is RIGHT up?)"
+      "name": "L_SCOOP_REPUSH back to L_SCOOP_LOOK, facing the CELL (is RIGHT up?)"
     },
     {
       "kind": "atomic",
       "id": "ls-turn-catch",
       "endPoint": {
-        "x": 48.0,
-        "y": 27.8
+        "x": 46,
+        "y": 18.8
       },
       "controlPoints": [],
       "heading": {
         "type": "linear",
-        "startDeg": 71,
-        "endDeg": 120
+        "startDeg": 72.8,
+        "endDeg": 115.6
       },
       "color": "#b07aa1",
       "locked": false,
@@ -270,7 +270,7 @@
       ],
       "heading": {
         "type": "linear",
-        "startDeg": 120,
+        "startDeg": 115.6,
         "endDeg": 90
       },
       "color": "#b07aa1",
@@ -366,13 +366,13 @@
       "color": "#6b7280",
       "kind": "atomic",
       "endPoint": {
-        "x": 48.0,
-        "y": 28.0
+        "x": 46,
+        "y": 19
       },
       "controlPoints": [],
       "heading": {
         "type": "constant",
-        "degrees": 71
+        "degrees": 72.8
       }
     },
     {
@@ -390,7 +390,7 @@
       ],
       "heading": {
         "type": "linear",
-        "startDeg": 71,
+        "startDeg": 72.8,
         "endDeg": 90
       },
       "color": "#b07aa1",
@@ -906,14 +906,14 @@
         180
       ],
       "L_SCOOP_LOOK": [
-        48.0,
-        28.0,
-        71
+        46,
+        19,
+        72.8
       ],
       "L_SCOOP_CATCH": [
-        48.0,
-        27.8,
-        120
+        46,
+        18.8,
+        115.6
       ],
       "L_SCOOP_TURNED": [
         57.8,
@@ -1038,7 +1038,7 @@
               {
                 "id": "ls-w-31",
                 "kind": "firstOf",
-                "label": "NECTAR 1 in? (rolled from the volley; until 14.5 s, when the partner drives into the SCORING FLOWER)",
+                "label": "NECTAR 1 in? (rolled from the volley; until 14 s, when the partner drives into the SCORING FLOWER)",
                 "rows": [
                   {
                     "when": [
@@ -1071,7 +1071,7 @@
                     ]
                   },
                   {
-                    "afterMs": 14500,
+                    "afterMs": 14000,
                     "cards": [],
                     "matchClock": true
                   }
