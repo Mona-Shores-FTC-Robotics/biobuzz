@@ -114,7 +114,7 @@
       "kind": "atomic",
       "endPoint": {
         "x": 26.0,
-        "y": 133.3
+        "y": 133.0
       },
       "controlPoints": [
         {
@@ -131,7 +131,7 @@
     {
       "id": "l-corner",
       "color": "#4e79a7",
-      "name": "DRAG_CORNER: straight in at the partner's 4 POLLEN against the alliance wall",
+      "name": "DRAG_CORNER: straight in to the alliance wall, through the partner's 4 POLLEN",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
@@ -139,8 +139,8 @@
       "waitAfterName": "",
       "kind": "atomic",
       "endPoint": {
-        "x": 12.0,
-        "y": 133.3
+        "x": 9.6,
+        "y": 133.0
       },
       "controlPoints": [],
       "heading": {
@@ -149,30 +149,9 @@
       }
     },
     {
-      "id": "l-back",
-      "color": "#4e79a7",
-      "name": "DRAG_BACK_OUT: backs straight out, intake still to the alliance wall (no strafe)",
-      "locked": false,
-      "waitBeforeMs": 0,
-      "waitAfterMs": 0,
-      "waitBeforeName": "",
-      "waitAfterName": "",
-      "kind": "atomic",
-      "endPoint": {
-        "x": 34.0,
-        "y": 126.5
-      },
-      "controlPoints": [],
-      "heading": {
-        "type": "linear",
-        "startDeg": 180,
-        "endDeg": 162
-      }
-    },
-    {
       "id": "l-sflower",
       "color": "#4e79a7",
-      "name": "turns into the SCORING FLOWER",
+      "name": "backs straight out of the corner and turns into the SCORING FLOWER, one drive",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
@@ -183,11 +162,35 @@
         "x": 47.2,
         "y": 119.3
       },
-      "controlPoints": [],
+      "controlPoints": [
+        {
+          "x": 36,
+          "y": 127
+        }
+      ],
       "heading": {
-        "type": "linear",
-        "startDeg": 162,
-        "endDeg": 90
+        "type": "piecewise",
+        "piecewiseHeading": {
+          "segments": [
+            {
+              "startProgress": 0,
+              "endProgress": 0.45,
+              "interpolationType": "constant",
+              "parameters": {
+                "degrees": 180
+              }
+            },
+            {
+              "startProgress": 0.45,
+              "endProgress": 1,
+              "interpolationType": "linear",
+              "parameters": {
+                "startDeg": 180,
+                "endDeg": 90
+              }
+            }
+          ]
+        }
       }
     },
     {
@@ -508,10 +511,6 @@
     },
     {
       "kind": "path",
-      "lineId": "l-back"
-    },
-    {
-      "kind": "path",
       "lineId": "l-sflower"
     },
     {
@@ -614,12 +613,12 @@
       ],
       "DRAG_CORNER_IN": [
         26.0,
-        133.3,
+        133.0,
         180
       ],
       "DRAG_CORNER": [
-        12.0,
-        133.3,
+        9.6,
+        133.0,
         180
       ],
       "SCORING_FLOWER_STAGING": [
@@ -636,11 +635,6 @@
         14.5,
         118.0,
         270
-      ],
-      "DRAG_BACK_OUT": [
-        34.0,
-        126.5,
-        162
       ]
     },
     "pathEnds": {
@@ -652,8 +646,7 @@
       "l-sflower": "SCORING_FLOWER_STAGING",
       "l-park-sf": "DRAG_PARK",
       "l-wflower": "WALL_FLOWER_STAGING",
-      "l-park-wf": "DRAG_PARK",
-      "l-back": "DRAG_BACK_OUT"
+      "l-park-wf": "DRAG_PARK"
     },
     "cards": [
       {
@@ -728,11 +721,6 @@
                   }
                 ],
                 "alongside": "CatchNectar"
-              },
-              {
-                "id": "c-back",
-                "kind": "path",
-                "lineId": "l-back"
               },
               {
                 "id": "c-l-sflower",
