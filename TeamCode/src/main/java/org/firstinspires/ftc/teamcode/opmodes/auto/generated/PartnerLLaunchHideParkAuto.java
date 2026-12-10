@@ -32,7 +32,7 @@ public final class PartnerLLaunchHideParkAuto {
     public static final String DRAWN_FOR = "RED";
 
     /** What the drive team may change during INIT, on gamepad 1's D-pad; nothing changed, the Auto runs as drawn. */
-    public static final AutoOption[] OPTIONS = {AutoOption.choice("Parks", "LEFT", "RIGHT"), AutoOption.time("Launches at", 7), AutoOption.time("Leaves at", 27)};
+    public static final AutoOption[] OPTIONS = {AutoOption.choice("Parks", "LEFT", "RIGHT"), AutoOption.time("Launches at", 7), AutoOption.time("Leaves at", 24.5)};
 
     /** Where the robot starts, for the given alliance. */
     public static Pose startPose(boolean rotated) {
@@ -70,8 +70,8 @@ public final class PartnerLLaunchHideParkAuto {
                         kit.atMatchSeconds(kit.seconds("Launches at", 7))),
                 kit.commandAwayFromPark("LaunchAllAimed"),
                 kit.path("LEFT_START down under the HIVE to L_HIVE_HIDE", leftStartDownUnderTheHiveToLHiveHide, 2.1),
-                kit.firstOf("Leaves to park at 27 s: sits under the HIVE until then; set it to the partner's time",
-                        kit.atMatchSeconds(kit.seconds("Leaves at", 27))),
+                kit.firstOf("Leaves to park at 24.5 s (parked by about 27 s): sits under the HIVE until then; set it to the partner's time",
+                        kit.atMatchSeconds(kit.seconds("Leaves at", 24.5))),
                 kit.route("Parks", 0, () -> kit.path("L_HIVE_HIDE up out from under the HIVE and across to L_WALL_PARK", lHiveHideUpOutFromUnderTheHiveAndAcrossToLWallPark, 2.5)),
                 kit.route("Parks", 1, () -> kit.path("L_HIVE_HIDE out from under the HIVE and across to L_WALL_PARK_LOW", lHiveHideOutFromUnderTheHiveAndAcrossToLWallParkLow, 2.2)));
     }
