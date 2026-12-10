@@ -99,7 +99,7 @@
     "r-right-under-hive": "19429",
     "l-right-under-hive": "20245",
     "r-left-under-hive": "19429",
-    "l-left-under-hive": "20245",
+    "l-left-under-hive-garden": "20245",
     "r-solo": "19429"
   },
   "autoFacts": {
@@ -122,7 +122,7 @@
         "note": "GardenGather step; median of 60."
       }
     },
-    "l-left-under-hive": {
+    "l-left-under-hive-garden": {
       "gardenGatherS": {
         "value": 1.4,
         "source": "Java simulator, r-no-cross/8715d8860f14471cc1a8e8a091f9d7c5f40ce1da, r-no-cross/22d518b7529b7490e4bf8ac7696d5e4e10c394b2, local r-right-under-hive/8b6765711247, local r-left-under-hive/3edadba3b217, local r-solo/fb966cc5bf3d, as 20245",

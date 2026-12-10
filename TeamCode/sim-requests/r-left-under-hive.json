@@ -52,53 +52,53 @@
   "partners": [
     {
       "name": "pair: NECTAR 1 rolled at R on NECTAR_LEFT_CATCH",
-      "partner": "LLeftUnderHiveAuto"
+      "partner": "LLeftUnderHiveGardenAuto"
     },
     {
       "name": "NECTAR 1 never comes (the human keeps it): R fires its own four and leaves at 14.5 s",
-      "partner": "LLeftUnderHiveAuto",
+      "partner": "LLeftUnderHiveGardenAuto",
       "humanAimRolls": "none"
     },
     {
       "name": "NECTAR 1 rolled slowly (16 in/s)",
-      "partner": "LLeftUnderHiveAuto",
+      "partner": "LLeftUnderHiveGardenAuto",
       "humanAimRolls": "40.2,120.8,215|8,98.3|16|facing;32.1,17.0,109|8,98.3|24|facing|0.5"
     },
     {
       "name": "NECTAR 2 never comes (the human keeps it): R holds at NECTAR_RIGHT_CATCH to 26.0 s, then parks",
-      "partner": "LLeftUnderHiveAuto",
+      "partner": "LLeftUnderHiveGardenAuto",
       "humanAimRolls": "40.2,120.8,215|8,98.3|24|facing"
     },
     {
       "name": "R's preloads miss (L crosses and fixes TIP 1)",
-      "partner": "LLeftUnderHiveAuto",
+      "partner": "LLeftUnderHiveGardenAuto",
       "oursFails": "misses preloads"
     },
     {
       "name": "L's preloads miss",
-      "partner": "LLeftUnderHiveAuto",
+      "partner": "LLeftUnderHiveGardenAuto",
       "fails": "misses preloads"
     },
     {
       "name": "R 20% slow",
-      "partner": "LLeftUnderHiveAuto",
+      "partner": "LLeftUnderHiveGardenAuto",
       "ourSpeed": 40
     },
     {
       "name": "L 20% slow",
-      "partner": "LLeftUnderHiveAuto",
+      "partner": "LLeftUnderHiveGardenAuto",
       "timing": {
         "speed": 40
       }
     },
     {
       "name": "L misses every shot",
-      "partner": "LLeftUnderHiveAuto",
+      "partner": "LLeftUnderHiveGardenAuto",
       "fails": "misses"
     },
     {
       "name": "contingency: nothing tips (R's preloads miss, L misses every shot)",
-      "partner": "LLeftUnderHiveAuto",
+      "partner": "LLeftUnderHiveGardenAuto",
       "oursFails": "misses preloads",
       "fails": "misses"
     },

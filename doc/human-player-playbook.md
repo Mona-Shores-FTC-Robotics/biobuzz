@@ -46,7 +46,7 @@ when it is about to give up and leave.
   light flashing. **Roll the second NECTAR firmly at L's intake**: it has to cover the 6 ft in about 3 s. It is
   TIP 3's spare: with it, TIP 3 still comes if one ball misses.
 
-**R-LeftUnderHive** (beside L-LeftUnderHive) asks once, **about 11 to 14 s in**, at the LEFT target: R comes up the
+**R-LeftUnderHive** (beside L-LeftUnderHiveGarden) asks once, **about 11 to 14 s in**, at the LEFT target: R comes up the
 wall lane with its FLOWER load at about 11.4 s, turns at you and fires while you roll, and gives up at 14.5 s. Same roll
 as L-RightUnderHive's first, a few seconds later. It never asks for the second NECTAR: keep that one for TELEOP.
 

@@ -6,8 +6,8 @@ them under "Drafts", and Save to GitHub saves back here. Since 19 Nov 2026 this 
 menu on 27 Nov 2026 (its notes, below, stay here).
 
 **Removed on 27 Nov 2026** (mentor: no longer needed), with their generated classes, Utility trials and sim
-requests, all in Git history at `8bcae0b`: L-Assist (**Drive: L-Assist**), L-LeftUnderHive-StrangeGarden
-(**Drive: L-LeftUnderHive-StrangeGarden**, outdated) and R-Solo-WallPark (**Drive: R-Solo-WallPark**, its wall park
+requests, all in Git history at `8bcae0b`: L-Assist (**Drive: L-Assist**), L-LeftUnderHiveGarden-StrangeGarden
+(**Drive: L-LeftUnderHiveGarden-StrangeGarden**, outdated) and R-Solo-WallPark (**Drive: R-Solo-WallPark**, its wall park
 now R-Solo's own).
 
 **Removed on 19 Nov 2026**, with their generated classes, sim requests, the nudge test's code
@@ -88,7 +88,7 @@ at `LEFT_AUTO_OFFSET` in 3 of 20 simulated runs. The notes below are from the dr
 
 `r-right-under-hive.pp` and `l-right-under-hive.pp` are a pair (mentor, 19 Nov 2026). The side before
 "UnderHive" names the robot that goes under the HIVE, so here R goes under it and L takes the outer lane. It is
-the lane pair (R-LeftUnderHive / L-LeftUnderHive, where L goes under) turned round, for elims or a strong partner, not for qualifiers.
+the lane pair (R-LeftUnderHive / L-LeftUnderHiveGarden, where L goes under) turned round, for elims or a strong partner, not for qualifiers.
 
 **Against the LeftUnderHive pair** (20 Nov 2026, master `3030a44`, both pairs in one request: `real robot` both sides,
 Belding calibration, 20 seeds a row, TIPs settled by 38 s; normal / best case):
@@ -157,7 +157,7 @@ Belding calibration, 10 seeds a case): best case TIP 2 / TIP 3 at 21.1 / 30.8 s 
 
 ## The lane pair: R-OutsideLane and L-UnderHive
 
-**Renamed R-LeftUnderHive / L-LeftUnderHive on 20 Nov 2026** (`r-left-under-hive.pp`, `l-left-under-hive.pp`; mentor),
+**Renamed R-LeftUnderHive / L-LeftUnderHiveGarden on 20 Nov 2026** (`r-left-under-hive.pp`, `l-left-under-hive-garden.pp`; mentor),
 so both halves carry the pair's name. The notes below keep the names they were written under.
 
 A second way at three TIPs beside the Clockwise pair: R keeps to the wall side of the HIVE and L
@@ -170,7 +170,7 @@ Square's close row (L4, R4, R5) and ran from the Utility menu; where they name t
 Autos now use `LEFT_AUTO_OFFSET` (R) and `LEFT_AUTO_HIVE` (L) at the left end, and
 `RIGHT_AUTO_HIVE` (L) and `RIGHT_AUTO_OFFSET` (R) at the right.
 
-Open the pair: <https://mona-shores-ftc-robotics.github.io/Visualizer/#team=master/r-left-under-hive.pp,l-left-under-hive.pp>
+Open the pair: <https://mona-shores-ftc-robotics.github.io/Visualizer/#team=master/r-left-under-hive.pp,l-left-under-hive-garden.pp>
 
 | Utility | Route |
 |---|---|
