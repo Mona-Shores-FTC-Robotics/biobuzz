@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "timestamp": "2026-12-10T16:44:25.860Z",
+  "timestamp": "2026-12-10T16:54:09.486Z",
   "startPoint": {
     "x": 55.6,
     "y": 7.7,
@@ -161,7 +161,7 @@
     {
       "id": "garden-look",
       "color": "#59a14f",
-      "name": "GARDEN_SWEEP_END nose first into the corridor under the HIVE to R_HIVE_LOOK (camera on the HIVE: TIP 1?)",
+      "name": "GARDEN_SWEEP_END round the corner into the corridor under the HIVE to R_HIVE_LOOK, turning to face up it (camera on the HIVE: TIP 1?)",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
@@ -169,26 +169,44 @@
       "waitAfterName": "",
       "kind": "atomic",
       "endPoint": {
-        "x": 61.5,
-        "y": 50
+        "x": 60.5,
+        "y": 26
       },
       "controlPoints": [
         {
-          "x": 40,
-          "y": 10
+          "x": 48,
+          "y": 9.8
         },
         {
-          "x": 61,
-          "y": 14
-        },
-        {
-          "x": 61.5,
-          "y": 26
+          "x": 60.5,
+          "y": 11
         }
       ],
       "heading": {
-        "type": "tangential",
-        "reverse": false
+        "type": "piecewise",
+        "piecewiseHeading": {
+          "segments": [
+            {
+              "startProgress": 0,
+              "endProgress": 0.45,
+              "interpolationType": "linear",
+              "reversed": false,
+              "continueFromPrevious": false,
+              "parameters": {
+                "startDeg": 270,
+                "endDeg": 360
+              }
+            },
+            {
+              "startProgress": 0.45,
+              "endProgress": 1,
+              "interpolationType": "tangential",
+              "reversed": false,
+              "continueFromPrevious": false,
+              "parameters": {}
+            }
+          ]
+        }
       }
     },
     {
@@ -207,12 +225,12 @@
       },
       "controlPoints": [
         {
-          "x": 40,
-          "y": 60
+          "x": 34,
+          "y": 30
         },
         {
           "x": 16,
-          "y": 66
+          "y": 62
         },
         {
           "x": 14,
@@ -231,8 +249,8 @@
       "color": "#6b7280",
       "kind": "atomic",
       "endPoint": {
-        "x": 61.5,
-        "y": 50
+        "x": 60.5,
+        "y": 26
       },
       "controlPoints": [],
       "heading": {
@@ -243,7 +261,7 @@
     {
       "id": "look-sf",
       "color": "#59a14f",
-      "name": "TIP 1 seen: R_HIVE_LOOK up the corridor under the HIVE to SCORING_FLOWER_STAGING, facing the FLOWER",
+      "name": "TIP 1 seen: R_HIVE_LOOK on up the corridor under the HIVE, into SCORING_FLOWER_STAGING from below",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
@@ -257,16 +275,20 @@
       "controlPoints": [
         {
           "x": 61.5,
-          "y": 104
+          "y": 80
         },
         {
           "x": 61.5,
-          "y": 119.3
+          "y": 118
+        },
+        {
+          "x": 47.2,
+          "y": 110
         }
       ],
       "heading": {
-        "type": "constant",
-        "degrees": 90
+        "type": "tangential",
+        "reverse": false
       }
     },
     {
@@ -286,13 +308,46 @@
       "controlPoints": [
         {
           "x": 40,
-          "y": 90
+          "y": 112
+        },
+        {
+          "x": 28,
+          "y": 100
+        },
+        {
+          "x": 26,
+          "y": 60
+        },
+        {
+          "x": 32,
+          "y": 47.2
         }
       ],
       "heading": {
-        "type": "linear",
-        "startDeg": 90,
-        "endDeg": 180
+        "type": "piecewise",
+        "piecewiseHeading": {
+          "segments": [
+            {
+              "startProgress": 0,
+              "endProgress": 0.3,
+              "interpolationType": "linear",
+              "reversed": false,
+              "continueFromPrevious": false,
+              "parameters": {
+                "startDeg": 90,
+                "endDeg": 255
+              }
+            },
+            {
+              "startProgress": 0.3,
+              "endProgress": 1,
+              "interpolationType": "tangential",
+              "reversed": false,
+              "continueFromPrevious": false,
+              "parameters": {}
+            }
+          ]
+        }
       }
     },
     {
@@ -363,8 +418,8 @@
       "color": "#6b7280",
       "kind": "atomic",
       "endPoint": {
-        "x": 61.5,
-        "y": 50
+        "x": 60.5,
+        "y": 26
       },
       "controlPoints": [],
       "heading": {
@@ -375,7 +430,7 @@
     {
       "id": "look-right",
       "color": "#edc948",
-      "name": "No TIP 1: R_HIVE_LOOK back down to RIGHT_AUTO_HIVE, still facing the HIVE",
+      "name": "No TIP 1: R_HIVE_LOOK back to RIGHT_AUTO_HIVE, still facing the HIVE",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
@@ -457,12 +512,16 @@
       },
       "controlPoints": [
         {
-          "x": 61.5,
-          "y": 60
+          "x": 62,
+          "y": 40
         },
         {
-          "x": 61.5,
-          "y": 112
+          "x": 62,
+          "y": 100
+        },
+        {
+          "x": 62,
+          "y": 121
         },
         {
           "x": 50,
@@ -470,9 +529,32 @@
         }
       ],
       "heading": {
-        "type": "linear",
-        "startDeg": 90,
-        "endDeg": 0
+        "type": "piecewise",
+        "piecewiseHeading": {
+          "segments": [
+            {
+              "startProgress": 0,
+              "endProgress": 0.75,
+              "interpolationType": "constant",
+              "reversed": false,
+              "continueFromPrevious": false,
+              "parameters": {
+                "degrees": 90
+              }
+            },
+            {
+              "startProgress": 0.75,
+              "endProgress": 1,
+              "interpolationType": "linear",
+              "reversed": false,
+              "continueFromPrevious": false,
+              "parameters": {
+                "startDeg": 90,
+                "endDeg": 0
+              }
+            }
+          ]
+        }
       }
     }
   ],
@@ -807,8 +889,8 @@
         270
       ],
       "R_HIVE_LOOK": [
-        61.5,
-        50,
+        60.5,
+        26,
         90
       ],
       "WALL_FLOWER_STAGING": [

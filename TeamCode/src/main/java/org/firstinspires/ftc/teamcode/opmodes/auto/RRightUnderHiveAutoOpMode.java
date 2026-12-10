@@ -7,7 +7,8 @@ import org.firstinspires.ftc.teamcode.opmodes.auto.generated.RRightUnderHiveAuto
 /**
  * Runs {@link RRightUnderHiveAuto}; see its {@code SOURCE} for the drawing. StatesAutoExperiment (mentor, 10 Dec 2026):
  * the preloads from the start spot, the GARDEN, then nose first into the corridor under the HIVE so the camera sees
- * whether TIP 1 came. Seen (LEFT up): on up the corridor to the SCORING FLOWER and a super FLOWER pick into LEFT (the
+ * whether TIP 1 came, checked at the corridor's foot (R_HIVE_LOOK) where the turn slows it anyway. Seen (LEFT up): on up
+ * the corridor, tangential, into the SCORING FLOWER from below and a super FLOWER pick into LEFT (the
  * GARDEN load and the FLOWER's pieces, 8 in one feed). Not seen in 0.6 s: back down to RIGHT_AUTO_HIVE, the GARDEN
  * load at RIGHT if it is still up. The INIT row "Partner parks" says where the left partner parks: LEFT (high on the
  * wall, as L-ShootPark's LEFT), so after the super pick we take the WALL FLOWER and park low at RIGHT_PARK_WALL; or
