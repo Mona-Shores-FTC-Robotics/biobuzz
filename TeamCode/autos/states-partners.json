@@ -2,9 +2,23 @@
  "_doc": "Written by tools/states-scout/build.py; refresh with fetch.py --refetch, analyze.py, build.py. tipRate is the team's own AUTO TIPs per match, a least-squares share of its alliances' TIPs (FTCScout scores TIPs per alliance). likelySide/sideConfidence: seen on video = high; otherwise from the archetype (LEAVE-PARK: LEFT, medium; RIGHT-SHOOT-PARK: RIGHT, medium if tipRate 0.6+, else low). shoots: hits (own TIP rate 0.6+), misses (it tips, under 0.6) or none; lastShotS: its last preload, from video. Archetype names are the partner reality-check chat's. leave/park are its own, per robot, all season; *Recent are its last event. allianceAuto is its alliance's AUTO points (best/median/worst).",
  "event": "USMINWCMP",
  "eventName": "Michigan FiM Championship NW (Midland, 10-12 Dec 2026)",
- "built": "2026-12-10",
- "dataFetched": "2026-12-10",
+ "built": "2026-12-09",
+ "dataFetched": "2026-12-09",
  "rule": "R-Solo beside every partner (it starts LEFT, is off its start by 8 s, never stops along the scoring-table wall, parks in the LOADING ZONE corner at the scoring-table end); L-NoCross only beside a partner seen on video starting RIGHT and tipping (mentor, 26 Nov 2026), and even then ask it first to start LEFT so R-Solo runs (mentor, 1 Dec 2026).",
+ "divisions": {
+  "USMINWCMPMC": {
+   "name": "Marie Curie",
+   "ours": [
+    20245
+   ]
+  },
+  "USMINWCMPWF": {
+   "name": "Woodie Flowers",
+   "ours": [
+    19429
+   ]
+  }
+ },
  "plans": {
   "R-SOLO": {
    "auto": "R-Solo",
@@ -12,7 +26,8 @@
    "init": [
     "Partner starts LEFT, is off its start by 8 s, does not stop along the scoring-table wall, and parks in the corner at the scoring-table end of the LOADING ZONE",
     "They must not park at the HIVE end of the LOADING ZONE: R-Solo parks there (RIGHT_PARK_WALL, since #763) and our human player rolls the NECTAR from there. One that must: note it and tell the mentor",
-    "R-Solo: nothing else to set (no Endgame row: it always runs TIPS FIRST)"
+    "R-Solo: nothing else to set",
+    "Endgame: PARK FIRST (quals); TIPS FIRST in playoffs only if our shots land"
    ],
    "ask": [
     "Start LEFT. Be off your start by 8 seconds. Don't stop along the scoring-table wall. Park at the scoring-table end of the LOADING ZONE, in the corner.",
@@ -47,7 +62,7 @@
    "weStart": "LEFT_START",
    "init": [
     "Wait: as drawn, \"waiting for TIP 1 until 9 s\"",
-    "if no TIP 1: WAIT FOR PARTNER FIX (never cross: it uses our right side)",
+    "if no TIP 1: WAIT FOR PARTNER FIX (never cross: it sits on our right launch spot)",
     "Endgame: PARK FIRST"
    ],
    "ask": [
@@ -55,7 +70,7 @@
     "Where do you park, and by when?"
    ],
    "sim": "Not simulated with this partner.",
-   "why": "Exception: a partner that uses our right side, so no R- Auto beside it and never a cross (15104 waits on RIGHT_AUTO_HIVE 7-19 s; 10653 likely tips both CELLs itself, from its scores: ask it first)."
+   "why": "Exception: it waits on RIGHT_AUTO_HIVE 7-19 s, so no R- Auto beside it."
   },
   "R-NOCROSS": {
    "auto": "R-NoCross",
@@ -145,7 +160,7 @@
    "init": [
     "R-Solo: nothing to set",
     "R-NoCross: if no TIP 2: CROSS AND FIX IT (36 pts, no contact beside a LEAVE-PARK partner)",
-    "Endgame (R-NoCross only; R-Solo has none): PARK FIRST (their park is our SWARM)"
+    "Endgame: PARK FIRST (their park is our SWARM)"
    ],
    "ask": [
     "Which side do you start, and do you shoot your preloads right at the start?",
@@ -162,7 +177,7 @@
    "weStart": "RIGHT_START",
    "init": [
     "R-NoCross: if no TIP 2: CROSS AND FIX IT (28 pts, no contact beside a partner in the corner)",
-    "Endgame (R-NoCross only; R-Solo has none): PARK FIRST"
+    "Endgame: PARK FIRST"
    ],
    "ask": [
     "Do you have an Auto at all?",
@@ -194,6 +209,11 @@
    "team": 5290,
    "name": "Steel Eagles",
    "city": "Hartland",
+   "division": "USMINWCMPMC",
+   "divisionName": "Marie Curie",
+   "partnerOf": [
+    20245
+   ],
    "archetype": "LEAVE-PARK",
    "archetypeFrom": "guessed",
    "why": "TIP share under 0.4: of 20 qualifier partners on our video none tipped, and low scorers ran LEAVE-PARK from the left",
@@ -207,7 +227,7 @@
    "shoots": "none",
    "lastShotS": null,
    "note": null,
-   "tipRate": 0.33,
+   "tipRate": 0.34,
    "leave": 0.9,
    "park": 0.8,
    "leaveRecent": 1.0,
@@ -232,17 +252,17 @@
     "3": 0
    },
    "hardToPlan": false,
-   "timings": null,
-   "division": "USMINWCMPMC",
-   "divisionName": "Marie Curie",
-   "partnerOf": [
-    20245
-   ]
+   "timings": null
   },
   {
    "team": 5292,
    "name": "Red Storm Robotics-White",
    "city": "Kentwood",
+   "division": "USMINWCMPMC",
+   "divisionName": "Marie Curie",
+   "partnerOf": [
+    20245
+   ],
    "archetype": "RIGHT-SHOOT-PARK",
    "archetypeFrom": "scouted",
    "why": "video: Belding Q-31 (LEAVE-PARK, left start) and playoffs M-4, M-7, M-9, M-10 beside 19429 (right start); doc/partner-autos-belding-fruitport.md (our partner runs, video)",
@@ -282,17 +302,17 @@
     "3": 0
    },
    "hardToPlan": false,
-   "timings": null,
-   "division": "USMINWCMPMC",
-   "divisionName": "Marie Curie",
-   "partnerOf": [
-    20245
-   ]
+   "timings": null
   },
   {
    "team": 5385,
    "name": "Enigma Riddlers",
    "city": "Grand Rapids",
+   "division": "USMINWCMPWF",
+   "divisionName": "Woodie Flowers",
+   "partnerOf": [
+    19429
+   ],
    "archetype": "RIGHT-SHOOT-PARK",
    "archetypeFrom": "guessed",
    "why": "tips with its preloads; side not seen (only the RIGHT CELL is up at the start, so a preload TIP is usually from the right)",
@@ -306,18 +326,19 @@
    "shoots": "misses",
    "lastShotS": null,
    "note": null,
-   "tipRate": 0.5,
-   "leave": 0.95,
-   "park": 0.86,
+   "tipRate": 0.47,
+   "leave": 0.97,
+   "park": 0.9,
    "leaveRecent": 1.0,
-   "parkRecent": 0.75,
-   "recentEvent": "West Michigan Meet 9",
-   "matches": 22,
+   "parkRecent": 1.0,
+   "recentEvent": "West Michigan League Tournament",
+   "matches": 30,
    "events": [
     "West Michigan Meet 3",
     "Kentwood Qualifier",
     "West Michigan Meet 8",
-    "West Michigan Meet 9"
+    "West Michigan Meet 9",
+    "West Michigan League Tournament"
    ],
    "allianceAuto": {
     "best": 56,
@@ -327,23 +348,23 @@
    "autoOpr": 25.7,
    "autoOprRank": 191,
    "allianceTipsDist": {
-    "0": 6,
-    "1": 14,
-    "2": 2,
+    "0": 9,
+    "1": 18,
+    "2": 3,
     "3": 0
    },
    "hardToPlan": false,
-   "timings": null,
-   "division": "USMINWCMPWF",
-   "divisionName": "Woodie Flowers",
-   "partnerOf": [
-    19429
-   ]
+   "timings": null
   },
   {
    "team": 5386,
    "name": "Fabricators",
    "city": "Freeland",
+   "division": "USMINWCMPWF",
+   "divisionName": "Woodie Flowers",
+   "partnerOf": [
+    19429
+   ],
    "archetype": "RIGHT-SHOOT-PARK",
    "archetypeFrom": "guessed",
    "why": "tips with its preloads; side not seen (only the RIGHT CELL is up at the start, so a preload TIP is usually from the right)",
@@ -382,17 +403,17 @@
     "3": 0
    },
    "hardToPlan": false,
-   "timings": null,
-   "division": "USMINWCMPWF",
-   "divisionName": "Woodie Flowers",
-   "partnerOf": [
-    19429
-   ]
+   "timings": null
   },
   {
    "team": 5663,
    "name": "Twisted Devils Red",
    "city": "Richland",
+   "division": "USMINWCMPMC",
+   "divisionName": "Marie Curie",
+   "partnerOf": [
+    20245
+   ],
    "archetype": "LEAVE-PARK",
    "archetypeFrom": "guessed",
    "why": "TIP share under 0.4: of 20 qualifier partners on our video none tipped, and low scorers ran LEAVE-PARK from the left",
@@ -406,7 +427,7 @@
    "shoots": "none",
    "lastShotS": null,
    "note": null,
-   "tipRate": 0.28,
+   "tipRate": 0.29,
    "leave": 0.95,
    "park": 0.85,
    "leaveRecent": 1.0,
@@ -432,17 +453,17 @@
     "3": 0
    },
    "hardToPlan": false,
-   "timings": null,
-   "division": "USMINWCMPMC",
-   "divisionName": "Marie Curie",
-   "partnerOf": [
-    20245
-   ]
+   "timings": null
   },
   {
    "team": 5957,
    "name": "Sonic Eagles",
    "city": "Hartland",
+   "division": "USMINWCMPWF",
+   "divisionName": "Woodie Flowers",
+   "partnerOf": [
+    19429
+   ],
    "archetype": "RIGHT-SHOOT-PARK",
    "archetypeFrom": "guessed",
    "why": "tips with its preloads; side not seen (only the RIGHT CELL is up at the start, so a preload TIP is usually from the right)",
@@ -473,7 +494,7 @@
     "worst": 3
    },
    "autoOpr": 20.0,
-   "autoOprRank": 572,
+   "autoOprRank": 571,
    "allianceTipsDist": {
     "0": 4,
     "1": 14,
@@ -481,17 +502,17 @@
     "3": 0
    },
    "hardToPlan": false,
-   "timings": null,
-   "division": "USMINWCMPWF",
-   "divisionName": "Woodie Flowers",
-   "partnerOf": [
-    19429
-   ]
+   "timings": null
   },
   {
    "team": 5960,
    "name": "Iron Dams",
    "city": "Battle Creek",
+   "division": "USMINWCMPWF",
+   "divisionName": "Woodie Flowers",
+   "partnerOf": [
+    19429
+   ],
    "archetype": "RIGHT-SHOOT-PARK",
    "archetypeFrom": "guessed",
    "why": "tips with its preloads; side not seen (only the RIGHT CELL is up at the start, so a preload TIP is usually from the right)",
@@ -505,7 +526,7 @@
    "shoots": "misses",
    "lastShotS": null,
    "note": null,
-   "tipRate": 0.42,
+   "tipRate": 0.41,
    "leave": 0.82,
    "park": 0.88,
    "leaveRecent": 0.9,
@@ -530,17 +551,17 @@
     "3": 0
    },
    "hardToPlan": false,
-   "timings": null,
-   "division": "USMINWCMPWF",
-   "divisionName": "Woodie Flowers",
-   "partnerOf": [
-    19429
-   ]
+   "timings": null
   },
   {
    "team": 6482,
    "name": "Red Storm Robotics-Red",
    "city": "Kentwood",
+   "division": "USMINWCMPWF",
+   "divisionName": "Woodie Flowers",
+   "partnerOf": [
+    19429
+   ],
    "archetype": "STILL",
    "archetypeFrom": "scouted",
    "why": "video: Belding Q-11 beside 20245; doc/partner-autos-belding-fruitport.md (our partner runs, video)",
@@ -554,7 +575,7 @@
    "shoots": "none",
    "lastShotS": null,
    "note": "Never moved, lights on, sat in the LOADING ZONE; our park touched it 26.3-30 s. Ask it to sit in the corner past the LOADING ZONE tape.",
-   "tipRate": 0.43,
+   "tipRate": 0.42,
    "leave": 0.45,
    "park": 0.65,
    "leaveRecent": 0.67,
@@ -579,17 +600,17 @@
     "3": 0
    },
    "hardToPlan": true,
-   "timings": null,
-   "division": "USMINWCMPWF",
-   "divisionName": "Woodie Flowers",
-   "partnerOf": [
-    19429
-   ]
+   "timings": null
   },
   {
    "team": 7360,
    "name": "Gears and Spears",
    "city": "Grass Lake",
+   "division": "USMINWCMPWF",
+   "divisionName": "Woodie Flowers",
+   "partnerOf": [
+    19429
+   ],
    "archetype": "LEAVE-PARK",
    "archetypeFrom": "guessed",
    "why": "TIP share under 0.4: of 20 qualifier partners on our video none tipped, and low scorers ran LEAVE-PARK from the left",
@@ -631,17 +652,17 @@
     "3": 0
    },
    "hardToPlan": true,
-   "timings": null,
-   "division": "USMINWCMPWF",
-   "divisionName": "Woodie Flowers",
-   "partnerOf": [
-    19429
-   ]
+   "timings": null
   },
   {
    "team": 7643,
    "name": "Tungsten Tigers",
    "city": "Fenton",
+   "division": "USMINWCMPMC",
+   "divisionName": "Marie Curie",
+   "partnerOf": [
+    20245
+   ],
    "archetype": "RIGHT-SHOOT-PARK",
    "archetypeFrom": "guessed",
    "why": "tips with its preloads; side not seen (only the RIGHT CELL is up at the start, so a preload TIP is usually from the right)",
@@ -672,7 +693,7 @@
     "worst": 3
    },
    "autoOpr": 10.7,
-   "autoOprRank": 1813,
+   "autoOprRank": 1812,
    "allianceTipsDist": {
     "0": 3,
     "1": 15,
@@ -680,17 +701,17 @@
     "3": 0
    },
    "hardToPlan": false,
-   "timings": null,
-   "division": "USMINWCMPMC",
-   "divisionName": "Marie Curie",
-   "partnerOf": [
-    20245
-   ]
+   "timings": null
   },
   {
    "team": 8027,
    "name": "Twisted Devils Blue",
    "city": "Richland",
+   "division": "USMINWCMPMC",
+   "divisionName": "Marie Curie",
+   "partnerOf": [
+    20245
+   ],
    "archetype": "RIGHT-SHOOT-PARK",
    "archetypeFrom": "guessed",
    "why": "tips with its preloads; side not seen (only the RIGHT CELL is up at the start, so a preload TIP is usually from the right)",
@@ -730,17 +751,17 @@
     "3": 0
    },
    "hardToPlan": true,
-   "timings": null,
-   "division": "USMINWCMPMC",
-   "divisionName": "Marie Curie",
-   "partnerOf": [
-    20245
-   ]
+   "timings": null
   },
   {
    "team": 8492,
    "name": "Titanium Trojans",
    "city": "Whitmore Lake",
+   "division": "USMINWCMPWF",
+   "divisionName": "Woodie Flowers",
+   "partnerOf": [
+    19429
+   ],
    "archetype": "RIGHT-SHOOT-PARK",
    "archetypeFrom": "guessed",
    "why": "tips with its preloads; side not seen (only the RIGHT CELL is up at the start, so a preload TIP is usually from the right)",
@@ -784,17 +805,17 @@
     "3": 0
    },
    "hardToPlan": false,
-   "timings": null,
-   "division": "USMINWCMPWF",
-   "divisionName": "Woodie Flowers",
-   "partnerOf": [
-    19429
-   ]
+   "timings": null
   },
   {
    "team": 8513,
    "name": "Joe Bots - Maize",
    "city": "Saint Joseph",
+   "division": "USMINWCMPMC",
+   "divisionName": "Marie Curie",
+   "partnerOf": [
+    20245
+   ],
    "archetype": "RIGHT-SHOOT-PARK",
    "archetypeFrom": "scouted",
    "why": "video: Belding M-1, M-6 beside 19429; doc/partner-autos-belding-fruitport.md (our partner runs, video)",
@@ -825,7 +846,7 @@
     "worst": 8
    },
    "autoOpr": 10.1,
-   "autoOprRank": 1968,
+   "autoOprRank": 1967,
    "allianceTipsDist": {
     "0": 10,
     "1": 5,
@@ -833,17 +854,17 @@
     "3": 0
    },
    "hardToPlan": false,
-   "timings": null,
-   "division": "USMINWCMPMC",
-   "divisionName": "Marie Curie",
-   "partnerOf": [
-    20245
-   ]
+   "timings": null
   },
   {
    "team": 9087,
    "name": "Twisted Devils Green",
    "city": "Richland",
+   "division": "USMINWCMPWF",
+   "divisionName": "Woodie Flowers",
+   "partnerOf": [
+    19429
+   ],
    "archetype": "LEAVE-PARK",
    "archetypeFrom": "guessed",
    "why": "TIP share under 0.4: of 20 qualifier partners on our video none tipped, and low scorers ran LEAVE-PARK from the left",
@@ -884,17 +905,17 @@
     "3": 0
    },
    "hardToPlan": true,
-   "timings": null,
-   "division": "USMINWCMPWF",
-   "divisionName": "Woodie Flowers",
-   "partnerOf": [
-    19429
-   ]
+   "timings": null
   },
   {
    "team": 9931,
    "name": "Northeast Viking Vortex",
    "city": "Midland",
+   "division": "USMINWCMPMC",
+   "divisionName": "Marie Curie",
+   "partnerOf": [
+    20245
+   ],
    "archetype": "RIGHT-SHOOT-PARK",
    "archetypeFrom": "guessed",
    "why": "tips with its preloads; side not seen (only the RIGHT CELL is up at the start, so a preload TIP is usually from the right)",
@@ -933,17 +954,17 @@
     "3": 0
    },
    "hardToPlan": true,
-   "timings": null,
-   "division": "USMINWCMPMC",
-   "divisionName": "Marie Curie",
-   "partnerOf": [
-    20245
-   ]
+   "timings": null
   },
   {
    "team": 10024,
    "name": "Twisted Devils Black",
    "city": "Richland",
+   "division": "USMINWCMPWF",
+   "divisionName": "Woodie Flowers",
+   "partnerOf": [
+    19429
+   ],
    "archetype": "RIGHT-SHOOT-PARK",
    "archetypeFrom": "guessed",
    "why": "tips with its preloads; side not seen (only the RIGHT CELL is up at the start, so a preload TIP is usually from the right)",
@@ -957,7 +978,7 @@
    "shoots": "misses",
    "lastShotS": null,
    "note": null,
-   "tipRate": 0.56,
+   "tipRate": 0.57,
    "leave": 0.88,
    "park": 0.54,
    "leaveRecent": 0.89,
@@ -983,17 +1004,17 @@
     "3": 0
    },
    "hardToPlan": false,
-   "timings": null,
-   "division": "USMINWCMPWF",
-   "divisionName": "Woodie Flowers",
-   "partnerOf": [
-    19429
-   ]
+   "timings": null
   },
   {
    "team": 10035,
    "name": "Robo Rangers",
    "city": "Bloomfield Hills",
+   "division": "USMINWCMPMC",
+   "divisionName": "Marie Curie",
+   "partnerOf": [
+    20245
+   ],
    "archetype": "RIGHT-SHOOT-PARK",
    "archetypeFrom": "guessed",
    "why": "tips with its preloads; side not seen (only the RIGHT CELL is up at the start, so a preload TIP is usually from the right)",
@@ -1031,17 +1052,17 @@
     "3": 0
    },
    "hardToPlan": true,
-   "timings": null,
-   "division": "USMINWCMPMC",
-   "divisionName": "Marie Curie",
-   "partnerOf": [
-    20245
-   ]
+   "timings": null
   },
   {
    "team": 10062,
    "name": "Robogators",
    "city": "Marquette",
+   "division": "USMINWCMPMC",
+   "divisionName": "Marie Curie",
+   "partnerOf": [
+    20245
+   ],
    "archetype": "RIGHT-SHOOT-PARK",
    "archetypeFrom": "guessed",
    "why": "tips with its preloads; side not seen (only the RIGHT CELL is up at the start, so a preload TIP is usually from the right)",
@@ -1079,17 +1100,17 @@
     "3": 0
    },
    "hardToPlan": true,
-   "timings": null,
-   "division": "USMINWCMPMC",
-   "divisionName": "Marie Curie",
-   "partnerOf": [
-    20245
-   ]
+   "timings": null
   },
   {
    "team": 10104,
    "name": "That OTHER Team",
    "city": "Belmont",
+   "division": "USMINWCMPWF",
+   "divisionName": "Woodie Flowers",
+   "partnerOf": [
+    19429
+   ],
    "archetype": "RIGHT-SHOOT-PARK",
    "archetypeFrom": "scouted",
    "why": "video: Belding playoffs beside 20245 (M-3, M-7, M-10); doc/partner-autos-belding-fruitport.md (our partner runs, video)",
@@ -1103,19 +1124,20 @@
    "shoots": "hits",
    "lastShotS": 1.5,
    "note": "Right start, 4 preloads, last out 1.0-1.5 s, TIP 1 at 3.7-9.8 s. Sits on its start 13-18 s, then under the HIVE: inside our CROSS AND FIX IT window, so WAIT FOR PARTNER FIX unless it promises to leave before 10 s.",
-   "tipRate": 0.69,
-   "leave": 0.93,
-   "park": 0.43,
+   "tipRate": 0.71,
+   "leave": 0.94,
+   "park": 0.42,
    "leaveRecent": 1.0,
-   "parkRecent": 0.8,
-   "recentEvent": "West Michigan Meet 9",
-   "matches": 28,
+   "parkRecent": 0.38,
+   "recentEvent": "West Michigan League Tournament",
+   "matches": 36,
    "events": [
     "Belding Qualifier",
     "West Michigan Meet 4",
     "West Michigan Meet 5",
     "West Michigan Meet 8",
-    "West Michigan Meet 9"
+    "West Michigan Meet 9",
+    "West Michigan League Tournament"
    ],
    "allianceAuto": {
     "best": 56,
@@ -1126,22 +1148,22 @@
    "autoOprRank": 272,
    "allianceTipsDist": {
     "0": 4,
-    "1": 21,
-    "2": 3,
+    "1": 28,
+    "2": 4,
     "3": 0
    },
-   "hardToPlan": false,
-   "timings": null,
-   "division": "USMINWCMPWF",
-   "divisionName": "Woodie Flowers",
-   "partnerOf": [
-    19429
-   ]
+   "hardToPlan": true,
+   "timings": null
   },
   {
    "team": 10180,
    "name": "BrainSTEM",
    "city": "Hemlock",
+   "division": "USMINWCMPMC",
+   "divisionName": "Marie Curie",
+   "partnerOf": [
+    20245
+   ],
    "archetype": "LEAVE-PARK",
    "archetypeFrom": "guessed",
    "why": "TIP share under 0.4: of 20 qualifier partners on our video none tipped, and low scorers ran LEAVE-PARK from the left",
@@ -1181,17 +1203,17 @@
     "3": 0
    },
    "hardToPlan": false,
-   "timings": null,
-   "division": "USMINWCMPMC",
-   "divisionName": "Marie Curie",
-   "partnerOf": [
-    20245
-   ]
+   "timings": null
   },
   {
    "team": 10255,
    "name": "RoboDux",
    "city": "Zeeland",
+   "division": "USMINWCMPWF",
+   "divisionName": "Woodie Flowers",
+   "partnerOf": [
+    19429
+   ],
    "archetype": "LEFT-SHOOT-PARK",
    "archetypeFrom": "scouted",
    "why": "video: Kentwood Q (right start, 8 matches); Fruitport playoffs beside 20245 (left start, 3 of 3); doc/partner-autos-belding-fruitport.md (our partner runs, video)",
@@ -1205,7 +1227,7 @@
    "shoots": "hits",
    "lastShotS": 5.5,
    "note": "Takes either start. Beside our R-NoCross it started LEFT every time: first volley 4.3-6.4 s, a second volley 14-15 s into the LEFT CELL (TIP 2 in 2 of 3), on its start to 15-18 s, then the corner. At Kentwood it started RIGHT, last preload ~2.1 s.",
-   "tipRate": 0.91,
+   "tipRate": 0.92,
    "leave": 1.0,
    "park": 0.81,
    "leaveRecent": 1.0,
@@ -1230,17 +1252,17 @@
     "3": 0
    },
    "hardToPlan": false,
-   "timings": null,
-   "division": "USMINWCMPWF",
-   "divisionName": "Woodie Flowers",
-   "partnerOf": [
-    19429
-   ]
+   "timings": null
   },
   {
    "team": 10309,
    "name": "Jefferson  TechnoHuskies",
    "city": "Midland",
+   "division": "USMINWCMPWF",
+   "divisionName": "Woodie Flowers",
+   "partnerOf": [
+    19429
+   ],
    "archetype": "RIGHT-SHOOT-PARK",
    "archetypeFrom": "guessed",
    "why": "tips with its preloads; side not seen (only the RIGHT CELL is up at the start, so a preload TIP is usually from the right)",
@@ -1254,7 +1276,7 @@
    "shoots": "misses",
    "lastShotS": null,
    "note": null,
-   "tipRate": 0.43,
+   "tipRate": 0.44,
    "leave": 0.92,
    "park": 0.75,
    "leaveRecent": 0.86,
@@ -1279,17 +1301,17 @@
     "3": 0
    },
    "hardToPlan": false,
-   "timings": null,
-   "division": "USMINWCMPWF",
-   "divisionName": "Woodie Flowers",
-   "partnerOf": [
-    19429
-   ]
+   "timings": null
   },
   {
    "team": 10477,
    "name": "Rapid Robots",
    "city": "Novi",
+   "division": "USMINWCMPMC",
+   "divisionName": "Marie Curie",
+   "partnerOf": [
+    20245
+   ],
    "archetype": "LEAVE-PARK",
    "archetypeFrom": "guessed",
    "why": "TIP share under 0.4: of 20 qualifier partners on our video none tipped, and low scorers ran LEAVE-PARK from the left",
@@ -1320,7 +1342,7 @@
     "worst": 10
    },
    "autoOpr": 8.4,
-   "autoOprRank": 2445,
+   "autoOprRank": 2442,
    "allianceTipsDist": {
     "0": 5,
     "1": 7,
@@ -1328,17 +1350,17 @@
     "3": 0
    },
    "hardToPlan": true,
-   "timings": null,
-   "division": "USMINWCMPMC",
-   "divisionName": "Marie Curie",
-   "partnerOf": [
-    20245
-   ]
+   "timings": null
   },
   {
    "team": 10538,
    "name": "Team KILTS",
    "city": "Howell",
+   "division": "USMINWCMPMC",
+   "divisionName": "Marie Curie",
+   "partnerOf": [
+    20245
+   ],
    "archetype": "RIGHT-SHOOT-PARK",
    "archetypeFrom": "guessed",
    "why": "tips with its preloads; side not seen (only the RIGHT CELL is up at the start, so a preload TIP is usually from the right)",
@@ -1352,7 +1374,7 @@
    "shoots": "misses",
    "lastShotS": null,
    "note": null,
-   "tipRate": 0.49,
+   "tipRate": 0.5,
    "leave": 0.68,
    "park": 0.59,
    "leaveRecent": 0.88,
@@ -1379,17 +1401,17 @@
     "3": 1
    },
    "hardToPlan": true,
-   "timings": null,
-   "division": "USMINWCMPMC",
-   "divisionName": "Marie Curie",
-   "partnerOf": [
-    20245
-   ]
+   "timings": null
   },
   {
    "team": 10615,
    "name": "Jefferson CyDogs",
    "city": "Midland",
+   "division": "USMINWCMPMC",
+   "divisionName": "Marie Curie",
+   "partnerOf": [
+    20245
+   ],
    "archetype": "RIGHT-SHOOT-PARK",
    "archetypeFrom": "guessed",
    "why": "tips with its preloads; side not seen (only the RIGHT CELL is up at the start, so a preload TIP is usually from the right)",
@@ -1428,17 +1450,17 @@
     "3": 0
    },
    "hardToPlan": false,
-   "timings": null,
-   "division": "USMINWCMPMC",
-   "divisionName": "Marie Curie",
-   "partnerOf": [
-    20245
-   ]
+   "timings": null
   },
   {
    "team": 10645,
    "name": "Hornet Hackers",
    "city": "Saline",
+   "division": "USMINWCMPMC",
+   "divisionName": "Marie Curie",
+   "partnerOf": [
+    20245
+   ],
    "archetype": "LEAVE-PARK",
    "archetypeFrom": "guessed",
    "why": "TIP share under 0.4: of 20 qualifier partners on our video none tipped, and low scorers ran LEAVE-PARK from the left",
@@ -1482,22 +1504,22 @@
     "3": 0
    },
    "hardToPlan": true,
-   "timings": null,
-   "division": "USMINWCMPMC",
-   "divisionName": "Marie Curie",
-   "partnerOf": [
-    20245
-   ]
+   "timings": null
   },
   {
    "team": 10653,
    "name": "Dragatrons",
    "city": "Saginaw",
+   "division": "USMINWCMPMC",
+   "divisionName": "Marie Curie",
+   "partnerOf": [
+    20245
+   ],
    "archetype": "CROSSER",
-   "archetypeFrom": "scouted",
-   "why": "FTCScout match scores only (Midland Q1 + Q2, 16 matches, 10 Dec 2026): 2 AUTO TIPs in 10 of 16, also beside partners that never tipped elsewhere; not on video",
-   "plan": "L-NOCROSS-WAIT",
-   "planFixed": true,
+   "archetypeFrom": "guessed",
+   "why": "TIP share over 1 and 2+ TIPs in a third of its matches",
+   "plan": "R-SOLO",
+   "planFixed": false,
    "verifiedRightTipper": false,
    "verifyAtMidland": false,
    "side": null,
@@ -1505,7 +1527,7 @@
    "sideConfidence": "none",
    "shoots": "hits",
    "lastShotS": null,
-   "note": "Likely tips both CELLs itself. Never R-Solo beside it (both robots go for both CELLs). Ask: start side, does it tip both and when, where at 10 s and 20 s, where it parks; ask for a video.",
+   "note": null,
    "tipRate": 1.0,
    "leave": 1.0,
    "park": 0.56,
@@ -1531,17 +1553,17 @@
     "3": 0
    },
    "hardToPlan": true,
-   "timings": null,
-   "division": "USMINWCMPMC",
-   "divisionName": "Marie Curie",
-   "partnerOf": [
-    20245
-   ]
+   "timings": null
   },
   {
    "team": 10723,
    "name": "SnowBots Blue",
    "city": "Houghton",
+   "division": "USMINWCMPWF",
+   "divisionName": "Woodie Flowers",
+   "partnerOf": [
+    19429
+   ],
    "archetype": "RIGHT-SHOOT-PARK",
    "archetypeFrom": "guessed",
    "why": "tips with its preloads; side not seen (only the RIGHT CELL is up at the start, so a preload TIP is usually from the right)",
@@ -1580,17 +1602,17 @@
     "3": 0
    },
    "hardToPlan": true,
-   "timings": null,
-   "division": "USMINWCMPWF",
-   "divisionName": "Woodie Flowers",
-   "partnerOf": [
-    19429
-   ]
+   "timings": null
   },
   {
    "team": 11228,
    "name": "OverClucked Bots",
    "city": "Zeeland",
+   "division": "USMINWCMPMC",
+   "divisionName": "Marie Curie",
+   "partnerOf": [
+    20245
+   ],
    "archetype": "RIGHT-SHOOT-PARK",
    "archetypeFrom": "scouted",
    "why": "video: Coloma Q + playoffs (8 matches)",
@@ -1629,17 +1651,17 @@
     "3": 0
    },
    "hardToPlan": false,
-   "timings": null,
-   "division": "USMINWCMPMC",
-   "divisionName": "Marie Curie",
-   "partnerOf": [
-    20245
-   ]
+   "timings": null
   },
   {
    "team": 11531,
    "name": "Techno Trojans - Green - Sponsored by MSI",
    "city": "Fruitport",
+   "division": "USMINWCMPWF",
+   "divisionName": "Woodie Flowers",
+   "partnerOf": [
+    19429
+   ],
    "archetype": "LEAVE-PARK",
    "archetypeFrom": "scouted",
    "why": "video: Belding Q-4 beside 20245; doc/partner-autos-belding-fruitport.md (our partner runs, video)",
@@ -1653,7 +1675,7 @@
    "shoots": "none",
    "lastShotS": null,
    "note": "At or near the left start, launches nothing, to the corner and over the LOADING ZONE by ~4 s. Pressed against our R-Solo at its park 27.5-30 s: ask it to clear our RIGHT_PARK.",
-   "tipRate": 0.2,
+   "tipRate": 0.18,
    "leave": 1.0,
    "park": 0.75,
    "leaveRecent": 1.0,
@@ -1678,17 +1700,17 @@
     "3": 0
    },
    "hardToPlan": false,
-   "timings": null,
-   "division": "USMINWCMPWF",
-   "divisionName": "Woodie Flowers",
-   "partnerOf": [
-    19429
-   ]
+   "timings": null
   },
   {
    "team": 11617,
    "name": "Chelsea Glitch",
    "city": "Chelsea",
+   "division": "USMINWCMPWF",
+   "divisionName": "Woodie Flowers",
+   "partnerOf": [
+    19429
+   ],
    "archetype": "LEAVE-PARK",
    "archetypeFrom": "guessed",
    "why": "TIP share under 0.4: of 20 qualifier partners on our video none tipped, and low scorers ran LEAVE-PARK from the left",
@@ -1731,17 +1753,17 @@
     "3": 0
    },
    "hardToPlan": true,
-   "timings": null,
-   "division": "USMINWCMPWF",
-   "divisionName": "Woodie Flowers",
-   "partnerOf": [
-    19429
-   ]
+   "timings": null
   },
   {
    "team": 11618,
    "name": "Chelsea Gremlins",
    "city": "Chelsea",
+   "division": "USMINWCMPWF",
+   "divisionName": "Woodie Flowers",
+   "partnerOf": [
+    19429
+   ],
    "archetype": "LEAVE-PARK",
    "archetypeFrom": "guessed",
    "why": "TIP share under 0.4: of 20 qualifier partners on our video none tipped, and low scorers ran LEAVE-PARK from the left",
@@ -1776,7 +1798,7 @@
     "worst": 0
    },
    "autoOpr": 10.4,
-   "autoOprRank": 1885,
+   "autoOprRank": 1884,
    "allianceTipsDist": {
     "0": 22,
     "1": 9,
@@ -1784,17 +1806,17 @@
     "3": 0
    },
    "hardToPlan": true,
-   "timings": null,
-   "division": "USMINWCMPWF",
-   "divisionName": "Woodie Flowers",
-   "partnerOf": [
-    19429
-   ]
+   "timings": null
   },
   {
    "team": 11846,
    "name": "Wayland Wildcat Cat-a-Tech-Nics",
    "city": "Wayland",
+   "division": "USMINWCMPWF",
+   "divisionName": "Woodie Flowers",
+   "partnerOf": [
+    19429
+   ],
    "archetype": "RIGHT-SHOOT-PARK",
    "archetypeFrom": "scouted",
    "why": "video: Kentwood Q + playoffs (8 matches)",
@@ -1808,7 +1830,7 @@
    "shoots": "misses",
    "lastShotS": 6.5,
    "note": "Right corner (10, 12), volley from (26, 13.5) ~3-6.5 s (its TIP swung 8-10 s), wall FLOWER pick ~11 s, second volley ~18 s, then parks. Slow first TIP: set the wait long.",
-   "tipRate": 0.39,
+   "tipRate": 0.37,
    "leave": 0.86,
    "park": 0.86,
    "leaveRecent": 1.0,
@@ -1833,17 +1855,17 @@
     "3": 0
    },
    "hardToPlan": false,
-   "timings": null,
-   "division": "USMINWCMPWF",
-   "divisionName": "Woodie Flowers",
-   "partnerOf": [
-    19429
-   ]
+   "timings": null
   },
   {
    "team": 12362,
    "name": "Tractor Technicians in Training (Blue)",
    "city": "Mason",
+   "division": "USMINWCMPMC",
+   "divisionName": "Marie Curie",
+   "partnerOf": [
+    20245
+   ],
    "archetype": "LEAVE-PARK",
    "archetypeFrom": "guessed",
    "why": "TIP share under 0.4: of 20 qualifier partners on our video none tipped, and low scorers ran LEAVE-PARK from the left",
@@ -1876,7 +1898,7 @@
     "worst": 3
    },
    "autoOpr": 7.9,
-   "autoOprRank": 2620,
+   "autoOprRank": 2617,
    "allianceTipsDist": {
     "0": 20,
     "1": 5,
@@ -1884,17 +1906,17 @@
     "3": 0
    },
    "hardToPlan": true,
-   "timings": null,
-   "division": "USMINWCMPMC",
-   "divisionName": "Marie Curie",
-   "partnerOf": [
-    20245
-   ]
+   "timings": null
   },
   {
    "team": 12740,
    "name": "Robo Next-Gen 12740",
    "city": "Troy",
+   "division": "USMINWCMPMC",
+   "divisionName": "Marie Curie",
+   "partnerOf": [
+    20245
+   ],
    "archetype": "RIGHT-SHOOT-PARK",
    "archetypeFrom": "guessed",
    "why": "tips with its preloads; side not seen (only the RIGHT CELL is up at the start, so a preload TIP is usually from the right)",
@@ -1908,43 +1930,44 @@
    "shoots": "hits",
    "lastShotS": null,
    "note": null,
-   "tipRate": 0.66,
-   "leave": 0.89,
-   "park": 0.78,
+   "tipRate": 0.71,
+   "leave": 0.92,
+   "park": 0.8,
    "leaveRecent": 1.0,
-   "parkRecent": 0.8,
-   "recentEvent": "OCCRA4",
-   "matches": 18,
+   "parkRecent": 0.86,
+   "recentEvent": "OCCRA League Tournamet",
+   "matches": 25,
    "events": [
     "OCCRA1",
     "Bullock Creek Qualifier",
-    "OCCRA4"
+    "OCCRA4",
+    "OCCRA League Tournamet"
    ],
    "allianceAuto": {
     "best": 56,
-    "median": 34.5,
+    "median": 36,
     "worst": 11
    },
    "autoOpr": 26.2,
    "autoOprRank": 171,
    "allianceTipsDist": {
     "0": 1,
-    "1": 16,
-    "2": 1,
+    "1": 21,
+    "2": 3,
     "3": 0
    },
    "hardToPlan": false,
-   "timings": null,
-   "division": "USMINWCMPMC",
-   "divisionName": "Marie Curie",
-   "partnerOf": [
-    20245
-   ]
+   "timings": null
   },
   {
    "team": 13533,
    "name": "Tech BraveBots Purple",
    "city": "Gladstone",
+   "division": "USMINWCMPWF",
+   "divisionName": "Woodie Flowers",
+   "partnerOf": [
+    19429
+   ],
    "archetype": "LEAVE-PARK",
    "archetypeFrom": "guessed",
    "why": "TIP share under 0.4: of 20 qualifier partners on our video none tipped, and low scorers ran LEAVE-PARK from the left",
@@ -1975,7 +1998,7 @@
     "worst": 3
    },
    "autoOpr": 8.1,
-   "autoOprRank": 2546,
+   "autoOprRank": 2543,
    "allianceTipsDist": {
     "0": 9,
     "1": 6,
@@ -1983,17 +2006,17 @@
     "3": 0
    },
    "hardToPlan": false,
-   "timings": null,
-   "division": "USMINWCMPWF",
-   "divisionName": "Woodie Flowers",
-   "partnerOf": [
-    19429
-   ]
+   "timings": null
   },
   {
    "team": 13702,
    "name": "Joe Bots - White",
    "city": "Saint Joseph",
+   "division": "USMINWCMPWF",
+   "divisionName": "Woodie Flowers",
+   "partnerOf": [
+    19429
+   ],
    "archetype": "LEAVE-PARK",
    "archetypeFrom": "guessed",
    "why": "TIP share under 0.4: of 20 qualifier partners on our video none tipped, and low scorers ran LEAVE-PARK from the left",
@@ -2032,17 +2055,17 @@
     "3": 0
    },
    "hardToPlan": false,
-   "timings": null,
-   "division": "USMINWCMPWF",
-   "divisionName": "Woodie Flowers",
-   "partnerOf": [
-    19429
-   ]
+   "timings": null
   },
   {
    "team": 13917,
    "name": "ZooBOTix Hillside",
    "city": "Kalamazoo",
+   "division": "USMINWCMPMC",
+   "divisionName": "Marie Curie",
+   "partnerOf": [
+    20245
+   ],
    "archetype": "RIGHT-SHOOT-PARK",
    "archetypeFrom": "guessed",
    "why": "tips with its preloads; side not seen (only the RIGHT CELL is up at the start, so a preload TIP is usually from the right)",
@@ -2081,17 +2104,17 @@
     "3": 0
    },
    "hardToPlan": true,
-   "timings": null,
-   "division": "USMINWCMPMC",
-   "divisionName": "Marie Curie",
-   "partnerOf": [
-    20245
-   ]
+   "timings": null
   },
   {
    "team": 14791,
    "name": "Galactic Gears",
    "city": "Bloomfield Hills",
+   "division": "USMINWCMPWF",
+   "divisionName": "Woodie Flowers",
+   "partnerOf": [
+    19429
+   ],
    "archetype": "STILL",
    "archetypeFrom": "guessed",
    "why": "LEAVE in under half its last event's matches",
@@ -2130,17 +2153,17 @@
     "3": 0
    },
    "hardToPlan": true,
-   "timings": null,
-   "division": "USMINWCMPWF",
-   "divisionName": "Woodie Flowers",
-   "partnerOf": [
-    19429
-   ]
+   "timings": null
   },
   {
    "team": 15104,
    "name": "Static Eagles",
    "city": "Hartland",
+   "division": "USMINWCMPMC",
+   "divisionName": "Marie Curie",
+   "partnerOf": [
+    20245
+   ],
    "archetype": "RIGHT-SHOOT-PARK",
    "archetypeFrom": "scouted",
    "why": "video: Battle Creek M-11 only",
@@ -2179,17 +2202,17 @@
     "3": 1
    },
    "hardToPlan": false,
-   "timings": null,
-   "division": "USMINWCMPMC",
-   "divisionName": "Marie Curie",
-   "partnerOf": [
-    20245
-   ]
+   "timings": null
   },
   {
    "team": 15229,
    "name": "Team KUDOS",
    "city": "Howell",
+   "division": "USMINWCMPWF",
+   "divisionName": "Woodie Flowers",
+   "partnerOf": [
+    19429
+   ],
    "archetype": "RIGHT-SHOOT-PARK",
    "archetypeFrom": "guessed",
    "why": "tips with its preloads; side not seen (only the RIGHT CELL is up at the start, so a preload TIP is usually from the right)",
@@ -2203,7 +2226,7 @@
    "shoots": "hits",
    "lastShotS": null,
    "note": null,
-   "tipRate": 0.62,
+   "tipRate": 0.63,
    "leave": 0.83,
    "park": 0.89,
    "leaveRecent": 1.0,
@@ -2230,17 +2253,17 @@
     "3": 0
    },
    "hardToPlan": false,
-   "timings": null,
-   "division": "USMINWCMPWF",
-   "divisionName": "Woodie Flowers",
-   "partnerOf": [
-    19429
-   ]
+   "timings": null
   },
   {
    "team": 15344,
    "name": "RockMonsterZ Green",
    "city": "Berrien Springs",
+   "division": "USMINWCMPMC",
+   "divisionName": "Marie Curie",
+   "partnerOf": [
+    20245
+   ],
    "archetype": "LEAVE-PARK",
    "archetypeFrom": "guessed",
    "why": "TIP share under 0.4: of 20 qualifier partners on our video none tipped, and low scorers ran LEAVE-PARK from the left",
@@ -2281,17 +2304,17 @@
     "3": 0
    },
    "hardToPlan": false,
-   "timings": null,
-   "division": "USMINWCMPMC",
-   "divisionName": "Marie Curie",
-   "partnerOf": [
-    20245
-   ]
+   "timings": null
   },
   {
    "team": 15357,
    "name": "MOre Bots",
    "city": "Escanaba",
+   "division": "USMINWCMPWF",
+   "divisionName": "Woodie Flowers",
+   "partnerOf": [
+    19429
+   ],
    "archetype": "RIGHT-SHOOT-PARK",
    "archetypeFrom": "guessed",
    "why": "tips with its preloads; side not seen (only the RIGHT CELL is up at the start, so a preload TIP is usually from the right)",
@@ -2329,17 +2352,17 @@
     "3": 0
    },
    "hardToPlan": false,
-   "timings": null,
-   "division": "USMINWCMPWF",
-   "divisionName": "Woodie Flowers",
-   "partnerOf": [
-    19429
-   ]
+   "timings": null
   },
   {
    "team": 15815,
    "name": "DCS Defender Robotics",
    "city": "Caledonia",
+   "division": "USMINWCMPWF",
+   "divisionName": "Woodie Flowers",
+   "partnerOf": [
+    19429
+   ],
    "archetype": "LEAVE-PARK",
    "archetypeFrom": "guessed",
    "why": "TIP share under 0.4: of 20 qualifier partners on our video none tipped, and low scorers ran LEAVE-PARK from the left",
@@ -2353,46 +2376,47 @@
    "shoots": "none",
    "lastShotS": null,
    "note": null,
-   "tipRate": 0.16,
-   "leave": 0.74,
-   "park": 0.51,
-   "leaveRecent": 0.8,
+   "tipRate": 0.18,
+   "leave": 0.71,
+   "park": 0.62,
+   "leaveRecent": 0.6,
    "parkRecent": 1.0,
-   "recentEvent": "West Michigan Meet 9",
-   "matches": 35,
+   "recentEvent": "West Michigan League Tournament",
+   "matches": 45,
    "events": [
     "West Michigan Meet 1",
     "West Michigan Meet 2",
     "West Michigan Meet 3",
     "Kentwood Qualifier",
     "West Michigan Meet 8",
-    "West Michigan Meet 9"
+    "West Michigan Meet 9",
+    "West Michigan League Tournament"
    ],
    "allianceAuto": {
-    "best": 36,
+    "best": 48,
     "median": 16,
     "worst": 0
    },
    "autoOpr": 13.1,
    "autoOprRank": 1303,
    "allianceTipsDist": {
-    "0": 21,
-    "1": 14,
-    "2": 0,
+    "0": 26,
+    "1": 18,
+    "2": 1,
     "3": 0
    },
-   "hardToPlan": false,
-   "timings": null,
-   "division": "USMINWCMPWF",
-   "divisionName": "Woodie Flowers",
-   "partnerOf": [
-    19429
-   ]
+   "hardToPlan": true,
+   "timings": null
   },
   {
    "team": 16464,
    "name": "This OTHER Team",
    "city": "Belmont",
+   "division": "USMINWCMPWF",
+   "divisionName": "Woodie Flowers",
+   "partnerOf": [
+    19429
+   ],
    "archetype": "LEAVE-PARK",
    "archetypeFrom": "guessed",
    "why": "TIP share under 0.4: of 20 qualifier partners on our video none tipped, and low scorers ran LEAVE-PARK from the left",
@@ -2406,45 +2430,46 @@
    "shoots": "none",
    "lastShotS": null,
    "note": null,
-   "tipRate": 0.12,
-   "leave": 0.92,
-   "park": 0.96,
-   "leaveRecent": 0.8,
-   "parkRecent": 0.8,
-   "recentEvent": "West Michigan Meet 9",
-   "matches": 25,
+   "tipRate": 0.27,
+   "leave": 0.82,
+   "park": 0.97,
+   "leaveRecent": 0.56,
+   "parkRecent": 1.0,
+   "recentEvent": "West Michigan League Tournament",
+   "matches": 34,
    "events": [
     "Belding Qualifier",
     "West Michigan Meet 5",
     "West Michigan Meet 6",
     "West Michigan Meet 8",
-    "West Michigan Meet 9"
+    "West Michigan Meet 9",
+    "West Michigan League Tournament"
    ],
    "allianceAuto": {
     "best": 36,
-    "median": 16,
+    "median": 16.0,
     "worst": 8
    },
    "autoOpr": 20.4,
-   "autoOprRank": 544,
+   "autoOprRank": 543,
    "allianceTipsDist": {
-    "0": 17,
-    "1": 8,
+    "0": 18,
+    "1": 16,
     "2": 0,
     "3": 0
    },
-   "hardToPlan": false,
-   "timings": null,
-   "division": "USMINWCMPWF",
-   "divisionName": "Woodie Flowers",
-   "partnerOf": [
-    19429
-   ]
+   "hardToPlan": true,
+   "timings": null
   },
   {
    "team": 16883,
    "name": "DinoByte!",
    "city": "Troy",
+   "division": "USMINWCMPMC",
+   "divisionName": "Marie Curie",
+   "partnerOf": [
+    20245
+   ],
    "archetype": "LEAVE-PARK",
    "archetypeFrom": "guessed",
    "why": "TIP share under 0.4: of 20 qualifier partners on our video none tipped, and low scorers ran LEAVE-PARK from the left",
@@ -2484,17 +2509,17 @@
     "3": 0
    },
    "hardToPlan": true,
-   "timings": null,
-   "division": "USMINWCMPMC",
-   "divisionName": "Marie Curie",
-   "partnerOf": [
-    20245
-   ]
+   "timings": null
   },
   {
    "team": 18092,
    "name": "Techno Trojans - Blue - Sponsored by Studica",
    "city": "Fruitport",
+   "division": "USMINWCMPMC",
+   "divisionName": "Marie Curie",
+   "partnerOf": [
+    20245
+   ],
    "archetype": "LEAVE-PARK",
    "archetypeFrom": "scouted",
    "why": "video: Belding Q-7 beside 20245; doc/partner-autos-belding-fruitport.md (our partner runs, video)",
@@ -2525,7 +2550,7 @@
     "worst": 3
    },
    "autoOpr": 9.9,
-   "autoOprRank": 2027,
+   "autoOprRank": 2026,
    "allianceTipsDist": {
     "0": 10,
     "1": 3,
@@ -2533,17 +2558,17 @@
     "3": 0
    },
    "hardToPlan": false,
-   "timings": null,
-   "division": "USMINWCMPMC",
-   "divisionName": "Marie Curie",
-   "partnerOf": [
-    20245
-   ]
+   "timings": null
   },
   {
    "team": 19250,
    "name": "Vikingbots",
    "city": "Saginaw",
+   "division": "USMINWCMPWF",
+   "divisionName": "Woodie Flowers",
+   "partnerOf": [
+    19429
+   ],
    "archetype": "LEAVE-PARK",
    "archetypeFrom": "guessed",
    "why": "TIP share under 0.4: of 20 qualifier partners on our video none tipped, and low scorers ran LEAVE-PARK from the left",
@@ -2557,7 +2582,7 @@
    "shoots": "none",
    "lastShotS": null,
    "note": null,
-   "tipRate": 0.18,
+   "tipRate": 0.17,
    "leave": 0.91,
    "park": 0.64,
    "leaveRecent": 0.89,
@@ -2583,17 +2608,17 @@
     "3": 0
    },
    "hardToPlan": false,
-   "timings": null,
-   "division": "USMINWCMPWF",
-   "divisionName": "Woodie Flowers",
-   "partnerOf": [
-    19429
-   ]
+   "timings": null
   },
   {
    "team": 19561,
    "name": "Chromium Tigers",
    "city": "Fenton",
+   "division": "USMINWCMPMC",
+   "divisionName": "Marie Curie",
+   "partnerOf": [
+    20245
+   ],
    "archetype": "RIGHT-SHOOT-PARK",
    "archetypeFrom": "guessed",
    "why": "tips with its preloads; side not seen (only the RIGHT CELL is up at the start, so a preload TIP is usually from the right)",
@@ -2607,7 +2632,7 @@
    "shoots": "misses",
    "lastShotS": null,
    "note": null,
-   "tipRate": 0.55,
+   "tipRate": 0.54,
    "leave": 1.0,
    "park": 0.86,
    "leaveRecent": 1.0,
@@ -2632,17 +2657,17 @@
     "3": 0
    },
    "hardToPlan": false,
-   "timings": null,
-   "division": "USMINWCMPMC",
-   "divisionName": "Marie Curie",
-   "partnerOf": [
-    20245
-   ]
+   "timings": null
   },
   {
    "team": 20299,
    "name": "Thunderstruck Robotics",
    "city": "Coopersville",
+   "division": "USMINWCMPWF",
+   "divisionName": "Woodie Flowers",
+   "partnerOf": [
+    19429
+   ],
    "archetype": "LEAVE-PARK",
    "archetypeFrom": "guessed",
    "why": "TIP share under 0.4: of 20 qualifier partners on our video none tipped, and low scorers ran LEAVE-PARK from the left",
@@ -2656,44 +2681,45 @@
    "shoots": "none",
    "lastShotS": null,
    "note": null,
-   "tipRate": 0.11,
-   "leave": 0.6,
-   "park": 0.6,
-   "leaveRecent": 1.0,
-   "parkRecent": 0.8,
-   "recentEvent": "West Michigan Meet 8",
-   "matches": 20,
+   "tipRate": 0.06,
+   "leave": 0.68,
+   "park": 0.71,
+   "leaveRecent": 0.88,
+   "parkRecent": 1.0,
+   "recentEvent": "West Michigan League Tournament",
+   "matches": 28,
    "events": [
     "West Michigan Meet 1",
     "West Michigan Meet 4",
     "West Michigan Meet 7",
-    "West Michigan Meet 8"
+    "West Michigan Meet 8",
+    "West Michigan League Tournament"
    ],
    "allianceAuto": {
     "best": 36,
-    "median": 14.5,
+    "median": 16.0,
     "worst": 0
    },
    "autoOpr": 12.3,
-   "autoOprRank": 1440,
+   "autoOprRank": 1439,
    "allianceTipsDist": {
-    "0": 15,
-    "1": 5,
+    "0": 21,
+    "1": 7,
     "2": 0,
     "3": 0
    },
    "hardToPlan": false,
-   "timings": null,
-   "division": "USMINWCMPWF",
-   "divisionName": "Woodie Flowers",
-   "partnerOf": [
-    19429
-   ]
+   "timings": null
   },
   {
    "team": 20332,
    "name": "Just Add Logic",
    "city": "Troy",
+   "division": "USMINWCMPWF",
+   "divisionName": "Woodie Flowers",
+   "partnerOf": [
+    19429
+   ],
    "archetype": "RIGHT-SHOOT-PARK",
    "archetypeFrom": "guessed",
    "why": "tips with its preloads; side not seen (only the RIGHT CELL is up at the start, so a preload TIP is usually from the right)",
@@ -2707,7 +2733,7 @@
    "shoots": "misses",
    "lastShotS": null,
    "note": null,
-   "tipRate": 0.46,
+   "tipRate": 0.47,
    "leave": 0.95,
    "park": 1.0,
    "leaveRecent": 1.0,
@@ -2733,17 +2759,17 @@
     "3": 0
    },
    "hardToPlan": false,
-   "timings": null,
-   "division": "USMINWCMPWF",
-   "divisionName": "Woodie Flowers",
-   "partnerOf": [
-    19429
-   ]
+   "timings": null
   },
   {
    "team": 21331,
    "name": "Silver Hornets",
    "city": "Troy",
+   "division": "USMINWCMPMC",
+   "divisionName": "Marie Curie",
+   "partnerOf": [
+    20245
+   ],
    "archetype": "RIGHT-SHOOT-PARK",
    "archetypeFrom": "guessed",
    "why": "tips with its preloads; side not seen (only the RIGHT CELL is up at the start, so a preload TIP is usually from the right)",
@@ -2757,19 +2783,20 @@
    "shoots": "misses",
    "lastShotS": null,
    "note": null,
-   "tipRate": 0.5,
-   "leave": 0.94,
-   "park": 0.97,
-   "leaveRecent": 0.82,
-   "parkRecent": 0.91,
-   "recentEvent": "Novi Qualifier",
-   "matches": 35,
+   "tipRate": 0.47,
+   "leave": 0.95,
+   "park": 0.98,
+   "leaveRecent": 1.0,
+   "parkRecent": 1.0,
+   "recentEvent": "OCCRA League Tournamet",
+   "matches": 43,
    "events": [
     "OCCRA4",
     "OCCRA5",
     "Lakeview Qualifier",
     "OCCRA6",
-    "Novi Qualifier"
+    "Novi Qualifier",
+    "OCCRA League Tournamet"
    ],
    "allianceAuto": {
     "best": 56,
@@ -2779,23 +2806,23 @@
    "autoOpr": 23.6,
    "autoOprRank": 286,
    "allianceTipsDist": {
-    "0": 6,
-    "1": 24,
+    "0": 7,
+    "1": 31,
     "2": 5,
     "3": 0
    },
    "hardToPlan": false,
-   "timings": null,
-   "division": "USMINWCMPMC",
-   "divisionName": "Marie Curie",
-   "partnerOf": [
-    20245
-   ]
+   "timings": null
   },
   {
    "team": 21537,
    "name": "Lightning Thieves - Gray",
    "city": "Laingsburg",
+   "division": "USMINWCMPMC",
+   "divisionName": "Marie Curie",
+   "partnerOf": [
+    20245
+   ],
    "archetype": "RIGHT-SHOOT-PARK",
    "archetypeFrom": "guessed",
    "why": "tips with its preloads; side not seen (only the RIGHT CELL is up at the start, so a preload TIP is usually from the right)",
@@ -2836,17 +2863,17 @@
     "3": 0
    },
    "hardToPlan": false,
-   "timings": null,
-   "division": "USMINWCMPMC",
-   "divisionName": "Marie Curie",
-   "partnerOf": [
-    20245
-   ]
+   "timings": null
   },
   {
    "team": 21672,
    "name": "More Fabricators",
    "city": "Freeland",
+   "division": "USMINWCMPMC",
+   "divisionName": "Marie Curie",
+   "partnerOf": [
+    20245
+   ],
    "archetype": "RIGHT-SHOOT-PARK",
    "archetypeFrom": "guessed",
    "why": "tips with its preloads; side not seen (only the RIGHT CELL is up at the start, so a preload TIP is usually from the right)",
@@ -2885,17 +2912,17 @@
     "3": 0
    },
    "hardToPlan": false,
-   "timings": null,
-   "division": "USMINWCMPMC",
-   "divisionName": "Marie Curie",
-   "partnerOf": [
-    20245
-   ]
+   "timings": null
   },
   {
    "team": 22091,
    "name": "Cyber Coyotes: ACME Innovations",
    "city": "Reed City",
+   "division": "USMINWCMPMC",
+   "divisionName": "Marie Curie",
+   "partnerOf": [
+    20245
+   ],
    "archetype": "RIGHT-SHOOT-PARK",
    "archetypeFrom": "guessed",
    "why": "tips with its preloads; side not seen (only the RIGHT CELL is up at the start, so a preload TIP is usually from the right)",
@@ -2933,17 +2960,17 @@
     "3": 0
    },
    "hardToPlan": true,
-   "timings": null,
-   "division": "USMINWCMPMC",
-   "divisionName": "Marie Curie",
-   "partnerOf": [
-    20245
-   ]
+   "timings": null
   },
   {
    "team": 23411,
    "name": "TC Titans - Artemis",
    "city": "Traverse City",
+   "division": "USMINWCMPWF",
+   "divisionName": "Woodie Flowers",
+   "partnerOf": [
+    19429
+   ],
    "archetype": "LEAVE-PARK",
    "archetypeFrom": "guessed",
    "why": "TIP share under 0.4: of 20 qualifier partners on our video none tipped, and low scorers ran LEAVE-PARK from the left",
@@ -2957,7 +2984,7 @@
    "shoots": "none",
    "lastShotS": null,
    "note": null,
-   "tipRate": 0.02,
+   "tipRate": 0.01,
    "leave": 0.83,
    "park": 0.67,
    "leaveRecent": 1.0,
@@ -2974,7 +3001,7 @@
     "worst": 3
    },
    "autoOpr": 6.1,
-   "autoOprRank": 3270,
+   "autoOprRank": 3268,
    "allianceTipsDist": {
     "0": 9,
     "1": 3,
@@ -2982,17 +3009,17 @@
     "3": 0
    },
    "hardToPlan": false,
-   "timings": null,
-   "division": "USMINWCMPWF",
-   "divisionName": "Woodie Flowers",
-   "partnerOf": [
-    19429
-   ]
+   "timings": null
   },
   {
    "team": 23709,
    "name": "TechnoRams Black",
    "city": "Holt",
+   "division": "USMINWCMPWF",
+   "divisionName": "Woodie Flowers",
+   "partnerOf": [
+    19429
+   ],
    "archetype": "LEAVE-PARK",
    "archetypeFrom": "guessed",
    "why": "TIP share under 0.4: of 20 qualifier partners on our video none tipped, and low scorers ran LEAVE-PARK from the left",
@@ -3033,17 +3060,17 @@
     "3": 0
    },
    "hardToPlan": false,
-   "timings": null,
-   "division": "USMINWCMPWF",
-   "divisionName": "Woodie Flowers",
-   "partnerOf": [
-    19429
-   ]
+   "timings": null
   },
   {
    "team": 23986,
    "name": "Tractor Technicians in Training (Maroon)",
    "city": "Mason",
+   "division": "USMINWCMPWF",
+   "divisionName": "Woodie Flowers",
+   "partnerOf": [
+    19429
+   ],
    "archetype": "RIGHT-SHOOT-PARK",
    "archetypeFrom": "guessed",
    "why": "tips with its preloads; side not seen (only the RIGHT CELL is up at the start, so a preload TIP is usually from the right)",
@@ -3084,67 +3111,68 @@
     "3": 0
    },
    "hardToPlan": false,
-   "timings": null,
-   "division": "USMINWCMPWF",
-   "divisionName": "Woodie Flowers",
-   "partnerOf": [
-    19429
-   ]
+   "timings": null
   },
   {
    "team": 24052,
    "name": "NorthPointe Christian - Cyber Mustangs",
    "city": "Grand Rapids",
-   "archetype": "STILL",
-   "archetypeFrom": "guessed",
-   "why": "LEAVE in under half its last event's matches",
-   "plan": "R-SOLO",
-   "planFixed": false,
-   "verifiedRightTipper": false,
-   "verifyAtMidland": false,
-   "side": null,
-   "likelySide": null,
-   "sideConfidence": "none",
-   "shoots": "none",
-   "lastShotS": null,
-   "note": null,
-   "tipRate": 0.4,
-   "leave": 0.71,
-   "park": 0.71,
-   "leaveRecent": 0.4,
-   "parkRecent": 0.2,
-   "recentEvent": "West Michigan Meet 8",
-   "matches": 14,
-   "events": [
-    "West Michigan Meet 2",
-    "West Michigan Meet 5",
-    "West Michigan Meet 8"
-   ],
-   "allianceAuto": {
-    "best": 36,
-    "median": 28.0,
-    "worst": 8
-   },
-   "autoOpr": 20.1,
-   "autoOprRank": 563,
-   "allianceTipsDist": {
-    "0": 4,
-    "1": 10,
-    "2": 0,
-    "3": 0
-   },
-   "hardToPlan": true,
-   "timings": null,
    "division": "USMINWCMPWF",
    "divisionName": "Woodie Flowers",
    "partnerOf": [
     19429
-   ]
+   ],
+   "archetype": "RIGHT-SHOOT-PARK",
+   "archetypeFrom": "guessed",
+   "why": "tips with its preloads; side not seen (only the RIGHT CELL is up at the start, so a preload TIP is usually from the right)",
+   "plan": "R-SOLO",
+   "planFixed": false,
+   "verifiedRightTipper": false,
+   "verifyAtMidland": true,
+   "side": null,
+   "likelySide": "RIGHT",
+   "sideConfidence": "low",
+   "shoots": "misses",
+   "lastShotS": null,
+   "note": null,
+   "tipRate": 0.5,
+   "leave": 0.65,
+   "park": 0.78,
+   "leaveRecent": 0.56,
+   "parkRecent": 0.89,
+   "recentEvent": "West Michigan League Tournament",
+   "matches": 23,
+   "events": [
+    "West Michigan Meet 2",
+    "West Michigan Meet 5",
+    "West Michigan Meet 8",
+    "West Michigan League Tournament"
+   ],
+   "allianceAuto": {
+    "best": 36,
+    "median": 31,
+    "worst": 8
+   },
+   "autoOpr": 20.1,
+   "autoOprRank": 562,
+   "allianceTipsDist": {
+    "0": 4,
+    "1": 19,
+    "2": 0,
+    "3": 0
+   },
+   "hardToPlan": true,
+   "timings": null
   },
   {
    "team": 24371,
    "name": "Proto Pioneers",
    "city": "Grand Rapids",
+   "division": "USMINWCMPMC",
+   "divisionName": "Marie Curie",
+   "partnerOf": [
+    20245
+   ],
    "archetype": "RIGHT-SHOOT-PARK",
    "archetypeFrom": "scouted",
    "why": "FTCScout only",
@@ -3158,45 +3186,46 @@
    "shoots": "misses",
    "lastShotS": null,
    "note": "Leave and park reliable lately (every match at its last meet). Start side not seen: ask.",
-   "tipRate": 0.5,
-   "leave": 0.68,
-   "park": 0.79,
-   "leaveRecent": 1.0,
-   "parkRecent": 0.88,
-   "recentEvent": "Fruitport Qualifier",
-   "matches": 28,
+   "tipRate": 0.56,
+   "leave": 0.73,
+   "park": 0.76,
+   "leaveRecent": 0.89,
+   "parkRecent": 0.67,
+   "recentEvent": "West Michigan League Tournament",
+   "matches": 37,
    "events": [
     "West Michigan Meet 2",
     "West Michigan Meet 4",
     "West Michigan Meet 5",
     "West Michigan Meet 7",
-    "Fruitport Qualifier"
+    "Fruitport Qualifier",
+    "West Michigan League Tournament"
    ],
    "allianceAuto": {
     "best": 56,
-    "median": 31.0,
+    "median": 31,
     "worst": 5
    },
    "autoOpr": 25.7,
    "autoOprRank": 189,
    "allianceTipsDist": {
     "0": 10,
-    "1": 17,
-    "2": 1,
+    "1": 25,
+    "2": 2,
     "3": 0
    },
    "hardToPlan": false,
-   "timings": null,
-   "division": "USMINWCMPMC",
-   "divisionName": "Marie Curie",
-   "partnerOf": [
-    20245
-   ]
+   "timings": null
   },
   {
    "team": 26421,
    "name": "ITHACA ROBOJACKETS",
    "city": "Ithaca",
+   "division": "USMINWCMPMC",
+   "divisionName": "Marie Curie",
+   "partnerOf": [
+    20245
+   ],
    "archetype": "RIGHT-SHOOT-PARK",
    "archetypeFrom": "guessed",
    "why": "tips with its preloads; side not seen (only the RIGHT CELL is up at the start, so a preload TIP is usually from the right)",
@@ -3237,17 +3266,17 @@
     "3": 0
    },
    "hardToPlan": false,
-   "timings": null,
-   "division": "USMINWCMPMC",
-   "divisionName": "Marie Curie",
-   "partnerOf": [
-    20245
-   ]
+   "timings": null
   },
   {
    "team": 30552,
    "name": "Red Devil Robotics",
    "city": "Ironwood",
+   "division": "USMINWCMPMC",
+   "divisionName": "Marie Curie",
+   "partnerOf": [
+    20245
+   ],
    "archetype": "LEAVE-PARK",
    "archetypeFrom": "guessed",
    "why": "TIP share under 0.4: of 20 qualifier partners on our video none tipped, and low scorers ran LEAVE-PARK from the left",
@@ -3277,7 +3306,7 @@
     "worst": 8
    },
    "autoOpr": -2.4,
-   "autoOprRank": 5115,
+   "autoOprRank": 5112,
    "allianceTipsDist": {
     "0": 5,
     "1": 3,
@@ -3285,17 +3314,17 @@
     "3": 0
    },
    "hardToPlan": false,
-   "timings": null,
-   "division": "USMINWCMPMC",
-   "divisionName": "Marie Curie",
-   "partnerOf": [
-    20245
-   ]
+   "timings": null
   },
   {
    "team": 31969,
    "name": "Techno Trojans - Gray",
    "city": "Fruitport",
+   "division": "USMINWCMPWF",
+   "divisionName": "Woodie Flowers",
+   "partnerOf": [
+    19429
+   ],
    "archetype": "LEAVE-PARK",
    "archetypeFrom": "guessed",
    "why": "TIP share under 0.4: of 20 qualifier partners on our video none tipped, and low scorers ran LEAVE-PARK from the left",
@@ -3334,17 +3363,17 @@
     "3": 0
    },
    "hardToPlan": false,
-   "timings": null,
-   "division": "USMINWCMPWF",
-   "divisionName": "Woodie Flowers",
-   "partnerOf": [
-    19429
-   ]
+   "timings": null
   },
   {
    "team": 33429,
    "name": "Bionic Brood",
    "city": "Saginaw",
+   "division": "USMINWCMPWF",
+   "divisionName": "Woodie Flowers",
+   "partnerOf": [
+    19429
+   ],
    "archetype": "RIGHT-SHOOT-PARK",
    "archetypeFrom": "guessed",
    "why": "tips with its preloads; side not seen (only the RIGHT CELL is up at the start, so a preload TIP is usually from the right)",
@@ -3383,17 +3412,17 @@
     "3": 0
    },
    "hardToPlan": false,
-   "timings": null,
-   "division": "USMINWCMPWF",
-   "divisionName": "Woodie Flowers",
-   "partnerOf": [
-    19429
-   ]
+   "timings": null
   },
   {
    "team": 35720,
    "name": "Legacy Christian Lightning Bots",
    "city": "Grand Rapids",
+   "division": "USMINWCMPWF",
+   "divisionName": "Woodie Flowers",
+   "partnerOf": [
+    19429
+   ],
    "archetype": "RIGHT-SHOOT-PARK",
    "archetypeFrom": "guessed",
    "why": "tips with its preloads; side not seen (only the RIGHT CELL is up at the start, so a preload TIP is usually from the right)",
@@ -3407,43 +3436,44 @@
    "shoots": "misses",
    "lastShotS": null,
    "note": null,
-   "tipRate": 0.46,
+   "tipRate": 0.48,
    "leave": 1.0,
-   "park": 0.73,
+   "park": 0.84,
    "leaveRecent": 1.0,
-   "parkRecent": 0.8,
-   "recentEvent": "West Michigan Meet 7",
-   "matches": 15,
+   "parkRecent": 1.0,
+   "recentEvent": "West Michigan League Tournament",
+   "matches": 25,
    "events": [
     "West Michigan Meet 3",
     "West Michigan Meet 5",
-    "West Michigan Meet 7"
+    "West Michigan Meet 7",
+    "West Michigan League Tournament"
    ],
    "allianceAuto": {
     "best": 36,
-    "median": 31,
+    "median": 33,
     "worst": 6
    },
    "autoOpr": 20.7,
    "autoOprRank": 508,
    "allianceTipsDist": {
-    "0": 5,
-    "1": 10,
+    "0": 8,
+    "1": 17,
     "2": 0,
     "3": 0
    },
    "hardToPlan": false,
-   "timings": null,
-   "division": "USMINWCMPWF",
-   "divisionName": "Woodie Flowers",
-   "partnerOf": [
-    19429
-   ]
+   "timings": null
   },
   {
    "team": 36387,
    "name": "TechnoRams Green",
    "city": "Holt",
+   "division": "USMINWCMPMC",
+   "divisionName": "Marie Curie",
+   "partnerOf": [
+    20245
+   ],
    "archetype": "LEAVE-PARK",
    "archetypeFrom": "guessed",
    "why": "TIP share under 0.4: of 20 qualifier partners on our video none tipped, and low scorers ran LEAVE-PARK from the left",
@@ -3476,7 +3506,7 @@
     "worst": 8
    },
    "autoOpr": 11.0,
-   "autoOprRank": 1737,
+   "autoOprRank": 1736,
    "allianceTipsDist": {
     "0": 21,
     "1": 3,
@@ -3484,17 +3514,17 @@
     "3": 0
    },
    "hardToPlan": false,
-   "timings": null,
-   "division": "USMINWCMPMC",
-   "divisionName": "Marie Curie",
-   "partnerOf": [
-    20245
-   ]
+   "timings": null
   },
   {
    "team": 37377,
    "name": "The OTHER Team",
    "city": "Belmont",
+   "division": "USMINWCMPWF",
+   "divisionName": "Woodie Flowers",
+   "partnerOf": [
+    19429
+   ],
    "archetype": "LEAVE-PARK",
    "archetypeFrom": "guessed",
    "why": "TIP share under 0.4: of 20 qualifier partners on our video none tipped, and low scorers ran LEAVE-PARK from the left",
@@ -3508,19 +3538,20 @@
    "shoots": "none",
    "lastShotS": null,
    "note": null,
-   "tipRate": 0.02,
-   "leave": 0.88,
-   "park": 0.8,
+   "tipRate": 0.08,
+   "leave": 0.91,
+   "park": 0.85,
    "leaveRecent": 1.0,
    "parkRecent": 1.0,
-   "recentEvent": "West Michigan Meet 7",
-   "matches": 25,
+   "recentEvent": "West Michigan League Tournament",
+   "matches": 33,
    "events": [
     "Belding Qualifier",
     "West Michigan Meet 4",
     "West Michigan Meet 5",
     "West Michigan Meet 6",
-    "West Michigan Meet 7"
+    "West Michigan Meet 7",
+    "West Michigan League Tournament"
    ],
    "allianceAuto": {
     "best": 36,
@@ -3530,23 +3561,23 @@
    "autoOpr": 18.8,
    "autoOprRank": 666,
    "allianceTipsDist": {
-    "0": 21,
-    "1": 4,
+    "0": 25,
+    "1": 8,
     "2": 0,
     "3": 0
    },
    "hardToPlan": false,
-   "timings": null,
-   "division": "USMINWCMPWF",
-   "divisionName": "Woodie Flowers",
-   "partnerOf": [
-    19429
-   ]
+   "timings": null
   },
   {
    "team": 38259,
    "name": "DynaMos",
    "city": "Escanaba",
+   "division": "USMINWCMPMC",
+   "divisionName": "Marie Curie",
+   "partnerOf": [
+    20245
+   ],
    "archetype": "STILL",
    "archetypeFrom": "guessed",
    "why": "LEAVE in under half its last event's matches",
@@ -3584,17 +3615,17 @@
     "3": 0
    },
    "hardToPlan": true,
-   "timings": null,
-   "division": "USMINWCMPMC",
-   "divisionName": "Marie Curie",
-   "partnerOf": [
-    20245
-   ]
+   "timings": null
   },
   {
    "team": 39016,
    "name": "Tech BraveBots White",
    "city": "GLADSTONE",
+   "division": "USMINWCMPMC",
+   "divisionName": "Marie Curie",
+   "partnerOf": [
+    20245
+   ],
    "archetype": "RIGHT-SHOOT-PARK",
    "archetypeFrom": "guessed",
    "why": "tips with its preloads; side not seen (only the RIGHT CELL is up at the start, so a preload TIP is usually from the right)",
@@ -3633,17 +3664,17 @@
     "3": 0
    },
    "hardToPlan": true,
-   "timings": null,
-   "division": "USMINWCMPMC",
-   "divisionName": "Marie Curie",
-   "partnerOf": [
-    20245
-   ]
+   "timings": null
   },
   {
    "team": 39391,
    "name": "FPROTO",
    "city": "Frankfort",
+   "division": "USMINWCMPMC",
+   "divisionName": "Marie Curie",
+   "partnerOf": [
+    20245
+   ],
    "archetype": "RIGHT-SHOOT-PARK",
    "archetypeFrom": "guessed",
    "why": "tips with its preloads; side not seen (only the RIGHT CELL is up at the start, so a preload TIP is usually from the right)",
@@ -3657,7 +3688,7 @@
    "shoots": "misses",
    "lastShotS": null,
    "note": null,
-   "tipRate": 0.46,
+   "tipRate": 0.47,
    "leave": 1.0,
    "park": 0.5,
    "leaveRecent": 1.0,
@@ -3681,26 +3712,7 @@
     "3": 0
    },
    "hardToPlan": true,
-   "timings": null,
-   "division": "USMINWCMPMC",
-   "divisionName": "Marie Curie",
-   "partnerOf": [
-    20245
-   ]
+   "timings": null
   }
- ],
- "divisions": {
-  "USMINWCMPMC": {
-   "name": "Marie Curie",
-   "ours": [
-    20245
-   ]
-  },
-  "USMINWCMPWF": {
-   "name": "Woodie Flowers",
-   "ours": [
-    19429
-   ]
-  }
- }
+ ]
 }

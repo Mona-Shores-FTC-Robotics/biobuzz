@@ -173,6 +173,7 @@ def likely_side(arch, hit, o):
 def main():
     an = json.load(open(os.path.join(HERE, 'out', 'analysis.json')))
     ov = json.load(open(os.path.join(HERE, 'overrides.json')))['teams']
+    divs = an.get('divisions') or {}
     teams = []
     for t, a in sorted(an['teams'].items(), key=lambda kv: int(kv[0])):
         if a['ours']:
@@ -186,6 +187,8 @@ def main():
         shoots = 'none' if arch in ('LEAVE-PARK', 'STILL') else ('hits' if hit >= 0.6 else 'misses')
         teams.append({
             'team': int(t), 'name': a['name'], 'city': a['city'],
+            'division': a.get('division'), 'divisionName': divs.get(a.get('division'), {}).get('name'),
+            'partnerOf': divs.get(a.get('division'), {}).get('ours', []),
             'archetype': arch, 'archetypeFrom': 'scouted' if 'archetype' in o else 'guessed', 'why': why,
             'plan': plan_for(arch, o), 'planFixed': bool(o.get('plan')),
             'verifiedRightTipper': bool(o.get('verifiedRightTipper')),
@@ -205,6 +208,7 @@ def main():
         'event': an['event'], 'eventName': 'Michigan FiM Championship NW (Midland, 10-12 Dec 2026)',
         'built': time.strftime('%Y-%m-%d'), 'dataFetched': an['fetched'],
         'rule': 'R-Solo beside every partner (it starts LEFT, is off its start by 8 s, never stops along the scoring-table wall, parks in the LOADING ZONE corner at the scoring-table end); L-NoCross only beside a partner seen on video starting RIGHT and tipping (mentor, 26 Nov 2026), and even then ask it first to start LEFT so R-Solo runs (mentor, 1 Dec 2026).',
+        'divisions': divs,
         'plans': PLANS, 'archetypes': ARCHETYPES, 'teams': teams,
     }
     # Timings read off partner video (tools/partner-clips), so a rebuild keeps them: each team's summary as 'timings'.
@@ -214,6 +218,7 @@ def main():
     timings.fold(doc, timings.load_timings())
     json.dump(doc, open(OUT, 'w'), indent=1)
     from collections import Counter
+    print(Counter(x['divisionName'] for x in teams), 'by division')
     print(Counter(x['plan'] for x in teams), 'verify:', [x['team'] for x in teams if x['verifyAtMidland']])
     print(Counter(x['archetype'] for x in teams), 'hard:', [x['team'] for x in teams if x['hardToPlan']])
 

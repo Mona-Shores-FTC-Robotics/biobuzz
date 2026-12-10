@@ -41,7 +41,9 @@ sys.path.insert(0, HERE)
 import timings as T  # noqa: E402
 
 SEASON = 2026
-DIVISION = 'USMINWCMP'
+STATES = 'USMINWCMP'
+# Our two divisions at States (FiM, 9 Dec 2026): 20245 in Marie Curie, 19429 in Woodie Flowers. One index covers both.
+DIVISION = 'USMINWCMPMC,USMINWCMPWF'
 OURS = (19429, 20245)
 PARTNERS_JSON = os.path.join(ROOT, 'TeamCode', 'autos', 'states-partners.json')
 HAND = os.path.join(ROOT, 'tools', 'advantagescope', 'replay', 'marker', 'scoreboard-hand.gray')
@@ -525,8 +527,11 @@ def pick_stream(streams_list, start_utc, info_of):
 
 def do_index(a):
     work = work_dir(a)
-    say('Division %s: teams from FTCScout' % a.event)
-    div = event_doc(work, a.event, fresh=True)
+    codes = [c for c in re.split(r'[,\s]+', a.event) if c]
+    say('Division %s: teams from FTCScout' % ', '.join(codes))
+    docs = [event_doc(work, c, fresh=True) for c in codes]
+    div = {'name': ' + '.join(d['name'] for d in docs),
+           'teams': [t for d in docs for t in d['teams']], 'matches': [m for d in docs for m in d['matches']]}
     teams = sorted(t['teamNumber'] for t in div['teams'])
     names = {t['teamNumber']: (t.get('team') or {}).get('name') for t in div['teams']}
     # Our partners first: from our qual schedule once it is out, or as given.
@@ -552,7 +557,7 @@ def do_index(a):
     events, need, per_team = {}, {}, {}
     for n in order:
         te = team_events(work, n)
-        evs = [e for e in (te or {}).get('events') or [] if e['eventCode'] != a.event and e['event']['start'] <= time.strftime('%Y-%m-%d')]
+        evs = [e for e in (te or {}).get('events') or [] if e['eventCode'] not in codes and e['eventCode'] != STATES and e['event']['start'] <= time.strftime('%Y-%m-%d')]
         evs.sort(key=lambda e: e['event']['start'])
         if not evs:
             say('  %d: no event played yet' % n)

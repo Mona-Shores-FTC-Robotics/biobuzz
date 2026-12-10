@@ -5,6 +5,11 @@ AUTO scored this season, the partner archetype it maps to, and what we run besid
 INIT settings and the queue questions. The drive coach looks a partner up on the phone page
 (**States Partner Lookup**, https://claude.ai/artifact/MsF59dauheaGYvYVbNCDUm).
 
+**Divisions.** The event plays as two divisions (`DIVISIONS` in `fetch.py`): Marie Curie (`USMINWCMPMC`) with
+Ultraviolet (20245) and Woodie Flowers (`USMINWCMPWF`) with Infrared (19429). A team partners only inside its own
+division, so each team carries `division` and `partnerOf` (which of our robots it can partner), and the page's robot
+buttons narrow the list, the filters and the verify list to that robot's division.
+
 ```
 python3 tools/states-scout/fetch.py --refetch   # FTCScout REST, cached in cache/ (git-ignored)
 python3 tools/states-scout/analyze.py           # out/analysis.json
@@ -12,6 +17,12 @@ python3 tools/states-scout/build.py             # TeamCode/autos/states-partners
 ```
 
 Then republish `out/states-partners.html` to the same artifact. Stdlib Python only.
+
+**Division OPR** (`opr.py`, after `fetch.py`): every team in our two divisions ranked by OPR, no penalties, split
+into auto, teleop (park excluded), endgame park and TIPs, written to `out/states-opr.html` and republished to
+**States Division OPR** (https://claude.ai/artifact/BJbuytEsyQFMBPHo7gm1sh). *Season OPR* is our own least-squares fit over every
+played match of every event any States team played, so teams from different qualifiers share one scale; *latest*
+and *best event* are FTCScout's per-event OPR, which do not compare across events.
 
 - **What FTCScout gives.** LEAVE and AUTO PARK per robot; AUTO TIPs per alliance only. A team's own TIP
   rate (`tipRate`) is a ridge least-squares share of its alliances' AUTO TIPs over every match at every
