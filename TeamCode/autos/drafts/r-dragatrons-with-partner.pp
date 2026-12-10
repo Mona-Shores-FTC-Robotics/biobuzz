@@ -239,7 +239,7 @@
     {
       "id": "l-to-right",
       "color": "#4e79a7",
-      "name": "LEFT_AUTO_OFFSET down the outer lane to RIGHT_AUTO_OFFSET",
+      "name": "LEFT_AUTO_OFFSET down the outer lane to WALL_FLOWER_STAGING (fires RIGHT from there, as seen at Midland)",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
@@ -247,8 +247,8 @@
       "waitAfterName": "",
       "kind": "atomic",
       "endPoint": {
-        "x": 32.1,
-        "y": 16.4
+        "x": 23.1,
+        "y": 47.2
       },
       "controlPoints": [
         {
@@ -257,23 +257,19 @@
         },
         {
           "x": 30,
-          "y": 60
-        },
-        {
-          "x": 30,
-          "y": 32
+          "y": 66
         }
       ],
       "heading": {
         "type": "linear",
         "startDeg": 298.7,
-        "endDeg": 61
+        "endDeg": 180
       }
     },
     {
       "id": "l-park-off",
       "color": "#4e79a7",
-      "name": "RIGHT_AUTO_OFFSET to RIGHT_PARK",
+      "name": "WALL_FLOWER_STAGING to RIGHT_PARK",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
@@ -286,18 +282,14 @@
       },
       "controlPoints": [
         {
-          "x": 28,
-          "y": 48
-        },
-        {
           "x": 24,
           "y": 74
         }
       ],
       "heading": {
         "type": "linear",
-        "startDeg": 61,
-        "endDeg": 0
+        "startDeg": 180,
+        "endDeg": 360
       }
     }
   ],
@@ -610,15 +602,15 @@
         96.0,
         0
       ],
-      "RIGHT_AUTO_OFFSET": [
-        32.1,
-        16.4,
-        61
-      ],
       "DRAG_LEFT_SHOT": [
         36,
         99,
         330
+      ],
+      "WALL_FLOWER_STAGING": [
+        23.1,
+        47.2,
+        180
       ]
     },
     "pathEnds": {
@@ -628,7 +620,7 @@
       "l-sflower-direct": "SCORING_FLOWER_STAGING",
       "l-park-sf": "RIGHT_PARK",
       "l-back-left": "LEFT_AUTO_OFFSET",
-      "l-to-right": "RIGHT_AUTO_OFFSET",
+      "l-to-right": "WALL_FLOWER_STAGING",
       "l-park-off": "RIGHT_PARK",
       "l-park-drag": "RIGHT_PARK"
     },
@@ -729,7 +721,7 @@
                       {
                         "id": "c-f-right",
                         "kind": "firstOf",
-                        "label": "RIGHT up? (the FLOWER load at RIGHT from RIGHT_AUTO_OFFSET)",
+                        "label": "RIGHT up? (the FLOWER load at RIGHT from the WALL FLOWER)",
                         "rows": [
                           {
                             "when": [
