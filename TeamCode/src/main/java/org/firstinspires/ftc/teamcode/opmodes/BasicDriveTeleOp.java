@@ -347,6 +347,13 @@ public class BasicDriveTeleOp extends RobotOpMode {
      */
     private boolean outsideArc;
     /**
+     * The firing arc this loop, degrees left and right of {@link #arcCentre()}: what gates a feed and
+     * what Circle turns the CELL into. The turret is held to the same arc unless
+     * {@link TeleOpConfig#turretTracksPastArc} lets it track past ({@link CirclePress#holdArcDeg}).
+     */
+    private double firingArcLeftDeg = TurretArc.left();
+    private double firingArcRightDeg = TurretArc.right();
+    /**
      * The robot's orange light: flashing with a fire held outside the firing arc that nothing turns in;
      * with {@link TeleOpConfig#circleTurnsIntoArc} off, also steady outside it.
      */
@@ -1144,8 +1151,13 @@ public class BasicDriveTeleOp extends RobotOpMode {
         // none for Square shooting anywhere, nor for a Circle whose arc turn gave up (last loop's
         // verdict, fire() below). Centred on the aim trim: the trim is where the robot's real
         // forward reads on a turret zeroed off its mark (TurretArc).
-        robot.turret.teleOpArc(CirclePress.arcDeg(button, TeleOpConfig.teleOpArcDeg(),
-                circle && arcGiveUp.gaveUp()));
+        // The turret itself is held to that arc, or with TeleOpConfig.turretTracksPastArc to none: it
+        // then tracks all the way round, and the arc only gates the feed and turns the robot.
+        double firingArc = CirclePress.arcDeg(button, TeleOpConfig.teleOpArcDeg(),
+                circle && arcGiveUp.gaveUp());
+        firingArcLeftDeg = Double.isNaN(firingArc) ? TurretArc.left() : TurretArc.limit(firingArc);
+        firingArcRightDeg = Double.isNaN(firingArc) ? TurretArc.right() : TurretArc.limit(firingArc);
+        robot.turret.teleOpArc(CirclePress.holdArcDeg(firingArc, TeleOpConfig.turretTracksPastArc));
         robot.turret.arcCentre(arcCentre());
         // Where a shot would go, every loop: the turret aims there in AIM; LOCKED, the chassis aim
         // and the aim gate use it.
@@ -1363,10 +1375,10 @@ public class BasicDriveTeleOp extends RobotOpMode {
             arcTurnedThisPress = false;
         } else {
             double aim = aimer.aimDeg();
-            arcTurnErrorDeg = ArcTurn.errorDeg(aim, arcCentre(), robot.turret.arcLeftDegrees(),
-                    robot.turret.arcRightDegrees(), TeleOpConfig.arcTurnMarginDegNow());
+            arcTurnErrorDeg = ArcTurn.errorDeg(aim, arcCentre(), firingArcLeftDeg,
+                    firingArcRightDeg, TeleOpConfig.arcTurnMarginDegNow());
             boolean outside = !Double.isNaN(aim) && !TurretArc.contains(aim, arcCentre(),
-                    robot.turret.arcLeftDegrees(), robot.turret.arcRightDegrees());
+                    firingArcLeftDeg, firingArcRightDeg);
             boolean wants = ArcTurn.turning(was, arcTurnErrorDeg, outside, 0.5 * TeleOpConfig.aimToleranceDeg);
             if (wants && rightStick && !arcTurnCancelled) {
                 arcTurnCancelled = true;
@@ -1787,7 +1799,7 @@ public class BasicDriveTeleOp extends RobotOpMode {
         // (TeleOpConfig.enforceFiringArc): behind it a ball goes back over the robot.
         outsideArc = !TurretArc.allowsFeed(TurretSubsystem.lockedForward ? 0.0 : robot.turret.angleDegrees(),
                 turretMode == TurretMode.AIM ? aimer.aimDeg() : Double.NaN, arcCentre(),
-                robot.turret.arcLeftDegrees(), robot.turret.arcRightDegrees());
+                firingArcLeftDeg, firingArcRightDeg);
         arcBlocked = TeleOpConfig.enforceFiringArc && outsideArc;
         // TeleOpConfig.circleTurnsIntoArc: a Circle press in AIM waits for the aim to come inside
         // the arc, on every robot, while the arc turn brings it there (ArcTurn). It is not a refusal:
@@ -1857,7 +1869,7 @@ public class BasicDriveTeleOp extends RobotOpMode {
             log.event(String.format(Locale.US, "fire: refused, outside the firing arc (turret %.0f°, aim %s, arc +%.0f/-%.0f° about %.1f°, the aim trim)",
                     TurretEncoder.wrap180(robot.turret.angleDegrees()),
                     Double.isNaN(aimer.aimDeg()) ? "none" : String.format(Locale.US, "%.0f°", TurretEncoder.wrap180(aimer.aimDeg())),
-                    robot.turret.arcLeftDegrees(), robot.turret.arcRightDegrees(), arcCentre()));
+                    firingArcLeftDeg, firingArcRightDeg, arcCentre()));
             // Once per hold: a turret at the arc's edge flaps in and out of it, and each re-entry
             // would buzz again.
             if (!arcRumbled) gamepad1.rumble(1.0, 1.0, ARC_RUMBLE_MS);

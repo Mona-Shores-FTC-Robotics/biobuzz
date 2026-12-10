@@ -239,6 +239,19 @@ public final class TeleOpConfig {
     /** {@link #fruitportControls}: the arc turn's margin in place of {@link #arcTurnMarginDeg}, so Circle turns the CELL to 80. */
     public static double fruitportArcMarginDeg = 5.0;
 
+    /**
+     * {@link #fruitportControls}: the turret tracks the CELL past the TeleOp's firing arc, all the way
+     * round by the shortest way, instead of holding at the arc's edge. The arc still gates every feed
+     * and Circle still turns the robot to bring the CELL inside it; only the turret is no longer held
+     * to it. So Square's shot anywhere and Circle's give-up ({@link #arcTurnGiveUpS}) find the turret
+     * already on the CELL, and a CELL passing behind the robot is followed across the back, not by a
+     * swing across the front from one edge to the other. Without a TeleOp arc
+     * ({@link #fruitportControls} off) it does nothing: the turret's own limits are never lifted.
+     * Off shared; 19429's by its {@code RobotDifferences} line (mentor, 10 Dec 2026), <b>not yet
+     * driven</b>. Read every loop.
+     */
+    public static boolean turretTracksPastArc = false;
+
     /** The TeleOp's firing arc this loop, degrees either side: {@link #fruitportArcDeg} with {@link #fruitportControls}, else NaN (the turret's own). */
     public static double teleOpArcDeg() {
         return fruitportControls ? fruitportArcDeg : Double.NaN;
