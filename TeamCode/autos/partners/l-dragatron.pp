@@ -195,6 +195,27 @@
       }
     },
     {
+      "id": "l-turn",
+      "color": "#59a14f",
+      "name": "turn in place at L_DRAG_STAGE onto the drive under the HIVE (its starting direction)",
+      "locked": false,
+      "waitBeforeMs": 0,
+      "waitAfterMs": 0,
+      "waitBeforeName": "",
+      "waitAfterName": "",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 58.7,
+        "y": 129.5
+      },
+      "controlPoints": [],
+      "heading": {
+        "type": "linear",
+        "startDeg": 222,
+        "endDeg": 305.2
+      }
+    },
+    {
       "id": "l-wf",
       "color": "#59a14f",
       "name": "L_DRAG_STAGE under the HIVE to WALL_FLOWER_STAGING",
@@ -210,8 +231,8 @@
       },
       "controlPoints": [
         {
-          "x": 61,
-          "y": 120
+          "x": 64,
+          "y": 122
         },
         {
           "x": 62,
@@ -235,26 +256,8 @@
         }
       ],
       "heading": {
-        "type": "piecewise",
-        "piecewiseHeading": {
-          "segments": [
-            {
-              "startProgress": 0,
-              "endProgress": 0.06,
-              "interpolationType": "linear",
-              "parameters": {
-                "startDeg": 222,
-                "endDeg": 284.7
-              }
-            },
-            {
-              "startProgress": 0.06,
-              "endProgress": 1,
-              "interpolationType": "tangential",
-              "parameters": {}
-            }
-          ]
-        }
+        "type": "tangential",
+        "reverse": false
       }
     },
     {
@@ -719,6 +722,10 @@
     },
     {
       "kind": "path",
+      "lineId": "l-turn"
+    },
+    {
+      "kind": "path",
       "lineId": "l-wf"
     },
     {
@@ -1010,6 +1017,12 @@
                     "cards": []
                   }
                 ]
+              },
+              {
+                "id": "card-l-turn",
+                "kind": "path",
+                "lineId": "l-turn",
+                "park": false
               },
               {
                 "id": "card-l-wf",

@@ -78,14 +78,13 @@ public final class LDragatronAuto {
         Pose rescueParkToLeftAutoParkSegment2Start = p.of(14.5, 120, 90);
         Pose rescueParkToLeftAutoParkSegment2End = p.of(14.5, 120, 180);
         Pose rescueParkToLeftAutoParkSegment3Heading = p.of(14.5, 120, 180);
-        Pose lDragStageUnderTheHiveToWallFlowerStagingControl1 = p.of(61, 120, 0);
+        Pose turnInPlaceAtLDragStageOntoTheDriveUnderTheHiveItsStartingDirection = p.of(58.7, 129.5, 305.2);
+        Pose lDragStageUnderTheHiveToWallFlowerStagingControl1 = p.of(64, 122, 0);
         Pose lDragStageUnderTheHiveToWallFlowerStagingControl2 = p.of(62, 100, 0);
         Pose lDragStageUnderTheHiveToWallFlowerStagingControl3 = p.of(61.3, 68.7, 0);
         Pose lDragStageUnderTheHiveToWallFlowerStagingControl4 = p.of(64, 8.3, 0);
         Pose lDragStageUnderTheHiveToWallFlowerStagingControl5 = p.of(49.0493, 30.0254, 0);
         Pose lDragStageUnderTheHiveToWallFlowerStagingControl6 = p.of(36.4238, 47.3085, 0);
-        Pose lDragStageUnderTheHiveToWallFlowerStagingSegment1Start = p.of(23.1, 47.2, 222);
-        Pose lDragStageUnderTheHiveToWallFlowerStagingSegment1End = p.of(23.1, 47.2, 284.7);
         Pose toRight50Control1 = p.of(36, 30, 0);
         Pose right50ParkControl1 = p.of(60.7935, 37.2692, 0);
         Pose right50ParkControl2 = p.of(60.5, 69.7, 0);
@@ -105,7 +104,8 @@ public final class LDragatronAuto {
         Path underTheHiveToRightAutoFixTip = Paths.curve(lDragStageOffWall, underTheHiveToRightAutoFixTipControl1, underTheHiveToRightAutoFixTipControl2, underTheHiveToRightAutoFixTipControl3, rightAutoFixTip).heading(Interpolator.piecewise().until(0.79, Interpolator.constant(underTheHiveToRightAutoFixTipSegment1Heading)).until(0.885, Interpolator.linear(underTheHiveToRightAutoFixTipSegment2Start, rightAutoFixTip)).until(1, Interpolator.constant(rightAutoFixTip)));
         Path rescueParkToLeftAutoPark = Paths.curve(rightAutoFixTip, rescueParkToLeftAutoParkControl1, rescueParkToLeftAutoParkControl2, rescueParkToLeftAutoParkControl3, rescueParkToLeftAutoParkControl4, rescueParkToLeftAutoParkControl5, leftPark).heading(Interpolator.piecewise().until(0.62, Interpolator.constant(rescueParkToLeftAutoParkSegment1Heading)).until(0.86, Interpolator.linear(rescueParkToLeftAutoParkSegment2Start, rescueParkToLeftAutoParkSegment2End)).until(1, Interpolator.constant(rescueParkToLeftAutoParkSegment3Heading)));
         Path tip1SeenTurnInPlaceToLDragStageIntakeTowardTheHumanPlayer = Paths.line(lDragStageOffWall, lDragStage).linear(lDragStageOffWall, lDragStage);
-        Path lDragStageUnderTheHiveToWallFlowerStaging = Paths.curve(lDragStage, lDragStageUnderTheHiveToWallFlowerStagingControl1, lDragStageUnderTheHiveToWallFlowerStagingControl2, lDragStageUnderTheHiveToWallFlowerStagingControl3, lDragStageUnderTheHiveToWallFlowerStagingControl4, lDragStageUnderTheHiveToWallFlowerStagingControl5, lDragStageUnderTheHiveToWallFlowerStagingControl6, wallFlowerStaging).heading(Interpolator.piecewise().until(0.06, Interpolator.linear(lDragStageUnderTheHiveToWallFlowerStagingSegment1Start, lDragStageUnderTheHiveToWallFlowerStagingSegment1End)).until(1, Interpolator.tangent));
+        Path turnInPlaceAtLDragStageOntoTheDriveUnderTheHiveItsStartingDirectionPath = Paths.line(lDragStage, turnInPlaceAtLDragStageOntoTheDriveUnderTheHiveItsStartingDirection).linear(lDragStage, turnInPlaceAtLDragStageOntoTheDriveUnderTheHiveItsStartingDirection);
+        Path lDragStageUnderTheHiveToWallFlowerStaging = Paths.curve(turnInPlaceAtLDragStageOntoTheDriveUnderTheHiveItsStartingDirection, lDragStageUnderTheHiveToWallFlowerStagingControl1, lDragStageUnderTheHiveToWallFlowerStagingControl2, lDragStageUnderTheHiveToWallFlowerStagingControl3, lDragStageUnderTheHiveToWallFlowerStagingControl4, lDragStageUnderTheHiveToWallFlowerStagingControl5, lDragStageUnderTheHiveToWallFlowerStagingControl6, wallFlowerStaging).tangent();
         Path wallFlowerStagingPark = Paths.line(wallFlowerStaging, leftPark).linear(wallFlowerStaging, leftPark);
         Path toRight50 = Paths.curve(wallFlowerStaging, toRight50Control1, right50).linear(wallFlowerStaging, right50);
         Path right50Park = Paths.curve(right50, right50ParkControl1, right50ParkControl2, right50ParkControl3, right50ParkControl4, right50ParkControl5, leftPark).tangent();
@@ -136,6 +136,7 @@ public final class LDragatronAuto {
                                                                                 kit.command("LaunchOneAimed")),
                                                                         kit.afterMs(750))),
                                                         kit.afterMs(2000)),
+                                                kit.path("turn in place at L_DRAG_STAGE onto the drive under the HIVE (its starting direction)", turnInPlaceAtLDragStageOntoTheDriveUnderTheHiveItsStartingDirectionPath, 0.5),
                                                 kit.path("L_DRAG_STAGE under the HIVE to WALL_FLOWER_STAGING", lDragStageUnderTheHiveToWallFlowerStaging, 3.8, wallFlowerStagingPark, 2.5),
                                                 kit.command("PickFlower", 4.5),
                                                 kit.path("to RIGHT_50", toRight50, 2, right50Park, 3.8),
