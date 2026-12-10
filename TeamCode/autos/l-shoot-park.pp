@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "timestamp": "2026-12-10T16:57:22.672Z",
+  "timestamp": "2026-12-10T16:59:40.989Z",
   "startPoint": {
     "x": 62.3,
     "y": 133.8,
@@ -218,13 +218,13 @@
       {
         "id": "c-park-choice",
         "kind": "firstOf",
-        "label": "Park: LEFT_HIGH (high on the wall; R-RightUnderHive parks RIGHT_LOW) or RIGHT_LOW (low on the wall; R-RightUnderHive parks LEFT_HIGH)",
+        "label": "Parks: LEFT (high on the wall; R-RightUnderHive parks RIGHT) or RIGHT (low on the wall; R-RightUnderHive parks LEFT)",
         "rows": [
           {
             "when": [
-              "Park"
+              "Parks"
             ],
-            "label": "LEFT_HIGH",
+            "label": "LEFT",
             "cards": [
               {
                 "id": "c-park",
@@ -236,7 +236,7 @@
           },
           {
             "afterMs": 0,
-            "label": "RIGHT_LOW",
+            "label": "RIGHT",
             "cards": [
               {
                 "id": "c-park-low",
@@ -247,7 +247,7 @@
             ]
           }
         ],
-        "choice": "Park"
+        "choice": "Parks"
       }
     ],
     "startAt": "LEFT_START",

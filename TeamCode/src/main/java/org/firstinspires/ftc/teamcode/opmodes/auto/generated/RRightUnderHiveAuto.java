@@ -21,7 +21,7 @@ public final class RRightUnderHiveAuto {
     public static final String SOURCE = "r-right-under-hive.pp";
 
     /** When the .pp was saved, Michigan time (empty if unknown); the OpMode's name on the Driver Station ends with it. */
-    public static final String SAVED = "12-10|11:57AM";
+    public static final String SAVED = "12-10|11:59AM";
 
     /** Registered robot commands this Auto uses; checked when the OpMode initialises. */
     public static final String[] COMMANDS = {"GardenGather", "LaunchAll", "LaunchAllAimed", "PickFlower", "PickFlowerLaunch", "SpinUp"};
@@ -33,7 +33,7 @@ public final class RRightUnderHiveAuto {
     public static final String DRAWN_FOR = "RED";
 
     /** What the drive team may change during INIT, on gamepad 1's D-pad; nothing changed, the Auto runs as drawn. */
-    public static final AutoOption[] OPTIONS = {AutoOption.choice("Park", "RIGHT_LOW", "LEFT_HIGH")};
+    public static final AutoOption[] OPTIONS = {AutoOption.choice("Parks", "RIGHT", "LEFT")};
 
     /** Where the robot starts, for the given alliance. */
     public static Pose startPose(boolean rotated) {
@@ -82,25 +82,25 @@ public final class RRightUnderHiveAuto {
         Pose tip1SeenRHiveLookOnUpTheCorridorUnderTheHiveIntoScoringFlowerStagingFromBelowControl1 = p.of(61.5, 80, 0);
         Pose tip1SeenRHiveLookOnUpTheCorridorUnderTheHiveIntoScoringFlowerStagingFromBelowControl2 = p.of(61.5, 118, 0);
         Pose tip1SeenRHiveLookOnUpTheCorridorUnderTheHiveIntoScoringFlowerStagingFromBelowControl3 = p.of(47.2, 110, 0);
-        Pose parkRightLowScoringFlowerStagingDownToWallFlowerStagingForTheWallFlowerControl1 = p.of(40, 112, 0);
-        Pose parkRightLowScoringFlowerStagingDownToWallFlowerStagingForTheWallFlowerControl2 = p.of(28, 100, 0);
-        Pose parkRightLowScoringFlowerStagingDownToWallFlowerStagingForTheWallFlowerControl3 = p.of(26, 60, 0);
-        Pose parkRightLowScoringFlowerStagingDownToWallFlowerStagingForTheWallFlowerControl4 = p.of(32, 47.2, 0);
-        Pose parkRightLowScoringFlowerStagingDownToWallFlowerStagingForTheWallFlowerSegment1Start = p.of(23.1, 47.2, 90);
-        Pose parkRightLowScoringFlowerStagingDownToWallFlowerStagingForTheWallFlowerSegment1End = p.of(23.1, 47.2, 255);
-        Pose parkRightLowWallFlowerStagingUpTheWallToRightParkWallControl1 = p.of(20, 70, 0);
+        Pose parksRightScoringFlowerStagingDownToWallFlowerStagingForTheWallFlowerControl1 = p.of(40, 112, 0);
+        Pose parksRightScoringFlowerStagingDownToWallFlowerStagingForTheWallFlowerControl2 = p.of(28, 100, 0);
+        Pose parksRightScoringFlowerStagingDownToWallFlowerStagingForTheWallFlowerControl3 = p.of(26, 60, 0);
+        Pose parksRightScoringFlowerStagingDownToWallFlowerStagingForTheWallFlowerControl4 = p.of(32, 47.2, 0);
+        Pose parksRightScoringFlowerStagingDownToWallFlowerStagingForTheWallFlowerSegment1Start = p.of(23.1, 47.2, 90);
+        Pose parksRightScoringFlowerStagingDownToWallFlowerStagingForTheWallFlowerSegment1End = p.of(23.1, 47.2, 255);
+        Pose parksRightWallFlowerStagingUpTheWallToRightParkWallControl1 = p.of(20, 70, 0);
         Pose noTip1RHiveLookBackToRightAutoHiveStillFacingTheHive = p.of(59.2, 20.9, 90);
         Pose noTip1RightAutoHiveToTheParkOuterLaneStart = p.of(59.2, 20.9, 90);
         Pose noTip1RightAutoHiveToTheParkOuterLane = p.of(14.5, 92.5, 90);
         Pose noTip1RightAutoHiveToTheParkOuterLaneControl1 = p.of(30, 40, 0);
         Pose noTip1RightAutoHiveToTheParkOuterLaneControl2 = p.of(16, 62, 0);
         Pose noTip1RightAutoHiveToTheParkOuterLaneControl3 = p.of(14, 72, 0);
-        Pose noTip1ParkLeftHighRightAutoHiveUpTheCorridorUnderTheHiveAndAcrossToLeftParkControl1 = p.of(62, 40, 0);
-        Pose noTip1ParkLeftHighRightAutoHiveUpTheCorridorUnderTheHiveAndAcrossToLeftParkControl2 = p.of(62, 100, 0);
-        Pose noTip1ParkLeftHighRightAutoHiveUpTheCorridorUnderTheHiveAndAcrossToLeftParkControl3 = p.of(62, 121, 0);
-        Pose noTip1ParkLeftHighRightAutoHiveUpTheCorridorUnderTheHiveAndAcrossToLeftParkControl4 = p.of(50, 121, 0);
-        Pose noTip1ParkLeftHighRightAutoHiveUpTheCorridorUnderTheHiveAndAcrossToLeftParkSegment1Heading = p.of(14.5, 120, 90);
-        Pose noTip1ParkLeftHighRightAutoHiveUpTheCorridorUnderTheHiveAndAcrossToLeftParkSegment2Start = p.of(14.5, 120, 90);
+        Pose noTip1ParksLeftRightAutoHiveUpTheCorridorUnderTheHiveAndAcrossToLeftParkControl1 = p.of(62, 40, 0);
+        Pose noTip1ParksLeftRightAutoHiveUpTheCorridorUnderTheHiveAndAcrossToLeftParkControl2 = p.of(62, 100, 0);
+        Pose noTip1ParksLeftRightAutoHiveUpTheCorridorUnderTheHiveAndAcrossToLeftParkControl3 = p.of(62, 121, 0);
+        Pose noTip1ParksLeftRightAutoHiveUpTheCorridorUnderTheHiveAndAcrossToLeftParkControl4 = p.of(50, 121, 0);
+        Pose noTip1ParksLeftRightAutoHiveUpTheCorridorUnderTheHiveAndAcrossToLeftParkSegment1Heading = p.of(14.5, 120, 90);
+        Pose noTip1ParksLeftRightAutoHiveUpTheCorridorUnderTheHiveAndAcrossToLeftParkSegment2Start = p.of(14.5, 120, 90);
 
         // Paths, written as the stock Visualizer export writes them.
         Path rightStartToRGardenWallOntoTheAllianceWallTurnedEarly = Paths.curve(rightStart, rightStartToRGardenWallOntoTheAllianceWallTurnedEarlyControl1, rightStartToRGardenWallOntoTheAllianceWallTurnedEarlyControl2, rGardenWall).heading(Interpolator.piecewise().until(0.6, Interpolator.linear(rightStartToRGardenWallOntoTheAllianceWallTurnedEarlySegment1Start, rGardenWall)).until(1, Interpolator.constant(rGardenWall)));
@@ -109,12 +109,12 @@ public final class RRightUnderHiveAuto {
         Path gardenSweepEndRoundTheCornerIntoTheCorridorUnderTheHiveToRHiveLookTurningToFaceUpItCameraOnTheHiveTip1 = Paths.curve(gardenSweepEnd, gardenSweepEndRoundTheCornerIntoTheCorridorUnderTheHiveToRHiveLookTurningToFaceUpItCameraOnTheHiveTip1Control1, gardenSweepEndRoundTheCornerIntoTheCorridorUnderTheHiveToRHiveLookTurningToFaceUpItCameraOnTheHiveTip1Control2, rHiveLook).heading(Interpolator.piecewise().until(0.45, Interpolator.linear(gardenSweepEndRoundTheCornerIntoTheCorridorUnderTheHiveToRHiveLookTurningToFaceUpItCameraOnTheHiveTip1Segment1Start, gardenSweepEndRoundTheCornerIntoTheCorridorUnderTheHiveToRHiveLookTurningToFaceUpItCameraOnTheHiveTip1Segment1End)).until(1, Interpolator.tangent));
         Path guardAfterGardenLookRHiveLookToRightParkWall = Paths.curve(rHiveLook, guardAfterGardenLookRHiveLookToRightParkWallControl1, guardAfterGardenLookRHiveLookToRightParkWallControl2, guardAfterGardenLookRHiveLookToRightParkWallControl3, rightParkWall).linear(rHiveLook, rightParkWall);
         Path tip1SeenRHiveLookOnUpTheCorridorUnderTheHiveIntoScoringFlowerStagingFromBelow = Paths.curve(rHiveLook, tip1SeenRHiveLookOnUpTheCorridorUnderTheHiveIntoScoringFlowerStagingFromBelowControl1, tip1SeenRHiveLookOnUpTheCorridorUnderTheHiveIntoScoringFlowerStagingFromBelowControl2, tip1SeenRHiveLookOnUpTheCorridorUnderTheHiveIntoScoringFlowerStagingFromBelowControl3, scoringFlowerStaging).tangent();
-        Path parkRightLowScoringFlowerStagingDownToWallFlowerStagingForTheWallFlower = Paths.curve(scoringFlowerStaging, parkRightLowScoringFlowerStagingDownToWallFlowerStagingForTheWallFlowerControl1, parkRightLowScoringFlowerStagingDownToWallFlowerStagingForTheWallFlowerControl2, parkRightLowScoringFlowerStagingDownToWallFlowerStagingForTheWallFlowerControl3, parkRightLowScoringFlowerStagingDownToWallFlowerStagingForTheWallFlowerControl4, wallFlowerStaging).heading(Interpolator.piecewise().until(0.3, Interpolator.linear(parkRightLowScoringFlowerStagingDownToWallFlowerStagingForTheWallFlowerSegment1Start, parkRightLowScoringFlowerStagingDownToWallFlowerStagingForTheWallFlowerSegment1End)).until(1, Interpolator.tangent));
-        Path parkRightLowWallFlowerStagingUpTheWallToRightParkWall = Paths.curve(wallFlowerStaging, parkRightLowWallFlowerStagingUpTheWallToRightParkWallControl1, rightParkWall).linear(wallFlowerStaging, rightParkWall);
-        Path parkLeftHighScoringFlowerStagingAcrossToLeftPark = Paths.line(scoringFlowerStaging, leftPark).linear(scoringFlowerStaging, leftPark);
+        Path parksRightScoringFlowerStagingDownToWallFlowerStagingForTheWallFlower = Paths.curve(scoringFlowerStaging, parksRightScoringFlowerStagingDownToWallFlowerStagingForTheWallFlowerControl1, parksRightScoringFlowerStagingDownToWallFlowerStagingForTheWallFlowerControl2, parksRightScoringFlowerStagingDownToWallFlowerStagingForTheWallFlowerControl3, parksRightScoringFlowerStagingDownToWallFlowerStagingForTheWallFlowerControl4, wallFlowerStaging).heading(Interpolator.piecewise().until(0.3, Interpolator.linear(parksRightScoringFlowerStagingDownToWallFlowerStagingForTheWallFlowerSegment1Start, parksRightScoringFlowerStagingDownToWallFlowerStagingForTheWallFlowerSegment1End)).until(1, Interpolator.tangent));
+        Path parksRightWallFlowerStagingUpTheWallToRightParkWall = Paths.curve(wallFlowerStaging, parksRightWallFlowerStagingUpTheWallToRightParkWallControl1, rightParkWall).linear(wallFlowerStaging, rightParkWall);
+        Path parksLeftScoringFlowerStagingAcrossToLeftPark = Paths.line(scoringFlowerStaging, leftPark).linear(scoringFlowerStaging, leftPark);
         Path noTip1RHiveLookBackToRightAutoHiveStillFacingTheHivePath = Paths.line(rHiveLook, noTip1RHiveLookBackToRightAutoHiveStillFacingTheHive).constant(noTip1RHiveLookBackToRightAutoHiveStillFacingTheHive);
         Path noTip1RightAutoHiveToTheParkOuterLanePath = Paths.curve(noTip1RightAutoHiveToTheParkOuterLaneStart, noTip1RightAutoHiveToTheParkOuterLaneControl1, noTip1RightAutoHiveToTheParkOuterLaneControl2, noTip1RightAutoHiveToTheParkOuterLaneControl3, noTip1RightAutoHiveToTheParkOuterLane).linear(noTip1RightAutoHiveToTheParkOuterLaneStart, noTip1RightAutoHiveToTheParkOuterLane);
-        Path noTip1ParkLeftHighRightAutoHiveUpTheCorridorUnderTheHiveAndAcrossToLeftPark = Paths.curve(rightAutoHive, noTip1ParkLeftHighRightAutoHiveUpTheCorridorUnderTheHiveAndAcrossToLeftParkControl1, noTip1ParkLeftHighRightAutoHiveUpTheCorridorUnderTheHiveAndAcrossToLeftParkControl2, noTip1ParkLeftHighRightAutoHiveUpTheCorridorUnderTheHiveAndAcrossToLeftParkControl3, noTip1ParkLeftHighRightAutoHiveUpTheCorridorUnderTheHiveAndAcrossToLeftParkControl4, leftPark).heading(Interpolator.piecewise().until(0.75, Interpolator.constant(noTip1ParkLeftHighRightAutoHiveUpTheCorridorUnderTheHiveAndAcrossToLeftParkSegment1Heading)).until(1, Interpolator.linear(noTip1ParkLeftHighRightAutoHiveUpTheCorridorUnderTheHiveAndAcrossToLeftParkSegment2Start, leftPark)));
+        Path noTip1ParksLeftRightAutoHiveUpTheCorridorUnderTheHiveAndAcrossToLeftPark = Paths.curve(rightAutoHive, noTip1ParksLeftRightAutoHiveUpTheCorridorUnderTheHiveAndAcrossToLeftParkControl1, noTip1ParksLeftRightAutoHiveUpTheCorridorUnderTheHiveAndAcrossToLeftParkControl2, noTip1ParksLeftRightAutoHiveUpTheCorridorUnderTheHiveAndAcrossToLeftParkControl3, noTip1ParksLeftRightAutoHiveUpTheCorridorUnderTheHiveAndAcrossToLeftParkControl4, leftPark).heading(Interpolator.piecewise().until(0.75, Interpolator.constant(noTip1ParksLeftRightAutoHiveUpTheCorridorUnderTheHiveAndAcrossToLeftParkSegment1Heading)).until(1, Interpolator.linear(noTip1ParksLeftRightAutoHiveUpTheCorridorUnderTheHiveAndAcrossToLeftParkSegment2Start, leftPark)));
 
         return kit.sequence(
                 kit.command("SpinUp"),
@@ -127,17 +127,17 @@ public final class RRightUnderHiveAuto {
                         kit.when("LeftCellUp").then(
                                 kit.path("TIP 1 seen: R_HIVE_LOOK on up the corridor under the HIVE, into SCORING_FLOWER_STAGING from below", tip1SeenRHiveLookOnUpTheCorridorUnderTheHiveIntoScoringFlowerStagingFromBelow, 3),
                                 kit.command("PickFlowerLaunch", 8),
-                                kit.route("Park", 0, () -> kit.path("Park RIGHT_LOW: SCORING_FLOWER_STAGING down to WALL_FLOWER_STAGING for the WALL FLOWER", parkRightLowScoringFlowerStagingDownToWallFlowerStagingForTheWallFlower, 2.9)),
-                                kit.route("Park", 0, () -> kit.command("PickFlower", 4.5)),
-                                kit.route("Park", 0, () -> kit.path("Park RIGHT_LOW: WALL_FLOWER_STAGING up the wall to RIGHT_PARK_WALL", parkRightLowWallFlowerStagingUpTheWallToRightParkWall, 2)),
-                                kit.route("Park", 1, () -> kit.path("Park LEFT_HIGH: SCORING_FLOWER_STAGING across to LEFT_PARK", parkLeftHighScoringFlowerStagingAcrossToLeftPark, 1.7))),
+                                kit.route("Parks", 0, () -> kit.path("Parks RIGHT: SCORING_FLOWER_STAGING down to WALL_FLOWER_STAGING for the WALL FLOWER", parksRightScoringFlowerStagingDownToWallFlowerStagingForTheWallFlower, 2.9)),
+                                kit.route("Parks", 0, () -> kit.command("PickFlower", 4.5)),
+                                kit.route("Parks", 0, () -> kit.path("Parks RIGHT: WALL_FLOWER_STAGING up the wall to RIGHT_PARK_WALL", parksRightWallFlowerStagingUpTheWallToRightParkWall, 2)),
+                                kit.route("Parks", 1, () -> kit.path("Parks LEFT: SCORING_FLOWER_STAGING across to LEFT_PARK", parksLeftScoringFlowerStagingAcrossToLeftPark, 1.7))),
                         kit.afterMs(600).then(
                                 kit.path("No TIP 1: R_HIVE_LOOK back to RIGHT_AUTO_HIVE, still facing the HIVE", noTip1RHiveLookBackToRightAutoHiveStillFacingTheHivePath, 0.7),
                                 kit.firstOf("RIGHT still up? (TIP 1 not in: the GARDEN load at RIGHT)",
                                         kit.when("RightCellUp").then(
                                                 kit.command("LaunchAll")),
                                         kit.afterMs(750)),
-                                kit.route("Park", 0, () -> kit.path("No TIP 1: RIGHT_AUTO_HIVE to the park (outer lane)", noTip1RightAutoHiveToTheParkOuterLanePath, 2.8)),
-                                kit.route("Park", 1, () -> kit.path("No TIP 1, park LEFT_HIGH: RIGHT_AUTO_HIVE up the corridor under the HIVE and across to LEFT_PARK", noTip1ParkLeftHighRightAutoHiveUpTheCorridorUnderTheHiveAndAcrossToLeftPark, 3.7)))));
+                                kit.route("Parks", 0, () -> kit.path("No TIP 1: RIGHT_AUTO_HIVE to the park (outer lane)", noTip1RightAutoHiveToTheParkOuterLanePath, 2.8)),
+                                kit.route("Parks", 1, () -> kit.path("No TIP 1, parks LEFT: RIGHT_AUTO_HIVE up the corridor under the HIVE and across to LEFT_PARK", noTip1ParksLeftRightAutoHiveUpTheCorridorUnderTheHiveAndAcrossToLeftPark, 3.7)))));
     }
 }

@@ -15,7 +15,7 @@ import java.util.Locale;
  *
  * <ul>
  *   <li><b>A choice</b> (the PARK spot, a paired Auto's pickup, the shot trigger): left / right
- *       steps through the choices. A choice named {@code LEFT_…} or {@code RIGHT_…} goes with that
+ *       steps through the choices. A choice named {@code LEFT} or {@code RIGHT}, or {@code LEFT_…} or {@code RIGHT_…}, goes with that
  *       key (sides as the drive team sees them; the robot turns the spots for BLUE, so the names
  *       hold for both alliances).</li>
  *   <li><b>The wait for a TIP</b> ({@link AutoOption.Kind#MATCH_SECONDS}): the row is the second
@@ -131,7 +131,8 @@ public final class InitOptions implements AutoKit.Picks {
                 int named = -1;
                 String prefix = step < 0 ? "LEFT_" : "RIGHT_";
                 for (int c = 0; c < option.choices.size(); c++) {
-                    if (option.choices.get(c).startsWith(prefix)) named = c;
+                    String name = option.choices.get(c);
+                    if (name.startsWith(prefix) || name.equals(prefix.substring(0, prefix.length() - 1))) named = c;
                 }
                 int n = option.choices.size();
                 int now = choice[i] < 0 ? 0 : choice[i];
