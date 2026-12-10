@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "timestamp": "2026-12-09T23:31:48.000Z",
+  "timestamp": "2026-12-10T00:20:00.000Z",
   "startPoint": {
     "x": 55.6,
     "y": 7.7,
@@ -4051,45 +4051,12 @@
                       {
                         "id": "c-scoop-blind-1",
                         "kind": "firstOf",
-                        "label": "No camera at all? Then go on; else TIP 2 is short: the GARDEN load back to LEFT",
+                        "label": "No HIVE tag in view? RIGHT is down, TIP 2 is short: the GARDEN load back to LEFT. A tag in view: RIGHT is up, go on",
                         "rows": [
                           {
                             "when": [
                               "CameraBlind"
                             ],
-                            "cards": [
-                              {
-                                "id": "c-94",
-                                "kind": "action",
-                                "name": "LaunchAllAimed"
-                              },
-                              {
-                                "id": "c-96",
-                                "kind": "path",
-                                "lineId": "l-95",
-                                "park": false
-                              },
-                              {
-                                "id": "c-98",
-                                "kind": "path",
-                                "lineId": "l-97",
-                                "park": false
-                              },
-                              {
-                                "id": "c-99",
-                                "kind": "action",
-                                "name": "LaunchAllAimed"
-                              },
-                              {
-                                "id": "c-101",
-                                "kind": "path",
-                                "lineId": "l-100",
-                                "park": true
-                              }
-                            ]
-                          },
-                          {
-                            "afterMs": 20,
                             "cards": [
                               {
                                 "id": "c-113",
@@ -4132,6 +4099,39 @@
                                     ]
                                   }
                                 ]
+                              }
+                            ]
+                          },
+                          {
+                            "afterMs": 20,
+                            "cards": [
+                              {
+                                "id": "c-94",
+                                "kind": "action",
+                                "name": "LaunchAllAimed"
+                              },
+                              {
+                                "id": "c-96",
+                                "kind": "path",
+                                "lineId": "l-95",
+                                "park": false
+                              },
+                              {
+                                "id": "c-98",
+                                "kind": "path",
+                                "lineId": "l-97",
+                                "park": false
+                              },
+                              {
+                                "id": "c-99",
+                                "kind": "action",
+                                "name": "LaunchAllAimed"
+                              },
+                              {
+                                "id": "c-101",
+                                "kind": "path",
+                                "lineId": "l-100",
+                                "park": true
                               }
                             ]
                           }
@@ -4210,45 +4210,12 @@
                       {
                         "id": "c-scoop-blind-2",
                         "kind": "firstOf",
-                        "label": "No camera at all? Then go on; else TIP 2 is short: the GARDEN load back to LEFT",
+                        "label": "No HIVE tag in view? RIGHT is down, TIP 2 is short: the GARDEN load back to LEFT. A tag in view: RIGHT is up, go on",
                         "rows": [
                           {
                             "when": [
                               "CameraBlind"
                             ],
-                            "cards": [
-                              {
-                                "id": "c-123",
-                                "kind": "action",
-                                "name": "LaunchAllAimed"
-                              },
-                              {
-                                "id": "c-126",
-                                "kind": "path",
-                                "lineId": "l-125",
-                                "park": false
-                              },
-                              {
-                                "id": "c-128",
-                                "kind": "path",
-                                "lineId": "l-127",
-                                "park": false
-                              },
-                              {
-                                "id": "c-129",
-                                "kind": "action",
-                                "name": "LaunchAllAimed"
-                              },
-                              {
-                                "id": "c-131",
-                                "kind": "path",
-                                "lineId": "l-130",
-                                "park": true
-                              }
-                            ]
-                          },
-                          {
-                            "afterMs": 20,
                             "cards": [
                               {
                                 "id": "c-143",
@@ -4291,6 +4258,39 @@
                                     ]
                                   }
                                 ]
+                              }
+                            ]
+                          },
+                          {
+                            "afterMs": 20,
+                            "cards": [
+                              {
+                                "id": "c-123",
+                                "kind": "action",
+                                "name": "LaunchAllAimed"
+                              },
+                              {
+                                "id": "c-126",
+                                "kind": "path",
+                                "lineId": "l-125",
+                                "park": false
+                              },
+                              {
+                                "id": "c-128",
+                                "kind": "path",
+                                "lineId": "l-127",
+                                "park": false
+                              },
+                              {
+                                "id": "c-129",
+                                "kind": "action",
+                                "name": "LaunchAllAimed"
+                              },
+                              {
+                                "id": "c-131",
+                                "kind": "path",
+                                "lineId": "l-130",
+                                "park": true
                               }
                             ]
                           }

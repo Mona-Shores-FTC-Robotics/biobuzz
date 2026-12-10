@@ -177,6 +177,16 @@ public final class GardenGather extends GrabRoutine {
         /** The dwell ends as soon as the lane is full (the colour sensor's full). */
         public boolean dwellEndsOnFull = true;
         /**
+         * An Auto's gather ignores a full lane, as an Auto's FLOWER pick does ({@code FlowerPicker.autoIgnoresFull}):
+         * the intake takes in past it, the corner wheels rake past it and the dwell never ends on it; the full hold
+         * is back as the gather ends. Why (20245's R-Solo-Scoop, 9 Dec 2026 7:06 p.m.): the lane called full on two
+         * pieces as the gather lined up (one POLLEN slow past the intake's back beam), the dwell ended the moment
+         * the robot reached the corner and it left with nothing more. An Auto's gather starts on an emptied lane
+         * and the GARDEN holds four, so a fifth is not the risk a false full is. The button's gather keeps
+         * stopping on full.
+         */
+        public boolean autoIgnoresFull = true;
+        /**
          * Ending the dwell from the intake current, as the FLOWER pick does: off (0) until a GARDEN gather
          * has data for it.
          */
@@ -482,7 +492,24 @@ public final class GardenGather extends GrabRoutine {
     @Override
     protected void prep() {
         robot.flowerStick.retract();
-        robot.intake.intake();
+        if (ignoresFull()) robot.intake.intakePastFull();
+        else robot.intake.intake();
+    }
+
+    /** This gather ignores a full lane: an Auto's, with {@link Dwell#autoIgnoresFull} on. */
+    private boolean ignoresFull() {
+        return ignoresFull(inAuto());
+    }
+
+    /** {@link Dwell#autoIgnoresFull} for an Auto's gather; never the button's. Pure, so a test can check it. */
+    public static boolean ignoresFull(boolean inAuto) {
+        return inAuto && dwell.autoIgnoresFull;
+    }
+
+    /** While a gather that ignores full runs, the corner wheels rake past the full too: asked every loop. */
+    @Override
+    protected void watch() {
+        if (ignoresFull() && robot.cornerWheels != null) robot.cornerWheels.rakePastFull();
     }
 
     @Override
@@ -493,6 +520,8 @@ public final class GardenGather extends GrabRoutine {
     protected void stopMechanisms() {
         // The stick is never the gather's: keep it stowed however the gather ends.
         robot.flowerStick.retract();
+        // The full hold is back as a gather that took in past full ends; the intake stays on.
+        if (ignoresFull() && robot.intake.pastFull()) robot.intake.intake();
     }
 
     // The intake starts as soon as the gather does, and nothing waits for it.
@@ -517,7 +546,7 @@ public final class GardenGather extends GrabRoutine {
     @Override protected double stallProgressIn() { return driveIn.stallProgressIn; }
     @Override protected double stallMs() { return driveIn.stallMs; }
     @Override protected double dwellQuietMs() { return dwell.dwellQuietMs; }
-    @Override protected boolean dwellFull() { return dwell.dwellEndsOnFull && robot.colorSensor.full(); }
+    @Override protected boolean dwellFull() { return dwell.dwellEndsOnFull && !ignoresFull() && robot.colorSensor.full(); }
     @Override protected double dwellEmptyMs() { return dwell.dwellEmptyMs; }
     @Override protected double spikeAboveAmps() { return dwell.spikeAboveAmps; }
     @Override protected double dwellMs() { return dwellMs(inAuto()); }
