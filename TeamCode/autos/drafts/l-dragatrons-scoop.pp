@@ -274,41 +274,16 @@
     },
     {
       "kind": "atomic",
-      "id": "ls-sweep",
+      "id": "ls-turn90",
       "endPoint": {
-        "x": 22.0,
-        "y": 12.0
+        "x": 58.0,
+        "y": 17.0
       },
-      "controlPoints": [
-        {
-          "x": 52,
-          "y": 12
-        }
-      ],
+      "controlPoints": [],
       "heading": {
-        "type": "piecewise",
-        "piecewiseHeading": {
-          "segments": [
-            {
-              "startProgress": 0,
-              "endProgress": 0.35,
-              "interpolationType": "linear",
-              "parameters": {
-                "startDeg": 270,
-                "endDeg": 180
-              }
-            },
-            {
-              "startProgress": 0.35,
-              "endProgress": 1,
-              "interpolationType": "linear",
-              "parameters": {
-                "startDeg": 180,
-                "endDeg": 180
-              }
-            }
-          ]
-        }
+        "type": "linear",
+        "startDeg": 270,
+        "endDeg": 180
       },
       "color": "#b07aa1",
       "locked": false,
@@ -316,7 +291,67 @@
       "waitAfterMs": 0,
       "waitBeforeName": "",
       "waitAfterName": "",
-      "name": "L_SCOOP_BACK turns 90 and sweeps along the audience wall to L_SCOOP_SWEEP_END"
+      "name": "L_SCOOP_BACK: turn in place, intake along the audience wall"
+    },
+    {
+      "kind": "atomic",
+      "id": "ls-sweep",
+      "endPoint": {
+        "x": 40.0,
+        "y": 12.0
+      },
+      "controlPoints": [],
+      "heading": {
+        "type": "constant",
+        "degrees": 180
+      },
+      "color": "#b07aa1",
+      "locked": false,
+      "waitBeforeMs": 0,
+      "waitAfterMs": 0,
+      "waitBeforeName": "",
+      "waitAfterName": "",
+      "name": "L_SCOOP_BACK forward along the audience wall, intake first, to L_SCOOP_SWEEP_END"
+    },
+    {
+      "kind": "atomic",
+      "id": "ls-reback",
+      "endPoint": {
+        "x": 46.0,
+        "y": 19.0
+      },
+      "controlPoints": [],
+      "heading": {
+        "type": "constant",
+        "degrees": 180
+      },
+      "color": "#b07aa1",
+      "locked": false,
+      "waitBeforeMs": 0,
+      "waitAfterMs": 0,
+      "waitBeforeName": "",
+      "waitAfterName": "",
+      "name": "L_SCOOP_SWEEP_END backs out to L_SCOOP_REBACK"
+    },
+    {
+      "kind": "atomic",
+      "id": "ls-repush",
+      "endPoint": {
+        "x": 37.0,
+        "y": 12.0
+      },
+      "controlPoints": [],
+      "heading": {
+        "type": "constant",
+        "degrees": 180
+      },
+      "color": "#b07aa1",
+      "locked": false,
+      "waitBeforeMs": 0,
+      "waitAfterMs": 0,
+      "waitBeforeName": "",
+      "waitAfterName": "",
+      "name": "L_SCOOP_REBACK forward again along the wall to L_SCOOP_REPUSH"
     },
     {
       "kind": "atomic",
@@ -350,7 +385,7 @@
       "waitAfterMs": 0,
       "waitBeforeName": "",
       "waitAfterName": "",
-      "name": "L_SCOOP_SWEEP_END U-turns up to RIGHT_AUTO_OFFSET (facing the HIVE: is RIGHT up?)"
+      "name": "L_SCOOP_REPUSH U-turns up to RIGHT_AUTO_OFFSET (facing the HIVE: is RIGHT up?)"
     },
     {
       "id": "ls-turn2",
@@ -710,7 +745,19 @@
     },
     {
       "kind": "path",
+      "lineId": "ls-turn90"
+    },
+    {
+      "kind": "path",
       "lineId": "ls-sweep"
+    },
+    {
+      "kind": "path",
+      "lineId": "ls-reback"
+    },
+    {
+      "kind": "path",
+      "lineId": "ls-repush"
     },
     {
       "kind": "path",
@@ -838,7 +885,17 @@
         270
       ],
       "L_SCOOP_SWEEP_END": [
-        22.0,
+        40.0,
+        12.0,
+        180
+      ],
+      "L_SCOOP_REBACK": [
+        46.0,
+        19.0,
+        180
+      ],
+      "L_SCOOP_REPUSH": [
+        37.0,
         12.0,
         180
       ],
@@ -871,7 +928,10 @@
       "l-rescue-park": "LEFT_PARK",
       "ls-down": "L_SCOOP_WALL",
       "ls-back": "L_SCOOP_BACK",
+      "ls-turn90": "L_SCOOP_BACK",
       "ls-sweep": "L_SCOOP_SWEEP_END",
+      "ls-reback": "L_SCOOP_REBACK",
+      "ls-repush": "L_SCOOP_REPUSH",
       "ls-uturn": "RIGHT_AUTO_OFFSET",
       "ls-turn2": "NECTAR_RIGHT_CATCH",
       "ls-park-in-catch": "L_SCOOP_UNDER",
@@ -881,18 +941,18 @@
     },
     "cards": [
       {
-        "id": "ls-SpinUp-30",
+        "id": "ls-SpinUp-33",
         "kind": "action",
         "name": "SpinUp"
       },
       {
-        "id": "ls-l-stage-31",
+        "id": "ls-l-stage-34",
         "kind": "path",
         "lineId": "l-stage",
         "park": false
       },
       {
-        "id": "ls-w-32",
+        "id": "ls-w-35",
         "kind": "firstOf",
         "label": "off the wall before the turn",
         "rows": [
@@ -903,13 +963,13 @@
         ]
       },
       {
-        "id": "ls-l-stage-turn-33",
+        "id": "ls-l-stage-turn-36",
         "kind": "path",
         "lineId": "l-stage-turn",
         "park": false
       },
       {
-        "id": "ls-w-34",
+        "id": "ls-w-37",
         "kind": "firstOf",
         "label": "LEFT up before 10 s (TIP 1 seen from LEFT_START), otherwise cross under the HIVE, fire at RIGHT, and park",
         "rows": [
@@ -955,19 +1015,19 @@
             ],
             "cards": [
               {
-                "id": "ls-CallNectar-24",
+                "id": "ls-CallNectar-27",
                 "kind": "action",
                 "name": "CallNectar"
               },
               {
-                "id": "ls-LaunchAllAimed-25",
+                "id": "ls-LaunchAllAimed-28",
                 "kind": "action",
                 "name": "LaunchAllAimed"
               },
               {
-                "id": "ls-w-28",
+                "id": "ls-w-31",
                 "kind": "firstOf",
-                "label": "NECTAR 1 in? (rolled from the volley, at most 2.5 s)",
+                "label": "NECTAR 1 in? (rolled from the volley, at most 4 s)",
                 "rows": [
                   {
                     "when": [
@@ -975,7 +1035,7 @@
                     ],
                     "cards": [
                       {
-                        "id": "ls-w-27",
+                        "id": "ls-w-30",
                         "kind": "firstOf",
                         "label": "LEFT still up? (fire NECTAR 1 at LEFT)",
                         "rows": [
@@ -985,7 +1045,7 @@
                             ],
                             "cards": [
                               {
-                                "id": "ls-LaunchOneAimed-26",
+                                "id": "ls-LaunchOneAimed-29",
                                 "kind": "action",
                                 "name": "LaunchOneAimed"
                               }
@@ -1000,13 +1060,13 @@
                     ]
                   },
                   {
-                    "afterMs": 2000,
+                    "afterMs": 4000,
                     "cards": []
                   }
                 ]
               },
               {
-                "id": "ls-l-turn-29",
+                "id": "ls-l-turn-32",
                 "kind": "path",
                 "lineId": "l-turn",
                 "park": false
@@ -1024,19 +1084,37 @@
                 "park": false
               },
               {
-                "id": "ls-ls-sweep-3",
+                "id": "ls-ls-turn90-3",
+                "kind": "path",
+                "lineId": "ls-turn90",
+                "park": false
+              },
+              {
+                "id": "ls-ls-sweep-4",
                 "kind": "path",
                 "lineId": "ls-sweep",
                 "park": false
               },
               {
-                "id": "ls-ls-uturn-4",
+                "id": "ls-ls-reback-5",
+                "kind": "path",
+                "lineId": "ls-reback",
+                "park": false
+              },
+              {
+                "id": "ls-ls-repush-6",
+                "kind": "path",
+                "lineId": "ls-repush",
+                "park": false
+              },
+              {
+                "id": "ls-ls-uturn-7",
                 "kind": "path",
                 "lineId": "ls-uturn",
                 "park": false
               },
               {
-                "id": "ls-w-23",
+                "id": "ls-w-26",
                 "kind": "firstOf",
                 "label": "RIGHT up before 23 s? (TIP 2 in: the scoop and NECTAR 2 at RIGHT)",
                 "rows": [
@@ -1046,23 +1124,23 @@
                     ],
                     "cards": [
                       {
-                        "id": "ls-CallNectar-5",
+                        "id": "ls-CallNectar-8",
                         "kind": "action",
                         "name": "CallNectar"
                       },
                       {
-                        "id": "ls-ls-turn2-6",
+                        "id": "ls-ls-turn2-9",
                         "kind": "path",
                         "lineId": "ls-turn2",
                         "park": false
                       },
                       {
-                        "id": "ls-LaunchAllAimed-7",
+                        "id": "ls-LaunchAllAimed-10",
                         "kind": "action",
                         "name": "LaunchAllAimed"
                       },
                       {
-                        "id": "ls-w-19",
+                        "id": "ls-w-22",
                         "kind": "firstOf",
                         "label": "Hold for NECTAR 2 (TIP 2 earned it), intake on: until it is in, or 26 s",
                         "rows": [
@@ -1072,7 +1150,7 @@
                             ],
                             "cards": [
                               {
-                                "id": "ls-w-15",
+                                "id": "ls-w-18",
                                 "kind": "firstOf",
                                 "label": "RIGHT still up? (fire NECTAR 2 at RIGHT)",
                                 "rows": [
@@ -1082,35 +1160,10 @@
                                     ],
                                     "cards": [
                                       {
-                                        "id": "ls-LaunchOneAimed-8",
+                                        "id": "ls-LaunchOneAimed-11",
                                         "kind": "action",
                                         "name": "LaunchOneAimed"
                                       },
-                                      {
-                                        "id": "ls-ls-park-in-catch-9",
-                                        "kind": "path",
-                                        "lineId": "ls-park-in-catch",
-                                        "park": false,
-                                        "through": true
-                                      },
-                                      {
-                                        "id": "ls-ls-park-up-10",
-                                        "kind": "path",
-                                        "lineId": "ls-park-up",
-                                        "park": false,
-                                        "through": true
-                                      },
-                                      {
-                                        "id": "ls-ls-park-11",
-                                        "kind": "path",
-                                        "lineId": "ls-park",
-                                        "park": true
-                                      }
-                                    ]
-                                  },
-                                  {
-                                    "afterMs": 150,
-                                    "cards": [
                                       {
                                         "id": "ls-ls-park-in-catch-12",
                                         "kind": "path",
@@ -1132,6 +1185,31 @@
                                         "park": true
                                       }
                                     ]
+                                  },
+                                  {
+                                    "afterMs": 150,
+                                    "cards": [
+                                      {
+                                        "id": "ls-ls-park-in-catch-15",
+                                        "kind": "path",
+                                        "lineId": "ls-park-in-catch",
+                                        "park": false,
+                                        "through": true
+                                      },
+                                      {
+                                        "id": "ls-ls-park-up-16",
+                                        "kind": "path",
+                                        "lineId": "ls-park-up",
+                                        "park": false,
+                                        "through": true
+                                      },
+                                      {
+                                        "id": "ls-ls-park-17",
+                                        "kind": "path",
+                                        "lineId": "ls-park",
+                                        "park": true
+                                      }
+                                    ]
                                   }
                                 ]
                               }
@@ -1141,21 +1219,21 @@
                             "afterMs": 26000,
                             "cards": [
                               {
-                                "id": "ls-ls-park-in-catch-16",
+                                "id": "ls-ls-park-in-catch-19",
                                 "kind": "path",
                                 "lineId": "ls-park-in-catch",
                                 "park": false,
                                 "through": true
                               },
                               {
-                                "id": "ls-ls-park-up-17",
+                                "id": "ls-ls-park-up-20",
                                 "kind": "path",
                                 "lineId": "ls-park-up",
                                 "park": false,
                                 "through": true
                               },
                               {
-                                "id": "ls-ls-park-18",
+                                "id": "ls-ls-park-21",
                                 "kind": "path",
                                 "lineId": "ls-park",
                                 "park": true
@@ -1171,21 +1249,21 @@
                     "afterMs": 23000,
                     "cards": [
                       {
-                        "id": "ls-ls-park-in-off-20",
+                        "id": "ls-ls-park-in-off-23",
                         "kind": "path",
                         "lineId": "ls-park-in-off",
                         "park": false,
                         "through": true
                       },
                       {
-                        "id": "ls-ls-park-up-21",
+                        "id": "ls-ls-park-up-24",
                         "kind": "path",
                         "lineId": "ls-park-up",
                         "park": false,
                         "through": true
                       },
                       {
-                        "id": "ls-ls-park-22",
+                        "id": "ls-ls-park-25",
                         "kind": "path",
                         "lineId": "ls-park",
                         "park": true

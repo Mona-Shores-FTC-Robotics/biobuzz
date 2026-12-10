@@ -56,7 +56,9 @@ public final class LDragatronsScoopAuto {
         Pose leftPark = p.of(14.5, 120, 0);
         Pose lScoopWall = p.of(58, 10.5, 270);
         Pose lScoopBack = p.of(58, 17, 270);
-        Pose lScoopSweepEnd = p.of(22, 12, 180);
+        Pose lScoopSweepEnd = p.of(40, 12, 180);
+        Pose lScoopReback = p.of(46, 19, 180);
+        Pose lScoopRepush = p.of(37, 12, 180);
         Pose rightAutoOffset = p.of(32.1, 16.4, 61);
         Pose nectarRightCatch = p.of(32.1, 17, 109);
         Pose lScoopUnder = p.of(60.5, 38, 90);
@@ -82,11 +84,10 @@ public final class LDragatronsScoopAuto {
         Pose lDragStageUnderTheHiveIntakeFirstToLScoopWallJustShortOfTheAudienceWallTip1SSpillControl2 = p.of(60.5, 100, 0);
         Pose lDragStageUnderTheHiveIntakeFirstToLScoopWallJustShortOfTheAudienceWallTip1SSpillControl3 = p.of(61, 70, 0);
         Pose lDragStageUnderTheHiveIntakeFirstToLScoopWallJustShortOfTheAudienceWallTip1SSpillControl4 = p.of(58, 30, 0);
-        Pose lScoopBackTurns90AndSweepsAlongTheAudienceWallToLScoopSweepEndControl1 = p.of(52, 12, 0);
-        Pose lScoopBackTurns90AndSweepsAlongTheAudienceWallToLScoopSweepEndSegment1Start = p.of(22, 12, 270);
-        Pose lScoopSweepEndUTurnsUpToRightAutoOffsetFacingTheHiveIsRightUpControl1 = p.of(14, 14, 0);
-        Pose lScoopSweepEndUTurnsUpToRightAutoOffsetFacingTheHiveIsRightUpControl2 = p.of(16, 32, 0);
-        Pose lScoopSweepEndUTurnsUpToRightAutoOffsetFacingTheHiveIsRightUpControl3 = p.of(28, 30, 0);
+        Pose lScoopBackTurnInPlaceIntakeAlongTheAudienceWall = p.of(58, 17, 180);
+        Pose lScoopRepushUTurnsUpToRightAutoOffsetFacingTheHiveIsRightUpControl1 = p.of(14, 14, 0);
+        Pose lScoopRepushUTurnsUpToRightAutoOffsetFacingTheHiveIsRightUpControl2 = p.of(16, 32, 0);
+        Pose lScoopRepushUTurnsUpToRightAutoOffsetFacingTheHiveIsRightUpControl3 = p.of(28, 30, 0);
         Pose nectarRightCatchIntoTheCorridorUnderTheHiveLScoopUnderControl1 = p.of(48, 12, 0);
         Pose nectarRightCatchIntoTheCorridorUnderTheHiveLScoopUnderControl2 = p.of(60.5, 22, 0);
         Pose lScoopTopToLeftParkIntakeToTheAllianceWallControl1 = p.of(59.5, 121, 0);
@@ -108,8 +109,11 @@ public final class LDragatronsScoopAuto {
         Path turnInPlaceAtLDragStageOntoThePathUnderTheHivePath = Paths.line(lDragStage, turnInPlaceAtLDragStageOntoThePathUnderTheHive).linear(lDragStage, turnInPlaceAtLDragStageOntoThePathUnderTheHive);
         Path lDragStageUnderTheHiveIntakeFirstToLScoopWallJustShortOfTheAudienceWallTip1SSpill = Paths.curve(turnInPlaceAtLDragStageOntoThePathUnderTheHive, lDragStageUnderTheHiveIntakeFirstToLScoopWallJustShortOfTheAudienceWallTip1SSpillControl1, lDragStageUnderTheHiveIntakeFirstToLScoopWallJustShortOfTheAudienceWallTip1SSpillControl2, lDragStageUnderTheHiveIntakeFirstToLScoopWallJustShortOfTheAudienceWallTip1SSpillControl3, lDragStageUnderTheHiveIntakeFirstToLScoopWallJustShortOfTheAudienceWallTip1SSpillControl4, lScoopWall).tangent();
         Path lScoopWallBacksOffTheWallToLScoopBack = Paths.line(lScoopWall, lScoopBack).constant(lScoopBack);
-        Path lScoopBackTurns90AndSweepsAlongTheAudienceWallToLScoopSweepEnd = Paths.curve(lScoopBack, lScoopBackTurns90AndSweepsAlongTheAudienceWallToLScoopSweepEndControl1, lScoopSweepEnd).heading(Interpolator.piecewise().until(0.35, Interpolator.linear(lScoopBackTurns90AndSweepsAlongTheAudienceWallToLScoopSweepEndSegment1Start, lScoopSweepEnd)).until(1, Interpolator.linear(lScoopSweepEnd, lScoopSweepEnd)));
-        Path lScoopSweepEndUTurnsUpToRightAutoOffsetFacingTheHiveIsRightUp = Paths.curve(lScoopSweepEnd, lScoopSweepEndUTurnsUpToRightAutoOffsetFacingTheHiveIsRightUpControl1, lScoopSweepEndUTurnsUpToRightAutoOffsetFacingTheHiveIsRightUpControl2, lScoopSweepEndUTurnsUpToRightAutoOffsetFacingTheHiveIsRightUpControl3, rightAutoOffset).linear(lScoopSweepEnd, rightAutoOffset);
+        Path lScoopBackTurnInPlaceIntakeAlongTheAudienceWallPath = Paths.line(lScoopBack, lScoopBackTurnInPlaceIntakeAlongTheAudienceWall).linear(lScoopBack, lScoopBackTurnInPlaceIntakeAlongTheAudienceWall);
+        Path lScoopBackForwardAlongTheAudienceWallIntakeFirstToLScoopSweepEnd = Paths.line(lScoopBackTurnInPlaceIntakeAlongTheAudienceWall, lScoopSweepEnd).constant(lScoopSweepEnd);
+        Path lScoopSweepEndBacksOutToLScoopReback = Paths.line(lScoopSweepEnd, lScoopReback).constant(lScoopReback);
+        Path lScoopRebackForwardAgainAlongTheWallToLScoopRepush = Paths.line(lScoopReback, lScoopRepush).constant(lScoopRepush);
+        Path lScoopRepushUTurnsUpToRightAutoOffsetFacingTheHiveIsRightUp = Paths.curve(lScoopRepush, lScoopRepushUTurnsUpToRightAutoOffsetFacingTheHiveIsRightUpControl1, lScoopRepushUTurnsUpToRightAutoOffsetFacingTheHiveIsRightUpControl2, lScoopRepushUTurnsUpToRightAutoOffsetFacingTheHiveIsRightUpControl3, rightAutoOffset).linear(lScoopRepush, rightAutoOffset);
         Path rightAutoOffsetTurnTheIntakeToTheLoadingZoneNectarRightCatch = Paths.line(rightAutoOffset, nectarRightCatch).linear(rightAutoOffset, nectarRightCatch);
         Path nectarRightCatchIntoTheCorridorUnderTheHiveLScoopUnder = Paths.curve(nectarRightCatch, nectarRightCatchIntoTheCorridorUnderTheHiveLScoopUnderControl1, nectarRightCatchIntoTheCorridorUnderTheHiveLScoopUnderControl2, lScoopUnder).linear(nectarRightCatch, lScoopUnder);
         Path lScoopUnderStraightUpUnderTheHiveToLScoopTop = Paths.line(lScoopUnder, lScoopTop).constant(lScoopTop);
@@ -133,18 +137,21 @@ public final class LDragatronsScoopAuto {
                         kit.when("LeftCellUp").then(
                                 kit.command("CallNectar"),
                                 kit.commandAwayFromPark("LaunchAllAimed"),
-                                kit.firstOf("NECTAR 1 in? (rolled from the volley, at most 2.5 s)",
+                                kit.firstOf("NECTAR 1 in? (rolled from the volley, at most 4 s)",
                                         kit.when("NectarIn").then(
                                                 kit.firstOf("LEFT still up? (fire NECTAR 1 at LEFT)",
                                                         kit.when("CellLastSeenUp").then(
                                                                 kit.command("LaunchOneAimed")),
                                                         kit.afterMs(150))),
-                                        kit.afterMs(2000)),
+                                        kit.afterMs(4000)),
                                 kit.path("turn in place at L_DRAG_STAGE onto the path under the HIVE", turnInPlaceAtLDragStageOntoThePathUnderTheHivePath, 0.5),
                                 kit.path("L_DRAG_STAGE under the HIVE, intake first, to L_SCOOP_WALL (just short of the audience wall: TIP 1's spill)", lDragStageUnderTheHiveIntakeFirstToLScoopWallJustShortOfTheAudienceWallTip1SSpill, 3.4),
                                 kit.path("L_SCOOP_WALL backs off the wall to L_SCOOP_BACK", lScoopWallBacksOffTheWallToLScoopBack, 0.8),
-                                kit.path("L_SCOOP_BACK turns 90 and sweeps along the audience wall to L_SCOOP_SWEEP_END", lScoopBackTurns90AndSweepsAlongTheAudienceWallToLScoopSweepEnd, 1.8),
-                                kit.path("L_SCOOP_SWEEP_END U-turns up to RIGHT_AUTO_OFFSET (facing the HIVE: is RIGHT up?)", lScoopSweepEndUTurnsUpToRightAutoOffsetFacingTheHiveIsRightUp, 1.7),
+                                kit.path("L_SCOOP_BACK: turn in place, intake along the audience wall", lScoopBackTurnInPlaceIntakeAlongTheAudienceWallPath, 0),
+                                kit.path("L_SCOOP_BACK forward along the audience wall, intake first, to L_SCOOP_SWEEP_END", lScoopBackForwardAlongTheAudienceWallIntakeFirstToLScoopSweepEnd, 1.3),
+                                kit.path("L_SCOOP_SWEEP_END backs out to L_SCOOP_REBACK", lScoopSweepEndBacksOutToLScoopReback, 0.9),
+                                kit.path("L_SCOOP_REBACK forward again along the wall to L_SCOOP_REPUSH", lScoopRebackForwardAgainAlongTheWallToLScoopRepush, 1),
+                                kit.path("L_SCOOP_REPUSH U-turns up to RIGHT_AUTO_OFFSET (facing the HIVE: is RIGHT up?)", lScoopRepushUTurnsUpToRightAutoOffsetFacingTheHiveIsRightUp, 1.8),
                                 kit.firstOf("RIGHT up before 23 s? (TIP 2 in: the scoop and NECTAR 2 at RIGHT)",
                                         kit.when("CellUp").then(
                                                 kit.command("CallNectar"),
