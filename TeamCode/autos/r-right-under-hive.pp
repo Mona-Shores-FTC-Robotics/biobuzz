@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "timestamp": "2026-12-10T16:54:09.486Z",
+  "timestamp": "2026-12-10T16:57:21.883Z",
   "startPoint": {
     "x": 55.6,
     "y": 7.7,
@@ -294,7 +294,7 @@
     {
       "id": "sf-wall-flower",
       "color": "#b07aa1",
-      "name": "Partner parks LEFT: SCORING_FLOWER_STAGING down to WALL_FLOWER_STAGING for the WALL FLOWER",
+      "name": "Park RIGHT_LOW: SCORING_FLOWER_STAGING down to WALL_FLOWER_STAGING for the WALL FLOWER",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
@@ -353,7 +353,7 @@
     {
       "id": "wall-flower-park",
       "color": "#ff9da7",
-      "name": "Partner parks LEFT: WALL_FLOWER_STAGING up the wall to RIGHT_PARK_WALL",
+      "name": "Park RIGHT_LOW: WALL_FLOWER_STAGING up the wall to RIGHT_PARK_WALL",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
@@ -394,7 +394,7 @@
     {
       "id": "sf-left-park",
       "color": "#ff9da7",
-      "name": "Partner parks RIGHT: SCORING_FLOWER_STAGING across to LEFT_PARK",
+      "name": "Park LEFT_HIGH: SCORING_FLOWER_STAGING across to LEFT_PARK",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
@@ -499,7 +499,7 @@
     {
       "id": "right-hive-left-park",
       "color": "#ff9da7",
-      "name": "No TIP 1, partner parks RIGHT: RIGHT_AUTO_HIVE up the corridor under the HIVE and across to LEFT_PARK",
+      "name": "No TIP 1, park LEFT_HIGH: RIGHT_AUTO_HIVE up the corridor under the HIVE and across to LEFT_PARK",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
@@ -973,13 +973,13 @@
               {
                 "id": "c-partner-park",
                 "kind": "firstOf",
-                "label": "Partner parks: LEFT (high on the wall, as L-ShootPark) or RIGHT (low on the wall)",
+                "label": "Park: RIGHT_LOW (the WALL FLOWER, then low on the wall; L-ShootPark parks LEFT_HIGH) or LEFT_HIGH (high on the wall; L-ShootPark parks RIGHT_LOW)",
                 "rows": [
                   {
                     "when": [
-                      "Partner parks"
+                      "Park"
                     ],
-                    "label": "LEFT",
+                    "label": "RIGHT_LOW",
                     "cards": [
                       {
                         "id": "c-sf-wall-flower",
@@ -1003,7 +1003,7 @@
                   },
                   {
                     "afterMs": 0,
-                    "label": "RIGHT",
+                    "label": "LEFT_HIGH",
                     "cards": [
                       {
                         "id": "c-sf-left-park",
@@ -1014,7 +1014,7 @@
                     ]
                   }
                 ],
-                "choice": "Partner parks"
+                "choice": "Park"
               }
             ]
           },
@@ -1053,13 +1053,13 @@
               {
                 "id": "c-right-park-choice",
                 "kind": "firstOf",
-                "label": "Partner parks: LEFT (we park low on the wall) or RIGHT (we go up under the HIVE and park LEFT)",
+                "label": "Park: RIGHT_LOW (low on the wall) or LEFT_HIGH (up under the HIVE and across, high on the wall)",
                 "rows": [
                   {
                     "when": [
-                      "Partner parks"
+                      "Park"
                     ],
-                    "label": "LEFT",
+                    "label": "RIGHT_LOW",
                     "cards": [
                       {
                         "id": "c-right-park",
@@ -1071,7 +1071,7 @@
                   },
                   {
                     "afterMs": 0,
-                    "label": "RIGHT",
+                    "label": "LEFT_HIGH",
                     "cards": [
                       {
                         "id": "c-right-left-park",
@@ -1082,7 +1082,7 @@
                     ]
                   }
                 ],
-                "choice": "Partner parks"
+                "choice": "Park"
               }
             ]
           }

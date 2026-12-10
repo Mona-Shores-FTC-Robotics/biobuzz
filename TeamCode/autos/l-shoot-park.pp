@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "timestamp": "2026-12-10T16:43:47.814Z",
+  "timestamp": "2026-12-10T16:57:22.672Z",
   "startPoint": {
     "x": 62.3,
     "y": 133.8,
@@ -218,13 +218,13 @@
       {
         "id": "c-park-choice",
         "kind": "firstOf",
-        "label": "Park: LEFT (high on the wall, R-RightUnderHive takes the WALL FLOWER) or RIGHT (low on the wall, R-RightUnderHive parks LEFT)",
+        "label": "Park: LEFT_HIGH (high on the wall; R-RightUnderHive parks RIGHT_LOW) or RIGHT_LOW (low on the wall; R-RightUnderHive parks LEFT_HIGH)",
         "rows": [
           {
             "when": [
               "Park"
             ],
-            "label": "LEFT",
+            "label": "LEFT_HIGH",
             "cards": [
               {
                 "id": "c-park",
@@ -236,7 +236,7 @@
           },
           {
             "afterMs": 0,
-            "label": "RIGHT",
+            "label": "RIGHT_LOW",
             "cards": [
               {
                 "id": "c-park-low",

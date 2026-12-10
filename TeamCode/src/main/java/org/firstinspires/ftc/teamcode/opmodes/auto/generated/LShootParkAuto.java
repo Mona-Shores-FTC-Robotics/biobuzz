@@ -20,7 +20,7 @@ public final class LShootParkAuto {
     public static final String SOURCE = "l-shoot-park.pp";
 
     /** When the .pp was saved, Michigan time (empty if unknown); the OpMode's name on the Driver Station ends with it. */
-    public static final String SAVED = "12-10|11:43AM";
+    public static final String SAVED = "12-10|11:57AM";
 
     /** Registered robot commands this Auto uses; checked when the OpMode initialises. */
     public static final String[] COMMANDS = {"LaunchAllAimed", "SpinUp"};
@@ -32,7 +32,7 @@ public final class LShootParkAuto {
     public static final String DRAWN_FOR = "RED";
 
     /** What the drive team may change during INIT, on gamepad 1's D-pad; nothing changed, the Auto runs as drawn. */
-    public static final AutoOption[] OPTIONS = {AutoOption.choice("Park", "LEFT", "RIGHT")};
+    public static final AutoOption[] OPTIONS = {AutoOption.choice("Park", "LEFT_HIGH", "RIGHT_LOW")};
 
     /** Where the robot starts, for the given alliance. */
     public static Pose startPose(boolean rotated) {
