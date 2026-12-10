@@ -11,7 +11,7 @@
     {
       "id": "l-stage",
       "color": "#59a14f",
-      "name": "LEFT_START straight off the wall",
+      "name": "LEFT_START straight off the wall, still facing the HIVE",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
@@ -31,7 +31,7 @@
     {
       "id": "l-stage-turn",
       "color": "#59a14f",
-      "name": "turn in place to L_DRAG_STAGE, intake toward the human player",
+      "name": "TIP 1 seen: turn in place to L_DRAG_STAGE, intake toward the human player",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
@@ -883,26 +883,9 @@
         "park": false
       },
       {
-        "id": "L-settle",
-        "kind": "firstOf",
-        "label": "off the wall before the turn",
-        "rows": [
-          {
-            "afterMs": 1000,
-            "cards": []
-          }
-        ]
-      },
-      {
-        "id": "card-l-stage-turn",
-        "kind": "path",
-        "lineId": "l-stage-turn",
-        "park": false
-      },
-      {
         "id": "L-wait-left",
         "kind": "firstOf",
-        "label": "LEFT up before 10 s (TIP 1, seen from L_DRAG_STAGE), otherwise cross under the HIVE, fire at RIGHT, and park",
+        "label": "LEFT up before 10 s (TIP 1, seen facing the HIVE), otherwise cross under the HIVE, fire at RIGHT, and park",
         "rows": [
           {
             "afterMs": 10000,
@@ -949,6 +932,12 @@
                 "id": "L-call",
                 "kind": "action",
                 "name": "CallNectar"
+              },
+              {
+                "id": "card-l-stage-turn",
+                "kind": "path",
+                "lineId": "l-stage-turn",
+                "park": false
               },
               {
                 "id": "L-launch-preloads",

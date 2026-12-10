@@ -96,11 +96,11 @@ public final class LDragatronAuto {
         Pose toLeftParkSegment3Heading = p.of(14.5, 120, 180);
 
         // Paths, written as the stock Visualizer export writes them.
-        Path leftStartStraightOffTheWall = Paths.line(leftStart, lDragStageOffWall).constant(lDragStageOffWall);
+        Path leftStartStraightOffTheWallStillFacingTheHive = Paths.line(leftStart, lDragStageOffWall).constant(lDragStageOffWall);
         Path lDragStageToLeftParkPath = Paths.curve(lDragStageToLeftParkStart, lDragStageToLeftParkControl1, lDragStageToLeftPark).linear(lDragStageToLeftParkStart, lDragStageToLeftPark);
-        Path turnInPlaceToLDragStageIntakeTowardTheHumanPlayer = Paths.line(lDragStageOffWall, lDragStage).linear(lDragStageOffWall, lDragStage);
-        Path underTheHiveToRightAutoFixTip = Paths.curve(lDragStage, underTheHiveToRightAutoFixTipControl1, underTheHiveToRightAutoFixTipControl2, underTheHiveToRightAutoFixTipControl3, rightAutoFixTip).heading(Interpolator.piecewise().until(0.79, Interpolator.constant(underTheHiveToRightAutoFixTipSegment1Heading)).until(0.885, Interpolator.linear(underTheHiveToRightAutoFixTipSegment2Start, rightAutoFixTip)).until(1, Interpolator.constant(rightAutoFixTip)));
+        Path underTheHiveToRightAutoFixTip = Paths.curve(lDragStageOffWall, underTheHiveToRightAutoFixTipControl1, underTheHiveToRightAutoFixTipControl2, underTheHiveToRightAutoFixTipControl3, rightAutoFixTip).heading(Interpolator.piecewise().until(0.79, Interpolator.constant(underTheHiveToRightAutoFixTipSegment1Heading)).until(0.885, Interpolator.linear(underTheHiveToRightAutoFixTipSegment2Start, rightAutoFixTip)).until(1, Interpolator.constant(rightAutoFixTip)));
         Path rescueParkToLeftAutoPark = Paths.curve(rightAutoFixTip, rescueParkToLeftAutoParkControl1, rescueParkToLeftAutoParkControl2, rescueParkToLeftAutoParkControl3, rescueParkToLeftAutoParkControl4, rescueParkToLeftAutoParkControl5, leftPark).heading(Interpolator.piecewise().until(0.62, Interpolator.constant(rescueParkToLeftAutoParkSegment1Heading)).until(0.86, Interpolator.linear(rescueParkToLeftAutoParkSegment2Start, rescueParkToLeftAutoParkSegment2End)).until(1, Interpolator.constant(rescueParkToLeftAutoParkSegment3Heading)));
+        Path tip1SeenTurnInPlaceToLDragStageIntakeTowardTheHumanPlayer = Paths.line(lDragStageOffWall, lDragStage).linear(lDragStageOffWall, lDragStage);
         Path turnInPlaceAtLDragStageOntoThePathUnderTheHivePath = Paths.line(lDragStage, turnInPlaceAtLDragStageOntoThePathUnderTheHive).linear(lDragStage, turnInPlaceAtLDragStageOntoThePathUnderTheHive);
         Path lDragStageUnderTheHiveToWallFlowerStaging = Paths.curve(turnInPlaceAtLDragStageOntoThePathUnderTheHive, lDragStageUnderTheHiveToWallFlowerStagingControl1, lDragStageUnderTheHiveToWallFlowerStagingControl2, lDragStageUnderTheHiveToWallFlowerStagingControl3, lDragStageUnderTheHiveToWallFlowerStagingControl4, lDragStageUnderTheHiveToWallFlowerStagingControl5, lDragStageUnderTheHiveToWallFlowerStagingControl6, wallFlowerStaging).tangent();
         Path wallFlowerStagingPark = Paths.line(wallFlowerStaging, leftPark).linear(wallFlowerStaging, leftPark);
@@ -112,11 +112,8 @@ public final class LDragatronAuto {
         return kit.sequence(
                 kit.guarded("Auto", lDragStageToLeftParkPath, 2,
                         kit.command("SpinUp"),
-                        kit.path("LEFT_START straight off the wall", leftStartStraightOffTheWall, 0.7, lDragStageToLeftParkPath, 2),
-                        kit.firstOf("off the wall before the turn",
-                                kit.afterMs(1000)),
-                        kit.path("turn in place to L_DRAG_STAGE, intake toward the human player", turnInPlaceToLDragStageIntakeTowardTheHumanPlayer, 0.3, lDragStageToLeftParkPath, 2),
-                        kit.firstOf("LEFT up before 10 s (TIP 1, seen from L_DRAG_STAGE), otherwise cross under the HIVE, fire at RIGHT, and park",
+                        kit.path("LEFT_START straight off the wall, still facing the HIVE", leftStartStraightOffTheWallStillFacingTheHive, 0.7, lDragStageToLeftParkPath, 2),
+                        kit.firstOf("LEFT up before 10 s (TIP 1, seen facing the HIVE), otherwise cross under the HIVE, fire at RIGHT, and park",
                                 kit.atMatchSeconds(10).then(
                                         kit.guarded("Timed out", rescueParkToLeftAutoPark, 3.7,
                                                 kit.path("under the HIVE to RIGHT_AUTO_FIX_TIP", underTheHiveToRightAutoFixTip, 3.8, rescueParkToLeftAutoPark, 3.7),
@@ -127,6 +124,7 @@ public final class LDragatronAuto {
                                 kit.when("LeftCellUp").then(
                                         kit.guarded("If LeftCellUp", right50Park, 3.8,
                                                 kit.command("CallNectar"),
+                                                kit.path("TIP 1 seen: turn in place to L_DRAG_STAGE, intake toward the human player", tip1SeenTurnInPlaceToLDragStageIntakeTowardTheHumanPlayer, 0.3, lDragStageToLeftParkPath, 2),
                                                 kit.commandAwayFromPark("LaunchAllAimed"),
                                                 kit.firstOf("NECTAR in? (rolled as TIP 1 comes, at most 2 s)", kit.command("CatchNectar"),
                                                         kit.when("NectarIn").then(
