@@ -24,7 +24,7 @@ public final class RSoloScoopAuto {
     public static final String SAVED = "12-09|7:20PM";
 
     /** Registered robot commands this Auto uses; checked when the OpMode initialises. */
-    public static final String[] COMMANDS = {"GardenGather", "LaunchAllAimed", "LaunchOneAimed", "PickFlower", "PickFlowerLaunch", "SpinUp"};
+    public static final String[] COMMANDS = {"GardenGather", "LaunchAllAimed", "PickFlower", "PickFlowerLaunch", "SpinUp"};
 
     /** Registered robot triggers this Auto uses; checked when the OpMode initialises. */
     public static final String[] TRIGGERS = {"CameraBlind", "CellUp", "NectarIn", "RightCellUp"};
@@ -201,11 +201,11 @@ public final class RSoloScoopAuto {
                                 kit.path("LANE_CHECK back to LEFT_AUTO_OFFSET (a shot missed: the NECTAR finishes TIP 2)", laneCheckBackToLeftAutoOffsetAShotMissedTheNectarFinishesTip2, 2),
                                 kit.firstOf("No camera? (fire the NECTAR at LEFT, no CELL check)",
                                         kit.when("CameraBlind").then(
-                                                kit.command("LaunchOneAimed")),
+                                                kit.commandAwayFromPark("LaunchAllAimed")),
                                         kit.afterMs(20).then(
                                                 kit.firstOf("LEFT still up?",
                                                         kit.when("CellUp").then(
-                                                                kit.command("LaunchOneAimed")),
+                                                                kit.commandAwayFromPark("LaunchAllAimed")),
                                                         kit.afterMs(750)))),
                                 kit.path("LEFT_AUTO_OFFSET to SOLO_GARDEN_WALL (down the lane)", leftAutoOffsetToSoloGardenWallDownTheLane, 3.2),
                                 kit.command("GardenGather", 5.5),

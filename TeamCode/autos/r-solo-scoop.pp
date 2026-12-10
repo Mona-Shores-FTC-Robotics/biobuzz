@@ -3953,7 +3953,7 @@
                       {
                         "id": "c-85",
                         "kind": "action",
-                        "name": "LaunchOneAimed"
+                        "name": "LaunchAllAimed"
                       }
                     ]
                   },
@@ -3973,7 +3973,7 @@
                               {
                                 "id": "c-86",
                                 "kind": "action",
-                                "name": "LaunchOneAimed"
+                                "name": "LaunchAllAimed"
                               }
                             ]
                           },
