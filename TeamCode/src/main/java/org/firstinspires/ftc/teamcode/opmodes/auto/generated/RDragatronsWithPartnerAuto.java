@@ -5,6 +5,7 @@ import com.pedropathing.api.PoseFactory;
 import com.pedropathing.ivy.Command;
 import com.pedropathing.math.Pose;
 import com.pedropathing.paths.Path;
+import com.pedropathing.paths.interpolator.Interpolator;
 
 import org.firstinspires.ftc.teamcode.autokit.AutoKit;
 import org.firstinspires.ftc.teamcode.autokit.AutoOption;
@@ -53,15 +54,19 @@ public final class RDragatronsWithPartnerAuto {
         Pose leftAutoOffset = p.of(40.7, 121.1, 298.7);
         Pose scoringFlowerStaging = p.of(47.2, 119.3, 90);
         Pose rightPark = p.of(14.5, 96, 0);
-        Pose dragLeftShot = p.of(36, 99, 330);
+        Pose dragLeftShot = p.of(34, 132.5, 270);
         Pose wallFlowerStaging = p.of(23.1, 47.2, 180);
 
         // Other poses the paths need (control points, unnamed endpoints).
         Pose rightStartToSoloGardenWallTheGardenControl1 = p.of(40, 24, 0);
         Pose rightStartToSoloGardenWallTheGardenControl2 = p.of(20, 24, 0);
-        Pose gardenUpTheOuterLaneToDragLeftShotBesideTheHiveAsSeenAtMidlandControl1 = p.of(18, 20, 0);
-        Pose gardenUpTheOuterLaneToDragLeftShotBesideTheHiveAsSeenAtMidlandControl2 = p.of(30, 34, 0);
-        Pose gardenUpTheOuterLaneToDragLeftShotBesideTheHiveAsSeenAtMidlandControl3 = p.of(32, 70, 0);
+        Pose gardenUpTheOuterLaneToDragLeftShotBackByTheScoringTableWallAsSeenAtMidlandControl1 = p.of(18, 20, 0);
+        Pose gardenUpTheOuterLaneToDragLeftShotBackByTheScoringTableWallAsSeenAtMidlandControl2 = p.of(30, 34, 0);
+        Pose gardenUpTheOuterLaneToDragLeftShotBackByTheScoringTableWallAsSeenAtMidlandControl3 = p.of(32, 70, 0);
+        Pose gardenUpTheOuterLaneToDragLeftShotBackByTheScoringTableWallAsSeenAtMidlandControl4 = p.of(32, 112, 0);
+        Pose dragLeftShotToRightParkLeftNeverCameUpControl1 = p.of(30, 112, 0);
+        Pose dragLeftShotIntoTheScoringFlowerSegment1Heading = p.of(47.2, 119.3, 270);
+        Pose dragLeftShotIntoTheScoringFlowerSegment2Start = p.of(47.2, 119.3, 270);
         Pose scoringFlowerWestThenDownTheWallToRightParkControl1 = p.of(30, 119, 0);
         Pose scoringFlowerWestThenDownTheWallToRightParkControl2 = p.of(20, 112, 0);
         Pose leftAutoOffsetToRightParkWallControl1 = p.of(34, 100, 0);
@@ -71,9 +76,9 @@ public final class RDragatronsWithPartnerAuto {
 
         // Paths, written as the stock Visualizer export writes them.
         Path rightStartToSoloGardenWallTheGarden = Paths.curve(rightStart, rightStartToSoloGardenWallTheGardenControl1, rightStartToSoloGardenWallTheGardenControl2, soloGardenWall).linear(rightStart, soloGardenWall);
-        Path gardenUpTheOuterLaneToDragLeftShotBesideTheHiveAsSeenAtMidland = Paths.curve(soloGardenWall, gardenUpTheOuterLaneToDragLeftShotBesideTheHiveAsSeenAtMidlandControl1, gardenUpTheOuterLaneToDragLeftShotBesideTheHiveAsSeenAtMidlandControl2, gardenUpTheOuterLaneToDragLeftShotBesideTheHiveAsSeenAtMidlandControl3, dragLeftShot).linear(soloGardenWall, dragLeftShot);
-        Path dragLeftShotToRightParkLeftNeverCameUp = Paths.line(dragLeftShot, rightPark).linear(dragLeftShot, rightPark);
-        Path leftAutoOffsetStraightIntoTheScoringFlower = Paths.line(dragLeftShot, scoringFlowerStaging).linear(dragLeftShot, scoringFlowerStaging);
+        Path gardenUpTheOuterLaneToDragLeftShotBackByTheScoringTableWallAsSeenAtMidland = Paths.curve(soloGardenWall, gardenUpTheOuterLaneToDragLeftShotBackByTheScoringTableWallAsSeenAtMidlandControl1, gardenUpTheOuterLaneToDragLeftShotBackByTheScoringTableWallAsSeenAtMidlandControl2, gardenUpTheOuterLaneToDragLeftShotBackByTheScoringTableWallAsSeenAtMidlandControl3, gardenUpTheOuterLaneToDragLeftShotBackByTheScoringTableWallAsSeenAtMidlandControl4, dragLeftShot).linear(soloGardenWall, dragLeftShot);
+        Path dragLeftShotToRightParkLeftNeverCameUp = Paths.curve(dragLeftShot, dragLeftShotToRightParkLeftNeverCameUpControl1, rightPark).linear(dragLeftShot, rightPark);
+        Path dragLeftShotIntoTheScoringFlower = Paths.line(dragLeftShot, scoringFlowerStaging).heading(Interpolator.piecewise().until(0.35, Interpolator.constant(dragLeftShotIntoTheScoringFlowerSegment1Heading)).until(1, Interpolator.linear(dragLeftShotIntoTheScoringFlowerSegment2Start, scoringFlowerStaging)));
         Path scoringFlowerWestThenDownTheWallToRightPark = Paths.curve(scoringFlowerStaging, scoringFlowerWestThenDownTheWallToRightParkControl1, scoringFlowerWestThenDownTheWallToRightParkControl2, rightPark).linear(scoringFlowerStaging, rightPark);
         Path backOutOfTheScoringFlowerToLeftAutoOffsetTurnedToFaceLeft = Paths.line(scoringFlowerStaging, leftAutoOffset).linear(scoringFlowerStaging, leftAutoOffset);
         Path leftAutoOffsetToRightParkWall = Paths.curve(leftAutoOffset, leftAutoOffsetToRightParkWallControl1, rightPark).linear(leftAutoOffset, rightPark);
@@ -81,17 +86,17 @@ public final class RDragatronsWithPartnerAuto {
         Path wallFlowerStagingToRightPark = Paths.curve(wallFlowerStaging, wallFlowerStagingToRightParkControl1, rightPark).linear(wallFlowerStaging, rightPark);
 
         return kit.sequence(
-                kit.guarded("Auto", dragLeftShotToRightParkLeftNeverCameUp, 1.4,
+                kit.guarded("Auto", dragLeftShotToRightParkLeftNeverCameUp, 1.9,
                         kit.command("SpinUp"),
                         kit.commandAwayFromPark("LaunchAllAimed"),
                         kit.path("RIGHT_START to SOLO_GARDEN_WALL (the GARDEN)", rightStartToSoloGardenWallTheGarden, 2.1),
                         kit.command("GardenGather", 5.5),
-                        kit.path("GARDEN up the outer lane to DRAG_LEFT_SHOT (beside the HIVE, as seen at Midland)", gardenUpTheOuterLaneToDragLeftShotBesideTheHiveAsSeenAtMidland, 2.8, dragLeftShotToRightParkLeftNeverCameUp, 1.4),
+                        kit.path("GARDEN up the outer lane to DRAG_LEFT_SHOT, back by the scoring-table wall (as seen at Midland)", gardenUpTheOuterLaneToDragLeftShotBackByTheScoringTableWallAsSeenAtMidland, 3.5, dragLeftShotToRightParkLeftNeverCameUp, 1.9),
                         kit.firstOf("LEFT up? (TIP: the GARDEN load at LEFT)",
                                 kit.when("CellUp").then(
                                         kit.guarded("If CellUp", leftAutoOffsetToRightParkWall, 1.8,
                                                 kit.commandAwayFromPark("LaunchAllAimed"),
-                                                kit.path("LEFT_AUTO_OFFSET straight into the SCORING FLOWER", leftAutoOffsetStraightIntoTheScoringFlower, 1.4, scoringFlowerWestThenDownTheWallToRightPark, 1.9),
+                                                kit.path("DRAG_LEFT_SHOT into the SCORING FLOWER", dragLeftShotIntoTheScoringFlower, 1.7, scoringFlowerWestThenDownTheWallToRightPark, 1.9),
                                                 kit.command("PickFlower", 4.5),
                                                 kit.path("back out of the SCORING FLOWER to LEFT_AUTO_OFFSET, turned to face LEFT", backOutOfTheScoringFlowerToLeftAutoOffsetTurnedToFaceLeft, 1, leftAutoOffsetToRightParkWall, 1.8),
                                                 kit.firstOf("LEFT still up? (the FLOWER load at LEFT, else at RIGHT)",
@@ -111,7 +116,7 @@ public final class RDragatronsWithPartnerAuto {
                                                                                         kit.guarded("Timed out", wallFlowerStagingToRightPark, 2,
                                                                                                 kit.path("WALL_FLOWER_STAGING to RIGHT_PARK", wallFlowerStagingToRightPark, 2))))))))),
                                 kit.afterMs(750).then(
-                                        kit.guarded("Timed out", dragLeftShotToRightParkLeftNeverCameUp, 1.4,
-                                                kit.path("DRAG_LEFT_SHOT to RIGHT_PARK (LEFT never came up)", dragLeftShotToRightParkLeftNeverCameUp, 1.4))))));
+                                        kit.guarded("Timed out", dragLeftShotToRightParkLeftNeverCameUp, 1.9,
+                                                kit.path("DRAG_LEFT_SHOT to RIGHT_PARK (LEFT never came up)", dragLeftShotToRightParkLeftNeverCameUp, 1.9))))));
     }
 }

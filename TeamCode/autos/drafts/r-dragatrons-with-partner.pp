@@ -41,7 +41,7 @@
     {
       "id": "l-up",
       "color": "#4e79a7",
-      "name": "GARDEN up the outer lane to DRAG_LEFT_SHOT (beside the HIVE, as seen at Midland)",
+      "name": "GARDEN up the outer lane to DRAG_LEFT_SHOT, back by the scoring-table wall (as seen at Midland)",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
@@ -49,8 +49,8 @@
       "waitAfterName": "",
       "kind": "atomic",
       "endPoint": {
-        "x": 36,
-        "y": 99
+        "x": 34,
+        "y": 132.5
       },
       "controlPoints": [
         {
@@ -64,12 +64,16 @@
         {
           "x": 32,
           "y": 70
+        },
+        {
+          "x": 32,
+          "y": 112
         }
       ],
       "heading": {
         "type": "linear",
         "startDeg": 270,
-        "endDeg": 330
+        "endDeg": 270
       }
     },
     {
@@ -86,10 +90,15 @@
         "x": 14.5,
         "y": 96.0
       },
-      "controlPoints": [],
+      "controlPoints": [
+        {
+          "x": 30,
+          "y": 112
+        }
+      ],
       "heading": {
         "type": "linear",
-        "startDeg": 330,
+        "startDeg": 270,
         "endDeg": 360
       }
     },
@@ -99,19 +108,19 @@
       "color": "#6b7280",
       "kind": "atomic",
       "endPoint": {
-        "x": 36,
-        "y": 99
+        "x": 34,
+        "y": 132.5
       },
       "controlPoints": [],
       "heading": {
         "type": "constant",
-        "degrees": 330
+        "degrees": 270
       }
     },
     {
       "id": "l-sflower-direct",
       "color": "#4e79a7",
-      "name": "LEFT_AUTO_OFFSET straight into the SCORING FLOWER",
+      "name": "DRAG_LEFT_SHOT into the SCORING FLOWER",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
@@ -124,9 +133,28 @@
       },
       "controlPoints": [],
       "heading": {
-        "type": "linear",
-        "startDeg": 330,
-        "endDeg": 90
+        "type": "piecewise",
+        "piecewiseHeading": {
+          "segments": [
+            {
+              "startProgress": 0,
+              "endProgress": 0.35,
+              "interpolationType": "constant",
+              "parameters": {
+                "degrees": 270
+              }
+            },
+            {
+              "startProgress": 0.35,
+              "endProgress": 1,
+              "interpolationType": "linear",
+              "parameters": {
+                "startDeg": 270,
+                "endDeg": 90
+              }
+            }
+          ]
+        }
       }
     },
     {
@@ -603,9 +631,9 @@
         0
       ],
       "DRAG_LEFT_SHOT": [
-        36,
-        99,
-        330
+        34,
+        132.5,
+        270
       ],
       "WALL_FLOWER_STAGING": [
         23.1,
