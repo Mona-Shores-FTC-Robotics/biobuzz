@@ -27,7 +27,7 @@ public final class RDragatronsAuto {
     public static final String[] COMMANDS = {"CatchNectar", "GardenGather", "LaunchAllAimed", "PickFlower", "PickFlowerLaunch", "SpinUp"};
 
     /** Registered robot triggers this Auto uses; checked when the OpMode initialises. */
-    public static final String[] TRIGGERS = {"CellLastSeenUp", "CellUp", "IntakeFull", "RightCellUp"};
+    public static final String[] TRIGGERS = {"CellUp", "IntakeFull", "RightCellUp"};
 
     /** The alliance the Auto was drawn for ("RED" or "BLUE"); the other alliance runs it rotated half a turn about the field centre. */
     public static final String DRAWN_FOR = "RED";
@@ -79,7 +79,6 @@ public final class RDragatronsAuto {
         Pose wallFlowerStagingToRightParkWallControl3 = p.of(30, 114, 0);
         Pose wallFlowerStagingToRightParkWallSegment1Heading = p.of(14.5, 118, 180);
         Pose wallFlowerStagingToRightParkWallSegment2Start = p.of(14.5, 118, 180);
-        Pose scoringFlowerStagingToRightParkWallControl1 = p.of(30, 112, 0);
         Pose leftAutoOffsetToRightParkWallControl1 = p.of(28, 114, 0);
 
         // Paths, written as the stock Visualizer export writes them.
@@ -90,7 +89,6 @@ public final class RDragatronsAuto {
         Path backsStraightOutOfTheCornerAndTurnsIntoTheScoringFlowerOneDrive = Paths.curve(dragCorner, backsStraightOutOfTheCornerAndTurnsIntoTheScoringFlowerOneDriveControl1, scoringFlowerStaging).heading(Interpolator.piecewise().until(0.45, Interpolator.constant(backsStraightOutOfTheCornerAndTurnsIntoTheScoringFlowerOneDriveSegment1Heading)).until(1, Interpolator.linear(backsStraightOutOfTheCornerAndTurnsIntoTheScoringFlowerOneDriveSegment2Start, scoringFlowerStaging)));
         Path scoringFlowerStagingDownTheOuterLaneToWallFlowerStaging = Paths.curve(scoringFlowerStaging, scoringFlowerStagingDownTheOuterLaneToWallFlowerStagingControl1, scoringFlowerStagingDownTheOuterLaneToWallFlowerStagingControl2, scoringFlowerStagingDownTheOuterLaneToWallFlowerStagingControl3, wallFlowerStaging).heading(Interpolator.piecewise().until(0.8, Interpolator.constant(scoringFlowerStagingDownTheOuterLaneToWallFlowerStagingSegment1Heading)).until(1, Interpolator.linear(scoringFlowerStagingDownTheOuterLaneToWallFlowerStagingSegment2Start, wallFlowerStaging)));
         Path wallFlowerStagingToRightParkWall = Paths.curve(wallFlowerStaging, wallFlowerStagingToRightParkWallControl1, wallFlowerStagingToRightParkWallControl2, wallFlowerStagingToRightParkWallControl3, dragPark).heading(Interpolator.piecewise().until(0.7, Interpolator.constant(wallFlowerStagingToRightParkWallSegment1Heading)).until(1, Interpolator.linear(wallFlowerStagingToRightParkWallSegment2Start, dragPark)));
-        Path scoringFlowerStagingToRightParkWall = Paths.curve(scoringFlowerStaging, scoringFlowerStagingToRightParkWallControl1, dragPark).linear(scoringFlowerStaging, dragPark);
         Path leftAutoOffsetToRightParkWall = Paths.curve(leftAutoOffset, leftAutoOffsetToRightParkWallControl1, dragPark).linear(leftAutoOffset, dragPark);
 
         return kit.sequence(
@@ -102,7 +100,7 @@ public final class RDragatronsAuto {
                         kit.path("GARDEN up the outer lane to LEFT_AUTO_OFFSET", gardenUpTheOuterLaneToLeftAutoOffset, 3.3),
                         kit.firstOf("LEFT up? (TIP 1 in: the GARDEN load at LEFT)",
                                 kit.when("CellUp").then(
-                                        kit.guarded("If CellUp", scoringFlowerStagingToRightParkWall, 1.7,
+                                        kit.guarded("If CellUp", wallFlowerStagingToRightParkWall, 2.7,
                                                 kit.commandAwayFromPark("LaunchAllAimed"),
                                                 kit.path("to DRAG_CORNER_IN: along the scoring-table wall, intake turned to the alliance wall", toDragCornerInAlongTheScoringTableWallIntakeTurnedToTheAllianceWall, 1.3),
                                                 kit.path("DRAG_CORNER: straight in to the alliance wall, through the partner's 4 POLLEN", dragCornerStraightInToTheAllianceWallThroughThePartnerS4Pollen, 1.2),
@@ -110,23 +108,17 @@ public final class RDragatronsAuto {
                                                         kit.when("IntakeFull"),
                                                         kit.afterMs(1500)),
                                                 kit.path("backs straight out of the corner and turns into the SCORING FLOWER, one drive", backsStraightOutOfTheCornerAndTurnsIntoTheScoringFlowerOneDrive, 1.8),
-                                                kit.firstOf("LEFT still up? (last seen: the GARDEN volley)",
-                                                        kit.when("CellLastSeenUp").then(
-                                                                kit.guarded("If CellLastSeenUp", wallFlowerStagingToRightParkWall, 2.7,
-                                                                        kit.command("PickFlowerLaunch", 8),
-                                                                        kit.path("SCORING_FLOWER_STAGING down the outer lane to WALL_FLOWER_STAGING", scoringFlowerStagingDownTheOuterLaneToWallFlowerStaging, 2.6),
-                                                                        kit.command("PickFlower", 4.5),
-                                                                        kit.firstOf("RIGHT up? (TIP 2 in)",
-                                                                                kit.when("RightCellUp").then(
-                                                                                        kit.guarded("If RightCellUp", wallFlowerStagingToRightParkWall, 2.7,
-                                                                                                kit.commandAwayFromPark("LaunchAllAimed"),
-                                                                                                kit.path("WALL_FLOWER_STAGING to RIGHT_PARK_WALL", wallFlowerStagingToRightParkWall, 2.7))),
-                                                                                kit.afterMs(750).then(
-                                                                                        kit.guarded("Timed out", wallFlowerStagingToRightParkWall, 2.7,
-                                                                                                kit.path("WALL_FLOWER_STAGING to RIGHT_PARK_WALL", wallFlowerStagingToRightParkWall, 2.7)))))),
+                                                kit.command("PickFlowerLaunch", 8),
+                                                kit.path("SCORING_FLOWER_STAGING down the outer lane to WALL_FLOWER_STAGING", scoringFlowerStagingDownTheOuterLaneToWallFlowerStaging, 2.6),
+                                                kit.command("PickFlower", 4.5),
+                                                kit.firstOf("RIGHT up? (TIP 2 in)",
+                                                        kit.when("RightCellUp").then(
+                                                                kit.guarded("If RightCellUp", wallFlowerStagingToRightParkWall, 2.7,
+                                                                        kit.commandAwayFromPark("LaunchAllAimed"),
+                                                                        kit.path("WALL_FLOWER_STAGING to RIGHT_PARK_WALL", wallFlowerStagingToRightParkWall, 2.7))),
                                                         kit.afterMs(750).then(
-                                                                kit.guarded("Timed out", scoringFlowerStagingToRightParkWall, 1.7,
-                                                                        kit.path("SCORING_FLOWER_STAGING to RIGHT_PARK_WALL", scoringFlowerStagingToRightParkWall, 1.7)))))),
+                                                                kit.guarded("Timed out", wallFlowerStagingToRightParkWall, 2.7,
+                                                                        kit.path("WALL_FLOWER_STAGING to RIGHT_PARK_WALL", wallFlowerStagingToRightParkWall, 2.7)))))),
                                 kit.afterMs(750).then(
                                         kit.guarded("Timed out", leftAutoOffsetToRightParkWall, 1.5,
                                                 kit.path("LEFT_AUTO_OFFSET to RIGHT_PARK_WALL", leftAutoOffsetToRightParkWall, 1.5))))));
