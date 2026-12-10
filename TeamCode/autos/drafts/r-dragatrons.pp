@@ -88,7 +88,7 @@
       "kind": "atomic",
       "endPoint": {
         "x": 14.5,
-        "y": 88.0
+        "y": 96.0
       },
       "controlPoints": [
         {
@@ -99,7 +99,7 @@
       "heading": {
         "type": "linear",
         "startDeg": 298.7,
-        "endDeg": 270
+        "endDeg": 0
       }
     },
     {
@@ -118,14 +118,33 @@
       },
       "controlPoints": [
         {
-          "x": 34,
-          "y": 128
+          "x": 36,
+          "y": 133
         }
       ],
       "heading": {
-        "type": "linear",
-        "startDeg": 298.7,
-        "endDeg": 180
+        "type": "piecewise",
+        "piecewiseHeading": {
+          "segments": [
+            {
+              "startProgress": 0,
+              "endProgress": 0.55,
+              "interpolationType": "linear",
+              "parameters": {
+                "startDeg": 298.7,
+                "endDeg": 180
+              }
+            },
+            {
+              "startProgress": 0.55,
+              "endProgress": 1,
+              "interpolationType": "constant",
+              "parameters": {
+                "degrees": 180
+              }
+            }
+          ]
+        }
       }
     },
     {
@@ -255,7 +274,7 @@
     {
       "id": "l-park-off",
       "color": "#4e79a7",
-      "name": "RIGHT_AUTO_OFFSET to DRAG_PARK, the LOADING ZONE's south end",
+      "name": "RIGHT_AUTO_OFFSET to RIGHT_PARK",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
@@ -264,7 +283,7 @@
       "kind": "atomic",
       "endPoint": {
         "x": 14.5,
-        "y": 88.0
+        "y": 96.0
       },
       "controlPoints": [
         {
@@ -279,7 +298,7 @@
       "heading": {
         "type": "linear",
         "startDeg": 61,
-        "endDeg": 270
+        "endDeg": 0
       }
     }
   ],
@@ -581,26 +600,26 @@
         47.2,
         180
       ],
-      "DRAG_PARK": [
-        14.5,
-        88.0,
-        270
-      ],
       "RIGHT_AUTO_OFFSET": [
         32.1,
         16.4,
         61
+      ],
+      "RIGHT_PARK": [
+        14.5,
+        96.0,
+        0
       ]
     },
     "pathEnds": {
       "l-garden": "SOLO_GARDEN_WALL",
       "l-up": "LEFT_AUTO_OFFSET",
-      "l-park-left": "DRAG_PARK",
+      "l-park-left": "RIGHT_PARK",
       "l-corner-in": "DRAG_CORNER_IN",
       "l-sflower": "SCORING_FLOWER_STAGING",
       "l-wflower": "WALL_FLOWER_STAGING",
       "l-rshot": "RIGHT_AUTO_OFFSET",
-      "l-park-off": "DRAG_PARK"
+      "l-park-off": "RIGHT_PARK"
     },
     "cards": [
       {
@@ -743,6 +762,7 @@
     "teamSpots": [
       "LEFT_AUTO_OFFSET",
       "RIGHT_AUTO_OFFSET",
+      "RIGHT_PARK",
       "RIGHT_START",
       "SCORING_FLOWER_STAGING",
       "WALL_FLOWER_STAGING"
