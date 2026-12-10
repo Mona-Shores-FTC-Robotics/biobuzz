@@ -108,13 +108,13 @@ Three layers, each written in exactly one place:
   `RobotDifferences` line): then the TeleOp feeds and the driver makes the call. Both robots' limits are 180 each side,
   the shared value, so neither has an arc: the turret takes the shortest way round to any aim, and an Auto may fire with
   the CELL behind the robot (a robot that needs an arc again gets a `RobotDifferences` line). The TeleOp may keep a
-  firing arc of its own (`TeleOpConfig.teleOpArcDeg()`, either side of the aim trim: `fruitportArcDeg`, 85, near the Fruitport
+  firing arc of its own (`TeleOpConfig.teleOpArcDeg()`, either side of the aim trim: `fruitportArcDeg`, 85 shared and 65 on 19429 by its `RobotDifferences` line, near the Fruitport
   Qualifier's 90, with `fruitportControls` on; else the turret's own): it sets it on the turret every loop
   (`TurretSubsystem.teleOpArc`), the turret holds at its edge and the TeleOp's arc gates and arc turn use it, and
   Square shooting anywhere lifts it for its press; an Auto never sets it, so an Auto keeps the turret's 180. With
   `TeleOpConfig.circleTurnsIntoArc` on, the driver's Circle in AIM never needs either: with the aim
   behind the arc the robot turns just far enough to bring it `arcTurnMarginDegNow()` inside (`ArcTurn`; with
-  `fruitportControls` on the margin is `fruitportArcMarginDeg`, 5, so Circle turns the CELL to 80), and the feed waits for that on every robot, at most
+  `fruitportControls` on the margin is `fruitportArcMarginDeg`, 5, so Circle turns the CELL to 80, 60 on 19429), and the feed waits for that on every robot, at most
   `TeleOpConfig.arcTurnGiveUpS` with the aim outside the arc (mentor, 9 Dec 2026: a robot that cannot turn still shoots): then
   the press's arc is lifted, as Square shooting anywhere does, and the turret goes the rest of the way. The robot's indicator light then stays out of normal driving: one solid orange
   pulse (`IndicatorSubsystem.ARC_TURN_PULSE_MS`) as the turn starts, over a full lane's green, and an
