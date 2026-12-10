@@ -263,9 +263,12 @@ public final class RobotDifferences {
                 });
         differs(RobotIdentity.TEAM_19429,
                 "Fruitport controls in the TeleOp: 19429's turret does not shoot well all the way round, so Circle keeps"
-                        + " an 85 degree arc and turns the robot to bring the CELL inside it, and Square shoots anywhere"
-                        + " (mentor, 10 Dec 2026, after trying it in Panels; Autos unchanged)",
-                () -> TeleOpConfig.fruitportControls = true);
+                        + " a 65 degree arc and turns the robot to bring the CELL inside it (to 60), and Square shoots anywhere"
+                        + " (mentor, 10 Dec 2026, after trying it in Panels; the arc 85 until that evening; Autos unchanged)",
+                () -> {
+                    TeleOpConfig.fruitportControls = true;
+                    TeleOpConfig.fruitportArcDeg = 65.0;
+                });
         differs(RobotIdentity.TEAM_19429,
                 "The gate beam latches a ball until the gate opens or an eject: it is slightly misaligned, and on the"
                         + " Basic Drive bench of 6 Dec 2026 20:42 it read clear up to 15 s at a time with 2 to 4 balls behind"
