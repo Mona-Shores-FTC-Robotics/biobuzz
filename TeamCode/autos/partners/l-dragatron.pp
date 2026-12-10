@@ -441,8 +441,12 @@
       },
       "controlPoints": [
         {
-          "x": 50,
-          "y": 126
+          "x": 54,
+          "y": 124
+        },
+        {
+          "x": 32,
+          "y": 118
         }
       ],
       "heading": {
@@ -451,15 +455,15 @@
           "segments": [
             {
               "startProgress": 0,
-              "endProgress": 0.3,
+              "endProgress": 0.12,
               "interpolationType": "constant",
               "parameters": {
                 "degrees": 90
               }
             },
             {
-              "startProgress": 0.3,
-              "endProgress": 0.6,
+              "startProgress": 0.12,
+              "endProgress": 0.4,
               "interpolationType": "linear",
               "parameters": {
                 "startDeg": 90,
@@ -467,7 +471,7 @@
               }
             },
             {
-              "startProgress": 0.6,
+              "startProgress": 0.4,
               "endProgress": 1,
               "interpolationType": "constant",
               "parameters": {
@@ -486,9 +490,24 @@
       "name": "to LEFT_PARK"
     },
     {
+      "id": "link-4",
+      "name": "Link (never driven)",
+      "color": "#6b7280",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 58.5,
+        "y": 129.5
+      },
+      "controlPoints": [],
+      "heading": {
+        "type": "constant",
+        "degrees": 222
+      }
+    },
+    {
       "id": "l-stage-park",
       "color": "#59a14f",
-      "name": "L_DRAG_STAGE to LEFT_PARK",
+      "name": "L_DRAG_STAGE to LEFT_PARK, south of the SCORING FLOWER, nose first",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
@@ -501,14 +520,37 @@
       },
       "controlPoints": [
         {
-          "x": 40,
-          "y": 133
+          "x": 52,
+          "y": 118
+        },
+        {
+          "x": 30,
+          "y": 116
         }
       ],
       "heading": {
-        "type": "linear",
-        "startDeg": 222,
-        "endDeg": 180
+        "type": "piecewise",
+        "piecewiseHeading": {
+          "segments": [
+            {
+              "startProgress": 0,
+              "endProgress": 0.25,
+              "interpolationType": "linear",
+              "parameters": {
+                "startDeg": 222,
+                "endDeg": 180
+              }
+            },
+            {
+              "startProgress": 0.25,
+              "endProgress": 1,
+              "interpolationType": "constant",
+              "parameters": {
+                "degrees": 180
+              }
+            }
+          ]
+        }
       }
     }
   ],
@@ -730,6 +772,10 @@
     {
       "kind": "path",
       "lineId": "line-mxhz2onl-ymxg1b"
+    },
+    {
+      "kind": "path",
+      "lineId": "link-4"
     },
     {
       "kind": "path",
@@ -1113,7 +1159,8 @@
     "linkPaths": [
       "link-1",
       "link-2",
-      "link-3"
+      "link-3",
+      "link-4"
     ],
     "parkFrom": {
       "card-l-rescue": "l-rescue-park",

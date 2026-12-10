@@ -59,9 +59,11 @@ public final class LDragatronAuto {
         Pose lDragStageOffWall = p.of(58.5, 129.7, 270);
 
         // Other poses the paths need (control points, unnamed endpoints).
-        Pose lDragStageToLeftParkStart = p.of(58.5, 129.7, 222);
-        Pose lDragStageToLeftPark = p.of(14.5, 120, 180);
-        Pose lDragStageToLeftParkControl1 = p.of(40, 133, 0);
+        Pose lDragStageToLeftParkSouthOfTheScoringFlowerNoseFirstControl1 = p.of(52, 118, 0);
+        Pose lDragStageToLeftParkSouthOfTheScoringFlowerNoseFirstControl2 = p.of(30, 116, 0);
+        Pose lDragStageToLeftParkSouthOfTheScoringFlowerNoseFirstSegment1Start = p.of(14.5, 120, 222);
+        Pose lDragStageToLeftParkSouthOfTheScoringFlowerNoseFirstSegment1End = p.of(14.5, 120, 180);
+        Pose lDragStageToLeftParkSouthOfTheScoringFlowerNoseFirstSegment2Heading = p.of(14.5, 120, 180);
         Pose underTheHiveToRightAutoFixTipControl1 = p.of(59, 101.6, 0);
         Pose underTheHiveToRightAutoFixTipControl2 = p.of(65, 72, 0);
         Pose underTheHiveToRightAutoFixTipControl3 = p.of(58.5, 38, 0);
@@ -89,7 +91,8 @@ public final class LDragatronAuto {
         Pose right50ParkControl3 = p.of(60, 105.9, 0);
         Pose right50ParkControl4 = p.of(63, 127.2, 0);
         Pose right50ParkControl5 = p.of(26.5439, 118.9406, 0);
-        Pose toLeftParkControl1 = p.of(50, 126, 0);
+        Pose toLeftParkControl1 = p.of(54, 124, 0);
+        Pose toLeftParkControl2 = p.of(32, 118, 0);
         Pose toLeftParkSegment1Heading = p.of(14.5, 120, 90);
         Pose toLeftParkSegment2Start = p.of(14.5, 120, 90);
         Pose toLeftParkSegment2End = p.of(14.5, 120, 180);
@@ -97,7 +100,7 @@ public final class LDragatronAuto {
 
         // Paths, written as the stock Visualizer export writes them.
         Path leftStartStraightOffTheWallStillFacingTheHive = Paths.line(leftStart, lDragStageOffWall).constant(lDragStageOffWall);
-        Path lDragStageToLeftParkPath = Paths.curve(lDragStageToLeftParkStart, lDragStageToLeftParkControl1, lDragStageToLeftPark).linear(lDragStageToLeftParkStart, lDragStageToLeftPark);
+        Path lDragStageToLeftParkSouthOfTheScoringFlowerNoseFirst = Paths.curve(lDragStageOffWall, lDragStageToLeftParkSouthOfTheScoringFlowerNoseFirstControl1, lDragStageToLeftParkSouthOfTheScoringFlowerNoseFirstControl2, leftPark).heading(Interpolator.piecewise().until(0.25, Interpolator.linear(lDragStageToLeftParkSouthOfTheScoringFlowerNoseFirstSegment1Start, lDragStageToLeftParkSouthOfTheScoringFlowerNoseFirstSegment1End)).until(1, Interpolator.constant(lDragStageToLeftParkSouthOfTheScoringFlowerNoseFirstSegment2Heading)));
         Path underTheHiveToRightAutoFixTip = Paths.curve(lDragStageOffWall, underTheHiveToRightAutoFixTipControl1, underTheHiveToRightAutoFixTipControl2, underTheHiveToRightAutoFixTipControl3, rightAutoFixTip).heading(Interpolator.piecewise().until(0.79, Interpolator.constant(underTheHiveToRightAutoFixTipSegment1Heading)).until(0.885, Interpolator.linear(underTheHiveToRightAutoFixTipSegment2Start, rightAutoFixTip)).until(1, Interpolator.constant(rightAutoFixTip)));
         Path rescueParkToLeftAutoPark = Paths.curve(rightAutoFixTip, rescueParkToLeftAutoParkControl1, rescueParkToLeftAutoParkControl2, rescueParkToLeftAutoParkControl3, rescueParkToLeftAutoParkControl4, rescueParkToLeftAutoParkControl5, leftPark).heading(Interpolator.piecewise().until(0.62, Interpolator.constant(rescueParkToLeftAutoParkSegment1Heading)).until(0.86, Interpolator.linear(rescueParkToLeftAutoParkSegment2Start, rescueParkToLeftAutoParkSegment2End)).until(1, Interpolator.constant(rescueParkToLeftAutoParkSegment3Heading)));
         Path tip1SeenTurnInPlaceToLDragStageIntakeTowardTheHumanPlayer = Paths.line(lDragStageOffWall, lDragStage).linear(lDragStageOffWall, lDragStage);
@@ -107,12 +110,12 @@ public final class LDragatronAuto {
         Path toRight50 = Paths.curve(wallFlowerStaging, toRight50Control1, right50).linear(wallFlowerStaging, right50);
         Path right50Park = Paths.curve(right50, right50ParkControl1, right50ParkControl2, right50ParkControl3, right50ParkControl4, right50ParkControl5, leftPark).tangent();
         Path toLeftSweep = Paths.line(right50, leftSweep).constant(leftSweep);
-        Path toLeftPark = Paths.curve(leftSweep, toLeftParkControl1, leftPark).heading(Interpolator.piecewise().until(0.3, Interpolator.constant(toLeftParkSegment1Heading)).until(0.6, Interpolator.linear(toLeftParkSegment2Start, toLeftParkSegment2End)).until(1, Interpolator.constant(toLeftParkSegment3Heading)));
+        Path toLeftPark = Paths.curve(leftSweep, toLeftParkControl1, toLeftParkControl2, leftPark).heading(Interpolator.piecewise().until(0.12, Interpolator.constant(toLeftParkSegment1Heading)).until(0.4, Interpolator.linear(toLeftParkSegment2Start, toLeftParkSegment2End)).until(1, Interpolator.constant(toLeftParkSegment3Heading)));
 
         return kit.sequence(
-                kit.guarded("Auto", lDragStageToLeftParkPath, 2,
+                kit.guarded("Auto", lDragStageToLeftParkSouthOfTheScoringFlowerNoseFirst, 2,
                         kit.command("SpinUp"),
-                        kit.path("LEFT_START straight off the wall, still facing the HIVE", leftStartStraightOffTheWallStillFacingTheHive, 0.7, lDragStageToLeftParkPath, 2),
+                        kit.path("LEFT_START straight off the wall, still facing the HIVE", leftStartStraightOffTheWallStillFacingTheHive, 0.7, lDragStageToLeftParkSouthOfTheScoringFlowerNoseFirst, 2),
                         kit.firstOf("LEFT up before 10 s (TIP 1, seen facing the HIVE), otherwise cross under the HIVE, fire at RIGHT, and park",
                                 kit.atMatchSeconds(10).then(
                                         kit.guarded("Timed out", rescueParkToLeftAutoPark, 3.7,
@@ -124,7 +127,7 @@ public final class LDragatronAuto {
                                 kit.when("LeftCellUp").then(
                                         kit.guarded("If LeftCellUp", right50Park, 3.8,
                                                 kit.command("CallNectar"),
-                                                kit.path("TIP 1 seen: turn in place to L_DRAG_STAGE, intake toward the human player", tip1SeenTurnInPlaceToLDragStageIntakeTowardTheHumanPlayer, 0.3, lDragStageToLeftParkPath, 2),
+                                                kit.path("TIP 1 seen: turn in place to L_DRAG_STAGE, intake toward the human player", tip1SeenTurnInPlaceToLDragStageIntakeTowardTheHumanPlayer, 0.3, lDragStageToLeftParkSouthOfTheScoringFlowerNoseFirst, 2),
                                                 kit.commandAwayFromPark("LaunchAllAimed"),
                                                 kit.firstOf("NECTAR in? (rolled as TIP 1 comes, at most 2 s)", kit.command("CatchNectar"),
                                                         kit.when("NectarIn").then(
@@ -146,10 +149,10 @@ public final class LDragatronAuto {
                                                                                 kit.when("LeftCellUp").then(
                                                                                         kit.command("LaunchAllAimed", 4))))),
                                                         kit.when("RightCellUp").then(
-                                                                kit.guarded("If RightCellUp", toLeftPark, 2.2,
+                                                                kit.guarded("If RightCellUp", toLeftPark, 2.1,
                                                                         kit.command("LaunchAll", 1),
                                                                         kit.path("to LEFT_SWEEP", toLeftSweep, 3.4),
-                                                                        kit.path("to LEFT_PARK", toLeftPark, 2.2),
+                                                                        kit.path("to LEFT_PARK", toLeftPark, 2.1),
                                                                         kit.firstOf("LEFT up before 27.5 s, otherwise stay parked",
                                                                                 kit.atMatchSeconds(27.5),
                                                                                 kit.when("LeftCellUp").then(
