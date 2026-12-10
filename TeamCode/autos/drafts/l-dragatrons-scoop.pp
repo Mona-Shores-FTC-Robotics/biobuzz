@@ -276,7 +276,7 @@
       "kind": "atomic",
       "id": "ls-turn90",
       "endPoint": {
-        "x": 58.0,
+        "x": 57.8,
         "y": 17.0
       },
       "controlPoints": [],
@@ -291,7 +291,7 @@
       "waitAfterMs": 0,
       "waitBeforeName": "",
       "waitAfterName": "",
-      "name": "L_SCOOP_BACK: turn in place, intake along the audience wall"
+      "name": "L_SCOOP_BACK: turn in place to L_SCOOP_TURNED, intake along the audience wall"
     },
     {
       "kind": "atomic",
@@ -311,7 +311,7 @@
       "waitAfterMs": 0,
       "waitBeforeName": "",
       "waitAfterName": "",
-      "name": "L_SCOOP_BACK forward along the audience wall, intake first, to L_SCOOP_SWEEP_END"
+      "name": "L_SCOOP_TURNED forward along the audience wall, intake first, to L_SCOOP_SWEEP_END"
     },
     {
       "kind": "atomic",
@@ -355,29 +355,21 @@
     },
     {
       "kind": "atomic",
-      "id": "ls-uturn",
+      "id": "ls-to-look",
       "endPoint": {
-        "x": 32.1,
-        "y": 16.4
+        "x": 48.0,
+        "y": 28.0
       },
       "controlPoints": [
         {
-          "x": 14,
+          "x": 46,
           "y": 14
-        },
-        {
-          "x": 16,
-          "y": 32
-        },
-        {
-          "x": 28,
-          "y": 30
         }
       ],
       "heading": {
         "type": "linear",
         "startDeg": 180,
-        "endDeg": 61
+        "endDeg": 71
       },
       "color": "#b07aa1",
       "locked": false,
@@ -385,28 +377,28 @@
       "waitAfterMs": 0,
       "waitBeforeName": "",
       "waitAfterName": "",
-      "name": "L_SCOOP_REPUSH U-turns up to RIGHT_AUTO_OFFSET (facing the HIVE: is RIGHT up?)"
+      "name": "L_SCOOP_REPUSH up to L_SCOOP_LOOK, south of the HIVE's RIGHT end, facing the CELL (is RIGHT up?)"
     },
     {
-      "id": "ls-turn2",
-      "color": "#59a14f",
-      "name": "RIGHT_AUTO_OFFSET: turn the intake to the LOADING ZONE (NECTAR_RIGHT_CATCH)",
+      "kind": "atomic",
+      "id": "ls-turn-catch",
+      "endPoint": {
+        "x": 48.0,
+        "y": 27.8
+      },
+      "controlPoints": [],
+      "heading": {
+        "type": "linear",
+        "startDeg": 71,
+        "endDeg": 120
+      },
+      "color": "#b07aa1",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
       "waitBeforeName": "",
       "waitAfterName": "",
-      "kind": "atomic",
-      "endPoint": {
-        "x": 32.1,
-        "y": 17
-      },
-      "controlPoints": [],
-      "heading": {
-        "type": "linear",
-        "startDeg": 61,
-        "endDeg": 109
-      }
+      "name": "L_SCOOP_LOOK: turn in place to L_SCOOP_CATCH, intake to the human player"
     },
     {
       "kind": "atomic",
@@ -417,17 +409,13 @@
       },
       "controlPoints": [
         {
-          "x": 48,
-          "y": 12
-        },
-        {
           "x": 60.5,
-          "y": 22
+          "y": 28
         }
       ],
       "heading": {
         "type": "linear",
-        "startDeg": 109,
+        "startDeg": 120,
         "endDeg": 90
       },
       "color": "#b07aa1",
@@ -436,7 +424,7 @@
       "waitAfterMs": 0,
       "waitBeforeName": "",
       "waitAfterName": "",
-      "name": "NECTAR_RIGHT_CATCH into the corridor under the HIVE (L_SCOOP_UNDER)"
+      "name": "L_SCOOP_CATCH into the corridor under the HIVE (L_SCOOP_UNDER)"
     },
     {
       "kind": "atomic",
@@ -447,17 +435,13 @@
       },
       "controlPoints": [
         {
-          "x": 48,
-          "y": 12
-        },
-        {
           "x": 60.5,
-          "y": 22
+          "y": 28
         }
       ],
       "heading": {
         "type": "linear",
-        "startDeg": 61,
+        "startDeg": 71,
         "endDeg": 90
       },
       "color": "#b07aa1",
@@ -466,7 +450,7 @@
       "waitAfterMs": 0,
       "waitBeforeName": "",
       "waitAfterName": "",
-      "name": "RIGHT_AUTO_OFFSET into the corridor under the HIVE (L_SCOOP_UNDER)"
+      "name": "L_SCOOP_LOOK into the corridor under the HIVE (L_SCOOP_UNDER; RIGHT never came up)"
     },
     {
       "kind": "atomic",
@@ -761,11 +745,11 @@
     },
     {
       "kind": "path",
-      "lineId": "ls-uturn"
+      "lineId": "ls-to-look"
     },
     {
       "kind": "path",
-      "lineId": "ls-turn2"
+      "lineId": "ls-turn-catch"
     },
     {
       "kind": "path",
@@ -899,15 +883,20 @@
         12.0,
         180
       ],
-      "RIGHT_AUTO_OFFSET": [
-        32.1,
-        16.4,
-        61
+      "L_SCOOP_LOOK": [
+        48.0,
+        28.0,
+        71
       ],
-      "NECTAR_RIGHT_CATCH": [
-        32.1,
-        17,
-        109
+      "L_SCOOP_CATCH": [
+        48.0,
+        27.8,
+        120
+      ],
+      "L_SCOOP_TURNED": [
+        57.8,
+        17.0,
+        180
       ],
       "L_SCOOP_UNDER": [
         60.5,
@@ -928,12 +917,12 @@
       "l-rescue-park": "LEFT_PARK",
       "ls-down": "L_SCOOP_WALL",
       "ls-back": "L_SCOOP_BACK",
-      "ls-turn90": "L_SCOOP_BACK",
+      "ls-turn90": "L_SCOOP_TURNED",
       "ls-sweep": "L_SCOOP_SWEEP_END",
       "ls-reback": "L_SCOOP_REBACK",
       "ls-repush": "L_SCOOP_REPUSH",
-      "ls-uturn": "RIGHT_AUTO_OFFSET",
-      "ls-turn2": "NECTAR_RIGHT_CATCH",
+      "ls-to-look": "L_SCOOP_LOOK",
+      "ls-turn-catch": "L_SCOOP_CATCH",
       "ls-park-in-catch": "L_SCOOP_UNDER",
       "ls-park-in-off": "L_SCOOP_UNDER",
       "ls-park-up": "L_SCOOP_TOP",
@@ -1108,9 +1097,9 @@
                 "park": false
               },
               {
-                "id": "ls-ls-uturn-7",
+                "id": "ls-ls-to-look-7",
                 "kind": "path",
-                "lineId": "ls-uturn",
+                "lineId": "ls-to-look",
                 "park": false
               },
               {
@@ -1129,9 +1118,9 @@
                         "name": "CallNectar"
                       },
                       {
-                        "id": "ls-ls-turn2-9",
+                        "id": "ls-ls-turn-catch-9",
                         "kind": "path",
-                        "lineId": "ls-turn2",
+                        "lineId": "ls-turn-catch",
                         "park": false
                       },
                       {
@@ -1285,9 +1274,7 @@
     "teamSpots": [
       "LEFT_START",
       "RIGHT_AUTO_FIX_TIP",
-      "LEFT_PARK",
-      "RIGHT_AUTO_OFFSET",
-      "NECTAR_RIGHT_CATCH"
+      "LEFT_PARK"
     ],
     "exportName": "L-DragatronsScoop"
   }
