@@ -112,6 +112,9 @@ Three layers, each written in exactly one place:
   Qualifier's 90, with `fruitportControls` on; else the turret's own): it sets it on the turret every loop
   (`TurretSubsystem.teleOpArc`), the turret holds at its edge and the TeleOp's arc gates and arc turn use it, and
   Square shooting anywhere lifts it for its press; an Auto never sets it, so an Auto keeps the turret's 180. With
+  `TeleOpConfig.turretTracksPastArc` on (off shared, 19429's by its `RobotDifferences` line; only with a TeleOp arc) the turret
+  is not held to the TeleOp's arc: it tracks the CELL all the way round, and the arc only gates the feed and turns the robot
+  (`CirclePress.holdArcDeg`). With
   `TeleOpConfig.circleTurnsIntoArc` on, the driver's Circle in AIM never needs either: with the aim
   behind the arc the robot turns just far enough to bring it `arcTurnMarginDegNow()` inside (`ArcTurn`; with
   `fruitportControls` on the margin is `fruitportArcMarginDeg`, 5, so Circle turns the CELL to 80, 60 on 19429), and the feed waits for that on every robot, at most

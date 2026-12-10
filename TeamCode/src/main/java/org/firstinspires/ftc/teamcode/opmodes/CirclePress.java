@@ -59,6 +59,17 @@ final class CirclePress {
         return press == Button.SQUARE || (press == Button.CIRCLE && arcTurnGaveUp) ? NO_ARC_DEG : teleOpArcDeg;
     }
 
+    /**
+     * The arc the turret itself is held to, given the firing arc {@link #arcDeg} gave: none
+     * ({@link #NO_ARC_DEG}) where the TeleOp has an arc of its own and the turret tracks past it
+     * ({@code TeleOpConfig.turretTracksPastArc}), so the turret stays on the CELL all the way round and
+     * the firing arc only gates the feed and turns the robot; else the firing arc. NaN (no TeleOp arc)
+     * stays NaN: the turret's own limits are never lifted by it.
+     */
+    static double holdArcDeg(double firingArcDeg, boolean tracksPastArc) {
+        return tracksPastArc && !Double.isNaN(firingArcDeg) ? NO_ARC_DEG : firingArcDeg;
+    }
+
     /** {@link #arcDeg(Button, double, boolean)} with no give-up. */
     static double arcDeg(Button press, double teleOpArcDeg) {
         return arcDeg(press, teleOpArcDeg, false);

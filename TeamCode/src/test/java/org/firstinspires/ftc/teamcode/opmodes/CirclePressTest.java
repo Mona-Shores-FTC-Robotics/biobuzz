@@ -151,4 +151,16 @@ public class CirclePressTest {
         return CirclePress.mayFeed(CirclePress.Kind.AIM_AND_FIRE, gates.enforcedOpen(false, true),
                 gates.verdict(FireGates.Gate.AIM_ON_TARGET), gates.verdict(FireGates.Gate.LAUNCHER_AT_SPEED) == FireGates.Verdict.PASS);
     }
+
+    @Test
+    public void aTurretThatTracksPastTheArcIsHeldToNoneWhileTheFiringArcStays() {
+        // Off: the turret is held to the firing arc, as before.
+        assertEquals(65.0, CirclePress.holdArcDeg(65.0, false), 0.0);
+        // On: the turret has no arc; the firing arc (arcDeg) is untouched and still gates the feed.
+        assertEquals(CirclePress.NO_ARC_DEG, CirclePress.holdArcDeg(65.0, true), 0.0);
+        assertEquals(65.0, CirclePress.arcDeg(CirclePress.Button.CIRCLE, 65.0), 0.0);
+        // No TeleOp arc: the turret's own limits are never lifted.
+        assertTrue(Double.isNaN(CirclePress.holdArcDeg(Double.NaN, true)));
+        assertTrue(Double.isNaN(CirclePress.holdArcDeg(Double.NaN, false)));
+    }
 }

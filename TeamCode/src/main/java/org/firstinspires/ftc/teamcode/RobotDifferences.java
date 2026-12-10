@@ -270,6 +270,12 @@ public final class RobotDifferences {
                     TeleOpConfig.fruitportArcDeg = 65.0;
                 });
         differs(RobotIdentity.TEAM_19429,
+                "The turret tracks the CELL past the TeleOp's 65 degree firing arc instead of holding at its edge:"
+                        + " the arc is about where it shoots well, not where it can turn, so it only gates the feed and"
+                        + " turns the robot, and Square and Circle's give-up find the turret already on the CELL"
+                        + " (mentor, 10 Dec 2026; not yet driven)",
+                () -> TeleOpConfig.turretTracksPastArc = true);
+        differs(RobotIdentity.TEAM_19429,
                 "The gate beam latches a ball until the gate opens or an eject: it is slightly misaligned, and on the"
                         + " Basic Drive bench of 6 Dec 2026 20:42 it read clear up to 15 s at a time with 2 to 4 balls behind"
                         + " the shut gate, the lane called empty (white) with 4 in (mentor, 6 Dec 2026). Realign it too",
