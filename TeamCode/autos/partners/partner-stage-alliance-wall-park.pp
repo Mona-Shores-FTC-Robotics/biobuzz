@@ -13,7 +13,7 @@
       "id": "line-sr-south",
       "endPoint": {
         "x": 12.1,
-        "y": 112.0
+        "y": 108.0
       },
       "controlPoints": [],
       "heading": {
@@ -260,7 +260,7 @@
       ],
       "PARTNER_ZONE_PARK": [
         12.1,
-        112.0,
+        108.0,
         270
       ]
     },
