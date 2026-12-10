@@ -55,7 +55,7 @@ public final class LWallFlowerAuto {
         Pose leftAutoPark = p.of(17, 124, 180);
         Pose rightAutoFixTip = p.of(55.3, 25.7, 90);
         Pose wallFlowerStaging = p.of(23.1, 47.2, 180);
-        Pose lWfPark = p.of(9.5, 96, 0);
+        Pose lWfScoringWall = p.of(61.5, 131, 90);
 
         // Other poses the paths need (control points, unnamed endpoints).
         Pose underTheHiveToRightAutoFixTipControl1 = p.of(59, 101.6, 0);
@@ -70,29 +70,28 @@ public final class LWallFlowerAuto {
         Pose rescueParkToLeftAutoParkControl5 = p.of(40, 124, 0);
         Pose rescueParkToLeftAutoParkSegment1Heading = p.of(17, 124, 90);
         Pose rescueParkToLeftAutoParkSegment2Start = p.of(17, 124, 90);
-        Pose leftAutoHiveUnderTheHiveToWallFlowerStagingControl1 = p.of(59, 101.6, 0);
-        Pose leftAutoHiveUnderTheHiveToWallFlowerStagingControl2 = p.of(65, 72, 0);
-        Pose leftAutoHiveUnderTheHiveToWallFlowerStagingControl3 = p.of(58.5, 38, 0);
-        Pose leftAutoHiveUnderTheHiveToWallFlowerStagingControl4 = p.of(40, 34, 0);
+        Pose leftAutoHiveUnderTheHiveToWallFlowerStagingControl1 = p.of(61, 100, 0);
+        Pose leftAutoHiveUnderTheHiveToWallFlowerStagingControl2 = p.of(64.5, 72, 0);
+        Pose leftAutoHiveUnderTheHiveToWallFlowerStagingControl3 = p.of(65, 28, 0);
+        Pose leftAutoHiveUnderTheHiveToWallFlowerStagingControl4 = p.of(52, 22, 0);
+        Pose leftAutoHiveUnderTheHiveToWallFlowerStagingControl5 = p.of(38, 47, 0);
         Pose leftAutoHiveUnderTheHiveToWallFlowerStagingSegment1Heading = p.of(23.1, 47.2, 268.9);
         Pose leftAutoHiveUnderTheHiveToWallFlowerStagingSegment2Start = p.of(23.1, 47.2, 268.9);
         Pose wallFlowerStagingToRightAutoHiveControl1 = p.of(36, 30, 0);
-        Pose rightAutoHiveUnderTheHiveToLWfParkClearOfThePartnerSDragParkAndItsTripUpToItControl1 = p.of(58.5, 50, 0);
-        Pose rightAutoHiveUnderTheHiveToLWfParkClearOfThePartnerSDragParkAndItsTripUpToItControl2 = p.of(64.5, 80, 0);
-        Pose rightAutoHiveUnderTheHiveToLWfParkClearOfThePartnerSDragParkAndItsTripUpToItControl3 = p.of(60, 99, 0);
-        Pose rightAutoHiveUnderTheHiveToLWfParkClearOfThePartnerSDragParkAndItsTripUpToItControl4 = p.of(35, 97, 0);
-        Pose rightAutoHiveUnderTheHiveToLWfParkClearOfThePartnerSDragParkAndItsTripUpToItSegment1Start = p.of(9.5, 96, 96.1);
-        Pose rightAutoHiveUnderTheHiveToLWfParkClearOfThePartnerSDragParkAndItsTripUpToItSegment1End = p.of(9.5, 96, 90);
-        Pose rightAutoHiveUnderTheHiveToLWfParkClearOfThePartnerSDragParkAndItsTripUpToItSegment2Heading = p.of(9.5, 96, 90);
-        Pose rightAutoHiveUnderTheHiveToLWfParkClearOfThePartnerSDragParkAndItsTripUpToItSegment3Start = p.of(9.5, 96, 90);
+        Pose rightAutoHiveUpBetweenTheHiveSFeetToLWfScoringWallIntakeFirstFishingForTip2SSpillControl1 = p.of(61.5, 45, 0);
+        Pose rightAutoHiveUpBetweenTheHiveSFeetToLWfScoringWallIntakeFirstFishingForTip2SSpillControl2 = p.of(61.5, 100, 0);
+        Pose lWfScoringWallBacksOffTheWallIntakeToTheAllianceWallToLeftAutoParkControl1 = p.of(61, 122, 0);
+        Pose lWfScoringWallBacksOffTheWallIntakeToTheAllianceWallToLeftAutoParkControl2 = p.of(45, 126.5, 0);
+        Pose lWfScoringWallBacksOffTheWallIntakeToTheAllianceWallToLeftAutoParkSegment1Start = p.of(17, 124, 90);
 
         // Paths, written as the stock Visualizer export writes them.
         Path openToLeftAutoHive = Paths.line(leftStart, leftAutoHive).linear(leftStart, leftAutoHive);
         Path underTheHiveToRightAutoFixTip = Paths.curve(leftAutoHive, underTheHiveToRightAutoFixTipControl1, underTheHiveToRightAutoFixTipControl2, underTheHiveToRightAutoFixTipControl3, rightAutoFixTip).heading(Interpolator.piecewise().until(0.79, Interpolator.constant(underTheHiveToRightAutoFixTipSegment1Heading)).until(0.885, Interpolator.linear(underTheHiveToRightAutoFixTipSegment2Start, rightAutoFixTip)).until(1, Interpolator.constant(rightAutoFixTip)));
         Path rescueParkToLeftAutoPark = Paths.curve(rightAutoFixTip, rescueParkToLeftAutoParkControl1, rescueParkToLeftAutoParkControl2, rescueParkToLeftAutoParkControl3, rescueParkToLeftAutoParkControl4, rescueParkToLeftAutoParkControl5, leftAutoPark).heading(Interpolator.piecewise().until(0.62, Interpolator.constant(rescueParkToLeftAutoParkSegment1Heading)).until(0.86, Interpolator.linear(rescueParkToLeftAutoParkSegment2Start, leftAutoPark)).until(1, Interpolator.constant(leftAutoPark)));
-        Path leftAutoHiveUnderTheHiveToWallFlowerStaging = Paths.curve(leftAutoHive, leftAutoHiveUnderTheHiveToWallFlowerStagingControl1, leftAutoHiveUnderTheHiveToWallFlowerStagingControl2, leftAutoHiveUnderTheHiveToWallFlowerStagingControl3, leftAutoHiveUnderTheHiveToWallFlowerStagingControl4, wallFlowerStaging).heading(Interpolator.piecewise().until(0.7, Interpolator.constant(leftAutoHiveUnderTheHiveToWallFlowerStagingSegment1Heading)).until(1, Interpolator.linear(leftAutoHiveUnderTheHiveToWallFlowerStagingSegment2Start, wallFlowerStaging)));
+        Path leftAutoHiveUnderTheHiveToWallFlowerStaging = Paths.curve(leftAutoHive, leftAutoHiveUnderTheHiveToWallFlowerStagingControl1, leftAutoHiveUnderTheHiveToWallFlowerStagingControl2, leftAutoHiveUnderTheHiveToWallFlowerStagingControl3, leftAutoHiveUnderTheHiveToWallFlowerStagingControl4, leftAutoHiveUnderTheHiveToWallFlowerStagingControl5, wallFlowerStaging).heading(Interpolator.piecewise().until(0.7, Interpolator.constant(leftAutoHiveUnderTheHiveToWallFlowerStagingSegment1Heading)).until(1, Interpolator.linear(leftAutoHiveUnderTheHiveToWallFlowerStagingSegment2Start, wallFlowerStaging)));
         Path wallFlowerStagingToRightAutoHive = Paths.curve(wallFlowerStaging, wallFlowerStagingToRightAutoHiveControl1, rightAutoHive).linear(wallFlowerStaging, rightAutoHive);
-        Path rightAutoHiveUnderTheHiveToLWfParkClearOfThePartnerSDragParkAndItsTripUpToIt = Paths.curve(rightAutoHive, rightAutoHiveUnderTheHiveToLWfParkClearOfThePartnerSDragParkAndItsTripUpToItControl1, rightAutoHiveUnderTheHiveToLWfParkClearOfThePartnerSDragParkAndItsTripUpToItControl2, rightAutoHiveUnderTheHiveToLWfParkClearOfThePartnerSDragParkAndItsTripUpToItControl3, rightAutoHiveUnderTheHiveToLWfParkClearOfThePartnerSDragParkAndItsTripUpToItControl4, lWfPark).heading(Interpolator.piecewise().until(0.1, Interpolator.linear(rightAutoHiveUnderTheHiveToLWfParkClearOfThePartnerSDragParkAndItsTripUpToItSegment1Start, rightAutoHiveUnderTheHiveToLWfParkClearOfThePartnerSDragParkAndItsTripUpToItSegment1End)).until(0.6, Interpolator.constant(rightAutoHiveUnderTheHiveToLWfParkClearOfThePartnerSDragParkAndItsTripUpToItSegment2Heading)).until(0.9, Interpolator.linear(rightAutoHiveUnderTheHiveToLWfParkClearOfThePartnerSDragParkAndItsTripUpToItSegment3Start, lWfPark)).until(1, Interpolator.constant(lWfPark)));
+        Path rightAutoHiveUpBetweenTheHiveSFeetToLWfScoringWallIntakeFirstFishingForTip2SSpill = Paths.curve(rightAutoHive, rightAutoHiveUpBetweenTheHiveSFeetToLWfScoringWallIntakeFirstFishingForTip2SSpillControl1, rightAutoHiveUpBetweenTheHiveSFeetToLWfScoringWallIntakeFirstFishingForTip2SSpillControl2, lWfScoringWall).linear(rightAutoHive, lWfScoringWall);
+        Path lWfScoringWallBacksOffTheWallIntakeToTheAllianceWallToLeftAutoPark = Paths.curve(lWfScoringWall, lWfScoringWallBacksOffTheWallIntakeToTheAllianceWallToLeftAutoParkControl1, lWfScoringWallBacksOffTheWallIntakeToTheAllianceWallToLeftAutoParkControl2, leftAutoPark).heading(Interpolator.piecewise().until(0.35, Interpolator.linear(lWfScoringWallBacksOffTheWallIntakeToTheAllianceWallToLeftAutoParkSegment1Start, leftAutoPark)).until(1, Interpolator.constant(leftAutoPark)));
 
         return kit.sequence(
                 kit.command("SpinUp"),
@@ -106,26 +105,27 @@ public final class LWallFlowerAuto {
                                                 kit.atMatchSeconds(20)),
                                         kit.path("rescue park to LEFT_AUTO_PARK", rescueParkToLeftAutoPark, 3.6))),
                         kit.when("LeftCellUp").then(
-                                kit.guarded("If LeftCellUp", rightAutoHiveUnderTheHiveToLWfParkClearOfThePartnerSDragParkAndItsTripUpToIt, 3.3,
-                                        kit.command("LaunchAll", 1),
-                                        kit.path("LEFT_AUTO_HIVE under the HIVE to WALL_FLOWER_STAGING", leftAutoHiveUnderTheHiveToWallFlowerStaging, 3.2),
-                                        kit.command("PickFlower", 4.5),
-                                        kit.path("WALL_FLOWER_STAGING to RIGHT_AUTO_HIVE", wallFlowerStagingToRightAutoHive, 2),
-                                        kit.firstOf("RIGHT up before 22 s, otherwise park, then fire at LEFT from the park if it is up",
-                                                kit.atMatchSeconds(22).then(
-                                                        kit.guarded("Timed out", rightAutoHiveUnderTheHiveToLWfParkClearOfThePartnerSDragParkAndItsTripUpToIt, 3.3,
-                                                                kit.path("RIGHT_AUTO_HIVE under the HIVE to L_WF_PARK (clear of the partner's DRAG_PARK and its trip up to it)", rightAutoHiveUnderTheHiveToLWfParkClearOfThePartnerSDragParkAndItsTripUpToIt, 3.3),
-                                                                kit.firstOf("LEFT up before 27.5 s, otherwise stay parked",
-                                                                        kit.atMatchSeconds(27.5),
-                                                                        kit.when("LeftCellUp").then(
-                                                                                kit.command("LaunchAllAimed", 4))))),
-                                                kit.when("RightCellUp").then(
-                                                        kit.guarded("If RightCellUp", rightAutoHiveUnderTheHiveToLWfParkClearOfThePartnerSDragParkAndItsTripUpToIt, 3.3,
-                                                                kit.command("LaunchAll", 1),
-                                                                kit.path("RIGHT_AUTO_HIVE under the HIVE to L_WF_PARK (clear of the partner's DRAG_PARK and its trip up to it)", rightAutoHiveUnderTheHiveToLWfParkClearOfThePartnerSDragParkAndItsTripUpToIt, 3.3),
-                                                                kit.firstOf("LEFT up before 27.5 s, otherwise stay parked",
-                                                                        kit.atMatchSeconds(27.5),
-                                                                        kit.when("LeftCellUp").then(
-                                                                                kit.command("LaunchAllAimed", 4))))))))));
+                                kit.command("LaunchAll", 1),
+                                kit.path("LEFT_AUTO_HIVE under the HIVE to WALL_FLOWER_STAGING", leftAutoHiveUnderTheHiveToWallFlowerStaging, 3.4),
+                                kit.command("PickFlower", 4.5),
+                                kit.path("WALL_FLOWER_STAGING to RIGHT_AUTO_HIVE", wallFlowerStagingToRightAutoHive, 2),
+                                kit.firstOf("RIGHT up before 22 s, otherwise park, then fire at LEFT from the park if it is up",
+                                        kit.atMatchSeconds(22).then(
+                                                kit.guarded("Timed out", lWfScoringWallBacksOffTheWallIntakeToTheAllianceWallToLeftAutoPark, 2,
+                                                        kit.path("RIGHT_AUTO_HIVE up between the HIVE's feet to L_WF_SCORING_WALL (intake first: fishing for TIP 2's spill)", rightAutoHiveUpBetweenTheHiveSFeetToLWfScoringWallIntakeFirstFishingForTip2SSpill, 3.3),
+                                                        kit.path("L_WF_SCORING_WALL backs off the wall, intake to the alliance wall, to LEFT_AUTO_PARK", lWfScoringWallBacksOffTheWallIntakeToTheAllianceWallToLeftAutoPark, 2),
+                                                        kit.firstOf("LEFT up before 27.5 s, otherwise stay parked",
+                                                                kit.atMatchSeconds(27.5),
+                                                                kit.when("LeftCellUp").then(
+                                                                        kit.command("LaunchAllAimed", 4))))),
+                                        kit.when("RightCellUp").then(
+                                                kit.guarded("If RightCellUp", lWfScoringWallBacksOffTheWallIntakeToTheAllianceWallToLeftAutoPark, 2,
+                                                        kit.command("LaunchAll", 1),
+                                                        kit.path("RIGHT_AUTO_HIVE up between the HIVE's feet to L_WF_SCORING_WALL (intake first: fishing for TIP 2's spill)", rightAutoHiveUpBetweenTheHiveSFeetToLWfScoringWallIntakeFirstFishingForTip2SSpill, 3.3),
+                                                        kit.path("L_WF_SCORING_WALL backs off the wall, intake to the alliance wall, to LEFT_AUTO_PARK", lWfScoringWallBacksOffTheWallIntakeToTheAllianceWallToLeftAutoPark, 2),
+                                                        kit.firstOf("LEFT up before 27.5 s, otherwise stay parked",
+                                                                kit.atMatchSeconds(27.5),
+                                                                kit.when("LeftCellUp").then(
+                                                                        kit.command("LaunchAllAimed", 4)))))))));
     }
 }

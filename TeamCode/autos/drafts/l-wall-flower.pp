@@ -183,20 +183,24 @@
       },
       "controlPoints": [
         {
-          "x": 59,
-          "y": 101.6
+          "x": 61,
+          "y": 100
         },
         {
-          "x": 65,
+          "x": 64.5,
           "y": 72
         },
         {
-          "x": 58.5,
-          "y": 38
+          "x": 65,
+          "y": 28
         },
         {
-          "x": 40,
-          "y": 34
+          "x": 52,
+          "y": 22
+        },
+        {
+          "x": 38,
+          "y": 47
         }
       ],
       "heading": {
@@ -258,84 +262,6 @@
       "name": "WALL_FLOWER_STAGING to RIGHT_AUTO_HIVE"
     },
     {
-      "id": "l-under-hive-park",
-      "color": "#4e79a7",
-      "name": "under hive park to LEFT_AUTO_PARK",
-      "locked": false,
-      "waitBeforeMs": 0,
-      "waitAfterMs": 0,
-      "waitBeforeName": "",
-      "waitAfterName": "",
-      "kind": "atomic",
-      "endPoint": {
-        "x": 17,
-        "y": 124
-      },
-      "controlPoints": [
-        {
-          "x": 58.5,
-          "y": 50
-        },
-        {
-          "x": 64.5,
-          "y": 80
-        },
-        {
-          "x": 63.5,
-          "y": 105
-        },
-        {
-          "x": 62,
-          "y": 124
-        },
-        {
-          "x": 40,
-          "y": 124
-        }
-      ],
-      "heading": {
-        "type": "piecewise",
-        "piecewiseHeading": {
-          "segments": [
-            {
-              "startProgress": 0,
-              "endProgress": 0.1,
-              "interpolationType": "linear",
-              "parameters": {
-                "startDeg": 96.1,
-                "endDeg": 90
-              }
-            },
-            {
-              "startProgress": 0.1,
-              "endProgress": 0.62,
-              "interpolationType": "constant",
-              "parameters": {
-                "degrees": 90
-              }
-            },
-            {
-              "startProgress": 0.62,
-              "endProgress": 0.86,
-              "interpolationType": "linear",
-              "parameters": {
-                "startDeg": 90,
-                "endDeg": 180
-              }
-            },
-            {
-              "startProgress": 0.86,
-              "endProgress": 1,
-              "interpolationType": "constant",
-              "parameters": {
-                "degrees": 180
-              }
-            }
-          ]
-        }
-      }
-    },
-    {
       "id": "l-link-left",
       "color": "#4e79a7",
       "name": "Link to LEFT_AUTO_HIVE",
@@ -373,27 +299,49 @@
     },
     {
       "kind": "atomic",
-      "id": "l-wf-park",
+      "id": "l-wf-up",
       "endPoint": {
-        "x": 9.5,
-        "y": 96
+        "x": 61.5,
+        "y": 131.0
       },
       "controlPoints": [
         {
-          "x": 58.5,
-          "y": 50
+          "x": 61.5,
+          "y": 45
         },
         {
-          "x": 64.5,
-          "y": 80
+          "x": 61.5,
+          "y": 100
+        }
+      ],
+      "heading": {
+        "type": "linear",
+        "startDeg": 96.1,
+        "endDeg": 90
+      },
+      "color": "#59a14f",
+      "locked": false,
+      "waitBeforeMs": 0,
+      "waitAfterMs": 0,
+      "waitBeforeName": "",
+      "waitAfterName": "",
+      "name": "RIGHT_AUTO_HIVE up between the HIVE's feet to L_WF_SCORING_WALL (intake first: fishing for TIP 2's spill)"
+    },
+    {
+      "kind": "atomic",
+      "id": "l-wf-park",
+      "endPoint": {
+        "x": 17,
+        "y": 124
+      },
+      "controlPoints": [
+        {
+          "x": 61,
+          "y": 122
         },
         {
-          "x": 60,
-          "y": 99
-        },
-        {
-          "x": 35,
-          "y": 97
+          "x": 45,
+          "y": 126.5
         }
       ],
       "heading": {
@@ -402,36 +350,19 @@
           "segments": [
             {
               "startProgress": 0,
-              "endProgress": 0.1,
-              "interpolationType": "linear",
-              "parameters": {
-                "startDeg": 96.1,
-                "endDeg": 90
-              }
-            },
-            {
-              "startProgress": 0.1,
-              "endProgress": 0.6,
-              "interpolationType": "constant",
-              "parameters": {
-                "degrees": 90
-              }
-            },
-            {
-              "startProgress": 0.6,
-              "endProgress": 0.9,
+              "endProgress": 0.35,
               "interpolationType": "linear",
               "parameters": {
                 "startDeg": 90,
-                "endDeg": 0
+                "endDeg": 180
               }
             },
             {
-              "startProgress": 0.9,
+              "startProgress": 0.35,
               "endProgress": 1,
               "interpolationType": "constant",
               "parameters": {
-                "degrees": 0
+                "degrees": 180
               }
             }
           ]
@@ -443,7 +374,7 @@
       "waitAfterMs": 0,
       "waitBeforeName": "",
       "waitAfterName": "",
-      "name": "RIGHT_AUTO_HIVE under the HIVE to L_WF_PARK (clear of the partner's DRAG_PARK and its trip up to it)"
+      "name": "L_WF_SCORING_WALL backs off the wall, intake to the alliance wall, to LEFT_AUTO_PARK"
     }
   ],
   "shapes": [
@@ -635,15 +566,15 @@
     },
     {
       "kind": "path",
-      "lineId": "l-under-hive-park"
-    },
-    {
-      "kind": "path",
       "lineId": "l-link-left"
     },
     {
       "kind": "path",
       "lineId": "link-3"
+    },
+    {
+      "kind": "path",
+      "lineId": "l-wf-up"
     },
     {
       "kind": "path",
@@ -740,20 +671,20 @@
         47.2,
         180
       ],
-      "L_WF_PARK": [
-        9.5,
-        96,
-        0
+      "L_WF_SCORING_WALL": [
+        61.5,
+        131.0,
+        90
       ]
     },
     "pathEnds": {
       "l-open": "LEFT_AUTO_HIVE",
-      "l-under-hive-park": "LEFT_AUTO_PARK",
       "l-rescue": "RIGHT_AUTO_FIX_TIP",
       "l-rescue-park": "LEFT_AUTO_PARK",
       "l-wf": "WALL_FLOWER_STAGING",
       "l-wf-exit": "RIGHT_AUTO_HIVE",
-      "l-wf-park": "L_WF_PARK"
+      "l-wf-up": "L_WF_SCORING_WALL",
+      "l-wf-park": "LEFT_AUTO_PARK"
     },
     "cards": [
       {
@@ -847,7 +778,13 @@
                     "matchClock": true,
                     "cards": [
                       {
-                        "id": "card-l-under-hive-park-timeout",
+                        "id": "card-l-under-hive-park-timeout-wf-up",
+                        "kind": "path",
+                        "lineId": "l-wf-up",
+                        "park": false
+                      },
+                      {
+                        "id": "card-l-under-hive-park-timeout-wf",
                         "kind": "path",
                         "lineId": "l-wf-park",
                         "park": true
@@ -891,7 +828,13 @@
                         "timeoutS": 1
                       },
                       {
-                        "id": "card-l-under-hive-park",
+                        "id": "card-l-under-hive-park-wf-up",
+                        "kind": "path",
+                        "lineId": "l-wf-up",
+                        "park": false
+                      },
+                      {
+                        "id": "card-l-under-hive-park-wf",
                         "kind": "path",
                         "lineId": "l-wf-park",
                         "park": true
