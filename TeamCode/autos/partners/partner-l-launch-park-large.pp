@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "timestamp": "2026-12-10T17:05:45.919Z",
+  "timestamp": "2026-12-10T21:50:00.000Z",
   "startPoint": {
     "x": 62.3,
     "y": 133.8,
@@ -103,8 +103,8 @@
     "strafeVelocity": 65,
     "aVelocity": 3.141592653589793,
     "kFriction": 0.1,
-    "rLength": 16.5,
-    "rWidth": 16.5,
+    "rLength": 18,
+    "rWidth": 18,
     "rForward": 0,
     "safetyMargin": 1,
     "maxVelocity": 50,
@@ -193,12 +193,12 @@
       {
         "id": "c-shoot-at",
         "kind": "firstOf",
-        "label": "Shoots at 7 s: waits on the start spot until then (TIP 1 surely in, LEFT up); the drive team may move it in INIT",
+        "label": "Launches at 7 s: waits on the start spot until then (TIP 1 surely in, LEFT up); set it to the partner's time",
         "rows": [
           {
             "afterMs": 7000,
             "matchClock": true,
-            "option": "Shoots at",
+            "option": "Launches at",
             "cards": []
           }
         ]
@@ -211,10 +211,10 @@
       {
         "id": "c-park-at",
         "kind": "firstOf",
-        "label": "Leaves to park at 23 s: sits on its start spot (a robot of 16.5 in or less fits beside our super FLOWER pick at -2 in); the drive team may move it in INIT",
+        "label": "Leaves to park at 10 s: off the start spot before R-RightUnderHive comes up under the HIVE (an 18 in robot does not fit beside the super pick; no later than 11 s); set it to the partner's time",
         "rows": [
           {
-            "afterMs": 23000,
+            "afterMs": 10000,
             "matchClock": true,
             "option": "Leaves at",
             "cards": []
@@ -263,6 +263,6 @@
     "teamSpots": [
       "LEFT_START"
     ],
-    "exportName": "L-ShootPark-Normal"
+    "exportName": "Partner-L-Launch-Park-Large"
   }
 }

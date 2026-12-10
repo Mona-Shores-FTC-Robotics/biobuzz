@@ -8,10 +8,6 @@ import com.pedropathing.math.Pose;
 import org.firstinspires.ftc.teamcode.localization.StartPosition;
 import org.firstinspires.ftc.teamcode.localization.StartPositions;
 import org.firstinspires.ftc.teamcode.opmodes.auto.generated.LNoCrossAuto;
-import org.firstinspires.ftc.teamcode.opmodes.auto.generated.LShootHideParkAuto;
-import org.firstinspires.ftc.teamcode.opmodes.auto.generated.LShootParkLargeAuto;
-import org.firstinspires.ftc.teamcode.opmodes.auto.generated.LShootParkNormalAuto;
-import org.firstinspires.ftc.teamcode.opmodes.auto.generated.LShootParkSmallAuto;
 import org.firstinspires.ftc.teamcode.opmodes.auto.generated.RNoCrossAuto;
 import org.firstinspires.ftc.teamcode.opmodes.auto.generated.RSoloAuto;
 import org.firstinspires.ftc.teamcode.opmodes.auto.generated.RSoloScoopAuto;
@@ -32,10 +28,6 @@ public class AutoStartPositionsTest {
         assertOnAStart("R-Solo-Scoop", RSoloScoopAuto.startPose(false));
         assertOnAStart("R-NoCross", RNoCrossAuto.startPose(false));
         assertOnAStart("L-NoCross", LNoCrossAuto.startPose(false));
-        assertOnAStart("L-ShootPark-Normal", LShootParkNormalAuto.startPose(false));
-        assertOnAStart("L-ShootPark-Large", LShootParkLargeAuto.startPose(false));
-        assertOnAStart("L-ShootPark-Small", LShootParkSmallAuto.startPose(false));
-        assertOnAStart("L-ShootHidePark", LShootHideParkAuto.startPose(false));
     }
 
     private static void assertOnAStart(String auto, Pose drawn) {

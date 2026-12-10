@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "timestamp": "2026-12-10T21:40:30.000Z",
+  "timestamp": "2026-12-10T21:50:00.000Z",
   "startPoint": {
     "x": 62.3,
     "y": 133.8,
@@ -9,29 +9,9 @@
   },
   "lines": [
     {
-      "id": "lshp-hide",
-      "color": "#f28e2b",
-      "name": "LEFT_START down under the HIVE to L_HIVE_HIDE",
-      "locked": false,
-      "waitBeforeMs": 0,
-      "waitAfterMs": 0,
-      "waitBeforeName": "",
-      "waitAfterName": "",
-      "kind": "atomic",
-      "endPoint": {
-        "x": 60.5,
-        "y": 80
-      },
-      "controlPoints": [],
-      "heading": {
-        "type": "constant",
-        "degrees": 270
-      }
-    },
-    {
-      "id": "lshp-park",
+      "id": "lsp-park",
       "color": "#76b7b2",
-      "name": "L_HIVE_HIDE up out from under the HIVE and across to L_WALL_PARK",
+      "name": "LEFT_START to L_WALL_PARK, bent clear of the SCORING FLOWER",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
@@ -44,11 +24,7 @@
       },
       "controlPoints": [
         {
-          "x": 60.5,
-          "y": 112
-        },
-        {
-          "x": 30,
+          "x": 56,
           "y": 118
         }
       ],
@@ -63,8 +39,8 @@
       "color": "#6b7280",
       "kind": "atomic",
       "endPoint": {
-        "x": 60.5,
-        "y": 80
+        "x": 62.3,
+        "y": 133.8
       },
       "controlPoints": [],
       "heading": {
@@ -73,9 +49,9 @@
       }
     },
     {
-      "id": "lshp-park-low",
+      "id": "lsp-park-low",
       "color": "#76b7b2",
-      "name": "L_HIVE_HIDE out from under the HIVE and across to L_WALL_PARK_LOW",
+      "name": "LEFT_START to L_WALL_PARK_LOW, bent clear of the SCORING FLOWER and of a robot parked high at LEFT_PARK",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
@@ -88,11 +64,15 @@
       },
       "controlPoints": [
         {
-          "x": 60,
-          "y": 98
+          "x": 54,
+          "y": 112
         },
         {
-          "x": 30,
+          "x": 32,
+          "y": 100
+        },
+        {
+          "x": 16,
           "y": 96
         }
       ],
@@ -106,11 +86,7 @@
   "sequence": [
     {
       "kind": "path",
-      "lineId": "lshp-hide"
-    },
-    {
-      "kind": "path",
-      "lineId": "lshp-park"
+      "lineId": "lsp-park"
     },
     {
       "kind": "path",
@@ -118,7 +94,7 @@
     },
     {
       "kind": "path",
-      "lineId": "lshp-park-low"
+      "lineId": "lsp-park-low"
     }
   ],
   "fieldPoints": [],
@@ -128,7 +104,7 @@
     "aVelocity": 3.141592653589793,
     "kFriction": 0.1,
     "rLength": 16.5,
-    "rWidth": 16.5,
+    "rWidth": 14,
     "rForward": 0,
     "safetyMargin": 1,
     "maxVelocity": 50,
@@ -202,17 +178,11 @@
         9.8,
         96,
         270
-      ],
-      "L_HIVE_HIDE": [
-        60.5,
-        80,
-        270
       ]
     },
     "pathEnds": {
-      "lshp-hide": "L_HIVE_HIDE",
-      "lshp-park": "L_WALL_PARK",
-      "lshp-park-low": "L_WALL_PARK_LOW"
+      "lsp-park": "L_WALL_PARK",
+      "lsp-park-low": "L_WALL_PARK_LOW"
     },
     "cards": [
       {
@@ -223,12 +193,12 @@
       {
         "id": "c-shoot-at",
         "kind": "firstOf",
-        "label": "Shoots at 7 s: waits on the start spot until then (TIP 1 surely in, LEFT up); the drive team may move it in INIT",
+        "label": "Launches at 7 s: waits on the start spot until then (TIP 1 surely in, LEFT up); set it to the partner's time",
         "rows": [
           {
             "afterMs": 7000,
             "matchClock": true,
-            "option": "Shoots at",
+            "option": "Launches at",
             "cards": []
           }
         ]
@@ -239,18 +209,12 @@
         "name": "LaunchAllAimed"
       },
       {
-        "id": "c-hide",
-        "kind": "path",
-        "lineId": "lshp-hide",
-        "park": false
-      },
-      {
         "id": "c-park-at",
         "kind": "firstOf",
-        "label": "Leaves to park at 27 s: sits under the HIVE until then; the drive team may move it in INIT",
+        "label": "Leaves to park at 23 s: sits on its start spot (a robot 14 in wide fits beside our super FLOWER pick, centred or at -2 in); set it to the partner's time",
         "rows": [
           {
-            "afterMs": 27000,
+            "afterMs": 23000,
             "matchClock": true,
             "option": "Leaves at",
             "cards": []
@@ -271,7 +235,7 @@
               {
                 "id": "c-park",
                 "kind": "path",
-                "lineId": "lshp-park",
+                "lineId": "lsp-park",
                 "park": true
               }
             ]
@@ -283,7 +247,7 @@
               {
                 "id": "c-park-low",
                 "kind": "path",
-                "lineId": "lshp-park-low",
+                "lineId": "lsp-park-low",
                 "park": true
               }
             ]
@@ -299,6 +263,6 @@
     "teamSpots": [
       "LEFT_START"
     ],
-    "exportName": "L-ShootHidePark"
+    "exportName": "Partner-L-Launch-Park-Small"
   }
 }
