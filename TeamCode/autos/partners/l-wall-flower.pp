@@ -9,6 +9,32 @@
   },
   "lines": [
     {
+      "id": "l-catch",
+      "color": "#59a14f",
+      "name": "LEFT_START to NECTAR_LEFT_CATCH, intake to the human player",
+      "locked": false,
+      "waitBeforeMs": 0,
+      "waitAfterMs": 0,
+      "waitBeforeName": "",
+      "waitAfterName": "",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 40.2,
+        "y": 120.8
+      },
+      "controlPoints": [
+        {
+          "x": 55,
+          "y": 124
+        }
+      ],
+      "heading": {
+        "type": "linear",
+        "startDeg": 270,
+        "endDeg": 215
+      }
+    },
+    {
       "id": "l-rescue",
       "color": "#4e79a7",
       "name": "under the HIVE to RIGHT_AUTO_FIX_TIP",
@@ -156,7 +182,7 @@
     {
       "id": "l-wf",
       "color": "#59a14f",
-      "name": "LEFT_AUTO_HIVE under the HIVE to WALL_FLOWER_STAGING",
+      "name": "NECTAR_LEFT_CATCH under the HIVE to WALL_FLOWER_STAGING",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
@@ -169,12 +195,12 @@
       },
       "controlPoints": [
         {
-          "x": 62.3,
-          "y": 119.6341209421491
+          "x": 60,
+          "y": 117
         },
         {
-          "x": 61.335602706771006,
-          "y": 96.13588522137523
+          "x": 62,
+          "y": 96
         },
         {
           "x": 64.58987773386968,
@@ -194,21 +220,33 @@
         }
       ],
       "heading": {
-        "type": "tangential",
-        "startDeg": 270,
-        "endDeg": 180,
-        "degrees": 0,
-        "reverse": false,
+        "type": "piecewise",
         "piecewiseHeading": {
           "segments": [
             {
               "startProgress": 0,
+              "endProgress": 0.15,
+              "interpolationType": "linear",
+              "parameters": {
+                "startDeg": 215,
+                "endDeg": 270
+              }
+            },
+            {
+              "startProgress": 0.15,
+              "endProgress": 0.6,
+              "interpolationType": "constant",
+              "parameters": {
+                "degrees": 270
+              }
+            },
+            {
+              "startProgress": 0.6,
               "endProgress": 1,
               "interpolationType": "linear",
-              "reversed": false,
               "parameters": {
-                "startDeg": 0,
-                "endDeg": 0
+                "startDeg": 270,
+                "endDeg": 180
               }
             }
           ]
@@ -434,6 +472,27 @@
       "waitBeforeName": "",
       "waitAfterName": "",
       "name": "to LEFT_PARK"
+    },
+    {
+      "id": "l-catch-park",
+      "color": "#59a14f",
+      "name": "NECTAR_LEFT_CATCH to LEFT_PARK (nose first)",
+      "locked": false,
+      "waitBeforeMs": 0,
+      "waitAfterMs": 0,
+      "waitBeforeName": "",
+      "waitAfterName": "",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 14.5,
+        "y": 120
+      },
+      "controlPoints": [],
+      "heading": {
+        "type": "linear",
+        "startDeg": 215,
+        "endDeg": 180
+      }
     }
   ],
   "shapes": [
@@ -601,6 +660,10 @@
   "sequence": [
     {
       "kind": "path",
+      "lineId": "l-catch"
+    },
+    {
+      "kind": "path",
       "lineId": "l-rescue"
     },
     {
@@ -642,6 +705,10 @@
     {
       "kind": "path",
       "lineId": "line-mxhz2onl-ymxg1b"
+    },
+    {
+      "kind": "path",
+      "lineId": "l-catch-park"
     }
   ],
   "fieldPoints": [],
@@ -679,7 +746,9 @@
         "LaunchOne",
         "SpinUp",
         "PickFlower",
-        "GardenGather"
+        "GardenGather",
+        "CallNectar",
+        "CatchNectar"
       ],
       "conditions": [
         "Empty",
@@ -689,7 +758,8 @@
         "CellUp",
         "Tip",
         "CameraBlind",
-        "Always"
+        "Always",
+        "NectarIn"
       ],
       "events": [
         "Tip"
@@ -748,6 +818,11 @@
         14.5,
         120,
         0
+      ],
+      "NECTAR_LEFT_CATCH": [
+        40.2,
+        120.8,
+        215
       ]
     },
     "pathEnds": {
@@ -758,7 +833,9 @@
       "line-mxhz0sqe-26kxu1": "LEFT_SWEEP",
       "line-mxhz2onl-ymxg1b": "LEFT_PARK",
       "line-mxhz2onn-vclz7p": "LEFT_PARK",
-      "line-mxhz2onn-0e2swo": "LEFT_PARK"
+      "line-mxhz2onn-0e2swo": "LEFT_PARK",
+      "l-catch": "NECTAR_LEFT_CATCH",
+      "l-catch-park": "LEFT_PARK"
     },
     "cards": [
       {
@@ -769,7 +846,7 @@
       {
         "id": "L-wait-left",
         "kind": "firstOf",
-        "label": "LEFT up before 10 s, otherwise cross under the HIVE, fire at RIGHT, and park",
+        "label": "LEFT up before 10 s (TIP 1 seen from LEFT_START), otherwise cross under the HIVE, fire at RIGHT, and park",
         "rows": [
           {
             "afterMs": 10000,
@@ -813,10 +890,38 @@
             ],
             "cards": [
               {
+                "id": "L-call",
+                "kind": "action",
+                "name": "CallNectar"
+              },
+              {
+                "id": "card-l-catch",
+                "kind": "path",
+                "lineId": "l-catch",
+                "park": false
+              },
+              {
+                "id": "L-catch",
+                "kind": "firstOf",
+                "label": "NECTAR in? (rolled after TIP 1, at most 2.5 s)",
+                "alongside": "CatchNectar",
+                "rows": [
+                  {
+                    "when": [
+                      "NectarIn"
+                    ],
+                    "cards": []
+                  },
+                  {
+                    "afterMs": 2500,
+                    "cards": []
+                  }
+                ]
+              },
+              {
                 "id": "L-launch-preloads",
                 "kind": "action",
-                "name": "LaunchAll",
-                "timeoutS": 1
+                "name": "LaunchAllAimed"
               },
               {
                 "id": "card-l-wf",
@@ -944,12 +1049,14 @@
     "parkFrom": {
       "card-l-rescue": "l-rescue-park",
       "card-l-wf": "line-mxhz2onn-vclz7p",
-      "card-l-wf-exit": "line-mxhz2onn-0e2swo"
+      "card-l-wf-exit": "line-mxhz2onn-0e2swo",
+      "card-l-catch": "l-catch-park"
     },
     "teamSpots": [
       "LEFT_AUTO_HIVE",
       "LEFT_PARK",
       "LEFT_START",
+      "NECTAR_LEFT_CATCH",
       "RIGHT_AUTO_FIX_TIP",
       "RIGHT_AUTO_HIVE"
     ],

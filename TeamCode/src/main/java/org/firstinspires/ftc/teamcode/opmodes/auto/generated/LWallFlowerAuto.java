@@ -24,10 +24,10 @@ public final class LWallFlowerAuto {
     public static final String SAVED = "12-10|3:11PM";
 
     /** Registered robot commands this Auto uses; checked when the OpMode initialises. */
-    public static final String[] COMMANDS = {"LaunchAll", "LaunchAllAimed", "PickFlower", "SpinUp"};
+    public static final String[] COMMANDS = {"CallNectar", "CatchNectar", "LaunchAll", "LaunchAllAimed", "PickFlower", "SpinUp"};
 
     /** Registered robot triggers this Auto uses; checked when the OpMode initialises. */
-    public static final String[] TRIGGERS = {"LeftCellUp", "RightCellUp"};
+    public static final String[] TRIGGERS = {"LeftCellUp", "NectarIn", "RightCellUp"};
 
     /** The alliance the Auto was drawn for ("RED" or "BLUE"); the other alliance runs it rotated half a turn about the field centre. */
     public static final String DRAWN_FOR = "RED";
@@ -55,6 +55,7 @@ public final class LWallFlowerAuto {
         Pose right50 = p.of(59.9, 14.1, 90);
         Pose leftSweep = p.of(61.9, 131.2, 90);
         Pose leftPark = p.of(14.5, 120, 0);
+        Pose nectarLeftCatch = p.of(40.2, 120.8, 215);
 
         // Other poses the paths need (control points, unnamed endpoints).
         Pose underTheHiveToRightAutoFixTipControl1 = p.of(59, 101.6, 0);
@@ -71,12 +72,18 @@ public final class LWallFlowerAuto {
         Pose rescueParkToLeftAutoParkSegment2Start = p.of(14.5, 120, 90);
         Pose rescueParkToLeftAutoParkSegment2End = p.of(14.5, 120, 180);
         Pose rescueParkToLeftAutoParkSegment3Heading = p.of(14.5, 120, 180);
-        Pose leftAutoHiveUnderTheHiveToWallFlowerStagingControl1 = p.of(62.3, 119.6341, 0);
-        Pose leftAutoHiveUnderTheHiveToWallFlowerStagingControl2 = p.of(61.3356, 96.1359, 0);
-        Pose leftAutoHiveUnderTheHiveToWallFlowerStagingControl3 = p.of(64.5899, 68.7466, 0);
-        Pose leftAutoHiveUnderTheHiveToWallFlowerStagingControl4 = p.of(70.5089, 8.2713, 0);
-        Pose leftAutoHiveUnderTheHiveToWallFlowerStagingControl5 = p.of(49.0493, 30.0254, 0);
-        Pose leftAutoHiveUnderTheHiveToWallFlowerStagingControl6 = p.of(36.4238, 47.3085, 0);
+        Pose leftStartToNectarLeftCatchIntakeToTheHumanPlayerControl1 = p.of(55, 124, 0);
+        Pose nectarLeftCatchToLeftParkNoseFirst = p.of(14.5, 120, 180);
+        Pose nectarLeftCatchUnderTheHiveToWallFlowerStagingControl1 = p.of(60, 117, 0);
+        Pose nectarLeftCatchUnderTheHiveToWallFlowerStagingControl2 = p.of(62, 96, 0);
+        Pose nectarLeftCatchUnderTheHiveToWallFlowerStagingControl3 = p.of(64.5899, 68.7466, 0);
+        Pose nectarLeftCatchUnderTheHiveToWallFlowerStagingControl4 = p.of(70.5089, 8.2713, 0);
+        Pose nectarLeftCatchUnderTheHiveToWallFlowerStagingControl5 = p.of(49.0493, 30.0254, 0);
+        Pose nectarLeftCatchUnderTheHiveToWallFlowerStagingControl6 = p.of(36.4238, 47.3085, 0);
+        Pose nectarLeftCatchUnderTheHiveToWallFlowerStagingSegment1Start = p.of(23.1, 47.2, 215);
+        Pose nectarLeftCatchUnderTheHiveToWallFlowerStagingSegment1End = p.of(23.1, 47.2, 270);
+        Pose nectarLeftCatchUnderTheHiveToWallFlowerStagingSegment2Heading = p.of(23.1, 47.2, 270);
+        Pose nectarLeftCatchUnderTheHiveToWallFlowerStagingSegment3Start = p.of(23.1, 47.2, 270);
         Pose toRight50Control1 = p.of(36, 30, 0);
         Pose right50ParkControl1 = p.of(60.7935, 37.2692, 0);
         Pose right50ParkControl2 = p.of(65.3274, 69.6761, 0);
@@ -94,7 +101,9 @@ public final class LWallFlowerAuto {
         // Paths, written as the stock Visualizer export writes them.
         Path underTheHiveToRightAutoFixTip = Paths.curve(leftStart, underTheHiveToRightAutoFixTipControl1, underTheHiveToRightAutoFixTipControl2, underTheHiveToRightAutoFixTipControl3, rightAutoFixTip).heading(Interpolator.piecewise().until(0.79, Interpolator.constant(underTheHiveToRightAutoFixTipSegment1Heading)).until(0.885, Interpolator.linear(underTheHiveToRightAutoFixTipSegment2Start, rightAutoFixTip)).until(1, Interpolator.constant(rightAutoFixTip)));
         Path rescueParkToLeftAutoPark = Paths.curve(rightAutoFixTip, rescueParkToLeftAutoParkControl1, rescueParkToLeftAutoParkControl2, rescueParkToLeftAutoParkControl3, rescueParkToLeftAutoParkControl4, rescueParkToLeftAutoParkControl5, leftPark).heading(Interpolator.piecewise().until(0.62, Interpolator.constant(rescueParkToLeftAutoParkSegment1Heading)).until(0.86, Interpolator.linear(rescueParkToLeftAutoParkSegment2Start, rescueParkToLeftAutoParkSegment2End)).until(1, Interpolator.constant(rescueParkToLeftAutoParkSegment3Heading)));
-        Path leftAutoHiveUnderTheHiveToWallFlowerStaging = Paths.curve(leftStart, leftAutoHiveUnderTheHiveToWallFlowerStagingControl1, leftAutoHiveUnderTheHiveToWallFlowerStagingControl2, leftAutoHiveUnderTheHiveToWallFlowerStagingControl3, leftAutoHiveUnderTheHiveToWallFlowerStagingControl4, leftAutoHiveUnderTheHiveToWallFlowerStagingControl5, leftAutoHiveUnderTheHiveToWallFlowerStagingControl6, wallFlowerStaging).tangent();
+        Path leftStartToNectarLeftCatchIntakeToTheHumanPlayer = Paths.curve(leftStart, leftStartToNectarLeftCatchIntakeToTheHumanPlayerControl1, nectarLeftCatch).linear(leftStart, nectarLeftCatch);
+        Path nectarLeftCatchToLeftParkNoseFirstPath = Paths.line(nectarLeftCatch, nectarLeftCatchToLeftParkNoseFirst).linear(nectarLeftCatch, nectarLeftCatchToLeftParkNoseFirst);
+        Path nectarLeftCatchUnderTheHiveToWallFlowerStaging = Paths.curve(nectarLeftCatch, nectarLeftCatchUnderTheHiveToWallFlowerStagingControl1, nectarLeftCatchUnderTheHiveToWallFlowerStagingControl2, nectarLeftCatchUnderTheHiveToWallFlowerStagingControl3, nectarLeftCatchUnderTheHiveToWallFlowerStagingControl4, nectarLeftCatchUnderTheHiveToWallFlowerStagingControl5, nectarLeftCatchUnderTheHiveToWallFlowerStagingControl6, wallFlowerStaging).heading(Interpolator.piecewise().until(0.15, Interpolator.linear(nectarLeftCatchUnderTheHiveToWallFlowerStagingSegment1Start, nectarLeftCatchUnderTheHiveToWallFlowerStagingSegment1End)).until(0.6, Interpolator.constant(nectarLeftCatchUnderTheHiveToWallFlowerStagingSegment2Heading)).until(1, Interpolator.linear(nectarLeftCatchUnderTheHiveToWallFlowerStagingSegment3Start, wallFlowerStaging)));
         Path wallFlowerStagingPark = Paths.line(wallFlowerStaging, leftPark).linear(wallFlowerStaging, leftPark);
         Path toRight50 = Paths.curve(wallFlowerStaging, toRight50Control1, right50).linear(wallFlowerStaging, right50);
         Path right50Park = Paths.curve(right50, right50ParkControl1, right50ParkControl2, right50ParkControl3, right50ParkControl4, right50ParkControl5, leftPark).tangent();
@@ -103,7 +112,7 @@ public final class LWallFlowerAuto {
 
         return kit.sequence(
                 kit.command("SpinUp"),
-                kit.firstOf("LEFT up before 10 s, otherwise cross under the HIVE, fire at RIGHT, and park",
+                kit.firstOf("LEFT up before 10 s (TIP 1 seen from LEFT_START), otherwise cross under the HIVE, fire at RIGHT, and park",
                         kit.atMatchSeconds(10).then(
                                 kit.guarded("Timed out", rescueParkToLeftAutoPark, 3.7,
                                         kit.path("under the HIVE to RIGHT_AUTO_FIX_TIP", underTheHiveToRightAutoFixTip, 3.9, rescueParkToLeftAutoPark, 3.7),
@@ -113,8 +122,13 @@ public final class LWallFlowerAuto {
                                         kit.path("rescue park to LEFT_AUTO_PARK", rescueParkToLeftAutoPark, 3.7))),
                         kit.when("LeftCellUp").then(
                                 kit.guarded("If LeftCellUp", right50Park, 3.9,
-                                        kit.command("LaunchAll", 1),
-                                        kit.path("LEFT_AUTO_HIVE under the HIVE to WALL_FLOWER_STAGING", leftAutoHiveUnderTheHiveToWallFlowerStaging, 3.8, wallFlowerStagingPark, 2.5),
+                                        kit.command("CallNectar"),
+                                        kit.path("LEFT_START to NECTAR_LEFT_CATCH, intake to the human player", leftStartToNectarLeftCatchIntakeToTheHumanPlayer, 1.5, nectarLeftCatchToLeftParkNoseFirstPath, 1.5),
+                                        kit.firstOf("NECTAR in? (rolled after TIP 1, at most 2.5 s)", kit.command("CatchNectar"),
+                                                kit.when("NectarIn"),
+                                                kit.afterMs(2500)),
+                                        kit.commandAwayFromPark("LaunchAllAimed"),
+                                        kit.path("NECTAR_LEFT_CATCH under the HIVE to WALL_FLOWER_STAGING", nectarLeftCatchUnderTheHiveToWallFlowerStaging, 3.6, wallFlowerStagingPark, 2.5),
                                         kit.command("PickFlower", 4.5),
                                         kit.path("to RIGHT_50", toRight50, 2, right50Park, 3.9),
                                         kit.firstOf("RIGHT up before 22 s, otherwise park, then fire at LEFT from the park if it is up",
