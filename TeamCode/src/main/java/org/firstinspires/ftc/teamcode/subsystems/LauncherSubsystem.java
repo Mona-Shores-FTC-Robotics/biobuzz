@@ -15,6 +15,7 @@ import org.firstinspires.ftc.teamcode.util.WheelSpeed;
 
 import java.util.Locale;
 import java.util.function.BooleanSupplier;
+import java.util.function.DoubleSupplier;
 
 /**
  * The launcher: two flywheels, left and right, held at one commanded speed. The first edition,
@@ -298,6 +299,34 @@ public class LauncherSubsystem implements Subsystem {
         return byRange(rangeIn, nectarBoost());
     }
 
+    /**
+     * The side-aim boost, ticks per second: added to whatever speed the wheels are asked to hold while the turret's
+     * aimed angle (the angle it is holding, {@code TurretSubsystem.targetDegrees()}, counted from the robot's forward)
+     * is more than {@link #sideAimAboveDeg} either side of forward. Every launch speed gets it, the TeleOp's and the
+     * Auto's, the NECTAR boost on top. <b>0 is off</b>, the shared value; a robot that shoots short to the side gets a
+     * {@code RobotDifferences} line (19429's, 10 Dec 2026). Read every loop, so a Panels edit applies at once. NaN or
+     * below 0 counts as 0, capped at {@link #MAX_NECTAR_BOOST_TPS} ({@link #sideAimBoost(double)}).
+     */
+    public static double sideAimBoostTicksPerSecond = 0.0;
+
+    /** How far either side of forward the turret's aim must be, degrees, before {@link #sideAimBoostTicksPerSecond} applies. */
+    public static double sideAimAboveDeg = 40.0;
+
+    /**
+     * {@link #sideAimBoostTicksPerSecond} for a turret aimed {@code aimDeg} from forward (wrapped to ±180): the boost
+     * when strictly more than {@link #sideAimAboveDeg} either side, else 0. 0 for a NaN aim (not holding) or a NaN
+     * threshold. Pure.
+     */
+    public static double sideAimBoost(double aimDeg) {
+        double boost = sideAimBoostTicksPerSecond;
+        if (!(boost > 0.0) || Double.isNaN(aimDeg) || Double.isInfinite(aimDeg) || Double.isNaN(sideAimAboveDeg)) {
+            return 0.0;
+        }
+        double wrapped = ((aimDeg % 360.0) + 540.0) % 360.0 - 180.0;
+        if (!(Math.abs(wrapped) > sideAimAboveDeg)) return 0.0;
+        return Math.min(boost, MAX_NECTAR_BOOST_TPS);
+    }
+
     /** The boost rows' answer at {@code rangeIn}, or {@code flat} where they give none; 0 while {@code flat} is. */
     private static double byRange(double rangeIn, double flat) {
         if (!(flat > 0.0)) return 0.0;
@@ -494,6 +523,10 @@ public class LauncherSubsystem implements Subsystem {
     private BeamBreak throatBeam;
     /** Whether the feed gate is open, so a dip may be a shot ({@link #countShotsWhile}). */
     private BooleanSupplier gateOpen;
+    /** The turret's aimed angle from forward, degrees, NaN when not aiming ({@link #boostSideAimsBy}); null: no side-aim boost. */
+    private DoubleSupplier turretAim;
+    /** {@link #sideAimBoost(double)} as the latest {@link #update()} found it, ticks per second. */
+    private double sideAimBoostTps;
     private final LauncherResponse response = new LauncherResponse();
     /** The last update ran the SPINNING branch (not idle, not reversing): a new one starts a spin-up measurement. */
     private boolean measuring;
@@ -575,6 +608,19 @@ public class LauncherSubsystem implements Subsystem {
      */
     public void countShotsWhile(BooleanSupplier gateOpen) {
         this.gateOpen = gateOpen;
+    }
+
+    /**
+     * Add {@link #sideAimBoostTicksPerSecond} while {@code aimDeg} (the turret's aimed angle from the robot's forward,
+     * NaN when it aims nowhere) is past {@link #sideAimAboveDeg}. Wired once by {@code Robot} to the turret.
+     */
+    public void boostSideAimsBy(DoubleSupplier aimDeg) {
+        this.turretAim = aimDeg;
+    }
+
+    /** The side-aim boost in force, ticks per second (0 when the aim is within {@link #sideAimAboveDeg}), for the log. */
+    public double sideAimBoostTicksPerSecond() {
+        return sideAimBoostTps;
     }
 
     /**
@@ -781,7 +827,7 @@ public class LauncherSubsystem implements Subsystem {
     }
 
     private double common() {
-        return Double.isNaN(heldTicksPerSecond) ? targetTicksPerSecond : heldTicksPerSecond;
+        return (Double.isNaN(heldTicksPerSecond) ? targetTicksPerSecond : heldTicksPerSecond) + sideAimBoostTps;
     }
 
     /** The left wheel's own target: the common target plus its trim, never below zero. */
@@ -934,6 +980,12 @@ public class LauncherSubsystem implements Subsystem {
     public void update() {
         long now = System.nanoTime();
         applyGains(now);
+        // The side-aim boost going on or off is smaller than the tolerance, so at-speed starts over, as for the NECTAR boost.
+        double sideBoost = turretAim == null ? 0.0 : sideAimBoost(turretAim.getAsDouble());
+        if (sideBoost != sideAimBoostTps) {
+            sideAimBoostTps = sideBoost;
+            rearmAtSpeed();
+        }
         double leftTarget = leftTarget();
         double rightTarget = rightTarget();
 

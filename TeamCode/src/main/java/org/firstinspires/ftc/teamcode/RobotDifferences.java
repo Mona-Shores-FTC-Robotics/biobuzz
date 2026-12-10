@@ -302,6 +302,10 @@ public final class RobotDifferences {
                         + " out twice, spitting a ball out of the intake; with the gate beam behind the gate a"
                         + " stuck feed now feeds on to its set time and nothing reverses",
                 () -> IntakeSubsystem.clearFeedJam = false);
+        differs(RobotIdentity.TEAM_19429,
+                "Side shots go short: the launch wheels 50 ticks/s faster while the turret is aimed more than 40"
+                        + " degrees from forward (mentor, 10 Dec 2026); tune in Panels",
+                () -> LauncherSubsystem.sideAimBoostTicksPerSecond = 50.0);
 
         // ---------------------------------------------------------------- 20245 (Ultraviolet)
         // The shared values were mostly measured on 20245.

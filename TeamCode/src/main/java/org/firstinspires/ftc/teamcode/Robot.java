@@ -152,6 +152,9 @@ public class Robot {
         drive.holdStillFixesWhile(() -> feedGate.state() == FeedGateSubsystem.State.FEEDING);
         // After the drive and the hive: an aim this loop uses this loop's pose and HIVE state.
         turret = new TurretSubsystem(hardwareMap);
+        // A side aim may get a faster launch (LauncherSubsystem.sideAimBoostTicksPerSecond). The turret updates after
+        // the launcher, so this is last loop's aim.
+        launcher.boostSideAimsBy(turret::targetDegrees);
         indicator = new IndicatorSubsystem(hardwareMap);
         colorSensor = new ColorSensorSubsystem(hardwareMap, launcher, intake, prefeed, feeder);
         // The intake holds the last piece in once the lane is full (IntakeSubsystem.holdWhenFull).
