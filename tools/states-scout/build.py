@@ -67,7 +67,7 @@ ARCHETYPES = {
         'auto': 'R-Solo (with #759), else R-NoCross', 'weStart': 'RIGHT_START',
         'init': ['R-Solo: nothing to set',
                  'R-NoCross: if no TIP 2: CROSS AND FIX IT (36 pts, no contact beside a LEAVE-PARK partner)',
-                 'Endgame: PARK FIRST (their park is our SWARM)'],
+                 'Endgame (R-NoCross only; R-Solo has none): PARK FIRST (their park is our SWARM)'],
         'ask': [ASK_SIDE, ASK_LEAVE, ASK_PARK],
         'sim': 'R-Solo 36 pts, 0 contacts (with #759). R-NoCross on CROSS AND FIX IT 36 pts, no contact.',
         'watch': 'SWARM needs their LEAVE and PARK too.'},
@@ -75,7 +75,7 @@ ARCHETYPES = {
         'label': 'STILL', 'standIn': 'partner-still (corner)',
         'auto': 'R-Solo or R-NoCross', 'weStart': 'RIGHT_START',
         'init': ['R-NoCross: if no TIP 2: CROSS AND FIX IT (28 pts, no contact beside a partner in the corner)',
-                 'Endgame: PARK FIRST'],
+                 'Endgame (R-NoCross only; R-Solo has none): PARK FIRST'],
         'ask': ['Do you have an Auto at all?', 'If you won\'t move, sit in the corner past the LOADING ZONE tape.'],
         'sim': 'In the corner: R-NoCross on CROSS AND FIX IT 28 pts, no contact.',
         'watch': 'A partner may not sit still in the LOADING ZONE at States (mentor, 28 Nov 2026): it sits in the corner.'},
@@ -99,8 +99,7 @@ PLANS = {
         'auto': 'R-Solo', 'weStart': 'RIGHT_START',
         'init': ['Partner starts LEFT, is off its start by 8 s, does not stop along the scoring-table wall, and parks in the corner at the scoring-table end of the LOADING ZONE',
                  'They must not park at the HIVE end of the LOADING ZONE: R-Solo parks there (RIGHT_PARK_WALL, since #763) and our human player rolls the NECTAR from there. One that must: note it and tell the mentor',
-                 'R-Solo: nothing else to set',
-                 'Endgame: PARK FIRST (quals); TIPS FIRST in playoffs only if our shots land'],
+                 'R-Solo: nothing else to set (no Endgame row: it always runs TIPS FIRST)'],
         'ask': [ASK_LEFT, ASK_LEAVE, ASK_PARK],
         'sim': ('Fruitport calibration, 120 seeds, NECTAR ON: 2 TIPs in 120 of 120 beside a partner parked at the top of the LOADING ZONE by 3 s or still in the corner, '
                 '0 contacts, the NECTAR caught. Why the ask: a partner still on its start after 8 s is hit at about 11 s; one parked at the zone\'s HIVE end is hit at about 25.6 s, '
