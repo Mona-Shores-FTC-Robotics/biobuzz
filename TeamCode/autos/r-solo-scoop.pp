@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "timestamp": "2026-12-09T23:31:48.000Z",
+  "timestamp": "2026-12-10T00:01:01.000Z",
   "startPoint": {
     "x": 55.6,
     "y": 7.7,
@@ -4006,140 +4006,32 @@
                 "park": false
               },
               {
-                "id": "c-122",
-                "kind": "firstOf",
-                "label": "RIGHT up? (TIP 2 in: the camera has 0.6 s to see it)",
-                "rows": [
-                  {
-                    "when": [
-                      "RightCellUp"
-                    ],
-                    "cards": [
-                      {
-                        "id": "c-102",
-                        "kind": "action",
-                        "name": "LaunchAllAimed"
-                      },
-                      {
-                        "id": "c-105",
-                        "kind": "path",
-                        "lineId": "l-104",
-                        "park": false
-                      },
-                      {
-                        "id": "c-107",
-                        "kind": "path",
-                        "lineId": "l-106",
-                        "park": false
-                      },
-                      {
-                        "id": "c-108",
-                        "kind": "action",
-                        "name": "LaunchAllAimed"
-                      },
-                      {
-                        "id": "c-110",
-                        "kind": "path",
-                        "lineId": "l-109",
-                        "park": true
-                      }
-                    ]
-                  },
-                  {
-                    "afterMs": 600,
-                    "cards": [
-                      {
-                        "id": "c-scoop-blind-1",
-                        "kind": "firstOf",
-                        "label": "No camera at all? Then go on; else TIP 2 is short: the GARDEN load back to LEFT",
-                        "rows": [
-                          {
-                            "when": [
-                              "CameraBlind"
-                            ],
-                            "cards": [
-                              {
-                                "id": "c-94",
-                                "kind": "action",
-                                "name": "LaunchAllAimed"
-                              },
-                              {
-                                "id": "c-96",
-                                "kind": "path",
-                                "lineId": "l-95",
-                                "park": false
-                              },
-                              {
-                                "id": "c-98",
-                                "kind": "path",
-                                "lineId": "l-97",
-                                "park": false
-                              },
-                              {
-                                "id": "c-99",
-                                "kind": "action",
-                                "name": "LaunchAllAimed"
-                              },
-                              {
-                                "id": "c-101",
-                                "kind": "path",
-                                "lineId": "l-100",
-                                "park": true
-                              }
-                            ]
-                          },
-                          {
-                            "afterMs": 20,
-                            "cards": [
-                              {
-                                "id": "c-113",
-                                "kind": "path",
-                                "lineId": "l-112",
-                                "park": false
-                              },
-                              {
-                                "id": "c-120",
-                                "kind": "firstOf",
-                                "label": "LEFT still up?",
-                                "rows": [
-                                  {
-                                    "when": [
-                                      "CellUp"
-                                    ],
-                                    "cards": [
-                                      {
-                                        "id": "c-114",
-                                        "kind": "action",
-                                        "name": "LaunchAllAimed"
-                                      },
-                                      {
-                                        "id": "c-116",
-                                        "kind": "path",
-                                        "lineId": "l-115",
-                                        "park": true
-                                      }
-                                    ]
-                                  },
-                                  {
-                                    "afterMs": 750,
-                                    "cards": [
-                                      {
-                                        "id": "c-119",
-                                        "kind": "path",
-                                        "lineId": "l-118",
-                                        "park": true
-                                      }
-                                    ]
-                                  }
-                                ]
-                              }
-                            ]
-                          }
-                        ]
-                      }
-                    ]
-                  }
-                ]
+                "id": "c-102",
+                "kind": "action",
+                "name": "LaunchAllAimed"
+              },
+              {
+                "id": "c-105",
+                "kind": "path",
+                "lineId": "l-104",
+                "park": false
+              },
+              {
+                "id": "c-107",
+                "kind": "path",
+                "lineId": "l-106",
+                "park": false
+              },
+              {
+                "id": "c-108",
+                "kind": "action",
+                "name": "LaunchAllAimed"
+              },
+              {
+                "id": "c-110",
+                "kind": "path",
+                "lineId": "l-109",
+                "park": true
               }
             ]
           },
@@ -4165,140 +4057,32 @@
                 "park": false
               },
               {
-                "id": "c-152",
-                "kind": "firstOf",
-                "label": "RIGHT up? (TIP 2 in: the camera has 0.6 s to see it)",
-                "rows": [
-                  {
-                    "when": [
-                      "RightCellUp"
-                    ],
-                    "cards": [
-                      {
-                        "id": "c-132",
-                        "kind": "action",
-                        "name": "LaunchAllAimed"
-                      },
-                      {
-                        "id": "c-135",
-                        "kind": "path",
-                        "lineId": "l-134",
-                        "park": false
-                      },
-                      {
-                        "id": "c-137",
-                        "kind": "path",
-                        "lineId": "l-136",
-                        "park": false
-                      },
-                      {
-                        "id": "c-138",
-                        "kind": "action",
-                        "name": "LaunchAllAimed"
-                      },
-                      {
-                        "id": "c-140",
-                        "kind": "path",
-                        "lineId": "l-139",
-                        "park": true
-                      }
-                    ]
-                  },
-                  {
-                    "afterMs": 600,
-                    "cards": [
-                      {
-                        "id": "c-scoop-blind-2",
-                        "kind": "firstOf",
-                        "label": "No camera at all? Then go on; else TIP 2 is short: the GARDEN load back to LEFT",
-                        "rows": [
-                          {
-                            "when": [
-                              "CameraBlind"
-                            ],
-                            "cards": [
-                              {
-                                "id": "c-123",
-                                "kind": "action",
-                                "name": "LaunchAllAimed"
-                              },
-                              {
-                                "id": "c-126",
-                                "kind": "path",
-                                "lineId": "l-125",
-                                "park": false
-                              },
-                              {
-                                "id": "c-128",
-                                "kind": "path",
-                                "lineId": "l-127",
-                                "park": false
-                              },
-                              {
-                                "id": "c-129",
-                                "kind": "action",
-                                "name": "LaunchAllAimed"
-                              },
-                              {
-                                "id": "c-131",
-                                "kind": "path",
-                                "lineId": "l-130",
-                                "park": true
-                              }
-                            ]
-                          },
-                          {
-                            "afterMs": 20,
-                            "cards": [
-                              {
-                                "id": "c-143",
-                                "kind": "path",
-                                "lineId": "l-142",
-                                "park": false
-                              },
-                              {
-                                "id": "c-150",
-                                "kind": "firstOf",
-                                "label": "LEFT still up?",
-                                "rows": [
-                                  {
-                                    "when": [
-                                      "CellUp"
-                                    ],
-                                    "cards": [
-                                      {
-                                        "id": "c-144",
-                                        "kind": "action",
-                                        "name": "LaunchAllAimed"
-                                      },
-                                      {
-                                        "id": "c-146",
-                                        "kind": "path",
-                                        "lineId": "l-145",
-                                        "park": true
-                                      }
-                                    ]
-                                  },
-                                  {
-                                    "afterMs": 750,
-                                    "cards": [
-                                      {
-                                        "id": "c-149",
-                                        "kind": "path",
-                                        "lineId": "l-148",
-                                        "park": true
-                                      }
-                                    ]
-                                  }
-                                ]
-                              }
-                            ]
-                          }
-                        ]
-                      }
-                    ]
-                  }
-                ]
+                "id": "c-132",
+                "kind": "action",
+                "name": "LaunchAllAimed"
+              },
+              {
+                "id": "c-135",
+                "kind": "path",
+                "lineId": "l-134",
+                "park": false
+              },
+              {
+                "id": "c-137",
+                "kind": "path",
+                "lineId": "l-136",
+                "park": false
+              },
+              {
+                "id": "c-138",
+                "kind": "action",
+                "name": "LaunchAllAimed"
+              },
+              {
+                "id": "c-140",
+                "kind": "path",
+                "lineId": "l-139",
+                "park": true
               }
             ]
           }
