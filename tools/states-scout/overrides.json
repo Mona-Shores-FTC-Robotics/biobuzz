@@ -80,6 +80,12 @@
    "side": "LOADING ZONE",
    "source": "video: Belding Q-11 beside 20245; doc/partner-autos-belding-fruitport.md (our partner runs, video)",
    "note": "Never moved, lights on, sat in the LOADING ZONE; our park touched it 26.3-30 s. Ask it to sit in the corner past the LOADING ZONE tape."
+  },
+  "10653": {
+   "archetype": "CROSSER",
+   "source": "FTCScout match scores only (Midland Q1 + Q2, 16 matches, 10 Dec 2026): 2 AUTO TIPs in 10 of 16, also beside partners that never tipped elsewhere; not on video",
+   "note": "Likely tips both CELLs itself. Never R-Solo beside it (both robots go for both CELLs). Ask: start side, does it tip both and when, where at 10 s and 20 s, where it parks; ask for a video.",
+   "plan": "L-NOCROSS-WAIT"
   }
  }
 }

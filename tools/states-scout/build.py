@@ -120,11 +120,12 @@ PLANS = {
     'L-NOCROSS-WAIT': {
         'auto': 'L-NoCross', 'weStart': 'LEFT_START',
         'init': ['Wait: as drawn, "waiting for TIP 1 until 9 s"',
-                 'if no TIP 1: WAIT FOR PARTNER FIX (never cross: it sits on our right launch spot)',
+                 'if no TIP 1: WAIT FOR PARTNER FIX (never cross: it uses our right side)',
                  'Endgame: PARK FIRST'],
         'ask': [ASK_SIDE, ASK_PARK],
         'sim': 'Not simulated with this partner.',
-        'why': 'Exception: it waits on RIGHT_AUTO_HIVE 7-19 s, so no R- Auto beside it.'},
+        'why': ('Exception: a partner that uses our right side, so no R- Auto beside it and never a cross (15104 waits on '
+                'RIGHT_AUTO_HIVE 7-19 s; 10653 likely tips both CELLs itself, from its scores: ask it first).')},
     'R-NOCROSS': {
         'auto': 'R-NoCross', 'weStart': 'RIGHT_START',
         'init': ['Partner starts LEFT and shoots at the LEFT CELL after our TIP 1',
