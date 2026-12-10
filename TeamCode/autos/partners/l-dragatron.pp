@@ -9,9 +9,9 @@
   },
   "lines": [
     {
-      "id": "l-catch",
+      "id": "l-stage",
       "color": "#59a14f",
-      "name": "LEFT_START to NECTAR_LEFT_CATCH, intake to the human player",
+      "name": "LEFT_START straight off the wall",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
@@ -19,19 +19,34 @@
       "waitAfterName": "",
       "kind": "atomic",
       "endPoint": {
-        "x": 40.2,
-        "y": 120.8
+        "x": 58.5,
+        "y": 129.7
       },
-      "controlPoints": [
-        {
-          "x": 55,
-          "y": 124
-        }
-      ],
+      "controlPoints": [],
+      "heading": {
+        "type": "constant",
+        "degrees": 270
+      }
+    },
+    {
+      "id": "l-stage-turn",
+      "color": "#59a14f",
+      "name": "turn in place to L_DRAG_STAGE, intake toward the human player",
+      "locked": false,
+      "waitBeforeMs": 0,
+      "waitAfterMs": 0,
+      "waitBeforeName": "",
+      "waitAfterName": "",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 58.5,
+        "y": 129.5
+      },
+      "controlPoints": [],
       "heading": {
         "type": "linear",
         "startDeg": 270,
-        "endDeg": 215
+        "endDeg": 222
       }
     },
     {
@@ -170,19 +185,40 @@
       "color": "#6b7280",
       "kind": "atomic",
       "endPoint": {
-        "x": 62.3,
-        "y": 133.8
+        "x": 58.5,
+        "y": 129.5
       },
       "controlPoints": [],
       "heading": {
         "type": "constant",
-        "degrees": 270
+        "degrees": 222
+      }
+    },
+    {
+      "id": "l-turn",
+      "color": "#59a14f",
+      "name": "turn in place at L_DRAG_STAGE onto the path under the HIVE",
+      "locked": false,
+      "waitBeforeMs": 0,
+      "waitAfterMs": 0,
+      "waitBeforeName": "",
+      "waitAfterName": "",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 58.7,
+        "y": 129.5
+      },
+      "controlPoints": [],
+      "heading": {
+        "type": "linear",
+        "startDeg": 222,
+        "endDeg": 300
       }
     },
     {
       "id": "l-wf",
       "color": "#59a14f",
-      "name": "NECTAR_LEFT_CATCH under the HIVE to WALL_FLOWER_STAGING",
+      "name": "L_DRAG_STAGE under the HIVE to WALL_FLOWER_STAGING",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
@@ -195,20 +231,20 @@
       },
       "controlPoints": [
         {
-          "x": 60,
-          "y": 117
+          "x": 64,
+          "y": 122
         },
         {
           "x": 62,
-          "y": 96
+          "y": 100
         },
         {
-          "x": 64.58987773386968,
-          "y": 68.74657251671401
+          "x": 61.3,
+          "y": 68.7
         },
         {
-          "x": 70.50886608681425,
-          "y": 8.271273515511302
+          "x": 64,
+          "y": 8.3
         },
         {
           "x": 49.0492535313536,
@@ -220,33 +256,21 @@
         }
       ],
       "heading": {
-        "type": "piecewise",
+        "type": "tangential",
+        "startDeg": 270,
+        "endDeg": 180,
+        "degrees": 0,
+        "reverse": false,
         "piecewiseHeading": {
           "segments": [
             {
               "startProgress": 0,
-              "endProgress": 0.15,
-              "interpolationType": "linear",
-              "parameters": {
-                "startDeg": 215,
-                "endDeg": 270
-              }
-            },
-            {
-              "startProgress": 0.15,
-              "endProgress": 0.6,
-              "interpolationType": "constant",
-              "parameters": {
-                "degrees": 270
-              }
-            },
-            {
-              "startProgress": 0.6,
               "endProgress": 1,
               "interpolationType": "linear",
+              "reversed": false,
               "parameters": {
-                "startDeg": 270,
-                "endDeg": 180
+                "startDeg": 0,
+                "endDeg": 0
               }
             }
           ]
@@ -328,16 +352,16 @@
           "y": 37.26915861971165
         },
         {
-          "x": 65.3274144418181,
-          "y": 69.6761085302987
+          "x": 60.5,
+          "y": 69.7
         },
         {
-          "x": 62.46636481241913,
-          "y": 105.87285969328296
+          "x": 60,
+          "y": 105.9
         },
         {
-          "x": 74.89022835044317,
-          "y": 127.159395349658
+          "x": 63,
+          "y": 127.2
         },
         {
           "x": 26.543870246364104,
@@ -417,49 +441,37 @@
       },
       "controlPoints": [
         {
-          "x": 64.37657752586058,
-          "y": 116.87276924597184
+          "x": 50,
+          "y": 126
         }
       ],
       "heading": {
         "type": "piecewise",
-        "startDeg": 90,
-        "endDeg": 0,
-        "degrees": 0,
-        "reverse": false,
         "piecewiseHeading": {
           "segments": [
             {
               "startProgress": 0,
-              "endProgress": 0.1,
-              "interpolationType": "linear",
-              "reversed": false,
-              "continueFromPrevious": false,
+              "endProgress": 0.3,
+              "interpolationType": "constant",
               "parameters": {
-                "startDeg": 90,
-                "endDeg": 90
+                "degrees": 90
               }
             },
             {
-              "startProgress": 0.1,
-              "endProgress": 0.25,
+              "startProgress": 0.3,
+              "endProgress": 0.6,
               "interpolationType": "linear",
-              "reversed": false,
-              "continueFromPrevious": false,
               "parameters": {
                 "startDeg": 90,
                 "endDeg": 180
               }
             },
             {
-              "startProgress": 0.25,
+              "startProgress": 0.6,
               "endProgress": 1,
-              "interpolationType": "linear",
-              "reversed": false,
-              "continueFromPrevious": false,
+              "interpolationType": "constant",
               "parameters": {
-                "startDeg": 180,
-                "endDeg": 180
+                "degrees": 180
               }
             }
           ]
@@ -474,9 +486,9 @@
       "name": "to LEFT_PARK"
     },
     {
-      "id": "l-catch-park",
+      "id": "l-stage-park",
       "color": "#59a14f",
-      "name": "NECTAR_LEFT_CATCH to LEFT_PARK (nose first)",
+      "name": "L_DRAG_STAGE to LEFT_PARK",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
@@ -487,10 +499,15 @@
         "x": 14.5,
         "y": 120
       },
-      "controlPoints": [],
+      "controlPoints": [
+        {
+          "x": 40,
+          "y": 133
+        }
+      ],
       "heading": {
         "type": "linear",
-        "startDeg": 215,
+        "startDeg": 222,
         "endDeg": 180
       }
     }
@@ -660,7 +677,11 @@
   "sequence": [
     {
       "kind": "path",
-      "lineId": "l-catch"
+      "lineId": "l-stage"
+    },
+    {
+      "kind": "path",
+      "lineId": "l-stage-turn"
     },
     {
       "kind": "path",
@@ -673,6 +694,10 @@
     {
       "kind": "path",
       "lineId": "link-1"
+    },
+    {
+      "kind": "path",
+      "lineId": "l-turn"
     },
     {
       "kind": "path",
@@ -708,7 +733,7 @@
     },
     {
       "kind": "path",
-      "lineId": "l-catch-park"
+      "lineId": "l-stage-park"
     }
   ],
   "fieldPoints": [],
@@ -748,7 +773,8 @@
         "PickFlower",
         "GardenGather",
         "CallNectar",
-        "CatchNectar"
+        "CatchNectar",
+        "LaunchOneAimed"
       ],
       "conditions": [
         "Empty",
@@ -759,7 +785,8 @@
         "Tip",
         "CameraBlind",
         "Always",
-        "NectarIn"
+        "NectarIn",
+        "CellLastSeenUp"
       ],
       "events": [
         "Tip"
@@ -819,10 +846,15 @@
         120,
         0
       ],
-      "NECTAR_LEFT_CATCH": [
-        40.2,
-        120.8,
-        215
+      "L_DRAG_STAGE": [
+        58.5,
+        129.5,
+        222
+      ],
+      "L_DRAG_STAGE_OFF_WALL": [
+        58.5,
+        129.7,
+        270
       ]
     },
     "pathEnds": {
@@ -834,8 +866,9 @@
       "line-mxhz2onl-ymxg1b": "LEFT_PARK",
       "line-mxhz2onn-vclz7p": "LEFT_PARK",
       "line-mxhz2onn-0e2swo": "LEFT_PARK",
-      "l-catch": "NECTAR_LEFT_CATCH",
-      "l-catch-park": "LEFT_PARK"
+      "l-stage": "L_DRAG_STAGE_OFF_WALL",
+      "l-stage-park": "LEFT_PARK",
+      "l-stage-turn": "L_DRAG_STAGE"
     },
     "cards": [
       {
@@ -844,9 +877,32 @@
         "name": "SpinUp"
       },
       {
+        "id": "card-l-stage",
+        "kind": "path",
+        "lineId": "l-stage",
+        "park": false
+      },
+      {
+        "id": "L-settle",
+        "kind": "firstOf",
+        "label": "off the wall before the turn",
+        "rows": [
+          {
+            "afterMs": 1000,
+            "cards": []
+          }
+        ]
+      },
+      {
+        "id": "card-l-stage-turn",
+        "kind": "path",
+        "lineId": "l-stage-turn",
+        "park": false
+      },
+      {
         "id": "L-wait-left",
         "kind": "firstOf",
-        "label": "LEFT up before 10 s (TIP 1 seen from LEFT_START), otherwise cross under the HIVE, fire at RIGHT, and park",
+        "label": "LEFT up before 10 s (TIP 1, seen from L_DRAG_STAGE), otherwise cross under the HIVE, fire at RIGHT, and park",
         "rows": [
           {
             "afterMs": 10000,
@@ -895,33 +951,57 @@
                 "name": "CallNectar"
               },
               {
-                "id": "card-l-catch",
-                "kind": "path",
-                "lineId": "l-catch",
-                "park": false
+                "id": "L-launch-preloads",
+                "kind": "action",
+                "name": "LaunchAllAimed"
               },
               {
                 "id": "L-catch",
                 "kind": "firstOf",
-                "label": "NECTAR in? (rolled after TIP 1, at most 2.5 s)",
+                "label": "NECTAR in? (rolled as TIP 1 comes, at most 2 s)",
                 "alongside": "CatchNectar",
                 "rows": [
                   {
                     "when": [
                       "NectarIn"
                     ],
-                    "cards": []
+                    "cards": [
+                      {
+                        "id": "L-nectar-cell",
+                        "kind": "firstOf",
+                        "label": "LEFT still up? (fire the NECTAR at LEFT)",
+                        "rows": [
+                          {
+                            "when": [
+                              "CellLastSeenUp"
+                            ],
+                            "cards": [
+                              {
+                                "id": "L-nectar-shot",
+                                "kind": "action",
+                                "name": "LaunchOneAimed"
+                              }
+                            ]
+                          },
+                          {
+                            "afterMs": 750,
+                            "cards": []
+                          }
+                        ]
+                      }
+                    ]
                   },
                   {
-                    "afterMs": 2500,
+                    "afterMs": 2000,
                     "cards": []
                   }
                 ]
               },
               {
-                "id": "L-launch-preloads",
-                "kind": "action",
-                "name": "LaunchAllAimed"
+                "id": "card-l-turn",
+                "kind": "path",
+                "lineId": "l-turn",
+                "park": false
               },
               {
                 "id": "card-l-wf",
@@ -1050,16 +1130,16 @@
       "card-l-rescue": "l-rescue-park",
       "card-l-wf": "line-mxhz2onn-vclz7p",
       "card-l-wf-exit": "line-mxhz2onn-0e2swo",
-      "card-l-catch": "l-catch-park"
+      "card-l-stage": "l-stage-park",
+      "card-l-stage-turn": "l-stage-park"
     },
     "teamSpots": [
       "LEFT_AUTO_HIVE",
       "LEFT_PARK",
       "LEFT_START",
-      "NECTAR_LEFT_CATCH",
       "RIGHT_AUTO_FIX_TIP",
       "RIGHT_AUTO_HIVE"
     ],
-    "exportName": "L-WallFlower"
+    "exportName": "L-Dragatron"
   }
 }

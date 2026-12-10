@@ -41,7 +41,7 @@
     {
       "id": "l-up",
       "color": "#4e79a7",
-      "name": "GARDEN up the outer lane to DRAG_LEFT_SHOT",
+      "name": "GARDEN up the outer lane to LEFT_AUTO_OFFSET",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
@@ -49,8 +49,8 @@
       "waitAfterName": "",
       "kind": "atomic",
       "endPoint": {
-        "x": 30,
-        "y": 96
+        "x": 40.7,
+        "y": 121.1
       },
       "controlPoints": [
         {
@@ -64,18 +64,22 @@
         {
           "x": 32,
           "y": 70
+        },
+        {
+          "x": 30,
+          "y": 100
         }
       ],
       "heading": {
         "type": "linear",
         "startDeg": 270,
-        "endDeg": 330
+        "endDeg": 298.7
       }
     },
     {
       "id": "l-park-left",
       "color": "#4e79a7",
-      "name": "DRAG_LEFT_SHOT to RIGHT_PARK",
+      "name": "LEFT_AUTO_OFFSET to RIGHT_PARK_WALL",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
@@ -86,17 +90,22 @@
         "x": 14.5,
         "y": 96.0
       },
-      "controlPoints": [],
+      "controlPoints": [
+        {
+          "x": 34,
+          "y": 100
+        }
+      ],
       "heading": {
         "type": "linear",
-        "startDeg": 330,
-        "endDeg": 360
+        "startDeg": 298.7,
+        "endDeg": 0
       }
     },
     {
       "id": "l-sflower-direct",
       "color": "#4e79a7",
-      "name": "DRAG_LEFT_SHOT into the SCORING FLOWER",
+      "name": "LEFT_AUTO_OFFSET straight into the SCORING FLOWER",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
@@ -107,35 +116,11 @@
         "x": 47.2,
         "y": 119.3
       },
-      "controlPoints": [
-        {
-          "x": 34,
-          "y": 116
-        }
-      ],
+      "controlPoints": [],
       "heading": {
-        "type": "piecewise",
-        "piecewiseHeading": {
-          "segments": [
-            {
-              "startProgress": 0,
-              "endProgress": 0.3,
-              "interpolationType": "constant",
-              "parameters": {
-                "degrees": 330
-              }
-            },
-            {
-              "startProgress": 0.3,
-              "endProgress": 1,
-              "interpolationType": "linear",
-              "parameters": {
-                "startDeg": 330,
-                "endDeg": 450
-              }
-            }
-          ]
-        }
+        "type": "linear",
+        "startDeg": 298.7,
+        "endDeg": 90
       }
     },
     {
@@ -250,32 +235,6 @@
       "heading": {
         "type": "linear",
         "startDeg": 61,
-        "endDeg": 0
-      }
-    },
-    {
-      "id": "l-park-offset",
-      "color": "#4e79a7",
-      "name": "LEFT_AUTO_OFFSET to RIGHT_PARK",
-      "locked": false,
-      "waitBeforeMs": 0,
-      "waitAfterMs": 0,
-      "waitBeforeName": "",
-      "waitAfterName": "",
-      "kind": "atomic",
-      "endPoint": {
-        "x": 14.5,
-        "y": 96.0
-      },
-      "controlPoints": [
-        {
-          "x": 34,
-          "y": 100
-        }
-      ],
-      "heading": {
-        "type": "linear",
-        "startDeg": 298.7,
         "endDeg": 0
       }
     }
@@ -474,10 +433,6 @@
     {
       "kind": "path",
       "lineId": "l-park-off"
-    },
-    {
-      "kind": "path",
-      "lineId": "l-park-offset"
     }
   ],
   "fieldPoints": [],
@@ -581,23 +536,17 @@
         32.1,
         16.4,
         61
-      ],
-      "DRAG_LEFT_SHOT": [
-        30,
-        96,
-        330
       ]
     },
     "pathEnds": {
       "l-garden": "SOLO_GARDEN_WALL",
-      "l-up": "DRAG_LEFT_SHOT",
+      "l-up": "LEFT_AUTO_OFFSET",
       "l-park-left": "RIGHT_PARK",
       "l-sflower-direct": "SCORING_FLOWER_STAGING",
       "l-park-sf": "RIGHT_PARK",
       "l-back-left": "LEFT_AUTO_OFFSET",
       "l-to-right": "RIGHT_AUTO_OFFSET",
-      "l-park-off": "RIGHT_PARK",
-      "l-park-offset": "RIGHT_PARK"
+      "l-park-off": "RIGHT_PARK"
     },
     "cards": [
       {
@@ -644,18 +593,6 @@
                 "name": "LaunchAllAimed"
               },
               {
-                "id": "c-hold-catch",
-                "kind": "firstOf",
-                "label": "L has left NECTAR_LEFT_CATCH: into the SCORING FLOWER at 15 s",
-                "rows": [
-                  {
-                    "afterMs": 15000,
-                    "matchClock": true,
-                    "cards": []
-                  }
-                ]
-              },
-              {
                 "id": "c-l-sflower",
                 "kind": "path",
                 "lineId": "l-sflower-direct",
@@ -691,7 +628,7 @@
                       {
                         "id": "c-park-left-yes",
                         "kind": "path",
-                        "lineId": "l-park-offset",
+                        "lineId": "l-park-left",
                         "park": true
                       }
                     ]
@@ -773,7 +710,7 @@
     "parkFrom": {
       "c-l-up": "l-park-left",
       "c-l-sflower": "l-park-sf",
-      "c-back": "l-park-offset",
+      "c-back": "l-park-left",
       "c-to-right": "l-park-off"
     }
   }
