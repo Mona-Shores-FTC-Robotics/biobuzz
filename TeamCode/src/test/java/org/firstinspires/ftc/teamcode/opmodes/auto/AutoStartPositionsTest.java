@@ -11,6 +11,7 @@ import org.firstinspires.ftc.teamcode.opmodes.auto.generated.LNoCrossAuto;
 import org.firstinspires.ftc.teamcode.opmodes.auto.generated.RNoCrossAuto;
 import org.firstinspires.ftc.teamcode.opmodes.auto.generated.RSoloAuto;
 import org.firstinspires.ftc.teamcode.opmodes.auto.generated.RSoloScoopAuto;
+import org.firstinspires.ftc.teamcode.opmodes.auto.generated.RSoloScoopLookAuto;
 import org.firstinspires.ftc.teamcode.opmodes.auto.generated.RSoloScoopStraightAuto;
 import org.firstinspires.ftc.teamcode.util.Alliance;
 import org.junit.Test;
@@ -28,6 +29,7 @@ public class AutoStartPositionsTest {
         assertOnAStart("R-Solo", RSoloAuto.startPose(false));
         assertOnAStart("R-Solo-Scoop", RSoloScoopAuto.startPose(false));
         assertOnAStart("R-Solo-Scoop-Straight", RSoloScoopStraightAuto.startPose(false));
+        assertOnAStart("R-Solo-Scoop-Look", RSoloScoopLookAuto.startPose(false));
         assertOnAStart("R-NoCross", RNoCrossAuto.startPose(false));
         assertOnAStart("L-NoCross", LNoCrossAuto.startPose(false));
     }
