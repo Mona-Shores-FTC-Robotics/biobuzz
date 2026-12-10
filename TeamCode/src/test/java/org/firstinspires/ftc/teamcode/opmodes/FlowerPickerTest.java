@@ -378,11 +378,11 @@ public class FlowerPickerTest {
     }
 
     @Test
-    public void anAutosFastPlusPushesAgainUntilFourArrivedTheButtonOnlyWhenNoneDid() {
+    public void anAutosFastPlusPushesAgainUnderThreeTheButtonOnlyWhenNoneDid() {
         int saved = FlowerPicker.fastPlus.autoPushAgainBelowPieces;
         try {
             assertEquals("the button: only when nothing came in", 1, FlowerPicker.pushAgainBelowFor(false));
-            assertEquals("an Auto: the same, from 9 Dec 2026 (it stays longer in place of pushing again)", 1,
+            assertEquals("an Auto: again with 0 to 2 in, from 10 Dec 2026 (after its longer stay)", 3,
                     FlowerPicker.pushAgainBelowFor(true));
             FlowerPicker.fastPlus.autoPushAgainBelowPieces = 4;
             assertEquals("the number is still an Auto's to raise", 4, FlowerPicker.pushAgainBelowFor(true));
