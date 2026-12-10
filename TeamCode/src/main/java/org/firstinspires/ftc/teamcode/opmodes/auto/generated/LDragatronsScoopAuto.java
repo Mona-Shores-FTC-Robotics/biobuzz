@@ -59,8 +59,8 @@ public final class LDragatronsScoopAuto {
         Pose lScoopSweepEnd = p.of(40, 12, 180);
         Pose lScoopReback = p.of(46, 19, 180);
         Pose lScoopRepush = p.of(37, 12, 180);
-        Pose lScoopLook = p.of(48, 28, 71);
-        Pose lScoopCatch = p.of(48, 27.8, 120);
+        Pose lScoopLook = p.of(46, 19, 72.8);
+        Pose lScoopCatch = p.of(46, 18.8, 115.6);
         Pose lScoopTurned = p.of(57.8, 17, 180);
         Pose lScoopUnder = p.of(60.5, 38, 90);
         Pose lScoopTop = p.of(60.5, 112, 90);
@@ -85,7 +85,7 @@ public final class LDragatronsScoopAuto {
         Pose lDragStageUnderTheHiveIntakeFirstToLScoopWallJustShortOfTheAudienceWallTip1SSpillControl2 = p.of(60.5, 100, 0);
         Pose lDragStageUnderTheHiveIntakeFirstToLScoopWallJustShortOfTheAudienceWallTip1SSpillControl3 = p.of(61, 70, 0);
         Pose lDragStageUnderTheHiveIntakeFirstToLScoopWallJustShortOfTheAudienceWallTip1SSpillControl4 = p.of(58, 30, 0);
-        Pose lScoopRepushUpToLScoopLookSouthOfTheHiveSRightEndFacingTheCellIsRightUpControl1 = p.of(46, 14, 0);
+        Pose lScoopRepushBackToLScoopLookFacingTheCellIsRightUpControl1 = p.of(42, 12, 0);
         Pose lScoopCatchIntoTheCorridorUnderTheHiveLScoopUnderControl1 = p.of(60.5, 28, 0);
         Pose lScoopTopToLeftParkIntakeToTheAllianceWallControl1 = p.of(59.5, 121, 0);
         Pose lScoopTopToLeftParkIntakeToTheAllianceWallControl2 = p.of(38, 122.5, 0);
@@ -109,7 +109,7 @@ public final class LDragatronsScoopAuto {
         Path lScoopTurnedForwardAlongTheAudienceWallIntakeFirstToLScoopSweepEnd = Paths.line(lScoopTurned, lScoopSweepEnd).constant(lScoopSweepEnd);
         Path lScoopSweepEndBacksOutToLScoopReback = Paths.line(lScoopSweepEnd, lScoopReback).constant(lScoopReback);
         Path lScoopRebackForwardAgainAlongTheWallToLScoopRepush = Paths.line(lScoopReback, lScoopRepush).constant(lScoopRepush);
-        Path lScoopRepushUpToLScoopLookSouthOfTheHiveSRightEndFacingTheCellIsRightUp = Paths.curve(lScoopRepush, lScoopRepushUpToLScoopLookSouthOfTheHiveSRightEndFacingTheCellIsRightUpControl1, lScoopLook).linear(lScoopRepush, lScoopLook);
+        Path lScoopRepushBackToLScoopLookFacingTheCellIsRightUp = Paths.curve(lScoopRepush, lScoopRepushBackToLScoopLookFacingTheCellIsRightUpControl1, lScoopLook).linear(lScoopRepush, lScoopLook);
         Path lScoopLookTurnInPlaceToLScoopCatchIntakeToTheHumanPlayer = Paths.line(lScoopLook, lScoopCatch).linear(lScoopLook, lScoopCatch);
         Path lScoopCatchIntoTheCorridorUnderTheHiveLScoopUnder = Paths.curve(lScoopCatch, lScoopCatchIntoTheCorridorUnderTheHiveLScoopUnderControl1, lScoopUnder).linear(lScoopCatch, lScoopUnder);
         Path lScoopUnderStraightUpUnderTheHiveToLScoopTop = Paths.line(lScoopUnder, lScoopTop).constant(lScoopTop);
@@ -133,13 +133,13 @@ public final class LDragatronsScoopAuto {
                         kit.when("LeftCellUp").then(
                                 kit.command("CallNectar"),
                                 kit.commandAwayFromPark("LaunchAllAimed"),
-                                kit.firstOf("NECTAR 1 in? (rolled from the volley; until 14.5 s, when the partner drives into the SCORING FLOWER)",
+                                kit.firstOf("NECTAR 1 in? (rolled from the volley; until 14 s, when the partner drives into the SCORING FLOWER)",
                                         kit.when("NectarIn").then(
                                                 kit.firstOf("LEFT still up? (fire NECTAR 1 at LEFT)",
                                                         kit.when("CellLastSeenUp").then(
                                                                 kit.command("LaunchOneAimed")),
                                                         kit.afterMs(150))),
-                                        kit.atMatchSeconds(14.5)),
+                                        kit.atMatchSeconds(14)),
                                 kit.path("turn in place at L_DRAG_STAGE onto the drive's direction under the HIVE", turnInPlaceAtLDragStageOntoTheDriveSDirectionUnderTheHivePath, 0.4),
                                 kit.path("L_DRAG_STAGE under the HIVE, intake first, to L_SCOOP_WALL (just short of the audience wall: TIP 1's spill)", lDragStageUnderTheHiveIntakeFirstToLScoopWallJustShortOfTheAudienceWallTip1SSpill, 3.4),
                                 kit.path("L_SCOOP_WALL backs off the wall to L_SCOOP_BACK", lScoopWallBacksOffTheWallToLScoopBack, 0.8),
@@ -147,7 +147,7 @@ public final class LDragatronsScoopAuto {
                                 kit.path("L_SCOOP_TURNED forward along the audience wall, intake first, to L_SCOOP_SWEEP_END", lScoopTurnedForwardAlongTheAudienceWallIntakeFirstToLScoopSweepEnd, 1.3),
                                 kit.path("L_SCOOP_SWEEP_END backs out to L_SCOOP_REBACK", lScoopSweepEndBacksOutToLScoopReback, 0.9),
                                 kit.path("L_SCOOP_REBACK forward again along the wall to L_SCOOP_REPUSH", lScoopRebackForwardAgainAlongTheWallToLScoopRepush, 1),
-                                kit.path("L_SCOOP_REPUSH up to L_SCOOP_LOOK, south of the HIVE's RIGHT end, facing the CELL (is RIGHT up?)", lScoopRepushUpToLScoopLookSouthOfTheHiveSRightEndFacingTheCellIsRightUp, 1.3),
+                                kit.path("L_SCOOP_REPUSH back to L_SCOOP_LOOK, facing the CELL (is RIGHT up?)", lScoopRepushBackToLScoopLookFacingTheCellIsRightUp, 1),
                                 kit.firstOf("RIGHT up before 23 s? (TIP 2 in: the scoop and NECTAR 2 at RIGHT)",
                                         kit.when("CellUp").then(
                                                 kit.command("CallNectar"),
@@ -159,15 +159,15 @@ public final class LDragatronsScoopAuto {
                                                                         kit.when("CellLastSeenUp").then(
                                                                                 kit.guarded("If CellLastSeenUp", lScoopTopToLeftParkIntakeToTheAllianceWall, 2.1,
                                                                                         kit.command("LaunchOneAimed"),
-                                                                                        kit.path("L_SCOOP_CATCH into the corridor under the HIVE (L_SCOOP_UNDER) → L_SCOOP_UNDER straight up under the HIVE to L_SCOOP_TOP → L_SCOOP_TOP to LEFT_PARK, intake to the alliance wall", Paths.path(lScoopCatchIntoTheCorridorUnderTheHiveLScoopUnder, lScoopUnderStraightUpUnderTheHiveToLScoopTop, lScoopTopToLeftParkIntakeToTheAllianceWall), 5.8))),
+                                                                                        kit.path("L_SCOOP_CATCH into the corridor under the HIVE (L_SCOOP_UNDER) → L_SCOOP_UNDER straight up under the HIVE to L_SCOOP_TOP → L_SCOOP_TOP to LEFT_PARK, intake to the alliance wall", Paths.path(lScoopCatchIntoTheCorridorUnderTheHiveLScoopUnder, lScoopUnderStraightUpUnderTheHiveToLScoopTop, lScoopTopToLeftParkIntakeToTheAllianceWall), 6))),
                                                                         kit.afterMs(150).then(
                                                                                 kit.guarded("Timed out", lScoopTopToLeftParkIntakeToTheAllianceWall, 2.1,
-                                                                                        kit.path("L_SCOOP_CATCH into the corridor under the HIVE (L_SCOOP_UNDER) → L_SCOOP_UNDER straight up under the HIVE to L_SCOOP_TOP → L_SCOOP_TOP to LEFT_PARK, intake to the alliance wall", Paths.path(lScoopCatchIntoTheCorridorUnderTheHiveLScoopUnder, lScoopUnderStraightUpUnderTheHiveToLScoopTop, lScoopTopToLeftParkIntakeToTheAllianceWall), 5.8))))),
+                                                                                        kit.path("L_SCOOP_CATCH into the corridor under the HIVE (L_SCOOP_UNDER) → L_SCOOP_UNDER straight up under the HIVE to L_SCOOP_TOP → L_SCOOP_TOP to LEFT_PARK, intake to the alliance wall", Paths.path(lScoopCatchIntoTheCorridorUnderTheHiveLScoopUnder, lScoopUnderStraightUpUnderTheHiveToLScoopTop, lScoopTopToLeftParkIntakeToTheAllianceWall), 6))))),
                                                         kit.atMatchSeconds(25).then(
                                                                 kit.guarded("Timed out", lScoopTopToLeftParkIntakeToTheAllianceWall, 2.1,
-                                                                        kit.path("L_SCOOP_CATCH into the corridor under the HIVE (L_SCOOP_UNDER) → L_SCOOP_UNDER straight up under the HIVE to L_SCOOP_TOP → L_SCOOP_TOP to LEFT_PARK, intake to the alliance wall", Paths.path(lScoopCatchIntoTheCorridorUnderTheHiveLScoopUnder, lScoopUnderStraightUpUnderTheHiveToLScoopTop, lScoopTopToLeftParkIntakeToTheAllianceWall), 5.8))))),
+                                                                        kit.path("L_SCOOP_CATCH into the corridor under the HIVE (L_SCOOP_UNDER) → L_SCOOP_UNDER straight up under the HIVE to L_SCOOP_TOP → L_SCOOP_TOP to LEFT_PARK, intake to the alliance wall", Paths.path(lScoopCatchIntoTheCorridorUnderTheHiveLScoopUnder, lScoopUnderStraightUpUnderTheHiveToLScoopTop, lScoopTopToLeftParkIntakeToTheAllianceWall), 6))))),
                                         kit.atMatchSeconds(23).then(
                                                 kit.guarded("Timed out", lScoopTopToLeftParkIntakeToTheAllianceWall, 2.1,
-                                                        kit.path("L_SCOOP_LOOK into the corridor under the HIVE (L_SCOOP_UNDER; RIGHT never came up) → L_SCOOP_UNDER straight up under the HIVE to L_SCOOP_TOP → L_SCOOP_TOP to LEFT_PARK, intake to the alliance wall", Paths.path(lScoopLookIntoTheCorridorUnderTheHiveLScoopUnderRightNeverCameUp, lScoopUnderStraightUpUnderTheHiveToLScoopTop, lScoopTopToLeftParkIntakeToTheAllianceWall), 5.8)))))));
+                                                        kit.path("L_SCOOP_LOOK into the corridor under the HIVE (L_SCOOP_UNDER; RIGHT never came up) → L_SCOOP_UNDER straight up under the HIVE to L_SCOOP_TOP → L_SCOOP_TOP to LEFT_PARK, intake to the alliance wall", Paths.path(lScoopLookIntoTheCorridorUnderTheHiveLScoopUnderRightNeverCameUp, lScoopUnderStraightUpUnderTheHiveToLScoopTop, lScoopTopToLeftParkIntakeToTheAllianceWall), 6)))))));
     }
 }
