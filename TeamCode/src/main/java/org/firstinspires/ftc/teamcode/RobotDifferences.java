@@ -406,12 +406,15 @@ public final class RobotDifferences {
                         + " nectarAwareFull's witness for a 4th with 1 NECTAR in (mentor, 8 Dec 2026)",
                 () -> ColorSensorSubsystem.fullSpotCallsFull = true);
         differs(RobotIdentity.TEAM_20245,
-                "The full spot's thresholds: the empty lane reads 0.040 to 0.044 there (over the shared 0.04 leave, so a"
-                        + " ball once seen never left), 3 pieces with 1 NECTAR at most 0.07, and 4 at rest 0.23 to 0.98"
-                        + " (Bench: Lane Full, 7 Dec 2026 22:54); so present above 0.14 and gone below 0.10",
+                "The full spot's thresholds and hold, at its 9 Dec 2026 mount (Bench: Lane Full, 21:33, three runs): the"
+                        + " empty lane reads 0.03, a 4th at rest 0.88 to 0.99; a NECTAR as the 3rd piece settled with its edge at"
+                        + " 0.14 (the old present threshold: a false full), and pieces rolling slowly past stayed over 0.14 up to"
+                        + " 0.72 s (two more false fulls on the old 0.3 s hold); so present above 0.30, gone below 0.20, and 1 s"
+                        + " held for a 1-NECTAR 4th. A NECTAR stuck under it still reads as a 4th (mentor, 10 Dec 2026)",
                 () -> {
-                    ColorSensorSubsystem.fullSpotPresentAbove = 0.14;
-                    ColorSensorSubsystem.fullSpotLeaveBelow = 0.10;
+                    ColorSensorSubsystem.fullSpotPresentAbove = 0.30;
+                    ColorSensorSubsystem.fullSpotLeaveBelow = 0.20;
+                    ColorSensorSubsystem.nectarFullSpotHoldS = 1.0;
                 });
         differs(RobotIdentity.TEAM_20245,
                 "The full spot sits on the path in, so every piece rolls under it: a second witness for our own NECTAR in the"
