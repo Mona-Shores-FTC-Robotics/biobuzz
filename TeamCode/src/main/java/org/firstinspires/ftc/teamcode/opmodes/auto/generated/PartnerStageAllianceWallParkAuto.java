@@ -49,16 +49,16 @@ public final class PartnerStageAllianceWallParkAuto {
 
         // Named points (x, y in inches, heading in degrees, Pedro field frame).
         Pose partnerCornerStart = p.of(12.1, 133.4, 270);
-        Pose partnerZonePark = p.of(12.1, 88, 270);
+        Pose partnerZonePark = p.of(12.1, 112, 270);
 
         // Paths, written as the stock Visualizer export writes them.
-        Path forwardSouthIntoTheLoadingZoneSSouthEndAtPartnerZonePark = Paths.line(partnerCornerStart, partnerZonePark).constant(partnerZonePark);
+        Path forwardSouthIntoTheLoadingZoneSNorthEndAtPartnerZonePark = Paths.line(partnerCornerStart, partnerZonePark).constant(partnerZonePark);
 
         return kit.sequence(
-                kit.guarded("Auto", forwardSouthIntoTheLoadingZoneSSouthEndAtPartnerZonePark, 2,
+                kit.guarded("Auto", forwardSouthIntoTheLoadingZoneSNorthEndAtPartnerZonePark, 1.4,
                         kit.firstOf("Backed against the scoring-table wall 4 in off the alliance wall, its 4 POLLEN between it and the alliance wall: waits 0.5 s",
                                 kit.when("CameraBlind"),
                                 kit.afterMs(500)),
-                        kit.path("forward (south) into the LOADING ZONE's south end at PARTNER_ZONE_PARK", forwardSouthIntoTheLoadingZoneSSouthEndAtPartnerZonePark, 2)));
+                        kit.path("forward (south) into the LOADING ZONE's north end at PARTNER_ZONE_PARK", forwardSouthIntoTheLoadingZoneSNorthEndAtPartnerZonePark, 1.4)));
     }
 }

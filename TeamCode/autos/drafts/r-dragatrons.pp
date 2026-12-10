@@ -88,12 +88,12 @@
       "kind": "atomic",
       "endPoint": {
         "x": 14.5,
-        "y": 118.0
+        "y": 88.0
       },
       "controlPoints": [
         {
-          "x": 28,
-          "y": 114
+          "x": 34,
+          "y": 100
         }
       ],
       "heading": {
@@ -227,9 +227,35 @@
       }
     },
     {
-      "id": "l-park-wf",
+      "id": "l-rshot",
       "color": "#4e79a7",
-      "name": "WALL_FLOWER_STAGING to RIGHT_PARK_WALL",
+      "name": "WALL FLOWER to RIGHT_AUTO_OFFSET, to shoot its load at RIGHT",
+      "locked": false,
+      "waitBeforeMs": 0,
+      "waitAfterMs": 0,
+      "waitBeforeName": "",
+      "waitAfterName": "",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 32.1,
+        "y": 16.4
+      },
+      "controlPoints": [
+        {
+          "x": 26,
+          "y": 30
+        }
+      ],
+      "heading": {
+        "type": "linear",
+        "startDeg": 180,
+        "endDeg": 61
+      }
+    },
+    {
+      "id": "l-park-off",
+      "color": "#4e79a7",
+      "name": "RIGHT_AUTO_OFFSET to DRAG_PARK, the LOADING ZONE's south end",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
@@ -238,45 +264,22 @@
       "kind": "atomic",
       "endPoint": {
         "x": 14.5,
-        "y": 118.0
+        "y": 88.0
       },
       "controlPoints": [
         {
-          "x": 35,
-          "y": 60
+          "x": 28,
+          "y": 48
         },
         {
-          "x": 35,
-          "y": 104
-        },
-        {
-          "x": 30,
-          "y": 114
+          "x": 24,
+          "y": 74
         }
       ],
       "heading": {
-        "type": "piecewise",
-        "piecewiseHeading": {
-          "segments": [
-            {
-              "startProgress": 0,
-              "endProgress": 0.7,
-              "interpolationType": "constant",
-              "parameters": {
-                "degrees": 180
-              }
-            },
-            {
-              "startProgress": 0.7,
-              "endProgress": 1,
-              "interpolationType": "linear",
-              "parameters": {
-                "startDeg": 180,
-                "endDeg": 270
-              }
-            }
-          ]
-        }
+        "type": "linear",
+        "startDeg": 61,
+        "endDeg": 270
       }
     }
   ],
@@ -469,7 +472,11 @@
     },
     {
       "kind": "path",
-      "lineId": "l-park-wf"
+      "lineId": "l-rshot"
+    },
+    {
+      "kind": "path",
+      "lineId": "l-park-off"
     }
   ],
   "fieldPoints": [],
@@ -576,8 +583,13 @@
       ],
       "DRAG_PARK": [
         14.5,
-        118.0,
+        88.0,
         270
+      ],
+      "RIGHT_AUTO_OFFSET": [
+        32.1,
+        16.4,
+        61
       ]
     },
     "pathEnds": {
@@ -587,7 +599,8 @@
       "l-corner-in": "DRAG_CORNER_IN",
       "l-sflower": "SCORING_FLOWER_STAGING",
       "l-wflower": "WALL_FLOWER_STAGING",
-      "l-park-wf": "DRAG_PARK"
+      "l-rshot": "RIGHT_AUTO_OFFSET",
+      "l-park-off": "DRAG_PARK"
     },
     "cards": [
       {
@@ -670,9 +683,14 @@
                 "timeoutS": 4.5
               },
               {
+                "id": "c-rshot",
+                "kind": "path",
+                "lineId": "l-rshot"
+              },
+              {
                 "id": "c-f-right",
                 "kind": "firstOf",
-                "label": "RIGHT up? (TIP 2 in)",
+                "label": "RIGHT up? (TIP 2 in: the WALL FLOWER load at RIGHT from RIGHT_AUTO_OFFSET)",
                 "rows": [
                   {
                     "when": [
@@ -685,9 +703,9 @@
                         "name": "LaunchAllAimed"
                       },
                       {
-                        "id": "c-l-park-wf",
+                        "id": "c-park-off-yes",
                         "kind": "path",
-                        "lineId": "l-park-wf",
+                        "lineId": "l-park-off",
                         "park": true
                       }
                     ]
@@ -696,9 +714,9 @@
                     "afterMs": 750,
                     "cards": [
                       {
-                        "id": "c-l-park-wf",
+                        "id": "c-park-off-no",
                         "kind": "path",
-                        "lineId": "l-park-wf",
+                        "lineId": "l-park-off",
                         "park": true
                       }
                     ]
@@ -724,6 +742,7 @@
     "startAt": "RIGHT_START",
     "teamSpots": [
       "LEFT_AUTO_OFFSET",
+      "RIGHT_AUTO_OFFSET",
       "RIGHT_START",
       "SCORING_FLOWER_STAGING",
       "WALL_FLOWER_STAGING"

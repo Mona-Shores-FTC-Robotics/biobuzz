@@ -13,7 +13,7 @@
       "id": "line-sr-south",
       "endPoint": {
         "x": 12.1,
-        "y": 88.0
+        "y": 112.0
       },
       "controlPoints": [],
       "heading": {
@@ -26,7 +26,7 @@
       "waitAfterMs": 0,
       "waitBeforeName": "",
       "waitAfterName": "",
-      "name": "forward (south) into the LOADING ZONE's south end at PARTNER_ZONE_PARK"
+      "name": "forward (south) into the LOADING ZONE's north end at PARTNER_ZONE_PARK"
     }
   ],
   "shapes": [
@@ -260,7 +260,7 @@
       ],
       "PARTNER_ZONE_PARK": [
         12.1,
-        88.0,
+        112.0,
         270
       ]
     },
