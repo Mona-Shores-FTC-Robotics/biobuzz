@@ -1038,7 +1038,7 @@
               {
                 "id": "ls-w-31",
                 "kind": "firstOf",
-                "label": "NECTAR 1 in? (rolled from the volley, at most 4 s)",
+                "label": "NECTAR 1 in? (rolled from the volley; until 14.5 s, when the partner drives into the SCORING FLOWER)",
                 "rows": [
                   {
                     "when": [
@@ -1071,8 +1071,9 @@
                     ]
                   },
                   {
-                    "afterMs": 4000,
-                    "cards": []
+                    "afterMs": 14500,
+                    "cards": [],
+                    "matchClock": true
                   }
                 ]
               },
@@ -1153,7 +1154,7 @@
                       {
                         "id": "ls-w-22",
                         "kind": "firstOf",
-                        "label": "Hold for NECTAR 2 (TIP 2 earned it), intake on: until it is in, or 26 s",
+                        "label": "Hold for NECTAR 2 (TIP 2 earned it), intake on: until it is in, or 25 s",
                         "rows": [
                           {
                             "when": [
@@ -1227,7 +1228,7 @@
                             ]
                           },
                           {
-                            "afterMs": 26000,
+                            "afterMs": 25000,
                             "cards": [
                               {
                                 "id": "ls-ls-park-in-catch-19",

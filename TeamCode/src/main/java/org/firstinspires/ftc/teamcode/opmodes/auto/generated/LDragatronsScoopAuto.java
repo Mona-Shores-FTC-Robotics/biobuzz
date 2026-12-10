@@ -133,13 +133,13 @@ public final class LDragatronsScoopAuto {
                         kit.when("LeftCellUp").then(
                                 kit.command("CallNectar"),
                                 kit.commandAwayFromPark("LaunchAllAimed"),
-                                kit.firstOf("NECTAR 1 in? (rolled from the volley, at most 4 s)",
+                                kit.firstOf("NECTAR 1 in? (rolled from the volley; until 14.5 s, when the partner drives into the SCORING FLOWER)",
                                         kit.when("NectarIn").then(
                                                 kit.firstOf("LEFT still up? (fire NECTAR 1 at LEFT)",
                                                         kit.when("CellLastSeenUp").then(
                                                                 kit.command("LaunchOneAimed")),
                                                         kit.afterMs(150))),
-                                        kit.afterMs(4000)),
+                                        kit.atMatchSeconds(14.5)),
                                 kit.path("turn in place at L_DRAG_STAGE onto the drive's direction under the HIVE", turnInPlaceAtLDragStageOntoTheDriveSDirectionUnderTheHivePath, 0.4),
                                 kit.path("L_DRAG_STAGE under the HIVE, intake first, to L_SCOOP_WALL (just short of the audience wall: TIP 1's spill)", lDragStageUnderTheHiveIntakeFirstToLScoopWallJustShortOfTheAudienceWallTip1SSpill, 3.4),
                                 kit.path("L_SCOOP_WALL backs off the wall to L_SCOOP_BACK", lScoopWallBacksOffTheWallToLScoopBack, 0.8),
@@ -153,7 +153,7 @@ public final class LDragatronsScoopAuto {
                                                 kit.command("CallNectar"),
                                                 kit.path("L_SCOOP_LOOK: turn in place to L_SCOOP_CATCH, intake to the human player", lScoopLookTurnInPlaceToLScoopCatchIntakeToTheHumanPlayer, 0.3),
                                                 kit.commandAwayFromPark("LaunchAllAimed"),
-                                                kit.firstOf("Hold for NECTAR 2 (TIP 2 earned it), intake on: until it is in, or 26 s",
+                                                kit.firstOf("Hold for NECTAR 2 (TIP 2 earned it), intake on: until it is in, or 25 s",
                                                         kit.when("NectarIn").then(
                                                                 kit.firstOf("RIGHT still up? (fire NECTAR 2 at RIGHT)",
                                                                         kit.when("CellLastSeenUp").then(
@@ -163,7 +163,7 @@ public final class LDragatronsScoopAuto {
                                                                         kit.afterMs(150).then(
                                                                                 kit.guarded("Timed out", lScoopTopToLeftParkIntakeToTheAllianceWall, 2.1,
                                                                                         kit.path("L_SCOOP_CATCH into the corridor under the HIVE (L_SCOOP_UNDER) → L_SCOOP_UNDER straight up under the HIVE to L_SCOOP_TOP → L_SCOOP_TOP to LEFT_PARK, intake to the alliance wall", Paths.path(lScoopCatchIntoTheCorridorUnderTheHiveLScoopUnder, lScoopUnderStraightUpUnderTheHiveToLScoopTop, lScoopTopToLeftParkIntakeToTheAllianceWall), 5.8))))),
-                                                        kit.atMatchSeconds(26).then(
+                                                        kit.atMatchSeconds(25).then(
                                                                 kit.guarded("Timed out", lScoopTopToLeftParkIntakeToTheAllianceWall, 2.1,
                                                                         kit.path("L_SCOOP_CATCH into the corridor under the HIVE (L_SCOOP_UNDER) → L_SCOOP_UNDER straight up under the HIVE to L_SCOOP_TOP → L_SCOOP_TOP to LEFT_PARK, intake to the alliance wall", Paths.path(lScoopCatchIntoTheCorridorUnderTheHiveLScoopUnder, lScoopUnderStraightUpUnderTheHiveToLScoopTop, lScoopTopToLeftParkIntakeToTheAllianceWall), 5.8))))),
                                         kit.atMatchSeconds(23).then(
