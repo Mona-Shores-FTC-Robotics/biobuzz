@@ -152,6 +152,91 @@
         "startDeg": 90,
         "endDeg": 0
       }
+    },
+    {
+      "id": "l-back-left",
+      "color": "#4e79a7",
+      "name": "back out of the SCORING FLOWER to LEFT_AUTO_OFFSET, turned to face LEFT",
+      "locked": false,
+      "waitBeforeMs": 0,
+      "waitAfterMs": 0,
+      "waitBeforeName": "",
+      "waitAfterName": "",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 40.7,
+        "y": 121.1
+      },
+      "controlPoints": [],
+      "heading": {
+        "type": "linear",
+        "startDeg": 90,
+        "endDeg": 298.7
+      }
+    },
+    {
+      "id": "l-to-right",
+      "color": "#4e79a7",
+      "name": "LEFT_AUTO_OFFSET down the outer lane to RIGHT_AUTO_OFFSET",
+      "locked": false,
+      "waitBeforeMs": 0,
+      "waitAfterMs": 0,
+      "waitBeforeName": "",
+      "waitAfterName": "",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 32.1,
+        "y": 16.4
+      },
+      "controlPoints": [
+        {
+          "x": 30,
+          "y": 100
+        },
+        {
+          "x": 30,
+          "y": 60
+        },
+        {
+          "x": 30,
+          "y": 32
+        }
+      ],
+      "heading": {
+        "type": "linear",
+        "startDeg": 298.7,
+        "endDeg": 61
+      }
+    },
+    {
+      "id": "l-park-off",
+      "color": "#4e79a7",
+      "name": "RIGHT_AUTO_OFFSET to RIGHT_PARK",
+      "locked": false,
+      "waitBeforeMs": 0,
+      "waitAfterMs": 0,
+      "waitBeforeName": "",
+      "waitAfterName": "",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 14.5,
+        "y": 96.0
+      },
+      "controlPoints": [
+        {
+          "x": 28,
+          "y": 48
+        },
+        {
+          "x": 24,
+          "y": 74
+        }
+      ],
+      "heading": {
+        "type": "linear",
+        "startDeg": 61,
+        "endDeg": 0
+      }
     }
   ],
   "shapes": [
@@ -336,6 +421,18 @@
     {
       "kind": "path",
       "lineId": "l-park-sf"
+    },
+    {
+      "kind": "path",
+      "lineId": "l-back-left"
+    },
+    {
+      "kind": "path",
+      "lineId": "l-to-right"
+    },
+    {
+      "kind": "path",
+      "lineId": "l-park-off"
     }
   ],
   "fieldPoints": [],
@@ -434,6 +531,11 @@
         14.5,
         96.0,
         0
+      ],
+      "RIGHT_AUTO_OFFSET": [
+        32.1,
+        16.4,
+        61
       ]
     },
     "pathEnds": {
@@ -441,7 +543,10 @@
       "l-up": "LEFT_AUTO_OFFSET",
       "l-park-left": "RIGHT_PARK",
       "l-sflower-direct": "SCORING_FLOWER_STAGING",
-      "l-park-sf": "RIGHT_PARK"
+      "l-park-sf": "RIGHT_PARK",
+      "l-back-left": "LEFT_AUTO_OFFSET",
+      "l-to-right": "RIGHT_AUTO_OFFSET",
+      "l-park-off": "RIGHT_PARK"
     },
     "cards": [
       {
@@ -475,7 +580,7 @@
       {
         "id": "c-f-left",
         "kind": "firstOf",
-        "label": "LEFT up? (the GARDEN load at LEFT, then the super FLOWER pick for TIP 2)",
+        "label": "LEFT up? (TIP: the GARDEN load at LEFT)",
         "rows": [
           {
             "when": [
@@ -496,14 +601,86 @@
               {
                 "id": "c-a5",
                 "kind": "action",
-                "name": "PickFlowerLaunch",
-                "timeoutS": 8
+                "name": "PickFlower",
+                "timeoutS": 4.5
               },
               {
-                "id": "c-park-sf",
+                "id": "c-back",
                 "kind": "path",
-                "lineId": "l-park-sf",
-                "park": true
+                "lineId": "l-back-left",
+                "park": false
+              },
+              {
+                "id": "c-f-left2",
+                "kind": "firstOf",
+                "label": "LEFT still up? (the FLOWER load at LEFT, else at RIGHT)",
+                "rows": [
+                  {
+                    "when": [
+                      "CellUp"
+                    ],
+                    "cards": [
+                      {
+                        "id": "c-a6",
+                        "kind": "action",
+                        "name": "LaunchAllAimed"
+                      },
+                      {
+                        "id": "c-park-left-yes",
+                        "kind": "path",
+                        "lineId": "l-park-left",
+                        "park": true
+                      }
+                    ]
+                  },
+                  {
+                    "afterMs": 750,
+                    "cards": [
+                      {
+                        "id": "c-to-right",
+                        "kind": "path",
+                        "lineId": "l-to-right",
+                        "park": false
+                      },
+                      {
+                        "id": "c-f-right",
+                        "kind": "firstOf",
+                        "label": "RIGHT up? (the FLOWER load at RIGHT from RIGHT_AUTO_OFFSET)",
+                        "rows": [
+                          {
+                            "when": [
+                              "RightCellUp"
+                            ],
+                            "cards": [
+                              {
+                                "id": "c-a7",
+                                "kind": "action",
+                                "name": "LaunchAllAimed"
+                              },
+                              {
+                                "id": "c-park-off-yes",
+                                "kind": "path",
+                                "lineId": "l-park-off",
+                                "park": true
+                              }
+                            ]
+                          },
+                          {
+                            "afterMs": 750,
+                            "cards": [
+                              {
+                                "id": "c-park-off-no",
+                                "kind": "path",
+                                "lineId": "l-park-off",
+                                "park": true
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
               }
             ]
           },
@@ -524,13 +701,17 @@
     "startAt": "RIGHT_START",
     "teamSpots": [
       "LEFT_AUTO_OFFSET",
+      "RIGHT_AUTO_OFFSET",
       "RIGHT_PARK",
       "RIGHT_START",
       "SCORING_FLOWER_STAGING"
     ],
     "exportName": "R-DragatronsWithPartner",
     "parkFrom": {
-      "c-l-sflower": "l-park-sf"
+      "c-l-up": "l-park-left",
+      "c-l-sflower": "l-park-sf",
+      "c-back": "l-park-left",
+      "c-to-right": "l-park-off"
     }
   }
 }
