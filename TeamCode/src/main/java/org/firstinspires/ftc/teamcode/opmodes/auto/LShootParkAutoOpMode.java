@@ -8,8 +8,9 @@ import org.firstinspires.ftc.teamcode.opmodes.auto.generated.LShootParkAuto;
  * Runs {@link LShootParkAuto}; see its {@code SOURCE} for the drawing. StatesAutoExperiment (mentor, 10 Dec 2026): the
  * left-start partner to the new R-RightUnderHive. It waits on the start spot, fires its preloads (aimed) at a fixed
  * time, then leaves at a fixed time for the alliance wall above the LOADING ZONE, bent clear of the SCORING FLOWER,
- * off the start spot before R-RightUnderHive comes up under the HIVE for its super FLOWER pick. It is also what we
- * ask a left partner to do.
+ * off the start spot before R-RightUnderHive comes up under the HIVE for its super FLOWER pick. Its INIT row "Park":
+ * LEFT, high on the wall (R-RightUnderHive set to Partner parks LEFT), or RIGHT, low on the wall (set to RIGHT). It is
+ * also what we ask a left partner to do.
  */
 @Autonomous(name = "L-ShootPark " + LShootParkAuto.SAVED, group = "Auto")
 public class LShootParkAutoOpMode extends BuiltAuto {

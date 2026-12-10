@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "timestamp": "2026-12-10T16:20:54.197Z",
+  "timestamp": "2026-12-10T16:44:25.860Z",
   "startPoint": {
     "x": 55.6,
     "y": 7.7,
@@ -270,9 +270,35 @@
       }
     },
     {
-      "id": "sf-park",
-      "color": "#e15759",
-      "name": "guard after left-sf: SCORING_FLOWER_STAGING to RIGHT_PARK_WALL",
+      "id": "sf-wall-flower",
+      "color": "#b07aa1",
+      "name": "Partner parks LEFT: SCORING_FLOWER_STAGING down to WALL_FLOWER_STAGING for the WALL FLOWER",
+      "locked": false,
+      "waitBeforeMs": 0,
+      "waitAfterMs": 0,
+      "waitBeforeName": "",
+      "waitAfterName": "",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 23.1,
+        "y": 47.2
+      },
+      "controlPoints": [
+        {
+          "x": 40,
+          "y": 90
+        }
+      ],
+      "heading": {
+        "type": "linear",
+        "startDeg": 90,
+        "endDeg": 180
+      }
+    },
+    {
+      "id": "wall-flower-park",
+      "color": "#ff9da7",
+      "name": "Partner parks LEFT: WALL_FLOWER_STAGING up the wall to RIGHT_PARK_WALL",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
@@ -285,69 +311,54 @@
       },
       "controlPoints": [
         {
-          "x": 38,
-          "y": 121
-        },
-        {
-          "x": 32.5,
-          "y": 106
-        },
-        {
-          "x": 32.5,
-          "y": 86
-        },
-        {
-          "x": 32.5,
-          "y": 76
-        },
-        {
-          "x": 32.5,
-          "y": 72
-        },
-        {
-          "x": 14.5,
+          "x": 20,
           "y": 70
-        },
-        {
-          "x": 14.5,
-          "y": 80
         }
       ],
       "heading": {
-        "type": "piecewise",
-        "startDeg": 90,
-        "endDeg": 270,
-        "degrees": 0,
-        "reverse": false,
-        "piecewiseHeading": {
-          "segments": [
-            {
-              "startProgress": 0,
-              "endProgress": 0.2,
-              "interpolationType": "linear",
-              "reversed": false,
-              "continueFromPrevious": false,
-              "parameters": {
-                "startDeg": 90,
-                "endDeg": -90
-              }
-            },
-            {
-              "startProgress": 0.2,
-              "endProgress": 1,
-              "interpolationType": "constant",
-              "reversed": false,
-              "continueFromPrevious": false,
-              "parameters": {
-                "degrees": 270
-              }
-            }
-          ]
-        }
+        "type": "linear",
+        "startDeg": 180,
+        "endDeg": 270
       }
     },
     {
       "id": "link-3",
+      "name": "Link (never driven)",
+      "color": "#6b7280",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 47.2,
+        "y": 119.3
+      },
+      "controlPoints": [],
+      "heading": {
+        "type": "constant",
+        "degrees": 90
+      }
+    },
+    {
+      "id": "sf-left-park",
+      "color": "#ff9da7",
+      "name": "Partner parks RIGHT: SCORING_FLOWER_STAGING across to LEFT_PARK",
+      "locked": false,
+      "waitBeforeMs": 0,
+      "waitAfterMs": 0,
+      "waitBeforeName": "",
+      "waitAfterName": "",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 14.5,
+        "y": 120
+      },
+      "controlPoints": [],
+      "heading": {
+        "type": "linear",
+        "startDeg": 90,
+        "endDeg": 0
+      }
+    },
+    {
+      "id": "link-4",
       "name": "Link (never driven)",
       "color": "#6b7280",
       "kind": "atomic",
@@ -413,6 +424,55 @@
         "type": "linear",
         "startDeg": 90,
         "endDeg": 90
+      }
+    },
+    {
+      "id": "link-5",
+      "name": "Link (never driven)",
+      "color": "#6b7280",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 59.2,
+        "y": 20.9
+      },
+      "controlPoints": [],
+      "heading": {
+        "type": "constant",
+        "degrees": 90
+      }
+    },
+    {
+      "id": "right-hive-left-park",
+      "color": "#ff9da7",
+      "name": "No TIP 1, partner parks RIGHT: RIGHT_AUTO_HIVE up the corridor under the HIVE and across to LEFT_PARK",
+      "locked": false,
+      "waitBeforeMs": 0,
+      "waitAfterMs": 0,
+      "waitBeforeName": "",
+      "waitAfterName": "",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 14.5,
+        "y": 120
+      },
+      "controlPoints": [
+        {
+          "x": 61.5,
+          "y": 60
+        },
+        {
+          "x": 61.5,
+          "y": 112
+        },
+        {
+          "x": 50,
+          "y": 121
+        }
+      ],
+      "heading": {
+        "type": "linear",
+        "startDeg": 90,
+        "endDeg": 0
       }
     }
   ],
@@ -613,11 +673,23 @@
     },
     {
       "kind": "path",
-      "lineId": "sf-park"
+      "lineId": "sf-wall-flower"
+    },
+    {
+      "kind": "path",
+      "lineId": "wall-flower-park"
     },
     {
       "kind": "path",
       "lineId": "link-3"
+    },
+    {
+      "kind": "path",
+      "lineId": "sf-left-park"
+    },
+    {
+      "kind": "path",
+      "lineId": "link-4"
     },
     {
       "kind": "path",
@@ -626,6 +698,14 @@
     {
       "kind": "path",
       "lineId": "right-hive-park"
+    },
+    {
+      "kind": "path",
+      "lineId": "link-5"
+    },
+    {
+      "kind": "path",
+      "lineId": "right-hive-left-park"
     }
   ],
   "fieldPoints": [],
@@ -730,16 +810,24 @@
         61.5,
         50,
         90
+      ],
+      "WALL_FLOWER_STAGING": [
+        23.1,
+        47.2,
+        180
       ]
     },
     "pathEnds": {
       "start-garden": "R_GARDEN_WALL",
       "garden-park": "RIGHT_PARK_WALL",
       "garden-sweep": "GARDEN_SWEEP_END",
-      "sf-park": "RIGHT_PARK_WALL",
+      "sf-wall-flower": "WALL_FLOWER_STAGING",
+      "wall-flower-park": "RIGHT_PARK_WALL",
+      "sf-left-park": "LEFT_PARK",
       "garden-look": "R_HIVE_LOOK",
       "look-sf": "SCORING_FLOWER_STAGING",
       "look-right": "RIGHT_AUTO_HIVE",
+      "right-hive-left-park": "LEFT_PARK",
       "right-hive-park": "RIGHT_PARK_WALL",
       "look-park": "RIGHT_PARK_WALL"
     },
@@ -801,10 +889,50 @@
                 "timeoutS": 8
               },
               {
-                "id": "c-sf-park",
-                "kind": "path",
-                "lineId": "sf-park",
-                "park": true
+                "id": "c-partner-park",
+                "kind": "firstOf",
+                "label": "Partner parks: LEFT (high on the wall, as L-ShootPark) or RIGHT (low on the wall)",
+                "rows": [
+                  {
+                    "when": [
+                      "Partner parks"
+                    ],
+                    "label": "LEFT",
+                    "cards": [
+                      {
+                        "id": "c-sf-wall-flower",
+                        "kind": "path",
+                        "lineId": "sf-wall-flower",
+                        "park": false
+                      },
+                      {
+                        "id": "c-wall-pick",
+                        "kind": "action",
+                        "name": "PickFlower",
+                        "timeoutS": 4.5
+                      },
+                      {
+                        "id": "c-wall-park",
+                        "kind": "path",
+                        "lineId": "wall-flower-park",
+                        "park": true
+                      }
+                    ]
+                  },
+                  {
+                    "afterMs": 0,
+                    "label": "RIGHT",
+                    "cards": [
+                      {
+                        "id": "c-sf-left-park",
+                        "kind": "path",
+                        "lineId": "sf-left-park",
+                        "park": true
+                      }
+                    ]
+                  }
+                ],
+                "choice": "Partner parks"
               }
             ]
           },
@@ -841,10 +969,38 @@
                 ]
               },
               {
-                "id": "c-right-park",
-                "kind": "path",
-                "lineId": "right-hive-park",
-                "park": true
+                "id": "c-right-park-choice",
+                "kind": "firstOf",
+                "label": "Partner parks: LEFT (we park low on the wall) or RIGHT (we go up under the HIVE and park LEFT)",
+                "rows": [
+                  {
+                    "when": [
+                      "Partner parks"
+                    ],
+                    "label": "LEFT",
+                    "cards": [
+                      {
+                        "id": "c-right-park",
+                        "kind": "path",
+                        "lineId": "right-hive-park",
+                        "park": true
+                      }
+                    ]
+                  },
+                  {
+                    "afterMs": 0,
+                    "label": "RIGHT",
+                    "cards": [
+                      {
+                        "id": "c-right-left-park",
+                        "kind": "path",
+                        "lineId": "right-hive-left-park",
+                        "park": true
+                      }
+                    ]
+                  }
+                ],
+                "choice": "Partner parks"
               }
             ]
           }
@@ -855,7 +1011,9 @@
     "linkPaths": [
       "link-1",
       "link-2",
-      "link-3"
+      "link-3",
+      "link-4",
+      "link-5"
     ],
     "parkFrom": {
       "c3-start-garden": "garden-park",
@@ -865,7 +1023,8 @@
       "LEFT_PARK",
       "RIGHT_AUTO_HIVE",
       "RIGHT_START",
-      "SCORING_FLOWER_STAGING"
+      "SCORING_FLOWER_STAGING",
+      "WALL_FLOWER_STAGING"
     ],
     "exportName": "R-RightUnderHive"
   }

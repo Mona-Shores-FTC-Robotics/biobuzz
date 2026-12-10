@@ -20,7 +20,7 @@ public final class LShootParkAuto {
     public static final String SOURCE = "l-shoot-park.pp";
 
     /** When the .pp was saved, Michigan time (empty if unknown); the OpMode's name on the Driver Station ends with it. */
-    public static final String SAVED = "12-10|11:26AM";
+    public static final String SAVED = "12-10|11:43AM";
 
     /** Registered robot commands this Auto uses; checked when the OpMode initialises. */
     public static final String[] COMMANDS = {"LaunchAllAimed", "SpinUp"};
@@ -32,7 +32,7 @@ public final class LShootParkAuto {
     public static final String DRAWN_FOR = "RED";
 
     /** What the drive team may change during INIT, on gamepad 1's D-pad; nothing changed, the Auto runs as drawn. */
-    public static final AutoOption[] OPTIONS = {};
+    public static final AutoOption[] OPTIONS = {AutoOption.choice("Park", "LEFT", "RIGHT")};
 
     /** Where the robot starts, for the given alliance. */
     public static Pose startPose(boolean rotated) {
@@ -50,12 +50,16 @@ public final class LShootParkAuto {
         // Named points (x, y in inches, heading in degrees, Pedro field frame).
         Pose leftStart = p.of(62.3, 133.8, 270);
         Pose lWallPark = p.of(9.8, 118, 270);
+        Pose lWallParkLow = p.of(9.8, 96, 270);
 
         // Other poses the paths need (control points, unnamed endpoints).
         Pose leftStartToLWallParkBentClearOfTheScoringFlowerControl1 = p.of(56, 118, 0);
+        Pose leftStartToLWallParkLowBentClearOfTheScoringFlowerDownTheWallControl1 = p.of(56, 118, 0);
+        Pose leftStartToLWallParkLowBentClearOfTheScoringFlowerDownTheWallControl2 = p.of(12, 116, 0);
 
         // Paths, written as the stock Visualizer export writes them.
         Path leftStartToLWallParkBentClearOfTheScoringFlower = Paths.curve(leftStart, leftStartToLWallParkBentClearOfTheScoringFlowerControl1, lWallPark).constant(lWallPark);
+        Path leftStartToLWallParkLowBentClearOfTheScoringFlowerDownTheWall = Paths.curve(leftStart, leftStartToLWallParkLowBentClearOfTheScoringFlowerDownTheWallControl1, leftStartToLWallParkLowBentClearOfTheScoringFlowerDownTheWallControl2, lWallParkLow).constant(lWallParkLow);
 
         return kit.sequence(
                 kit.guarded("Auto", leftStartToLWallParkBentClearOfTheScoringFlower, 2.2,
@@ -65,6 +69,7 @@ public final class LShootParkAuto {
                         kit.commandAwayFromPark("LaunchAllAimed"),
                         kit.firstOf("Parks at 9 s: off the start spot before R-RightUnderHive comes up under the HIVE",
                                 kit.atMatchSeconds(9)),
-                        kit.path("LEFT_START to L_WALL_PARK, bent clear of the SCORING FLOWER", leftStartToLWallParkBentClearOfTheScoringFlower, 2.2)));
+                        kit.route("Park", 0, () -> kit.path("LEFT_START to L_WALL_PARK, bent clear of the SCORING FLOWER", leftStartToLWallParkBentClearOfTheScoringFlower, 2.2)),
+                        kit.route("Park", 1, () -> kit.path("LEFT_START to L_WALL_PARK_LOW, bent clear of the SCORING FLOWER, down the wall", leftStartToLWallParkLowBentClearOfTheScoringFlowerDownTheWall, 2.4))));
     }
 }

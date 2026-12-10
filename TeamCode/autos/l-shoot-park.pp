@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "timestamp": "2026-12-10T16:26:34.976Z",
+  "timestamp": "2026-12-10T16:43:47.814Z",
   "startPoint": {
     "x": 62.3,
     "y": 133.8,
@@ -32,6 +32,50 @@
         "type": "constant",
         "degrees": 270
       }
+    },
+    {
+      "id": "link-1",
+      "name": "Link (never driven)",
+      "color": "#6b7280",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 62.3,
+        "y": 133.8
+      },
+      "controlPoints": [],
+      "heading": {
+        "type": "constant",
+        "degrees": 270
+      }
+    },
+    {
+      "id": "lsp-park-low",
+      "color": "#76b7b2",
+      "name": "LEFT_START to L_WALL_PARK_LOW, bent clear of the SCORING FLOWER, down the wall",
+      "locked": false,
+      "waitBeforeMs": 0,
+      "waitAfterMs": 0,
+      "waitBeforeName": "",
+      "waitAfterName": "",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 9.8,
+        "y": 96
+      },
+      "controlPoints": [
+        {
+          "x": 56,
+          "y": 118
+        },
+        {
+          "x": 12,
+          "y": 116
+        }
+      ],
+      "heading": {
+        "type": "constant",
+        "degrees": 270
+      }
     }
   ],
   "shapes": [],
@@ -39,6 +83,14 @@
     {
       "kind": "path",
       "lineId": "lsp-park"
+    },
+    {
+      "kind": "path",
+      "lineId": "link-1"
+    },
+    {
+      "kind": "path",
+      "lineId": "lsp-park-low"
     }
   ],
   "fieldPoints": [],
@@ -117,10 +169,16 @@
         9.8,
         118,
         270
+      ],
+      "L_WALL_PARK_LOW": [
+        9.8,
+        96,
+        270
       ]
     },
     "pathEnds": {
-      "lsp-park": "L_WALL_PARK"
+      "lsp-park": "L_WALL_PARK",
+      "lsp-park-low": "L_WALL_PARK_LOW"
     },
     "cards": [
       {
@@ -158,13 +216,44 @@
         ]
       },
       {
-        "id": "c-park",
-        "kind": "path",
-        "lineId": "lsp-park",
-        "park": true
+        "id": "c-park-choice",
+        "kind": "firstOf",
+        "label": "Park: LEFT (high on the wall, R-RightUnderHive takes the WALL FLOWER) or RIGHT (low on the wall, R-RightUnderHive parks LEFT)",
+        "rows": [
+          {
+            "when": [
+              "Park"
+            ],
+            "label": "LEFT",
+            "cards": [
+              {
+                "id": "c-park",
+                "kind": "path",
+                "lineId": "lsp-park",
+                "park": true
+              }
+            ]
+          },
+          {
+            "afterMs": 0,
+            "label": "RIGHT",
+            "cards": [
+              {
+                "id": "c-park-low",
+                "kind": "path",
+                "lineId": "lsp-park-low",
+                "park": true
+              }
+            ]
+          }
+        ],
+        "choice": "Park"
       }
     ],
     "startAt": "LEFT_START",
+    "linkPaths": [
+      "link-1"
+    ],
     "teamSpots": [
       "LEFT_START"
     ],
