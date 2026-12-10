@@ -124,44 +124,21 @@ public class SimRequestsTest {
 
     /**
      * Whether {@code source} is the other half of the coordinated pair the request {@code name} runs: our
-     * {@code l-<x>} with our {@code r-<x>}, or the reverse, or two Autos {@code pairs.json} lists as one pair
-     * (L-LeftUnderHiveGarden beside R-LeftUnderHive), both in {@code TeamCode/autos/}.
+     * {@code l-<x>} with our {@code r-<x>}, or the reverse, both Autos in {@code TeamCode/autos/}.
      */
     static boolean pairHalf(String name, String source, File autos) {
         String other;
         if (name.startsWith("l-")) other = "r-" + name.substring(2);
         else if (name.startsWith("r-")) other = "l-" + name.substring(2);
         else return false;
-        if (!new File(autos, source).isFile() || !new File(autos, name + ".pp").isFile()) return false;
-        return (other + ".pp").equals(source) || listedPair(name + ".pp", source, autos);
-    }
-
-    /** Whether {@code TeamCode/autos/pairs.json} lists {@code a} and {@code b} as one pair's two halves. */
-    @SuppressWarnings("unchecked")
-    static boolean listedPair(String a, String b, File autos) {
-        File pairs = new File(autos, "pairs.json");
-        if (!pairs.isFile()) return false;
-        try {
-            Object doc = MiniJson.parse(new String(Files.readAllBytes(pairs.toPath()), StandardCharsets.UTF_8));
-            Object list = doc instanceof Map ? ((Map<String, Object>) doc).get("pairs") : doc;
-            if (!(list instanceof List)) return false;
-            for (Object pair : (List<Object>) list) {
-                if (!(pair instanceof Map)) continue;
-                Object files = ((Map<String, Object>) pair).get("files");
-                if (files instanceof List && ((List<Object>) files).contains(a) && ((List<Object>) files).contains(b)) {
-                    return true;
-                }
-            }
-        } catch (java.io.IOException e) {
-            return false;
-        }
-        return false;
+        return (other + ".pp").equals(source) && new File(autos, source).isFile()
+                && new File(autos, name + ".pp").isFile();
     }
 
     /**
      * Whether {@code source} is the other half of the pair a draft of a pair half runs beside: the draft
      * named after R-Clockwise with a suffix (as {@code r-clockwise-backwards} was) beside our {@code l-clockwise}, as R-Clockwise is,
-     * or an L-LeftUnderHiveGarden trial such as {@code l-left-under-hive-park-shot} beside our {@code r-left-under-hive}.
+     * or an L-LeftUnderHive trial such as {@code l-left-under-hive-park-shot} beside our {@code r-left-under-hive}.
      */
     static boolean robotVariantPairHalf(String name, String source, File autos) {
         // Any draft named after a pair half, its base and a suffix: r-clockwise-backwards, l-left-under-hive-park-shot.

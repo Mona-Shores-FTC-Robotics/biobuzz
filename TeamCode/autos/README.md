@@ -34,7 +34,7 @@ One link each, always the latest on `master` (the Visualizer reads the file from
 | R-Solo | <https://mona-shores-ftc-robotics.github.io/Visualizer/#team=master/r-solo.pp> |
 | R-NoCross | <https://mona-shores-ftc-robotics.github.io/Visualizer/#team=master/r-no-cross.pp> |
 | L-Clockwise + R-Clockwise (a pair) | <https://mona-shores-ftc-robotics.github.io/Visualizer/#team=master/r-clockwise.pp,l-clockwise.pp> |
-| R-LeftUnderHive + L-LeftUnderHiveGarden (a pair) | <https://mona-shores-ftc-robotics.github.io/Visualizer/#team=master/r-left-under-hive.pp,l-left-under-hive-garden.pp> |
+| R-LeftUnderHive + L-LeftUnderHive (a pair) | <https://mona-shores-ftc-robotics.github.io/Visualizer/#team=master/r-left-under-hive.pp,l-left-under-hive.pp> |
 | R-RightUnderHive + L-RightUnderHive (a pair) | <https://mona-shores-ftc-robotics.github.io/Visualizer/#team=master/r-right-under-hive.pp,l-right-under-hive.pp> |
 
 A pair also opens by its name in `pairs.json` (`#team=master/RightUnderHive`, `LeftUnderHive`, `Clockwise`, `NoCross`), and in a checkout the Visualizer's **Compare with partner** picks the other half from it. Add a pair there when you add one.
@@ -42,8 +42,8 @@ A pair also opens by its name in `pairs.json` (`#team=master/RightUnderHive`, `L
 The Belding work order is **L-NoCross, R-NoCross, then R-Solo-Nudge**. R-Solo stays the
 existing reference. The Infraviolet pair was retired on 16 Nov 2026 (mentor); its drawings and
 notes are in Git history.
-**R-LeftUnderHive / L-LeftUnderHiveGarden** (`r-left-under-hive.pp`, `l-left-under-hive-garden.pp`; R-OutsideLane and L-UnderHive until
-20 Nov 2026, renamed so both halves carry the pair's name, mentor; L is L-LeftUnderHiveGarden since 10 Dec 2026, beside the draft L-LeftUnderHiveWallFlower, `drafts/l-left-under-hive-wall-flower.pp`, which picks the WALL FLOWER in the GARDEN's place, mentor) is a second pair, on the Autonomous menu since 16 Nov 2026 to be
+**R-LeftUnderHive / L-LeftUnderHive** (`r-left-under-hive.pp`, `l-left-under-hive.pp`; R-OutsideLane and L-UnderHive until
+20 Nov 2026, renamed so both halves carry the pair's name, mentor) is a second pair, on the Autonomous menu since 16 Nov 2026 to be
 run against the Clockwise pair (mentor; briefly taken off on 18 Nov and put back the same day: the
 mentor rates it the team's best Auto). R keeps to the wall side of the HIVE both ways and L to the
 under-HIVE side, so their roads do not cross. Never driven. Its volleys: R's preloads from
@@ -310,7 +310,7 @@ accepts a `SOURCE` here as it does in the folder itself.
 | `partner-park-1`, `partner-park-2` | Sits on the left start until 15 s, then parks (two different starts and park spots). Never seen: leavers left at 0.5–2 s; `partner-leave-park` replaces them. |
 | `partner-r-launch-park`, `partner-l-launch-park` | Spins up, waits for its own CELL to be up (at most 12 s), fires all four preloads at it, parks. The right CELL is up at the start, so the right one fires at once; the left one fires once our first TIP raises the left CELL. |
 | `partner-r-launch-wait-park` | **RIGHT-SHOOT-PARK as seen**: the right launch-park, but it stays on its start until 6.5 s (real ones stayed 0.5–18 s after their last shot, median about 4 s; `doc/partner-autos-belding-fruitport.md`), then along the audience wall to the alliance wall and up it to `PARTNER_PARK` (9.6, 95.7). For the Auto Match Planning page, which lets the drive coach set the 6.5 s to what the partner says (mentor, 8 Dec 2026). |
-| `partner-r-launch-hive` | **RIGHT-SHOOT-PARK under the HIVE**, as 10104 at Belding (M-3, M-7, M-10): the right launch-park, then it sits on its start until 15 s (10104 sat to 13–19 s) and drives up the lane under the HIVE to (59, 62), where it ends AUTO. Beside L-LeftUnderHiveGarden it is touched on its start at about 12.9 s (simulator, 8 Dec 2026). |
+| `partner-r-launch-hive` | **RIGHT-SHOOT-PARK under the HIVE**, as 10104 at Belding (M-3, M-7, M-10): the right launch-park, then it sits on its start until 15 s (10104 sat to 13–19 s) and drives up the lane under the HIVE to (59, 62), where it ends AUTO. Beside L-LeftUnderHive it is touched on its start at about 12.9 s (simulator, 8 Dec 2026). |
 | `partner-l-tip-park` | The left launch-park, then the scoring FLOWER, four more at the left CELL (eight pieces: a TIP), then parks. |
 | `partner-push-start` | A motionless 16 x 16 in partner at (10.254, 82), heading 70°, one corner on the wall. Drawn for the nudge drafts (removed 19 Nov 2026); `SimRequestsTest` previews it alone. |
 | `partner-dragatrons` | **10653 Dragatrons as seen** (Midland M-3, mentor's notes from the stream, 10 Dec 2026; field clock): right start, 4 preloads from its start, out by 2 s (TIP 1 about 4-5 s); the GARDEN by 7 s; across to the left end by 9 s and 4 at LEFT, out by 11 s; turns its intake to the scoring-table wall for the 4 POLLEN its partner left there (a partner on `LEFT_START` sets them down behind it and drives forward), and did not quite reach them; the SCORING FLOWER by 16 s; 4 more from the alliance-wall side of that FLOWER by 19 s, never in the HIVE lane; strafes down the alliance-wall side to the WALL FLOWER by 23 s, waits for the RIGHT CELL, and sits there unparked to the end. In the final, M-10, the same route went right: 2 AUTO TIPs (FTCScout: AUTO 51) and 6 in the RIGHT CELL at the start of TeleOp, so its last volley, from the WALL FLOWER, went at RIGHT once its LEFT volleys tipped LEFT (mentor, 10 Dec 2026). FTCScout gives M-3's alliance one AUTO TIP, so neither LEFT volley tipped in time there; across Midland Q1 and Q2 it had 2 AUTO TIPs in 9 of 16. Where it stops by the partner's POLLEN (`DRAGATRONS_STAGED_POLLEN`) is a guess. |
