@@ -174,32 +174,6 @@
       }
     },
     {
-      "id": "l-park-sf",
-      "color": "#4e79a7",
-      "name": "SCORING_FLOWER_STAGING to RIGHT_PARK_WALL",
-      "locked": false,
-      "waitBeforeMs": 0,
-      "waitAfterMs": 0,
-      "waitBeforeName": "",
-      "waitAfterName": "",
-      "kind": "atomic",
-      "endPoint": {
-        "x": 14.5,
-        "y": 118.0
-      },
-      "controlPoints": [
-        {
-          "x": 30,
-          "y": 112
-        }
-      ],
-      "heading": {
-        "type": "linear",
-        "startDeg": 90,
-        "endDeg": 270
-      }
-    },
-    {
       "id": "l-wflower",
       "color": "#4e79a7",
       "name": "SCORING_FLOWER_STAGING down the outer lane to WALL_FLOWER_STAGING",
@@ -491,10 +465,6 @@
     },
     {
       "kind": "path",
-      "lineId": "l-park-sf"
-    },
-    {
-      "kind": "path",
       "lineId": "l-wflower"
     },
     {
@@ -616,7 +586,6 @@
       "l-park-left": "DRAG_PARK",
       "l-corner-in": "DRAG_CORNER_IN",
       "l-sflower": "SCORING_FLOWER_STAGING",
-      "l-park-sf": "DRAG_PARK",
       "l-wflower": "WALL_FLOWER_STAGING",
       "l-park-wf": "DRAG_PARK"
     },
@@ -683,68 +652,43 @@
                 "park": false
               },
               {
-                "id": "c-f-sf",
+                "id": "c-a5",
+                "kind": "action",
+                "name": "PickFlowerLaunch",
+                "timeoutS": 8
+              },
+              {
+                "id": "c-l-wflower",
+                "kind": "path",
+                "lineId": "l-wflower",
+                "park": false
+              },
+              {
+                "id": "c-a6",
+                "kind": "action",
+                "name": "PickFlower",
+                "timeoutS": 4.5
+              },
+              {
+                "id": "c-f-right",
                 "kind": "firstOf",
-                "label": "LEFT still up? (last seen: the GARDEN volley)",
+                "label": "RIGHT up? (TIP 2 in)",
                 "rows": [
                   {
                     "when": [
-                      "CellLastSeenUp"
+                      "RightCellUp"
                     ],
                     "cards": [
                       {
-                        "id": "c-a5",
+                        "id": "c-a7",
                         "kind": "action",
-                        "name": "PickFlowerLaunch",
-                        "timeoutS": 8
+                        "name": "LaunchAllAimed"
                       },
                       {
-                        "id": "c-l-wflower",
+                        "id": "c-l-park-wf",
                         "kind": "path",
-                        "lineId": "l-wflower",
-                        "park": false
-                      },
-                      {
-                        "id": "c-a6",
-                        "kind": "action",
-                        "name": "PickFlower",
-                        "timeoutS": 4.5
-                      },
-                      {
-                        "id": "c-f-right",
-                        "kind": "firstOf",
-                        "label": "RIGHT up? (TIP 2 in)",
-                        "rows": [
-                          {
-                            "when": [
-                              "RightCellUp"
-                            ],
-                            "cards": [
-                              {
-                                "id": "c-a7",
-                                "kind": "action",
-                                "name": "LaunchAllAimed"
-                              },
-                              {
-                                "id": "c-l-park-wf",
-                                "kind": "path",
-                                "lineId": "l-park-wf",
-                                "park": true
-                              }
-                            ]
-                          },
-                          {
-                            "afterMs": 750,
-                            "cards": [
-                              {
-                                "id": "c-l-park-wf",
-                                "kind": "path",
-                                "lineId": "l-park-wf",
-                                "park": true
-                              }
-                            ]
-                          }
-                        ]
+                        "lineId": "l-park-wf",
+                        "park": true
                       }
                     ]
                   },
@@ -752,9 +696,9 @@
                     "afterMs": 750,
                     "cards": [
                       {
-                        "id": "c-l-park-sf",
+                        "id": "c-l-park-wf",
                         "kind": "path",
-                        "lineId": "l-park-sf",
+                        "lineId": "l-park-wf",
                         "park": true
                       }
                     ]
