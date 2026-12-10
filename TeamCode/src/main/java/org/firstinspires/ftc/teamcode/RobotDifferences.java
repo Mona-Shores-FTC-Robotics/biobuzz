@@ -262,6 +262,11 @@ public final class RobotDifferences {
                     BeamBreakSubsystem.throatBehindGate = true;
                 });
         differs(RobotIdentity.TEAM_19429,
+                "Fruitport controls in the TeleOp: 19429's turret does not shoot well all the way round, so Circle keeps"
+                        + " an 85 degree arc and turns the robot to bring the CELL inside it, and Square shoots anywhere"
+                        + " (mentor, 10 Dec 2026, after trying it in Panels; Autos unchanged)",
+                () -> TeleOpConfig.fruitportControls = true);
+        differs(RobotIdentity.TEAM_19429,
                 "The gate beam latches a ball until the gate opens or an eject: it is slightly misaligned, and on the"
                         + " Basic Drive bench of 6 Dec 2026 20:42 it read clear up to 15 s at a time with 2 to 4 balls behind"
                         + " the shut gate, the lane called empty (white) with 4 in (mentor, 6 Dec 2026). Realign it too",
