@@ -195,27 +195,6 @@
       }
     },
     {
-      "id": "l-turn",
-      "color": "#59a14f",
-      "name": "turn in place at L_DRAG_STAGE onto the path under the HIVE",
-      "locked": false,
-      "waitBeforeMs": 0,
-      "waitAfterMs": 0,
-      "waitBeforeName": "",
-      "waitAfterName": "",
-      "kind": "atomic",
-      "endPoint": {
-        "x": 58.7,
-        "y": 129.5
-      },
-      "controlPoints": [],
-      "heading": {
-        "type": "linear",
-        "startDeg": 222,
-        "endDeg": 300
-      }
-    },
-    {
       "id": "l-wf",
       "color": "#59a14f",
       "name": "L_DRAG_STAGE under the HIVE to WALL_FLOWER_STAGING",
@@ -231,8 +210,8 @@
       },
       "controlPoints": [
         {
-          "x": 64,
-          "y": 122
+          "x": 61,
+          "y": 120
         },
         {
           "x": 62,
@@ -256,22 +235,23 @@
         }
       ],
       "heading": {
-        "type": "tangential",
-        "startDeg": 270,
-        "endDeg": 180,
-        "degrees": 0,
-        "reverse": false,
+        "type": "piecewise",
         "piecewiseHeading": {
           "segments": [
             {
               "startProgress": 0,
-              "endProgress": 1,
+              "endProgress": 0.06,
               "interpolationType": "linear",
-              "reversed": false,
               "parameters": {
-                "startDeg": 0,
-                "endDeg": 0
+                "startDeg": 222,
+                "endDeg": 284.7
               }
+            },
+            {
+              "startProgress": 0.06,
+              "endProgress": 1,
+              "interpolationType": "tangential",
+              "parameters": {}
             }
           ]
         }
@@ -739,10 +719,6 @@
     },
     {
       "kind": "path",
-      "lineId": "l-turn"
-    },
-    {
-      "kind": "path",
       "lineId": "l-wf"
     },
     {
@@ -843,7 +819,10 @@
         "LaunchOne": 0.5,
         "SpinUp": 0.1,
         "PickFlower": 4,
-        "GardenGather": 5
+        "GardenGather": 5,
+        "LaunchOneAimed": 1.2,
+        "CatchNectar": 0.6,
+        "CallNectar": 0.1
       }
     },
     "points": {
@@ -1031,12 +1010,6 @@
                     "cards": []
                   }
                 ]
-              },
-              {
-                "id": "card-l-turn",
-                "kind": "path",
-                "lineId": "l-turn",
-                "park": false
               },
               {
                 "id": "card-l-wf",
