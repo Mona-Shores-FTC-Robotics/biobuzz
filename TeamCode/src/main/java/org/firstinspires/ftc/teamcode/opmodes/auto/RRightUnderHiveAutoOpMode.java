@@ -11,9 +11,10 @@ import org.firstinspires.ftc.teamcode.opmodes.auto.generated.RRightUnderHiveAuto
  * the corridor, tangential, into the SCORING FLOWER from below and a super FLOWER pick into LEFT (the
  * GARDEN load and the FLOWER's pieces, 8 in one feed). Not seen in 0.6 s: back down to RIGHT_AUTO_HIVE, the GARDEN
  * load at RIGHT if it is still up. The INIT row "Parks" says where we park, as the drive team sees it: RIGHT (the
- * default: after the super pick the WALL FLOWER, then RIGHT_PARK_WALL; the left partner parks LEFT, L-ShootPark LEFT)
- * or LEFT (LEFT_PARK; the partner parks RIGHT, L-ShootPark RIGHT). No longer waits for L-RightUnderHive; a left
- * partner must be off its start spot by about 10 s.
+ * default: after the super pick the WALL FLOWER, then RIGHT_PARK_WALL; the left partner parks LEFT) or LEFT
+ * (LEFT_PARK; the partner parks RIGHT). No longer waits for L-RightUnderHive. Its left partners: L-ShootPark-Large (an
+ * 18 in robot, off its start by about 11 s) and L-ShootPark-Normal (16.5 in or less, sits on its start until 23 s
+ * beside the super pick, which needs the pick 2 in left of centre).
  */
 @Autonomous(name = "R-RightUnderHive " + RRightUnderHiveAuto.SAVED, group = "Auto")
 public class RRightUnderHiveAutoOpMode extends BuiltAuto {

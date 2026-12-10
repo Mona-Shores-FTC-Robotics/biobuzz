@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "timestamp": "2026-12-10T17:01:25.052Z",
+  "timestamp": "2026-12-10T17:05:45.919Z",
   "startPoint": {
     "x": 62.3,
     "y": 133.8,
@@ -51,7 +51,7 @@
     {
       "id": "lsp-park-low",
       "color": "#76b7b2",
-      "name": "LEFT_START to L_WALL_PARK_LOW, bent clear of the SCORING FLOWER, down the wall",
+      "name": "LEFT_START to L_WALL_PARK_LOW, bent clear of the SCORING FLOWER and of a robot parked high at LEFT_PARK",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
@@ -64,12 +64,16 @@
       },
       "controlPoints": [
         {
-          "x": 56,
-          "y": 118
+          "x": 54,
+          "y": 112
         },
         {
-          "x": 12,
-          "y": 116
+          "x": 32,
+          "y": 100
+        },
+        {
+          "x": 16,
+          "y": 96
         }
       ],
       "heading": {
@@ -99,8 +103,8 @@
     "strafeVelocity": 65,
     "aVelocity": 3.141592653589793,
     "kFriction": 0.1,
-    "rLength": 15.44,
-    "rWidth": 16,
+    "rLength": 16.5,
+    "rWidth": 16.5,
     "rForward": 0,
     "safetyMargin": 1,
     "maxVelocity": 50,
@@ -207,10 +211,10 @@
       {
         "id": "c-park-at",
         "kind": "firstOf",
-        "label": "Leaves to park at 10 s: off the start spot before R-RightUnderHive comes up under the HIVE (no later than 11.5 s); the drive team may move it in INIT",
+        "label": "Leaves to park at 23 s: sits on its start spot (a robot of 16.5 in or less fits beside our super FLOWER pick at -2 in); the drive team may move it in INIT",
         "rows": [
           {
-            "afterMs": 10000,
+            "afterMs": 23000,
             "matchClock": true,
             "option": "Leaves at",
             "cards": []
@@ -259,6 +263,6 @@
     "teamSpots": [
       "LEFT_START"
     ],
-    "exportName": "L-ShootPark"
+    "exportName": "L-ShootPark-Normal"
   }
 }
