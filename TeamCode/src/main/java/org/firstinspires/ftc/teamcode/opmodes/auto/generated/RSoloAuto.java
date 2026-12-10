@@ -21,7 +21,7 @@ public final class RSoloAuto {
     public static final String SOURCE = "r-solo.pp";
 
     /** When the .pp was saved, Michigan time (empty if unknown); the OpMode's name on the Driver Station ends with it. */
-    public static final String SAVED = "12-06|7:33PM";
+    public static final String SAVED = "12-09|8:15PM";
 
     /** Registered robot commands this Auto uses; checked when the OpMode initialises. */
     public static final String[] COMMANDS = {"CallNectar", "CatchNectar", "LaunchAll", "LaunchAllAimed", "LaunchOneAimed", "PickFlower", "SpinUp"};
@@ -192,7 +192,7 @@ public final class RSoloAuto {
                                                                 kit.guarded("If CellUp", toRightParkWall, 2.9,
                                                                         kit.command("LaunchAll"),
                                                                         kit.path("to RIGHT_PARK_WALL", toRightParkWall, 2.9))),
-                                                        kit.afterMs(750).then(
+                                                        kit.afterMs(1200).then(
                                                                 kit.guarded("Timed out", toRightParkWallPath, 2.9,
                                                                         kit.path("to RIGHT_PARK_WALL", toRightParkWallPath, 2.9)))))))));
     }
