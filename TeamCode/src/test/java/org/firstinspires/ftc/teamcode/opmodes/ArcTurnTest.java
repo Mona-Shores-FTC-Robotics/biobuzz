@@ -93,4 +93,11 @@ public class ArcTurnTest {
     public void onByDefault() {
         assertTrue(TeleOpConfig.circleTurnsIntoArc);
     }
+
+    @Test
+    public void theHeadingLockStaysOutOnceThePressHasArcTurned() {
+        // R1 and Circle held (19429, 10 Dec 2026): the lock must not turn the robot back after the arc turn.
+        assertEquals(0.0, ArcTurn.headingLockTurn(0.4, true), EPS);
+        assertEquals(0.4, ArcTurn.headingLockTurn(0.4, false), EPS);
+    }
 }

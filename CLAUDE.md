@@ -116,7 +116,7 @@ Three layers, each written in exactly one place:
   behind the arc the robot turns just far enough to bring it `arcTurnMarginDegNow()` inside (`ArcTurn`; with
   `fruitportControls` on the margin is `fruitportArcMarginDeg`, 5, so Circle turns the CELL to 80, 60 on 19429), and the feed waits for that on every robot, at most
   `TeleOpConfig.arcTurnGiveUpS` with the aim outside the arc (mentor, 9 Dec 2026: a robot that cannot turn still shoots): then
-  the press's arc is lifted, as Square shooting anywhere does, and the turret goes the rest of the way. The robot's indicator light then stays out of normal driving: one solid orange
+  the press's arc is lifted, as Square shooting anywhere does, and the turret goes the rest of the way. Once a press's arc turn has turned the robot, the R1 heading lock turns it no more until Circle is let go (`ArcTurn.headingLockTurn`; 10 Dec 2026: the lock turned it back and the two fought). The robot's indicator light then stays out of normal driving: one solid orange
   pulse (`IndicatorSubsystem.ARC_TURN_PULSE_MS`) as the turn starts, over a full lane's green, and an
   orange flash, over everything, only while a fire is held outside the arc with nothing turning it in
   (`ArcLight`, `IndicatorSubsystem.choose`); with it off the light is steady orange outside the arc as well. On a robot with the

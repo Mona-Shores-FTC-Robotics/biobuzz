@@ -318,6 +318,11 @@ public class BasicDriveTeleOp extends RobotOpMode {
     private boolean arcTurning;
     /** The right stick took this press's arc turn back; lasts until Circle is let go. */
     private boolean arcTurnCancelled;
+    /**
+     * This press's arc turn has turned the robot; lasts until Circle is let go, and keeps the R1
+     * heading lock from turning it back ({@link ArcTurn#headingLockTurn}).
+     */
+    private boolean arcTurnedThisPress;
     /** Circle was held last loop, to see a press start. */
     private boolean lastCircle;
     /**
@@ -1202,7 +1207,8 @@ public class BasicDriveTeleOp extends RobotOpMode {
             forward = headingLock.forward();
             strafe = headingLock.strafe();
             double turnCommand = chassisAim ? chassisAimTurn() : arcTurn ? arcTurnPower()
-                    : squareHeld ? squareTurnPower() : headingLock.turn();
+                    : squareHeld ? squareTurnPower()
+                    : ArcTurn.headingLockTurn(headingLock.turn(), arcTurnedThisPress);
             robot.drive.setAccelLimited(true);
             // The scale is also the wheel cap, so slow is that fraction of full power in every
             // direction: without it, a diagonal or a turn saturated to full power
@@ -1354,6 +1360,7 @@ public class BasicDriveTeleOp extends RobotOpMode {
             arcTurnCancelled = false;
             arcTurnErrorDeg = Double.NaN;
             arcTurning = false;
+            arcTurnedThisPress = false;
         } else {
             double aim = aimer.aimDeg();
             arcTurnErrorDeg = ArcTurn.errorDeg(aim, arcCentre(), robot.turret.arcLeftDegrees(),
@@ -1366,6 +1373,7 @@ public class BasicDriveTeleOp extends RobotOpMode {
                 log.event("arc turn cancelled: right stick");
             }
             arcTurning = wants && !arcTurnCancelled && !routineActive();
+            arcTurnedThisPress |= arcTurning;
         }
         if (arcTurning && !was) {
             // One solid orange as the turn starts, so the driver lets the robot turn (ArcLight.PULSE).
