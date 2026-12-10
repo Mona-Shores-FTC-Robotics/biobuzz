@@ -58,9 +58,12 @@ public final class RDragatronsAuto {
         Pose rightParkWall = p.of(14.5, 92.5, 270);
 
         // Other poses the paths need (control points, unnamed endpoints).
-        Pose rightStartToSoloGardenWallTheGardenControl1 = p.of(30, 12, 0);
-        Pose gardenUpTheOuterLaneToLeftAutoOffsetControl1 = p.of(20, 55, 0);
-        Pose gardenUpTheOuterLaneToLeftAutoOffsetControl2 = p.of(28, 98, 0);
+        Pose rightStartToSoloGardenWallTheGardenControl1 = p.of(40, 24, 0);
+        Pose rightStartToSoloGardenWallTheGardenControl2 = p.of(20, 24, 0);
+        Pose gardenUpTheOuterLaneToLeftAutoOffsetControl1 = p.of(18, 20, 0);
+        Pose gardenUpTheOuterLaneToLeftAutoOffsetControl2 = p.of(30, 34, 0);
+        Pose gardenUpTheOuterLaneToLeftAutoOffsetControl3 = p.of(32, 70, 0);
+        Pose gardenUpTheOuterLaneToLeftAutoOffsetControl4 = p.of(30, 100, 0);
         Pose toDragCornerInAlongTheScoringTableWallIntakeTowardTheAllianceWallControl1 = p.of(34, 130, 0);
         Pose dragCornerToScoringFlowerStagingControl1 = p.of(28, 128, 0);
         Pose scoringFlowerStagingDownTheOuterLaneToWallFlowerStagingControl1 = p.of(28, 100, 0);
@@ -73,8 +76,8 @@ public final class RDragatronsAuto {
         Pose leftAutoOffsetToRightParkWallControl2 = p.of(27, 91, 0);
 
         // Paths, written as the stock Visualizer export writes them.
-        Path rightStartToSoloGardenWallTheGarden = Paths.curve(rightStart, rightStartToSoloGardenWallTheGardenControl1, soloGardenWall).linear(rightStart, soloGardenWall);
-        Path gardenUpTheOuterLaneToLeftAutoOffset = Paths.curve(soloGardenWall, gardenUpTheOuterLaneToLeftAutoOffsetControl1, gardenUpTheOuterLaneToLeftAutoOffsetControl2, leftAutoOffset).linear(soloGardenWall, leftAutoOffset);
+        Path rightStartToSoloGardenWallTheGarden = Paths.curve(rightStart, rightStartToSoloGardenWallTheGardenControl1, rightStartToSoloGardenWallTheGardenControl2, soloGardenWall).linear(rightStart, soloGardenWall);
+        Path gardenUpTheOuterLaneToLeftAutoOffset = Paths.curve(soloGardenWall, gardenUpTheOuterLaneToLeftAutoOffsetControl1, gardenUpTheOuterLaneToLeftAutoOffsetControl2, gardenUpTheOuterLaneToLeftAutoOffsetControl3, gardenUpTheOuterLaneToLeftAutoOffsetControl4, leftAutoOffset).linear(soloGardenWall, leftAutoOffset);
         Path toDragCornerInAlongTheScoringTableWallIntakeTowardTheAllianceWall = Paths.curve(leftAutoOffset, toDragCornerInAlongTheScoringTableWallIntakeTowardTheAllianceWallControl1, dragCornerIn).linear(leftAutoOffset, dragCornerIn);
         Path dragCornerIntoThePartnerS4PollenInTheCorner = Paths.line(dragCornerIn, dragCorner).linear(dragCornerIn, dragCorner);
         Path dragCornerToScoringFlowerStaging = Paths.curve(dragCorner, dragCornerToScoringFlowerStagingControl1, scoringFlowerStaging).linear(dragCorner, scoringFlowerStaging);
@@ -89,7 +92,7 @@ public final class RDragatronsAuto {
                         kit.commandAwayFromPark("LaunchAllAimed"),
                         kit.path("RIGHT_START to SOLO_GARDEN_WALL (the GARDEN)", rightStartToSoloGardenWallTheGarden, 2.1),
                         kit.command("GardenGather", 5.5),
-                        kit.path("GARDEN up the outer lane to LEFT_AUTO_OFFSET", gardenUpTheOuterLaneToLeftAutoOffset, 3.2),
+                        kit.path("GARDEN up the outer lane to LEFT_AUTO_OFFSET", gardenUpTheOuterLaneToLeftAutoOffset, 3.3),
                         kit.firstOf("LEFT up? (TIP 1 in: the GARDEN load at LEFT)",
                                 kit.when("CellUp").then(
                                         kit.guarded("If CellUp", scoringFlowerStagingToRightParkWall, 1.9,
