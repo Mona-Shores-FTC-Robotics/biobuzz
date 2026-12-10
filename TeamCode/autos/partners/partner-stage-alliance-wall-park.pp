@@ -293,6 +293,6 @@
       }
     ],
     "startAt": "PARTNER_CORNER_START",
-    "exportName": "Partner-StageRight-Park"
+    "exportName": "Partner-StageAllianceWall-Park"
   }
 }
