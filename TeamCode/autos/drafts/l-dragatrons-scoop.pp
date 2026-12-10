@@ -52,7 +52,7 @@
     {
       "id": "l-turn",
       "color": "#59a14f",
-      "name": "turn in place at L_DRAG_STAGE onto the path under the HIVE",
+      "name": "turn in place at L_DRAG_STAGE onto the drive's direction under the HIVE",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
@@ -67,152 +67,7 @@
       "heading": {
         "type": "linear",
         "startDeg": 222,
-        "endDeg": 300
-      }
-    },
-    {
-      "id": "l-rescue",
-      "color": "#4e79a7",
-      "name": "under the HIVE to RIGHT_AUTO_FIX_TIP",
-      "locked": false,
-      "waitBeforeMs": 0,
-      "waitAfterMs": 0,
-      "waitBeforeName": "",
-      "waitAfterName": "",
-      "kind": "atomic",
-      "endPoint": {
-        "x": 55.3,
-        "y": 25.7
-      },
-      "controlPoints": [
-        {
-          "x": 59,
-          "y": 101.6
-        },
-        {
-          "x": 65,
-          "y": 72
-        },
-        {
-          "x": 58.5,
-          "y": 38
-        }
-      ],
-      "heading": {
-        "type": "piecewise",
-        "piecewiseHeading": {
-          "segments": [
-            {
-              "startProgress": 0,
-              "endProgress": 0.79,
-              "interpolationType": "constant",
-              "parameters": {
-                "degrees": 270
-              }
-            },
-            {
-              "startProgress": 0.79,
-              "endProgress": 0.885,
-              "interpolationType": "linear",
-              "parameters": {
-                "startDeg": 270,
-                "endDeg": 90
-              }
-            },
-            {
-              "startProgress": 0.885,
-              "endProgress": 1,
-              "interpolationType": "constant",
-              "parameters": {
-                "degrees": 90
-              }
-            }
-          ]
-        }
-      }
-    },
-    {
-      "id": "l-rescue-park",
-      "color": "#4e79a7",
-      "name": "rescue park to LEFT_AUTO_PARK",
-      "locked": false,
-      "waitBeforeMs": 0,
-      "waitAfterMs": 0,
-      "waitBeforeName": "",
-      "waitAfterName": "",
-      "kind": "atomic",
-      "endPoint": {
-        "x": 14.5,
-        "y": 120
-      },
-      "controlPoints": [
-        {
-          "x": 58.5,
-          "y": 50
-        },
-        {
-          "x": 64.5,
-          "y": 80
-        },
-        {
-          "x": 63.5,
-          "y": 105
-        },
-        {
-          "x": 62,
-          "y": 124
-        },
-        {
-          "x": 40,
-          "y": 124
-        }
-      ],
-      "heading": {
-        "type": "piecewise",
-        "piecewiseHeading": {
-          "segments": [
-            {
-              "startProgress": 0,
-              "endProgress": 0.62,
-              "interpolationType": "constant",
-              "parameters": {
-                "degrees": 90
-              }
-            },
-            {
-              "startProgress": 0.62,
-              "endProgress": 0.86,
-              "interpolationType": "linear",
-              "parameters": {
-                "startDeg": 90,
-                "endDeg": 180
-              }
-            },
-            {
-              "startProgress": 0.86,
-              "endProgress": 1,
-              "interpolationType": "constant",
-              "parameters": {
-                "degrees": 180
-              }
-            }
-          ]
-        }
-      }
-    },
-    {
-      "id": "link-1",
-      "name": "Link (never driven)",
-      "color": "#6b7280",
-      "kind": "atomic",
-      "endPoint": {
-        "x": 62.3,
-        "y": 133.8
-      },
-      "controlPoints": [],
-      "heading": {
-        "type": "constant",
-        "degrees": 270
+        "endDeg": 281.3
       }
     },
     {
@@ -428,32 +283,6 @@
     },
     {
       "kind": "atomic",
-      "id": "ls-park-in-off",
-      "endPoint": {
-        "x": 60.5,
-        "y": 38.0
-      },
-      "controlPoints": [
-        {
-          "x": 60.5,
-          "y": 28
-        }
-      ],
-      "heading": {
-        "type": "linear",
-        "startDeg": 71,
-        "endDeg": 90
-      },
-      "color": "#b07aa1",
-      "locked": false,
-      "waitBeforeMs": 0,
-      "waitAfterMs": 0,
-      "waitBeforeName": "",
-      "waitAfterName": "",
-      "name": "L_SCOOP_LOOK into the corridor under the HIVE (L_SCOOP_UNDER; RIGHT never came up)"
-    },
-    {
-      "kind": "atomic",
       "id": "ls-park-up",
       "endPoint": {
         "x": 60.5,
@@ -530,6 +359,192 @@
       "waitBeforeName": "",
       "waitAfterName": "",
       "name": "L_SCOOP_TOP to LEFT_PARK, intake to the alliance wall"
+    },
+    {
+      "id": "link-look",
+      "name": "Link (never driven)",
+      "color": "#6b7280",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 48.0,
+        "y": 28.0
+      },
+      "controlPoints": [],
+      "heading": {
+        "type": "constant",
+        "degrees": 71
+      }
+    },
+    {
+      "kind": "atomic",
+      "id": "ls-park-in-off",
+      "endPoint": {
+        "x": 60.5,
+        "y": 38.0
+      },
+      "controlPoints": [
+        {
+          "x": 60.5,
+          "y": 28
+        }
+      ],
+      "heading": {
+        "type": "linear",
+        "startDeg": 71,
+        "endDeg": 90
+      },
+      "color": "#b07aa1",
+      "locked": false,
+      "waitBeforeMs": 0,
+      "waitAfterMs": 0,
+      "waitBeforeName": "",
+      "waitAfterName": "",
+      "name": "L_SCOOP_LOOK into the corridor under the HIVE (L_SCOOP_UNDER; RIGHT never came up)"
+    },
+    {
+      "id": "link-stage",
+      "name": "Link (never driven)",
+      "color": "#6b7280",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 58.5,
+        "y": 129.5
+      },
+      "controlPoints": [],
+      "heading": {
+        "type": "constant",
+        "degrees": 222
+      }
+    },
+    {
+      "id": "l-rescue",
+      "color": "#4e79a7",
+      "name": "under the HIVE to RIGHT_AUTO_FIX_TIP",
+      "locked": false,
+      "waitBeforeMs": 0,
+      "waitAfterMs": 0,
+      "waitBeforeName": "",
+      "waitAfterName": "",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 55.3,
+        "y": 25.7
+      },
+      "controlPoints": [
+        {
+          "x": 59,
+          "y": 101.6
+        },
+        {
+          "x": 65,
+          "y": 72
+        },
+        {
+          "x": 58.5,
+          "y": 38
+        }
+      ],
+      "heading": {
+        "type": "piecewise",
+        "piecewiseHeading": {
+          "segments": [
+            {
+              "startProgress": 0,
+              "endProgress": 0.79,
+              "interpolationType": "constant",
+              "parameters": {
+                "degrees": 270
+              }
+            },
+            {
+              "startProgress": 0.79,
+              "endProgress": 0.885,
+              "interpolationType": "linear",
+              "parameters": {
+                "startDeg": 270,
+                "endDeg": 90
+              }
+            },
+            {
+              "startProgress": 0.885,
+              "endProgress": 1,
+              "interpolationType": "constant",
+              "parameters": {
+                "degrees": 90
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "l-rescue-park",
+      "color": "#4e79a7",
+      "name": "rescue park to LEFT_AUTO_PARK",
+      "locked": false,
+      "waitBeforeMs": 0,
+      "waitAfterMs": 0,
+      "waitBeforeName": "",
+      "waitAfterName": "",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 14.5,
+        "y": 120
+      },
+      "controlPoints": [
+        {
+          "x": 58.5,
+          "y": 50
+        },
+        {
+          "x": 64.5,
+          "y": 80
+        },
+        {
+          "x": 63.5,
+          "y": 105
+        },
+        {
+          "x": 62,
+          "y": 124
+        },
+        {
+          "x": 40,
+          "y": 124
+        }
+      ],
+      "heading": {
+        "type": "piecewise",
+        "piecewiseHeading": {
+          "segments": [
+            {
+              "startProgress": 0,
+              "endProgress": 0.62,
+              "interpolationType": "constant",
+              "parameters": {
+                "degrees": 90
+              }
+            },
+            {
+              "startProgress": 0.62,
+              "endProgress": 0.86,
+              "interpolationType": "linear",
+              "parameters": {
+                "startDeg": 90,
+                "endDeg": 180
+              }
+            },
+            {
+              "startProgress": 0.86,
+              "endProgress": 1,
+              "interpolationType": "constant",
+              "parameters": {
+                "degrees": 180
+              }
+            }
+          ]
+        }
+      }
     }
   ],
   "shapes": [
@@ -709,18 +724,6 @@
     },
     {
       "kind": "path",
-      "lineId": "l-rescue"
-    },
-    {
-      "kind": "path",
-      "lineId": "l-rescue-park"
-    },
-    {
-      "kind": "path",
-      "lineId": "link-1"
-    },
-    {
-      "kind": "path",
       "lineId": "ls-down"
     },
     {
@@ -757,15 +760,31 @@
     },
     {
       "kind": "path",
-      "lineId": "ls-park-in-off"
-    },
-    {
-      "kind": "path",
       "lineId": "ls-park-up"
     },
     {
       "kind": "path",
       "lineId": "ls-park"
+    },
+    {
+      "kind": "path",
+      "lineId": "link-look"
+    },
+    {
+      "kind": "path",
+      "lineId": "ls-park-in-off"
+    },
+    {
+      "kind": "path",
+      "lineId": "link-stage"
+    },
+    {
+      "kind": "path",
+      "lineId": "l-rescue"
+    },
+    {
+      "kind": "path",
+      "lineId": "l-rescue-park"
     }
   ],
   "fieldPoints": [],
@@ -829,7 +848,10 @@
         "LaunchOne": 0.5,
         "SpinUp": 0.1,
         "PickFlower": 4,
-        "GardenGather": 5
+        "GardenGather": 5,
+        "LaunchOneAimed": 1.2,
+        "CallNectar": 0.1,
+        "CatchNectar": 2.0
       }
     },
     "points": {
@@ -1269,7 +1291,8 @@
     ],
     "startAt": "LEFT_START",
     "linkPaths": [
-      "link-1"
+      "link-look",
+      "link-stage"
     ],
     "teamSpots": [
       "LEFT_START",

@@ -80,7 +80,7 @@ public final class LDragatronsScoopAuto {
         Pose rescueParkToLeftAutoParkSegment2Start = p.of(14.5, 120, 90);
         Pose rescueParkToLeftAutoParkSegment2End = p.of(14.5, 120, 180);
         Pose rescueParkToLeftAutoParkSegment3Heading = p.of(14.5, 120, 180);
-        Pose turnInPlaceAtLDragStageOntoThePathUnderTheHive = p.of(58.7, 129.5, 300);
+        Pose turnInPlaceAtLDragStageOntoTheDriveSDirectionUnderTheHive = p.of(58.7, 129.5, 281.3);
         Pose lDragStageUnderTheHiveIntakeFirstToLScoopWallJustShortOfTheAudienceWallTip1SSpillControl1 = p.of(61, 118, 0);
         Pose lDragStageUnderTheHiveIntakeFirstToLScoopWallJustShortOfTheAudienceWallTip1SSpillControl2 = p.of(60.5, 100, 0);
         Pose lDragStageUnderTheHiveIntakeFirstToLScoopWallJustShortOfTheAudienceWallTip1SSpillControl3 = p.of(61, 70, 0);
@@ -102,8 +102,8 @@ public final class LDragatronsScoopAuto {
         Path turnInPlaceToLDragStageIntakeTowardTheHumanPlayer = Paths.line(lDragStageOffWall, lDragStage).linear(lDragStageOffWall, lDragStage);
         Path underTheHiveToRightAutoFixTip = Paths.curve(lDragStage, underTheHiveToRightAutoFixTipControl1, underTheHiveToRightAutoFixTipControl2, underTheHiveToRightAutoFixTipControl3, rightAutoFixTip).heading(Interpolator.piecewise().until(0.79, Interpolator.constant(underTheHiveToRightAutoFixTipSegment1Heading)).until(0.885, Interpolator.linear(underTheHiveToRightAutoFixTipSegment2Start, rightAutoFixTip)).until(1, Interpolator.constant(rightAutoFixTip)));
         Path rescueParkToLeftAutoPark = Paths.curve(rightAutoFixTip, rescueParkToLeftAutoParkControl1, rescueParkToLeftAutoParkControl2, rescueParkToLeftAutoParkControl3, rescueParkToLeftAutoParkControl4, rescueParkToLeftAutoParkControl5, leftPark).heading(Interpolator.piecewise().until(0.62, Interpolator.constant(rescueParkToLeftAutoParkSegment1Heading)).until(0.86, Interpolator.linear(rescueParkToLeftAutoParkSegment2Start, rescueParkToLeftAutoParkSegment2End)).until(1, Interpolator.constant(rescueParkToLeftAutoParkSegment3Heading)));
-        Path turnInPlaceAtLDragStageOntoThePathUnderTheHivePath = Paths.line(lDragStage, turnInPlaceAtLDragStageOntoThePathUnderTheHive).linear(lDragStage, turnInPlaceAtLDragStageOntoThePathUnderTheHive);
-        Path lDragStageUnderTheHiveIntakeFirstToLScoopWallJustShortOfTheAudienceWallTip1SSpill = Paths.curve(turnInPlaceAtLDragStageOntoThePathUnderTheHive, lDragStageUnderTheHiveIntakeFirstToLScoopWallJustShortOfTheAudienceWallTip1SSpillControl1, lDragStageUnderTheHiveIntakeFirstToLScoopWallJustShortOfTheAudienceWallTip1SSpillControl2, lDragStageUnderTheHiveIntakeFirstToLScoopWallJustShortOfTheAudienceWallTip1SSpillControl3, lDragStageUnderTheHiveIntakeFirstToLScoopWallJustShortOfTheAudienceWallTip1SSpillControl4, lScoopWall).tangent();
+        Path turnInPlaceAtLDragStageOntoTheDriveSDirectionUnderTheHivePath = Paths.line(lDragStage, turnInPlaceAtLDragStageOntoTheDriveSDirectionUnderTheHive).linear(lDragStage, turnInPlaceAtLDragStageOntoTheDriveSDirectionUnderTheHive);
+        Path lDragStageUnderTheHiveIntakeFirstToLScoopWallJustShortOfTheAudienceWallTip1SSpill = Paths.curve(turnInPlaceAtLDragStageOntoTheDriveSDirectionUnderTheHive, lDragStageUnderTheHiveIntakeFirstToLScoopWallJustShortOfTheAudienceWallTip1SSpillControl1, lDragStageUnderTheHiveIntakeFirstToLScoopWallJustShortOfTheAudienceWallTip1SSpillControl2, lDragStageUnderTheHiveIntakeFirstToLScoopWallJustShortOfTheAudienceWallTip1SSpillControl3, lDragStageUnderTheHiveIntakeFirstToLScoopWallJustShortOfTheAudienceWallTip1SSpillControl4, lScoopWall).tangent();
         Path lScoopWallBacksOffTheWallToLScoopBack = Paths.line(lScoopWall, lScoopBack).constant(lScoopBack);
         Path lScoopBackTurnInPlaceToLScoopTurnedIntakeAlongTheAudienceWall = Paths.line(lScoopBack, lScoopTurned).linear(lScoopBack, lScoopTurned);
         Path lScoopTurnedForwardAlongTheAudienceWallIntakeFirstToLScoopSweepEnd = Paths.line(lScoopTurned, lScoopSweepEnd).constant(lScoopSweepEnd);
@@ -140,7 +140,7 @@ public final class LDragatronsScoopAuto {
                                                                 kit.command("LaunchOneAimed")),
                                                         kit.afterMs(150))),
                                         kit.afterMs(4000)),
-                                kit.path("turn in place at L_DRAG_STAGE onto the path under the HIVE", turnInPlaceAtLDragStageOntoThePathUnderTheHivePath, 0.5),
+                                kit.path("turn in place at L_DRAG_STAGE onto the drive's direction under the HIVE", turnInPlaceAtLDragStageOntoTheDriveSDirectionUnderTheHivePath, 0.4),
                                 kit.path("L_DRAG_STAGE under the HIVE, intake first, to L_SCOOP_WALL (just short of the audience wall: TIP 1's spill)", lDragStageUnderTheHiveIntakeFirstToLScoopWallJustShortOfTheAudienceWallTip1SSpill, 3.4),
                                 kit.path("L_SCOOP_WALL backs off the wall to L_SCOOP_BACK", lScoopWallBacksOffTheWallToLScoopBack, 0.8),
                                 kit.path("L_SCOOP_BACK: turn in place to L_SCOOP_TURNED, intake along the audience wall", lScoopBackTurnInPlaceToLScoopTurnedIntakeAlongTheAudienceWall, 0.5),
