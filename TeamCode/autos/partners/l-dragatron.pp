@@ -331,42 +331,57 @@
       },
       "controlPoints": [
         {
-          "x": 60.793485566962126,
-          "y": 37.26915861971165
+          "x": 61.0,
+          "y": 35.0
         },
         {
-          "x": 60.5,
-          "y": 69.7
+          "x": 61.0,
+          "y": 70.0
         },
         {
-          "x": 60,
-          "y": 105.9
+          "x": 62.0,
+          "y": 100.0
         },
         {
-          "x": 63,
-          "y": 127.2
+          "x": 62.0,
+          "y": 118.0
         },
         {
-          "x": 26.543870246364104,
-          "y": 118.94061023667743
+          "x": 50.0,
+          "y": 122.0
+        },
+        {
+          "x": 30.0,
+          "y": 120.0
         }
       ],
       "heading": {
-        "type": "tangential",
-        "startDeg": 96,
-        "endDeg": 0,
-        "degrees": 0,
-        "reverse": false,
+        "type": "piecewise",
         "piecewiseHeading": {
           "segments": [
             {
               "startProgress": 0,
-              "endProgress": 1,
-              "interpolationType": "linear",
-              "reversed": false,
+              "endProgress": 0.7,
+              "interpolationType": "constant",
               "parameters": {
-                "startDeg": 0,
-                "endDeg": 0
+                "degrees": 90
+              }
+            },
+            {
+              "startProgress": 0.7,
+              "endProgress": 0.92,
+              "interpolationType": "linear",
+              "parameters": {
+                "startDeg": 90,
+                "endDeg": 180
+              }
+            },
+            {
+              "startProgress": 0.92,
+              "endProgress": 1,
+              "interpolationType": "constant",
+              "parameters": {
+                "degrees": 180
               }
             }
           ]
@@ -378,7 +393,7 @@
       "waitAfterMs": 0,
       "waitBeforeName": "",
       "waitAfterName": "",
-      "name": "RIGHT_50 park"
+      "name": "RIGHT_50 park: under the HIVE straight to LEFT_PARK"
     },
     {
       "id": "link-3",
@@ -397,39 +412,35 @@
     },
     {
       "kind": "atomic",
-      "id": "line-mxhz0sqe-26kxu1",
-      "endPoint": {
-        "x": 61.9,
-        "y": 131.2
-      },
-      "controlPoints": [],
-      "heading": {
-        "type": "constant",
-        "degrees": 90
-      },
-      "color": "#f28e2b",
-      "locked": false,
-      "waitBeforeMs": 0,
-      "waitAfterMs": 0,
-      "waitBeforeName": "",
-      "waitAfterName": "",
-      "name": "to LEFT_SWEEP"
-    },
-    {
-      "kind": "atomic",
-      "id": "line-mxhz2onl-ymxg1b",
+      "id": "l-right-park",
       "endPoint": {
         "x": 14.5,
         "y": 120
       },
       "controlPoints": [
         {
-          "x": 54,
-          "y": 124
+          "x": 61.0,
+          "y": 35.0
         },
         {
-          "x": 32,
-          "y": 118
+          "x": 61.0,
+          "y": 70.0
+        },
+        {
+          "x": 62.0,
+          "y": 100.0
+        },
+        {
+          "x": 62.0,
+          "y": 118.0
+        },
+        {
+          "x": 50.0,
+          "y": 122.0
+        },
+        {
+          "x": 30.0,
+          "y": 120.0
         }
       ],
       "heading": {
@@ -438,15 +449,15 @@
           "segments": [
             {
               "startProgress": 0,
-              "endProgress": 0.12,
+              "endProgress": 0.7,
               "interpolationType": "constant",
               "parameters": {
                 "degrees": 90
               }
             },
             {
-              "startProgress": 0.12,
-              "endProgress": 0.4,
+              "startProgress": 0.7,
+              "endProgress": 0.92,
               "interpolationType": "linear",
               "parameters": {
                 "startDeg": 90,
@@ -454,7 +465,7 @@
               }
             },
             {
-              "startProgress": 0.4,
+              "startProgress": 0.92,
               "endProgress": 1,
               "interpolationType": "constant",
               "parameters": {
@@ -470,7 +481,7 @@
       "waitAfterMs": 0,
       "waitBeforeName": "",
       "waitAfterName": "",
-      "name": "to LEFT_PARK"
+      "name": "RIGHT_50 under the HIVE straight to LEFT_PARK"
     },
     {
       "id": "link-4",
@@ -750,11 +761,7 @@
     },
     {
       "kind": "path",
-      "lineId": "line-mxhz0sqe-26kxu1"
-    },
-    {
-      "kind": "path",
-      "lineId": "line-mxhz2onl-ymxg1b"
+      "lineId": "l-right-park"
     },
     {
       "kind": "path",
@@ -868,11 +875,6 @@
         14.1,
         90
       ],
-      "LEFT_SWEEP": [
-        61.9,
-        131.2,
-        90
-      ],
       "LEFT_PARK": [
         14.5,
         120,
@@ -894,13 +896,12 @@
       "l-rescue-park": "LEFT_PARK",
       "l-wf": "WALL_FLOWER_STAGING",
       "l-wf-exit": "RIGHT_50",
-      "line-mxhz0sqe-26kxu1": "LEFT_SWEEP",
-      "line-mxhz2onl-ymxg1b": "LEFT_PARK",
       "line-mxhz2onn-vclz7p": "LEFT_PARK",
       "line-mxhz2onn-0e2swo": "LEFT_PARK",
       "l-stage": "L_DRAG_STAGE_OFF_WALL",
       "l-stage-park": "LEFT_PARK",
-      "l-stage-turn": "L_DRAG_STAGE"
+      "l-stage-turn": "L_DRAG_STAGE",
+      "l-right-park": "LEFT_PARK"
     },
     "cards": [
       {
@@ -1045,10 +1046,10 @@
               {
                 "id": "L-wait-right",
                 "kind": "firstOf",
-                "label": "RIGHT up before 22 s, otherwise park, then fire at LEFT from the park if it is up",
+                "label": "RIGHT up before 23 s, otherwise park, then fire at LEFT from the park if it is up",
                 "rows": [
                   {
-                    "afterMs": 22000,
+                    "afterMs": 23000,
                     "matchClock": true,
                     "cards": [
                       {
@@ -1096,15 +1097,9 @@
                         "timeoutS": 1
                       },
                       {
-                        "id": "c-mxhz0sqe-tzj9s",
-                        "kind": "path",
-                        "lineId": "line-mxhz0sqe-26kxu1",
-                        "park": false
-                      },
-                      {
                         "id": "c-mxhz2onl-q058x",
                         "kind": "path",
-                        "lineId": "line-mxhz2onl-ymxg1b",
+                        "lineId": "l-right-park",
                         "park": true
                       },
                       {
