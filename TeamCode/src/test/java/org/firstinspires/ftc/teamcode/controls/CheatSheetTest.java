@@ -64,7 +64,7 @@ public class CheatSheetTest {
                     unlocked);
         }
         Map<Action, Input> layout = CheatSheet.layout();
-        assertTrue("the turret mode is on the sheet", layout.containsKey(Action.TURRET_LOCK));
+        assertFalse("the turret mode is bench-only (mentor, 10 Dec 2026)", layout.containsKey(Action.TURRET_LOCK));
         assertTrue("the aim trim is on the sheet", layout.containsKey(Action.TRIM_LEFT));
     }
 

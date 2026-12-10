@@ -61,10 +61,14 @@ public class ControlSchemeTest {
         Map<Action, Input> unlocked = ControlScheme.layout(ControlScheme.DEFAULT_FLOWER_PICK, false);
         for (Action action : ControlScheme.TURRET_ACTIONS) {
             assertFalse(action + " offered on a locked turret", locked.containsKey(action));
+            // The turret mode is bench-only (mentor, 10 Dec 2026): in no match layout.
+            if (ControlScheme.BENCH_ONLY.contains(action)) continue;
             assertTrue(action + " missing on an aiming turret", unlocked.containsKey(action));
         }
+        int turretInMatch = 0;
+        for (Action action : ControlScheme.TURRET_ACTIONS) if (!ControlScheme.BENCH_ONLY.contains(action)) turretInMatch++;
         assertEquals("nothing else changes",
-                unlocked.size() - ControlScheme.TURRET_ACTIONS.size() + ControlScheme.LOCKED_TURRET_ONLY.size(), locked.size());
+                unlocked.size() - turretInMatch + ControlScheme.LOCKED_TURRET_ONLY.size(), locked.size());
     }
 
     @Test
@@ -165,14 +169,16 @@ public class ControlSchemeTest {
     }
 
     @Test
-    public void theTurretModeIsTheOperatorsTriangleInAMatchAndR1IsTheHeadingLock() {
+    public void theTurretModeIsOnlyTheBenchsTriangleAndR1IsTheHeadingLock() {
         assertEquals(Action.Pad.OPERATOR, Action.TURRET_LOCK.pad);
         assertEquals(Action.Pad.DRIVER, Action.HEADING_LOCK.pad);
         {
+            // No turret mode in a match: students held it by accident (mentor, 10 Dec 2026).
             Map<Action, Input> aiming = ControlScheme.layout(ControlScheme.DEFAULT_FLOWER_PICK, false);
-            assertEquals(Input.TRIANGLE, aiming.get(Action.TURRET_LOCK));
+            assertFalse(aiming.containsKey(Action.TURRET_LOCK));
+            assertFalse("the operator's Triangle does nothing in a match", operatorHas(aiming, Input.TRIANGLE));
             assertEquals(Input.R1, aiming.get(Action.HEADING_LOCK));
-            // A turret locked forward by config has no mode: not bound and not listed. The lock stays.
+            // A turret locked forward by config: the same. The lock stays.
             Map<Action, Input> locked = ControlScheme.layout(ControlScheme.DEFAULT_FLOWER_PICK, true);
             assertFalse(locked.containsKey(Action.TURRET_LOCK));
             assertEquals(Input.R1, locked.get(Action.HEADING_LOCK));
@@ -180,6 +186,13 @@ public class ControlSchemeTest {
         // The bench's Triangle is the turret mode too (Bench: Launch Test, mentor, 5 Dec 2026).
         Map<Action, Input> bench = ControlScheme.layout(ControlScheme.DEFAULT_FLOWER_PICK);
         assertEquals(Input.TRIANGLE, bench.get(Action.TURRET_LOCK));
+    }
+
+    private static boolean operatorHas(Map<Action, Input> layout, Input input) {
+        for (Map.Entry<Action, Input> e : layout.entrySet()) {
+            if (e.getKey().pad == Action.Pad.OPERATOR && e.getValue() == input) return true;
+        }
+        return false;
     }
 
     @Test

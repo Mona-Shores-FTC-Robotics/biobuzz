@@ -75,10 +75,11 @@ import java.util.Map;
  * <h2>Aiming</h2>
  *
  * <p>The turret starts at PLAY aiming when it can ({@code TeleOpConfig.startTurretAiming}, on a
- * robot whose turret is not {@code lockedForward}), else LOCKED straight ahead; the operator's
- * Triangle, held 0.5 s (one rumble blip for AIM, two for LOCKED, on both pads; the mode is large on
- * the Match page), switches it between LOCKED and AIM at our CELL ({@link TurretAimer}: left half of the field, left CELL; right half, right
- * CELL).
+ * robot whose turret is not {@code lockedForward}), else LOCKED straight ahead (the mode is large on
+ * the Match page). AIM is at our CELL ({@link TurretAimer}: left half of the field, left CELL; right half, right
+ * CELL). No match button changes it: the operator's Triangle did until students held it by accident
+ * (mentor, 10 Dec 2026), and it is now bench-only ({@code ControlScheme.BENCH_ONLY}), so the hold below
+ * never fires here.
  *
  * <p>The driver's Square, held ({@link HiveFace}; mentor, 7 Dec 2026), replaces the fixed launch
  * spots it drove to until then: the robot turns to face the CELL the turret aims at, a set angle off
@@ -108,7 +109,7 @@ import java.util.Map;
  * and at speed; with the turret AIMing it fires at once (the turret points; the usual spin-up,
  * gates and feed). Letting go stops the turn and the feed; a right stick moved after the press hands
  * the turn back and ends that press's fire. The driver owns every shot: the operator has no fire
- * button (18 Nov 2026); the operator's turret mode (Triangle, held) sets what Circle does. The
+ * button (18 Nov 2026); the turret mode (AIM or LOCKED, set at PLAY) sets what Circle does. The
  * operator's trim nudges either one and stays until reset. It zeroes itself, assuming it starts a
  * match at its home mark, or taking the Auto's zero when an Auto just ran
  * ({@link org.firstinspires.ftc.teamcode.subsystems.TurretZeroPolicy}), and its home switch corrects it
