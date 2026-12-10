@@ -21,13 +21,13 @@ public final class RRightUnderHiveAuto {
     public static final String SOURCE = "r-right-under-hive.pp";
 
     /** When the .pp was saved, Michigan time (empty if unknown); the OpMode's name on the Driver Station ends with it. */
-    public static final String SAVED = "12-07|2:56PM";
+    public static final String SAVED = "12-10|11:20AM";
 
     /** Registered robot commands this Auto uses; checked when the OpMode initialises. */
-    public static final String[] COMMANDS = {"GardenGather", "LaunchAll", "PickFlower", "SpinUp"};
+    public static final String[] COMMANDS = {"GardenGather", "LaunchAll", "LaunchAllAimed", "PickFlowerLaunch", "SpinUp"};
 
     /** Registered robot triggers this Auto uses; checked when the OpMode initialises. */
-    public static final String[] TRIGGERS = {"Always", "LeftCellUp", "RightCellUp"};
+    public static final String[] TRIGGERS = {"LeftCellUp", "RightCellUp"};
 
     /** The alliance the Auto was drawn for ("RED" or "BLUE"); the other alliance runs it rotated half a turn about the field centre. */
     public static final String DRAWN_FOR = "RED";
@@ -50,23 +50,17 @@ public final class RRightUnderHiveAuto {
 
         // Named points (x, y in inches, heading in degrees, Pedro field frame).
         Pose scoringFlowerStaging = p.of(47.2, 119.3, 90);
-        Pose rRightCatch = p.of(59.2, 18.5, 95.7);
-        Pose rLeftCatch = p.of(61.4, 122.9, 268.9);
         Pose rightParkWall = p.of(14.5, 92.5, 270);
-        Pose rParkNoseIn = p.of(14.5, 92.5, 90);
-        Pose rUnderExit = p.of(60, 34, 270);
         Pose rightStart = p.of(55.6, 7.7, 90);
         Pose rightAutoHive = p.of(59.2, 20.9, 96.1);
-        Pose leftPark = p.of(14.5, 120, 0);
         Pose gardenSweepEnd = p.of(34, 9.8, 270);
         Pose rGardenWall = p.of(7, 20.5, 270);
-        Pose rLeftExit = p.of(61.5, 102, 95.7);
-        Pose rHighPark = p.of(14.5, 120, 95.7);
+        Pose rHiveLook = p.of(61.5, 50, 90);
 
         // Other poses the paths need (control points, unnamed endpoints).
-        Pose rightAutoHiveToRGardenWallOntoTheAllianceWallTurnedEarlyControl1 = p.of(40, 24, 0);
-        Pose rightAutoHiveToRGardenWallOntoTheAllianceWallTurnedEarlyControl2 = p.of(20, 21, 0);
-        Pose rightAutoHiveToRGardenWallOntoTheAllianceWallTurnedEarlySegment1Start = p.of(7, 20.5, 96.1);
+        Pose rightStartToRGardenWallOntoTheAllianceWallTurnedEarlyControl1 = p.of(40, 24, 0);
+        Pose rightStartToRGardenWallOntoTheAllianceWallTurnedEarlyControl2 = p.of(20, 21, 0);
+        Pose rightStartToRGardenWallOntoTheAllianceWallTurnedEarlySegment1Start = p.of(7, 20.5, 90);
         Pose guardAfterStartGardenRGardenWallToRightParkWallControl1 = p.of(30, 30, 0);
         Pose guardAfterStartGardenRGardenWallToRightParkWallControl2 = p.of(30, 46, 0);
         Pose guardAfterStartGardenRGardenWallToRightParkWallControl3 = p.of(16, 62, 0);
@@ -76,40 +70,14 @@ public final class RRightUnderHiveAuto {
         Pose rGardenWallDownOntoTheAudienceWallAndAlongItToGardenSweepEndIntakeOnTheGardenPieceItMissedControl3 = p.of(13, 9.8, 0);
         Pose rGardenWallDownOntoTheAudienceWallAndAlongItToGardenSweepEndIntakeOnTheGardenPieceItMissedControl4 = p.of(16, 9.8, 0);
         Pose rGardenWallDownOntoTheAudienceWallAndAlongItToGardenSweepEndIntakeOnTheGardenPieceItMissedControl5 = p.of(20, 9.8, 0);
-        Pose gardenSweepEndBackwardUpTheCorridorUnderTheHiveToRLeftCatchControl1 = p.of(40, 10, 0);
-        Pose gardenSweepEndBackwardUpTheCorridorUnderTheHiveToRLeftCatchControl2 = p.of(61, 14, 0);
-        Pose gardenSweepEndBackwardUpTheCorridorUnderTheHiveToRLeftCatchControl3 = p.of(61, 18, 0);
-        Pose gardenSweepEndBackwardUpTheCorridorUnderTheHiveToRLeftCatchControl4 = p.of(61, 22, 0);
-        Pose gardenSweepEndBackwardUpTheCorridorUnderTheHiveToRLeftCatchControl5 = p.of(61, 26, 0);
-        Pose gardenSweepEndBackwardUpTheCorridorUnderTheHiveToRLeftCatchControl6 = p.of(61.5, 112, 0);
-        Pose guardAfterGardenLeftRLeftCatchToRightParkWallControl1 = p.of(32, 121, 0);
-        Pose guardAfterGardenLeftRLeftCatchToRightParkWallControl2 = p.of(33, 104, 0);
-        Pose guardAfterGardenLeftRLeftCatchToRightParkWallControl3 = p.of(33, 86, 0);
-        Pose guardAfterGardenLeftRLeftCatchToRightParkWallControl4 = p.of(33, 76, 0);
-        Pose guardAfterGardenLeftRLeftCatchToRightParkWallControl5 = p.of(33, 72, 0);
-        Pose guardAfterGardenLeftRLeftCatchToRightParkWallControl6 = p.of(14.5, 70, 0);
-        Pose guardAfterGardenLeftRLeftCatchToRightParkWallControl7 = p.of(14.5, 80, 0);
-        Pose guardAfterGardenLeftRLeftCatchToRightParkWallSegment1Start = p.of(14.5, 92.5, 268.9);
-        Pose fullLaneLeftNeverUpRLeftCatchNoseFirstDownTheCorridorControl1 = p.of(61.5, 100, 0);
-        Pose fullLaneLeftNeverUpRLeftCatchNoseFirstDownTheCorridorControl2 = p.of(61.5, 60, 0);
-        Pose fullLaneLeftNeverUpGuardRoundTheHiveSFootToRightParkWallControl1 = p.of(59, 8, 0);
-        Pose fullLaneLeftNeverUpGuardRoundTheHiveSFootToRightParkWallControl2 = p.of(26, 12, 0);
-        Pose fullLaneLeftNeverUpGuardRoundTheHiveSFootToRightParkWallControl3 = p.of(22, 50, 0);
-        Pose fullLaneLeftNeverUpGuardRoundTheHiveSFootToRightParkWallControl4 = p.of(14, 70, 0);
-        Pose fullLaneLeftNeverUpRoundTheHiveSFootToRightParkWallControl1 = p.of(59, 8, 0);
-        Pose fullLaneLeftNeverUpRoundTheHiveSFootToRightParkWallControl2 = p.of(26, 12, 0);
-        Pose fullLaneLeftNeverUpRoundTheHiveSFootToRightParkWallControl3 = p.of(22, 50, 0);
-        Pose fullLaneLeftNeverUpRoundTheHiveSFootToRightParkWallControl4 = p.of(14, 70, 0);
-        Pose fullLaneLateRLeftCatchNoseFirstDownTheCorridorControl1 = p.of(61.5, 100, 0);
-        Pose fullLaneLateRLeftCatchNoseFirstDownTheCorridorControl2 = p.of(61.5, 60, 0);
-        Pose fullLaneLateGuardRoundTheHiveSFootToRightParkWallControl1 = p.of(59, 8, 0);
-        Pose fullLaneLateGuardRoundTheHiveSFootToRightParkWallControl2 = p.of(26, 12, 0);
-        Pose fullLaneLateGuardRoundTheHiveSFootToRightParkWallControl3 = p.of(22, 50, 0);
-        Pose fullLaneLateGuardRoundTheHiveSFootToRightParkWallControl4 = p.of(14, 70, 0);
-        Pose fullLaneLateRoundTheHiveSFootToRightParkWallControl1 = p.of(59, 8, 0);
-        Pose fullLaneLateRoundTheHiveSFootToRightParkWallControl2 = p.of(26, 12, 0);
-        Pose fullLaneLateRoundTheHiveSFootToRightParkWallControl3 = p.of(22, 50, 0);
-        Pose fullLaneLateRoundTheHiveSFootToRightParkWallControl4 = p.of(14, 70, 0);
+        Pose gardenSweepEndNoseFirstIntoTheCorridorUnderTheHiveToRHiveLookCameraOnTheHiveTip1Control1 = p.of(40, 10, 0);
+        Pose gardenSweepEndNoseFirstIntoTheCorridorUnderTheHiveToRHiveLookCameraOnTheHiveTip1Control2 = p.of(61, 14, 0);
+        Pose gardenSweepEndNoseFirstIntoTheCorridorUnderTheHiveToRHiveLookCameraOnTheHiveTip1Control3 = p.of(61.5, 26, 0);
+        Pose guardAfterGardenLookRHiveLookToRightParkWallControl1 = p.of(40, 60, 0);
+        Pose guardAfterGardenLookRHiveLookToRightParkWallControl2 = p.of(16, 66, 0);
+        Pose guardAfterGardenLookRHiveLookToRightParkWallControl3 = p.of(14, 76, 0);
+        Pose tip1SeenRHiveLookUpTheCorridorUnderTheHiveToScoringFlowerStagingFacingTheFlowerControl1 = p.of(61.5, 104, 0);
+        Pose tip1SeenRHiveLookUpTheCorridorUnderTheHiveToScoringFlowerStagingFacingTheFlowerControl2 = p.of(61.5, 119.3, 0);
         Pose guardAfterLeftSfScoringFlowerStagingToRightParkWallControl1 = p.of(38, 121, 0);
         Pose guardAfterLeftSfScoringFlowerStagingToRightParkWallControl2 = p.of(32.5, 106, 0);
         Pose guardAfterLeftSfScoringFlowerStagingToRightParkWallControl3 = p.of(32.5, 86, 0);
@@ -117,93 +85,45 @@ public final class RRightUnderHiveAuto {
         Pose guardAfterLeftSfScoringFlowerStagingToRightParkWallControl5 = p.of(32.5, 72, 0);
         Pose guardAfterLeftSfScoringFlowerStagingToRightParkWallControl6 = p.of(14.5, 70, 0);
         Pose guardAfterLeftSfScoringFlowerStagingToRightParkWallControl7 = p.of(14.5, 80, 0);
-        Pose scoringFlowerBackwardDownTheCorridorUnderTheHiveToRRightCatchControl1 = p.of(58, 121, 0);
-        Pose scoringFlowerBackwardDownTheCorridorUnderTheHiveToRRightCatchControl2 = p.of(61.5, 106, 0);
-        Pose scoringFlowerBackwardDownTheCorridorUnderTheHiveToRRightCatchControl3 = p.of(61.5, 70, 0);
-        Pose scoringFlowerBackwardDownTheCorridorUnderTheHiveToRRightCatchControl4 = p.of(61.5, 40, 0);
-        Pose scoringFlowerBackwardDownTheCorridorUnderTheHiveToRRightCatchSegment1Heading = p.of(59.2, 18.5, 90);
-        Pose scoringFlowerBackwardDownTheCorridorUnderTheHiveToRRightCatchSegment2Start = p.of(59.2, 18.5, 90);
-        Pose guardAfterSfDownOuterLaneRRightCatchNoseFirstToTheParkControl1 = p.of(30, 40, 0);
-        Pose guardAfterSfDownOuterLaneRRightCatchNoseFirstToTheParkControl2 = p.of(16, 62, 0);
-        Pose guardAfterSfDownOuterLaneRRightCatchNoseFirstToTheParkControl3 = p.of(14, 72, 0);
-        Pose rightNotUpOuterLaneRRightCatchNoseFirstToTheParkControl1 = p.of(30, 40, 0);
-        Pose rightNotUpOuterLaneRRightCatchNoseFirstToTheParkControl2 = p.of(16, 62, 0);
-        Pose rightNotUpOuterLaneRRightCatchNoseFirstToTheParkControl3 = p.of(14, 72, 0);
-        Pose tip3FiredLateRRightCatchNoseFirstUpTheCorridorUnderTheHiveToRLeftExitControl1 = p.of(61.5, 40, 0);
-        Pose tip3FiredLateRRightCatchNoseFirstUpTheCorridorUnderTheHiveToRLeftExitControl2 = p.of(61.5, 65, 0);
-        Pose tip3FiredLateRRightCatchNoseFirstUpTheCorridorUnderTheHiveToRLeftExitControl3 = p.of(61.5, 90, 0);
-        Pose tip3FiredLateRLeftExitCurvingAcrossToRHighParkTurnsToBackInRoundedCornerBackToTheWallAtLeftParkLParksByTheWallControl1 = p.of(61.5, 114, 0);
-        Pose tip3FiredLateRLeftExitCurvingAcrossToRHighParkTurnsToBackInRoundedCornerBackToTheWallAtLeftParkLParksByTheWallControl2 = p.of(40, 120, 0);
-        Pose nectar2LaneClearRRightCatchNoseFirstUpTheCorridorUnderTheHiveToRLeftExitControl1 = p.of(61.5, 40, 0);
-        Pose nectar2LaneClearRRightCatchNoseFirstUpTheCorridorUnderTheHiveToRLeftExitControl2 = p.of(61.5, 65, 0);
-        Pose nectar2LaneClearRRightCatchNoseFirstUpTheCorridorUnderTheHiveToRLeftExitControl3 = p.of(61.5, 90, 0);
-        Pose nectar2LaneClearRLeftExitCurvingAcrossToRHighParkTurnsToBackInRoundedCornerBackToTheWallAtLeftParkLParksByTheWallControl1 = p.of(61.5, 114, 0);
-        Pose nectar2LaneClearRLeftExitCurvingAcrossToRHighParkTurnsToBackInRoundedCornerBackToTheWallAtLeftParkLParksByTheWallControl2 = p.of(40, 120, 0);
+        Pose guardAfterLeftSfScoringFlowerStagingToRightParkWallSegment1Start = p.of(14.5, 92.5, 90);
+        Pose noTip1RHiveLookBackDownToRightAutoHiveStillFacingTheHive = p.of(59.2, 20.9, 90);
+        Pose noTip1RightAutoHiveToTheParkOuterLaneStart = p.of(59.2, 20.9, 90);
+        Pose noTip1RightAutoHiveToTheParkOuterLane = p.of(14.5, 92.5, 90);
+        Pose noTip1RightAutoHiveToTheParkOuterLaneControl1 = p.of(30, 40, 0);
+        Pose noTip1RightAutoHiveToTheParkOuterLaneControl2 = p.of(16, 62, 0);
+        Pose noTip1RightAutoHiveToTheParkOuterLaneControl3 = p.of(14, 72, 0);
 
         // Paths, written as the stock Visualizer export writes them.
-        Path rightStartToRightAutoHive = Paths.line(rightStart, rightAutoHive).linear(rightStart, rightAutoHive);
-        Path rightAutoHiveToRGardenWallOntoTheAllianceWallTurnedEarly = Paths.curve(rightAutoHive, rightAutoHiveToRGardenWallOntoTheAllianceWallTurnedEarlyControl1, rightAutoHiveToRGardenWallOntoTheAllianceWallTurnedEarlyControl2, rGardenWall).heading(Interpolator.piecewise().until(0.6, Interpolator.linear(rightAutoHiveToRGardenWallOntoTheAllianceWallTurnedEarlySegment1Start, rGardenWall)).until(1, Interpolator.constant(rGardenWall)));
+        Path rightStartToRGardenWallOntoTheAllianceWallTurnedEarly = Paths.curve(rightStart, rightStartToRGardenWallOntoTheAllianceWallTurnedEarlyControl1, rightStartToRGardenWallOntoTheAllianceWallTurnedEarlyControl2, rGardenWall).heading(Interpolator.piecewise().until(0.6, Interpolator.linear(rightStartToRGardenWallOntoTheAllianceWallTurnedEarlySegment1Start, rGardenWall)).until(1, Interpolator.constant(rGardenWall)));
         Path guardAfterStartGardenRGardenWallToRightParkWall = Paths.curve(rGardenWall, guardAfterStartGardenRGardenWallToRightParkWallControl1, guardAfterStartGardenRGardenWallToRightParkWallControl2, guardAfterStartGardenRGardenWallToRightParkWallControl3, guardAfterStartGardenRGardenWallToRightParkWallControl4, rightParkWall).constant(rightParkWall);
         Path rGardenWallDownOntoTheAudienceWallAndAlongItToGardenSweepEndIntakeOnTheGardenPieceItMissed = Paths.curve(rGardenWall, rGardenWallDownOntoTheAudienceWallAndAlongItToGardenSweepEndIntakeOnTheGardenPieceItMissedControl1, rGardenWallDownOntoTheAudienceWallAndAlongItToGardenSweepEndIntakeOnTheGardenPieceItMissedControl2, rGardenWallDownOntoTheAudienceWallAndAlongItToGardenSweepEndIntakeOnTheGardenPieceItMissedControl3, rGardenWallDownOntoTheAudienceWallAndAlongItToGardenSweepEndIntakeOnTheGardenPieceItMissedControl4, rGardenWallDownOntoTheAudienceWallAndAlongItToGardenSweepEndIntakeOnTheGardenPieceItMissedControl5, gardenSweepEnd).constant(gardenSweepEnd);
-        Path gardenSweepEndBackwardUpTheCorridorUnderTheHiveToRLeftCatch = Paths.curve(gardenSweepEnd, gardenSweepEndBackwardUpTheCorridorUnderTheHiveToRLeftCatchControl1, gardenSweepEndBackwardUpTheCorridorUnderTheHiveToRLeftCatchControl2, gardenSweepEndBackwardUpTheCorridorUnderTheHiveToRLeftCatchControl3, gardenSweepEndBackwardUpTheCorridorUnderTheHiveToRLeftCatchControl4, gardenSweepEndBackwardUpTheCorridorUnderTheHiveToRLeftCatchControl5, gardenSweepEndBackwardUpTheCorridorUnderTheHiveToRLeftCatchControl6, rLeftCatch).linear(gardenSweepEnd, rLeftCatch);
-        Path guardAfterGardenLeftRLeftCatchToRightParkWall = Paths.curve(rLeftCatch, guardAfterGardenLeftRLeftCatchToRightParkWallControl1, guardAfterGardenLeftRLeftCatchToRightParkWallControl2, guardAfterGardenLeftRLeftCatchToRightParkWallControl3, guardAfterGardenLeftRLeftCatchToRightParkWallControl4, guardAfterGardenLeftRLeftCatchToRightParkWallControl5, guardAfterGardenLeftRLeftCatchToRightParkWallControl6, guardAfterGardenLeftRLeftCatchToRightParkWallControl7, rightParkWall).heading(Interpolator.piecewise().until(0.2, Interpolator.linear(guardAfterGardenLeftRLeftCatchToRightParkWallSegment1Start, rightParkWall)).until(1, Interpolator.constant(rightParkWall)));
-        Path fullLaneLeftNeverUpRLeftCatchNoseFirstDownTheCorridor = Paths.curve(rLeftCatch, fullLaneLeftNeverUpRLeftCatchNoseFirstDownTheCorridorControl1, fullLaneLeftNeverUpRLeftCatchNoseFirstDownTheCorridorControl2, rUnderExit).linear(rLeftCatch, rUnderExit);
-        Path fullLaneLeftNeverUpGuardRoundTheHiveSFootToRightParkWall = Paths.curve(rUnderExit, fullLaneLeftNeverUpGuardRoundTheHiveSFootToRightParkWallControl1, fullLaneLeftNeverUpGuardRoundTheHiveSFootToRightParkWallControl2, fullLaneLeftNeverUpGuardRoundTheHiveSFootToRightParkWallControl3, fullLaneLeftNeverUpGuardRoundTheHiveSFootToRightParkWallControl4, rightParkWall).constant(rightParkWall);
-        Path fullLaneLeftNeverUpRoundTheHiveSFootToRightParkWall = Paths.curve(rUnderExit, fullLaneLeftNeverUpRoundTheHiveSFootToRightParkWallControl1, fullLaneLeftNeverUpRoundTheHiveSFootToRightParkWallControl2, fullLaneLeftNeverUpRoundTheHiveSFootToRightParkWallControl3, fullLaneLeftNeverUpRoundTheHiveSFootToRightParkWallControl4, rightParkWall).constant(rightParkWall);
-        Path fullLaneLateRLeftCatchNoseFirstDownTheCorridor = Paths.curve(rLeftCatch, fullLaneLateRLeftCatchNoseFirstDownTheCorridorControl1, fullLaneLateRLeftCatchNoseFirstDownTheCorridorControl2, rUnderExit).linear(rLeftCatch, rUnderExit);
-        Path fullLaneLateGuardRoundTheHiveSFootToRightParkWall = Paths.curve(rUnderExit, fullLaneLateGuardRoundTheHiveSFootToRightParkWallControl1, fullLaneLateGuardRoundTheHiveSFootToRightParkWallControl2, fullLaneLateGuardRoundTheHiveSFootToRightParkWallControl3, fullLaneLateGuardRoundTheHiveSFootToRightParkWallControl4, rightParkWall).constant(rightParkWall);
-        Path fullLaneLateRoundTheHiveSFootToRightParkWall = Paths.curve(rUnderExit, fullLaneLateRoundTheHiveSFootToRightParkWallControl1, fullLaneLateRoundTheHiveSFootToRightParkWallControl2, fullLaneLateRoundTheHiveSFootToRightParkWallControl3, fullLaneLateRoundTheHiveSFootToRightParkWallControl4, rightParkWall).constant(rightParkWall);
-        Path rLeftCatchToScoringFlowerStaging = Paths.line(rLeftCatch, scoringFlowerStaging).linear(rLeftCatch, scoringFlowerStaging);
-        Path guardAfterLeftSfScoringFlowerStagingToRightParkWall = Paths.curve(scoringFlowerStaging, guardAfterLeftSfScoringFlowerStagingToRightParkWallControl1, guardAfterLeftSfScoringFlowerStagingToRightParkWallControl2, guardAfterLeftSfScoringFlowerStagingToRightParkWallControl3, guardAfterLeftSfScoringFlowerStagingToRightParkWallControl4, guardAfterLeftSfScoringFlowerStagingToRightParkWallControl5, guardAfterLeftSfScoringFlowerStagingToRightParkWallControl6, guardAfterLeftSfScoringFlowerStagingToRightParkWallControl7, rightParkWall).heading(Interpolator.piecewise().until(0.2, Interpolator.linear(rParkNoseIn, rightParkWall)).until(1, Interpolator.constant(rightParkWall)));
-        Path scoringFlowerBackwardDownTheCorridorUnderTheHiveToRRightCatch = Paths.curve(scoringFlowerStaging, scoringFlowerBackwardDownTheCorridorUnderTheHiveToRRightCatchControl1, scoringFlowerBackwardDownTheCorridorUnderTheHiveToRRightCatchControl2, scoringFlowerBackwardDownTheCorridorUnderTheHiveToRRightCatchControl3, scoringFlowerBackwardDownTheCorridorUnderTheHiveToRRightCatchControl4, rRightCatch).heading(Interpolator.piecewise().until(0.15, Interpolator.constant(scoringFlowerBackwardDownTheCorridorUnderTheHiveToRRightCatchSegment1Heading)).until(1, Interpolator.linear(scoringFlowerBackwardDownTheCorridorUnderTheHiveToRRightCatchSegment2Start, rRightCatch)));
-        Path guardAfterSfDownOuterLaneRRightCatchNoseFirstToThePark = Paths.curve(rRightCatch, guardAfterSfDownOuterLaneRRightCatchNoseFirstToTheParkControl1, guardAfterSfDownOuterLaneRRightCatchNoseFirstToTheParkControl2, guardAfterSfDownOuterLaneRRightCatchNoseFirstToTheParkControl3, rParkNoseIn).linear(rRightCatch, rParkNoseIn);
-        Path rightNotUpOuterLaneRRightCatchNoseFirstToThePark = Paths.curve(rRightCatch, rightNotUpOuterLaneRRightCatchNoseFirstToTheParkControl1, rightNotUpOuterLaneRRightCatchNoseFirstToTheParkControl2, rightNotUpOuterLaneRRightCatchNoseFirstToTheParkControl3, rParkNoseIn).linear(rRightCatch, rParkNoseIn);
-        Path tip3FiredLateRRightCatchNoseFirstUpTheCorridorUnderTheHiveToRLeftExit = Paths.curve(rRightCatch, tip3FiredLateRRightCatchNoseFirstUpTheCorridorUnderTheHiveToRLeftExitControl1, tip3FiredLateRRightCatchNoseFirstUpTheCorridorUnderTheHiveToRLeftExitControl2, tip3FiredLateRRightCatchNoseFirstUpTheCorridorUnderTheHiveToRLeftExitControl3, rLeftExit).constant(rLeftExit);
-        Path tip3FiredLateRLeftExitCurvingAcrossToRHighParkTurnsToBackInRoundedCornerBackToTheWallAtLeftParkLParksByTheWall = Paths.curve(rLeftExit, tip3FiredLateRLeftExitCurvingAcrossToRHighParkTurnsToBackInRoundedCornerBackToTheWallAtLeftParkLParksByTheWallControl1, tip3FiredLateRLeftExitCurvingAcrossToRHighParkTurnsToBackInRoundedCornerBackToTheWallAtLeftParkLParksByTheWallControl2, leftPark).linear(rLeftExit, leftPark);
-        Path nectar2LaneClearRRightCatchNoseFirstUpTheCorridorUnderTheHiveToRLeftExit = Paths.curve(rRightCatch, nectar2LaneClearRRightCatchNoseFirstUpTheCorridorUnderTheHiveToRLeftExitControl1, nectar2LaneClearRRightCatchNoseFirstUpTheCorridorUnderTheHiveToRLeftExitControl2, nectar2LaneClearRRightCatchNoseFirstUpTheCorridorUnderTheHiveToRLeftExitControl3, rLeftExit).constant(rLeftExit);
-        Path nectar2LaneClearRLeftExitCurvingAcrossToRHighParkTurnsToBackInRoundedCornerBackToTheWallAtLeftParkLParksByTheWall = Paths.curve(rLeftExit, nectar2LaneClearRLeftExitCurvingAcrossToRHighParkTurnsToBackInRoundedCornerBackToTheWallAtLeftParkLParksByTheWallControl1, nectar2LaneClearRLeftExitCurvingAcrossToRHighParkTurnsToBackInRoundedCornerBackToTheWallAtLeftParkLParksByTheWallControl2, leftPark).linear(rLeftExit, leftPark);
+        Path gardenSweepEndNoseFirstIntoTheCorridorUnderTheHiveToRHiveLookCameraOnTheHiveTip1 = Paths.curve(gardenSweepEnd, gardenSweepEndNoseFirstIntoTheCorridorUnderTheHiveToRHiveLookCameraOnTheHiveTip1Control1, gardenSweepEndNoseFirstIntoTheCorridorUnderTheHiveToRHiveLookCameraOnTheHiveTip1Control2, gardenSweepEndNoseFirstIntoTheCorridorUnderTheHiveToRHiveLookCameraOnTheHiveTip1Control3, rHiveLook).tangent();
+        Path guardAfterGardenLookRHiveLookToRightParkWall = Paths.curve(rHiveLook, guardAfterGardenLookRHiveLookToRightParkWallControl1, guardAfterGardenLookRHiveLookToRightParkWallControl2, guardAfterGardenLookRHiveLookToRightParkWallControl3, rightParkWall).linear(rHiveLook, rightParkWall);
+        Path tip1SeenRHiveLookUpTheCorridorUnderTheHiveToScoringFlowerStagingFacingTheFlower = Paths.curve(rHiveLook, tip1SeenRHiveLookUpTheCorridorUnderTheHiveToScoringFlowerStagingFacingTheFlowerControl1, tip1SeenRHiveLookUpTheCorridorUnderTheHiveToScoringFlowerStagingFacingTheFlowerControl2, scoringFlowerStaging).constant(scoringFlowerStaging);
+        Path guardAfterLeftSfScoringFlowerStagingToRightParkWall = Paths.curve(scoringFlowerStaging, guardAfterLeftSfScoringFlowerStagingToRightParkWallControl1, guardAfterLeftSfScoringFlowerStagingToRightParkWallControl2, guardAfterLeftSfScoringFlowerStagingToRightParkWallControl3, guardAfterLeftSfScoringFlowerStagingToRightParkWallControl4, guardAfterLeftSfScoringFlowerStagingToRightParkWallControl5, guardAfterLeftSfScoringFlowerStagingToRightParkWallControl6, guardAfterLeftSfScoringFlowerStagingToRightParkWallControl7, rightParkWall).heading(Interpolator.piecewise().until(0.2, Interpolator.linear(guardAfterLeftSfScoringFlowerStagingToRightParkWallSegment1Start, rightParkWall)).until(1, Interpolator.constant(rightParkWall)));
+        Path noTip1RHiveLookBackDownToRightAutoHiveStillFacingTheHivePath = Paths.line(rHiveLook, noTip1RHiveLookBackDownToRightAutoHiveStillFacingTheHive).constant(noTip1RHiveLookBackDownToRightAutoHiveStillFacingTheHive);
+        Path noTip1RightAutoHiveToTheParkOuterLanePath = Paths.curve(noTip1RightAutoHiveToTheParkOuterLaneStart, noTip1RightAutoHiveToTheParkOuterLaneControl1, noTip1RightAutoHiveToTheParkOuterLaneControl2, noTip1RightAutoHiveToTheParkOuterLaneControl3, noTip1RightAutoHiveToTheParkOuterLane).linear(noTip1RightAutoHiveToTheParkOuterLaneStart, noTip1RightAutoHiveToTheParkOuterLane);
 
         return kit.sequence(
-                kit.guarded("Auto", guardAfterGardenLeftRLeftCatchToRightParkWall, 2.8,
-                        kit.command("SpinUp"),
-                        kit.path("RIGHT_START to RIGHT_AUTO_HIVE", rightStartToRightAutoHive, 1.1),
-                        kit.command("LaunchAll"),
-                        kit.path("RIGHT_AUTO_HIVE to R_GARDEN_WALL (onto the alliance wall, turned early)", rightAutoHiveToRGardenWallOntoTheAllianceWallTurnedEarly, 2.3, guardAfterStartGardenRGardenWallToRightParkWall, 2.7),
-                        kit.command("GardenGather", 5.5),
-                        kit.path("R_GARDEN_WALL down onto the audience wall and along it to GARDEN_SWEEP_END (intake on: the GARDEN piece it missed) → GARDEN_SWEEP_END backward up the corridor under the HIVE to R_LEFT_CATCH", Paths.path(rGardenWallDownOntoTheAudienceWallAndAlongItToGardenSweepEndIntakeOnTheGardenPieceItMissed, gardenSweepEndBackwardUpTheCorridorUnderTheHiveToRLeftCatch), 5.3),
-                        kit.firstOf("LEFT up? (TIP 1 came; else wait for L's fix)",
-                                kit.atMatchSeconds(22.3).then(
-                                        kit.guarded("Timed out", fullLaneLeftNeverUpRoundTheHiveSFootToRightParkWall, 3.2,
-                                                kit.firstOf("Until L is off the outer lane",
-                                                        kit.atMatchSeconds(22.6)),
-                                                kit.path("Full lane, LEFT never up: R_LEFT_CATCH nose first down the corridor → Full lane, LEFT never up: Round the HIVE's foot to RIGHT_PARK_WALL", Paths.path(fullLaneLeftNeverUpRLeftCatchNoseFirstDownTheCorridor, fullLaneLeftNeverUpRoundTheHiveSFootToRightParkWall), 5.9))),
-                                kit.when("LeftCellUp").then(
-                                        kit.command("LaunchAll"),
-                                        kit.firstOf("Time for the SCORING FLOWER? (only a volley 2 that waited for L's fix of TIP 1 is too late)",
-                                                kit.atMatchSeconds(20.5).then(
-                                                        kit.guarded("Timed out", fullLaneLateRoundTheHiveSFootToRightParkWall, 3.2,
-                                                                kit.firstOf("Until L is off the outer lane",
-                                                                        kit.atMatchSeconds(22.6)),
-                                                                kit.path("Full lane, late: R_LEFT_CATCH nose first down the corridor → Full lane, late: Round the HIVE's foot to RIGHT_PARK_WALL", Paths.path(fullLaneLateRLeftCatchNoseFirstDownTheCorridor, fullLaneLateRoundTheHiveSFootToRightParkWall), 5.9))),
-                                                kit.when("Always").then(
-                                                        kit.guarded("If Always", rightNotUpOuterLaneRRightCatchNoseFirstToThePark, 2.9,
-                                                                kit.path("R_LEFT_CATCH to SCORING_FLOWER_STAGING", rLeftCatchToScoringFlowerStaging, 1.3, guardAfterLeftSfScoringFlowerStagingToRightParkWall, 2.9),
-                                                                kit.command("PickFlower", 8),
-                                                                kit.path("SCORING FLOWER backward down the corridor under the HIVE to R_RIGHT_CATCH", scoringFlowerBackwardDownTheCorridorUnderTheHiveToRRightCatch, 3.2, guardAfterSfDownOuterLaneRRightCatchNoseFirstToThePark, 2.9),
-                                                                kit.firstOf("RIGHT up already? (TIP 2 came in time for L's NECTAR 2: fire, park left)",
-                                                                        kit.afterMs(300).then(
-                                                                                kit.guarded("Timed out", rightNotUpOuterLaneRRightCatchNoseFirstToThePark, 2.9,
-                                                                                        kit.firstOf("RIGHT up? (TIP 2 came; wait to 27 s for TIP 3, the park second)",
-                                                                                                kit.atMatchSeconds(27).then(
-                                                                                                        kit.guarded("Timed out", rightNotUpOuterLaneRRightCatchNoseFirstToThePark, 2.9,
-                                                                                                                kit.path("RIGHT not up: Outer lane: R_RIGHT_CATCH nose first to the park", rightNotUpOuterLaneRRightCatchNoseFirstToThePark, 2.9))),
-                                                                                                kit.when("RightCellUp").then(
-                                                                                                        kit.guarded("If RightCellUp", tip3FiredLateRLeftExitCurvingAcrossToRHighParkTurnsToBackInRoundedCornerBackToTheWallAtLeftParkLParksByTheWall, 2.1,
-                                                                                                                kit.command("LaunchAll"),
-                                                                                                                kit.path("TIP 3 fired late: R_RIGHT_CATCH nose first up the corridor under the HIVE to R_LEFT_EXIT → TIP 3 fired late: R_LEFT_EXIT curving across to R_HIGH_PARK (turns to back in, rounded corner, back to the wall at LEFT_PARK: L parks by the wall)", Paths.path(tip3FiredLateRRightCatchNoseFirstUpTheCorridorUnderTheHiveToRLeftExit, tip3FiredLateRLeftExitCurvingAcrossToRHighParkTurnsToBackInRoundedCornerBackToTheWallAtLeftParkLParksByTheWall), 4.8)))))),
-                                                                        kit.when("RightCellUp").then(
-                                                                                kit.guarded("If RightCellUp", nectar2LaneClearRLeftExitCurvingAcrossToRHighParkTurnsToBackInRoundedCornerBackToTheWallAtLeftParkLParksByTheWall, 2.1,
-                                                                                        kit.command("LaunchAll"),
-                                                                                        kit.path("NECTAR 2 lane clear: R_RIGHT_CATCH nose first up the corridor under the HIVE to R_LEFT_EXIT → NECTAR 2 lane clear: R_LEFT_EXIT curving across to R_HIGH_PARK (turns to back in, rounded corner, back to the wall at LEFT_PARK: L parks by the wall)", Paths.path(nectar2LaneClearRRightCatchNoseFirstUpTheCorridorUnderTheHiveToRLeftExit, nectar2LaneClearRLeftExitCurvingAcrossToRHighParkTurnsToBackInRoundedCornerBackToTheWallAtLeftParkLParksByTheWall), 4.8)))))))))));
+                kit.command("SpinUp"),
+                kit.commandAwayFromPark("LaunchAllAimed"),
+                kit.path("RIGHT_START to R_GARDEN_WALL (onto the alliance wall, turned early)", rightStartToRGardenWallOntoTheAllianceWallTurnedEarly, 2.3, guardAfterStartGardenRGardenWallToRightParkWall, 2.7),
+                kit.command("GardenGather", 5.5),
+                kit.path("R_GARDEN_WALL down onto the audience wall and along it to GARDEN_SWEEP_END (intake on: the GARDEN piece it missed)", rGardenWallDownOntoTheAudienceWallAndAlongItToGardenSweepEndIntakeOnTheGardenPieceItMissed, 1.7),
+                kit.path("GARDEN_SWEEP_END nose first into the corridor under the HIVE to R_HIVE_LOOK (camera on the HIVE: TIP 1?)", gardenSweepEndNoseFirstIntoTheCorridorUnderTheHiveToRHiveLookCameraOnTheHiveTip1, 2.2, guardAfterGardenLookRHiveLookToRightParkWall, 2.4),
+                kit.firstOf("TIP 1 seen? (LEFT up: on to the super FLOWER pick; not seen in 0.6 s: back to RIGHT)",
+                        kit.when("LeftCellUp").then(
+                                kit.guarded("If LeftCellUp", guardAfterLeftSfScoringFlowerStagingToRightParkWall, 2.9,
+                                        kit.path("TIP 1 seen: R_HIVE_LOOK up the corridor under the HIVE to SCORING_FLOWER_STAGING, facing the FLOWER", tip1SeenRHiveLookUpTheCorridorUnderTheHiveToScoringFlowerStagingFacingTheFlower, 2.6),
+                                        kit.command("PickFlowerLaunch", 8),
+                                        kit.path("guard after left-sf: SCORING_FLOWER_STAGING to RIGHT_PARK_WALL", guardAfterLeftSfScoringFlowerStagingToRightParkWall, 2.9))),
+                        kit.afterMs(600).then(
+                                kit.guarded("Timed out", noTip1RightAutoHiveToTheParkOuterLanePath, 2.8,
+                                        kit.path("No TIP 1: R_HIVE_LOOK back down to RIGHT_AUTO_HIVE, still facing the HIVE", noTip1RHiveLookBackDownToRightAutoHiveStillFacingTheHivePath, 1.6),
+                                        kit.firstOf("RIGHT still up? (TIP 1 not in: the GARDEN load at RIGHT)",
+                                                kit.when("RightCellUp").then(
+                                                        kit.command("LaunchAll")),
+                                                kit.afterMs(750)),
+                                        kit.path("No TIP 1: RIGHT_AUTO_HIVE to the park (outer lane)", noTip1RightAutoHiveToTheParkOuterLanePath, 2.8)))));
     }
 }
