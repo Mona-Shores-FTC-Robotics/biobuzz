@@ -20,7 +20,7 @@ public final class LShootParkAuto {
     public static final String SOURCE = "l-shoot-park.pp";
 
     /** When the .pp was saved, Michigan time (empty if unknown); the OpMode's name on the Driver Station ends with it. */
-    public static final String SAVED = "12-10|11:59AM";
+    public static final String SAVED = "12-10|12:01PM";
 
     /** Registered robot commands this Auto uses; checked when the OpMode initialises. */
     public static final String[] COMMANDS = {"LaunchAllAimed", "SpinUp"};
@@ -32,7 +32,7 @@ public final class LShootParkAuto {
     public static final String DRAWN_FOR = "RED";
 
     /** What the drive team may change during INIT, on gamepad 1's D-pad; nothing changed, the Auto runs as drawn. */
-    public static final AutoOption[] OPTIONS = {AutoOption.choice("Parks", "LEFT", "RIGHT")};
+    public static final AutoOption[] OPTIONS = {AutoOption.choice("Parks", "LEFT", "RIGHT"), AutoOption.time("Shoots at", 7), AutoOption.time("Leaves at", 10)};
 
     /** Where the robot starts, for the given alliance. */
     public static Pose startPose(boolean rotated) {
@@ -62,14 +62,13 @@ public final class LShootParkAuto {
         Path leftStartToLWallParkLowBentClearOfTheScoringFlowerDownTheWall = Paths.curve(leftStart, leftStartToLWallParkLowBentClearOfTheScoringFlowerDownTheWallControl1, leftStartToLWallParkLowBentClearOfTheScoringFlowerDownTheWallControl2, lWallParkLow).constant(lWallParkLow);
 
         return kit.sequence(
-                kit.guarded("Auto", leftStartToLWallParkBentClearOfTheScoringFlower, 2.2,
-                        kit.command("SpinUp"),
-                        kit.firstOf("Shoots at 7 s: waits on the start spot until then (TIP 1 in, LEFT up)",
-                                kit.atMatchSeconds(7)),
-                        kit.commandAwayFromPark("LaunchAllAimed"),
-                        kit.firstOf("Parks at 9 s: off the start spot before R-RightUnderHive comes up under the HIVE",
-                                kit.atMatchSeconds(9)),
-                        kit.route("Parks", 0, () -> kit.path("LEFT_START to L_WALL_PARK, bent clear of the SCORING FLOWER", leftStartToLWallParkBentClearOfTheScoringFlower, 2.2)),
-                        kit.route("Parks", 1, () -> kit.path("LEFT_START to L_WALL_PARK_LOW, bent clear of the SCORING FLOWER, down the wall", leftStartToLWallParkLowBentClearOfTheScoringFlowerDownTheWall, 2.4))));
+                kit.command("SpinUp"),
+                kit.firstOf("Shoots at 7 s: waits on the start spot until then (TIP 1 surely in, LEFT up); the drive team may move it in INIT",
+                        kit.atMatchSeconds(kit.seconds("Shoots at", 7))),
+                kit.commandAwayFromPark("LaunchAllAimed"),
+                kit.firstOf("Leaves to park at 10 s: off the start spot before R-RightUnderHive comes up under the HIVE (no later than 11.5 s); the drive team may move it in INIT",
+                        kit.atMatchSeconds(kit.seconds("Leaves at", 10))),
+                kit.route("Parks", 0, () -> kit.path("LEFT_START to L_WALL_PARK, bent clear of the SCORING FLOWER", leftStartToLWallParkBentClearOfTheScoringFlower, 2.2)),
+                kit.route("Parks", 1, () -> kit.path("LEFT_START to L_WALL_PARK_LOW, bent clear of the SCORING FLOWER, down the wall", leftStartToLWallParkLowBentClearOfTheScoringFlowerDownTheWall, 2.4)));
     }
 }

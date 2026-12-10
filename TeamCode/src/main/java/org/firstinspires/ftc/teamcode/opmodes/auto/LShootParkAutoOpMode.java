@@ -10,7 +10,8 @@ import org.firstinspires.ftc.teamcode.opmodes.auto.generated.LShootParkAuto;
  * time, then leaves at a fixed time for the alliance wall above the LOADING ZONE, bent clear of the SCORING FLOWER,
  * off the start spot before R-RightUnderHive comes up under the HIVE for its super FLOWER pick. Its INIT row "Parks":
  * LEFT (the default, y 118) with R-RightUnderHive parking RIGHT; or RIGHT (y 96) with R-RightUnderHive parking LEFT.
- * It is also what we ask a left partner to do.
+ * Two INIT times: "Shoots at" (7.0 s, after TIP 1 is surely in) and "Leaves at" (10.0 s; simulated, it must be off the
+ * start spot by 11.5 s; a volley still feeding then leaves as it ends). It is also what we ask a left partner to do.
  */
 @Autonomous(name = "L-ShootPark " + LShootParkAuto.SAVED, group = "Auto")
 public class LShootParkAutoOpMode extends BuiltAuto {

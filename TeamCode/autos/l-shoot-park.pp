@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "timestamp": "2026-12-10T16:59:40.989Z",
+  "timestamp": "2026-12-10T17:01:25.052Z",
   "startPoint": {
     "x": 62.3,
     "y": 133.8,
@@ -189,11 +189,12 @@
       {
         "id": "c-shoot-at",
         "kind": "firstOf",
-        "label": "Shoots at 7 s: waits on the start spot until then (TIP 1 in, LEFT up)",
+        "label": "Shoots at 7 s: waits on the start spot until then (TIP 1 surely in, LEFT up); the drive team may move it in INIT",
         "rows": [
           {
             "afterMs": 7000,
             "matchClock": true,
+            "option": "Shoots at",
             "cards": []
           }
         ]
@@ -206,11 +207,12 @@
       {
         "id": "c-park-at",
         "kind": "firstOf",
-        "label": "Parks at 9 s: off the start spot before R-RightUnderHive comes up under the HIVE",
+        "label": "Leaves to park at 10 s: off the start spot before R-RightUnderHive comes up under the HIVE (no later than 11.5 s); the drive team may move it in INIT",
         "rows": [
           {
-            "afterMs": 9000,
+            "afterMs": 10000,
             "matchClock": true,
+            "option": "Leaves at",
             "cards": []
           }
         ]
