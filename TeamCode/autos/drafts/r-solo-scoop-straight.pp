@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "timestamp": "2026-12-10T12:16:00.000Z",
+  "timestamp": "2026-12-10T12:18:00.000Z",
   "startPoint": {
     "x": 55.6,
     "y": 7.7,
@@ -1815,13 +1815,10 @@
             {
               "startProgress": 0.3,
               "endProgress": 0.7,
-              "interpolationType": "linear",
+              "interpolationType": "tangential",
               "reversed": false,
               "continueFromPrevious": false,
-              "parameters": {
-                "startDeg": 258,
-                "endDeg": 249
-              }
+              "parameters": {}
             },
             {
               "startProgress": 0.7,
@@ -3035,13 +3032,10 @@
             {
               "startProgress": 0.1,
               "endProgress": 0.65,
-              "interpolationType": "linear",
+              "interpolationType": "tangential",
               "reversed": false,
               "continueFromPrevious": false,
-              "parameters": {
-                "startDeg": 257,
-                "endDeg": 244
-              }
+              "parameters": {}
             },
             {
               "startProgress": 0.65,
