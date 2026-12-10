@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "timestamp": "2026-12-08T22:21:48.645Z",
+  "timestamp": "2026-12-10T20:11:34.593Z",
   "startPoint": {
     "x": 62.3,
     "y": 133.8,
@@ -8,27 +8,6 @@
     "headingDeg": 270
   },
   "lines": [
-    {
-      "id": "l-open",
-      "color": "#4e79a7",
-      "name": "open to LEFT_AUTO_HIVE",
-      "locked": false,
-      "waitBeforeMs": 0,
-      "waitAfterMs": 0,
-      "waitBeforeName": "",
-      "waitAfterName": "",
-      "kind": "atomic",
-      "endPoint": {
-        "x": 61.4,
-        "y": 120.45
-      },
-      "controlPoints": [],
-      "heading": {
-        "type": "linear",
-        "startDeg": 270,
-        "endDeg": 268.9
-      }
-    },
     {
       "id": "l-rescue",
       "color": "#4e79a7",
@@ -101,8 +80,8 @@
       "waitAfterName": "",
       "kind": "atomic",
       "endPoint": {
-        "x": 17,
-        "y": 124
+        "x": 14.5,
+        "y": 120
       },
       "controlPoints": [
         {
@@ -165,82 +144,126 @@
       "color": "#6b7280",
       "kind": "atomic",
       "endPoint": {
-        "x": 61.4,
-        "y": 120.45
+        "x": 62.3,
+        "y": 133.8
       },
       "controlPoints": [],
       "heading": {
         "type": "constant",
-        "degrees": 268.9
+        "degrees": 270
       }
     },
     {
-      "kind": "atomic",
       "id": "l-wf",
+      "color": "#59a14f",
+      "name": "LEFT_AUTO_HIVE under the HIVE to WALL_FLOWER_STAGING",
+      "locked": false,
+      "waitBeforeMs": 0,
+      "waitAfterMs": 0,
+      "waitBeforeName": "",
+      "waitAfterName": "",
+      "kind": "atomic",
       "endPoint": {
         "x": 23.1,
         "y": 47.2
       },
       "controlPoints": [
         {
-          "x": 61,
-          "y": 100
+          "x": 62.3,
+          "y": 119.6341209421491
         },
         {
-          "x": 64.5,
-          "y": 72
+          "x": 61.335602706771006,
+          "y": 96.13588522137523
         },
         {
-          "x": 65,
-          "y": 28
+          "x": 64.58987773386968,
+          "y": 68.74657251671401
         },
         {
-          "x": 52,
-          "y": 22
+          "x": 70.50886608681425,
+          "y": 8.271273515511302
         },
         {
-          "x": 38,
-          "y": 47
+          "x": 49.0492535313536,
+          "y": 30.02535647531684
+        },
+        {
+          "x": 36.423784263383844,
+          "y": 47.30851653618461
         }
       ],
       "heading": {
-        "type": "piecewise",
+        "type": "tangential",
+        "startDeg": 270,
+        "endDeg": 180,
+        "degrees": 0,
+        "reverse": false,
         "piecewiseHeading": {
           "segments": [
             {
               "startProgress": 0,
-              "endProgress": 0.7,
-              "interpolationType": "constant",
-              "parameters": {
-                "degrees": 268.9
-              }
-            },
-            {
-              "startProgress": 0.7,
               "endProgress": 1,
               "interpolationType": "linear",
+              "reversed": false,
               "parameters": {
-                "startDeg": 268.9,
-                "endDeg": 180
+                "startDeg": 0,
+                "endDeg": 0
               }
             }
           ]
         }
+      }
+    },
+    {
+      "kind": "atomic",
+      "id": "line-mxhz2onn-vclz7p",
+      "endPoint": {
+        "x": 14.5,
+        "y": 120
       },
-      "color": "#59a14f",
+      "controlPoints": [],
+      "heading": {
+        "type": "linear",
+        "startDeg": 180,
+        "endDeg": 0
+      },
+      "color": "#edc948",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
       "waitBeforeName": "",
       "waitAfterName": "",
-      "name": "LEFT_AUTO_HIVE under the HIVE to WALL_FLOWER_STAGING"
+      "name": "WALL_FLOWER_STAGING park"
     },
     {
+      "id": "link-2",
+      "name": "Link (never driven)",
+      "color": "#6b7280",
       "kind": "atomic",
-      "id": "l-wf-exit",
       "endPoint": {
-        "x": 59.2,
-        "y": 20.9
+        "x": 23.1,
+        "y": 47.2
+      },
+      "controlPoints": [],
+      "heading": {
+        "type": "constant",
+        "degrees": -179.53336064776468
+      }
+    },
+    {
+      "id": "l-wf-exit",
+      "color": "#59a14f",
+      "name": "to RIGHT_50",
+      "locked": false,
+      "waitBeforeMs": 0,
+      "waitAfterMs": 0,
+      "waitBeforeName": "",
+      "waitAfterName": "",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 59.9,
+        "y": 14.1
       },
       "controlPoints": [
         {
@@ -251,36 +274,66 @@
       "heading": {
         "type": "linear",
         "startDeg": 180,
-        "endDeg": 96.1
-      },
-      "color": "#59a14f",
-      "locked": false,
-      "waitBeforeMs": 0,
-      "waitAfterMs": 0,
-      "waitBeforeName": "",
-      "waitAfterName": "",
-      "name": "WALL_FLOWER_STAGING to RIGHT_AUTO_HIVE"
+        "endDeg": 90
+      }
     },
     {
-      "id": "l-link-left",
-      "color": "#4e79a7",
-      "name": "Link to LEFT_AUTO_HIVE",
+      "kind": "atomic",
+      "id": "line-mxhz2onn-0e2swo",
+      "endPoint": {
+        "x": 14.5,
+        "y": 120
+      },
+      "controlPoints": [
+        {
+          "x": 60.793485566962126,
+          "y": 37.26915861971165
+        },
+        {
+          "x": 65.3274144418181,
+          "y": 69.6761085302987
+        },
+        {
+          "x": 62.46636481241913,
+          "y": 105.87285969328296
+        },
+        {
+          "x": 74.89022835044317,
+          "y": 127.159395349658
+        },
+        {
+          "x": 26.543870246364104,
+          "y": 118.94061023667743
+        }
+      ],
+      "heading": {
+        "type": "tangential",
+        "startDeg": 96,
+        "endDeg": 0,
+        "degrees": 0,
+        "reverse": false,
+        "piecewiseHeading": {
+          "segments": [
+            {
+              "startProgress": 0,
+              "endProgress": 1,
+              "interpolationType": "linear",
+              "reversed": false,
+              "parameters": {
+                "startDeg": 0,
+                "endDeg": 0
+              }
+            }
+          ]
+        }
+      },
+      "color": "#f28e2b",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
       "waitBeforeName": "",
       "waitAfterName": "",
-      "kind": "atomic",
-      "endPoint": {
-        "x": 59.9,
-        "y": 116.2
-      },
-      "controlPoints": [],
-      "heading": {
-        "type": "linear",
-        "startDeg": 0,
-        "endDeg": 270
-      }
+      "name": "RIGHT_50 park"
     },
     {
       "id": "link-3",
@@ -288,93 +341,99 @@
       "color": "#6b7280",
       "kind": "atomic",
       "endPoint": {
-        "x": 14.5,
-        "y": 120
+        "x": 59.9,
+        "y": 14.1
       },
       "controlPoints": [],
       "heading": {
         "type": "constant",
-        "degrees": -90
+        "degrees": 90
       }
     },
     {
       "kind": "atomic",
-      "id": "l-wf-up",
+      "id": "line-mxhz0sqe-26kxu1",
       "endPoint": {
-        "x": 61.5,
-        "y": 131.0
+        "x": 61.9,
+        "y": 131.2
       },
-      "controlPoints": [
-        {
-          "x": 61.5,
-          "y": 45
-        },
-        {
-          "x": 61.5,
-          "y": 100
-        }
-      ],
+      "controlPoints": [],
       "heading": {
-        "type": "linear",
-        "startDeg": 96.1,
-        "endDeg": 90
+        "type": "constant",
+        "degrees": 90
       },
-      "color": "#59a14f",
+      "color": "#f28e2b",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
       "waitBeforeName": "",
       "waitAfterName": "",
-      "name": "RIGHT_AUTO_HIVE up between the HIVE's feet to L_WF_SCORING_WALL (intake first: fishing for TIP 2's spill)"
+      "name": "to LEFT_SWEEP"
     },
     {
       "kind": "atomic",
-      "id": "l-wf-park",
+      "id": "line-mxhz2onl-ymxg1b",
       "endPoint": {
-        "x": 17,
-        "y": 124
+        "x": 14.5,
+        "y": 120
       },
       "controlPoints": [
         {
-          "x": 61,
-          "y": 122
-        },
-        {
-          "x": 45,
-          "y": 126.5
+          "x": 64.37657752586058,
+          "y": 116.87276924597184
         }
       ],
       "heading": {
         "type": "piecewise",
+        "startDeg": 90,
+        "endDeg": 0,
+        "degrees": 0,
+        "reverse": false,
         "piecewiseHeading": {
           "segments": [
             {
               "startProgress": 0,
-              "endProgress": 0.35,
+              "endProgress": 0.1,
               "interpolationType": "linear",
+              "reversed": false,
+              "continueFromPrevious": false,
+              "parameters": {
+                "startDeg": 90,
+                "endDeg": 90
+              }
+            },
+            {
+              "startProgress": 0.1,
+              "endProgress": 0.25,
+              "interpolationType": "linear",
+              "reversed": false,
+              "continueFromPrevious": false,
               "parameters": {
                 "startDeg": 90,
                 "endDeg": 180
               }
             },
             {
-              "startProgress": 0.35,
+              "startProgress": 0.25,
               "endProgress": 1,
-              "interpolationType": "constant",
+              "interpolationType": "linear",
+              "reversed": false,
+              "continueFromPrevious": false,
               "parameters": {
-                "degrees": 180
+                "startDeg": 180,
+                "endDeg": 180
               }
             }
           ]
         }
       },
-      "color": "#59a14f",
+      "color": "#edc948",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
       "waitBeforeName": "",
       "waitAfterName": "",
-      "name": "L_WF_SCORING_WALL backs off the wall, intake to the alliance wall, to LEFT_AUTO_PARK"
+      "name": "to LEFT_PARK"
     }
   ],
   "shapes": [
@@ -542,10 +601,6 @@
   "sequence": [
     {
       "kind": "path",
-      "lineId": "l-open"
-    },
-    {
-      "kind": "path",
       "lineId": "l-rescue"
     },
     {
@@ -562,11 +617,19 @@
     },
     {
       "kind": "path",
+      "lineId": "line-mxhz2onn-vclz7p"
+    },
+    {
+      "kind": "path",
+      "lineId": "link-2"
+    },
+    {
+      "kind": "path",
       "lineId": "l-wf-exit"
     },
     {
       "kind": "path",
-      "lineId": "l-link-left"
+      "lineId": "line-mxhz2onn-0e2swo"
     },
     {
       "kind": "path",
@@ -574,11 +637,11 @@
     },
     {
       "kind": "path",
-      "lineId": "l-wf-up"
+      "lineId": "line-mxhz0sqe-26kxu1"
     },
     {
       "kind": "path",
-      "lineId": "l-wf-park"
+      "lineId": "line-mxhz2onl-ymxg1b"
     }
   ],
   "fieldPoints": [],
@@ -656,11 +719,6 @@
         20.9,
         96.1
       ],
-      "LEFT_AUTO_PARK": [
-        17,
-        124,
-        180
-      ],
       "RIGHT_AUTO_FIX_TIP": [
         55.3,
         25.7,
@@ -671,32 +729,42 @@
         47.2,
         180
       ],
-      "L_WF_SCORING_WALL": [
-        61.5,
-        131.0,
+      "L_WF_PARK": [
+        19.1,
+        117.2,
+        0
+      ],
+      "RIGHT_50": [
+        59.9,
+        14.1,
         90
+      ],
+      "LEFT_SWEEP": [
+        61.9,
+        131.2,
+        90
+      ],
+      "LEFT_PARK": [
+        14.5,
+        120,
+        0
       ]
     },
     "pathEnds": {
-      "l-open": "LEFT_AUTO_HIVE",
       "l-rescue": "RIGHT_AUTO_FIX_TIP",
-      "l-rescue-park": "LEFT_AUTO_PARK",
+      "l-rescue-park": "LEFT_PARK",
       "l-wf": "WALL_FLOWER_STAGING",
-      "l-wf-exit": "RIGHT_AUTO_HIVE",
-      "l-wf-up": "L_WF_SCORING_WALL",
-      "l-wf-park": "LEFT_AUTO_PARK"
+      "l-wf-exit": "RIGHT_50",
+      "line-mxhz0sqe-26kxu1": "LEFT_SWEEP",
+      "line-mxhz2onl-ymxg1b": "LEFT_PARK",
+      "line-mxhz2onn-vclz7p": "LEFT_PARK",
+      "line-mxhz2onn-0e2swo": "LEFT_PARK"
     },
     "cards": [
       {
         "id": "L-spin",
         "kind": "action",
         "name": "SpinUp"
-      },
-      {
-        "id": "card-l-open",
-        "kind": "path",
-        "lineId": "l-open",
-        "park": false
       },
       {
         "id": "L-wait-left",
@@ -778,27 +846,15 @@
                     "matchClock": true,
                     "cards": [
                       {
-                        "id": "card-l-under-hive-park-timeout-wf-hold",
-                        "kind": "firstOf",
-                        "label": "The partner has left the SCORING FLOWER: up to the scoring-table wall at 23 s",
-                        "rows": [
-                          {
-                            "afterMs": 23000,
-                            "matchClock": true,
-                            "cards": []
-                          }
-                        ]
-                      },
-                      {
-                        "id": "card-l-under-hive-park-timeout-wf-up",
+                        "id": "card-ls-timeout-sweep",
                         "kind": "path",
-                        "lineId": "l-wf-up",
+                        "lineId": "line-mxhz0sqe-26kxu1",
                         "park": false
                       },
                       {
-                        "id": "card-l-under-hive-park-timeout-wf",
+                        "id": "card-ls-timeout-park",
                         "kind": "path",
-                        "lineId": "l-wf-park",
+                        "lineId": "line-mxhz2onl-ymxg1b",
                         "park": true
                       },
                       {
@@ -840,27 +896,15 @@
                         "timeoutS": 1
                       },
                       {
-                        "id": "card-l-under-hive-park-wf-hold",
-                        "kind": "firstOf",
-                        "label": "The partner has left the SCORING FLOWER: up to the scoring-table wall at 23 s",
-                        "rows": [
-                          {
-                            "afterMs": 23000,
-                            "matchClock": true,
-                            "cards": []
-                          }
-                        ]
-                      },
-                      {
-                        "id": "card-l-under-hive-park-wf-up",
+                        "id": "c-mxhz0sqe-tzj9s",
                         "kind": "path",
-                        "lineId": "l-wf-up",
+                        "lineId": "line-mxhz0sqe-26kxu1",
                         "park": false
                       },
                       {
-                        "id": "card-l-under-hive-park-wf",
+                        "id": "c-mxhz2onl-q058x",
                         "kind": "path",
-                        "lineId": "l-wf-park",
+                        "lineId": "line-mxhz2onl-ymxg1b",
                         "park": true
                       },
                       {
@@ -904,9 +948,9 @@
       "link-3"
     ],
     "parkFrom": {
-      "card-l-early-garden": "l-garden-abort-park",
-      "card-l-garden-exit": "l-under-hive-park",
-      "card-l-rescue": "l-rescue-park"
+      "card-l-rescue": "l-rescue-park",
+      "card-l-wf": "line-mxhz2onn-vclz7p",
+      "card-l-wf-exit": "line-mxhz2onn-0e2swo"
     },
     "teamSpots": [
       "LEFT_AUTO_HIVE",
