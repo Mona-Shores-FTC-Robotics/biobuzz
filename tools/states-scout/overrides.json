@@ -83,9 +83,16 @@
   },
   "10653": {
    "archetype": "CROSSER",
-   "source": "FTCScout match scores only (Midland Q1 + Q2, 16 matches, 10 Dec 2026): 2 AUTO TIPs in 10 of 16, also beside partners that never tipped elsewhere; not on video",
-   "note": "Likely tips both CELLs itself. Never R-Solo beside it (both robots go for both CELLs). Ask: start side, does it tip both and when, where at 10 s and 20 s, where it parks; ask for a video.",
+   "source": "video: Midland M-3 (mentor, 10 Dec 2026); FTCScout Midland Q1 + Q2 (2 AUTO TIPs in 9 of 16)",
+   "note": "M-3: right start, 4 preloads out by 2 s (TIP 1 about 4-5 s), the GARDEN by 7 s, at the left end by 9 s and 4 at LEFT by 11 s, into the 4 POLLEN its partner left against the scoring-table wall (did not quite reach them), the SCORING FLOWER by 16 s, 4 more at LEFT from the alliance-wall side by 19 s, the WALL FLOWER by 23 s, then waits for RIGHT unparked. M-3 scored 1 AUTO TIP. It uses our right start and both ends: never R-Solo beside it. Stand-in: partners/partner-dragatrons.pp.",
    "plan": "L-NOCROSS-WAIT"
+  },
+  "10538": {
+   "archetype": "RIGHT-SHOOT-PARK",
+   "side": "RIGHT",
+   "source": "video: Midland M-7 (playoffs, beside 21482, against Dragatrons; mentor, 10 Dec 2026)",
+   "note": "Right start, preloads at RIGHT (TIP 1), the GARDEN, then back to watch the HIVE; its partner timed out on a FLOWER pick, so Kilts came over and fixed that TIP itself, then the WALL FLOWER by about 23 s (3 of 4 picked) and fired those 3: 2 AUTO TIPs. Stays in the outer lane and leaves no room for a partner at the CELL it fires at. Midland quals: 1 AUTO TIP every match; playoffs M-4, M-7, M-9: 2.",
+   "verifiedRightTipper": true
   }
  }
 }
