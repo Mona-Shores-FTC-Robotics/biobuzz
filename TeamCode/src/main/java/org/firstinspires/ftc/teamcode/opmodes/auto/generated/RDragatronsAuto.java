@@ -5,6 +5,7 @@ import com.pedropathing.api.PoseFactory;
 import com.pedropathing.ivy.Command;
 import com.pedropathing.math.Pose;
 import com.pedropathing.paths.Path;
+import com.pedropathing.paths.interpolator.Interpolator;
 
 import org.firstinspires.ftc.teamcode.autokit.AutoKit;
 import org.firstinspires.ftc.teamcode.autokit.AutoOption;
@@ -51,11 +52,12 @@ public final class RDragatronsAuto {
         Pose rightStart = p.of(55.6, 7.7, 90);
         Pose soloGardenWall = p.of(7, 20.5, 270);
         Pose leftAutoOffset = p.of(40.7, 121.1, 298.7);
-        Pose dragCornerIn = p.of(8.4, 110, 90);
-        Pose dragCorner = p.of(8.4, 132.5, 90);
+        Pose dragCornerIn = p.of(26, 133.3, 180);
+        Pose dragCorner = p.of(12, 133.3, 180);
         Pose scoringFlowerStaging = p.of(47.2, 119.3, 90);
         Pose wallFlowerStaging = p.of(23.1, 47.2, 180);
         Pose dragPark = p.of(14.5, 118, 270);
+        Pose dragBackOut = p.of(34, 126.5, 162);
 
         // Other poses the paths need (control points, unnamed endpoints).
         Pose rightStartToSoloGardenWallTheGardenControl1 = p.of(40, 24, 0);
@@ -64,10 +66,12 @@ public final class RDragatronsAuto {
         Pose gardenUpTheOuterLaneToLeftAutoOffsetControl2 = p.of(30, 34, 0);
         Pose gardenUpTheOuterLaneToLeftAutoOffsetControl3 = p.of(32, 70, 0);
         Pose gardenUpTheOuterLaneToLeftAutoOffsetControl4 = p.of(30, 100, 0);
-        Pose toDragCornerInAcrossToTheAllianceWallBelowTheCornerIntakeTurnedNorthControl1 = p.of(26, 112, 0);
-        Pose dragCornerToScoringFlowerStagingControl1 = p.of(26, 136, 0);
-        Pose scoringFlowerStagingDownTheOuterLaneToWallFlowerStagingControl1 = p.of(38, 100, 0);
-        Pose scoringFlowerStagingDownTheOuterLaneToWallFlowerStagingControl2 = p.of(38, 68, 0);
+        Pose toDragCornerInAlongTheScoringTableWallIntakeTurnedToTheAllianceWallControl1 = p.of(34, 128, 0);
+        Pose scoringFlowerStagingDownTheOuterLaneToWallFlowerStagingControl1 = p.of(30, 112, 0);
+        Pose scoringFlowerStagingDownTheOuterLaneToWallFlowerStagingControl2 = p.of(31, 90, 0);
+        Pose scoringFlowerStagingDownTheOuterLaneToWallFlowerStagingControl3 = p.of(31, 66, 0);
+        Pose scoringFlowerStagingDownTheOuterLaneToWallFlowerStagingSegment1Heading = p.of(23.1, 47.2, 90);
+        Pose scoringFlowerStagingDownTheOuterLaneToWallFlowerStagingSegment2Start = p.of(23.1, 47.2, 90);
         Pose wallFlowerStagingToRightParkWallControl1 = p.of(38, 60, 0);
         Pose wallFlowerStagingToRightParkWallControl2 = p.of(36, 104, 0);
         Pose scoringFlowerStagingToRightParkWallControl1 = p.of(30, 112, 0);
@@ -76,10 +80,11 @@ public final class RDragatronsAuto {
         // Paths, written as the stock Visualizer export writes them.
         Path rightStartToSoloGardenWallTheGarden = Paths.curve(rightStart, rightStartToSoloGardenWallTheGardenControl1, rightStartToSoloGardenWallTheGardenControl2, soloGardenWall).linear(rightStart, soloGardenWall);
         Path gardenUpTheOuterLaneToLeftAutoOffset = Paths.curve(soloGardenWall, gardenUpTheOuterLaneToLeftAutoOffsetControl1, gardenUpTheOuterLaneToLeftAutoOffsetControl2, gardenUpTheOuterLaneToLeftAutoOffsetControl3, gardenUpTheOuterLaneToLeftAutoOffsetControl4, leftAutoOffset).linear(soloGardenWall, leftAutoOffset);
-        Path toDragCornerInAcrossToTheAllianceWallBelowTheCornerIntakeTurnedNorth = Paths.curve(leftAutoOffset, toDragCornerInAcrossToTheAllianceWallBelowTheCornerIntakeTurnedNorthControl1, dragCornerIn).linear(leftAutoOffset, dragCornerIn);
-        Path dragCornerUpTheAllianceWallIntoThePartnerS4Pollen = Paths.line(dragCornerIn, dragCorner).constant(dragCorner);
-        Path dragCornerToScoringFlowerStaging = Paths.curve(dragCorner, dragCornerToScoringFlowerStagingControl1, scoringFlowerStaging).constant(scoringFlowerStaging);
-        Path scoringFlowerStagingDownTheOuterLaneToWallFlowerStaging = Paths.curve(scoringFlowerStaging, scoringFlowerStagingDownTheOuterLaneToWallFlowerStagingControl1, scoringFlowerStagingDownTheOuterLaneToWallFlowerStagingControl2, wallFlowerStaging).linear(scoringFlowerStaging, wallFlowerStaging);
+        Path toDragCornerInAlongTheScoringTableWallIntakeTurnedToTheAllianceWall = Paths.curve(leftAutoOffset, toDragCornerInAlongTheScoringTableWallIntakeTurnedToTheAllianceWallControl1, dragCornerIn).linear(leftAutoOffset, dragCornerIn);
+        Path dragCornerStraightInAtThePartnerS4PollenAgainstTheAllianceWall = Paths.line(dragCornerIn, dragCorner).constant(dragCorner);
+        Path dragBackOutBacksStraightOutIntakeStillToTheAllianceWallNoStrafe = Paths.line(dragCorner, dragBackOut).linear(dragCorner, dragBackOut);
+        Path turnsIntoTheScoringFlower = Paths.line(dragBackOut, scoringFlowerStaging).linear(dragBackOut, scoringFlowerStaging);
+        Path scoringFlowerStagingDownTheOuterLaneToWallFlowerStaging = Paths.curve(scoringFlowerStaging, scoringFlowerStagingDownTheOuterLaneToWallFlowerStagingControl1, scoringFlowerStagingDownTheOuterLaneToWallFlowerStagingControl2, scoringFlowerStagingDownTheOuterLaneToWallFlowerStagingControl3, wallFlowerStaging).heading(Interpolator.piecewise().until(0.8, Interpolator.constant(scoringFlowerStagingDownTheOuterLaneToWallFlowerStagingSegment1Heading)).until(1, Interpolator.linear(scoringFlowerStagingDownTheOuterLaneToWallFlowerStagingSegment2Start, wallFlowerStaging)));
         Path wallFlowerStagingToRightParkWall = Paths.curve(wallFlowerStaging, wallFlowerStagingToRightParkWallControl1, wallFlowerStagingToRightParkWallControl2, dragPark).linear(wallFlowerStaging, dragPark);
         Path scoringFlowerStagingToRightParkWall = Paths.curve(scoringFlowerStaging, scoringFlowerStagingToRightParkWallControl1, dragPark).linear(scoringFlowerStaging, dragPark);
         Path leftAutoOffsetToRightParkWall = Paths.curve(leftAutoOffset, leftAutoOffsetToRightParkWallControl1, dragPark).linear(leftAutoOffset, dragPark);
@@ -95,12 +100,13 @@ public final class RDragatronsAuto {
                                 kit.when("CellUp").then(
                                         kit.guarded("If CellUp", scoringFlowerStagingToRightParkWall, 1.7,
                                                 kit.commandAwayFromPark("LaunchAllAimed"),
-                                                kit.path("to DRAG_CORNER_IN: across to the alliance wall below the corner, intake turned north", toDragCornerInAcrossToTheAllianceWallBelowTheCornerIntakeTurnedNorth, 1.7),
-                                                kit.path("DRAG_CORNER: up the alliance wall into the partner's 4 POLLEN", dragCornerUpTheAllianceWallIntoThePartnerS4Pollen, 1.4),
+                                                kit.path("to DRAG_CORNER_IN: along the scoring-table wall, intake turned to the alliance wall", toDragCornerInAlongTheScoringTableWallIntakeTurnedToTheAllianceWall, 1.3),
+                                                kit.path("DRAG_CORNER: straight in at the partner's 4 POLLEN against the alliance wall", dragCornerStraightInAtThePartnerS4PollenAgainstTheAllianceWall, 1.1),
                                                 kit.firstOf("The partner's 4 POLLEN: intake on in the corner until full, at most 1.5 s", kit.command("CatchNectar"),
                                                         kit.when("IntakeFull"),
                                                         kit.afterMs(1500)),
-                                                kit.path("DRAG_CORNER to SCORING_FLOWER_STAGING", dragCornerToScoringFlowerStaging, 1.9),
+                                                kit.path("DRAG_BACK_OUT: backs straight out, intake still to the alliance wall (no strafe)", dragBackOutBacksStraightOutIntakeStillToTheAllianceWallNoStrafe, 1.4),
+                                                kit.path("turns into the SCORING FLOWER", turnsIntoTheScoringFlower, 1.1),
                                                 kit.firstOf("LEFT still up? (last seen: the GARDEN volley)",
                                                         kit.when("CellLastSeenUp").then(
                                                                 kit.guarded("If CellLastSeenUp", wallFlowerStagingToRightParkWall, 2.6,

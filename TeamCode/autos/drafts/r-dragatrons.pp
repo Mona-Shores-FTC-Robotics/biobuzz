@@ -105,7 +105,7 @@
     {
       "id": "l-corner-in",
       "color": "#4e79a7",
-      "name": "to DRAG_CORNER_IN: across to the alliance wall below the corner, intake turned north",
+      "name": "to DRAG_CORNER_IN: along the scoring-table wall, intake turned to the alliance wall",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
@@ -113,25 +113,25 @@
       "waitAfterName": "",
       "kind": "atomic",
       "endPoint": {
-        "x": 8.4,
-        "y": 110.0
+        "x": 26.0,
+        "y": 133.3
       },
       "controlPoints": [
         {
-          "x": 26,
-          "y": 112
+          "x": 34,
+          "y": 128
         }
       ],
       "heading": {
         "type": "linear",
         "startDeg": 298.7,
-        "endDeg": 90
+        "endDeg": 180
       }
     },
     {
       "id": "l-corner",
       "color": "#4e79a7",
-      "name": "DRAG_CORNER: up the alliance wall into the partner's 4 POLLEN",
+      "name": "DRAG_CORNER: straight in at the partner's 4 POLLEN against the alliance wall",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
@@ -139,19 +139,40 @@
       "waitAfterName": "",
       "kind": "atomic",
       "endPoint": {
-        "x": 8.4,
-        "y": 132.5
+        "x": 12.0,
+        "y": 133.3
       },
       "controlPoints": [],
       "heading": {
         "type": "constant",
-        "degrees": 90
+        "degrees": 180
+      }
+    },
+    {
+      "id": "l-back",
+      "color": "#4e79a7",
+      "name": "DRAG_BACK_OUT: backs straight out, intake still to the alliance wall (no strafe)",
+      "locked": false,
+      "waitBeforeMs": 0,
+      "waitAfterMs": 0,
+      "waitBeforeName": "",
+      "waitAfterName": "",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 34.0,
+        "y": 126.5
+      },
+      "controlPoints": [],
+      "heading": {
+        "type": "linear",
+        "startDeg": 180,
+        "endDeg": 162
       }
     },
     {
       "id": "l-sflower",
       "color": "#4e79a7",
-      "name": "DRAG_CORNER to SCORING_FLOWER_STAGING",
+      "name": "turns into the SCORING FLOWER",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
@@ -162,15 +183,11 @@
         "x": 47.2,
         "y": 119.3
       },
-      "controlPoints": [
-        {
-          "x": 26,
-          "y": 136
-        }
-      ],
+      "controlPoints": [],
       "heading": {
-        "type": "constant",
-        "degrees": 90
+        "type": "linear",
+        "startDeg": 162,
+        "endDeg": 90
       }
     },
     {
@@ -215,18 +232,41 @@
       },
       "controlPoints": [
         {
-          "x": 38,
-          "y": 100
+          "x": 30,
+          "y": 112
         },
         {
-          "x": 38,
-          "y": 68
+          "x": 31,
+          "y": 90
+        },
+        {
+          "x": 31,
+          "y": 66
         }
       ],
       "heading": {
-        "type": "linear",
-        "startDeg": 90,
-        "endDeg": 180
+        "type": "piecewise",
+        "piecewiseHeading": {
+          "segments": [
+            {
+              "startProgress": 0,
+              "endProgress": 0.8,
+              "interpolationType": "constant",
+              "parameters": {
+                "degrees": 90
+              }
+            },
+            {
+              "startProgress": 0.8,
+              "endProgress": 1,
+              "interpolationType": "linear",
+              "parameters": {
+                "startDeg": 90,
+                "endDeg": 180
+              }
+            }
+          ]
+        }
       }
     },
     {
@@ -445,6 +485,10 @@
     },
     {
       "kind": "path",
+      "lineId": "l-back"
+    },
+    {
+      "kind": "path",
       "lineId": "l-sflower"
     },
     {
@@ -546,14 +590,14 @@
         298.7
       ],
       "DRAG_CORNER_IN": [
-        8.4,
-        110.0,
-        90
+        26.0,
+        133.3,
+        180
       ],
       "DRAG_CORNER": [
-        8.4,
-        132.5,
-        90
+        12.0,
+        133.3,
+        180
       ],
       "SCORING_FLOWER_STAGING": [
         47.2,
@@ -569,6 +613,11 @@
         14.5,
         118.0,
         270
+      ],
+      "DRAG_BACK_OUT": [
+        34.0,
+        126.5,
+        162
       ]
     },
     "pathEnds": {
@@ -580,7 +629,8 @@
       "l-sflower": "SCORING_FLOWER_STAGING",
       "l-park-sf": "DRAG_PARK",
       "l-wflower": "WALL_FLOWER_STAGING",
-      "l-park-wf": "DRAG_PARK"
+      "l-park-wf": "DRAG_PARK",
+      "l-back": "DRAG_BACK_OUT"
     },
     "cards": [
       {
@@ -655,6 +705,11 @@
                   }
                 ],
                 "alongside": "CatchNectar"
+              },
+              {
+                "id": "c-back",
+                "kind": "path",
+                "lineId": "l-back"
               },
               {
                 "id": "c-l-sflower",

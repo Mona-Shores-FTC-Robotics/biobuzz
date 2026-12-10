@@ -49,8 +49,8 @@ public final class PartnerStageRightWaitParkAuto {
 
         // Named points (x, y in inches, heading in degrees, Pedro field frame).
         Pose partnerCornerStart = p.of(12.1, 133.4, 270);
-        Pose partnerSouthWait = p.of(10, 75, 270);
-        Pose partnerZonePark = p.of(10, 88, 270);
+        Pose partnerSouthWait = p.of(9, 78, 270);
+        Pose partnerZonePark = p.of(9, 88, 270);
 
         // Other poses the paths need (control points, unnamed endpoints).
         Pose forwardSouthPastTheLoadingZoneToPartnerSouthWaitOutOfTheNectarSWayControl1 = p.of(12.1, 110, 0);
@@ -60,13 +60,13 @@ public final class PartnerStageRightWaitParkAuto {
         Path upIntoTheLoadingZoneSSouthEndAtPartnerZonePark = Paths.line(partnerSouthWait, partnerZonePark).constant(partnerZonePark);
 
         return kit.sequence(
-                kit.guarded("Auto", upIntoTheLoadingZoneSSouthEndAtPartnerZonePark, 1.1,
+                kit.guarded("Auto", upIntoTheLoadingZoneSSouthEndAtPartnerZonePark, 0.9,
                         kit.firstOf("Backed against the scoring-table wall 4 in off the alliance wall, its 4 POLLEN between it and the alliance wall: waits 0.5 s",
                                 kit.when("CameraBlind"),
                                 kit.afterMs(500)),
                         kit.path("forward (south) past the LOADING ZONE to PARTNER_SOUTH_WAIT, out of the NECTAR's way", forwardSouthPastTheLoadingZoneToPartnerSouthWaitOutOfTheNectarSWay, 2.2),
                         kit.firstOf("Sits south of the LOADING ZONE, out of the NECTAR's way, until 27.5 s",
                                 kit.atMatchSeconds(27.5)),
-                        kit.path("up into the LOADING ZONE's south end at PARTNER_ZONE_PARK", upIntoTheLoadingZoneSSouthEndAtPartnerZonePark, 1.1)));
+                        kit.path("up into the LOADING ZONE's south end at PARTNER_ZONE_PARK", upIntoTheLoadingZoneSSouthEndAtPartnerZonePark, 0.9)));
     }
 }

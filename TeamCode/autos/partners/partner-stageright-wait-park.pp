@@ -12,8 +12,8 @@
       "kind": "atomic",
       "id": "line-sr-south",
       "endPoint": {
-        "x": 10.0,
-        "y": 75.0
+        "x": 9.0,
+        "y": 78.0
       },
       "controlPoints": [
         {
@@ -37,7 +37,7 @@
       "kind": "atomic",
       "id": "line-sr-park",
       "endPoint": {
-        "x": 10.0,
+        "x": 9.0,
         "y": 88.0
       },
       "controlPoints": [],
@@ -288,12 +288,12 @@
         270
       ],
       "PARTNER_SOUTH_WAIT": [
-        10.0,
-        75.0,
+        9.0,
+        78.0,
         270
       ],
       "PARTNER_ZONE_PARK": [
-        10.0,
+        9.0,
         88.0,
         270
       ]
