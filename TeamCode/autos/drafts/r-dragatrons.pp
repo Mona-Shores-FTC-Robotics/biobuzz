@@ -105,7 +105,7 @@
     {
       "id": "l-corner-in",
       "color": "#4e79a7",
-      "name": "to DRAG_CORNER_IN: along the scoring-table wall, intake turned to the alliance wall",
+      "name": "to DRAG_CORNER_IN: along the scoring-table wall, facing the alliance wall, for the corner gather",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
@@ -113,7 +113,7 @@
       "waitAfterName": "",
       "kind": "atomic",
       "endPoint": {
-        "x": 26.0,
+        "x": 20.0,
         "y": 133.0
       },
       "controlPoints": [
@@ -129,29 +129,9 @@
       }
     },
     {
-      "id": "l-corner",
-      "color": "#4e79a7",
-      "name": "DRAG_CORNER: straight in to the alliance wall, through the partner's 4 POLLEN",
-      "locked": false,
-      "waitBeforeMs": 0,
-      "waitAfterMs": 0,
-      "waitBeforeName": "",
-      "waitAfterName": "",
-      "kind": "atomic",
-      "endPoint": {
-        "x": 9.6,
-        "y": 133.0
-      },
-      "controlPoints": [],
-      "heading": {
-        "type": "constant",
-        "degrees": 180
-      }
-    },
-    {
       "id": "l-sflower",
       "color": "#4e79a7",
-      "name": "backs straight out of the corner and turns into the SCORING FLOWER, one drive",
+      "name": "from the corner gather, straight back and turned into the SCORING FLOWER, one drive",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
@@ -507,10 +487,6 @@
     },
     {
       "kind": "path",
-      "lineId": "l-corner"
-    },
-    {
-      "kind": "path",
       "lineId": "l-sflower"
     },
     {
@@ -565,7 +541,8 @@
         "LaunchOneAimed",
         "CatchNectar",
         "CallNectar",
-        "PickFlowerLaunch"
+        "PickFlowerLaunch",
+        "CornerGather"
       ],
       "conditions": [
         "Empty",
@@ -592,7 +569,8 @@
         "LaunchAllAimed": 2.5,
         "LaunchOneAimed": 1.2,
         "CatchNectar": 0.6,
-        "CallNectar": 0.1
+        "CallNectar": 0.1,
+        "CornerGather": 3.0
       }
     },
     "points": {
@@ -612,12 +590,7 @@
         298.7
       ],
       "DRAG_CORNER_IN": [
-        26.0,
-        133.0,
-        180
-      ],
-      "DRAG_CORNER": [
-        9.6,
+        20.0,
         133.0,
         180
       ],
@@ -642,7 +615,6 @@
       "l-up": "LEFT_AUTO_OFFSET",
       "l-park-left": "DRAG_PARK",
       "l-corner-in": "DRAG_CORNER_IN",
-      "l-corner": "DRAG_CORNER",
       "l-sflower": "SCORING_FLOWER_STAGING",
       "l-park-sf": "DRAG_PARK",
       "l-wflower": "WALL_FLOWER_STAGING",
@@ -699,28 +671,10 @@
                 "park": false
               },
               {
-                "id": "c-l-corner",
-                "kind": "path",
-                "lineId": "l-corner",
-                "park": false
-              },
-              {
-                "id": "c-f-corner",
-                "kind": "firstOf",
-                "label": "The partner's 4 POLLEN: intake on in the corner until full, at most 1.5 s",
-                "rows": [
-                  {
-                    "when": [
-                      "IntakeFull"
-                    ],
-                    "cards": []
-                  },
-                  {
-                    "afterMs": 1500,
-                    "cards": []
-                  }
-                ],
-                "alongside": "CatchNectar"
+                "id": "c-corner-gather",
+                "kind": "action",
+                "name": "CornerGather",
+                "timeoutS": 5.5
               },
               {
                 "id": "c-l-sflower",

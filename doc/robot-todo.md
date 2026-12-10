@@ -36,6 +36,20 @@ Decided on 7 Dec, so not on the list: no shots from closer than 35 in (they hit 
 the lane-order check and the feeder on a battery were done on 6 Dec; K needs no POLLEN-only Auto offset (its table
 is POLLEN's); FLOWER picks work on both robots; FULL works on both robots and is left alone until after States.
 
+## CornerGather at the scoring-table corner (branch claude/corner-gather-1796938070; R-Dragatrons)
+
+The GARDEN gather's routine and settings, run at red's scoring-table corner (gather pose 9.5, 133.0, facing the
+alliance wall, the scoring-table wall on the robot's right). Never run on a robot; the any-corner button of 20 Nov
+2026 (20245, "both ways in") is the only evidence the routine works away from the GARDEN.
+
+- [ ] 4 POLLEN set down against the alliance wall between the scoring-table wall and a robot backed onto it 4 in
+      off the alliance wall (the partner's layout); our robot on `DRAG_CORNER_IN` (20, 133, facing the alliance
+      wall). Run R-Dragatrons' corner step (or a test Auto with only that card): does the press find the
+      scoring-table wall, the drive in reach the alliance wall, and the corner wheels rake all 4? Count, and the
+      time from the card to the hand-over (sim: 4 in 2.5 s).
+- [ ] The press and drive in steer by the walls as at the GARDEN: watch for the robot turning off the wall or
+      stalling short; note it before changing any GardenGather setting (they are shared with the GARDEN gather).
+
 ## 19429 smoke test on hood K
 
 After hood K is fitted. Stop at the first step that fails.

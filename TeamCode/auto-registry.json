@@ -8,6 +8,7 @@
     {"name": "PickFlower", "typicalS": 4.0},
     {"name": "PickFlowerLaunch", "typicalS": 5.5},
     {"name": "GardenGather", "typicalS": 3.0},
+    {"name": "CornerGather", "typicalS": 3.0},
     {"name": "PickNectar", "typicalS": 2.0},
     {"name": "CatchNectar", "typicalS": 2.0},
     {"name": "CallNectar", "typicalS": 0.1}

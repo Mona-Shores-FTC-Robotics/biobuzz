@@ -374,6 +374,10 @@ public final class AutoRegistration {
                 // onto the side wall from wherever the card is called, down it into the corner and back to where
                 // the press ended (GrabRoutine's contract), the FLOWER stick up and the corner wheels raking. No approach.
                 .grab("GardenGather", GARDEN_GATHER_TYPICAL_S, () -> GardenGather.command(robot, note))
+                // ---- real: the same gather, same settings, at the scoring-table corner on our half
+                // (GardenFieldPoints.CORNERS): facing the alliance wall, along the scoring-table wall into the
+                // corner, for the POLLEN a partner left there (R-Dragatrons; mentor, 10 Dec 2026). No sweep, no approach.
+                .grab("CornerGather", GARDEN_GATHER_TYPICAL_S, () -> GardenGather.cornerCommand(robot, note))
                 // ---- placeholder (PLACEHOLDERS): our NECTAR in the LOADING ZONE. No mechanism yet: the card
                 // finishes at once and takes nothing. A grab, as the real one will be (it drives in and back), so an
                 // Auto drawn with it is planned by the guard as it will be run. Simulated in AutoSim.pickNectar.

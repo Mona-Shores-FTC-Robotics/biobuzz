@@ -24,10 +24,10 @@ public final class RDragatronsAuto {
     public static final String SAVED = "12-09|7:00PM";
 
     /** Registered robot commands this Auto uses; checked when the OpMode initialises. */
-    public static final String[] COMMANDS = {"CatchNectar", "GardenGather", "LaunchAllAimed", "PickFlower", "PickFlowerLaunch", "SpinUp"};
+    public static final String[] COMMANDS = {"CornerGather", "GardenGather", "LaunchAllAimed", "PickFlower", "PickFlowerLaunch", "SpinUp"};
 
     /** Registered robot triggers this Auto uses; checked when the OpMode initialises. */
-    public static final String[] TRIGGERS = {"CellLastSeenUp", "CellUp", "IntakeFull", "RightCellUp"};
+    public static final String[] TRIGGERS = {"CellLastSeenUp", "CellUp", "RightCellUp"};
 
     /** The alliance the Auto was drawn for ("RED" or "BLUE"); the other alliance runs it rotated half a turn about the field centre. */
     public static final String DRAWN_FOR = "RED";
@@ -52,8 +52,7 @@ public final class RDragatronsAuto {
         Pose rightStart = p.of(55.6, 7.7, 90);
         Pose soloGardenWall = p.of(7, 20.5, 270);
         Pose leftAutoOffset = p.of(40.7, 121.1, 298.7);
-        Pose dragCornerIn = p.of(26, 133, 180);
-        Pose dragCorner = p.of(9.6, 133, 180);
+        Pose dragCornerIn = p.of(20, 133, 180);
         Pose scoringFlowerStaging = p.of(47.2, 119.3, 90);
         Pose wallFlowerStaging = p.of(23.1, 47.2, 180);
         Pose dragPark = p.of(14.5, 118, 270);
@@ -65,10 +64,10 @@ public final class RDragatronsAuto {
         Pose gardenUpTheOuterLaneToLeftAutoOffsetControl2 = p.of(30, 34, 0);
         Pose gardenUpTheOuterLaneToLeftAutoOffsetControl3 = p.of(32, 70, 0);
         Pose gardenUpTheOuterLaneToLeftAutoOffsetControl4 = p.of(30, 100, 0);
-        Pose toDragCornerInAlongTheScoringTableWallIntakeTurnedToTheAllianceWallControl1 = p.of(34, 128, 0);
-        Pose backsStraightOutOfTheCornerAndTurnsIntoTheScoringFlowerOneDriveControl1 = p.of(36, 127, 0);
-        Pose backsStraightOutOfTheCornerAndTurnsIntoTheScoringFlowerOneDriveSegment1Heading = p.of(47.2, 119.3, 180);
-        Pose backsStraightOutOfTheCornerAndTurnsIntoTheScoringFlowerOneDriveSegment2Start = p.of(47.2, 119.3, 180);
+        Pose toDragCornerInAlongTheScoringTableWallFacingTheAllianceWallForTheCornerGatherControl1 = p.of(34, 128, 0);
+        Pose fromTheCornerGatherStraightBackAndTurnedIntoTheScoringFlowerOneDriveControl1 = p.of(36, 127, 0);
+        Pose fromTheCornerGatherStraightBackAndTurnedIntoTheScoringFlowerOneDriveSegment1Heading = p.of(47.2, 119.3, 180);
+        Pose fromTheCornerGatherStraightBackAndTurnedIntoTheScoringFlowerOneDriveSegment2Start = p.of(47.2, 119.3, 180);
         Pose scoringFlowerStagingDownTheOuterLaneToWallFlowerStagingControl1 = p.of(30, 112, 0);
         Pose scoringFlowerStagingDownTheOuterLaneToWallFlowerStagingControl2 = p.of(31, 90, 0);
         Pose scoringFlowerStagingDownTheOuterLaneToWallFlowerStagingControl3 = p.of(31, 66, 0);
@@ -85,9 +84,8 @@ public final class RDragatronsAuto {
         // Paths, written as the stock Visualizer export writes them.
         Path rightStartToSoloGardenWallTheGarden = Paths.curve(rightStart, rightStartToSoloGardenWallTheGardenControl1, rightStartToSoloGardenWallTheGardenControl2, soloGardenWall).linear(rightStart, soloGardenWall);
         Path gardenUpTheOuterLaneToLeftAutoOffset = Paths.curve(soloGardenWall, gardenUpTheOuterLaneToLeftAutoOffsetControl1, gardenUpTheOuterLaneToLeftAutoOffsetControl2, gardenUpTheOuterLaneToLeftAutoOffsetControl3, gardenUpTheOuterLaneToLeftAutoOffsetControl4, leftAutoOffset).linear(soloGardenWall, leftAutoOffset);
-        Path toDragCornerInAlongTheScoringTableWallIntakeTurnedToTheAllianceWall = Paths.curve(leftAutoOffset, toDragCornerInAlongTheScoringTableWallIntakeTurnedToTheAllianceWallControl1, dragCornerIn).linear(leftAutoOffset, dragCornerIn);
-        Path dragCornerStraightInToTheAllianceWallThroughThePartnerS4Pollen = Paths.line(dragCornerIn, dragCorner).constant(dragCorner);
-        Path backsStraightOutOfTheCornerAndTurnsIntoTheScoringFlowerOneDrive = Paths.curve(dragCorner, backsStraightOutOfTheCornerAndTurnsIntoTheScoringFlowerOneDriveControl1, scoringFlowerStaging).heading(Interpolator.piecewise().until(0.45, Interpolator.constant(backsStraightOutOfTheCornerAndTurnsIntoTheScoringFlowerOneDriveSegment1Heading)).until(1, Interpolator.linear(backsStraightOutOfTheCornerAndTurnsIntoTheScoringFlowerOneDriveSegment2Start, scoringFlowerStaging)));
+        Path toDragCornerInAlongTheScoringTableWallFacingTheAllianceWallForTheCornerGather = Paths.curve(leftAutoOffset, toDragCornerInAlongTheScoringTableWallFacingTheAllianceWallForTheCornerGatherControl1, dragCornerIn).linear(leftAutoOffset, dragCornerIn);
+        Path fromTheCornerGatherStraightBackAndTurnedIntoTheScoringFlowerOneDrive = Paths.curve(dragCornerIn, fromTheCornerGatherStraightBackAndTurnedIntoTheScoringFlowerOneDriveControl1, scoringFlowerStaging).heading(Interpolator.piecewise().until(0.45, Interpolator.constant(fromTheCornerGatherStraightBackAndTurnedIntoTheScoringFlowerOneDriveSegment1Heading)).until(1, Interpolator.linear(fromTheCornerGatherStraightBackAndTurnedIntoTheScoringFlowerOneDriveSegment2Start, scoringFlowerStaging)));
         Path scoringFlowerStagingDownTheOuterLaneToWallFlowerStaging = Paths.curve(scoringFlowerStaging, scoringFlowerStagingDownTheOuterLaneToWallFlowerStagingControl1, scoringFlowerStagingDownTheOuterLaneToWallFlowerStagingControl2, scoringFlowerStagingDownTheOuterLaneToWallFlowerStagingControl3, wallFlowerStaging).heading(Interpolator.piecewise().until(0.8, Interpolator.constant(scoringFlowerStagingDownTheOuterLaneToWallFlowerStagingSegment1Heading)).until(1, Interpolator.linear(scoringFlowerStagingDownTheOuterLaneToWallFlowerStagingSegment2Start, wallFlowerStaging)));
         Path wallFlowerStagingToRightParkWall = Paths.curve(wallFlowerStaging, wallFlowerStagingToRightParkWallControl1, wallFlowerStagingToRightParkWallControl2, wallFlowerStagingToRightParkWallControl3, dragPark).heading(Interpolator.piecewise().until(0.7, Interpolator.constant(wallFlowerStagingToRightParkWallSegment1Heading)).until(1, Interpolator.linear(wallFlowerStagingToRightParkWallSegment2Start, dragPark)));
         Path scoringFlowerStagingToRightParkWall = Paths.curve(scoringFlowerStaging, scoringFlowerStagingToRightParkWallControl1, dragPark).linear(scoringFlowerStaging, dragPark);
@@ -104,12 +102,9 @@ public final class RDragatronsAuto {
                                 kit.when("CellUp").then(
                                         kit.guarded("If CellUp", scoringFlowerStagingToRightParkWall, 1.7,
                                                 kit.commandAwayFromPark("LaunchAllAimed"),
-                                                kit.path("to DRAG_CORNER_IN: along the scoring-table wall, intake turned to the alliance wall", toDragCornerInAlongTheScoringTableWallIntakeTurnedToTheAllianceWall, 1.3),
-                                                kit.path("DRAG_CORNER: straight in to the alliance wall, through the partner's 4 POLLEN", dragCornerStraightInToTheAllianceWallThroughThePartnerS4Pollen, 1.2),
-                                                kit.firstOf("The partner's 4 POLLEN: intake on in the corner until full, at most 1.5 s", kit.command("CatchNectar"),
-                                                        kit.when("IntakeFull"),
-                                                        kit.afterMs(1500)),
-                                                kit.path("backs straight out of the corner and turns into the SCORING FLOWER, one drive", backsStraightOutOfTheCornerAndTurnsIntoTheScoringFlowerOneDrive, 1.8),
+                                                kit.path("to DRAG_CORNER_IN: along the scoring-table wall, facing the alliance wall, for the corner gather", toDragCornerInAlongTheScoringTableWallFacingTheAllianceWallForTheCornerGather, 1.4),
+                                                kit.command("CornerGather", 5.5),
+                                                kit.path("from the corner gather, straight back and turned into the SCORING FLOWER, one drive", fromTheCornerGatherStraightBackAndTurnedIntoTheScoringFlowerOneDrive, 1.6),
                                                 kit.firstOf("LEFT still up? (last seen: the GARDEN volley)",
                                                         kit.when("CellLastSeenUp").then(
                                                                 kit.guarded("If CellLastSeenUp", wallFlowerStagingToRightParkWall, 2.7,
