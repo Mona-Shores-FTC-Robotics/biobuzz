@@ -180,9 +180,9 @@ public class AutoStudyTest {
         if (byName != null || !partner.getSimpleName().contains("Stage")) return byName;
         com.pedropathing.math.Pose start = (com.pedropathing.math.Pose) partner.getMethod("startPose", boolean.class).invoke(null, false);
         // The stand-ins are the real robot's size (RobotDesign.real): the row touches that frame.
-        // StageRight: the row along its right side (a partner backed against the scoring-table wall 4 in off the
+        // StageAllianceWall: the row along its right side (a partner backed against the scoring-table wall 4 in off the
         // alliance wall, its preloads between it and the alliance wall; mentor, 10 Dec 2026).
-        if (partner.getSimpleName().contains("StageRight")) {
+        if (partner.getSimpleName().contains("StageAllianceWall")) {
             return alongLeftSide(new double[] {start.x(), start.y(), Math.toDegrees(start.heading()) + 180}, RobotDesign.REAL_FRAME_IN / 2);
         }
         if (partner.getSimpleName().contains("StageFront")) {
