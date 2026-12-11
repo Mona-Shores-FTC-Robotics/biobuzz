@@ -767,6 +767,6 @@
       "SCORING_FLOWER_STAGING",
       "WALL_FLOWER_STAGING"
     ],
-    "exportName": "R-Dragatrons"
+    "exportName": "R-DragatronsCorner"
   }
 }
