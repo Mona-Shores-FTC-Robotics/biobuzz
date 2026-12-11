@@ -256,8 +256,8 @@
       "waitAfterName": "",
       "kind": "atomic",
       "endPoint": {
-        "x": 18.0,
-        "y": 44.0
+        "x": 28.0,
+        "y": 24.0
       },
       "controlPoints": [
         {
@@ -269,14 +269,14 @@
           "y": 70
         },
         {
-          "x": 22.0,
-          "y": 58.0
+          "x": 32.0,
+          "y": 38.0
         }
       ],
       "heading": {
         "type": "linear",
         "startDeg": 298.7,
-        "endDeg": 20.8
+        "endDeg": 51.4
       }
     },
     {
@@ -295,17 +295,17 @@
       },
       "controlPoints": [
         {
-          "x": 17.0,
-          "y": 64.0
+          "x": 27.0,
+          "y": 44.0
         },
         {
           "x": 16,
-          "y": 82.0
+          "y": 62.0
         }
       ],
       "heading": {
         "type": "linear",
-        "startDeg": 20.8,
+        "startDeg": 51.4,
         "endDeg": 0
       }
     }
@@ -625,9 +625,9 @@
         315
       ],
       "DRAG_RIGHT_SHOT": [
-        18.0,
-        44.0,
-        20.8
+        28.0,
+        24.0,
+        51.4
       ]
     },
     "pathEnds": {

@@ -299,7 +299,7 @@
     {
       "id": "l-wf-exit",
       "color": "#59a14f",
-      "name": "to RIGHT_50",
+      "name": "WALL_FLOWER_STAGING to L_DRAG_RIGHT, facing RIGHT for the check",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
@@ -307,8 +307,8 @@
       "waitAfterName": "",
       "kind": "atomic",
       "endPoint": {
-        "x": 59.9,
-        "y": 14.1
+        "x": 53.0,
+        "y": 21.0
       },
       "controlPoints": [
         {
@@ -319,7 +319,7 @@
       "heading": {
         "type": "linear",
         "startDeg": 180,
-        "endDeg": 96.0
+        "endDeg": 86.6
       }
     },
     {
@@ -332,11 +332,15 @@
       "controlPoints": [
         {
           "x": 61.0,
-          "y": 35.0
+          "y": 31.0
         },
         {
-          "x": 61.0,
-          "y": 70.0
+          "x": 61.6,
+          "y": 55.0
+        },
+        {
+          "x": 61.6,
+          "y": 75.0
         },
         {
           "x": 62.0,
@@ -361,10 +365,19 @@
           "segments": [
             {
               "startProgress": 0,
+              "endProgress": 0.12,
+              "interpolationType": "linear",
+              "parameters": {
+                "startDeg": 86.6,
+                "endDeg": 90.0
+              }
+            },
+            {
+              "startProgress": 0.12,
               "endProgress": 0.7,
               "interpolationType": "linear",
               "parameters": {
-                "startDeg": 96.0,
+                "startDeg": 90.0,
                 "endDeg": 90.0
               }
             },
@@ -394,7 +407,7 @@
       "waitAfterMs": 0,
       "waitBeforeName": "",
       "waitAfterName": "",
-      "name": "RIGHT_50 park: under the HIVE straight to LEFT_PARK"
+      "name": "L_DRAG_RIGHT park (RIGHT never came up): under the HIVE straight to LEFT_PARK"
     },
     {
       "id": "link-3",
@@ -402,13 +415,34 @@
       "color": "#6b7280",
       "kind": "atomic",
       "endPoint": {
-        "x": 59.9,
-        "y": 14.1
+        "x": 53.0,
+        "y": 21.0
       },
       "controlPoints": [],
       "heading": {
         "type": "constant",
-        "degrees": 96.0
+        "degrees": 86.6
+      }
+    },
+    {
+      "id": "l-turn-catch",
+      "color": "#b07aa1",
+      "name": "RIGHT up: turn in place to L_DRAG_CATCH, intake at the human player's release",
+      "locked": false,
+      "waitBeforeMs": 0,
+      "waitAfterMs": 0,
+      "waitBeforeName": "",
+      "waitAfterName": "",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 53.0,
+        "y": 20.8
+      },
+      "controlPoints": [],
+      "heading": {
+        "type": "linear",
+        "startDeg": 86.6,
+        "endDeg": 120.2
       }
     },
     {
@@ -421,11 +455,15 @@
       "controlPoints": [
         {
           "x": 61.0,
-          "y": 35.0
+          "y": 31.0
         },
         {
-          "x": 61.0,
-          "y": 70.0
+          "x": 61.6,
+          "y": 55.0
+        },
+        {
+          "x": 61.6,
+          "y": 75.0
         },
         {
           "x": 62.0,
@@ -450,10 +488,19 @@
           "segments": [
             {
               "startProgress": 0,
+              "endProgress": 0.12,
+              "interpolationType": "linear",
+              "parameters": {
+                "startDeg": 120.2,
+                "endDeg": 90.0
+              }
+            },
+            {
+              "startProgress": 0.12,
               "endProgress": 0.7,
               "interpolationType": "linear",
               "parameters": {
-                "startDeg": 96.0,
+                "startDeg": 90.0,
                 "endDeg": 90.0
               }
             },
@@ -483,7 +530,7 @@
       "waitAfterMs": 0,
       "waitBeforeName": "",
       "waitAfterName": "",
-      "name": "RIGHT_50 under the HIVE straight to LEFT_PARK"
+      "name": "L_DRAG_CATCH under the HIVE straight to LEFT_PARK"
     },
     {
       "id": "link-4",
@@ -763,6 +810,10 @@
     },
     {
       "kind": "path",
+      "lineId": "l-turn-catch"
+    },
+    {
+      "kind": "path",
       "lineId": "l-right-park"
     },
     {
@@ -847,16 +898,6 @@
         133.8,
         270
       ],
-      "LEFT_AUTO_HIVE": [
-        61.4,
-        120.45,
-        268.9
-      ],
-      "RIGHT_AUTO_HIVE": [
-        59.2,
-        20.9,
-        96.1
-      ],
       "RIGHT_AUTO_FIX_TIP": [
         55.3,
         25.7,
@@ -866,16 +907,6 @@
         23.1,
         47.2,
         180
-      ],
-      "L_WF_PARK": [
-        19.1,
-        117.2,
-        0
-      ],
-      "RIGHT_50": [
-        59.9,
-        14.1,
-        96.0
       ],
       "LEFT_PARK": [
         14.5,
@@ -891,19 +922,30 @@
         58.5,
         129.7,
         270
+      ],
+      "L_DRAG_RIGHT": [
+        53.0,
+        21.0,
+        86.6
+      ],
+      "L_DRAG_CATCH": [
+        53.0,
+        20.8,
+        120.2
       ]
     },
     "pathEnds": {
       "l-rescue": "RIGHT_AUTO_FIX_TIP",
       "l-rescue-park": "LEFT_PARK",
       "l-wf": "WALL_FLOWER_STAGING",
-      "l-wf-exit": "RIGHT_50",
+      "l-wf-exit": "L_DRAG_RIGHT",
       "line-mxhz2onn-vclz7p": "LEFT_PARK",
       "line-mxhz2onn-0e2swo": "LEFT_PARK",
       "l-stage": "L_DRAG_STAGE_OFF_WALL",
       "l-stage-park": "LEFT_PARK",
       "l-stage-turn": "L_DRAG_STAGE",
-      "l-right-park": "LEFT_PARK"
+      "l-right-park": "LEFT_PARK",
+      "l-turn-catch": "L_DRAG_CATCH"
     },
     "cards": [
       {
@@ -1040,6 +1082,11 @@
                 "timeoutS": 4.5
               },
               {
+                "id": "L-call-2",
+                "kind": "action",
+                "name": "CallNectar"
+              },
+              {
                 "id": "card-l-wf-exit",
                 "kind": "path",
                 "lineId": "l-wf-exit",
@@ -1048,7 +1095,7 @@
               {
                 "id": "L-wait-right",
                 "kind": "firstOf",
-                "label": "RIGHT up before 23 s, otherwise park, then fire at LEFT from the park if it is up",
+                "label": "RIGHT up before 23 s (NECTAR 2 already called and rolling), otherwise park, then fire at LEFT from the park if it is up",
                 "rows": [
                   {
                     "afterMs": 23000,
@@ -1093,10 +1140,58 @@
                     ],
                     "cards": [
                       {
+                        "id": "c-l-turn-catch",
+                        "kind": "path",
+                        "lineId": "l-turn-catch",
+                        "park": false
+                      },
+                      {
                         "id": "L-launch-right",
                         "kind": "action",
-                        "name": "LaunchAll",
-                        "timeoutS": 1
+                        "name": "LaunchAllAimed"
+                      },
+                      {
+                        "id": "L-catch-2",
+                        "kind": "firstOf",
+                        "label": "Hold for NECTAR 2, intake on: until it is in, or 24 s",
+                        "alongside": "CatchNectar",
+                        "rows": [
+                          {
+                            "when": [
+                              "NectarIn"
+                            ],
+                            "cards": [
+                              {
+                                "id": "L-nectar2-cell",
+                                "kind": "firstOf",
+                                "label": "RIGHT still up? (fire NECTAR 2 at RIGHT)",
+                                "rows": [
+                                  {
+                                    "when": [
+                                      "CellLastSeenUp"
+                                    ],
+                                    "cards": [
+                                      {
+                                        "id": "L-nectar2-shot",
+                                        "kind": "action",
+                                        "name": "LaunchOneAimed"
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "afterMs": 150,
+                                    "cards": []
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "afterMs": 24000,
+                            "matchClock": true,
+                            "cards": []
+                          }
+                        ]
                       },
                       {
                         "id": "c-mxhz2onl-q058x",
@@ -1150,14 +1245,13 @@
       "card-l-wf": "line-mxhz2onn-vclz7p",
       "card-l-wf-exit": "line-mxhz2onn-0e2swo",
       "card-l-stage": "l-stage-park",
-      "card-l-stage-turn": "l-stage-park"
+      "card-l-stage-turn": "l-stage-park",
+      "c-l-turn-catch": "l-right-park"
     },
     "teamSpots": [
-      "LEFT_AUTO_HIVE",
       "LEFT_PARK",
       "LEFT_START",
-      "RIGHT_AUTO_FIX_TIP",
-      "RIGHT_AUTO_HIVE"
+      "RIGHT_AUTO_FIX_TIP"
     ],
     "exportName": "L-DragatronWallFlower"
   }

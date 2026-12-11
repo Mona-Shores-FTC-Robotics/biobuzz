@@ -54,7 +54,7 @@ public final class RDragatronsWithPartnerAuto {
         Pose scoringFlowerStaging = p.of(47.2, 119.3, 90);
         Pose rightPark = p.of(14.5, 96, 0);
         Pose dragLeftShot = p.of(34, 128.5, 315);
-        Pose dragRightShot = p.of(18, 44, 20.8);
+        Pose dragRightShot = p.of(28, 24, 51.4);
 
         // Other poses the paths need (control points, unnamed endpoints).
         Pose rightStartToSoloGardenWallTheGardenControl1 = p.of(40, 24, 0);
@@ -69,9 +69,9 @@ public final class RDragatronsWithPartnerAuto {
         Pose leftAutoOffsetToRightParkWallControl1 = p.of(34, 100, 0);
         Pose leftAutoOffsetDownTheOuterLaneToDragRightShotControl1 = p.of(30, 100, 0);
         Pose leftAutoOffsetDownTheOuterLaneToDragRightShotControl2 = p.of(30, 70, 0);
-        Pose leftAutoOffsetDownTheOuterLaneToDragRightShotControl3 = p.of(22, 58, 0);
-        Pose dragRightShotToRightParkControl1 = p.of(17, 64, 0);
-        Pose dragRightShotToRightParkControl2 = p.of(16, 82, 0);
+        Pose leftAutoOffsetDownTheOuterLaneToDragRightShotControl3 = p.of(32, 38, 0);
+        Pose dragRightShotToRightParkControl1 = p.of(27, 44, 0);
+        Pose dragRightShotToRightParkControl2 = p.of(16, 62, 0);
 
         // Paths, written as the stock Visualizer export writes them.
         Path rightStartToSoloGardenWallTheGarden = Paths.curve(rightStart, rightStartToSoloGardenWallTheGardenControl1, rightStartToSoloGardenWallTheGardenControl2, soloGardenWall).linear(rightStart, soloGardenWall);
@@ -104,16 +104,16 @@ public final class RDragatronsWithPartnerAuto {
                                                                         kit.commandAwayFromPark("LaunchAllAimed"),
                                                                         kit.path("LEFT_AUTO_OFFSET to RIGHT_PARK_WALL", leftAutoOffsetToRightParkWall, 1.8))),
                                                         kit.afterMs(750).then(
-                                                                kit.guarded("Timed out", dragRightShotToRightPark, 2.1,
-                                                                        kit.path("LEFT_AUTO_OFFSET down the outer lane to DRAG_RIGHT_SHOT", leftAutoOffsetDownTheOuterLaneToDragRightShot, 2.7, dragRightShotToRightPark, 2.1),
+                                                                kit.guarded("Timed out", dragRightShotToRightPark, 2.5,
+                                                                        kit.path("LEFT_AUTO_OFFSET down the outer lane to DRAG_RIGHT_SHOT", leftAutoOffsetDownTheOuterLaneToDragRightShot, 3, dragRightShotToRightPark, 2.5),
                                                                         kit.firstOf("RIGHT up? (the FLOWER load at RIGHT from DRAG_RIGHT_SHOT)",
                                                                                 kit.when("RightCellUp").then(
-                                                                                        kit.guarded("If RightCellUp", dragRightShotToRightPark, 2.1,
+                                                                                        kit.guarded("If RightCellUp", dragRightShotToRightPark, 2.5,
                                                                                                 kit.commandAwayFromPark("LaunchAllAimed"),
-                                                                                                kit.path("DRAG_RIGHT_SHOT to RIGHT_PARK", dragRightShotToRightPark, 2.1))),
+                                                                                                kit.path("DRAG_RIGHT_SHOT to RIGHT_PARK", dragRightShotToRightPark, 2.5))),
                                                                                 kit.afterMs(750).then(
-                                                                                        kit.guarded("Timed out", dragRightShotToRightPark, 2.1,
-                                                                                                kit.path("DRAG_RIGHT_SHOT to RIGHT_PARK", dragRightShotToRightPark, 2.1))))))))),
+                                                                                        kit.guarded("Timed out", dragRightShotToRightPark, 2.5,
+                                                                                                kit.path("DRAG_RIGHT_SHOT to RIGHT_PARK", dragRightShotToRightPark, 2.5))))))))),
                                 kit.afterMs(750).then(
                                         kit.guarded("Timed out", dragLeftShotToRightParkLeftNeverCameUp, 1.8,
                                                 kit.path("DRAG_LEFT_SHOT to RIGHT_PARK (LEFT never came up)", dragLeftShotToRightParkLeftNeverCameUp, 1.8))))));
