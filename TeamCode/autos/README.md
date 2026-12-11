@@ -409,8 +409,9 @@ RIGHT CATCH (57.5, 18, 91.9°), CLOSE (56.1, 26, 90°), OFFSET (41, 20, 68.7°),
 **Which launch spot a volley uses** is the Auto's to work out. HIVE is preferred; a pair uses one
 each; a robot coming under the HIVE shoots from HIVE, one coming round the outside lane from
 OFFSET. A left-start Auto moves up from `LEFT_START` to `LEFT_AUTO_HIVE` for its first volley; a
-right-start Auto moves up from `RIGHT_START` to `RIGHT_AUTO_HIVE` while it spins up and fires its
-preloads there (mentor, 19 Nov 2026: from `RIGHT_START` they went long). The drivers' Square has its own twelve
+right-start Auto fires its preloads either turret-aimed from `RIGHT_START` (`LaunchAllAimed`: R-Solo,
+R-NoCross; mentor, 10 Dec 2026) or locked from `RIGHT_AUTO_HIVE`, moving up from `RIGHT_START` while it
+spins up (mentor, 19 Nov 2026: locked from `RIGHT_START` they went long). The drivers' Square has its own twelve
 spots (`localization/LaunchSpots`), which no Auto uses.
 
 Names are side (or thing) first, then role, then variant, so a side's spots sort together. This list
