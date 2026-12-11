@@ -77,32 +77,6 @@
       }
     },
     {
-      "id": "l-park-left",
-      "color": "#4e79a7",
-      "name": "LEFT_AUTO_OFFSET to RIGHT_PARK_WALL",
-      "locked": false,
-      "waitBeforeMs": 0,
-      "waitAfterMs": 0,
-      "waitBeforeName": "",
-      "waitAfterName": "",
-      "kind": "atomic",
-      "endPoint": {
-        "x": 14.5,
-        "y": 96.0
-      },
-      "controlPoints": [
-        {
-          "x": 34,
-          "y": 100
-        }
-      ],
-      "heading": {
-        "type": "linear",
-        "startDeg": 298.7,
-        "endDeg": 0
-      }
-    },
-    {
       "id": "l-corner-in",
       "color": "#4e79a7",
       "name": "to DRAG_CORNER_IN: along the scoring-table wall, facing the alliance wall, for the corner gather",
@@ -193,9 +167,92 @@
       }
     },
     {
-      "id": "l-wflower",
+      "id": "l-zone-park",
       "color": "#4e79a7",
-      "name": "SCORING_FLOWER_STAGING down the outer lane to WALL_FLOWER_STAGING",
+      "name": "SCORING_FLOWER_STAGING to DRAG_ZONE_PARK, intake first, over the dropped NECTAR",
+      "locked": false,
+      "waitBeforeMs": 0,
+      "waitAfterMs": 0,
+      "waitBeforeName": "",
+      "waitAfterName": "",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 13.0,
+        "y": 93.0
+      },
+      "controlPoints": [
+        {
+          "x": 40,
+          "y": 100
+        },
+        {
+          "x": 30,
+          "y": 93
+        }
+      ],
+      "heading": {
+        "type": "piecewise",
+        "piecewiseHeading": {
+          "segments": [
+            {
+              "startProgress": 0,
+              "endProgress": 0.6,
+              "interpolationType": "linear",
+              "parameters": {
+                "startDeg": 90,
+                "endDeg": 180
+              }
+            },
+            {
+              "startProgress": 0.6,
+              "endProgress": 1,
+              "interpolationType": "constant",
+              "parameters": {
+                "degrees": 180
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "l-fix-down",
+      "color": "#4e79a7",
+      "name": "LEFT_AUTO_OFFSET back down the outer lane, reversed, to DRAG_FIX_SHOT (TIP 1 missed)",
+      "locked": false,
+      "waitBeforeMs": 0,
+      "waitAfterMs": 0,
+      "waitBeforeName": "",
+      "waitAfterName": "",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 26.0,
+        "y": 27.5
+      },
+      "controlPoints": [
+        {
+          "x": 30,
+          "y": 100
+        },
+        {
+          "x": 30,
+          "y": 70
+        },
+        {
+          "x": 27,
+          "y": 45
+        }
+      ],
+      "heading": {
+        "type": "linear",
+        "startDeg": 298.7,
+        "endDeg": 90
+      }
+    },
+    {
+      "id": "l-fix-wf",
+      "color": "#4e79a7",
+      "name": "DRAG_FIX_SHOT to WALL_FLOWER_STAGING",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
@@ -208,73 +265,54 @@
       },
       "controlPoints": [
         {
-          "x": 30,
-          "y": 112
+          "x": 24,
+          "y": 38
+        }
+      ],
+      "heading": {
+        "type": "linear",
+        "startDeg": 90,
+        "endDeg": 180
+      }
+    },
+    {
+      "id": "l-wf-up",
+      "color": "#4e79a7",
+      "name": "WALL_FLOWER_STAGING up the outer lane to LEFT_AUTO_OFFSET, to look at LEFT",
+      "locked": false,
+      "waitBeforeMs": 0,
+      "waitAfterMs": 0,
+      "waitBeforeName": "",
+      "waitAfterName": "",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 40.7,
+        "y": 121.1
+      },
+      "controlPoints": [
+        {
+          "x": 31,
+          "y": 66
         },
         {
           "x": 31,
           "y": 90
         },
         {
-          "x": 31,
-          "y": 66
-        }
-      ],
-      "heading": {
-        "type": "piecewise",
-        "piecewiseHeading": {
-          "segments": [
-            {
-              "startProgress": 0,
-              "endProgress": 0.8,
-              "interpolationType": "constant",
-              "parameters": {
-                "degrees": 90
-              }
-            },
-            {
-              "startProgress": 0.8,
-              "endProgress": 1,
-              "interpolationType": "linear",
-              "parameters": {
-                "startDeg": 90,
-                "endDeg": 180
-              }
-            }
-          ]
-        }
-      }
-    },
-    {
-      "id": "l-rshot",
-      "color": "#4e79a7",
-      "name": "WALL FLOWER to RIGHT_AUTO_OFFSET, to shoot its load at RIGHT",
-      "locked": false,
-      "waitBeforeMs": 0,
-      "waitAfterMs": 0,
-      "waitBeforeName": "",
-      "waitAfterName": "",
-      "kind": "atomic",
-      "endPoint": {
-        "x": 32.1,
-        "y": 16.4
-      },
-      "controlPoints": [
-        {
-          "x": 26,
-          "y": 30
+          "x": 30,
+          "y": 108
         }
       ],
       "heading": {
         "type": "linear",
         "startDeg": 180,
-        "endDeg": 61
+        "endDeg": 298.7
       }
     },
     {
-      "id": "l-park-off",
+      "id": "l-lo-sf",
       "color": "#4e79a7",
-      "name": "RIGHT_AUTO_OFFSET to RIGHT_PARK",
+      "name": "LEFT_AUTO_OFFSET into the SCORING FLOWER",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
@@ -282,23 +320,53 @@
       "waitAfterName": "",
       "kind": "atomic",
       "endPoint": {
-        "x": 14.5,
-        "y": 96.0
+        "x": 47.2,
+        "y": 119.3
       },
       "controlPoints": [
         {
-          "x": 28,
-          "y": 48
-        },
-        {
-          "x": 24,
-          "y": 74
+          "x": 42,
+          "y": 114
         }
       ],
       "heading": {
         "type": "linear",
-        "startDeg": 61,
-        "endDeg": 0
+        "startDeg": 298.7,
+        "endDeg": 90
+      }
+    },
+    {
+      "id": "l-fixmiss-lo",
+      "color": "#4e79a7",
+      "name": "DRAG_FIX_SHOT straight up to LEFT_AUTO_OFFSET (RIGHT not seen up: TIP 1 came late)",
+      "locked": false,
+      "waitBeforeMs": 0,
+      "waitAfterMs": 0,
+      "waitBeforeName": "",
+      "waitAfterName": "",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 40.7,
+        "y": 121.1
+      },
+      "controlPoints": [
+        {
+          "x": 30,
+          "y": 60
+        },
+        {
+          "x": 31,
+          "y": 95
+        },
+        {
+          "x": 32,
+          "y": 112
+        }
+      ],
+      "heading": {
+        "type": "linear",
+        "startDeg": 90,
+        "endDeg": 298.7
       }
     }
   ],
@@ -475,10 +543,6 @@
     },
     {
       "kind": "path",
-      "lineId": "l-park-left"
-    },
-    {
-      "kind": "path",
       "lineId": "l-corner-in"
     },
     {
@@ -487,15 +551,27 @@
     },
     {
       "kind": "path",
-      "lineId": "l-wflower"
+      "lineId": "l-zone-park"
     },
     {
       "kind": "path",
-      "lineId": "l-rshot"
+      "lineId": "l-fix-down"
     },
     {
       "kind": "path",
-      "lineId": "l-park-off"
+      "lineId": "l-fix-wf"
+    },
+    {
+      "kind": "path",
+      "lineId": "l-wf-up"
+    },
+    {
+      "kind": "path",
+      "lineId": "l-lo-sf"
+    },
+    {
+      "kind": "path",
+      "lineId": "l-fixmiss-lo"
     }
   ],
   "fieldPoints": [],
@@ -600,26 +676,28 @@
         47.2,
         180
       ],
-      "RIGHT_AUTO_OFFSET": [
-        32.1,
-        16.4,
-        61
+      "DRAG_FIX_SHOT": [
+        26.0,
+        27.5,
+        90.0
       ],
-      "RIGHT_PARK": [
-        14.5,
-        96.0,
-        0
+      "DRAG_ZONE_PARK": [
+        13.0,
+        93.0,
+        180.0
       ]
     },
     "pathEnds": {
       "l-garden": "SOLO_GARDEN_WALL",
       "l-up": "LEFT_AUTO_OFFSET",
-      "l-park-left": "RIGHT_PARK",
       "l-corner-in": "DRAG_CORNER_IN",
       "l-sflower": "SCORING_FLOWER_STAGING",
-      "l-wflower": "WALL_FLOWER_STAGING",
-      "l-rshot": "RIGHT_AUTO_OFFSET",
-      "l-park-off": "RIGHT_PARK"
+      "l-zone-park": "DRAG_ZONE_PARK",
+      "l-fix-down": "DRAG_FIX_SHOT",
+      "l-fix-wf": "WALL_FLOWER_STAGING",
+      "l-wf-up": "LEFT_AUTO_OFFSET",
+      "l-lo-sf": "SCORING_FLOWER_STAGING",
+      "l-fixmiss-lo": "LEFT_AUTO_OFFSET"
     },
     "cards": [
       {
@@ -653,7 +731,7 @@
       {
         "id": "c-f-left",
         "kind": "firstOf",
-        "label": "LEFT up? (TIP 1 in: the GARDEN load at LEFT)",
+        "label": "LEFT up? (TIP 1 in: the GARDEN load at LEFT; not up, go back and fix it at RIGHT)",
         "rows": [
           {
             "when": [
@@ -690,55 +768,27 @@
                 "timeoutS": 8
               },
               {
-                "id": "c-l-wflower",
+                "id": "y-zone-park",
                 "kind": "path",
-                "lineId": "l-wflower",
-                "park": false
+                "lineId": "l-zone-park",
+                "park": true
               },
               {
-                "id": "c-a6",
-                "kind": "action",
-                "name": "PickFlower",
-                "timeoutS": 4.5
-              },
-              {
-                "id": "c-rshot",
-                "kind": "path",
-                "lineId": "l-rshot"
-              },
-              {
-                "id": "c-f-right",
+                "id": "y-catch",
                 "kind": "firstOf",
-                "label": "RIGHT up? (TIP 2 in: the WALL FLOWER load at RIGHT from RIGHT_AUTO_OFFSET)",
+                "label": "Parked: intake on for the NECTAR dropped in the LOADING ZONE, until it is in or 30 s",
+                "alongside": "CatchNectar",
                 "rows": [
                   {
                     "when": [
-                      "RightCellUp"
+                      "NectarIn"
                     ],
-                    "cards": [
-                      {
-                        "id": "c-a7",
-                        "kind": "action",
-                        "name": "LaunchAllAimed"
-                      },
-                      {
-                        "id": "c-park-off-yes",
-                        "kind": "path",
-                        "lineId": "l-park-off",
-                        "park": true
-                      }
-                    ]
+                    "cards": []
                   },
                   {
-                    "afterMs": 750,
-                    "cards": [
-                      {
-                        "id": "c-park-off-no",
-                        "kind": "path",
-                        "lineId": "l-park-off",
-                        "park": true
-                      }
-                    ]
+                    "afterMs": 30000,
+                    "matchClock": true,
+                    "cards": []
                   }
                 ]
               }
@@ -748,10 +798,194 @@
             "afterMs": 750,
             "cards": [
               {
-                "id": "c-l-park-left",
+                "id": "m-down",
                 "kind": "path",
-                "lineId": "l-park-left",
-                "park": true
+                "lineId": "l-fix-down",
+                "park": false
+              },
+              {
+                "id": "m-right",
+                "kind": "firstOf",
+                "label": "RIGHT still up? (fix TIP 1: the GARDEN load at RIGHT from DRAG_FIX_SHOT)",
+                "rows": [
+                  {
+                    "when": [
+                      "CellLastSeenUp"
+                    ],
+                    "cards": [
+                      {
+                        "id": "m-fix",
+                        "kind": "action",
+                        "name": "LaunchAllAimed"
+                      },
+                      {
+                        "id": "m-wf",
+                        "kind": "path",
+                        "lineId": "l-fix-wf",
+                        "park": false
+                      },
+                      {
+                        "id": "m-wfpick",
+                        "kind": "action",
+                        "name": "PickFlower",
+                        "timeoutS": 4.5
+                      },
+                      {
+                        "id": "m-up",
+                        "kind": "path",
+                        "lineId": "l-wf-up",
+                        "park": false
+                      },
+                      {
+                        "id": "m-left",
+                        "kind": "firstOf",
+                        "label": "LEFT up now? (TIP 2: the load at LEFT in the super pick)",
+                        "rows": [
+                          {
+                            "when": [
+                              "CellUp"
+                            ],
+                            "cards": [
+                              {
+                                "id": "m-lo-sf",
+                                "kind": "path",
+                                "lineId": "l-lo-sf",
+                                "park": false
+                              },
+                              {
+                                "id": "m-super",
+                                "kind": "action",
+                                "name": "PickFlowerLaunch",
+                                "timeoutS": 8
+                              },
+                              {
+                                "id": "m-zone-park",
+                                "kind": "path",
+                                "lineId": "l-zone-park",
+                                "park": true
+                              },
+                              {
+                                "id": "m-catch",
+                                "kind": "firstOf",
+                                "label": "Parked: intake on for the NECTAR dropped in the LOADING ZONE, until it is in or 30 s",
+                                "alongside": "CatchNectar",
+                                "rows": [
+                                  {
+                                    "when": [
+                                      "NectarIn"
+                                    ],
+                                    "cards": []
+                                  },
+                                  {
+                                    "afterMs": 30000,
+                                    "matchClock": true,
+                                    "cards": []
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "afterMs": 750,
+                            "cards": [
+                              {
+                                "id": "m-no-sf",
+                                "kind": "path",
+                                "lineId": "l-lo-sf",
+                                "park": false
+                              },
+                              {
+                                "id": "m-no-park",
+                                "kind": "path",
+                                "lineId": "l-zone-park",
+                                "park": true
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "afterMs": 150,
+                    "cards": [
+                      {
+                        "id": "m2-up",
+                        "kind": "path",
+                        "lineId": "l-fixmiss-lo",
+                        "park": false
+                      },
+                      {
+                        "id": "m2-left",
+                        "kind": "firstOf",
+                        "label": "LEFT up now? (TIP 2: the load at LEFT in the super pick)",
+                        "rows": [
+                          {
+                            "when": [
+                              "CellUp"
+                            ],
+                            "cards": [
+                              {
+                                "id": "m2-lo-sf",
+                                "kind": "path",
+                                "lineId": "l-lo-sf",
+                                "park": false
+                              },
+                              {
+                                "id": "m2-super",
+                                "kind": "action",
+                                "name": "PickFlowerLaunch",
+                                "timeoutS": 8
+                              },
+                              {
+                                "id": "m2-zone-park",
+                                "kind": "path",
+                                "lineId": "l-zone-park",
+                                "park": true
+                              },
+                              {
+                                "id": "m2-catch",
+                                "kind": "firstOf",
+                                "label": "Parked: intake on for the NECTAR dropped in the LOADING ZONE, until it is in or 30 s",
+                                "alongside": "CatchNectar",
+                                "rows": [
+                                  {
+                                    "when": [
+                                      "NectarIn"
+                                    ],
+                                    "cards": []
+                                  },
+                                  {
+                                    "afterMs": 30000,
+                                    "matchClock": true,
+                                    "cards": []
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "afterMs": 750,
+                            "cards": [
+                              {
+                                "id": "m2-no-sf",
+                                "kind": "path",
+                                "lineId": "l-lo-sf",
+                                "park": false
+                              },
+                              {
+                                "id": "m2-no-park",
+                                "kind": "path",
+                                "lineId": "l-zone-park",
+                                "park": true
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
               }
             ]
           }
@@ -761,8 +995,6 @@
     "startAt": "RIGHT_START",
     "teamSpots": [
       "LEFT_AUTO_OFFSET",
-      "RIGHT_AUTO_OFFSET",
-      "RIGHT_PARK",
       "RIGHT_START",
       "SCORING_FLOWER_STAGING",
       "WALL_FLOWER_STAGING"

@@ -24,10 +24,10 @@ public final class RDragatronsCornerAuto {
     public static final String SAVED = "12-09|7:00PM";
 
     /** Registered robot commands this Auto uses; checked when the OpMode initialises. */
-    public static final String[] COMMANDS = {"CornerGather", "GardenGather", "LaunchAllAimed", "PickFlower", "PickFlowerLaunch", "SpinUp"};
+    public static final String[] COMMANDS = {"CatchNectar", "CornerGather", "GardenGather", "LaunchAllAimed", "PickFlower", "PickFlowerLaunch", "SpinUp"};
 
     /** Registered robot triggers this Auto uses; checked when the OpMode initialises. */
-    public static final String[] TRIGGERS = {"CellUp", "RightCellUp"};
+    public static final String[] TRIGGERS = {"CellLastSeenUp", "CellUp", "NectarIn"};
 
     /** The alliance the Auto was drawn for ("RED" or "BLUE"); the other alliance runs it rotated half a turn about the field centre. */
     public static final String DRAWN_FOR = "RED";
@@ -55,8 +55,8 @@ public final class RDragatronsCornerAuto {
         Pose dragCornerIn = p.of(20, 133, 180);
         Pose scoringFlowerStaging = p.of(47.2, 119.3, 90);
         Pose wallFlowerStaging = p.of(23.1, 47.2, 180);
-        Pose rightAutoOffset = p.of(32.1, 16.4, 61);
-        Pose rightPark = p.of(14.5, 96, 0);
+        Pose dragFixShot = p.of(26, 27.5, 90);
+        Pose dragZonePark = p.of(13, 93, 180);
 
         // Other poses the paths need (control points, unnamed endpoints).
         Pose rightStartToSoloGardenWallTheGardenControl1 = p.of(40, 24, 0);
@@ -70,54 +70,86 @@ public final class RDragatronsCornerAuto {
         Pose fromTheCornerGatherStraightBackAndTurnedIntoTheScoringFlowerOneDriveControl1 = p.of(36, 127, 0);
         Pose fromTheCornerGatherStraightBackAndTurnedIntoTheScoringFlowerOneDriveSegment1Heading = p.of(47.2, 119.3, 180);
         Pose fromTheCornerGatherStraightBackAndTurnedIntoTheScoringFlowerOneDriveSegment2Start = p.of(47.2, 119.3, 180);
-        Pose scoringFlowerStagingDownTheOuterLaneToWallFlowerStagingControl1 = p.of(30, 112, 0);
-        Pose scoringFlowerStagingDownTheOuterLaneToWallFlowerStagingControl2 = p.of(31, 90, 0);
-        Pose scoringFlowerStagingDownTheOuterLaneToWallFlowerStagingControl3 = p.of(31, 66, 0);
-        Pose scoringFlowerStagingDownTheOuterLaneToWallFlowerStagingSegment1Heading = p.of(23.1, 47.2, 90);
-        Pose scoringFlowerStagingDownTheOuterLaneToWallFlowerStagingSegment2Start = p.of(23.1, 47.2, 90);
-        Pose wallFlowerToRightAutoOffsetToShootItsLoadAtRightControl1 = p.of(26, 30, 0);
-        Pose rightAutoOffsetToRightParkControl1 = p.of(28, 48, 0);
-        Pose rightAutoOffsetToRightParkControl2 = p.of(24, 74, 0);
-        Pose leftAutoOffsetToRightParkWallControl1 = p.of(34, 100, 0);
+        Pose scoringFlowerStagingToDragZoneParkIntakeFirstOverTheDroppedNectarControl1 = p.of(40, 100, 0);
+        Pose scoringFlowerStagingToDragZoneParkIntakeFirstOverTheDroppedNectarControl2 = p.of(30, 93, 0);
+        Pose scoringFlowerStagingToDragZoneParkIntakeFirstOverTheDroppedNectarSegment1Start = p.of(13, 93, 90);
+        Pose leftAutoOffsetBackDownTheOuterLaneReversedToDragFixShotTip1MissedControl1 = p.of(30, 100, 0);
+        Pose leftAutoOffsetBackDownTheOuterLaneReversedToDragFixShotTip1MissedControl2 = p.of(30, 70, 0);
+        Pose leftAutoOffsetBackDownTheOuterLaneReversedToDragFixShotTip1MissedControl3 = p.of(27, 45, 0);
+        Pose dragFixShotToWallFlowerStagingControl1 = p.of(24, 38, 0);
+        Pose wallFlowerStagingUpTheOuterLaneToLeftAutoOffsetToLookAtLeftControl1 = p.of(31, 66, 0);
+        Pose wallFlowerStagingUpTheOuterLaneToLeftAutoOffsetToLookAtLeftControl2 = p.of(31, 90, 0);
+        Pose wallFlowerStagingUpTheOuterLaneToLeftAutoOffsetToLookAtLeftControl3 = p.of(30, 108, 0);
+        Pose leftAutoOffsetIntoTheScoringFlowerControl1 = p.of(42, 114, 0);
+        Pose dragFixShotStraightUpToLeftAutoOffsetRightNotSeenUpTip1CameLateControl1 = p.of(30, 60, 0);
+        Pose dragFixShotStraightUpToLeftAutoOffsetRightNotSeenUpTip1CameLateControl2 = p.of(31, 95, 0);
+        Pose dragFixShotStraightUpToLeftAutoOffsetRightNotSeenUpTip1CameLateControl3 = p.of(32, 112, 0);
 
         // Paths, written as the stock Visualizer export writes them.
         Path rightStartToSoloGardenWallTheGarden = Paths.curve(rightStart, rightStartToSoloGardenWallTheGardenControl1, rightStartToSoloGardenWallTheGardenControl2, soloGardenWall).linear(rightStart, soloGardenWall);
         Path gardenUpTheOuterLaneToLeftAutoOffset = Paths.curve(soloGardenWall, gardenUpTheOuterLaneToLeftAutoOffsetControl1, gardenUpTheOuterLaneToLeftAutoOffsetControl2, gardenUpTheOuterLaneToLeftAutoOffsetControl3, gardenUpTheOuterLaneToLeftAutoOffsetControl4, leftAutoOffset).linear(soloGardenWall, leftAutoOffset);
         Path toDragCornerInAlongTheScoringTableWallFacingTheAllianceWallForTheCornerGather = Paths.curve(leftAutoOffset, toDragCornerInAlongTheScoringTableWallFacingTheAllianceWallForTheCornerGatherControl1, dragCornerIn).heading(Interpolator.piecewise().until(0.55, Interpolator.linear(toDragCornerInAlongTheScoringTableWallFacingTheAllianceWallForTheCornerGatherSegment1Start, dragCornerIn)).until(1, Interpolator.constant(dragCornerIn)));
         Path fromTheCornerGatherStraightBackAndTurnedIntoTheScoringFlowerOneDrive = Paths.curve(dragCornerIn, fromTheCornerGatherStraightBackAndTurnedIntoTheScoringFlowerOneDriveControl1, scoringFlowerStaging).heading(Interpolator.piecewise().until(0.45, Interpolator.constant(fromTheCornerGatherStraightBackAndTurnedIntoTheScoringFlowerOneDriveSegment1Heading)).until(1, Interpolator.linear(fromTheCornerGatherStraightBackAndTurnedIntoTheScoringFlowerOneDriveSegment2Start, scoringFlowerStaging)));
-        Path scoringFlowerStagingDownTheOuterLaneToWallFlowerStaging = Paths.curve(scoringFlowerStaging, scoringFlowerStagingDownTheOuterLaneToWallFlowerStagingControl1, scoringFlowerStagingDownTheOuterLaneToWallFlowerStagingControl2, scoringFlowerStagingDownTheOuterLaneToWallFlowerStagingControl3, wallFlowerStaging).heading(Interpolator.piecewise().until(0.8, Interpolator.constant(scoringFlowerStagingDownTheOuterLaneToWallFlowerStagingSegment1Heading)).until(1, Interpolator.linear(scoringFlowerStagingDownTheOuterLaneToWallFlowerStagingSegment2Start, wallFlowerStaging)));
-        Path wallFlowerToRightAutoOffsetToShootItsLoadAtRight = Paths.curve(wallFlowerStaging, wallFlowerToRightAutoOffsetToShootItsLoadAtRightControl1, rightAutoOffset).linear(wallFlowerStaging, rightAutoOffset);
-        Path rightAutoOffsetToRightPark = Paths.curve(rightAutoOffset, rightAutoOffsetToRightParkControl1, rightAutoOffsetToRightParkControl2, rightPark).linear(rightAutoOffset, rightPark);
-        Path leftAutoOffsetToRightParkWall = Paths.curve(leftAutoOffset, leftAutoOffsetToRightParkWallControl1, rightPark).linear(leftAutoOffset, rightPark);
+        Path scoringFlowerStagingToDragZoneParkIntakeFirstOverTheDroppedNectar = Paths.curve(scoringFlowerStaging, scoringFlowerStagingToDragZoneParkIntakeFirstOverTheDroppedNectarControl1, scoringFlowerStagingToDragZoneParkIntakeFirstOverTheDroppedNectarControl2, dragZonePark).heading(Interpolator.piecewise().until(0.6, Interpolator.linear(scoringFlowerStagingToDragZoneParkIntakeFirstOverTheDroppedNectarSegment1Start, dragZonePark)).until(1, Interpolator.constant(dragZonePark)));
+        Path leftAutoOffsetBackDownTheOuterLaneReversedToDragFixShotTip1Missed = Paths.curve(leftAutoOffset, leftAutoOffsetBackDownTheOuterLaneReversedToDragFixShotTip1MissedControl1, leftAutoOffsetBackDownTheOuterLaneReversedToDragFixShotTip1MissedControl2, leftAutoOffsetBackDownTheOuterLaneReversedToDragFixShotTip1MissedControl3, dragFixShot).linear(leftAutoOffset, dragFixShot);
+        Path dragFixShotToWallFlowerStaging = Paths.curve(dragFixShot, dragFixShotToWallFlowerStagingControl1, wallFlowerStaging).linear(dragFixShot, wallFlowerStaging);
+        Path wallFlowerStagingUpTheOuterLaneToLeftAutoOffsetToLookAtLeft = Paths.curve(wallFlowerStaging, wallFlowerStagingUpTheOuterLaneToLeftAutoOffsetToLookAtLeftControl1, wallFlowerStagingUpTheOuterLaneToLeftAutoOffsetToLookAtLeftControl2, wallFlowerStagingUpTheOuterLaneToLeftAutoOffsetToLookAtLeftControl3, leftAutoOffset).linear(wallFlowerStaging, leftAutoOffset);
+        Path leftAutoOffsetIntoTheScoringFlower = Paths.curve(leftAutoOffset, leftAutoOffsetIntoTheScoringFlowerControl1, scoringFlowerStaging).linear(leftAutoOffset, scoringFlowerStaging);
+        Path dragFixShotStraightUpToLeftAutoOffsetRightNotSeenUpTip1CameLate = Paths.curve(dragFixShot, dragFixShotStraightUpToLeftAutoOffsetRightNotSeenUpTip1CameLateControl1, dragFixShotStraightUpToLeftAutoOffsetRightNotSeenUpTip1CameLateControl2, dragFixShotStraightUpToLeftAutoOffsetRightNotSeenUpTip1CameLateControl3, leftAutoOffset).linear(dragFixShot, leftAutoOffset);
 
         return kit.sequence(
-                kit.guarded("Auto", leftAutoOffsetToRightParkWall, 1.8,
-                        kit.command("SpinUp"),
-                        kit.commandAwayFromPark("LaunchAllAimed"),
-                        kit.path("RIGHT_START to SOLO_GARDEN_WALL (the GARDEN)", rightStartToSoloGardenWallTheGarden, 2.1),
-                        kit.command("GardenGather", 5.5),
-                        kit.path("GARDEN up the outer lane to LEFT_AUTO_OFFSET", gardenUpTheOuterLaneToLeftAutoOffset, 3.3),
-                        kit.firstOf("LEFT up? (TIP 1 in: the GARDEN load at LEFT)",
-                                kit.when("CellUp").then(
-                                        kit.guarded("If CellUp", rightAutoOffsetToRightPark, 2.7,
+                kit.command("SpinUp"),
+                kit.commandAwayFromPark("LaunchAllAimed"),
+                kit.path("RIGHT_START to SOLO_GARDEN_WALL (the GARDEN)", rightStartToSoloGardenWallTheGarden, 2.1),
+                kit.command("GardenGather", 5.5),
+                kit.path("GARDEN up the outer lane to LEFT_AUTO_OFFSET", gardenUpTheOuterLaneToLeftAutoOffset, 3.3),
+                kit.firstOf("LEFT up? (TIP 1 in: the GARDEN load at LEFT; not up, go back and fix it at RIGHT)",
+                        kit.when("CellUp").then(
+                                kit.guarded("If CellUp", scoringFlowerStagingToDragZoneParkIntakeFirstOverTheDroppedNectar, 2,
+                                        kit.commandAwayFromPark("LaunchAllAimed"),
+                                        kit.path("to DRAG_CORNER_IN: along the scoring-table wall, facing the alliance wall, for the corner gather", toDragCornerInAlongTheScoringTableWallFacingTheAllianceWallForTheCornerGather, 1.6),
+                                        kit.command("CornerGather", 5.5),
+                                        kit.path("from the corner gather, straight back and turned into the SCORING FLOWER, one drive", fromTheCornerGatherStraightBackAndTurnedIntoTheScoringFlowerOneDrive, 1.6),
+                                        kit.command("PickFlowerLaunch", 8),
+                                        kit.path("SCORING_FLOWER_STAGING to DRAG_ZONE_PARK, intake first, over the dropped NECTAR", scoringFlowerStagingToDragZoneParkIntakeFirstOverTheDroppedNectar, 2),
+                                        kit.firstOf("Parked: intake on for the NECTAR dropped in the LOADING ZONE, until it is in or 30 s", kit.command("CatchNectar"),
+                                                kit.when("NectarIn"),
+                                                kit.atMatchSeconds(30)))),
+                        kit.afterMs(750).then(
+                                kit.path("LEFT_AUTO_OFFSET back down the outer lane, reversed, to DRAG_FIX_SHOT (TIP 1 missed)", leftAutoOffsetBackDownTheOuterLaneReversedToDragFixShotTip1Missed, 3),
+                                kit.firstOf("RIGHT still up? (fix TIP 1: the GARDEN load at RIGHT from DRAG_FIX_SHOT)",
+                                        kit.when("CellLastSeenUp").then(
                                                 kit.commandAwayFromPark("LaunchAllAimed"),
-                                                kit.path("to DRAG_CORNER_IN: along the scoring-table wall, facing the alliance wall, for the corner gather", toDragCornerInAlongTheScoringTableWallFacingTheAllianceWallForTheCornerGather, 1.6),
-                                                kit.command("CornerGather", 5.5),
-                                                kit.path("from the corner gather, straight back and turned into the SCORING FLOWER, one drive", fromTheCornerGatherStraightBackAndTurnedIntoTheScoringFlowerOneDrive, 1.6),
-                                                kit.command("PickFlowerLaunch", 8),
-                                                kit.path("SCORING_FLOWER_STAGING down the outer lane to WALL_FLOWER_STAGING", scoringFlowerStagingDownTheOuterLaneToWallFlowerStaging, 2.6),
+                                                kit.path("DRAG_FIX_SHOT to WALL_FLOWER_STAGING", dragFixShotToWallFlowerStaging, 1.3),
                                                 kit.command("PickFlower", 4.5),
-                                                kit.path("WALL FLOWER to RIGHT_AUTO_OFFSET, to shoot its load at RIGHT", wallFlowerToRightAutoOffsetToShootItsLoadAtRight, 1.7),
-                                                kit.firstOf("RIGHT up? (TIP 2 in: the WALL FLOWER load at RIGHT from RIGHT_AUTO_OFFSET)",
-                                                        kit.when("RightCellUp").then(
-                                                                kit.guarded("If RightCellUp", rightAutoOffsetToRightPark, 2.7,
-                                                                        kit.commandAwayFromPark("LaunchAllAimed"),
-                                                                        kit.path("RIGHT_AUTO_OFFSET to RIGHT_PARK", rightAutoOffsetToRightPark, 2.7))),
+                                                kit.path("WALL_FLOWER_STAGING up the outer lane to LEFT_AUTO_OFFSET, to look at LEFT", wallFlowerStagingUpTheOuterLaneToLeftAutoOffsetToLookAtLeft, 2.6),
+                                                kit.firstOf("LEFT up now? (TIP 2: the load at LEFT in the super pick)",
+                                                        kit.when("CellUp").then(
+                                                                kit.guarded("If CellUp", scoringFlowerStagingToDragZoneParkIntakeFirstOverTheDroppedNectar, 2,
+                                                                        kit.path("LEFT_AUTO_OFFSET into the SCORING FLOWER", leftAutoOffsetIntoTheScoringFlower, 1.1),
+                                                                        kit.command("PickFlowerLaunch", 8),
+                                                                        kit.path("SCORING_FLOWER_STAGING to DRAG_ZONE_PARK, intake first, over the dropped NECTAR", scoringFlowerStagingToDragZoneParkIntakeFirstOverTheDroppedNectar, 2),
+                                                                        kit.firstOf("Parked: intake on for the NECTAR dropped in the LOADING ZONE, until it is in or 30 s", kit.command("CatchNectar"),
+                                                                                kit.when("NectarIn"),
+                                                                                kit.atMatchSeconds(30)))),
                                                         kit.afterMs(750).then(
-                                                                kit.guarded("Timed out", rightAutoOffsetToRightPark, 2.7,
-                                                                        kit.path("RIGHT_AUTO_OFFSET to RIGHT_PARK", rightAutoOffsetToRightPark, 2.7)))))),
-                                kit.afterMs(750).then(
-                                        kit.guarded("Timed out", leftAutoOffsetToRightParkWall, 1.8,
-                                                kit.path("LEFT_AUTO_OFFSET to RIGHT_PARK_WALL", leftAutoOffsetToRightParkWall, 1.8))))));
+                                                                kit.guarded("Timed out", scoringFlowerStagingToDragZoneParkIntakeFirstOverTheDroppedNectar, 2,
+                                                                        kit.path("LEFT_AUTO_OFFSET into the SCORING FLOWER", leftAutoOffsetIntoTheScoringFlower, 1.1),
+                                                                        kit.path("SCORING_FLOWER_STAGING to DRAG_ZONE_PARK, intake first, over the dropped NECTAR", scoringFlowerStagingToDragZoneParkIntakeFirstOverTheDroppedNectar, 2))))),
+                                        kit.afterMs(150).then(
+                                                kit.path("DRAG_FIX_SHOT straight up to LEFT_AUTO_OFFSET (RIGHT not seen up: TIP 1 came late)", dragFixShotStraightUpToLeftAutoOffsetRightNotSeenUpTip1CameLate, 3),
+                                                kit.firstOf("LEFT up now? (TIP 2: the load at LEFT in the super pick)",
+                                                        kit.when("CellUp").then(
+                                                                kit.guarded("If CellUp", scoringFlowerStagingToDragZoneParkIntakeFirstOverTheDroppedNectar, 2,
+                                                                        kit.path("LEFT_AUTO_OFFSET into the SCORING FLOWER", leftAutoOffsetIntoTheScoringFlower, 1.1),
+                                                                        kit.command("PickFlowerLaunch", 8),
+                                                                        kit.path("SCORING_FLOWER_STAGING to DRAG_ZONE_PARK, intake first, over the dropped NECTAR", scoringFlowerStagingToDragZoneParkIntakeFirstOverTheDroppedNectar, 2),
+                                                                        kit.firstOf("Parked: intake on for the NECTAR dropped in the LOADING ZONE, until it is in or 30 s", kit.command("CatchNectar"),
+                                                                                kit.when("NectarIn"),
+                                                                                kit.atMatchSeconds(30)))),
+                                                        kit.afterMs(750).then(
+                                                                kit.guarded("Timed out", scoringFlowerStagingToDragZoneParkIntakeFirstOverTheDroppedNectar, 2,
+                                                                        kit.path("LEFT_AUTO_OFFSET into the SCORING FLOWER", leftAutoOffsetIntoTheScoringFlower, 1.1),
+                                                                        kit.path("SCORING_FLOWER_STAGING to DRAG_ZONE_PARK, intake first, over the dropped NECTAR", scoringFlowerStagingToDragZoneParkIntakeFirstOverTheDroppedNectar, 2)))))))));
     }
 }
