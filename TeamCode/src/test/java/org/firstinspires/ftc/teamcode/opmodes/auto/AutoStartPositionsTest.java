@@ -11,6 +11,7 @@ import org.firstinspires.ftc.teamcode.opmodes.auto.generated.LDragatronWallFlowe
 import org.firstinspires.ftc.teamcode.opmodes.auto.generated.LDragatronsScoopAuto;
 import org.firstinspires.ftc.teamcode.opmodes.auto.generated.LNoCrossAuto;
 import org.firstinspires.ftc.teamcode.opmodes.auto.generated.RDragatronsCornerAuto;
+import org.firstinspires.ftc.teamcode.opmodes.auto.generated.RSoloExperimentAuto;
 import org.firstinspires.ftc.teamcode.opmodes.auto.generated.RDragatronsWithPartnerAuto;
 import org.firstinspires.ftc.teamcode.opmodes.auto.generated.RNoCrossAuto;
 import org.firstinspires.ftc.teamcode.opmodes.auto.generated.RSoloAuto;
@@ -36,6 +37,7 @@ public class AutoStartPositionsTest {
         assertOnAStart("L-DragatronWallFlower", LDragatronWallFlowerAuto.startPose(false));
         assertOnAStart("L-DragatronsScoop", LDragatronsScoopAuto.startPose(false));
         assertOnAStart("R-DragatronsCorner", RDragatronsCornerAuto.startPose(false));
+        assertOnAStart("R-Solo-Experiment", RSoloExperimentAuto.startPose(false));
     }
 
     private static void assertOnAStart(String auto, Pose drawn) {
