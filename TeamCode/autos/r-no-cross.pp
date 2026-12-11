@@ -135,7 +135,7 @@
     {
       "id": "line-rnc-offset-to-flower",
       "color": "#edc948",
-      "name": "RIGHT_AUTO_OFFSET to R_GARDEN_WALL (R-RightUnderHive's way in: along y 21, turned early)",
+      "name": "RIGHT_AUTO_OFFSET to R_GARDEN_WALL (up the field to y 26, turned by x 24, then straight onto the alliance wall)",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
@@ -144,12 +144,12 @@
       "kind": "atomic",
       "endPoint": {
         "x": 7,
-        "y": 20.5
+        "y": 26
       },
       "controlPoints": [
         {
-          "x": 20,
-          "y": 21
+          "x": 24,
+          "y": 26
         }
       ],
       "heading": {
@@ -162,7 +162,7 @@
           "segments": [
             {
               "startProgress": 0,
-              "endProgress": 0.6,
+              "endProgress": 0.4,
               "interpolationType": "linear",
               "reversed": false,
               "continueFromPrevious": false,
@@ -172,7 +172,7 @@
               }
             },
             {
-              "startProgress": 0.6,
+              "startProgress": 0.4,
               "endProgress": 1,
               "interpolationType": "constant",
               "reversed": false,
@@ -218,7 +218,7 @@
       "kind": "atomic",
       "endPoint": {
         "x": 7,
-        "y": 20.5
+        "y": 26
       },
       "controlPoints": [],
       "heading": {
@@ -1083,7 +1083,7 @@
       ],
       "R_GARDEN_WALL": [
         7,
-        20.5,
+        26,
         270
       ],
       "RIGHT_AUTO_OFFSET": [
