@@ -104,16 +104,16 @@ public final class RDragatronsWithPartnerAuto {
                                                                         kit.commandAwayFromPark("LaunchAllAimed"),
                                                                         kit.path("LEFT_AUTO_OFFSET to RIGHT_PARK_WALL", leftAutoOffsetToRightParkWall, 1.8))),
                                                         kit.afterMs(750).then(
-                                                                kit.guarded("Timed out", wallFlowerStagingToRightPark, 2,
-                                                                        kit.path("LEFT_AUTO_OFFSET down the outer lane to WALL_FLOWER_STAGING (fires RIGHT from there, as seen at Midland)", leftAutoOffsetDownTheOuterLaneToWallFlowerStagingFiresRightFromThereAsSeenAtMidland, 2.6, wallFlowerStagingToRightPark, 2),
-                                                                        kit.firstOf("RIGHT up? (the FLOWER load at RIGHT from the WALL FLOWER)",
+                                                                kit.guarded("Timed out", rightAutoOffsetToRightPark, 2.7,
+                                                                        kit.path("LEFT_AUTO_OFFSET down the outer lane to RIGHT_AUTO_OFFSET", leftAutoOffsetDownTheOuterLaneToRightAutoOffset, 3.2, rightAutoOffsetToRightPark, 2.7),
+                                                                        kit.firstOf("RIGHT up? (the FLOWER load at RIGHT from RIGHT_AUTO_OFFSET)",
                                                                                 kit.when("RightCellUp").then(
-                                                                                        kit.guarded("If RightCellUp", wallFlowerStagingToRightPark, 2,
+                                                                                        kit.guarded("If RightCellUp", rightAutoOffsetToRightPark, 2.7,
                                                                                                 kit.commandAwayFromPark("LaunchAllAimed"),
-                                                                                                kit.path("WALL_FLOWER_STAGING to RIGHT_PARK", wallFlowerStagingToRightPark, 2))),
+                                                                                                kit.path("RIGHT_AUTO_OFFSET to RIGHT_PARK", rightAutoOffsetToRightPark, 2.7))),
                                                                                 kit.afterMs(750).then(
-                                                                                        kit.guarded("Timed out", wallFlowerStagingToRightPark, 2,
-                                                                                                kit.path("WALL_FLOWER_STAGING to RIGHT_PARK", wallFlowerStagingToRightPark, 2))))))))),
+                                                                                        kit.guarded("Timed out", rightAutoOffsetToRightPark, 2.7,
+                                                                                                kit.path("RIGHT_AUTO_OFFSET to RIGHT_PARK", rightAutoOffsetToRightPark, 2.7))))))))),
                                 kit.afterMs(750).then(
                                         kit.guarded("Timed out", dragLeftShotToRightParkLeftNeverCameUp, 1.8,
                                                 kit.path("DRAG_LEFT_SHOT to RIGHT_PARK (LEFT never came up)", dragLeftShotToRightParkLeftNeverCameUp, 1.8))))));

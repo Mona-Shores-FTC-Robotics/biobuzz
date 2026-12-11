@@ -248,7 +248,7 @@
     {
       "id": "l-to-right",
       "color": "#4e79a7",
-      "name": "LEFT_AUTO_OFFSET to RIGHT_PARK_WALL",
+      "name": "LEFT_AUTO_OFFSET down the outer lane to RIGHT_AUTO_OFFSET",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
@@ -256,49 +256,8 @@
       "waitAfterName": "",
       "kind": "atomic",
       "endPoint": {
-        "x": 14.5,
-        "y": 96.0
-      },
-      "controlPoints": [
-        {
-          "x": 34,
-          "y": 100
-        }
-      ],
-      "heading": {
-        "type": "linear",
-        "startDeg": 298.7,
-        "endDeg": 0
-      }
-    },
-    {
-      "id": "link-drag-c",
-      "name": "Link (never driven)",
-      "color": "#6b7280",
-      "kind": "atomic",
-      "endPoint": {
-        "x": 40.7,
-        "y": 121.1
-      },
-      "controlPoints": [],
-      "heading": {
-        "type": "constant",
-        "degrees": 298.7
-      }
-    },
-    {
-      "id": "l-to-right",
-      "color": "#4e79a7",
-      "name": "LEFT_AUTO_OFFSET down the outer lane to WALL_FLOWER_STAGING (fires RIGHT from there, as seen at Midland)",
-      "locked": false,
-      "waitBeforeMs": 0,
-      "waitAfterMs": 0,
-      "waitBeforeName": "",
-      "waitAfterName": "",
-      "kind": "atomic",
-      "endPoint": {
-        "x": 23.1,
-        "y": 47.2
+        "x": 32.1,
+        "y": 16.4
       },
       "controlPoints": [
         {
@@ -307,19 +266,23 @@
         },
         {
           "x": 30,
-          "y": 66
+          "y": 60
+        },
+        {
+          "x": 30,
+          "y": 32
         }
       ],
       "heading": {
         "type": "linear",
         "startDeg": 298.7,
-        "endDeg": 180
+        "endDeg": 61
       }
     },
     {
       "id": "l-park-off",
       "color": "#4e79a7",
-      "name": "WALL_FLOWER_STAGING to RIGHT_PARK",
+      "name": "RIGHT_AUTO_OFFSET to RIGHT_PARK",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
@@ -332,14 +295,18 @@
       },
       "controlPoints": [
         {
+          "x": 28,
+          "y": 48
+        },
+        {
           "x": 24,
           "y": 74
         }
       ],
       "heading": {
         "type": "linear",
-        "startDeg": 180,
-        "endDeg": 360
+        "startDeg": 61,
+        "endDeg": 0
       }
     }
   ],
@@ -771,7 +738,7 @@
                       {
                         "id": "c-f-right",
                         "kind": "firstOf",
-                        "label": "RIGHT up? (the FLOWER load at RIGHT from the WALL FLOWER)",
+                        "label": "RIGHT up? (the FLOWER load at RIGHT from RIGHT_AUTO_OFFSET)",
                         "rows": [
                           {
                             "when": [
