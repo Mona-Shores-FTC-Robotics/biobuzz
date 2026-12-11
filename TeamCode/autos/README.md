@@ -36,8 +36,36 @@ One link each, always the latest on `master` (the Visualizer reads the file from
 | L-Clockwise + R-Clockwise (a pair) | <https://mona-shores-ftc-robotics.github.io/Visualizer/#team=master/r-clockwise.pp,l-clockwise.pp> |
 | R-LeftUnderHive + L-LeftUnderHive (a pair) | <https://mona-shores-ftc-robotics.github.io/Visualizer/#team=master/r-left-under-hive.pp,l-left-under-hive.pp> |
 | R-RightUnderHive + L-RightUnderHive (a pair) | <https://mona-shores-ftc-robotics.github.io/Visualizer/#team=master/r-right-under-hive.pp,l-right-under-hive.pp> |
+| R-DragatronsWithPartner + L-DragatronWallFlower (a pair) | <https://mona-shores-ftc-robotics.github.io/Visualizer/#team=master/r-dragatrons-with-partner.pp,l-dragatron-wall-flower.pp> |
+| R-DragatronsWithPartner + L-DragatronsScoop (a pair) | <https://mona-shores-ftc-robotics.github.io/Visualizer/#team=master/r-dragatrons-with-partner.pp,l-dragatrons-scoop.pp> |
+| R-DragatronsCorner | <https://mona-shores-ftc-robotics.github.io/Visualizer/#team=master/r-dragatrons-corner.pp> |
 
 A pair also opens by its name in `pairs.json` (`#team=master/RightUnderHive`, `LeftUnderHive`, `Clockwise`, `NoCross`), and in a checkout the Visualizer's **Compare with partner** picks the other half from it. Add a pair there when you add one.
+
+**The Dragatron Autos** (mentor, 10 Dec 2026): `R-DragatronsWithPartner` (`r-dragatrons-with-partner.pp`) beside either
+`L-DragatronWallFlower` (`l-dragatron-wall-flower.pp`) or `L-DragatronsScoop` (`l-dragatrons-scoop.pp`). R fires its preloads at RIGHT,
+takes the GARDEN, fires that load at LEFT from `DRAG_LEFT_SHOT` (34, 128.5, 315, back by the scoring-table wall), picks the
+SCORING FLOWER, backs out to `LEFT_AUTO_OFFSET` and fires that load at LEFT if LEFT is still up, else at RIGHT from `DRAG_RIGHT_SHOT`
+(28, 24): far enough south and east that the shot passes under the HIVE's side, not into it (mentor, 10 Dec 2026: from (18, 44)
+it shot into the HIVE's side), and the park at `RIGHT_PARK` still finishes (simulator: parked by 28.7 s). L waits facing the HIVE for TIP 1 (the camera must see it), then calls
+the human player's NECTAR, turns to `L_DRAG_STAGE`, fires its preloads and the NECTAR at LEFT, turns in place onto the drive under the
+HIVE, and either picks the WALL FLOWER, calls NECTAR 2 as it leaves, stops at `L_DRAG_RIGHT` (53, 21) facing RIGHT (not down at
+y 14: mentor, 10 Dec 2026), and when RIGHT is up before 23 s turns its intake at the human player's release (`L_DRAG_CATCH`), fires
+at RIGHT, holds for NECTAR 2 until 24 s and fires it at RIGHT (else it parks and fires at LEFT from the park), parking under the HIVE
+straight to `LEFT_PARK` (WallFlower; the roll is about 7 ft and must be a firm one, about 40 in/s, to arrive after the volley), or sweeps TIP 1's spill along the audience wall
+(Scoop: one jut down-left along the wall, then up-right to `L_SCOOP_LOOK` (51, 23.5) on the third tile, clear of R's RIGHT shot
+from (28, 24), then its volley and NECTAR 2 at RIGHT). If TIP 1 has not come by 10 s, L crosses under the HIVE and fires at RIGHT from `RIGHT_AUTO_FIX_TIP`. Volleys go before
+the park (mentor, 10 Dec 2026: rather give up the park than the volley). Preview with all TIPs: 3 TIPs, no contact, both parked
+(Scoop at 29.2 s). Java simulator, 20 runs beside WallFlower (NECTAR 2 rolled at 40 in/s): mean 65, 3 TIPs in 9, both parked 20/20, NECTAR 2 caught
+and fired in 6 of the 12 runs that go to RIGHT.
+
+**R-DragatronsCorner** (`r-dragatrons-corner.pp`; mentor, 10-11 Dec 2026) is R-Dragatrons beside a partner that only parks,
+its 4 POLLEN staged against the alliance wall by the scoring-table corner (`partner-stage-alliance-wall-park`). It fires its
+preloads at RIGHT, checks LEFT from `LEFT_AUTO_OFFSET` for TIP 1, takes the partner's POLLEN with `CornerGather`, runs the super
+FLOWER pick for TIP 2 and parks in the LOADING ZONE at `DRAG_ZONE_PARK` (13, 93), intake first, for the NECTAR the human player
+drops there. With TIP 1 not in, it backs down reversed to `DRAG_FIX_SHOT` (26, 27.5) and fixes it at RIGHT, then the WALL FLOWER
+and the super pick, the guard deciding the park. Java simulator, 20 runs beside the staging partner: 2 TIPs in 20, parked 20,
+no contact; preloads missed, TIP 1 fixed at about 21.6 s, parked 20. `CornerGather` has never run on a robot (`doc/robot-todo.md`).
 
 The Belding work order is **L-NoCross, R-NoCross, then R-Solo-Nudge**. R-Solo stays the
 existing reference. The Infraviolet pair was retired on 16 Nov 2026 (mentor); its drawings and
@@ -46,9 +74,11 @@ notes are in Git history.
 20 Nov 2026, renamed so both halves carry the pair's name, mentor) is a second pair, on the Autonomous menu since 16 Nov 2026 to be
 run against the Clockwise pair (mentor; briefly taken off on 18 Nov and put back the same day: the
 mentor rates it the team's best Auto). R keeps to the wall side of the HIVE both ways and L to the
-under-HIVE side, so their roads do not cross. Never driven. Its volleys: R's preloads from
-`RIGHT_AUTO_HIVE`, its LEFT volley from `LEFT_AUTO_OFFSET` (it comes round the outside lane, beside L on
-`LEFT_AUTO_HIVE`), its last from `RIGHT_AUTO_OFFSET`; L's preloads from `LEFT_AUTO_HIVE` and its
+under-HIVE side, so their roads do not cross. Never driven. Its volleys: R's preloads turret-aimed from
+`RIGHT_START` (mentor, 11 Dec 2026: the start shot is better now), its LEFT volley from its own `R_NECTAR_LEFT_CATCH_OUT`
+(37.2, 120.8), reached through `R_LEFT_OFFSET_OUT` (37.7, 121.1): `LEFT_AUTO_OFFSET` and `NECTAR_LEFT_CATCH` 3 in toward
+the wall (mentor, 11 Dec 2026), so a left partner that drives down under the HIVE, such as the stand-in Launch, hide, park,
+passes 5 in clear instead of 2 (it comes round the outside lane, beside L on `LEFT_AUTO_HIVE`), its last from `RIGHT_AUTO_OFFSET`; L's preloads from `LEFT_AUTO_HIVE` and its
 pickup load from `RIGHT_AUTO_HIVE`. Since 19 Nov 2026 L is the former trial L-UnderHive-ParkShot (mentor):
 it parks at its own `LEFT_AUTO_PARK` (14.5, 120.5, 322.6), partly in the LOADING ZONE and turned to face the
 LEFT CELL, clear of R at `RIGHT_PARK`. When its RIGHT-up wait gives up at 22 s it parks there, then fires
@@ -313,6 +343,7 @@ accepts a `SOURCE` here as it does in the folder itself.
 | `partner-r-launch-hive` | **RIGHT-SHOOT-PARK under the HIVE**, as 10104 at Belding (M-3, M-7, M-10): the right launch-park, then it sits on its start until 15 s (10104 sat to 13–19 s) and drives up the lane under the HIVE to (59, 62), where it ends AUTO. Beside L-LeftUnderHive it is touched on its start at about 12.9 s (simulator, 8 Dec 2026). |
 | `partner-l-tip-park` | The left launch-park, then the scoring FLOWER, four more at the left CELL (eight pieces: a TIP), then parks. |
 | `partner-push-start` | A motionless 16 x 16 in partner at (10.254, 82), heading 70°, one corner on the wall. Drawn for the nudge drafts (removed 19 Nov 2026); `SimRequestsTest` previews it alone. |
+| `partner-dragatrons` | **10653 Dragatrons as seen** (Midland M-3, mentor's notes from the stream, 10 Dec 2026; field clock): right start, 4 preloads from its start, out by 2 s (TIP 1 about 4-5 s); the GARDEN by 7 s; across to the left end by 9 s and 4 at LEFT, out by 11 s; turns its intake to the scoring-table wall for the 4 POLLEN its partner left there (a partner on `LEFT_START` sets them down behind it and drives forward), and did not quite reach them; the SCORING FLOWER by 16 s; 4 more from the alliance-wall side of that FLOWER by 19 s, never in the HIVE lane; strafes down the alliance-wall side to the WALL FLOWER by 23 s, waits for the RIGHT CELL, and sits there unparked to the end. In the final, M-10, the same route went right: 2 AUTO TIPs (FTCScout: AUTO 51) and 6 in the RIGHT CELL at the start of TeleOp, so its last volley, from the WALL FLOWER, went at RIGHT once its LEFT volleys tipped LEFT (mentor, 10 Dec 2026). FTCScout gives M-3's alliance one AUTO TIP, so neither LEFT volley tipped in time there; across Midland Q1 and Q2 it had 2 AUTO TIPs in 9 of 16. Where it stops by the partner's POLLEN (`DRAGATRONS_STAGED_POLLEN`) is a guess. |
 | `partner-l-stage-park` | Starts against the wall facing the HIVE with its four POLLEN on the tiles along its left side (the simulator places them, `AutoStudyTest.alongLeftSide`, touching the frame as G304 asks), waits 2 s, drives off along the wall and parks, leaving them. |
 
 A stand-in is drawn and exported like any Auto (Visualizer, or `node scripts/export-auto.mjs`
@@ -395,7 +426,7 @@ these spots**, so a reviewer reads steps and triggers, never coordinates:
 | `WALL_FLOWER_STAGING`, `SCORING_FLOWER_STAGING` | Where a Pick flower step starts (on the FLOWER's line, 18–24 in out). |
 | `GARDEN_STAGING` | Where a Garden gather step starts; the gather pose itself is the robot code's (`GardenFieldPoints`). |
 | `RIGHT_PARK`, `LEFT_PARK` | 14.5 in off the alliance wall, facing 0 (the intake toward the field), in the LOADING ZONE: `RIGHT_PARK` at y 96, `LEFT_PARK` at y 120, each robot's centre well off the zone's middle (y 106) so two parked robots, or a partner parked off its spot, are not touched (mentor, 4 Dec 2026; they were 98.7 and 117.4, 0.7 in apart). |
-| `NECTAR_LEFT_CATCH`, `NECTAR_RIGHT_CATCH` | **Where an Auto receives the human player's NECTAR**, so the human player practises two targets (mentor, 28 Nov 2026; every Auto, R-Solo's last LEFT volley included). LEFT (40.2, 120.8, 215°): `LEFT_AUTO_OFFSET`'s place, the intake turned at the LOADING ZONE, about 3 ft from the release; L-RightUnderHive's NECTAR 1, R-LeftUnderHive's, R-Solo's and R-Clockwise's. RIGHT (32.1, 17.0, 109°): the intake turned at the release, about 6 ft off; L-RightUnderHive's NECTAR 2 and L-Clockwise's. The NECTAR is fired from there turret-aimed (`LaunchOneAimed`, `AutoLaunchSpots.aimedShotProblem`), so they are not `…_AUTO_…` launch spots, whose heading aims a locked turret. How the human player rolls: `doc/human-player-playbook.md`. |
+| `NECTAR_LEFT_CATCH`, `NECTAR_RIGHT_CATCH` | **Where an Auto receives the human player's NECTAR**, so the human player practises two targets (mentor, 28 Nov 2026; every Auto, R-Solo's last LEFT volley included). LEFT (40.2, 120.8, 215°): `LEFT_AUTO_OFFSET`'s place, the intake turned at the LOADING ZONE, about 3 ft from the release; L-RightUnderHive's NECTAR 1, R-Solo's and R-Clockwise's (R-LeftUnderHive's 3 in toward the wall, at its own `R_NECTAR_LEFT_CATCH_OUT`). RIGHT (32.1, 17.0, 109°): the intake turned at the release, about 6 ft off; L-RightUnderHive's NECTAR 2 and L-Clockwise's. The NECTAR is fired from there turret-aimed (`LaunchOneAimed`, `AutoLaunchSpots.aimedShotProblem`), so they are not `…_AUTO_…` launch spots, whose heading aims a locked turret. How the human player rolls: `doc/human-player-playbook.md`. |
 | `PARTNER_STAGED_POLLEN` | Where a partner on `LEFT_START` sets its four preloads down for us: a drawing until a partner says where they stage (`partners/partner-l-stage-park` is the simulator's guess; see "Partner stand-ins"). |
 
 The eight old launch spots (`LAUNCH_CATCH`, `LAUNCH_CLOSE`, `LAUNCH_OFFSET` and `LAUNCH_CORNER` at each end) are no
@@ -407,8 +438,9 @@ RIGHT CATCH (57.5, 18, 91.9°), CLOSE (56.1, 26, 90°), OFFSET (41, 20, 68.7°),
 **Which launch spot a volley uses** is the Auto's to work out. HIVE is preferred; a pair uses one
 each; a robot coming under the HIVE shoots from HIVE, one coming round the outside lane from
 OFFSET. A left-start Auto moves up from `LEFT_START` to `LEFT_AUTO_HIVE` for its first volley; a
-right-start Auto moves up from `RIGHT_START` to `RIGHT_AUTO_HIVE` while it spins up and fires its
-preloads there (mentor, 19 Nov 2026: from `RIGHT_START` they went long). The drivers' Square has its own twelve
+right-start Auto fires its preloads either turret-aimed from `RIGHT_START` (`LaunchAllAimed`: R-Solo,
+R-NoCross, R-LeftUnderHive; mentor, 10 Dec 2026) or locked from `RIGHT_AUTO_HIVE`, moving up from `RIGHT_START` while it
+spins up (mentor, 19 Nov 2026: locked from `RIGHT_START` they went long). The drivers' Square has its own twelve
 spots (`localization/LaunchSpots`), which no Auto uses.
 
 Names are side (or thing) first, then role, then variant, so a side's spots sort together. This list

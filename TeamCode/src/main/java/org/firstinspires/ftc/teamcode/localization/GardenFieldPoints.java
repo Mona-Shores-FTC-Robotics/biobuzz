@@ -49,6 +49,22 @@ public final class GardenFieldPoints {
     /** Both. */
     public static final List<Garden> ALL = Collections.unmodifiableList(Arrays.asList(RED, BLUE));
 
+    /**
+     * Red's scoring-table corner, where an Auto's corner gather ({@code GardenGather.cornerCommand}, the
+     * {@code CornerGather} card) takes the POLLEN a partner left there: red's GARDEN pose turned a quarter turn, so
+     * the robot faces the alliance wall (nose at it, centre 9.5 in out) with the scoring-table wall on its right, its
+     * side 0.4 in off it. Not a GARDEN: nothing grows there (mentor, 10 Dec 2026: R-Dragatrons' partner sets its 4
+     * preloads down between it and the alliance wall).
+     */
+    public static final Garden RED_SCORING_CORNER = new Garden("red scoring-table corner",
+            new Pose(9.5, FieldFrame.FIELD_SIZE_INCHES - 8.5, Math.toRadians(180)));
+    /** {@link #RED_SCORING_CORNER} turned 180° about the centre. */
+    public static final Garden BLUE_SCORING_CORNER = new Garden("blue scoring-table corner", turned(RED_SCORING_CORNER.gather));
+
+    /** Both scoring-table corners: the corner gather's places, never a GARDEN gather's. */
+    public static final List<Garden> CORNERS =
+            Collections.unmodifiableList(Arrays.asList(RED_SCORING_CORNER, BLUE_SCORING_CORNER));
+
     private GardenFieldPoints() {
     }
 

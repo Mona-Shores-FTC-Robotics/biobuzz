@@ -287,19 +287,31 @@ public final class GardenGather extends GrabRoutine {
     private Garden garden;
     /** Where the robot was when the gather found its GARDEN: the press starts from here. */
     private Pose startPose;
+    /** A corner gather ({@code CornerGather}): at a scoring-table corner ({@link GardenFieldPoints#CORNERS}), never a GARDEN. */
+    private final boolean atCorner;
 
     /** The button's gather: presses onto the wall first. */
     public GardenGather(Robot robot, Consumer<String> event) {
-        this(robot, event, true);
+        this(robot, event, true, false);
     }
 
-    private GardenGather(Robot robot, Consumer<String> event, boolean button) {
+    private GardenGather(Robot robot, Consumer<String> event, boolean button, boolean atCorner) {
         super(robot, event, button);
+        this.atCorner = atCorner;
     }
 
     /** An Auto's {@code GardenGather} card: the same gather as the button's, run to the end. */
     public static Command command(Robot robot, Consumer<String> event) {
-        return GrabRoutine.command(() -> new GardenGather(robot, event, false));
+        return GrabRoutine.command(() -> new GardenGather(robot, event, false, false));
+    }
+
+    /**
+     * An Auto's {@code CornerGather} card: the same four steps and the same settings, at the scoring-table corner on
+     * our half ({@link GardenFieldPoints#CORNERS}): facing the alliance wall, sliding along the scoring-table wall
+     * into the corner for the POLLEN a partner left there (R-Dragatrons; mentor, 10 Dec 2026). It never sweeps.
+     */
+    public static Command cornerCommand(Robot robot, Consumer<String> event) {
+        return GrabRoutine.command(() -> new GardenGather(robot, event, false, true));
     }
 
     /**
@@ -307,9 +319,14 @@ public final class GardenGather extends GrabRoutine {
      * null; with {@code ownHalfOnly}, only one on the same side of the centre line (an Auto's rule).
      */
     static Garden nearest(double x, double y, boolean ownHalfOnly) {
+        return nearest(GardenFieldPoints.ALL, x, y, ownHalfOnly);
+    }
+
+    /** {@link #nearest(double, double, boolean)} among {@code places}: the GARDENs, or the corners. */
+    static Garden nearest(java.util.List<Garden> places, double x, double y, boolean ownHalfOnly) {
         Garden nearest = null;
         double best = nn(start.maxRangeIn);
-        for (Garden g : GardenFieldPoints.ALL) {
+        for (Garden g : places) {
             if (ownHalfOnly && !ownHalf(x, g.gather.x())) continue;
             double range = Math.hypot(g.gather.x() - x, g.gather.y() - y);
             if (range <= best) {
@@ -322,13 +339,13 @@ public final class GardenGather extends GrabRoutine {
 
     @Override
     protected String what() {
-        return "GARDEN gather";
+        return atCorner ? "corner gather" : "GARDEN gather";
     }
 
     @Override
     protected String findTarget(Pose pose) {
         // The nearest in range; in an Auto, only one on the robot's own half (GrabRoutine).
-        garden = nearest(pose.x(), pose.y(), inAuto());
+        garden = nearest(atCorner ? GardenFieldPoints.CORNERS : GardenFieldPoints.ALL, pose.x(), pose.y(), inAuto());
         startPose = pose;
         return garden == null ? null : garden.toString();
     }
@@ -345,6 +362,9 @@ public final class GardenGather extends GrabRoutine {
 
     @Override
     protected String noTargetWhy() {
+        if (atCorner) {
+            return String.format(Locale.US, "no scoring-table corner on our side of the centre line within %.0f in", start.maxRangeIn);
+        }
         return inAuto()
                 ? String.format(Locale.US, "no GARDEN on our side of the centre line within %.0f in (an Auto may not cross it)", start.maxRangeIn)
                 : String.format(Locale.US, "no GARDEN within %.0f in", start.maxRangeIn);
@@ -456,7 +476,7 @@ public final class GardenGather extends GrabRoutine {
 
     @Override
     protected Pose sweepPose(Pose from) {
-        if (garden == null || !(inAuto() ? sweep.inAuto : sweep.onButton)) return null;
+        if (garden == null || atCorner || !(inAuto() ? sweep.inAuto : sweep.onButton)) return null;
         return sweepEnd(garden);
     }
 

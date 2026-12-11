@@ -7,7 +7,11 @@ import com.pedropathing.math.Pose;
 
 import org.firstinspires.ftc.teamcode.localization.StartPosition;
 import org.firstinspires.ftc.teamcode.localization.StartPositions;
+import org.firstinspires.ftc.teamcode.opmodes.auto.generated.LDragatronWallFlowerAuto;
+import org.firstinspires.ftc.teamcode.opmodes.auto.generated.LDragatronsScoopAuto;
 import org.firstinspires.ftc.teamcode.opmodes.auto.generated.LNoCrossAuto;
+import org.firstinspires.ftc.teamcode.opmodes.auto.generated.RDragatronsCornerAuto;
+import org.firstinspires.ftc.teamcode.opmodes.auto.generated.RDragatronsWithPartnerAuto;
 import org.firstinspires.ftc.teamcode.opmodes.auto.generated.RNoCrossAuto;
 import org.firstinspires.ftc.teamcode.opmodes.auto.generated.RSoloAuto;
 import org.firstinspires.ftc.teamcode.opmodes.auto.generated.RSoloScoopAuto;
@@ -28,6 +32,10 @@ public class AutoStartPositionsTest {
         assertOnAStart("R-Solo-Scoop", RSoloScoopAuto.startPose(false));
         assertOnAStart("R-NoCross", RNoCrossAuto.startPose(false));
         assertOnAStart("L-NoCross", LNoCrossAuto.startPose(false));
+        assertOnAStart("R-DragatronsWithPartner", RDragatronsWithPartnerAuto.startPose(false));
+        assertOnAStart("L-DragatronWallFlower", LDragatronWallFlowerAuto.startPose(false));
+        assertOnAStart("L-DragatronsScoop", LDragatronsScoopAuto.startPose(false));
+        assertOnAStart("R-DragatronsCorner", RDragatronsCornerAuto.startPose(false));
     }
 
     private static void assertOnAStart(String auto, Pose drawn) {

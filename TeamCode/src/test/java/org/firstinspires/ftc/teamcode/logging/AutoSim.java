@@ -2458,7 +2458,10 @@ public final class AutoSim {
                     // load and the FLOWER's pieces as they come in, a volley with master's planned times.
                     .volley("PickFlowerLaunch", AutoRegistration.PICK_FLOWER_LAUNCH_TYPICAL_S,
                             AutoRegistration.PICK_FLOWER_LAUNCH_LAST_PIECE_S, this::pickFlowerLaunch)
-                    .grab("GardenGather", typical("GARDEN_GATHER", AutoRegistration.GARDEN_GATHER_TYPICAL_S), this::gardenGather)
+                    .grab("GardenGather", typical("GARDEN_GATHER", AutoRegistration.GARDEN_GATHER_TYPICAL_S), () -> gardenGather(false))
+                    // The same gather at the scoring-table corner (GardenGather.cornerCommand): the pieces there are loose
+                    // ones (a partner's preloads), taken by the mouth one at a time, not a GARDEN's row.
+                    .grab("CornerGather", typical("GARDEN_GATHER", AutoRegistration.GARDEN_GATHER_TYPICAL_S), () -> gardenGather(true))
                     // A row of loose pieces on the tiles ahead (a partner's preloads left for us, doc/three-tips.md):
                     // sim only, the robot has no such card.
                     .grab("SweepRow", SWEEP_ROW_REACH_IN / sweepRowSpeedInPerS, this::sweepRow)
@@ -3236,7 +3239,8 @@ public final class AutoSim {
             return best;
         }
 
-        private Command gardenGather() {
+        private Command gardenGather(boolean atCorner) {
+            final String name = atCorner ? "CornerGather" : "GardenGather";
             final double[] startedAt = new double[1];
             final double[] phaseFrom = new double[1];
             // 0 refused, 5 pressing onto the wall, 1 drive in, 2 dwell, 3 back, 4 standing out the least time
@@ -3270,7 +3274,7 @@ public final class AutoSim {
                     .setStart(() -> {
                         startedAt[0] = now;
                         double[] at = pedro(drive.pose);
-                        garden[0] = nearestGarden(at[0], at[1]);
+                        garden[0] = nearestGarden(atCorner ? GardenFieldPoints.CORNERS : GardenFieldPoints.ALL, at[0], at[1]);
                         intakeBefore[0] = intakeEnabled;
                         speedBefore[0] = drive.maxSpeed;
                         heldBefore[0] = body.stored.size();
@@ -3278,11 +3282,12 @@ public final class AutoSim {
                         if (garden[0] == null) {
                             phase[0] = 0;
                             drive.hold(drive.pose);
-                            pending.add("GardenGather: no GARDEN on our side within " + (int) GardenGather.start.maxRangeIn + " in: refused");
+                            pending.add(name + ": no " + (atCorner ? "scoring-table corner" : "GARDEN") + " on our side within "
+                                    + (int) GardenGather.start.maxRangeIn + " in: refused");
                             return;
                         }
                         intakeEnabled = true;
-                        body.gardenGather = true;
+                        body.gardenGather = !atCorner;
                         Pose from = new Pose(at[0], at[1], at[2]);
                         pressAt[0] = clampToWalls(GardenGather.pressPose(garden[0], from), garden[0]);
                         double turnDeg = Math.abs(Math.toDegrees(AdvantageScopeFrame.wrap(pressAt[0].heading() - at[2])));
@@ -3332,7 +3337,7 @@ public final class AutoSim {
                             drive.maxSpeed = speedBefore[0];
                             // Best case (BIOBUZZ_BELDING_ROBOT=full, or _OURS / _PARTNER for one robot): every load is four,
                             // a gather's too.
-                            if (BeldingCalibration.on && BeldingCalibration.fullLoads(index)) {
+                            if (!atCorner && BeldingCalibration.on && BeldingCalibration.fullLoads(index)) {
                                 int more = sim.topUpFromGarden(body, 2 * FieldSim.GARDEN_LENGTH_IN, 4, BeldingCalibration.bestCase);
                                 if (more > 0) pending.add("GardenGather: " + more + " more taken, a full load (best case)");
                             }
@@ -3340,8 +3345,8 @@ public final class AutoSim {
                             for (FieldSim.Piece q : sim.pieces) {
                                 if (q.where == FieldSim.Where.FIELD && FieldSim.garden(q.x, q.y) != null) left++;
                             }
-                            pending.add(String.format(Locale.ROOT, "GardenGather: took %d in %.1f s (routine: press %.2f, in %.2f, dwell %.2f, back %.2f), %d off the corner wheels, holds %d; %d left in the GARDENs",
-                                    body.stored.size() - heldBefore[0], now - startedAt[0], phaseS[3], phaseS[0], phaseS[1], phaseS[2],
+                            pending.add(String.format(Locale.ROOT, "%s: took %d in %.1f s (routine: press %.2f, in %.2f, dwell %.2f, back %.2f), %d off the corner wheels, holds %d; %d left in the GARDENs",
+                                    name, body.stored.size() - heldBefore[0], now - startedAt[0], phaseS[3], phaseS[0], phaseS[1], phaseS[2],
                                     body.rakedIn - rakedBefore[0], body.stored.size(), left));
                         }
                     })
@@ -3393,18 +3398,20 @@ public final class AutoSim {
             double c = Math.abs(Math.cos(heading)), s = Math.abs(Math.sin(heading));
             double reachX = halfLength * c + halfWidth * s, reachY = halfLength * s + halfWidth * c;
             double size = FieldSim.FIELD_SIZE_IN;
-            boolean red = garden.gather.x() < FieldFrame.FIELD_CENTRE_INCHES;
-            double x = red ? Math.max(p.x(), reachX) : Math.min(p.x(), size - reachX);
-            double y = red ? Math.max(p.y(), reachY) : Math.min(p.y(), size - reachY);
+            // Which walls make the corner: the low or high side on each axis, from where its gather pose is.
+            boolean lowX = garden.gather.x() < FieldFrame.FIELD_CENTRE_INCHES;
+            boolean lowY = garden.gather.y() < FieldFrame.FIELD_CENTRE_INCHES;
+            double x = lowX ? Math.max(p.x(), reachX) : Math.min(p.x(), size - reachX);
+            double y = lowY ? Math.max(p.y(), reachY) : Math.min(p.y(), size - reachY);
             return new Pose(x, y, heading);
         }
 
-        /** The GARDEN an Auto's gather from (x, y) goes for, as master's: the nearest on our half within maxRangeIn, or null. */
-        private GardenFieldPoints.Garden nearestGarden(double x, double y) {
+        /** The place an Auto's gather from (x, y) goes for, as master's: the nearest of {@code places} on our half within maxRangeIn, or null. */
+        private GardenFieldPoints.Garden nearestGarden(java.util.List<GardenFieldPoints.Garden> places, double x, double y) {
             GardenFieldPoints.Garden garden = null;
             double best = GardenGather.start.maxRangeIn;
             double centre = FieldFrame.FIELD_CENTRE_INCHES;
-            for (GardenFieldPoints.Garden g : GardenFieldPoints.ALL) {
+            for (GardenFieldPoints.Garden g : places) {
                 double d = Math.hypot(g.gather.x() - x, g.gather.y() - y);
                 if ((x < centre) == (g.gather.x() < centre) && d <= best) {
                     best = d;
