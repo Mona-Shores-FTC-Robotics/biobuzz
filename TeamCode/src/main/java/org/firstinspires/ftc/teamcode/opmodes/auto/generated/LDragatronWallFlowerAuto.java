@@ -172,10 +172,10 @@ public final class LDragatronWallFlowerAuto {
                                                                         kit.commandAwayFromPark("LaunchAllAimed"),
                                                                         kit.firstOf("Hold for NECTAR 2, intake on: until it is in, or 24 s", kit.command("CatchNectar"),
                                                                                 kit.when("NectarIn").then(
-                                                                                        kit.firstOf("RIGHT still up? (fire NECTAR 2 at RIGHT)",
+                                                                                        kit.firstOf("RIGHT still up before 24.5 s? (fire NECTAR 2 at RIGHT; later, keep it and park)",
+                                                                                                kit.atMatchSeconds(24.5),
                                                                                                 kit.when("CellLastSeenUp").then(
-                                                                                                        kit.command("LaunchOneAimed")),
-                                                                                                kit.afterMs(150))),
+                                                                                                        kit.command("LaunchOneAimed")))),
                                                                                 kit.atMatchSeconds(24)),
                                                                         kit.path("L_DRAG_CATCH under the HIVE straight to LEFT_PARK", lDragCatchUnderTheHiveStraightToLeftPark, 3.7),
                                                                         kit.firstOf("LEFT up before 27.5 s, otherwise stay parked",
