@@ -54,6 +54,14 @@ public final class InitWarnings {
          */
         LANE_SENSOR_EMPTY,
         /**
+         * An Autonomous's INIT, on a robot with the gate beam behind the gate and the intake's back beam: the back
+         * beam holds the 4th preload, yet the gate beam reads clear, where the 1st preload waits. The gate beam is
+         * dead, unplugged or knocked off its aim. Such a beam ends no feed, so a volley the wheels count short runs
+         * to its timer (20245, 9 Dec 2026: the beam read clear from the 19:06 run on with four preloads on it, nothing
+         * said so, and three first volleys fed 2.8 s where 1.6 s was the rule).
+         */
+        GATE_BEAM,
+        /**
          * A gamepad is not assigned to its user on the Driver Station (Options + Cross, Options +
          * Circle). The one warning a TeleOp's INIT shows too (mentor, 7 Nov 2026: on 6 Nov 20245's
          * operator pressed nothing in a 191 s practice, and nobody could tell whether the pad was
@@ -72,6 +80,12 @@ public final class InitWarnings {
 
     /** The camera may take this long after INIT to send its first frame before that is a warning. */
     public static final long FIRST_FRAME_GRACE_MS = 15_000;
+
+    /**
+     * The intake's back beam must hold a ball, and the gate beam read clear, this long before {@link Kind#GATE_BEAM}
+     * shows, ms: preloads going in by hand pass the back beam before the first one is pushed up to the gate.
+     */
+    public static final double GATE_BEAM_HOLD_MS = 1000;
 
     private static final Kind[] KINDS = Kind.values();
     private static final String REPLUG = "unplug and replug the Limelight, wait 30 s";
@@ -212,6 +226,28 @@ public final class InitWarnings {
         set(Kind.LANE_SENSOR_EMPTY,
                 String.format(Locale.US, "Lane sensor reads %.3f empty, leave level %.3f", alpha, leaveBelow),
                 "false FULL likely: raise leaveBelow above it, or fullHoldS off");
+    }
+
+    /**
+     * This loop's gate beam, in an Autonomous's INIT: the preloads are in by the intake's back beam, and the gate
+     * beam reads clear ({@link Kind#GATE_BEAM}). Call it every INIT loop, after {@link #evaluate} in an Auto (which
+     * clears it with the rest). A TeleOp's INIT never shows it: its lane is whatever the Auto left.
+     *
+     * @param autonomous    an Autonomous's INIT
+     * @param fitted        the robot has the gate beam behind the gate and the intake's back beam
+     * @param backBlockedMs how long the intake's back beam has been broken, ms; 0 while it is clear
+     * @param gateClearMs   how long the gate beam has read clear, ms; 0 while a ball is in it (or latched in it)
+     */
+    public void gateBeam(boolean autonomous, boolean fitted, double backBlockedMs, double gateClearMs) {
+        if (what[Kind.GATE_BEAM.ordinal()] != null) {
+            what[Kind.GATE_BEAM.ordinal()] = null;
+            action[Kind.GATE_BEAM.ordinal()] = null;
+            count--;
+        }
+        if (!autonomous || !fitted) return;
+        if (!(backBlockedMs >= GATE_BEAM_HOLD_MS && gateClearMs >= GATE_BEAM_HOLD_MS)) return;
+        set(Kind.GATE_BEAM, "Gate beam reads clear with the preloads in",
+                "push the first ball up to the gate; still clear: reseat the beam's plug");
     }
 
     /**
