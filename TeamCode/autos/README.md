@@ -36,8 +36,23 @@ One link each, always the latest on `master` (the Visualizer reads the file from
 | L-Clockwise + R-Clockwise (a pair) | <https://mona-shores-ftc-robotics.github.io/Visualizer/#team=master/r-clockwise.pp,l-clockwise.pp> |
 | R-LeftUnderHive + L-LeftUnderHive (a pair) | <https://mona-shores-ftc-robotics.github.io/Visualizer/#team=master/r-left-under-hive.pp,l-left-under-hive.pp> |
 | R-RightUnderHive + L-RightUnderHive (a pair) | <https://mona-shores-ftc-robotics.github.io/Visualizer/#team=master/r-right-under-hive.pp,l-right-under-hive.pp> |
+| R-DragatronsWithPartner + L-DragatronWallFlower (a pair) | <https://mona-shores-ftc-robotics.github.io/Visualizer/#team=master/r-dragatrons-with-partner.pp,l-dragatron-wall-flower.pp> |
+| R-DragatronsWithPartner + L-DragatronsScoop (a pair) | <https://mona-shores-ftc-robotics.github.io/Visualizer/#team=master/r-dragatrons-with-partner.pp,l-dragatrons-scoop.pp> |
 
 A pair also opens by its name in `pairs.json` (`#team=master/RightUnderHive`, `LeftUnderHive`, `Clockwise`, `NoCross`), and in a checkout the Visualizer's **Compare with partner** picks the other half from it. Add a pair there when you add one.
+
+**The Dragatron Autos** (mentor, 10 Dec 2026): `R-DragatronsWithPartner` (`r-dragatrons-with-partner.pp`) beside either
+`L-DragatronWallFlower` (`l-dragatron-wall-flower.pp`) or `L-DragatronsScoop` (`l-dragatrons-scoop.pp`). R fires its preloads at RIGHT,
+takes the GARDEN, fires that load at LEFT from `DRAG_LEFT_SHOT` (34, 128.5, 315, back by the scoring-table wall), picks the
+SCORING FLOWER, backs out to `LEFT_AUTO_OFFSET` and fires that load at LEFT if LEFT is still up, else at RIGHT from `DRAG_RIGHT_SHOT`
+(18, 44): far enough north that the park at `RIGHT_PARK` finishes (preview, team timing: parked 29.4 s), not so far that the shots
+hit the HIVE's side (from (20, 50) they did, in the simulator). L waits facing the HIVE for TIP 1 (the camera must see it), then calls
+the human player's NECTAR, turns to `L_DRAG_STAGE`, fires its preloads and the NECTAR at LEFT, turns in place onto the drive under the
+HIVE, and either picks the WALL FLOWER and fires at RIGHT from `RIGHT_50` (RIGHT up before 23 s, else it parks and fires at LEFT
+from the park), parking under the HIVE straight to `LEFT_PARK` (WallFlower), or sweeps TIP 1's spill along the audience wall
+(Scoop). If TIP 1 has not come by 10 s, L crosses under the HIVE and fires at RIGHT from `RIGHT_AUTO_FIX_TIP`. Volleys go before
+the park (mentor, 10 Dec 2026: rather give up the park than the volley). Preview with all TIPs: 3 TIPs, no contact; Scoop ends
+0.9 s short of its park. Java simulator, 20 runs beside WallFlower: mean 65, 3 TIPs in 9, both parked 20/20.
 
 The Belding work order is **L-NoCross, R-NoCross, then R-Solo-Nudge**. R-Solo stays the
 existing reference. The Infraviolet pair was retired on 16 Nov 2026 (mentor); its drawings and
