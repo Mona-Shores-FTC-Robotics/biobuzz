@@ -50,9 +50,9 @@ hit the HIVE's side (from (20, 50) they did, in the simulator). L waits facing t
 the human player's NECTAR, turns to `L_DRAG_STAGE`, fires its preloads and the NECTAR at LEFT, turns in place onto the drive under the
 HIVE, and either picks the WALL FLOWER and fires at RIGHT from `RIGHT_50` (RIGHT up before 23 s, else it parks and fires at LEFT
 from the park), parking under the HIVE straight to `LEFT_PARK` (WallFlower), or sweeps TIP 1's spill along the audience wall
-(Scoop). If TIP 1 has not come by 10 s, L crosses under the HIVE and fires at RIGHT from `RIGHT_AUTO_FIX_TIP`. Volleys go before
-the park (mentor, 10 Dec 2026: rather give up the park than the volley). Preview with all TIPs: 3 TIPs, no contact; Scoop ends
-0.9 s short of its park. Java simulator, 20 runs beside WallFlower: mean 65, 3 TIPs in 9, both parked 20/20.
+(Scoop: one jut down-left along the wall, one up-left to `L_SCOOP_LOOK` (34, 19), then its volley at RIGHT). If TIP 1 has not come by 10 s, L crosses under the HIVE and fires at RIGHT from `RIGHT_AUTO_FIX_TIP`. Volleys go before
+the park (mentor, 10 Dec 2026: rather give up the park than the volley). Preview with all TIPs: 3 TIPs, no contact, both parked
+(Scoop at 29.2 s). Java simulator, 20 runs beside WallFlower: mean 65, 3 TIPs in 9, both parked 20/20.
 
 The Belding work order is **L-NoCross, R-NoCross, then R-Solo-Nudge**. R-Solo stays the
 existing reference. The Infraviolet pair was retired on 16 Nov 2026 (mentor); its drawings and

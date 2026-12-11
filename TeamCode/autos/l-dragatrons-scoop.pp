@@ -152,7 +152,7 @@
       "kind": "atomic",
       "id": "ls-sweep",
       "endPoint": {
-        "x": 40.0,
+        "x": 39.0,
         "y": 12.0
       },
       "controlPoints": [],
@@ -166,65 +166,20 @@
       "waitAfterMs": 0,
       "waitBeforeName": "",
       "waitAfterName": "",
-      "name": "L_SCOOP_TURNED forward along the audience wall, intake first, to L_SCOOP_SWEEP_END"
-    },
-    {
-      "kind": "atomic",
-      "id": "ls-reback",
-      "endPoint": {
-        "x": 46.0,
-        "y": 19.0
-      },
-      "controlPoints": [],
-      "heading": {
-        "type": "constant",
-        "degrees": 180
-      },
-      "color": "#b07aa1",
-      "locked": false,
-      "waitBeforeMs": 0,
-      "waitAfterMs": 0,
-      "waitBeforeName": "",
-      "waitAfterName": "",
-      "name": "L_SCOOP_SWEEP_END backs out to L_SCOOP_REBACK"
-    },
-    {
-      "kind": "atomic",
-      "id": "ls-repush",
-      "endPoint": {
-        "x": 37.0,
-        "y": 12.0
-      },
-      "controlPoints": [],
-      "heading": {
-        "type": "constant",
-        "degrees": 180
-      },
-      "color": "#b07aa1",
-      "locked": false,
-      "waitBeforeMs": 0,
-      "waitAfterMs": 0,
-      "waitBeforeName": "",
-      "waitAfterName": "",
-      "name": "L_SCOOP_REBACK forward again along the wall to L_SCOOP_REPUSH"
+      "name": "L_SCOOP_TURNED down-left along the audience wall, intake first, to L_SCOOP_SWEEP_END"
     },
     {
       "kind": "atomic",
       "id": "ls-to-look",
       "endPoint": {
-        "x": 46,
-        "y": 19
+        "x": 34.0,
+        "y": 19.0
       },
-      "controlPoints": [
-        {
-          "x": 42,
-          "y": 12
-        }
-      ],
+      "controlPoints": [],
       "heading": {
         "type": "linear",
         "startDeg": 180,
-        "endDeg": 72.8
+        "endDeg": 61.5
       },
       "color": "#b07aa1",
       "locked": false,
@@ -232,20 +187,20 @@
       "waitAfterMs": 0,
       "waitBeforeName": "",
       "waitAfterName": "",
-      "name": "L_SCOOP_REPUSH back to L_SCOOP_LOOK, facing the CELL (is RIGHT up?)"
+      "name": "L_SCOOP_SWEEP_END up-left to L_SCOOP_LOOK, facing the CELL (is RIGHT up?)"
     },
     {
       "kind": "atomic",
       "id": "ls-turn-catch",
       "endPoint": {
-        "x": 46,
+        "x": 34.0,
         "y": 18.8
       },
       "controlPoints": [],
       "heading": {
         "type": "linear",
-        "startDeg": 72.8,
-        "endDeg": 115.6
+        "startDeg": 61.5,
+        "endDeg": 109.2
       },
       "color": "#b07aa1",
       "locked": false,
@@ -264,13 +219,13 @@
       },
       "controlPoints": [
         {
-          "x": 60.5,
-          "y": 28
+          "x": 56,
+          "y": 24
         }
       ],
       "heading": {
         "type": "linear",
-        "startDeg": 115.6,
+        "startDeg": 109.2,
         "endDeg": 90
       },
       "color": "#b07aa1",
@@ -366,13 +321,13 @@
       "color": "#6b7280",
       "kind": "atomic",
       "endPoint": {
-        "x": 46,
-        "y": 19
+        "x": 34.0,
+        "y": 19.0
       },
       "controlPoints": [],
       "heading": {
         "type": "constant",
-        "degrees": 72.8
+        "degrees": 61.5
       }
     },
     {
@@ -384,13 +339,13 @@
       },
       "controlPoints": [
         {
-          "x": 60.5,
-          "y": 28
+          "x": 56,
+          "y": 24
         }
       ],
       "heading": {
         "type": "linear",
-        "startDeg": 72.8,
+        "startDeg": 61.5,
         "endDeg": 90
       },
       "color": "#b07aa1",
@@ -740,14 +695,6 @@
     },
     {
       "kind": "path",
-      "lineId": "ls-reback"
-    },
-    {
-      "kind": "path",
-      "lineId": "ls-repush"
-    },
-    {
-      "kind": "path",
       "lineId": "ls-to-look"
     },
     {
@@ -891,29 +838,19 @@
         270
       ],
       "L_SCOOP_SWEEP_END": [
-        40.0,
-        12.0,
-        180
-      ],
-      "L_SCOOP_REBACK": [
-        46.0,
-        19.0,
-        180
-      ],
-      "L_SCOOP_REPUSH": [
-        37.0,
+        39.0,
         12.0,
         180
       ],
       "L_SCOOP_LOOK": [
-        46,
-        19,
-        72.8
+        34.0,
+        19.0,
+        61.5
       ],
       "L_SCOOP_CATCH": [
-        46,
+        34.0,
         18.8,
-        115.6
+        109.2
       ],
       "L_SCOOP_TURNED": [
         57.8,
@@ -941,8 +878,6 @@
       "ls-back": "L_SCOOP_BACK",
       "ls-turn90": "L_SCOOP_TURNED",
       "ls-sweep": "L_SCOOP_SWEEP_END",
-      "ls-reback": "L_SCOOP_REBACK",
-      "ls-repush": "L_SCOOP_REPUSH",
       "ls-to-look": "L_SCOOP_LOOK",
       "ls-turn-catch": "L_SCOOP_CATCH",
       "ls-park-in-catch": "L_SCOOP_UNDER",
@@ -1105,18 +1040,6 @@
                 "id": "ls-ls-sweep-4",
                 "kind": "path",
                 "lineId": "ls-sweep",
-                "park": false
-              },
-              {
-                "id": "ls-ls-reback-5",
-                "kind": "path",
-                "lineId": "ls-reback",
-                "park": false
-              },
-              {
-                "id": "ls-ls-repush-6",
-                "kind": "path",
-                "lineId": "ls-repush",
                 "park": false
               },
               {
