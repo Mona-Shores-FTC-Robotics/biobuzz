@@ -248,7 +248,7 @@
     {
       "id": "l-to-right",
       "color": "#4e79a7",
-      "name": "LEFT_AUTO_OFFSET down the outer lane to RIGHT_AUTO_OFFSET",
+      "name": "LEFT_AUTO_OFFSET down the outer lane to DRAG_RIGHT_SHOT",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
@@ -256,8 +256,8 @@
       "waitAfterName": "",
       "kind": "atomic",
       "endPoint": {
-        "x": 32.1,
-        "y": 16.4
+        "x": 18.0,
+        "y": 44.0
       },
       "controlPoints": [
         {
@@ -266,23 +266,23 @@
         },
         {
           "x": 30,
-          "y": 60
+          "y": 70
         },
         {
-          "x": 30,
-          "y": 32
+          "x": 22.0,
+          "y": 58.0
         }
       ],
       "heading": {
         "type": "linear",
         "startDeg": 298.7,
-        "endDeg": 61
+        "endDeg": 20.8
       }
     },
     {
       "id": "l-park-off",
       "color": "#4e79a7",
-      "name": "RIGHT_AUTO_OFFSET to RIGHT_PARK",
+      "name": "DRAG_RIGHT_SHOT to RIGHT_PARK",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
@@ -295,17 +295,17 @@
       },
       "controlPoints": [
         {
-          "x": 28,
-          "y": 48
+          "x": 17.0,
+          "y": 64.0
         },
         {
-          "x": 24,
-          "y": 74
+          "x": 16,
+          "y": 82.0
         }
       ],
       "heading": {
         "type": "linear",
-        "startDeg": 61,
+        "startDeg": 20.8,
         "endDeg": 0
       }
     }
@@ -619,15 +619,15 @@
         96.0,
         0
       ],
-      "RIGHT_AUTO_OFFSET": [
-        32.1,
-        16.4,
-        61
-      ],
       "DRAG_LEFT_SHOT": [
         34,
         128.5,
         315
+      ],
+      "DRAG_RIGHT_SHOT": [
+        18.0,
+        44.0,
+        20.8
       ]
     },
     "pathEnds": {
@@ -637,7 +637,7 @@
       "l-sflower-direct": "SCORING_FLOWER_STAGING",
       "l-park-sf": "RIGHT_PARK",
       "l-back-left": "LEFT_AUTO_OFFSET",
-      "l-to-right": "RIGHT_AUTO_OFFSET",
+      "l-to-right": "DRAG_RIGHT_SHOT",
       "l-park-off": "RIGHT_PARK",
       "l-park-drag": "RIGHT_PARK"
     },
@@ -738,7 +738,7 @@
                       {
                         "id": "c-f-right",
                         "kind": "firstOf",
-                        "label": "RIGHT up? (the FLOWER load at RIGHT from RIGHT_AUTO_OFFSET)",
+                        "label": "RIGHT up? (the FLOWER load at RIGHT from DRAG_RIGHT_SHOT)",
                         "rows": [
                           {
                             "when": [
@@ -794,7 +794,6 @@
     "startAt": "RIGHT_START",
     "teamSpots": [
       "LEFT_AUTO_OFFSET",
-      "RIGHT_AUTO_OFFSET",
       "RIGHT_PARK",
       "RIGHT_START",
       "SCORING_FLOWER_STAGING"
