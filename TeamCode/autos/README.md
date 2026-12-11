@@ -38,6 +38,7 @@ One link each, always the latest on `master` (the Visualizer reads the file from
 | R-RightUnderHive + L-RightUnderHive (a pair) | <https://mona-shores-ftc-robotics.github.io/Visualizer/#team=master/r-right-under-hive.pp,l-right-under-hive.pp> |
 | R-DragatronsWithPartner + L-DragatronWallFlower (a pair) | <https://mona-shores-ftc-robotics.github.io/Visualizer/#team=master/r-dragatrons-with-partner.pp,l-dragatron-wall-flower.pp> |
 | R-DragatronsWithPartner + L-DragatronsScoop (a pair) | <https://mona-shores-ftc-robotics.github.io/Visualizer/#team=master/r-dragatrons-with-partner.pp,l-dragatrons-scoop.pp> |
+| R-DragatronsCorner | <https://mona-shores-ftc-robotics.github.io/Visualizer/#team=master/r-dragatrons-corner.pp> |
 
 A pair also opens by its name in `pairs.json` (`#team=master/RightUnderHive`, `LeftUnderHive`, `Clockwise`, `NoCross`), and in a checkout the Visualizer's **Compare with partner** picks the other half from it. Add a pair there when you add one.
 
@@ -57,6 +58,14 @@ from (28, 24), then its volley and NECTAR 2 at RIGHT). If TIP 1 has not come by 
 the park (mentor, 10 Dec 2026: rather give up the park than the volley). Preview with all TIPs: 3 TIPs, no contact, both parked
 (Scoop at 29.2 s). Java simulator, 20 runs beside WallFlower (NECTAR 2 rolled at 40 in/s): mean 65, 3 TIPs in 9, both parked 20/20, NECTAR 2 caught
 and fired in 6 of the 12 runs that go to RIGHT.
+
+**R-DragatronsCorner** (`r-dragatrons-corner.pp`; mentor, 10-11 Dec 2026) is R-Dragatrons beside a partner that only parks,
+its 4 POLLEN staged against the alliance wall by the scoring-table corner (`partner-stage-alliance-wall-park`). It fires its
+preloads at RIGHT, checks LEFT from `LEFT_AUTO_OFFSET` for TIP 1, takes the partner's POLLEN with `CornerGather`, runs the super
+FLOWER pick for TIP 2 and parks in the LOADING ZONE at `DRAG_ZONE_PARK` (13, 93), intake first, for the NECTAR the human player
+drops there. With TIP 1 not in, it backs down reversed to `DRAG_FIX_SHOT` (26, 27.5) and fixes it at RIGHT, then the WALL FLOWER
+and the super pick, the guard deciding the park. Java simulator, 20 runs beside the staging partner: 2 TIPs in 20, parked 20,
+no contact; preloads missed, TIP 1 fixed at about 21.6 s, parked 20. `CornerGather` has never run on a robot (`doc/robot-todo.md`).
 
 The Belding work order is **L-NoCross, R-NoCross, then R-Solo-Nudge**. R-Solo stays the
 existing reference. The Infraviolet pair was retired on 16 Nov 2026 (mentor); its drawings and

@@ -32,7 +32,7 @@ public final class PartnerLLongLaunchParkAuto {
     public static final String DRAWN_FOR = "RED";
 
     /** What the drive team may change during INIT, on gamepad 1's D-pad; nothing changed, the Auto runs as drawn. */
-    public static final AutoOption[] OPTIONS = {AutoOption.time("Launches at", 2), AutoOption.time("Leaves at", 6)};
+    public static final AutoOption[] OPTIONS = {AutoOption.time("Launches at", 7)};
 
     /** Where the robot starts, for the given alliance. */
     public static Pose startPose(boolean rotated) {
@@ -49,22 +49,23 @@ public final class PartnerLLongLaunchParkAuto {
 
         // Named points (x, y in inches, heading in degrees, Pedro field frame).
         Pose longLaunchStart = p.of(34.4, 133.4, 270);
-        Pose partnerZonePark = p.of(12.1, 113, 270);
+        Pose longLaunchFar = p.of(17, 125, 270);
+        Pose partnerZonePark = p.of(12.1, 118, 270);
 
         // Other poses the paths need (control points, unnamed endpoints).
-        Pose longLaunchStartDownAndOverToPartnerZoneParkControl1 = p.of(34.4, 115, 0);
+        Pose longLaunchStartOverToLongLaunchFarByTheLoadingZoneControl1 = p.of(26, 133, 0);
 
         // Paths, written as the stock Visualizer export writes them.
-        Path longLaunchStartDownAndOverToPartnerZonePark = Paths.curve(longLaunchStart, longLaunchStartDownAndOverToPartnerZoneParkControl1, partnerZonePark).constant(partnerZonePark);
+        Path longLaunchStartOverToLongLaunchFarByTheLoadingZone = Paths.curve(longLaunchStart, longLaunchStartOverToLongLaunchFarByTheLoadingZoneControl1, longLaunchFar).constant(longLaunchFar);
+        Path longLaunchFarDownToPartnerZonePark = Paths.line(longLaunchFar, partnerZonePark).constant(partnerZonePark);
 
         return kit.sequence(
-                kit.guarded("Auto", longLaunchStartDownAndOverToPartnerZonePark, 1.7,
+                kit.guarded("Auto", longLaunchFarDownToPartnerZonePark, 0.9,
                         kit.command("SpinUp"),
-                        kit.firstOf("Launches at 2 s: a long shot at LEFT from beside the SCORING FLOWER, backed against the scoring-table wall on its alliance-wall side; set it to the partner's time",
-                                kit.atMatchSeconds(kit.seconds("Launches at", 2))),
+                        kit.path("LONG_LAUNCH_START over to LONG_LAUNCH_FAR, by the LOADING ZONE", longLaunchStartOverToLongLaunchFarByTheLoadingZone, 1.3),
+                        kit.firstOf("Launches at 7 s: a long shot at LEFT from LONG_LAUNCH_FAR, by the LOADING ZONE, once TIP 1 has brought LEFT up and well clear of our Autos at the SCORING FLOWER; set it to the partner's time",
+                                kit.atMatchSeconds(kit.seconds("Launches at", 7))),
                         kit.commandAwayFromPark("LaunchAllAimed"),
-                        kit.firstOf("Leaves to park at 6 s: off the wall by the FLOWER before our Autos reach the SCORING FLOWER (R-Solo and R-LeftUnderHive about 9.4 s); set it to the partner's time",
-                                kit.atMatchSeconds(kit.seconds("Leaves at", 6))),
-                        kit.path("LONG_LAUNCH_START down and over to PARTNER_ZONE_PARK", longLaunchStartDownAndOverToPartnerZonePark, 1.7)));
+                        kit.path("LONG_LAUNCH_FAR down to PARTNER_ZONE_PARK", longLaunchFarDownToPartnerZonePark, 0.9)));
     }
 }
