@@ -12,6 +12,7 @@ import org.firstinspires.ftc.teamcode.subsystems.FeederSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.FlowerStickSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.IndicatorSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.IntakeSubsystem;
+import org.firstinspires.ftc.teamcode.subsystems.LaunchSpeedTable;
 import org.firstinspires.ftc.teamcode.subsystems.LauncherSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.PrefeedSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.TurretSubsystem;
@@ -303,9 +304,24 @@ public final class RobotDifferences {
                         + " stuck feed now feeds on to its set time and nothing reverses",
                 () -> IntakeSubsystem.clearFeedJam = false);
         differs(RobotIdentity.TEAM_19429,
-                "Side shots go short: the launch wheels 50 ticks/s faster while the turret is aimed more than 40"
-                        + " degrees from forward (mentor, 10 Dec 2026); tune in Panels",
-                () -> LauncherSubsystem.sideAimBoostTicksPerSecond = 50.0);
+                "Side shots go short: the launch wheels 60 ticks/s faster while the turret is aimed more than 40"
+                        + " degrees from forward (mentor, 10 Dec 2026: 50; 60 from 11 Dec 2026); tune in Panels",
+                () -> LauncherSubsystem.sideAimBoostTicksPerSecond = 60.0);
+        differs(RobotIdentity.TEAM_19429,
+                "Launch speed 10 ticks/s higher everywhere: robot offset 75 over the shared 65 (mentor, 11 Dec 2026)",
+                () -> LaunchSpeedTable.robotOffsetTicksPerSecond = 75.0);
+        differs(RobotIdentity.TEAM_19429,
+                "NECTAR boost 10 ticks/s lower at every range: each boost row and both flat boosts 10 under the shared"
+                        + " values (mentor, 11 Dec 2026)",
+                () -> {
+                    LauncherSubsystem.nectarBoostRow1TicksPerSecond = 70.0;
+                    LauncherSubsystem.nectarBoostRow2TicksPerSecond = 60.0;
+                    LauncherSubsystem.nectarBoostRow3TicksPerSecond = 40.0;
+                    LauncherSubsystem.nectarBoostRow4TicksPerSecond = 10.0;
+                    LauncherSubsystem.nectarBoostRow5TicksPerSecond = 90.0;
+                    LauncherSubsystem.nectarBoostTicksPerSecond = 90.0;
+                    LauncherSubsystem.nectarInLaneBoostTicksPerSecond = 90.0;
+                });
 
         // ---------------------------------------------------------------- 20245 (Ultraviolet)
         // The shared values were mostly measured on 20245.
