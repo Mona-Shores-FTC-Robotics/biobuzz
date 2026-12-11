@@ -311,10 +311,12 @@ public final class RobotDifferences {
                 "Launch speed 10 ticks/s higher everywhere: robot offset 75 over the shared 65 (mentor, 11 Dec 2026)",
                 () -> LaunchSpeedTable.robotOffsetTicksPerSecond = 75.0);
         differs(RobotIdentity.TEAM_19429,
-                "Far shots go short: the speed table's 53 in row 15 ticks/s higher (1550 over the shared 1535) and its"
-                        + " 60 in row 20 higher (1598 over 1578), the robot offset on top (mentor, 11 Dec 2026)",
+                "Far shots go short: the speed table's 46 in row 20 ticks/s higher (1532 over the shared 1512), its 53 in"
+                        + " row 25 higher (1560 over 1535) and its 60 in row 20 higher (1598 over 1578), the robot offset on"
+                        + " top (mentor, 11 Dec 2026; 53 in was +15 earlier that day)",
                 () -> {
-                    LaunchSpeedTable.row4TicksPerSecond = 1550.0;
+                    LaunchSpeedTable.row3TicksPerSecond = 1532.0;
+                    LaunchSpeedTable.row4TicksPerSecond = 1560.0;
                     LaunchSpeedTable.row5TicksPerSecond = 1598.0;
                 });
         differs(RobotIdentity.TEAM_19429,
