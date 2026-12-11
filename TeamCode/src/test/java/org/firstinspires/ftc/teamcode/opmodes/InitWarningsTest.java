@@ -209,6 +209,33 @@ public class InitWarningsTest {
     }
 
     @Test
+    public void aGateBeamThatReadsClearWithThePreloadsInWarnsInAnAutosInit() {
+        InitWarnings w = new InitWarnings();
+        // 20245, 9 Dec 2026, 19:06 on: the back beam held the 4th preload all INIT, the gate beam read clear all INIT.
+        w.gateBeam(true, true, 20_000, 20_000);
+        assertTrue(w.has(Kind.GATE_BEAM));
+        assertEquals(1, w.count());
+        assertEquals("Gate beam reads clear with the preloads in", w.what(Kind.GATE_BEAM));
+        assertEquals("push the first ball up to the gate; still clear: reseat the beam's plug", w.action(Kind.GATE_BEAM));
+        assertFalse("an Auto's warning only", w.teleOpWarning());
+        // Called again each loop: never counted twice, and gone once the beam sees the ball.
+        w.gateBeam(true, true, 21_000, 21_000);
+        assertEquals(1, w.count());
+        w.gateBeam(true, true, 22_000, 0);
+        assertEquals("a ball in the gate beam: fine", 0, w.count());
+        w.gateBeam(true, true, 0, 22_000);
+        assertEquals("no preloads by the back beam: nothing to say about the gate's", 0, w.count());
+        w.gateBeam(true, true, InitWarnings.GATE_BEAM_HOLD_MS - 1, 22_000);
+        assertEquals("preloads going in by hand: not yet", 0, w.count());
+        w.gateBeam(true, true, 22_000, InitWarnings.GATE_BEAM_HOLD_MS - 1);
+        assertEquals("a dropout shorter than the hold: not yet", 0, w.count());
+        w.gateBeam(true, false, 20_000, 20_000);
+        assertEquals("a robot without both beams: no warning", 0, w.count());
+        w.gateBeam(false, true, 20_000, 20_000);
+        assertEquals("a TeleOp's INIT: its lane is whatever the Auto left", 0, w.count());
+    }
+
+    @Test
     public void theTurretsHomeSwitchWarnsWhenTheTurretIsCountedFromOffItsMark() {
         InitWarnings w = new InitWarnings();
         w.turretMark(false, true, "the sweep did not find the magnet", true, false);
