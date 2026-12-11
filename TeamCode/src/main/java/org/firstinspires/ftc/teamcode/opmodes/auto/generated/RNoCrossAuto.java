@@ -51,7 +51,6 @@ public final class RNoCrossAuto {
         // Named points (x, y in inches, heading in degrees, Pedro field frame).
         Pose rightStart = p.of(55.6, 7.7, 90);
         Pose wallFlowerStaging = p.of(23.1, 47.2, 180);
-        Pose rightAutoHive = p.of(59.2, 20.9, 96.1);
         Pose rightPark = p.of(14.5, 96, 0);
         Pose leftAutoOffset = p.of(40.7, 121.1, 298.7);
         Pose rGardenWall = p.of(7, 20.5, 270);
@@ -87,8 +86,7 @@ public final class RNoCrossAuto {
         Pose toRightPark_6Segment1Start = p.of(14.5, 96, 298.7);
 
         // Paths, written as the stock Visualizer export writes them.
-        Path toRightAutoHive = Paths.line(rightStart, rightAutoHive).linear(rightStart, rightAutoHive);
-        Path rightAutoHiveToWallFlowerStaging = Paths.line(rightAutoHive, wallFlowerStaging).linear(rightAutoHive, wallFlowerStaging);
+        Path toWallFlowerStaging = Paths.line(rightStart, wallFlowerStaging).linear(rightStart, wallFlowerStaging);
         Path wallFlowerStagingPark = Paths.curve(wallFlowerStaging, wallFlowerStagingParkControl1, rightPark).linear(wallFlowerStaging, rightPark);
         Path wallFlowerStagingToRightAutoOffset = Paths.line(wallFlowerStaging, rightAutoOffset).linear(wallFlowerStaging, rightAutoOffset);
         Path rightAutoOffsetPark = Paths.curve(rightAutoOffset, rightAutoOffsetParkControl1, rightPark).linear(rightAutoOffset, rightPark);
@@ -109,9 +107,8 @@ public final class RNoCrossAuto {
         return kit.sequence(
                 kit.guarded("Auto", toRightParkPath3, 2.7,
                         kit.command("SpinUp"),
-                        kit.path("to RIGHT_AUTO_HIVE", toRightAutoHive, 1.1),
-                        kit.command("LaunchAll"),
-                        kit.path("RIGHT_AUTO_HIVE to WALL_FLOWER_STAGING", rightAutoHiveToWallFlowerStaging, 1.9, wallFlowerStagingPark, 2.1),
+                        kit.commandAwayFromPark("LaunchAllAimed"),
+                        kit.path("to WALL_FLOWER_STAGING", toWallFlowerStaging, 2.1, wallFlowerStagingPark, 2.1),
                         kit.command("PickFlower", 8),
                         kit.path("WALL_FLOWER_STAGING to RIGHT_AUTO_OFFSET", wallFlowerStagingToRightAutoOffset, 1.7, rightAutoOffsetPark, 2.7),
                         kit.firstOf("Wait for TIP or CELL up",
