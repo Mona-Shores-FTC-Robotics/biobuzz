@@ -221,7 +221,7 @@ robot keeps its load, never a shot from home at a heading nobody aimed. `LaunchA
 adds no park after it (`AutoRegistry.parkedVolley`), but its last piece is out by 30 s or it does not fire and
 the robot stays parked. Drawn anywhere else it is an ordinary aimed volley the guard parks after, exported as
 `kit.commandAwayFromPark` (L-RightUnderHive's preloads from its NECTAR turn; mentor, 28 Nov 2026). `LaunchOneAimed` is one piece, ended at its counted shot: L-RightUnderHive's two human NECTARs,
-fired at LEFT from `NECTAR_LEFT_CATCH` and at RIGHT from `NECTAR_RIGHT_CATCH` (R-LeftUnderHive's NECTAR 1, R-Clockwise's and L-NoCross's from `NECTAR_LEFT_CATCH` too, L-Clockwise's from `NECTAR_RIGHT_CATCH`), the robot's intake turned to the LOADING ZONE
+fired at LEFT from `NECTAR_LEFT_CATCH` and at RIGHT from `NECTAR_RIGHT_CATCH` (R-Clockwise's and L-NoCross's from `NECTAR_LEFT_CATCH` too, R-LeftUnderHive's NECTAR 1 from its own `R_NECTAR_LEFT_CATCH_OUT`, 3 in toward the wall, clear of a partner hiding under the HIVE, L-Clockwise's from `NECTAR_RIGHT_CATCH`), the robot's intake turned to the LOADING ZONE
 and its light calling the roll (`CallNectar`). Those two team spots are where an Auto receives the human player's NECTAR, so
 the human player practises two targets in every Auto, R-Solo's included (mentor, 28 Nov 2026: one target beats a
 hair of simulated TIPs); they are not `…_AUTO_…` launch spots, whose heading aims a locked turret. Every volley
@@ -231,7 +231,7 @@ spot named `…_AUTO_…`); `AutoLaunchSpots.Spot` names the five placed by hand
 tip RIGHT itself, and `AutoLaunchSpotsTest` checks every one and the five's own placement. HIVE and OFFSET at
 one end hold two of our robots together; which a volley uses is the Auto's to work out. A
 left-start Auto moves up to `LEFT_AUTO_HIVE` for its first volley; a right-start Auto fires its preloads either turret-aimed
-from `RIGHT_START` (`LaunchAllAimed`: R-Solo, R-NoCross; mentor, 10 Dec 2026) or locked from `RIGHT_AUTO_HIVE`, moving up
+from `RIGHT_START` (`LaunchAllAimed`: R-Solo, R-NoCross, R-LeftUnderHive; mentor, 10 Dec 2026) or locked from `RIGHT_AUTO_HIVE`, moving up
 while it spins up (mentor, 19 Nov 2026: locked from `RIGHT_START` they went long). An Autonomous declares its start by
 overriding `startPosition()`; `RobotOpMode` sets the pose and runs the start check. A TeleOp with
 no handoff declares its alliance's start too (`StartPositions.forAlliance`), so a test drive starts

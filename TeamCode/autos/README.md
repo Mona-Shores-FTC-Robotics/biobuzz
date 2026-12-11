@@ -46,9 +46,11 @@ notes are in Git history.
 20 Nov 2026, renamed so both halves carry the pair's name, mentor) is a second pair, on the Autonomous menu since 16 Nov 2026 to be
 run against the Clockwise pair (mentor; briefly taken off on 18 Nov and put back the same day: the
 mentor rates it the team's best Auto). R keeps to the wall side of the HIVE both ways and L to the
-under-HIVE side, so their roads do not cross. Never driven. Its volleys: R's preloads from
-`RIGHT_AUTO_HIVE`, its LEFT volley from `LEFT_AUTO_OFFSET` (it comes round the outside lane, beside L on
-`LEFT_AUTO_HIVE`), its last from `RIGHT_AUTO_OFFSET`; L's preloads from `LEFT_AUTO_HIVE` and its
+under-HIVE side, so their roads do not cross. Never driven. Its volleys: R's preloads turret-aimed from
+`RIGHT_START` (mentor, 11 Dec 2026: the start shot is better now), its LEFT volley from its own `R_NECTAR_LEFT_CATCH_OUT`
+(37.2, 120.8), reached through `R_LEFT_OFFSET_OUT` (37.7, 121.1): `LEFT_AUTO_OFFSET` and `NECTAR_LEFT_CATCH` 3 in toward
+the wall (mentor, 11 Dec 2026), so a left partner that drives down under the HIVE, such as the stand-in Launch, hide, park,
+passes 5 in clear instead of 2 (it comes round the outside lane, beside L on `LEFT_AUTO_HIVE`), its last from `RIGHT_AUTO_OFFSET`; L's preloads from `LEFT_AUTO_HIVE` and its
 pickup load from `RIGHT_AUTO_HIVE`. Since 19 Nov 2026 L is the former trial L-UnderHive-ParkShot (mentor):
 it parks at its own `LEFT_AUTO_PARK` (14.5, 120.5, 322.6), partly in the LOADING ZONE and turned to face the
 LEFT CELL, clear of R at `RIGHT_PARK`. When its RIGHT-up wait gives up at 22 s it parks there, then fires
@@ -395,7 +397,7 @@ these spots**, so a reviewer reads steps and triggers, never coordinates:
 | `WALL_FLOWER_STAGING`, `SCORING_FLOWER_STAGING` | Where a Pick flower step starts (on the FLOWER's line, 18–24 in out). |
 | `GARDEN_STAGING` | Where a Garden gather step starts; the gather pose itself is the robot code's (`GardenFieldPoints`). |
 | `RIGHT_PARK`, `LEFT_PARK` | 14.5 in off the alliance wall, facing 0 (the intake toward the field), in the LOADING ZONE: `RIGHT_PARK` at y 96, `LEFT_PARK` at y 120, each robot's centre well off the zone's middle (y 106) so two parked robots, or a partner parked off its spot, are not touched (mentor, 4 Dec 2026; they were 98.7 and 117.4, 0.7 in apart). |
-| `NECTAR_LEFT_CATCH`, `NECTAR_RIGHT_CATCH` | **Where an Auto receives the human player's NECTAR**, so the human player practises two targets (mentor, 28 Nov 2026; every Auto, R-Solo's last LEFT volley included). LEFT (40.2, 120.8, 215°): `LEFT_AUTO_OFFSET`'s place, the intake turned at the LOADING ZONE, about 3 ft from the release; L-RightUnderHive's NECTAR 1, R-LeftUnderHive's, R-Solo's and R-Clockwise's. RIGHT (32.1, 17.0, 109°): the intake turned at the release, about 6 ft off; L-RightUnderHive's NECTAR 2 and L-Clockwise's. The NECTAR is fired from there turret-aimed (`LaunchOneAimed`, `AutoLaunchSpots.aimedShotProblem`), so they are not `…_AUTO_…` launch spots, whose heading aims a locked turret. How the human player rolls: `doc/human-player-playbook.md`. |
+| `NECTAR_LEFT_CATCH`, `NECTAR_RIGHT_CATCH` | **Where an Auto receives the human player's NECTAR**, so the human player practises two targets (mentor, 28 Nov 2026; every Auto, R-Solo's last LEFT volley included). LEFT (40.2, 120.8, 215°): `LEFT_AUTO_OFFSET`'s place, the intake turned at the LOADING ZONE, about 3 ft from the release; L-RightUnderHive's NECTAR 1, R-Solo's and R-Clockwise's (R-LeftUnderHive's 3 in toward the wall, at its own `R_NECTAR_LEFT_CATCH_OUT`). RIGHT (32.1, 17.0, 109°): the intake turned at the release, about 6 ft off; L-RightUnderHive's NECTAR 2 and L-Clockwise's. The NECTAR is fired from there turret-aimed (`LaunchOneAimed`, `AutoLaunchSpots.aimedShotProblem`), so they are not `…_AUTO_…` launch spots, whose heading aims a locked turret. How the human player rolls: `doc/human-player-playbook.md`. |
 | `PARTNER_STAGED_POLLEN` | Where a partner on `LEFT_START` sets its four preloads down for us: a drawing until a partner says where they stage (`partners/partner-l-stage-park` is the simulator's guess; see "Partner stand-ins"). |
 
 The eight old launch spots (`LAUNCH_CATCH`, `LAUNCH_CLOSE`, `LAUNCH_OFFSET` and `LAUNCH_CORNER` at each end) are no
@@ -408,7 +410,7 @@ RIGHT CATCH (57.5, 18, 91.9°), CLOSE (56.1, 26, 90°), OFFSET (41, 20, 68.7°),
 each; a robot coming under the HIVE shoots from HIVE, one coming round the outside lane from
 OFFSET. A left-start Auto moves up from `LEFT_START` to `LEFT_AUTO_HIVE` for its first volley; a
 right-start Auto fires its preloads either turret-aimed from `RIGHT_START` (`LaunchAllAimed`: R-Solo,
-R-NoCross; mentor, 10 Dec 2026) or locked from `RIGHT_AUTO_HIVE`, moving up from `RIGHT_START` while it
+R-NoCross, R-LeftUnderHive; mentor, 10 Dec 2026) or locked from `RIGHT_AUTO_HIVE`, moving up from `RIGHT_START` while it
 spins up (mentor, 19 Nov 2026: locked from `RIGHT_START` they went long). The drivers' Square has its own twelve
 spots (`localization/LaunchSpots`), which no Auto uses.
 
