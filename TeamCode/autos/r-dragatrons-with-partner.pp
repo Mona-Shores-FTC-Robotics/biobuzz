@@ -248,6 +248,47 @@
     {
       "id": "l-to-right",
       "color": "#4e79a7",
+      "name": "LEFT_AUTO_OFFSET to RIGHT_PARK_WALL",
+      "locked": false,
+      "waitBeforeMs": 0,
+      "waitAfterMs": 0,
+      "waitBeforeName": "",
+      "waitAfterName": "",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 14.5,
+        "y": 96.0
+      },
+      "controlPoints": [
+        {
+          "x": 34,
+          "y": 100
+        }
+      ],
+      "heading": {
+        "type": "linear",
+        "startDeg": 298.7,
+        "endDeg": 0
+      }
+    },
+    {
+      "id": "link-drag-c",
+      "name": "Link (never driven)",
+      "color": "#6b7280",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 40.7,
+        "y": 121.1
+      },
+      "controlPoints": [],
+      "heading": {
+        "type": "constant",
+        "degrees": 298.7
+      }
+    },
+    {
+      "id": "l-to-right",
+      "color": "#4e79a7",
       "name": "LEFT_AUTO_OFFSET down the outer lane to WALL_FLOWER_STAGING (fires RIGHT from there, as seen at Midland)",
       "locked": false,
       "waitBeforeMs": 0,
@@ -611,15 +652,15 @@
         96.0,
         0
       ],
+      "RIGHT_AUTO_OFFSET": [
+        32.1,
+        16.4,
+        61
+      ],
       "DRAG_LEFT_SHOT": [
         34,
         128.5,
         315
-      ],
-      "WALL_FLOWER_STAGING": [
-        23.1,
-        47.2,
-        180
       ]
     },
     "pathEnds": {
@@ -629,7 +670,7 @@
       "l-sflower-direct": "SCORING_FLOWER_STAGING",
       "l-park-sf": "RIGHT_PARK",
       "l-back-left": "LEFT_AUTO_OFFSET",
-      "l-to-right": "WALL_FLOWER_STAGING",
+      "l-to-right": "RIGHT_AUTO_OFFSET",
       "l-park-off": "RIGHT_PARK",
       "l-park-drag": "RIGHT_PARK"
     },

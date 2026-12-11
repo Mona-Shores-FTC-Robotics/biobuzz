@@ -26,7 +26,7 @@ import java.util.Map;
 
 /**
  * R-NoCross's INIT rows: its wait for TIP 2 ("waiting for TIP 2 until 20 s") and {@code if no TIP 2}:
- * WAIT FOR PARTNER (as drawn, the safe choice) stays at RIGHT_AUTO_HIVE watching for TIP 2 until 23 s,
+ * WAIT FOR PARTNER (as drawn, the safe choice) stays at RIGHT_AUTO_OFFSET watching for TIP 2 until 23 s,
  * fires if it comes, and parks; CROSS AND FIX IT drives the wall side to LEFT_AUTO_OFFSET and puts its
  * FLOWER load in the LEFT CELL if it is still up, then parks. Under the real guard
  * (parkAfterVolley, the registry's volley and grab marks). Every drive takes its exported time and

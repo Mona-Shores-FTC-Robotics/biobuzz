@@ -11,7 +11,7 @@
     {
       "id": "l-stage",
       "color": "#59a14f",
-      "name": "LEFT_START straight off the wall",
+      "name": "LEFT_START straight off the wall, still facing the HIVE",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
@@ -31,7 +31,7 @@
     {
       "id": "l-stage-turn",
       "color": "#59a14f",
-      "name": "turn in place to L_DRAG_STAGE, intake toward the human player",
+      "name": "TIP 1 seen: turn in place to L_DRAG_STAGE, intake toward the human player",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
@@ -197,7 +197,7 @@
     {
       "id": "l-turn",
       "color": "#59a14f",
-      "name": "turn in place at L_DRAG_STAGE onto the path under the HIVE",
+      "name": "turn in place at L_DRAG_STAGE onto the drive under the HIVE (its starting direction)",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
@@ -212,7 +212,7 @@
       "heading": {
         "type": "linear",
         "startDeg": 222,
-        "endDeg": 300
+        "endDeg": 305.2
       }
     },
     {
@@ -257,24 +257,7 @@
       ],
       "heading": {
         "type": "tangential",
-        "startDeg": 270,
-        "endDeg": 180,
-        "degrees": 0,
-        "reverse": false,
-        "piecewiseHeading": {
-          "segments": [
-            {
-              "startProgress": 0,
-              "endProgress": 1,
-              "interpolationType": "linear",
-              "reversed": false,
-              "parameters": {
-                "startDeg": 0,
-                "endDeg": 0
-              }
-            }
-          ]
-        }
+        "reverse": false
       }
     },
     {
@@ -348,42 +331,57 @@
       },
       "controlPoints": [
         {
-          "x": 60.793485566962126,
-          "y": 37.26915861971165
+          "x": 61.0,
+          "y": 35.0
         },
         {
-          "x": 60.5,
-          "y": 69.7
+          "x": 61.0,
+          "y": 70.0
         },
         {
-          "x": 60,
-          "y": 105.9
+          "x": 62.0,
+          "y": 100.0
         },
         {
-          "x": 63,
-          "y": 127.2
+          "x": 62.0,
+          "y": 118.0
         },
         {
-          "x": 26.543870246364104,
-          "y": 118.94061023667743
+          "x": 50.0,
+          "y": 122.0
+        },
+        {
+          "x": 30.0,
+          "y": 120.0
         }
       ],
       "heading": {
-        "type": "tangential",
-        "startDeg": 96,
-        "endDeg": 0,
-        "degrees": 0,
-        "reverse": false,
+        "type": "piecewise",
         "piecewiseHeading": {
           "segments": [
             {
               "startProgress": 0,
-              "endProgress": 1,
-              "interpolationType": "linear",
-              "reversed": false,
+              "endProgress": 0.7,
+              "interpolationType": "constant",
               "parameters": {
-                "startDeg": 0,
-                "endDeg": 0
+                "degrees": 90
+              }
+            },
+            {
+              "startProgress": 0.7,
+              "endProgress": 0.92,
+              "interpolationType": "linear",
+              "parameters": {
+                "startDeg": 90,
+                "endDeg": 180
+              }
+            },
+            {
+              "startProgress": 0.92,
+              "endProgress": 1,
+              "interpolationType": "constant",
+              "parameters": {
+                "degrees": 180
               }
             }
           ]
@@ -395,7 +393,7 @@
       "waitAfterMs": 0,
       "waitBeforeName": "",
       "waitAfterName": "",
-      "name": "RIGHT_50 park"
+      "name": "RIGHT_50 park: under the HIVE straight to LEFT_PARK"
     },
     {
       "id": "link-3",
@@ -414,35 +412,35 @@
     },
     {
       "kind": "atomic",
-      "id": "line-mxhz0sqe-26kxu1",
-      "endPoint": {
-        "x": 61.9,
-        "y": 131.2
-      },
-      "controlPoints": [],
-      "heading": {
-        "type": "constant",
-        "degrees": 90
-      },
-      "color": "#f28e2b",
-      "locked": false,
-      "waitBeforeMs": 0,
-      "waitAfterMs": 0,
-      "waitBeforeName": "",
-      "waitAfterName": "",
-      "name": "to LEFT_SWEEP"
-    },
-    {
-      "kind": "atomic",
-      "id": "line-mxhz2onl-ymxg1b",
+      "id": "l-right-park",
       "endPoint": {
         "x": 14.5,
         "y": 120
       },
       "controlPoints": [
         {
-          "x": 50,
-          "y": 126
+          "x": 61.0,
+          "y": 35.0
+        },
+        {
+          "x": 61.0,
+          "y": 70.0
+        },
+        {
+          "x": 62.0,
+          "y": 100.0
+        },
+        {
+          "x": 62.0,
+          "y": 118.0
+        },
+        {
+          "x": 50.0,
+          "y": 122.0
+        },
+        {
+          "x": 30.0,
+          "y": 120.0
         }
       ],
       "heading": {
@@ -451,15 +449,15 @@
           "segments": [
             {
               "startProgress": 0,
-              "endProgress": 0.3,
+              "endProgress": 0.7,
               "interpolationType": "constant",
               "parameters": {
                 "degrees": 90
               }
             },
             {
-              "startProgress": 0.3,
-              "endProgress": 0.6,
+              "startProgress": 0.7,
+              "endProgress": 0.92,
               "interpolationType": "linear",
               "parameters": {
                 "startDeg": 90,
@@ -467,7 +465,7 @@
               }
             },
             {
-              "startProgress": 0.6,
+              "startProgress": 0.92,
               "endProgress": 1,
               "interpolationType": "constant",
               "parameters": {
@@ -483,12 +481,27 @@
       "waitAfterMs": 0,
       "waitBeforeName": "",
       "waitAfterName": "",
-      "name": "to LEFT_PARK"
+      "name": "RIGHT_50 under the HIVE straight to LEFT_PARK"
+    },
+    {
+      "id": "link-4",
+      "name": "Link (never driven)",
+      "color": "#6b7280",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 58.5,
+        "y": 129.5
+      },
+      "controlPoints": [],
+      "heading": {
+        "type": "constant",
+        "degrees": 222
+      }
     },
     {
       "id": "l-stage-park",
       "color": "#59a14f",
-      "name": "L_DRAG_STAGE to LEFT_PARK",
+      "name": "L_DRAG_STAGE to LEFT_PARK, south of the SCORING FLOWER, nose first",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
@@ -501,14 +514,37 @@
       },
       "controlPoints": [
         {
-          "x": 40,
-          "y": 133
+          "x": 52,
+          "y": 118
+        },
+        {
+          "x": 30,
+          "y": 116
         }
       ],
       "heading": {
-        "type": "linear",
-        "startDeg": 222,
-        "endDeg": 180
+        "type": "piecewise",
+        "piecewiseHeading": {
+          "segments": [
+            {
+              "startProgress": 0,
+              "endProgress": 0.25,
+              "interpolationType": "linear",
+              "parameters": {
+                "startDeg": 222,
+                "endDeg": 180
+              }
+            },
+            {
+              "startProgress": 0.25,
+              "endProgress": 1,
+              "interpolationType": "constant",
+              "parameters": {
+                "degrees": 180
+              }
+            }
+          ]
+        }
       }
     }
   ],
@@ -725,11 +761,11 @@
     },
     {
       "kind": "path",
-      "lineId": "line-mxhz0sqe-26kxu1"
+      "lineId": "l-right-park"
     },
     {
       "kind": "path",
-      "lineId": "line-mxhz2onl-ymxg1b"
+      "lineId": "link-4"
     },
     {
       "kind": "path",
@@ -797,7 +833,10 @@
         "LaunchOne": 0.5,
         "SpinUp": 0.1,
         "PickFlower": 4,
-        "GardenGather": 5
+        "GardenGather": 5,
+        "LaunchOneAimed": 1.2,
+        "CatchNectar": 0.6,
+        "CallNectar": 0.1
       }
     },
     "points": {
@@ -836,11 +875,6 @@
         14.1,
         90
       ],
-      "LEFT_SWEEP": [
-        61.9,
-        131.2,
-        90
-      ],
       "LEFT_PARK": [
         14.5,
         120,
@@ -862,13 +896,12 @@
       "l-rescue-park": "LEFT_PARK",
       "l-wf": "WALL_FLOWER_STAGING",
       "l-wf-exit": "RIGHT_50",
-      "line-mxhz0sqe-26kxu1": "LEFT_SWEEP",
-      "line-mxhz2onl-ymxg1b": "LEFT_PARK",
       "line-mxhz2onn-vclz7p": "LEFT_PARK",
       "line-mxhz2onn-0e2swo": "LEFT_PARK",
       "l-stage": "L_DRAG_STAGE_OFF_WALL",
       "l-stage-park": "LEFT_PARK",
-      "l-stage-turn": "L_DRAG_STAGE"
+      "l-stage-turn": "L_DRAG_STAGE",
+      "l-right-park": "LEFT_PARK"
     },
     "cards": [
       {
@@ -883,26 +916,9 @@
         "park": false
       },
       {
-        "id": "L-settle",
-        "kind": "firstOf",
-        "label": "off the wall before the turn",
-        "rows": [
-          {
-            "afterMs": 1000,
-            "cards": []
-          }
-        ]
-      },
-      {
-        "id": "card-l-stage-turn",
-        "kind": "path",
-        "lineId": "l-stage-turn",
-        "park": false
-      },
-      {
         "id": "L-wait-left",
         "kind": "firstOf",
-        "label": "LEFT up before 10 s (TIP 1, seen from L_DRAG_STAGE), otherwise cross under the HIVE, fire at RIGHT, and park",
+        "label": "LEFT up before 10 s (TIP 1, seen facing the HIVE), otherwise cross under the HIVE, fire at RIGHT, and park",
         "rows": [
           {
             "afterMs": 10000,
@@ -949,6 +965,12 @@
                 "id": "L-call",
                 "kind": "action",
                 "name": "CallNectar"
+              },
+              {
+                "id": "card-l-stage-turn",
+                "kind": "path",
+                "lineId": "l-stage-turn",
+                "park": false
               },
               {
                 "id": "L-launch-preloads",
@@ -1024,10 +1046,10 @@
               {
                 "id": "L-wait-right",
                 "kind": "firstOf",
-                "label": "RIGHT up before 22 s, otherwise park, then fire at LEFT from the park if it is up",
+                "label": "RIGHT up before 23 s, otherwise park, then fire at LEFT from the park if it is up",
                 "rows": [
                   {
-                    "afterMs": 22000,
+                    "afterMs": 23000,
                     "matchClock": true,
                     "cards": [
                       {
@@ -1075,15 +1097,9 @@
                         "timeoutS": 1
                       },
                       {
-                        "id": "c-mxhz0sqe-tzj9s",
-                        "kind": "path",
-                        "lineId": "line-mxhz0sqe-26kxu1",
-                        "park": false
-                      },
-                      {
                         "id": "c-mxhz2onl-q058x",
                         "kind": "path",
-                        "lineId": "line-mxhz2onl-ymxg1b",
+                        "lineId": "l-right-park",
                         "park": true
                       },
                       {
@@ -1124,7 +1140,8 @@
     "linkPaths": [
       "link-1",
       "link-2",
-      "link-3"
+      "link-3",
+      "link-4"
     ],
     "parkFrom": {
       "card-l-rescue": "l-rescue-park",

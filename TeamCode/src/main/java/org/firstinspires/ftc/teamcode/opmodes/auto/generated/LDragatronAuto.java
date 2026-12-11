@@ -53,15 +53,16 @@ public final class LDragatronAuto {
         Pose rightAutoFixTip = p.of(55.3, 25.7, 90);
         Pose wallFlowerStaging = p.of(23.1, 47.2, 180);
         Pose right50 = p.of(59.9, 14.1, 90);
-        Pose leftSweep = p.of(61.9, 131.2, 90);
         Pose leftPark = p.of(14.5, 120, 0);
         Pose lDragStage = p.of(58.5, 129.5, 222);
         Pose lDragStageOffWall = p.of(58.5, 129.7, 270);
 
         // Other poses the paths need (control points, unnamed endpoints).
-        Pose lDragStageToLeftParkStart = p.of(58.5, 129.7, 222);
-        Pose lDragStageToLeftPark = p.of(14.5, 120, 180);
-        Pose lDragStageToLeftParkControl1 = p.of(40, 133, 0);
+        Pose lDragStageToLeftParkSouthOfTheScoringFlowerNoseFirstControl1 = p.of(52, 118, 0);
+        Pose lDragStageToLeftParkSouthOfTheScoringFlowerNoseFirstControl2 = p.of(30, 116, 0);
+        Pose lDragStageToLeftParkSouthOfTheScoringFlowerNoseFirstSegment1Start = p.of(14.5, 120, 222);
+        Pose lDragStageToLeftParkSouthOfTheScoringFlowerNoseFirstSegment1End = p.of(14.5, 120, 180);
+        Pose lDragStageToLeftParkSouthOfTheScoringFlowerNoseFirstSegment2Heading = p.of(14.5, 120, 180);
         Pose underTheHiveToRightAutoFixTipControl1 = p.of(59, 101.6, 0);
         Pose underTheHiveToRightAutoFixTipControl2 = p.of(65, 72, 0);
         Pose underTheHiveToRightAutoFixTipControl3 = p.of(58.5, 38, 0);
@@ -76,7 +77,7 @@ public final class LDragatronAuto {
         Pose rescueParkToLeftAutoParkSegment2Start = p.of(14.5, 120, 90);
         Pose rescueParkToLeftAutoParkSegment2End = p.of(14.5, 120, 180);
         Pose rescueParkToLeftAutoParkSegment3Heading = p.of(14.5, 120, 180);
-        Pose turnInPlaceAtLDragStageOntoThePathUnderTheHive = p.of(58.7, 129.5, 300);
+        Pose turnInPlaceAtLDragStageOntoTheDriveUnderTheHiveItsStartingDirection = p.of(58.7, 129.5, 305.2);
         Pose lDragStageUnderTheHiveToWallFlowerStagingControl1 = p.of(64, 122, 0);
         Pose lDragStageUnderTheHiveToWallFlowerStagingControl2 = p.of(62, 100, 0);
         Pose lDragStageUnderTheHiveToWallFlowerStagingControl3 = p.of(61.3, 68.7, 0);
@@ -84,39 +85,45 @@ public final class LDragatronAuto {
         Pose lDragStageUnderTheHiveToWallFlowerStagingControl5 = p.of(49.0493, 30.0254, 0);
         Pose lDragStageUnderTheHiveToWallFlowerStagingControl6 = p.of(36.4238, 47.3085, 0);
         Pose toRight50Control1 = p.of(36, 30, 0);
-        Pose right50ParkControl1 = p.of(60.7935, 37.2692, 0);
-        Pose right50ParkControl2 = p.of(60.5, 69.7, 0);
-        Pose right50ParkControl3 = p.of(60, 105.9, 0);
-        Pose right50ParkControl4 = p.of(63, 127.2, 0);
-        Pose right50ParkControl5 = p.of(26.5439, 118.9406, 0);
-        Pose toLeftParkControl1 = p.of(50, 126, 0);
-        Pose toLeftParkSegment1Heading = p.of(14.5, 120, 90);
-        Pose toLeftParkSegment2Start = p.of(14.5, 120, 90);
-        Pose toLeftParkSegment2End = p.of(14.5, 120, 180);
-        Pose toLeftParkSegment3Heading = p.of(14.5, 120, 180);
+        Pose right50ParkUnderTheHiveStraightToLeftParkControl1 = p.of(61, 35, 0);
+        Pose right50ParkUnderTheHiveStraightToLeftParkControl2 = p.of(61, 70, 0);
+        Pose right50ParkUnderTheHiveStraightToLeftParkControl3 = p.of(62, 100, 0);
+        Pose right50ParkUnderTheHiveStraightToLeftParkControl4 = p.of(62, 118, 0);
+        Pose right50ParkUnderTheHiveStraightToLeftParkControl5 = p.of(50, 122, 0);
+        Pose right50ParkUnderTheHiveStraightToLeftParkControl6 = p.of(30, 120, 0);
+        Pose right50ParkUnderTheHiveStraightToLeftParkSegment1Heading = p.of(14.5, 120, 90);
+        Pose right50ParkUnderTheHiveStraightToLeftParkSegment2Start = p.of(14.5, 120, 90);
+        Pose right50ParkUnderTheHiveStraightToLeftParkSegment2End = p.of(14.5, 120, 180);
+        Pose right50ParkUnderTheHiveStraightToLeftParkSegment3Heading = p.of(14.5, 120, 180);
+        Pose right50UnderTheHiveStraightToLeftParkControl1 = p.of(61, 35, 0);
+        Pose right50UnderTheHiveStraightToLeftParkControl2 = p.of(61, 70, 0);
+        Pose right50UnderTheHiveStraightToLeftParkControl3 = p.of(62, 100, 0);
+        Pose right50UnderTheHiveStraightToLeftParkControl4 = p.of(62, 118, 0);
+        Pose right50UnderTheHiveStraightToLeftParkControl5 = p.of(50, 122, 0);
+        Pose right50UnderTheHiveStraightToLeftParkControl6 = p.of(30, 120, 0);
+        Pose right50UnderTheHiveStraightToLeftParkSegment1Heading = p.of(14.5, 120, 90);
+        Pose right50UnderTheHiveStraightToLeftParkSegment2Start = p.of(14.5, 120, 90);
+        Pose right50UnderTheHiveStraightToLeftParkSegment2End = p.of(14.5, 120, 180);
+        Pose right50UnderTheHiveStraightToLeftParkSegment3Heading = p.of(14.5, 120, 180);
 
         // Paths, written as the stock Visualizer export writes them.
-        Path leftStartStraightOffTheWall = Paths.line(leftStart, lDragStageOffWall).constant(lDragStageOffWall);
-        Path lDragStageToLeftParkPath = Paths.curve(lDragStageToLeftParkStart, lDragStageToLeftParkControl1, lDragStageToLeftPark).linear(lDragStageToLeftParkStart, lDragStageToLeftPark);
-        Path turnInPlaceToLDragStageIntakeTowardTheHumanPlayer = Paths.line(lDragStageOffWall, lDragStage).linear(lDragStageOffWall, lDragStage);
-        Path underTheHiveToRightAutoFixTip = Paths.curve(lDragStage, underTheHiveToRightAutoFixTipControl1, underTheHiveToRightAutoFixTipControl2, underTheHiveToRightAutoFixTipControl3, rightAutoFixTip).heading(Interpolator.piecewise().until(0.79, Interpolator.constant(underTheHiveToRightAutoFixTipSegment1Heading)).until(0.885, Interpolator.linear(underTheHiveToRightAutoFixTipSegment2Start, rightAutoFixTip)).until(1, Interpolator.constant(rightAutoFixTip)));
+        Path leftStartStraightOffTheWallStillFacingTheHive = Paths.line(leftStart, lDragStageOffWall).constant(lDragStageOffWall);
+        Path lDragStageToLeftParkSouthOfTheScoringFlowerNoseFirst = Paths.curve(lDragStageOffWall, lDragStageToLeftParkSouthOfTheScoringFlowerNoseFirstControl1, lDragStageToLeftParkSouthOfTheScoringFlowerNoseFirstControl2, leftPark).heading(Interpolator.piecewise().until(0.25, Interpolator.linear(lDragStageToLeftParkSouthOfTheScoringFlowerNoseFirstSegment1Start, lDragStageToLeftParkSouthOfTheScoringFlowerNoseFirstSegment1End)).until(1, Interpolator.constant(lDragStageToLeftParkSouthOfTheScoringFlowerNoseFirstSegment2Heading)));
+        Path underTheHiveToRightAutoFixTip = Paths.curve(lDragStageOffWall, underTheHiveToRightAutoFixTipControl1, underTheHiveToRightAutoFixTipControl2, underTheHiveToRightAutoFixTipControl3, rightAutoFixTip).heading(Interpolator.piecewise().until(0.79, Interpolator.constant(underTheHiveToRightAutoFixTipSegment1Heading)).until(0.885, Interpolator.linear(underTheHiveToRightAutoFixTipSegment2Start, rightAutoFixTip)).until(1, Interpolator.constant(rightAutoFixTip)));
         Path rescueParkToLeftAutoPark = Paths.curve(rightAutoFixTip, rescueParkToLeftAutoParkControl1, rescueParkToLeftAutoParkControl2, rescueParkToLeftAutoParkControl3, rescueParkToLeftAutoParkControl4, rescueParkToLeftAutoParkControl5, leftPark).heading(Interpolator.piecewise().until(0.62, Interpolator.constant(rescueParkToLeftAutoParkSegment1Heading)).until(0.86, Interpolator.linear(rescueParkToLeftAutoParkSegment2Start, rescueParkToLeftAutoParkSegment2End)).until(1, Interpolator.constant(rescueParkToLeftAutoParkSegment3Heading)));
-        Path turnInPlaceAtLDragStageOntoThePathUnderTheHivePath = Paths.line(lDragStage, turnInPlaceAtLDragStageOntoThePathUnderTheHive).linear(lDragStage, turnInPlaceAtLDragStageOntoThePathUnderTheHive);
-        Path lDragStageUnderTheHiveToWallFlowerStaging = Paths.curve(turnInPlaceAtLDragStageOntoThePathUnderTheHive, lDragStageUnderTheHiveToWallFlowerStagingControl1, lDragStageUnderTheHiveToWallFlowerStagingControl2, lDragStageUnderTheHiveToWallFlowerStagingControl3, lDragStageUnderTheHiveToWallFlowerStagingControl4, lDragStageUnderTheHiveToWallFlowerStagingControl5, lDragStageUnderTheHiveToWallFlowerStagingControl6, wallFlowerStaging).tangent();
+        Path tip1SeenTurnInPlaceToLDragStageIntakeTowardTheHumanPlayer = Paths.line(lDragStageOffWall, lDragStage).linear(lDragStageOffWall, lDragStage);
+        Path turnInPlaceAtLDragStageOntoTheDriveUnderTheHiveItsStartingDirectionPath = Paths.line(lDragStage, turnInPlaceAtLDragStageOntoTheDriveUnderTheHiveItsStartingDirection).linear(lDragStage, turnInPlaceAtLDragStageOntoTheDriveUnderTheHiveItsStartingDirection);
+        Path lDragStageUnderTheHiveToWallFlowerStaging = Paths.curve(turnInPlaceAtLDragStageOntoTheDriveUnderTheHiveItsStartingDirection, lDragStageUnderTheHiveToWallFlowerStagingControl1, lDragStageUnderTheHiveToWallFlowerStagingControl2, lDragStageUnderTheHiveToWallFlowerStagingControl3, lDragStageUnderTheHiveToWallFlowerStagingControl4, lDragStageUnderTheHiveToWallFlowerStagingControl5, lDragStageUnderTheHiveToWallFlowerStagingControl6, wallFlowerStaging).tangent();
         Path wallFlowerStagingPark = Paths.line(wallFlowerStaging, leftPark).linear(wallFlowerStaging, leftPark);
         Path toRight50 = Paths.curve(wallFlowerStaging, toRight50Control1, right50).linear(wallFlowerStaging, right50);
-        Path right50Park = Paths.curve(right50, right50ParkControl1, right50ParkControl2, right50ParkControl3, right50ParkControl4, right50ParkControl5, leftPark).tangent();
-        Path toLeftSweep = Paths.line(right50, leftSweep).constant(leftSweep);
-        Path toLeftPark = Paths.curve(leftSweep, toLeftParkControl1, leftPark).heading(Interpolator.piecewise().until(0.3, Interpolator.constant(toLeftParkSegment1Heading)).until(0.6, Interpolator.linear(toLeftParkSegment2Start, toLeftParkSegment2End)).until(1, Interpolator.constant(toLeftParkSegment3Heading)));
+        Path right50ParkUnderTheHiveStraightToLeftPark = Paths.curve(right50, right50ParkUnderTheHiveStraightToLeftParkControl1, right50ParkUnderTheHiveStraightToLeftParkControl2, right50ParkUnderTheHiveStraightToLeftParkControl3, right50ParkUnderTheHiveStraightToLeftParkControl4, right50ParkUnderTheHiveStraightToLeftParkControl5, right50ParkUnderTheHiveStraightToLeftParkControl6, leftPark).heading(Interpolator.piecewise().until(0.7, Interpolator.constant(right50ParkUnderTheHiveStraightToLeftParkSegment1Heading)).until(0.92, Interpolator.linear(right50ParkUnderTheHiveStraightToLeftParkSegment2Start, right50ParkUnderTheHiveStraightToLeftParkSegment2End)).until(1, Interpolator.constant(right50ParkUnderTheHiveStraightToLeftParkSegment3Heading)));
+        Path right50UnderTheHiveStraightToLeftPark = Paths.curve(right50, right50UnderTheHiveStraightToLeftParkControl1, right50UnderTheHiveStraightToLeftParkControl2, right50UnderTheHiveStraightToLeftParkControl3, right50UnderTheHiveStraightToLeftParkControl4, right50UnderTheHiveStraightToLeftParkControl5, right50UnderTheHiveStraightToLeftParkControl6, leftPark).heading(Interpolator.piecewise().until(0.7, Interpolator.constant(right50UnderTheHiveStraightToLeftParkSegment1Heading)).until(0.92, Interpolator.linear(right50UnderTheHiveStraightToLeftParkSegment2Start, right50UnderTheHiveStraightToLeftParkSegment2End)).until(1, Interpolator.constant(right50UnderTheHiveStraightToLeftParkSegment3Heading)));
 
         return kit.sequence(
-                kit.guarded("Auto", lDragStageToLeftParkPath, 2,
+                kit.guarded("Auto", lDragStageToLeftParkSouthOfTheScoringFlowerNoseFirst, 2,
                         kit.command("SpinUp"),
-                        kit.path("LEFT_START straight off the wall", leftStartStraightOffTheWall, 0.7, lDragStageToLeftParkPath, 2),
-                        kit.firstOf("off the wall before the turn",
-                                kit.afterMs(1000)),
-                        kit.path("turn in place to L_DRAG_STAGE, intake toward the human player", turnInPlaceToLDragStageIntakeTowardTheHumanPlayer, 0.3, lDragStageToLeftParkPath, 2),
-                        kit.firstOf("LEFT up before 10 s (TIP 1, seen from L_DRAG_STAGE), otherwise cross under the HIVE, fire at RIGHT, and park",
+                        kit.path("LEFT_START straight off the wall, still facing the HIVE", leftStartStraightOffTheWallStillFacingTheHive, 0.7, lDragStageToLeftParkSouthOfTheScoringFlowerNoseFirst, 2),
+                        kit.firstOf("LEFT up before 10 s (TIP 1, seen facing the HIVE), otherwise cross under the HIVE, fire at RIGHT, and park",
                                 kit.atMatchSeconds(10).then(
                                         kit.guarded("Timed out", rescueParkToLeftAutoPark, 3.7,
                                                 kit.path("under the HIVE to RIGHT_AUTO_FIX_TIP", underTheHiveToRightAutoFixTip, 3.8, rescueParkToLeftAutoPark, 3.7),
@@ -125,8 +132,9 @@ public final class LDragatronAuto {
                                                         kit.atMatchSeconds(20)),
                                                 kit.path("rescue park to LEFT_AUTO_PARK", rescueParkToLeftAutoPark, 3.7))),
                                 kit.when("LeftCellUp").then(
-                                        kit.guarded("If LeftCellUp", right50Park, 3.8,
+                                        kit.guarded("If LeftCellUp", right50ParkUnderTheHiveStraightToLeftPark, 3.8,
                                                 kit.command("CallNectar"),
+                                                kit.path("TIP 1 seen: turn in place to L_DRAG_STAGE, intake toward the human player", tip1SeenTurnInPlaceToLDragStageIntakeTowardTheHumanPlayer, 0.3, lDragStageToLeftParkSouthOfTheScoringFlowerNoseFirst, 2),
                                                 kit.commandAwayFromPark("LaunchAllAimed"),
                                                 kit.firstOf("NECTAR in? (rolled as TIP 1 comes, at most 2 s)", kit.command("CatchNectar"),
                                                         kit.when("NectarIn").then(
@@ -135,23 +143,22 @@ public final class LDragatronAuto {
                                                                                 kit.command("LaunchOneAimed")),
                                                                         kit.afterMs(750))),
                                                         kit.afterMs(2000)),
-                                                kit.path("turn in place at L_DRAG_STAGE onto the path under the HIVE", turnInPlaceAtLDragStageOntoThePathUnderTheHivePath, 0.5),
+                                                kit.path("turn in place at L_DRAG_STAGE onto the drive under the HIVE (its starting direction)", turnInPlaceAtLDragStageOntoTheDriveUnderTheHiveItsStartingDirectionPath, 0.5),
                                                 kit.path("L_DRAG_STAGE under the HIVE to WALL_FLOWER_STAGING", lDragStageUnderTheHiveToWallFlowerStaging, 3.8, wallFlowerStagingPark, 2.5),
                                                 kit.command("PickFlower", 4.5),
-                                                kit.path("to RIGHT_50", toRight50, 2, right50Park, 3.8),
-                                                kit.firstOf("RIGHT up before 22 s, otherwise park, then fire at LEFT from the park if it is up",
-                                                        kit.atMatchSeconds(22).then(
-                                                                kit.guarded("Timed out", right50Park, 3.8,
-                                                                        kit.path("RIGHT_50 park", right50Park, 3.8),
+                                                kit.path("to RIGHT_50", toRight50, 2, right50ParkUnderTheHiveStraightToLeftPark, 3.8),
+                                                kit.firstOf("RIGHT up before 23 s, otherwise park, then fire at LEFT from the park if it is up",
+                                                        kit.atMatchSeconds(23).then(
+                                                                kit.guarded("Timed out", right50ParkUnderTheHiveStraightToLeftPark, 3.8,
+                                                                        kit.path("RIGHT_50 park: under the HIVE straight to LEFT_PARK", right50ParkUnderTheHiveStraightToLeftPark, 3.8),
                                                                         kit.firstOf("LEFT up before 27.5 s, otherwise stay parked",
                                                                                 kit.atMatchSeconds(27.5),
                                                                                 kit.when("LeftCellUp").then(
                                                                                         kit.command("LaunchAllAimed", 4))))),
                                                         kit.when("RightCellUp").then(
-                                                                kit.guarded("If RightCellUp", toLeftPark, 2.2,
+                                                                kit.guarded("If RightCellUp", right50UnderTheHiveStraightToLeftPark, 3.8,
                                                                         kit.command("LaunchAll", 1),
-                                                                        kit.path("to LEFT_SWEEP", toLeftSweep, 3.4),
-                                                                        kit.path("to LEFT_PARK", toLeftPark, 2.2),
+                                                                        kit.path("RIGHT_50 under the HIVE straight to LEFT_PARK", right50UnderTheHiveStraightToLeftPark, 3.8),
                                                                         kit.firstOf("LEFT up before 27.5 s, otherwise stay parked",
                                                                                 kit.atMatchSeconds(27.5),
                                                                                 kit.when("LeftCellUp").then(
