@@ -328,7 +328,7 @@ public final class FlowerPicker extends GrabRoutine {
         public double fastDwellMs = 600;
         /**
          * The same in an Auto's pick, ms, in place of {@link #fastDwellMs}; 0 or NaN uses {@link #fastDwellMs}, and the
-         * button's pick never reads this. 1400 with {@link FastPlus#autoPushAgainBelowPieces} 1 (mentor, 9 Dec 2026):
+         * button's pick never reads this. 1400 with {@link FastPlus#autoPushAgainBelowPieces} 1 (mentor, 9 Dec 2026; 3 from 10 Dec 2026):
          * one longer stay in place of a push, a back-off and a push again. At 600 the Auto asked for its push again
          * 0.6 s after contact, while a FLOWER takes 1.2 to 1.8 s to empty, so 45 of 48 logged Auto picks pushed twice
          * (7-9 Dec, both robots) and the second push added about 0.4 pieces. On 20245 on 9 Dec evening four WALL FLOWER
@@ -387,9 +387,12 @@ public final class FlowerPicker extends GrabRoutine {
          * sensor and the lane is not full. 4 (mentor, 6 Dec 2026: 20245's R-Solo WALL FLOWER picks took 1 and 2,
          * each one push and back out, and 20245's entrance sensor never calls full with 4 in, so the lane count of
          * arrivals is what stops it). 1 is the button's rule, a second push only when nothing came in: an Auto's too
-         * from 9 Dec 2026 (mentor), with the longer stay of {@link Fast#autoFastDwellMs}.
+         * from 9 Dec 2026 (mentor), with the longer stay of {@link Fast#autoFastDwellMs}. 3 from 10 Dec 2026 (mentor):
+         * with 1, 20245's Auto picks of 9 Dec evening were 0.5 s quicker (median 2.7 s, 3.2 before) but brought about
+         * 2.0 pieces against 2.5, and 4 of 11 brought 0 or 1; a pick that brought 1 never pushed again. So a pick with
+         * 0 to 2 in pushes again, after the same longer stay.
          */
-        public int autoPushAgainBelowPieces = 1;
+        public int autoPushAgainBelowPieces = 3;
     }
 
     /** See {@link FastPlus}. */
