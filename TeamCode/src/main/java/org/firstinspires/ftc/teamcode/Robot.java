@@ -226,7 +226,7 @@ public class Robot {
      */
     /**
      * What the lane holds apart from the throat, for judging a feed ({@link FeedWatch}): a piece
-     * if the lane beam is broken, one is under the entrance sensor, or the lane tracker counts one
+     * if the lane beam or the intake's back beam is broken, one is under the entrance sensor, or the lane tracker counts one
      * (it loses one per ball the throat beam sees); none otherwise.
      *
      * <p>With the beam behind the gate ({@code BeamBreakSubsystem.throatBehindGate}) the lane count is left
@@ -241,13 +241,33 @@ public class Robot {
 
     FeedWatch.Lane laneHolds(long nowNs) {
         BeamBreak lane = beams.lane();
-        if (lane != null && lane.blocked()) return FeedWatch.Lane.HOLDS;
-        if (colorSensor.lane().present()) return FeedWatch.Lane.HOLDS;
-        if (BeamBreakSubsystem.throatBehindGate && beams.throatPresent()) {
-            return entranceQuiet(nowNs) ? FeedWatch.Lane.EMPTY : FeedWatch.Lane.HOLDS;
-        }
-        if (colorSensor.lane().count() > 0) return FeedWatch.Lane.HOLDS;
-        return FeedWatch.Lane.EMPTY;
+        BeamBreak back = beams.intakeBack();
+        boolean behindGate = BeamBreakSubsystem.throatBehindGate && beams.throatPresent();
+        return laneHolds(
+                lane != null && lane.blocked(),
+                back != null && back.blocked(),
+                colorSensor.lane().present(),
+                behindGate,
+                behindGate && entranceQuiet(nowNs),
+                colorSensor.lane().count());
+    }
+
+    /**
+     * {@link #laneHolds()} on plain values. A ball in the intake's back beam is the lane holding, whatever the
+     * entrance sensor says: preloads never pass the entrance sensor, so on 11 Dec 2026 three of 20245's R-Solo
+     * first volleys (11:33, 16:16, 16:46) ended "nothing at the gate 0.7 s" after one ball, with the next ball
+     * waiting in the back beam the whole time.
+     */
+    static FeedWatch.Lane laneHolds(
+            boolean laneBeamBlocked,
+            boolean backBeamBlocked,
+            boolean entrancePresent,
+            boolean gateBeamBehindGate,
+            boolean entranceQuiet,
+            int laneCount) {
+        if (laneBeamBlocked || backBeamBlocked || entrancePresent) return FeedWatch.Lane.HOLDS;
+        if (gateBeamBehindGate) return entranceQuiet ? FeedWatch.Lane.EMPTY : FeedWatch.Lane.HOLDS;
+        return laneCount > 0 ? FeedWatch.Lane.HOLDS : FeedWatch.Lane.EMPTY;
     }
 
     /** When the entrance colour sensor last saw a piece, System.nanoTime; never yet: Long.MIN_VALUE. */
