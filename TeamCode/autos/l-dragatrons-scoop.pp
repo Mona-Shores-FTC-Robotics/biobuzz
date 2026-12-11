@@ -79,11 +79,11 @@
       },
       "controlPoints": [
         {
-          "x": 61,
-          "y": 118
+          "x": 64,
+          "y": 122
         },
         {
-          "x": 60.5,
+          "x": 62,
           "y": 100
         },
         {
@@ -172,14 +172,14 @@
       "kind": "atomic",
       "id": "ls-to-look",
       "endPoint": {
-        "x": 34.0,
-        "y": 19.0
+        "x": 51.0,
+        "y": 23.5
       },
       "controlPoints": [],
       "heading": {
         "type": "linear",
         "startDeg": 180,
-        "endDeg": 61.5
+        "endDeg": 83.0
       },
       "color": "#b07aa1",
       "locked": false,
@@ -187,20 +187,20 @@
       "waitAfterMs": 0,
       "waitBeforeName": "",
       "waitAfterName": "",
-      "name": "L_SCOOP_SWEEP_END up-left to L_SCOOP_LOOK, facing the CELL (is RIGHT up?)"
+      "name": "L_SCOOP_SWEEP_END up-right to L_SCOOP_LOOK on the third tile, facing the CELL (is RIGHT up?)"
     },
     {
       "kind": "atomic",
       "id": "ls-turn-catch",
       "endPoint": {
-        "x": 34.0,
-        "y": 18.8
+        "x": 51.0,
+        "y": 23.3
       },
       "controlPoints": [],
       "heading": {
         "type": "linear",
-        "startDeg": 61.5,
-        "endDeg": 109.2
+        "startDeg": 83.0,
+        "endDeg": 119.8
       },
       "color": "#b07aa1",
       "locked": false,
@@ -219,13 +219,13 @@
       },
       "controlPoints": [
         {
-          "x": 56,
-          "y": 24
+          "x": 59,
+          "y": 27
         }
       ],
       "heading": {
         "type": "linear",
-        "startDeg": 109.2,
+        "startDeg": 119.8,
         "endDeg": 90
       },
       "color": "#b07aa1",
@@ -321,13 +321,13 @@
       "color": "#6b7280",
       "kind": "atomic",
       "endPoint": {
-        "x": 34.0,
-        "y": 19.0
+        "x": 51.0,
+        "y": 23.5
       },
       "controlPoints": [],
       "heading": {
         "type": "constant",
-        "degrees": 61.5
+        "degrees": 83.0
       }
     },
     {
@@ -339,13 +339,13 @@
       },
       "controlPoints": [
         {
-          "x": 56,
-          "y": 24
+          "x": 59,
+          "y": 27
         }
       ],
       "heading": {
         "type": "linear",
-        "startDeg": 61.5,
+        "startDeg": 83.0,
         "endDeg": 90
       },
       "color": "#b07aa1",
@@ -843,14 +843,14 @@
         180
       ],
       "L_SCOOP_LOOK": [
-        34.0,
-        19.0,
-        61.5
+        51.0,
+        23.5,
+        83.0
       ],
       "L_SCOOP_CATCH": [
-        34.0,
-        18.8,
-        109.2
+        51.0,
+        23.3,
+        119.8
       ],
       "L_SCOOP_TURNED": [
         57.8,

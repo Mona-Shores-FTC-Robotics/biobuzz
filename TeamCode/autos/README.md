@@ -52,7 +52,8 @@ HIVE, and either picks the WALL FLOWER, calls NECTAR 2 as it leaves, stops at `L
 y 14: mentor, 10 Dec 2026), and when RIGHT is up before 23 s turns its intake at the human player's release (`L_DRAG_CATCH`), fires
 at RIGHT, holds for NECTAR 2 until 24 s and fires it at RIGHT (else it parks and fires at LEFT from the park), parking under the HIVE
 straight to `LEFT_PARK` (WallFlower; the roll is about 7 ft and must be a firm one, about 40 in/s, to arrive after the volley), or sweeps TIP 1's spill along the audience wall
-(Scoop: one jut down-left along the wall, one up-left to `L_SCOOP_LOOK` (34, 19), then its volley at RIGHT). If TIP 1 has not come by 10 s, L crosses under the HIVE and fires at RIGHT from `RIGHT_AUTO_FIX_TIP`. Volleys go before
+(Scoop: one jut down-left along the wall, then up-right to `L_SCOOP_LOOK` (51, 23.5) on the third tile, clear of R's RIGHT shot
+from (28, 24), then its volley and NECTAR 2 at RIGHT). If TIP 1 has not come by 10 s, L crosses under the HIVE and fires at RIGHT from `RIGHT_AUTO_FIX_TIP`. Volleys go before
 the park (mentor, 10 Dec 2026: rather give up the park than the volley). Preview with all TIPs: 3 TIPs, no contact, both parked
 (Scoop at 29.2 s). Java simulator, 20 runs beside WallFlower (NECTAR 2 rolled at 40 in/s): mean 65, 3 TIPs in 9, both parked 20/20, NECTAR 2 caught
 and fired in 6 of the 12 runs that go to RIGHT.
