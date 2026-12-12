@@ -1,0 +1,33 @@
+{
+ "event": "USMINWCMP",
+ "files": [
+  {
+   "file": "USMINWCMP_Q-13_20245.mp4",
+   "match": "Q-13",
+   "team": 20245,
+   "alliance": "Blue",
+   "url": "https://www.youtube.com/watch?v=4L5qX1V4OYk",
+   "from": 15578.51,
+   "how": "clock"
+  },
+  {
+   "file": "USMINWCMP_Q-2_20245.mp4",
+   "match": "Q-2",
+   "team": 20245,
+   "alliance": "Red",
+   "url": "https://www.youtube.com/watch?v=4L5qX1V4OYk",
+   "from": 11521.97,
+   "how": "clock"
+  },
+  {
+   "file": "USMINWCMP_Q-9_19429.mp4",
+   "match": "Q-9",
+   "team": 19429,
+   "alliance": "Blue",
+   "url": "https://www.youtube.com/watch?v=_XkipkJ4F9A",
+   "from": 15607.71,
+   "how": "clock"
+  }
+ ],
+ "missing": []
+}
