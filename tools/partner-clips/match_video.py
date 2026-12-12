@@ -101,6 +101,7 @@ def main():
     ap.add_argument('--team', type=int, help='only this team')
     ap.add_argument('--cookies', help="yt-dlp --cookies-from-browser, e.g. 'edge' or 'chrome'")
     ap.add_argument('--fix', action='append', default=[], help='"MC Q-13=h:mm:ss": AUTO start in the stream, by hand')
+    ap.add_argument('--clock', action='store_true', help='skip the scoreboard-hand search: place every match by the FTCScout clock, with wider margins')
     ap.add_argument('--again', action='store_true', help='cut files that exist again')
     ap.add_argument('--no-push', action='store_true')
     a = ap.parse_args()
@@ -139,7 +140,7 @@ def main():
                 info = streams.info(url)
                 C.say('  stream %s "%s"' % (url, info.get('title')))
                 fixes = {C.mkey(code, k.split(' ', 1)[1]): C.parse_hms(v) for k, v in fixes_in.items() if k.split(' ')[0] == short}
-                found = C.locate(streams, code, url, [r['match'] for r in todo], rows, fixes, C.say)
+                found = {} if a.clock else C.locate(streams, code, url, [r['match'] for r in todo], rows, fixes, C.say)
             except (RuntimeError, SystemExit) as err:
                 C.say('  %s: %s' % (url, str(err)[-400:]))
                 index['missing'] = [x for x in index['missing'] if x.get('stream') != url] + \
