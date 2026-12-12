@@ -109,17 +109,36 @@ public abstract class BuiltAuto extends RobotOpMode {
     /**
      * Whether this Auto runs the endgame guard: the shared practice switch above, unless an OpMode overrides this to
      * run without it whatever the switch says (R-Solo-Scoop, to try its whole plan; mentor, 9 Dec 2026; L-DragatronWallFlower,
-     * a TIP before the park; mentor, 12 Dec 2026). The shared
+     * pieces first for playoffs, {@link #piecesFirst()}; mentor, 12 Dec 2026). The shared
      * switch is never written, so the next Auto has its guard.
      */
     protected boolean guarded() {
         return endgameGuard;
     }
 
+    /**
+     * Whether this Auto's OpMode runs without the guard as its match plan, not as practice: pieces in before the
+     * park, for a playoff match, where no ranking point rides on the park (L-DragatronWallFlower; mentor, 12 Dec
+     * 2026). The Driver Station then says so as plain status, never as a fault.
+     */
+    protected boolean piecesFirst() {
+        return false;
+    }
+
     /** What the Driver Station says while the guard is off: how to get it back. */
     private String guardOffNote() {
         return endgameGuard ? "practice only: no park for time. This Auto's OpMode always runs without the guard"
                 : "practice only: no park for time. Panels → BuiltAuto.endgameGuard to turn it back on";
+    }
+
+    /** The Driver Station's line while the guard is off: a fault in practice, plain status for a pieces-first Auto. */
+    private void showGuardOff() {
+        if (guarded()) return;
+        if (piecesFirst()) {
+            display.status("Endgame", Display.Level.OK, "PIECES FIRST: no park for time, only the drawn parks");
+        } else {
+            display.status("Endgame guard OFF", Display.Level.FAULT, guardOffNote());
+        }
     }
 
 
@@ -276,9 +295,7 @@ public abstract class BuiltAuto extends RobotOpMode {
         }
         options.update(gamepad1.dpad_left, gamepad1.dpad_right, gamepad1.dpad_up, gamepad1.dpad_down);
         options.describe(display);
-        if (!guarded()) {
-            display.status("Endgame guard OFF", Display.Level.FAULT, guardOffNote());
-        }
+        showGuardOff();
         if (!placeholders.isEmpty()) {
             display.status("Placeholders", Display.Level.WARN, String.join(", ", placeholders)
                     + ": no mechanism yet, so these waits run to their limits");
@@ -354,7 +371,10 @@ public abstract class BuiltAuto extends RobotOpMode {
                 .watchPaths(both(pathLog, settle))
                 .picks(options)
                 .guard(guarded());
-        if (!guarded()) log.event("Endgame guard OFF (practice): every card runs, no park for time");
+        if (!guarded()) {
+            log.event(piecesFirst() ? "Endgame guard off (pieces first): every card runs, no park for time"
+                    : "Endgame guard OFF (practice): every card runs, no park for time");
+        }
         Command auto = build.apply(kit, rotated);
         pathLog.plan(kit.paths());
         auto.schedule();
@@ -380,9 +400,7 @@ public abstract class BuiltAuto extends RobotOpMode {
             return;
         }
         settle.update();
-        if (!guarded()) {
-            display.status("Endgame guard OFF", Display.Level.FAULT, guardOffNote());
-        }
+        showGuardOff();
         recordShot();
         if (volleys.volleys() > 0) {
             display.line(volleys.summary());
