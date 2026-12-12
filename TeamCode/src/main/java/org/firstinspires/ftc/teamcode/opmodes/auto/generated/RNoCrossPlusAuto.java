@@ -21,10 +21,10 @@ public final class RNoCrossPlusAuto {
     public static final String SOURCE = "r-no-cross-plus.pp";
 
     /** When the .pp was saved, Michigan time (empty if unknown); the OpMode's name on the Driver Station ends with it. */
-    public static final String SAVED = "12-12|5:24AM";
+    public static final String SAVED = "12-12|5:25AM";
 
     /** Registered robot commands this Auto uses; checked when the OpMode initialises. */
-    public static final String[] COMMANDS = {"GardenGather", "LaunchAll", "LaunchAllAimed", "PickFlower", "PickFlowerLaunch", "SpinUp"};
+    public static final String[] COMMANDS = {"GardenGather", "LaunchAllAimed", "PickFlower", "PickFlowerLaunch", "SpinUp"};
 
     /** Registered robot triggers this Auto uses; checked when the OpMode initialises. */
     public static final String[] TRIGGERS = {"CellUp"};
@@ -136,10 +136,9 @@ public final class RNoCrossPlusAuto {
                                 kit.atMatchSeconds(kit.seconds("Wait for TIP or CELL up", 17)).then(
                                         kit.guarded("Timed out", toRightParkPath2, 1.9,
                                                 kit.route("if no TIP 2", 0, () -> kit.path("wall side to LEFT_AUTO_OFFSET", wallSideToLeftAutoOffset, 3.2, leftAutoOffsetPark, 1.9)),
-                                                kit.route("if no TIP 2", 0, () -> kit.firstOf("LEFT CELL still up?",
+                                                kit.route("if no TIP 2", 0, () -> kit.firstOf("LEFT CELL still up? (the load and the FLOWER at LEFT in the super pick)",
                                                         kit.when("CellUp").then(
                                                                 kit.guarded("If CellUp", scoringFlowerStagingToRightPark, 1.9,
-                                                                        kit.command("LaunchAll"),
                                                                         kit.path("LEFT_AUTO_OFFSET into the SCORING FLOWER", leftAutoOffsetIntoTheScoringFlower, 1.1, scoringFlowerStagingPark, 1.9),
                                                                         kit.command("PickFlowerLaunch", 8),
                                                                         kit.path("SCORING_FLOWER_STAGING to RIGHT_PARK", scoringFlowerStagingToRightPark, 1.9))),
