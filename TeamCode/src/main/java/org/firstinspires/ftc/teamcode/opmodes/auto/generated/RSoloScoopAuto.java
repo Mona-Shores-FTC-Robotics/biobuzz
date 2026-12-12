@@ -21,7 +21,7 @@ public final class RSoloScoopAuto {
     public static final String SOURCE = "r-solo-scoop.pp";
 
     /** When the .pp was saved, Michigan time (empty if unknown); the OpMode's name on the Driver Station ends with it. */
-    public static final String SAVED = "12-09|7:20PM";
+    public static final String SAVED = "12-12|11:55AM";
 
     /** Registered robot commands this Auto uses; checked when the OpMode initialises. */
     public static final String[] COMMANDS = {"GardenGather", "LaunchAllAimed", "LaunchOneAimed", "PickFlower", "PickFlowerLaunch", "SpinUp"};
@@ -53,7 +53,7 @@ public final class RSoloScoopAuto {
         Pose wallFlowerStaging = p.of(23.1, 47.2, 180);
         Pose scoringFlowerStaging = p.of(47.2, 119.3, 90);
         Pose rightParkWall = p.of(14.5, 92.5, 270);
-        Pose soloGardenWall = p.of(7, 20.5, 270);
+        Pose soloGardenWall = p.of(9, 20.5, 270);
         Pose gardenLook = p.of(14, 19, 30);
         Pose wallOn = p.of(20, 8.6, 0);
         Pose wallScoopEnd = p.of(54, 8.6, 0);
@@ -90,7 +90,7 @@ public final class RSoloScoopAuto {
         Pose leftAutoOffsetToSoloGardenWallDownTheLaneControl3 = p.of(26, 60, 0);
         Pose leftAutoOffsetToSoloGardenWallDownTheLaneControl4 = p.of(20, 40, 0);
         Pose leftAutoOffsetToSoloGardenWallDownTheLaneControl5 = p.of(10, 34, 0);
-        Pose leftAutoOffsetToSoloGardenWallDownTheLaneSegment1Start = p.of(7, 20.5, -61.3);
+        Pose leftAutoOffsetToSoloGardenWallDownTheLaneSegment1Start = p.of(9, 20.5, -61.3);
         Pose soloGardenWallToGardenLookOffTheWallRoundToFaceRightControl1 = p.of(9, 20, 0);
         Pose soloGardenWallToGardenLookOffTheWallRoundToFaceRightSegment1Heading = p.of(14, 19, 270);
         Pose soloGardenWallToGardenLookOffTheWallRoundToFaceRightSegment2Start = p.of(14, 19, -90);
@@ -238,7 +238,7 @@ public final class RSoloScoopAuto {
                                                                         kit.commandAwayFromPark("LaunchAllAimed"),
                                                                         kit.path("WALL_SCOOP_END to RIGHT_PARK_WALL", wallScoopEndToRightParkWallPath, 2.9))))))),
                         kit.afterMs(20).then(
-                                kit.path("LANE_CHECK to SOLO_GARDEN_WALL", laneCheckToSoloGardenWall, 2.2, soloGardenWallPark, 2.7),
+                                kit.path("LANE_CHECK to SOLO_GARDEN_WALL", laneCheckToSoloGardenWall, 2.2, soloGardenWallPark, 2.6),
                                 kit.command("GardenGather", 5.5),
                                 kit.path("SOLO_GARDEN_WALL to GARDEN_LOOK (off the wall, round to face RIGHT)", soloGardenWallToGardenLookOffTheWallRoundToFaceRightPath, 1, gardenLookPark, 2.6),
                                 kit.firstOf("RIGHT up? (TIP 2 in: the camera has 0.6 s to see it)",

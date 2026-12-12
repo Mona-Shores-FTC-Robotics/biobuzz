@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "timestamp": "2026-12-10T00:00:00.000Z",
+  "timestamp": "2026-12-12T16:55:34.501Z",
   "startPoint": {
     "x": 55.6,
     "y": 7.7,
@@ -19,7 +19,7 @@
       "waitAfterName": "",
       "kind": "atomic",
       "endPoint": {
-        "x": 7.0,
+        "x": 9,
         "y": 20.5
       },
       "controlPoints": [
@@ -88,7 +88,7 @@
       "kind": "atomic",
       "endPoint": {
         "x": 14.5,
-        "y": 96.0
+        "y": 96
       },
       "controlPoints": [
         {
@@ -103,7 +103,7 @@
       }
     },
     {
-      "id": "link-drag-a",
+      "id": "link-1",
       "name": "Link (never driven)",
       "color": "#6b7280",
       "kind": "atomic",
@@ -150,7 +150,7 @@
       "kind": "atomic",
       "endPoint": {
         "x": 14.5,
-        "y": 96.0
+        "y": 96
       },
       "controlPoints": [
         {
@@ -169,7 +169,7 @@
       }
     },
     {
-      "id": "link-drag-b",
+      "id": "link-2",
       "name": "Link (never driven)",
       "color": "#6b7280",
       "kind": "atomic",
@@ -180,7 +180,7 @@
       "controlPoints": [],
       "heading": {
         "type": "constant",
-        "degrees": 90
+        "degrees": 450
       }
     },
     {
@@ -216,7 +216,7 @@
       "kind": "atomic",
       "endPoint": {
         "x": 14.5,
-        "y": 96.0
+        "y": 96
       },
       "controlPoints": [
         {
@@ -231,7 +231,7 @@
       }
     },
     {
-      "id": "link-drag-c",
+      "id": "link-3",
       "name": "Link (never driven)",
       "color": "#6b7280",
       "kind": "atomic",
@@ -242,7 +242,7 @@
       "controlPoints": [],
       "heading": {
         "type": "constant",
-        "degrees": 298.7
+        "degrees": -61.299999999999955
       }
     },
     {
@@ -256,8 +256,8 @@
       "waitAfterName": "",
       "kind": "atomic",
       "endPoint": {
-        "x": 28.0,
-        "y": 24.0
+        "x": 28,
+        "y": 24
       },
       "controlPoints": [
         {
@@ -269,8 +269,8 @@
           "y": 70
         },
         {
-          "x": 32.0,
-          "y": 38.0
+          "x": 32,
+          "y": 38
         }
       ],
       "heading": {
@@ -291,16 +291,16 @@
       "kind": "atomic",
       "endPoint": {
         "x": 14.5,
-        "y": 96.0
+        "y": 96
       },
       "controlPoints": [
         {
-          "x": 27.0,
-          "y": 44.0
+          "x": 27,
+          "y": 44
         },
         {
           "x": 16,
-          "y": 62.0
+          "y": 62
         }
       ],
       "heading": {
@@ -487,7 +487,7 @@
     },
     {
       "kind": "path",
-      "lineId": "link-drag-a"
+      "lineId": "link-1"
     },
     {
       "kind": "path",
@@ -499,7 +499,7 @@
     },
     {
       "kind": "path",
-      "lineId": "link-drag-b"
+      "lineId": "link-2"
     },
     {
       "kind": "path",
@@ -511,7 +511,7 @@
     },
     {
       "kind": "path",
-      "lineId": "link-drag-c"
+      "lineId": "link-3"
     },
     {
       "kind": "path",
@@ -590,7 +590,7 @@
         "LaunchOneAimed": 1.2,
         "CatchNectar": 0.6,
         "CallNectar": 0.1,
-        "CornerGather": 3.0
+        "CornerGather": 3
       }
     },
     "points": {
@@ -600,7 +600,7 @@
         90
       ],
       "SOLO_GARDEN_WALL": [
-        7.0,
+        9,
         20.5,
         270
       ],
@@ -616,7 +616,7 @@
       ],
       "RIGHT_PARK": [
         14.5,
-        96.0,
+        96,
         0
       ],
       "DRAG_LEFT_SHOT": [
@@ -625,8 +625,8 @@
         315
       ],
       "DRAG_RIGHT_SHOT": [
-        28.0,
-        24.0,
+        28,
+        24,
         51.4
       ]
     },
@@ -792,23 +792,23 @@
       }
     ],
     "startAt": "RIGHT_START",
-    "teamSpots": [
-      "LEFT_AUTO_OFFSET",
-      "RIGHT_PARK",
-      "RIGHT_START",
-      "SCORING_FLOWER_STAGING"
+    "linkPaths": [
+      "link-1",
+      "link-2",
+      "link-3"
     ],
-    "exportName": "R-DragatronsWithPartner",
     "parkFrom": {
       "c-l-up": "l-park-drag",
       "c-l-sflower": "l-park-sf",
       "c-back": "l-park-left",
       "c-to-right": "l-park-off"
     },
-    "linkPaths": [
-      "link-drag-a",
-      "link-drag-b",
-      "link-drag-c"
-    ]
+    "teamSpots": [
+      "LEFT_AUTO_OFFSET",
+      "RIGHT_PARK",
+      "RIGHT_START",
+      "SCORING_FLOWER_STAGING"
+    ],
+    "exportName": "R-DragatronsWithPartner"
   }
 }

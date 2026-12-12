@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "timestamp": "2026-12-10T00:00:00.000Z",
+  "timestamp": "2026-12-12T16:55:33.771Z",
   "startPoint": {
     "x": 55.6,
     "y": 7.7,
@@ -19,7 +19,7 @@
       "waitAfterName": "",
       "kind": "atomic",
       "endPoint": {
-        "x": 7.0,
+        "x": 9,
         "y": 20.5
       },
       "controlPoints": [
@@ -87,8 +87,8 @@
       "waitAfterName": "",
       "kind": "atomic",
       "endPoint": {
-        "x": 20.0,
-        "y": 133.0
+        "x": 20,
+        "y": 133
       },
       "controlPoints": [
         {
@@ -177,8 +177,8 @@
       "waitAfterName": "",
       "kind": "atomic",
       "endPoint": {
-        "x": 13.0,
-        "y": 93.0
+        "x": 13,
+        "y": 93
       },
       "controlPoints": [
         {
@@ -216,6 +216,21 @@
       }
     },
     {
+      "id": "link-1",
+      "name": "Link (never driven)",
+      "color": "#6b7280",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 40.7,
+        "y": 121.1
+      },
+      "controlPoints": [],
+      "heading": {
+        "type": "constant",
+        "degrees": 298.70000000000005
+      }
+    },
+    {
       "id": "l-fix-down",
       "color": "#4e79a7",
       "name": "LEFT_AUTO_OFFSET back down the outer lane, reversed, to DRAG_FIX_SHOT (TIP 1 missed)",
@@ -226,7 +241,7 @@
       "waitAfterName": "",
       "kind": "atomic",
       "endPoint": {
-        "x": 26.0,
+        "x": 26,
         "y": 27.5
       },
       "controlPoints": [
@@ -333,6 +348,21 @@
         "type": "linear",
         "startDeg": 298.7,
         "endDeg": 90
+      }
+    },
+    {
+      "id": "link-2",
+      "name": "Link (never driven)",
+      "color": "#6b7280",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 26,
+        "y": 27.5
+      },
+      "controlPoints": [],
+      "heading": {
+        "type": "constant",
+        "degrees": 449.99999999999994
       }
     },
     {
@@ -555,6 +585,10 @@
     },
     {
       "kind": "path",
+      "lineId": "link-1"
+    },
+    {
+      "kind": "path",
       "lineId": "l-fix-down"
     },
     {
@@ -568,6 +602,10 @@
     {
       "kind": "path",
       "lineId": "l-lo-sf"
+    },
+    {
+      "kind": "path",
+      "lineId": "link-2"
     },
     {
       "kind": "path",
@@ -642,7 +680,7 @@
         "LaunchOneAimed": 1.2,
         "CatchNectar": 0.6,
         "CallNectar": 0.1,
-        "CornerGather": 3.0
+        "CornerGather": 3
       }
     },
     "points": {
@@ -652,7 +690,7 @@
         90
       ],
       "SOLO_GARDEN_WALL": [
-        7.0,
+        9,
         20.5,
         270
       ],
@@ -662,8 +700,8 @@
         298.7
       ],
       "DRAG_CORNER_IN": [
-        20.0,
-        133.0,
+        20,
+        133,
         180
       ],
       "SCORING_FLOWER_STAGING": [
@@ -677,14 +715,14 @@
         180
       ],
       "DRAG_FIX_SHOT": [
-        26.0,
+        26,
         27.5,
-        90.0
+        90
       ],
       "DRAG_ZONE_PARK": [
-        13.0,
-        93.0,
-        180.0
+        13,
+        93,
+        180
       ]
     },
     "pathEnds": {
@@ -777,7 +815,6 @@
                 "id": "y-catch",
                 "kind": "firstOf",
                 "label": "Parked: intake on for the NECTAR dropped in the LOADING ZONE, until it is in or 30 s",
-                "alongside": "CatchNectar",
                 "rows": [
                   {
                     "when": [
@@ -790,7 +827,8 @@
                     "matchClock": true,
                     "cards": []
                   }
-                ]
+                ],
+                "alongside": "CatchNectar"
               }
             ]
           },
@@ -868,7 +906,6 @@
                                 "id": "m-catch",
                                 "kind": "firstOf",
                                 "label": "Parked: intake on for the NECTAR dropped in the LOADING ZONE, until it is in or 30 s",
-                                "alongside": "CatchNectar",
                                 "rows": [
                                   {
                                     "when": [
@@ -881,7 +918,8 @@
                                     "matchClock": true,
                                     "cards": []
                                   }
-                                ]
+                                ],
+                                "alongside": "CatchNectar"
                               }
                             ]
                           },
@@ -947,7 +985,6 @@
                                 "id": "m2-catch",
                                 "kind": "firstOf",
                                 "label": "Parked: intake on for the NECTAR dropped in the LOADING ZONE, until it is in or 30 s",
-                                "alongside": "CatchNectar",
                                 "rows": [
                                   {
                                     "when": [
@@ -960,7 +997,8 @@
                                     "matchClock": true,
                                     "cards": []
                                   }
-                                ]
+                                ],
+                                "alongside": "CatchNectar"
                               }
                             ]
                           },
@@ -993,6 +1031,10 @@
       }
     ],
     "startAt": "RIGHT_START",
+    "linkPaths": [
+      "link-1",
+      "link-2"
+    ],
     "teamSpots": [
       "LEFT_AUTO_OFFSET",
       "RIGHT_START",

@@ -21,7 +21,7 @@ public final class RDragatronsCornerAuto {
     public static final String SOURCE = "r-dragatrons-corner.pp";
 
     /** When the .pp was saved, Michigan time (empty if unknown); the OpMode's name on the Driver Station ends with it. */
-    public static final String SAVED = "12-09|7:00PM";
+    public static final String SAVED = "12-12|11:55AM";
 
     /** Registered robot commands this Auto uses; checked when the OpMode initialises. */
     public static final String[] COMMANDS = {"CatchNectar", "CornerGather", "GardenGather", "LaunchAllAimed", "PickFlower", "PickFlowerLaunch", "SpinUp"};
@@ -50,7 +50,7 @@ public final class RDragatronsCornerAuto {
 
         // Named points (x, y in inches, heading in degrees, Pedro field frame).
         Pose rightStart = p.of(55.6, 7.7, 90);
-        Pose soloGardenWall = p.of(7, 20.5, 270);
+        Pose soloGardenWall = p.of(9, 20.5, 270);
         Pose leftAutoOffset = p.of(40.7, 121.1, 298.7);
         Pose dragCornerIn = p.of(20, 133, 180);
         Pose scoringFlowerStaging = p.of(47.2, 119.3, 90);
@@ -102,7 +102,7 @@ public final class RDragatronsCornerAuto {
                 kit.commandAwayFromPark("LaunchAllAimed"),
                 kit.path("RIGHT_START to SOLO_GARDEN_WALL (the GARDEN)", rightStartToSoloGardenWallTheGarden, 2.1),
                 kit.command("GardenGather", 5.5),
-                kit.path("GARDEN up the outer lane to LEFT_AUTO_OFFSET", gardenUpTheOuterLaneToLeftAutoOffset, 3.3),
+                kit.path("GARDEN up the outer lane to LEFT_AUTO_OFFSET", gardenUpTheOuterLaneToLeftAutoOffset, 3.2),
                 kit.firstOf("LEFT up? (TIP 1 in: the GARDEN load at LEFT; not up, go back and fix it at RIGHT)",
                         kit.when("CellUp").then(
                                 kit.guarded("If CellUp", scoringFlowerStagingToDragZoneParkIntakeFirstOverTheDroppedNectar, 2,
