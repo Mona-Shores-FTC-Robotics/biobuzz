@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "timestamp": "2026-12-12T10:24:57.193Z",
+  "timestamp": "2026-12-12T10:25:31.410Z",
   "startPoint": {
     "x": 55.6,
     "y": 7.7,
@@ -1351,18 +1351,13 @@
                       {
                         "id": "c-rnc-left-up",
                         "kind": "firstOf",
-                        "label": "LEFT CELL still up?",
+                        "label": "LEFT CELL still up? (the load and the FLOWER at LEFT in the super pick)",
                         "rows": [
                           {
                             "when": [
                               "CellUp"
                             ],
                             "cards": [
-                              {
-                                "id": "c-rnc-topup-launch",
-                                "kind": "action",
-                                "name": "LaunchAll"
-                              },
                               {
                                 "id": "c-rncp-into-flower",
                                 "kind": "path",
