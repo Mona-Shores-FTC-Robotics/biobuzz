@@ -21,7 +21,7 @@ public final class LDragatronWallFlowerAuto {
     public static final String SOURCE = "l-dragatron-wall-flower.pp";
 
     /** When the .pp was saved, Michigan time (empty if unknown); the OpMode's name on the Driver Station ends with it. */
-    public static final String SAVED = "12-10|3:11PM";
+    public static final String SAVED = "12-12|12:49PM";
 
     /** Registered robot commands this Auto uses; checked when the OpMode initialises. */
     public static final String[] COMMANDS = {"CallNectar", "CatchNectar", "LaunchAll", "LaunchAllAimed", "LaunchOneAimed", "PickFlower", "SpinUp"};
@@ -55,8 +55,8 @@ public final class LDragatronWallFlowerAuto {
         Pose leftPark = p.of(14.5, 120, 0);
         Pose lDragStage = p.of(58.5, 129.5, 222);
         Pose lDragStageOffWall = p.of(58.5, 129.7, 270);
-        Pose lDragRight = p.of(53, 21, 86.6);
-        Pose lDragCatch = p.of(53, 20.8, 120.2);
+        Pose lDragRight = p.of(53, 14, 86.6);
+        Pose lDragCatch = p.of(53, 13.8, 120.2);
 
         // Other poses the paths need (control points, unnamed endpoints).
         Pose lDragStageToLeftParkSouthOfTheScoringFlowerNoseFirstControl1 = p.of(52, 118, 0);
@@ -142,7 +142,7 @@ public final class LDragatronWallFlowerAuto {
                                                         kit.atMatchSeconds(20)),
                                                 kit.path("rescue park to LEFT_AUTO_PARK", rescueParkToLeftAutoPark, 3.7))),
                                 kit.when("LeftCellUp").then(
-                                        kit.guarded("If LeftCellUp", lDragRightParkRightNeverCameUpUnderTheHiveStraightToLeftPark, 3.7,
+                                        kit.guarded("If LeftCellUp", lDragRightParkRightNeverCameUpUnderTheHiveStraightToLeftPark, 3.9,
                                                 kit.command("CallNectar"),
                                                 kit.path("TIP 1 seen: turn in place to L_DRAG_STAGE, intake toward the human player", tip1SeenTurnInPlaceToLDragStageIntakeTowardTheHumanPlayer, 0.3, lDragStageToLeftParkSouthOfTheScoringFlowerNoseFirst, 2),
                                                 kit.commandAwayFromPark("LaunchAllAimed"),
@@ -157,18 +157,18 @@ public final class LDragatronWallFlowerAuto {
                                                 kit.path("L_DRAG_STAGE under the HIVE to WALL_FLOWER_STAGING", lDragStageUnderTheHiveToWallFlowerStaging, 3.8, wallFlowerStagingPark, 2.5),
                                                 kit.command("PickFlower", 4.5),
                                                 kit.command("CallNectar"),
-                                                kit.path("WALL_FLOWER_STAGING to L_DRAG_RIGHT, facing RIGHT for the check", wallFlowerStagingToLDragRightFacingRightForTheCheck, 1.8, lDragRightParkRightNeverCameUpUnderTheHiveStraightToLeftPark, 3.7),
+                                                kit.path("WALL_FLOWER_STAGING to L_DRAG_RIGHT, facing RIGHT for the check", wallFlowerStagingToLDragRightFacingRightForTheCheck, 1.9, lDragRightParkRightNeverCameUpUnderTheHiveStraightToLeftPark, 3.9),
                                                 kit.firstOf("RIGHT up before 23 s (NECTAR 2 already called and rolling), otherwise park, then fire at LEFT from the park if it is up",
                                                         kit.atMatchSeconds(23).then(
-                                                                kit.guarded("Timed out", lDragRightParkRightNeverCameUpUnderTheHiveStraightToLeftPark, 3.7,
-                                                                        kit.path("L_DRAG_RIGHT park (RIGHT never came up): under the HIVE straight to LEFT_PARK", lDragRightParkRightNeverCameUpUnderTheHiveStraightToLeftPark, 3.7),
+                                                                kit.guarded("Timed out", lDragRightParkRightNeverCameUpUnderTheHiveStraightToLeftPark, 3.9,
+                                                                        kit.path("L_DRAG_RIGHT park (RIGHT never came up): under the HIVE straight to LEFT_PARK", lDragRightParkRightNeverCameUpUnderTheHiveStraightToLeftPark, 3.9),
                                                                         kit.firstOf("LEFT up before 27.5 s, otherwise stay parked",
                                                                                 kit.atMatchSeconds(27.5),
                                                                                 kit.when("LeftCellUp").then(
                                                                                         kit.command("LaunchAllAimed", 4))))),
                                                         kit.when("RightCellUp").then(
-                                                                kit.guarded("If RightCellUp", lDragCatchUnderTheHiveStraightToLeftPark, 3.7,
-                                                                        kit.path("RIGHT up: turn in place to L_DRAG_CATCH, intake at the human player's release", rightUpTurnInPlaceToLDragCatchIntakeAtTheHumanPlayerSRelease, 0.3, lDragCatchUnderTheHiveStraightToLeftPark, 3.7),
+                                                                kit.guarded("If RightCellUp", lDragCatchUnderTheHiveStraightToLeftPark, 3.9,
+                                                                        kit.path("RIGHT up: turn in place to L_DRAG_CATCH, intake at the human player's release", rightUpTurnInPlaceToLDragCatchIntakeAtTheHumanPlayerSRelease, 0.3, lDragCatchUnderTheHiveStraightToLeftPark, 3.9),
                                                                         kit.commandAwayFromPark("LaunchAllAimed"),
                                                                         kit.firstOf("Hold for NECTAR 2, intake on: until it is in, or 24 s", kit.command("CatchNectar"),
                                                                                 kit.when("NectarIn").then(
@@ -177,7 +177,7 @@ public final class LDragatronWallFlowerAuto {
                                                                                                 kit.when("CellLastSeenUp").then(
                                                                                                         kit.command("LaunchOneAimed")))),
                                                                                 kit.atMatchSeconds(24)),
-                                                                        kit.path("L_DRAG_CATCH under the HIVE straight to LEFT_PARK", lDragCatchUnderTheHiveStraightToLeftPark, 3.7),
+                                                                        kit.path("L_DRAG_CATCH under the HIVE straight to LEFT_PARK", lDragCatchUnderTheHiveStraightToLeftPark, 3.9),
                                                                         kit.firstOf("LEFT up before 27.5 s, otherwise stay parked",
                                                                                 kit.atMatchSeconds(27.5),
                                                                                 kit.when("LeftCellUp").then(

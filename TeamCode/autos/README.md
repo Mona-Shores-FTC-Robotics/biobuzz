@@ -49,8 +49,8 @@ SCORING FLOWER, backs out to `LEFT_AUTO_OFFSET` and fires that load at LEFT if L
 (28, 24): far enough south and east that the shot passes under the HIVE's side, not into it (mentor, 10 Dec 2026: from (18, 44)
 it shot into the HIVE's side), and the park at `RIGHT_PARK` still finishes (simulator: parked by 28.7 s). L waits facing the HIVE for TIP 1 (the camera must see it), then calls
 the human player's NECTAR, turns to `L_DRAG_STAGE`, fires its preloads and the NECTAR at LEFT, turns in place onto the drive under the
-HIVE, and either picks the WALL FLOWER, calls NECTAR 2 as it leaves, stops at `L_DRAG_RIGHT` (53, 21) facing RIGHT (not down at
-y 14: mentor, 10 Dec 2026), and when RIGHT is up before 23 s turns its intake at the human player's release (`L_DRAG_CATCH`), fires
+HIVE, and either picks the WALL FLOWER, calls NECTAR 2 as it leaves, stops at `L_DRAG_RIGHT` (53, 14) facing RIGHT (7 in back
+toward the audience wall from y 21: mentor, 12 Dec 2026), and when RIGHT is up before 23 s turns its intake at the human player's release (`L_DRAG_CATCH`), fires
 at RIGHT, holds for NECTAR 2 until 24 s and fires it at RIGHT (else it parks and fires at LEFT from the park), parking under the HIVE
 straight to `LEFT_PARK` (WallFlower; the roll is about 7 ft and must be a firm one, about 40 in/s, to arrive after the volley), or sweeps TIP 1's spill along the audience wall
 (Scoop: one jut down-left along the wall, then up-right to `L_SCOOP_LOOK` (51, 23.5) on the third tile, clear of R's RIGHT shot

@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "timestamp": "2026-12-10T20:11:34.593Z",
+  "timestamp": "2026-12-12T17:49:12.554Z",
   "startPoint": {
     "x": 62.3,
     "y": 133.8,
@@ -29,9 +29,9 @@
       }
     },
     {
-      "id": "l-stage-turn",
+      "id": "l-stage-park",
       "color": "#59a14f",
-      "name": "TIP 1 seen: turn in place to L_DRAG_STAGE, intake toward the human player",
+      "name": "L_DRAG_STAGE to LEFT_PARK, south of the SCORING FLOWER, nose first",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
@@ -39,14 +39,57 @@
       "waitAfterName": "",
       "kind": "atomic",
       "endPoint": {
+        "x": 14.5,
+        "y": 120
+      },
+      "controlPoints": [
+        {
+          "x": 52,
+          "y": 118
+        },
+        {
+          "x": 30,
+          "y": 116
+        }
+      ],
+      "heading": {
+        "type": "piecewise",
+        "piecewiseHeading": {
+          "segments": [
+            {
+              "startProgress": 0,
+              "endProgress": 0.25,
+              "interpolationType": "linear",
+              "parameters": {
+                "startDeg": 222,
+                "endDeg": 180
+              }
+            },
+            {
+              "startProgress": 0.25,
+              "endProgress": 1,
+              "interpolationType": "constant",
+              "parameters": {
+                "degrees": 180
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "link-1",
+      "name": "Link (never driven)",
+      "color": "#6b7280",
+      "kind": "atomic",
+      "endPoint": {
         "x": 58.5,
-        "y": 129.5
+        "y": 129.7
       },
       "controlPoints": [],
       "heading": {
-        "type": "linear",
-        "startDeg": 270,
-        "endDeg": 222
+        "type": "constant",
+        "degrees": 270
       }
     },
     {
@@ -180,9 +223,29 @@
       }
     },
     {
-      "id": "link-1",
+      "id": "link-2",
       "name": "Link (never driven)",
       "color": "#6b7280",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 58.5,
+        "y": 129.7
+      },
+      "controlPoints": [],
+      "heading": {
+        "type": "constant",
+        "degrees": 270
+      }
+    },
+    {
+      "id": "l-stage-turn",
+      "color": "#59a14f",
+      "name": "TIP 1 seen: turn in place to L_DRAG_STAGE, intake toward the human player",
+      "locked": false,
+      "waitBeforeMs": 0,
+      "waitAfterMs": 0,
+      "waitBeforeName": "",
+      "waitAfterName": "",
       "kind": "atomic",
       "endPoint": {
         "x": 58.5,
@@ -190,8 +253,9 @@
       },
       "controlPoints": [],
       "heading": {
-        "type": "constant",
-        "degrees": 222
+        "type": "linear",
+        "startDeg": 270,
+        "endDeg": 222
       }
     },
     {
@@ -261,8 +325,15 @@
       }
     },
     {
-      "kind": "atomic",
       "id": "line-mxhz2onn-vclz7p",
+      "color": "#edc948",
+      "name": "WALL_FLOWER_STAGING park",
+      "locked": false,
+      "waitBeforeMs": 0,
+      "waitAfterMs": 0,
+      "waitBeforeName": "",
+      "waitAfterName": "",
+      "kind": "atomic",
       "endPoint": {
         "x": 14.5,
         "y": 120
@@ -272,17 +343,10 @@
         "type": "linear",
         "startDeg": 180,
         "endDeg": 0
-      },
-      "color": "#edc948",
-      "locked": false,
-      "waitBeforeMs": 0,
-      "waitAfterMs": 0,
-      "waitBeforeName": "",
-      "waitAfterName": "",
-      "name": "WALL_FLOWER_STAGING park"
+      }
     },
     {
-      "id": "link-2",
+      "id": "link-3",
       "name": "Link (never driven)",
       "color": "#6b7280",
       "kind": "atomic",
@@ -307,8 +371,8 @@
       "waitAfterName": "",
       "kind": "atomic",
       "endPoint": {
-        "x": 53.0,
-        "y": 21.0
+        "x": 53,
+        "y": 14
       },
       "controlPoints": [
         {
@@ -323,40 +387,47 @@
       }
     },
     {
-      "kind": "atomic",
       "id": "line-mxhz2onn-0e2swo",
+      "color": "#f28e2b",
+      "name": "L_DRAG_RIGHT park (RIGHT never came up): under the HIVE straight to LEFT_PARK",
+      "locked": false,
+      "waitBeforeMs": 0,
+      "waitAfterMs": 0,
+      "waitBeforeName": "",
+      "waitAfterName": "",
+      "kind": "atomic",
       "endPoint": {
         "x": 14.5,
         "y": 120
       },
       "controlPoints": [
         {
-          "x": 61.0,
-          "y": 31.0
+          "x": 61,
+          "y": 31
         },
         {
           "x": 61.6,
-          "y": 55.0
+          "y": 55
         },
         {
           "x": 61.6,
-          "y": 75.0
+          "y": 75
         },
         {
-          "x": 62.0,
-          "y": 100.0
+          "x": 62,
+          "y": 100
         },
         {
-          "x": 62.0,
-          "y": 118.0
+          "x": 62,
+          "y": 118
         },
         {
-          "x": 50.0,
-          "y": 122.0
+          "x": 50,
+          "y": 122
         },
         {
-          "x": 30.0,
-          "y": 120.0
+          "x": 30,
+          "y": 120
         }
       ],
       "heading": {
@@ -369,7 +440,7 @@
               "interpolationType": "linear",
               "parameters": {
                 "startDeg": 86.6,
-                "endDeg": 90.0
+                "endDeg": 90
               }
             },
             {
@@ -377,8 +448,8 @@
               "endProgress": 0.7,
               "interpolationType": "linear",
               "parameters": {
-                "startDeg": 90.0,
-                "endDeg": 90.0
+                "startDeg": 90,
+                "endDeg": 90
               }
             },
             {
@@ -400,28 +471,21 @@
             }
           ]
         }
-      },
-      "color": "#f28e2b",
-      "locked": false,
-      "waitBeforeMs": 0,
-      "waitAfterMs": 0,
-      "waitBeforeName": "",
-      "waitAfterName": "",
-      "name": "L_DRAG_RIGHT park (RIGHT never came up): under the HIVE straight to LEFT_PARK"
+      }
     },
     {
-      "id": "link-3",
+      "id": "link-4",
       "name": "Link (never driven)",
       "color": "#6b7280",
       "kind": "atomic",
       "endPoint": {
-        "x": 53.0,
-        "y": 21.0
+        "x": 53,
+        "y": 14
       },
       "controlPoints": [],
       "heading": {
         "type": "constant",
-        "degrees": 86.6
+        "degrees": 86.60000000000002
       }
     },
     {
@@ -435,8 +499,8 @@
       "waitAfterName": "",
       "kind": "atomic",
       "endPoint": {
-        "x": 53.0,
-        "y": 20.8
+        "x": 53,
+        "y": 13.8
       },
       "controlPoints": [],
       "heading": {
@@ -446,40 +510,47 @@
       }
     },
     {
-      "kind": "atomic",
       "id": "l-right-park",
+      "color": "#edc948",
+      "name": "L_DRAG_CATCH under the HIVE straight to LEFT_PARK",
+      "locked": false,
+      "waitBeforeMs": 0,
+      "waitAfterMs": 0,
+      "waitBeforeName": "",
+      "waitAfterName": "",
+      "kind": "atomic",
       "endPoint": {
         "x": 14.5,
         "y": 120
       },
       "controlPoints": [
         {
-          "x": 61.0,
-          "y": 31.0
+          "x": 61,
+          "y": 31
         },
         {
           "x": 61.6,
-          "y": 55.0
+          "y": 55
         },
         {
           "x": 61.6,
-          "y": 75.0
+          "y": 75
         },
         {
-          "x": 62.0,
-          "y": 100.0
+          "x": 62,
+          "y": 100
         },
         {
-          "x": 62.0,
-          "y": 118.0
+          "x": 62,
+          "y": 118
         },
         {
-          "x": 50.0,
-          "y": 122.0
+          "x": 50,
+          "y": 122
         },
         {
-          "x": 30.0,
-          "y": 120.0
+          "x": 30,
+          "y": 120
         }
       ],
       "heading": {
@@ -492,7 +563,7 @@
               "interpolationType": "linear",
               "parameters": {
                 "startDeg": 120.2,
-                "endDeg": 90.0
+                "endDeg": 90
               }
             },
             {
@@ -500,8 +571,8 @@
               "endProgress": 0.7,
               "interpolationType": "linear",
               "parameters": {
-                "startDeg": 90.0,
-                "endDeg": 90.0
+                "startDeg": 90,
+                "endDeg": 90
               }
             },
             {
@@ -515,77 +586,6 @@
             },
             {
               "startProgress": 0.92,
-              "endProgress": 1,
-              "interpolationType": "constant",
-              "parameters": {
-                "degrees": 180
-              }
-            }
-          ]
-        }
-      },
-      "color": "#edc948",
-      "locked": false,
-      "waitBeforeMs": 0,
-      "waitAfterMs": 0,
-      "waitBeforeName": "",
-      "waitAfterName": "",
-      "name": "L_DRAG_CATCH under the HIVE straight to LEFT_PARK"
-    },
-    {
-      "id": "link-4",
-      "name": "Link (never driven)",
-      "color": "#6b7280",
-      "kind": "atomic",
-      "endPoint": {
-        "x": 58.5,
-        "y": 129.5
-      },
-      "controlPoints": [],
-      "heading": {
-        "type": "constant",
-        "degrees": 222
-      }
-    },
-    {
-      "id": "l-stage-park",
-      "color": "#59a14f",
-      "name": "L_DRAG_STAGE to LEFT_PARK, south of the SCORING FLOWER, nose first",
-      "locked": false,
-      "waitBeforeMs": 0,
-      "waitAfterMs": 0,
-      "waitBeforeName": "",
-      "waitAfterName": "",
-      "kind": "atomic",
-      "endPoint": {
-        "x": 14.5,
-        "y": 120
-      },
-      "controlPoints": [
-        {
-          "x": 52,
-          "y": 118
-        },
-        {
-          "x": 30,
-          "y": 116
-        }
-      ],
-      "heading": {
-        "type": "piecewise",
-        "piecewiseHeading": {
-          "segments": [
-            {
-              "startProgress": 0,
-              "endProgress": 0.25,
-              "interpolationType": "linear",
-              "parameters": {
-                "startDeg": 222,
-                "endDeg": 180
-              }
-            },
-            {
-              "startProgress": 0.25,
               "endProgress": 1,
               "interpolationType": "constant",
               "parameters": {
@@ -766,7 +766,11 @@
     },
     {
       "kind": "path",
-      "lineId": "l-stage-turn"
+      "lineId": "l-stage-park"
+    },
+    {
+      "kind": "path",
+      "lineId": "link-1"
     },
     {
       "kind": "path",
@@ -778,7 +782,11 @@
     },
     {
       "kind": "path",
-      "lineId": "link-1"
+      "lineId": "link-2"
+    },
+    {
+      "kind": "path",
+      "lineId": "l-stage-turn"
     },
     {
       "kind": "path",
@@ -794,7 +802,7 @@
     },
     {
       "kind": "path",
-      "lineId": "link-2"
+      "lineId": "link-3"
     },
     {
       "kind": "path",
@@ -806,7 +814,7 @@
     },
     {
       "kind": "path",
-      "lineId": "link-3"
+      "lineId": "link-4"
     },
     {
       "kind": "path",
@@ -815,14 +823,6 @@
     {
       "kind": "path",
       "lineId": "l-right-park"
-    },
-    {
-      "kind": "path",
-      "lineId": "link-4"
-    },
-    {
-      "kind": "path",
-      "lineId": "l-stage-park"
     }
   ],
   "fieldPoints": [],
@@ -924,13 +924,13 @@
         270
       ],
       "L_DRAG_RIGHT": [
-        53.0,
-        21.0,
+        53,
+        14,
         86.6
       ],
       "L_DRAG_CATCH": [
-        53.0,
-        20.8,
+        53,
+        13.8,
         120.2
       ]
     },
@@ -1025,7 +1025,6 @@
                 "id": "L-catch",
                 "kind": "firstOf",
                 "label": "NECTAR in? (rolled as TIP 1 comes, at most 2 s)",
-                "alongside": "CatchNectar",
                 "rows": [
                   {
                     "when": [
@@ -1061,7 +1060,8 @@
                     "afterMs": 2000,
                     "cards": []
                   }
-                ]
+                ],
+                "alongside": "CatchNectar"
               },
               {
                 "id": "card-l-turn",
@@ -1154,7 +1154,6 @@
                         "id": "L-catch-2",
                         "kind": "firstOf",
                         "label": "Hold for NECTAR 2, intake on: until it is in, or 24 s",
-                        "alongside": "CatchNectar",
                         "rows": [
                           {
                             "when": [
@@ -1192,7 +1191,8 @@
                             "matchClock": true,
                             "cards": []
                           }
-                        ]
+                        ],
+                        "alongside": "CatchNectar"
                       },
                       {
                         "id": "c-mxhz2onl-q058x",
