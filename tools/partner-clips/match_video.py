@@ -112,6 +112,23 @@ def commit_push(repo, msg, push):
     C.say('  PUSH FAILED (%s); the commit is kept, the next push retries' % r.stderr.strip()[-200:])
 
 
+def download(streams, url, t0, dur, raw):
+    """One section of the stream, by yt-dlp itself (its own YouTube handling, progress on screen), cut exactly at t0."""
+    a = [C.tool('yt-dlp'), '--no-playlist', '--force-overwrites', '--no-part']
+    try:
+        a += ['--js-runtimes', 'deno:' + C.tool('deno')]
+    except SystemExit:
+        pass
+    if streams.cookies:
+        a += ['--cookies-from-browser', streams.cookies]
+    a += ['-f', C.FMT_CUT, '--download-sections', '*%.2f-%.2f' % (t0, t0 + dur), '--force-keyframes-at-cuts',
+          '--remux-video', 'mp4', '-o', raw, url]
+    if os.path.exists(raw):
+        os.remove(raw)
+    if subprocess.run(a).returncode != 0 or not os.path.exists(raw):
+        raise RuntimeError('yt-dlp could not download the section (its messages are above)')
+
+
 def encode(src, headers, t0, dur, out, crf):
     C.run(C.ffmpeg_input(src, headers, t0, dur) + [
         '-vf', 'scale=-2:720', '-an', '-c:v', 'libx264', '-preset', 'fast', '-crf', str(crf),
@@ -184,10 +201,12 @@ def main():
                 base = '%s_%s_%d.mp4' % (EVENT, k, team)
                 out = os.path.join(repo, base)
                 try:
-                    src, headers = streams.direct(url, C.FMT_CUT)
-                    encode(src, headers, t0, dur, out + '.part.mp4', 26)
+                    raw = os.path.join(work, 'raw-%d.mp4' % team)
+                    download(streams, url, t0, dur, raw)
+                    encode(raw, '', 0, dur, out + '.part.mp4', 26)
                     if os.path.getsize(out + '.part.mp4') > 48e6:
-                        encode(src, headers, t0, dur, out + '.part.mp4', 31)
+                        encode(raw, '', 0, dur, out + '.part.mp4', 31)
+                    os.remove(raw)
                     if os.path.getsize(out + '.part.mp4') < 500000:
                         raise RuntimeError('the clip came out empty')
                     os.replace(out + '.part.mp4', out)
