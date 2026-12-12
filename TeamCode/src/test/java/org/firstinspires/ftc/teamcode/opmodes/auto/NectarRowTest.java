@@ -12,7 +12,8 @@ import org.junit.Test;
 public class NectarRowTest {
 
     private static final BuiltAuto[] AUTOS = {
-            new RSoloAutoOpMode(), new LNoCrossAutoOpMode(), new RNoCrossAutoOpMode(), new RLeftUnderHiveAutoOpMode(),
+            new RSoloAutoOpMode(), new LNoCrossAutoOpMode(), new RNoCrossAutoOpMode(), new RNoCrossPlusAutoOpMode(),
+            new RLeftUnderHiveAutoOpMode(),
             new LLeftUnderHiveAutoOpMode(), new RRightUnderHiveAutoOpMode(), new LRightUnderHiveAutoOpMode(),
             new RClockwiseAutoOpMode(), new LClockwiseAutoOpMode(),
     };
