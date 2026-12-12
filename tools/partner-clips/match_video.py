@@ -65,6 +65,8 @@ def branch_repo(work, push):
             git(repo, 'checkout', '-q', '-b', BRANCH, 'FETCH_HEAD')
         else:
             git(repo, 'checkout', '-q', '--orphan', BRANCH)
+        with open(os.path.join(repo, '.git', 'info', 'exclude'), 'a', encoding='utf-8') as f:
+            f.write('*.part.mp4\n*.part\n')
         readme = os.path.join(repo, 'README.md')
         if not os.path.exists(readme):
             with open(readme, 'w', encoding='utf-8') as f:
@@ -72,11 +74,33 @@ def branch_repo(work, push):
     return repo
 
 
+def save_index(repo, team, missing):
+    """index.json from the .mp4.json files on disk, so two runs at once (one per --team) both end up in it."""
+    path = os.path.join(repo, 'index.json')
+    old = C.jload(path, {}) or {}
+    files = []
+    for f in sorted(os.listdir(repo)):
+        if f.endswith('.mp4.json') and os.path.exists(os.path.join(repo, f[:-5])):
+            d = C.jload(os.path.join(repo, f))
+            files.append({'file': f[:-5], 'match': d['match'], 'team': d['team'], 'alliance': d['alliance'],
+                          'url': d['url'], 'from': d['from'], 'how': d['how']})
+    have = set((f['match'], f['team']) for f in files)
+    keep = [x for x in old.get('missing', []) if x['team'] != team] + missing
+    C.jsave(path, {'event': EVENT, 'files': files, 'missing': [x for x in keep if (x['match'], x['team']) not in have]})
+
+
 def commit_push(repo, msg, push):
-    git(repo, 'add', '-A')
-    if not git(repo, 'status', '--porcelain'):
-        return
-    git(repo, 'commit', '-q', '-m', msg)
+    for i in range(6):  # another run may hold the repository's lock for a moment
+        try:
+            git(repo, 'add', '-A')
+            if not git(repo, 'status', '--porcelain'):
+                break
+            git(repo, 'commit', '-q', '-m', msg)
+            break
+        except RuntimeError:
+            if i == 5:
+                raise
+            C.time.sleep(3)
     if not push:
         return
     for i in range(4):
@@ -110,8 +134,7 @@ def main():
     push = not a.no_push
     repo = branch_repo(work, push)
     streams = C.Streams(work, a.cookies)
-    index_path = os.path.join(repo, 'index.json')
-    index = C.jload(index_path, {'event': EVENT, 'files': [], 'missing': []})
+    missing = []
     fixes_in = dict(f.split('=', 1) for f in a.fix)
     since_push = 0
 
@@ -143,8 +166,8 @@ def main():
                 found = {} if a.clock else C.locate(streams, code, url, [r['match'] for r in todo], rows, fixes, C.say)
             except (RuntimeError, SystemExit) as err:
                 C.say('  %s: %s' % (url, str(err)[-400:]))
-                index['missing'] = [x for x in index['missing'] if x.get('stream') != url] + \
-                    [{'match': r['match'], 'team': team, 'stream': url, 'why': str(err)[-200:]} for r in todo]
+                missing += [{'match': r['match'], 'team': team, 'stream': url, 'why': str(err)[-200:]} for r in todo]
+                save_index(repo, team, [x for x in missing if x['team'] == team])
                 continue
             for r in sorted(todo, key=lambda r: r['start_utc']):
                 k = r['match']
@@ -155,7 +178,7 @@ def main():
                     start, how = C.utc(r['start_utc']) - info['start'], 'clock'
                     t0, dur = start - PRE_S - CLOCK_PAD_S, PRE_S + MATCH_S + POST_S + 2 * CLOCK_PAD_S
                 else:
-                    index['missing'].append({'match': k, 'team': team, 'stream': url, 'why': 'not found in the stream'})
+                    missing.append({'match': k, 'team': team, 'stream': url, 'why': 'not found in the stream'})
                     continue
                 t0 = max(0.0, t0)
                 base = '%s_%s_%d.mp4' % (EVENT, k, team)
@@ -172,7 +195,7 @@ def main():
                            '-frames:v', '1', os.path.join(work, 'check', base + '.jpg')])
                 except RuntimeError as err:
                     C.say('  %s: %s' % (k, str(err)[-300:]))
-                    index['missing'].append({'match': k, 'team': team, 'stream': url, 'why': str(err)[-200:]})
+                    missing.append({'match': k, 'team': team, 'stream': url, 'why': str(err)[-200:]})
                     continue
                 me = next(t for t in r['teams'] if t['teamNumber'] == team)
                 doc = {'event': EVENT, 'division': code, 'match': k, 'team': team, 'alliance': me['alliance'],
@@ -181,18 +204,17 @@ def main():
                        'partner': [t['teamNumber'] for t in r['teams'] if t['alliance'] == me['alliance'] and t['teamNumber'] != team],
                        'opponents': [t['teamNumber'] for t in r['teams'] if t['alliance'] != me['alliance']]}
                 C.jsave(out + '.json', doc)
-                index['files'] = [f for f in index['files'] if f['file'] != base] + [
-                    {'file': base, 'match': k, 'team': team, 'alliance': me['alliance'], 'url': url, 'from': doc['from'],
-                     'how': how}]
-                index['missing'] = [x for x in index['missing'] if not (x['match'] == k and x['team'] == team)]
-                C.jsave(index_path, index)
+                save_index(repo, team, [x for x in missing if x['team'] == team])
                 C.say('  %-5s %d  AUTO at %s (%s), %.0f MB -> %s' % (k, team, C.hms(start), how, os.path.getsize(out) / 1e6, base))
                 since_push += 1
                 if since_push >= 2:
                     commit_push(repo, 'Match video: through %s %s' % (short, k), push)
                     since_push = 0
-    C.jsave(index_path, index)
+    for _, team, _, _ in DIVISIONS:
+        if not a.team or a.team == team:
+            save_index(repo, team, [x for x in missing if x['team'] == team])
     commit_push(repo, 'Match video: index', push)
+    index = C.jload(os.path.join(repo, 'index.json'))
     C.say('%d files, %d missing. Look at the frames in %s (scoreboard at or just before 2:30, right match number).'
           % (len(index['files']), len(index['missing']), os.path.join(work, 'check')))
     for x in index['missing']:
