@@ -108,7 +108,8 @@ public abstract class BuiltAuto extends RobotOpMode {
 
     /**
      * Whether this Auto runs the endgame guard: the shared practice switch above, unless an OpMode overrides this to
-     * run without it whatever the switch says (R-Solo-Scoop, to try its whole plan; mentor, 9 Dec 2026). The shared
+     * run without it whatever the switch says (R-Solo-Scoop, to try its whole plan; mentor, 9 Dec 2026; L-DragatronWallFlower,
+     * a TIP before the park; mentor, 12 Dec 2026). The shared
      * switch is never written, so the next Auto has its guard.
      */
     protected boolean guarded() {
