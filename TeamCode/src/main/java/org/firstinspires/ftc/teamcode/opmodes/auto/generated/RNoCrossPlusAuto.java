@@ -21,7 +21,7 @@ public final class RNoCrossPlusAuto {
     public static final String SOURCE = "r-no-cross-plus.pp";
 
     /** When the .pp was saved, Michigan time (empty if unknown); the OpMode's name on the Driver Station ends with it. */
-    public static final String SAVED = "12-12|5:42AM";
+    public static final String SAVED = "12-12|6:20AM";
 
     /** Registered robot commands this Auto uses; checked when the OpMode initialises. */
     public static final String[] COMMANDS = {"GardenGather", "LaunchAllAimed", "PickFlower", "PickFlowerLaunch", "SpinUp"};
@@ -33,7 +33,7 @@ public final class RNoCrossPlusAuto {
     public static final String DRAWN_FOR = "RED";
 
     /** What the drive team may change during INIT, on gamepad 1's D-pad; nothing changed, the Auto runs as drawn. */
-    public static final AutoOption[] OPTIONS = {AutoOption.matchSeconds("Wait for TIP or CELL up", 17, 2), AutoOption.choice("if no TIP 2", "CROSS AND FIX IT", "WAIT FOR PARTNER")};
+    public static final AutoOption[] OPTIONS = {AutoOption.matchSeconds("Wait for TIP or CELL up", 16, 2), AutoOption.choice("if no TIP 2", "CROSS AND FIX IT", "WAIT FOR PARTNER")};
 
     /** Where the robot starts, for the given alliance. */
     public static Pose startPose(boolean rotated) {
@@ -125,7 +125,7 @@ public final class RNoCrossPlusAuto {
                                                         kit.atMatchSeconds(26).then(
                                                                 kit.guarded("Timed out", toRightParkPath, 2.7,
                                                                         kit.path("to RIGHT_PARK", toRightParkPath, 2.7)))))),
-                                kit.atMatchSeconds(kit.seconds("Wait for TIP or CELL up", 17)).then(
+                                kit.atMatchSeconds(kit.seconds("Wait for TIP or CELL up", 16)).then(
                                         kit.guarded("Timed out", scoringFlowerStagingToRightPark, 1.9,
                                                 kit.route("if no TIP 2", 0, () -> kit.path("wall side straight into the SCORING FLOWER", wallSideStraightIntoTheScoringFlower, 3.2, scoringFlowerStagingPark, 1.9)),
                                                 kit.route("if no TIP 2", 0, () -> kit.command("PickFlowerLaunch", 8)),
