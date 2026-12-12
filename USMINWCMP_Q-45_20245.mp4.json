@@ -1,0 +1,20 @@
+{
+ "event": "USMINWCMP",
+ "division": "USMINWCMPMC",
+ "match": "Q-45",
+ "team": 20245,
+ "alliance": "Red",
+ "station": 2,
+ "url": "https://www.youtube.com/watch?v=4L5qX1V4OYk",
+ "from": 27751.84,
+ "auto_start_in_file": 65.0,
+ "how": "clock",
+ "field_start_utc": "2026-12-11T23:34:33.838Z",
+ "partner": [
+  9931
+ ],
+ "opponents": [
+  10062,
+  10615
+ ]
+}
