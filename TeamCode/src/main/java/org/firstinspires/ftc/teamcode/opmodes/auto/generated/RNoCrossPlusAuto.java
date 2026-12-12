@@ -21,7 +21,7 @@ public final class RNoCrossPlusAuto {
     public static final String SOURCE = "r-no-cross-plus.pp";
 
     /** When the .pp was saved, Michigan time (empty if unknown); the OpMode's name on the Driver Station ends with it. */
-    public static final String SAVED = "12-12|5:25AM";
+    public static final String SAVED = "12-12|5:42AM";
 
     /** Registered robot commands this Auto uses; checked when the OpMode initialises. */
     public static final String[] COMMANDS = {"GardenGather", "LaunchAllAimed", "PickFlower", "PickFlowerLaunch", "SpinUp"};
@@ -52,7 +52,6 @@ public final class RNoCrossPlusAuto {
         Pose rightStart = p.of(55.6, 7.7, 90);
         Pose wallFlowerStaging = p.of(23.1, 47.2, 180);
         Pose rightPark = p.of(14.5, 96, 0);
-        Pose leftAutoOffset = p.of(40.7, 121.1, 298.7);
         Pose rGardenWall = p.of(7, 20.5, 270);
         Pose rightAutoOffset = p.of(32.1, 16.4, 61);
         Pose gardenSweepEnd = p.of(34, 9.8, 270);
@@ -72,23 +71,19 @@ public final class RNoCrossPlusAuto {
         Pose rightAutoOffsetPark_2Control1 = p.of(25, 45, 0);
         Pose toRightParkControl1 = p.of(15.9972, 48.2988, 0);
         Pose toRightPark_2Control1 = p.of(15.9972, 48.2988, 0);
-        Pose wallSideToLeftAutoOffsetControl1 = p.of(35, 25, 0);
-        Pose wallSideToLeftAutoOffsetControl2 = p.of(20, 70, 0);
-        Pose leftAutoOffsetParkControl1 = p.of(40, 95, 0);
-        Pose leftAutoOffsetParkControl2 = p.of(30, 96, 0);
-        Pose leftAutoOffsetParkSegment1Start = p.of(14.5, 96, 298.7);
-        Pose leftAutoOffsetIntoTheScoringFlowerControl1 = p.of(42, 114, 0);
+        Pose wallSideStraightIntoTheScoringFlowerControl1 = p.of(35, 25, 0);
+        Pose wallSideStraightIntoTheScoringFlowerControl2 = p.of(20, 70, 0);
+        Pose wallSideStraightIntoTheScoringFlowerControl3 = p.of(24, 112, 0);
+        Pose wallSideStraightIntoTheScoringFlowerControl4 = p.of(47.2, 104, 0);
+        Pose wallSideStraightIntoTheScoringFlowerSegment1Start = p.of(47.2, 119.3, 61);
         Pose scoringFlowerStagingParkControl1 = p.of(40, 100, 0);
         Pose scoringFlowerStagingParkControl2 = p.of(30, 96, 0);
         Pose scoringFlowerStagingParkSegment1Start = p.of(14.5, 96, 90);
         Pose scoringFlowerStagingToRightParkControl1 = p.of(40, 100, 0);
         Pose scoringFlowerStagingToRightParkControl2 = p.of(30, 96, 0);
         Pose scoringFlowerStagingToRightParkSegment1Start = p.of(14.5, 96, 90);
-        Pose toRightPark_3Control1 = p.of(40, 95, 0);
-        Pose toRightPark_3Control2 = p.of(30, 96, 0);
-        Pose toRightPark_3Segment1Start = p.of(14.5, 96, 298.7);
+        Pose toRightPark_3Control1 = p.of(17.9975, 42.698, 0);
         Pose toRightPark_4Control1 = p.of(17.9975, 42.698, 0);
-        Pose toRightPark_5Control1 = p.of(17.9975, 42.698, 0);
 
         // Paths, written as the stock Visualizer export writes them.
         Path toWallFlowerStaging = Paths.line(rightStart, wallFlowerStaging).linear(rightStart, wallFlowerStaging);
@@ -102,17 +97,14 @@ public final class RNoCrossPlusAuto {
         Path rightAutoOffsetParkPath = Paths.curve(rightAutoOffset, rightAutoOffsetPark_2Control1, rightPark).linear(rightAutoOffset, rightPark);
         Path toRightPark = Paths.curve(rightAutoOffset, toRightParkControl1, rightPark).linear(rightAutoOffset, rightPark);
         Path toRightParkPath = Paths.curve(rightAutoOffset, toRightPark_2Control1, rightPark).linear(rightAutoOffset, rightPark);
-        Path wallSideToLeftAutoOffset = Paths.curve(rightAutoOffset, wallSideToLeftAutoOffsetControl1, wallSideToLeftAutoOffsetControl2, leftAutoOffset).linear(rightAutoOffset, leftAutoOffset);
-        Path leftAutoOffsetPark = Paths.curve(leftAutoOffset, leftAutoOffsetParkControl1, leftAutoOffsetParkControl2, rightPark).heading(Interpolator.piecewise().until(0.4, Interpolator.linear(leftAutoOffsetParkSegment1Start, rightPark)).until(1, Interpolator.linear(rightPark, rightPark)));
-        Path leftAutoOffsetIntoTheScoringFlower = Paths.curve(leftAutoOffset, leftAutoOffsetIntoTheScoringFlowerControl1, scoringFlowerStaging).linear(leftAutoOffset, scoringFlowerStaging);
+        Path wallSideStraightIntoTheScoringFlower = Paths.curve(rightAutoOffset, wallSideStraightIntoTheScoringFlowerControl1, wallSideStraightIntoTheScoringFlowerControl2, wallSideStraightIntoTheScoringFlowerControl3, wallSideStraightIntoTheScoringFlowerControl4, scoringFlowerStaging).heading(Interpolator.piecewise().until(0.6, Interpolator.linear(wallSideStraightIntoTheScoringFlowerSegment1Start, scoringFlowerStaging)).until(1, Interpolator.constant(scoringFlowerStaging)));
         Path scoringFlowerStagingPark = Paths.curve(scoringFlowerStaging, scoringFlowerStagingParkControl1, scoringFlowerStagingParkControl2, rightPark).heading(Interpolator.piecewise().until(0.6, Interpolator.linear(scoringFlowerStagingParkSegment1Start, rightPark)).until(1, Interpolator.constant(rightPark)));
         Path scoringFlowerStagingToRightPark = Paths.curve(scoringFlowerStaging, scoringFlowerStagingToRightParkControl1, scoringFlowerStagingToRightParkControl2, rightPark).heading(Interpolator.piecewise().until(0.6, Interpolator.linear(scoringFlowerStagingToRightParkSegment1Start, rightPark)).until(1, Interpolator.constant(rightPark)));
-        Path toRightParkPath2 = Paths.curve(leftAutoOffset, toRightPark_3Control1, toRightPark_3Control2, rightPark).heading(Interpolator.piecewise().until(0.4, Interpolator.linear(toRightPark_3Segment1Start, rightPark)).until(1, Interpolator.linear(rightPark, rightPark)));
+        Path toRightParkPath2 = Paths.curve(rightAutoOffset, toRightPark_3Control1, rightPark).linear(rightAutoOffset, rightPark);
         Path toRightParkPath3 = Paths.curve(rightAutoOffset, toRightPark_4Control1, rightPark).linear(rightAutoOffset, rightPark);
-        Path toRightParkPath4 = Paths.curve(rightAutoOffset, toRightPark_5Control1, rightPark).linear(rightAutoOffset, rightPark);
 
         return kit.sequence(
-                kit.guarded("Auto", rightAutoOffsetPark, 2.7,
+                kit.guarded("Auto", scoringFlowerStagingToRightPark, 1.9,
                         kit.command("SpinUp"),
                         kit.commandAwayFromPark("LaunchAllAimed"),
                         kit.path("to WALL_FLOWER_STAGING", toWallFlowerStaging, 2.1, wallFlowerStagingPark, 2.1),
@@ -134,24 +126,17 @@ public final class RNoCrossPlusAuto {
                                                                 kit.guarded("Timed out", toRightParkPath, 2.7,
                                                                         kit.path("to RIGHT_PARK", toRightParkPath, 2.7)))))),
                                 kit.atMatchSeconds(kit.seconds("Wait for TIP or CELL up", 17)).then(
-                                        kit.guarded("Timed out", toRightParkPath2, 1.9,
-                                                kit.route("if no TIP 2", 0, () -> kit.path("wall side to LEFT_AUTO_OFFSET", wallSideToLeftAutoOffset, 3.2, leftAutoOffsetPark, 1.9)),
-                                                kit.route("if no TIP 2", 0, () -> kit.firstOf("LEFT CELL still up? (the load and the FLOWER at LEFT in the super pick)",
-                                                        kit.when("CellUp").then(
-                                                                kit.guarded("If CellUp", scoringFlowerStagingToRightPark, 1.9,
-                                                                        kit.path("LEFT_AUTO_OFFSET into the SCORING FLOWER", leftAutoOffsetIntoTheScoringFlower, 1.1, scoringFlowerStagingPark, 1.9),
-                                                                        kit.command("PickFlowerLaunch", 8),
-                                                                        kit.path("SCORING_FLOWER_STAGING to RIGHT_PARK", scoringFlowerStagingToRightPark, 1.9))),
-                                                        kit.afterMs(750).then(
-                                                                kit.guarded("Timed out", toRightParkPath2, 1.9,
-                                                                        kit.path("to RIGHT_PARK", toRightParkPath2, 1.9))))),
+                                        kit.guarded("Timed out", scoringFlowerStagingToRightPark, 1.9,
+                                                kit.route("if no TIP 2", 0, () -> kit.path("wall side straight into the SCORING FLOWER", wallSideStraightIntoTheScoringFlower, 3.2, scoringFlowerStagingPark, 1.9)),
+                                                kit.route("if no TIP 2", 0, () -> kit.command("PickFlowerLaunch", 8)),
+                                                kit.route("if no TIP 2", 0, () -> kit.path("SCORING_FLOWER_STAGING to RIGHT_PARK", scoringFlowerStagingToRightPark, 1.9)),
                                                 kit.route("if no TIP 2", 1, () -> kit.firstOf("RIGHT CELL up by 23 s?",
                                                         kit.when("CellUp").then(
-                                                                kit.guarded("If CellUp", toRightParkPath3, 2.7,
+                                                                kit.guarded("If CellUp", toRightParkPath2, 2.7,
                                                                         kit.commandAwayFromPark("LaunchAllAimed"),
-                                                                        kit.path("to RIGHT_PARK", toRightParkPath3, 2.7))),
+                                                                        kit.path("to RIGHT_PARK", toRightParkPath2, 2.7))),
                                                         kit.atMatchSeconds(23).then(
-                                                                kit.guarded("Timed out", toRightParkPath4, 2.7,
-                                                                        kit.path("to RIGHT_PARK", toRightParkPath4, 2.7))))))))));
+                                                                kit.guarded("Timed out", toRightParkPath3, 2.7,
+                                                                        kit.path("to RIGHT_PARK", toRightParkPath3, 2.7))))))))));
     }
 }
