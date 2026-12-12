@@ -467,6 +467,19 @@ public final class RobotDifferences {
                     LauncherSubsystem.nectarBoostRow5TicksPerSecond = 115.0;
                     LauncherSubsystem.nectarBoostRow1TicksPerSecond = 95.0;
                 });
+        differs(RobotIdentity.TEAM_20245,
+                "A TeleOp reads the battery every 200 ms and scales the launcher's F by the highest of the last 40"
+                        + " readings (8 s), not once a second by the last two. In the States NW logs of 11 Dec 2026"
+                        + " (Q-2, Q-13, Q-27) Circle was pressed as the robot stopped in 37 of 38 volleys, the battery"
+                        + " sprang back a median 0.76 V, and F scaled for the sag ran the wheels a median 71 ticks/s"
+                        + " over target (118 at most) until the next reading; all 8 first balls 40 or more over came"
+                        + " within 1 s of stopping. Replayed on those logs the standing level leaves F within 3% at"
+                        + " the stop. Not yet run on the robot (mentor, 12 Dec 2026): 1000 and 2 in Panels is the"
+                        + " shared behaviour again. An Autonomous is unchanged",
+                () -> {
+                    TeleOpConfig.batteryEveryMs = 200.0;
+                    TeleOpConfig.batterySteadyReadings = 40;
+                });
         // Corner wheels: both robots have them (mentor, 26 Nov 2026), so CornerWheelSubsystem.fitted is on in
         // the shared value and no robot has a line here. 19429's, mounted sideways like 20245's since
         // 1 Dec 2026, turn the shared way (left not reversed, right reversed; mentor, bench).

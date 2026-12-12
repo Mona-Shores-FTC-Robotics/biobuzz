@@ -223,7 +223,10 @@ public abstract class RobotOpMode extends OpMode {
 
     /** A loop longer than this is an event in the log, with its time. */
     private static final double SLOW_LOOP_EVENT_MS = 80.0;
-    /** Battery voltage is a hub command, not bulk-read data, so it is read this often, not every loop. */
+    /**
+     * Battery voltage is a hub command, not bulk-read data, so it is read this often, not every loop: always
+     * in an Autonomous, and in a TeleOp unless {@link TeleOpConfig#batteryEveryMs} asks for more.
+     */
     private static final long BATTERY_EVERY_MS = 1000;
     /** How long stop() waits for the log's last writes before leaving the writer to finish alone. */
     private static final long LOG_CLOSE_WAIT_MS = 300;
@@ -236,6 +239,8 @@ public abstract class RobotOpMode extends OpMode {
     private double lastBatteryVolts = Double.NaN;
     /** What the launcher and feeder compensate by: a lone sagging read is not taken ({@link VoltageCompensation.Steady}). */
     private final VoltageCompensation.Steady steadyBattery = new VoltageCompensation.Steady();
+    /** The higher of the latest two readings, as before, for the battery-sag record whatever the TeleOp compensates by. */
+    private final VoltageCompensation.Steady sagBattery = new VoltageCompensation.Steady();
     private Alliance loggedAlliance;
     private MatchSetup.Source loggedSource;
 
@@ -2208,15 +2213,21 @@ public abstract class RobotOpMode extends OpMode {
                 log.event(String.format(Locale.US, "slow loop: %.0f ms", loopMs));
             }
         }
-        if (battery != null && now - lastBatteryNs >= BATTERY_EVERY_MS * 1_000_000L) {
+        // A TeleOp may read more often and hold the standing level longer (TeleOpConfig); an Autonomous never does.
+        boolean teleOpBattery = mode == MatchLog.Mode.TELEOP;
+        double batteryEveryMs = teleOpBattery ? TeleOpConfig.batteryEveryMsNow() : BATTERY_EVERY_MS;
+        if (battery != null && now - lastBatteryNs >= (long) (batteryEveryMs * 1_000_000.0)) {
             lastBatteryVolts = battery.getVoltage();
             log.put("/Robot/BatteryVolts", lastBatteryVolts);
             lastBatteryNs = now;
             // For the launcher's F and the feeder's power when they compensate: this read, no other.
-            robot.batteryVolts(steadyBattery.update(lastBatteryVolts));
+            robot.launcher.compensateEveryMs(batteryEveryMs);
+            robot.batteryVolts(steadyBattery.update(lastBatteryVolts,
+                    teleOpBattery ? TeleOpConfig.batterySteadyReadingsNow() : 2));
             log.put("/Robot/BatteryVoltsSteady", steadyBattery.volts());
+            sagBattery.update(lastBatteryVolts);
             if (mode != MatchLog.Mode.DISABLED) {
-                batterySag.add(steadyBattery.volts());
+                batterySag.add(sagBattery.volts());
                 if (batterySag.readings() >= BatterySag.MIN_READINGS) {
                     Handoff.recordBattery(batteryAtInitVolts, batterySag.meanVolts());
                 }

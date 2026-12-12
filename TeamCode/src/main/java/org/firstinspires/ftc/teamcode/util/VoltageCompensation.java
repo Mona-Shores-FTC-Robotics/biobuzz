@@ -7,8 +7,9 @@ package org.firstinspires.ftc.teamcode.util;
  * {@code nominal} volts. Used for the launcher's velocity feedforward ({@code LauncherSubsystem})
  * and the feeder's power ({@code FeederSubsystem}).
  *
- * <p>The battery reading comes from {@code RobotOpMode}, once a second (a voltage read is a hub
- * round trip, so nothing here reads one). Every bad input means "no compensation", never a wild
+ * <p>The battery reading comes from {@code RobotOpMode}, once a second, or more often in a TeleOp
+ * that asks for it ({@code TeleOpConfig.batteryEveryMs}); a voltage read is a hub round trip, so
+ * nothing here reads one. Every bad input means "no compensation", never a wild
  * number: a NaN, zero or negative battery or nominal, or a switch that is off, all give a scale of
  * exactly 1. A reading far from the nominal (a brownout, a sensor glitch) is limited to
  * {@link #MIN_SCALE}..{@link #MAX_SCALE}.
@@ -71,14 +72,41 @@ public final class VoltageCompensation {
      * per OpMode.
      */
     public static final class Steady {
-        private double previous = Double.NaN;
+        /** The most readings {@link #update(double, int)} can look back over. */
+        public static final int MAX_READINGS = 64;
+
+        private final double[] last = new double[MAX_READINGS];
+        private int count;
+        private int next;
         private double steady = Double.NaN;
 
         /** Feed the latest reading, volts; returns the steady value. A NaN reading is ignored. */
         public double update(double volts) {
+            return update(volts, 2);
+        }
+
+        /**
+         * As {@link #update(double)}, but the highest of the latest {@code readings} (2 to
+         * {@link #MAX_READINGS}; anything else is limited to that): the battery's standing level
+         * over that many readings, whatever it sagged to while the robot drove in between. A rise
+         * is still taken at once; a drop that lasts is taken {@code readings - 1} readings later.
+         *
+         * <p>Why (States NW, 11 Dec 2026, 20245's Q-2, Q-13, Q-27): a TeleOp volley is fired the
+         * moment the robot stops, the battery springs back about 0.8 V as it does, and F scaled
+         * for the sag ran the wheels a median 71 ticks/s over target until the next reading, up
+         * to a second later, with the first ball already on its way.
+         */
+        public double update(double volts, int readings) {
             if (Double.isNaN(volts)) return steady;
-            steady = Double.isNaN(previous) ? volts : Math.max(previous, volts);
-            previous = volts;
+            last[next] = volts;
+            next = (next + 1) % MAX_READINGS;
+            if (count < MAX_READINGS) count++;
+            int n = Math.min(count, Math.max(2, Math.min(MAX_READINGS, readings)));
+            double high = volts;
+            for (int i = 1; i < n; i++) {
+                high = Math.max(high, last[(next - 1 - i + 2 * MAX_READINGS) % MAX_READINGS]);
+            }
+            steady = high;
             return steady;
         }
 

@@ -160,6 +160,37 @@ public final class TeleOpConfig {
     public static double atSpeedGiveUpS = 0.5;
 
     /**
+     * How often a TeleOp reads the battery for the launcher's F and the feeder's power, ms: 1000
+     * shared, as every Autonomous always does. A robot whose volleys start hot gets a shorter one
+     * on its {@code RobotDifferences} line (20245's, 12 Dec 2026), with {@link #batterySteadyReadings};
+     * the launcher then also looks at its F this often. Each read is a hub round trip. Read every
+     * loop, so a Panels edit applies at once. Limited to 100..1000; NaN counts as 1000
+     * ({@link #batteryEveryMsNow()}).
+     */
+    public static double batteryEveryMs = 1000.0;
+
+    /**
+     * How many of the latest battery readings a TeleOp's compensation takes the highest of
+     * ({@code VoltageCompensation.Steady}): 2 shared, as every Autonomous always does. More readings
+     * hold the battery's standing level through a drive, so F is already right as the robot stops
+     * to fire. Limited to 2..{@code Steady.MAX_READINGS} ({@link #batterySteadyReadingsNow()}).
+     */
+    public static int batterySteadyReadings = 2;
+
+    /** {@link #batteryEveryMs}, guarded: 100..1000, 1000 for NaN. */
+    public static double batteryEveryMsNow() {
+        double ms = batteryEveryMs;
+        if (Double.isNaN(ms)) return 1000.0;
+        return Math.max(100.0, Math.min(1000.0, ms));
+    }
+
+    /** {@link #batterySteadyReadings}, guarded: 2..{@code Steady.MAX_READINGS}. */
+    public static int batterySteadyReadingsNow() {
+        return Math.max(2, Math.min(org.firstinspires.ftc.teamcode.util.VoltageCompensation.Steady.MAX_READINGS,
+                batterySteadyReadings));
+    }
+
+    /**
      * Enforce the aim gate: a feed starts only with the aim within {@link #aimToleranceDeg}, for
      * every Circle press (and always for one that turns the robot, {@code CirclePress}). The aim is the camera's when it saw our
      * CELL in the last {@code TurretAimer.SIGHTING_FRESH_MS}, else odometry's; with neither it is

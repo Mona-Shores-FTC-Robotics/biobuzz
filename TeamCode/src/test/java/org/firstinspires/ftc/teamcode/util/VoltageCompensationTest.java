@@ -88,4 +88,40 @@ public class VoltageCompensationTest {
         assertEquals(12.0, steady.update(Double.NaN), EPS);
         assertEquals("the reading before the gap still counts", 12.0, steady.update(10.0), EPS);
     }
+
+    /** A TeleOp's longer memory: the standing level is held through a drive's sag, and a rise is taken at once. */
+    @Test
+    public void theHighestOfTheLastReadingsHoldsTheStandingLevelThroughADrive() {
+        VoltageCompensation.Steady steady = new VoltageCompensation.Steady();
+        assertEquals(12.0, steady.update(12.0, 4), EPS);
+        assertEquals("driving", 12.0, steady.update(10.9, 4), EPS);
+        assertEquals(12.0, steady.update(10.8, 4), EPS);
+        assertEquals(12.0, steady.update(10.7, 4), EPS);
+        assertEquals("the standing reading has left the last four", 10.9, steady.update(10.9, 4), EPS);
+        assertEquals("stopped: the rise at once", 11.8, steady.update(11.8, 4), EPS);
+    }
+
+    @Test
+    public void twoReadingsIsThePlainUpdate() {
+        VoltageCompensation.Steady plain = new VoltageCompensation.Steady();
+        VoltageCompensation.Steady two = new VoltageCompensation.Steady();
+        double[] volts = {12.94, 9.57, 11.66, 11.0, 11.0, 12.0, 10.5};
+        for (double v : volts) {
+            assertEquals(plain.update(v), two.update(v, 2), EPS);
+        }
+    }
+
+    @Test
+    public void aSillyReadingCountIsLimited() {
+        VoltageCompensation.Steady steady = new VoltageCompensation.Steady();
+        steady.update(12.0, 0);
+        assertEquals("fewer than two counts as two", 12.0, steady.update(11.0, 0), EPS);
+        assertEquals(11.0, steady.update(11.0, -5), EPS);
+        VoltageCompensation.Steady longMemory = new VoltageCompensation.Steady();
+        longMemory.update(12.5, 1000);
+        for (int k = 0; k < VoltageCompensation.Steady.MAX_READINGS - 1; k++) {
+            assertEquals(12.5, longMemory.update(11.0, 1000), EPS);
+        }
+        assertEquals("gone after MAX_READINGS", 11.0, longMemory.update(11.0, 1000), EPS);
+    }
 }

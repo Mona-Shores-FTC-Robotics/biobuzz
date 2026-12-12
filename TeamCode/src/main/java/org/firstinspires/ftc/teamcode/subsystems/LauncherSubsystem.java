@@ -534,8 +534,10 @@ public class LauncherSubsystem implements Subsystem {
     private double batteryVolts = Double.NaN;
     /** The scale on F in force (1 when not compensating). */
     private double fScale = 1.0;
-    /** The battery's scale on F is looked at once a second at most. */
-    private final Throttle fScaleCheck = new Throttle(1000, 0);
+    /** The battery's scale on F is looked at once a second at most, or as often as the battery is read ({@link #compensateEveryMs}). */
+    private long fScalePeriodNs = 1_000_000_000L;
+    private long fScaleLastNs;
+    private boolean fScaleArmed = true;
     /** The left wheel's gains as last written (the right's differ only if its defaults do); NaN before the first write. */
     private double appliedP = Double.NaN;
     private double appliedI = Double.NaN;
@@ -846,6 +848,23 @@ public class LauncherSubsystem implements Subsystem {
         batteryVolts = volts;
     }
 
+    /**
+     * How often the battery is read, ms, so the scale on F is looked at as often: 1000 unless a TeleOp reads
+     * faster ({@code TeleOpConfig.batteryEveryMs}). Limited to 100..1000; NaN counts as 1000.
+     */
+    public void compensateEveryMs(double ms) {
+        double guarded = Double.isNaN(ms) ? 1000.0 : Math.max(100.0, Math.min(1000.0, ms));
+        fScalePeriodNs = (long) (guarded * 1e6);
+    }
+
+    /** Whether the scale on F may be written again at {@code nowNs}; if so, counts this as the write. */
+    private boolean fScaleDue(long nowNs) {
+        if (!fScaleArmed && nowNs - fScaleLastNs < fScalePeriodNs) return false;
+        fScaleArmed = false;
+        fScaleLastNs = nowNs;
+        return true;
+    }
+
     /** The left wheel's velocity PIDF as read at init, or null when the hub gave none. */
     public PIDFCoefficients hubDefaults() {
         return leftDefaults;
@@ -908,7 +927,7 @@ public class LauncherSubsystem implements Subsystem {
         seenP = seenI = seenD = seenF = seenNominal = Double.NaN;
         seenCompensate = false;
         fScale = 1.0;
-        fScaleCheck.reset();
+        fScaleArmed = true;
         appliedP = appliedI = appliedD = appliedF = Double.NaN;
         pidfWrites = 0;
     }
@@ -1078,7 +1097,7 @@ public class LauncherSubsystem implements Subsystem {
         }
         double scale = VoltageCompensation.scale(compensateF, nominalVolts, batteryVolts);
         if (scale != fScale && (changed
-                || (VoltageCompensation.worthApplying(fScale, scale, F_COMPENSATION_STEP) && fScaleCheck.due(now)))) {
+                || (VoltageCompensation.worthApplying(fScale, scale, F_COMPENSATION_STEP) && fScaleDue(now)))) {
             fScale = scale;
             changed = true;
         }
