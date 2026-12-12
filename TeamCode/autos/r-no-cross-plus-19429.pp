@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "timestamp": "2026-12-12T11:44:00.849Z",
+  "timestamp": "2026-12-12T12:59:11.093Z",
   "startPoint": {
     "x": 55.6,
     "y": 7.7,
@@ -41,18 +41,41 @@
       "kind": "atomic",
       "endPoint": {
         "x": 14.5,
-        "y": 96
+        "y": 92.5
       },
       "controlPoints": [
         {
-          "x": 26,
-          "y": 75
+          "x": 18,
+          "y": 62
+        },
+        {
+          "x": 14.5,
+          "y": 74
         }
       ],
       "heading": {
-        "type": "linear",
-        "startDeg": 180,
-        "endDeg": 0
+        "type": "piecewise",
+        "piecewiseHeading": {
+          "segments": [
+            {
+              "startProgress": 0,
+              "endProgress": 0.4,
+              "interpolationType": "linear",
+              "parameters": {
+                "startDeg": 180,
+                "endDeg": 270
+              }
+            },
+            {
+              "startProgress": 0.4,
+              "endProgress": 1,
+              "interpolationType": "constant",
+              "parameters": {
+                "degrees": 270
+              }
+            }
+          ]
+        }
       }
     },
     {
@@ -103,18 +126,45 @@
       "kind": "atomic",
       "endPoint": {
         "x": 14.5,
-        "y": 96
+        "y": 92.5
       },
       "controlPoints": [
         {
-          "x": 25,
-          "y": 45
+          "x": 30,
+          "y": 40
+        },
+        {
+          "x": 16,
+          "y": 62
+        },
+        {
+          "x": 14,
+          "y": 72
         }
       ],
       "heading": {
-        "type": "linear",
-        "startDeg": 61,
-        "endDeg": 0
+        "type": "piecewise",
+        "piecewiseHeading": {
+          "segments": [
+            {
+              "startProgress": 0,
+              "endProgress": 0.5,
+              "interpolationType": "linear",
+              "parameters": {
+                "startDeg": 61,
+                "endDeg": 270
+              }
+            },
+            {
+              "startProgress": 0.5,
+              "endProgress": 1,
+              "interpolationType": "constant",
+              "parameters": {
+                "degrees": 270
+              }
+            }
+          ]
+        }
       }
     },
     {
@@ -197,18 +247,29 @@
       "kind": "atomic",
       "endPoint": {
         "x": 14.5,
-        "y": 96
+        "y": 92.5
       },
       "controlPoints": [
         {
-          "x": 28,
-          "y": 55
+          "x": 30,
+          "y": 30
+        },
+        {
+          "x": 30,
+          "y": 46
+        },
+        {
+          "x": 16,
+          "y": 62
+        },
+        {
+          "x": 14,
+          "y": 72
         }
       ],
       "heading": {
-        "type": "linear",
-        "startDeg": 270,
-        "endDeg": 0
+        "type": "constant",
+        "degrees": 270
       }
     },
     {
@@ -300,18 +361,45 @@
       "kind": "atomic",
       "endPoint": {
         "x": 14.5,
-        "y": 96
+        "y": 92.5
       },
       "controlPoints": [
         {
-          "x": 25,
-          "y": 45
+          "x": 30,
+          "y": 40
+        },
+        {
+          "x": 16,
+          "y": 62
+        },
+        {
+          "x": 14,
+          "y": 72
         }
       ],
       "heading": {
-        "type": "linear",
-        "startDeg": 61,
-        "endDeg": 0
+        "type": "piecewise",
+        "piecewiseHeading": {
+          "segments": [
+            {
+              "startProgress": 0,
+              "endProgress": 0.5,
+              "interpolationType": "linear",
+              "parameters": {
+                "startDeg": 61,
+                "endDeg": 270
+              }
+            },
+            {
+              "startProgress": 0.5,
+              "endProgress": 1,
+              "interpolationType": "constant",
+              "parameters": {
+                "degrees": 270
+              }
+            }
+          ]
+        }
       }
     },
     {
@@ -332,7 +420,7 @@
     {
       "id": "line-mw0c4s3s-94a0vo",
       "color": "#f28e2b",
-      "name": "to RIGHT_PARK",
+      "name": "to RIGHT_PARK_WALL",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
@@ -341,18 +429,45 @@
       "kind": "atomic",
       "endPoint": {
         "x": 14.5,
-        "y": 96
+        "y": 92.5
       },
       "controlPoints": [
         {
-          "x": 15.997166640885917,
-          "y": 48.29877451345818
+          "x": 30,
+          "y": 40
+        },
+        {
+          "x": 16,
+          "y": 62
+        },
+        {
+          "x": 14,
+          "y": 72
         }
       ],
       "heading": {
-        "type": "linear",
-        "startDeg": 61,
-        "endDeg": 0
+        "type": "piecewise",
+        "piecewiseHeading": {
+          "segments": [
+            {
+              "startProgress": 0,
+              "endProgress": 0.5,
+              "interpolationType": "linear",
+              "parameters": {
+                "startDeg": 61,
+                "endDeg": 270
+              }
+            },
+            {
+              "startProgress": 0.5,
+              "endProgress": 1,
+              "interpolationType": "constant",
+              "parameters": {
+                "degrees": 270
+              }
+            }
+          ]
+        }
       }
     },
     {
@@ -373,7 +488,7 @@
     {
       "id": "line-mwdn0a02-rnpv3",
       "color": "#f28e2b",
-      "name": "to RIGHT_PARK",
+      "name": "to RIGHT_PARK_WALL",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
@@ -382,18 +497,45 @@
       "kind": "atomic",
       "endPoint": {
         "x": 14.5,
-        "y": 96
+        "y": 92.5
       },
       "controlPoints": [
         {
-          "x": 15.997166640885917,
-          "y": 48.29877451345818
+          "x": 30,
+          "y": 40
+        },
+        {
+          "x": 16,
+          "y": 62
+        },
+        {
+          "x": 14,
+          "y": 72
         }
       ],
       "heading": {
-        "type": "linear",
-        "startDeg": 61,
-        "endDeg": 0
+        "type": "piecewise",
+        "piecewiseHeading": {
+          "segments": [
+            {
+              "startProgress": 0,
+              "endProgress": 0.5,
+              "interpolationType": "linear",
+              "parameters": {
+                "startDeg": 61,
+                "endDeg": 270
+              }
+            },
+            {
+              "startProgress": 0.5,
+              "endProgress": 1,
+              "interpolationType": "constant",
+              "parameters": {
+                "degrees": 270
+              }
+            }
+          ]
+        }
       }
     },
     {
@@ -453,46 +595,57 @@
       "kind": "atomic",
       "endPoint": {
         "x": 14.5,
-        "y": 96
+        "y": 92.5
       },
       "controlPoints": [
         {
-          "x": 40,
-          "y": 95
+          "x": 32,
+          "y": 121
         },
         {
-          "x": 30,
-          "y": 96
+          "x": 33,
+          "y": 104
+        },
+        {
+          "x": 33,
+          "y": 86
+        },
+        {
+          "x": 33,
+          "y": 76
+        },
+        {
+          "x": 33,
+          "y": 72
+        },
+        {
+          "x": 14.5,
+          "y": 70
+        },
+        {
+          "x": 14.5,
+          "y": 80
         }
       ],
       "heading": {
         "type": "piecewise",
-        "startDeg": 298.7,
-        "endDeg": 0,
-        "degrees": 0,
-        "reverse": false,
         "piecewiseHeading": {
           "segments": [
             {
               "startProgress": 0,
-              "endProgress": 0.4,
+              "endProgress": 0.2,
               "interpolationType": "linear",
-              "reversed": false,
-              "continueFromPrevious": false,
               "parameters": {
                 "startDeg": 298.7,
-                "endDeg": 0
+                "endDeg": 270
               }
             },
             {
-              "startProgress": 0.4,
+              "startProgress": 0.2,
               "endProgress": 1,
-              "interpolationType": "linear",
-              "reversed": false,
-              "continueFromPrevious": false,
+              "interpolationType": "constant",
               "parameters": {
-                "startDeg": 0,
-                "endDeg": 0
+                "degrees": 270
               }
             }
           ]
@@ -552,16 +705,36 @@
       "kind": "atomic",
       "endPoint": {
         "x": 14.5,
-        "y": 96
+        "y": 92.5
       },
       "controlPoints": [
         {
-          "x": 40,
-          "y": 100
+          "x": 38,
+          "y": 121
         },
         {
-          "x": 30,
-          "y": 96
+          "x": 32.5,
+          "y": 106
+        },
+        {
+          "x": 32.5,
+          "y": 86
+        },
+        {
+          "x": 32.5,
+          "y": 76
+        },
+        {
+          "x": 32.5,
+          "y": 72
+        },
+        {
+          "x": 14.5,
+          "y": 70
+        },
+        {
+          "x": 14.5,
+          "y": 80
         }
       ],
       "heading": {
@@ -570,19 +743,19 @@
           "segments": [
             {
               "startProgress": 0,
-              "endProgress": 0.6,
+              "endProgress": 0.2,
               "interpolationType": "linear",
               "parameters": {
                 "startDeg": 90,
-                "endDeg": 0
+                "endDeg": 270
               }
             },
             {
-              "startProgress": 0.6,
+              "startProgress": 0.2,
               "endProgress": 1,
               "interpolationType": "constant",
               "parameters": {
-                "degrees": 0
+                "degrees": 270
               }
             }
           ]
@@ -637,20 +810,36 @@
       "kind": "atomic",
       "endPoint": {
         "x": 14.5,
-        "y": 96
+        "y": 92.5
       },
       "controlPoints": [
         {
-          "x": 44,
+          "x": 32,
+          "y": 121
+        },
+        {
+          "x": 33,
           "y": 104
         },
         {
-          "x": 34,
-          "y": 96
+          "x": 33,
+          "y": 86
         },
         {
-          "x": 26,
-          "y": 96
+          "x": 33,
+          "y": 76
+        },
+        {
+          "x": 33,
+          "y": 72
+        },
+        {
+          "x": 14.5,
+          "y": 70
+        },
+        {
+          "x": 14.5,
+          "y": 80
         }
       ],
       "heading": {
@@ -659,19 +848,19 @@
           "segments": [
             {
               "startProgress": 0,
-              "endProgress": 0.5,
+              "endProgress": 0.2,
               "interpolationType": "linear",
               "parameters": {
                 "startDeg": 215,
-                "endDeg": 360
+                "endDeg": 270
               }
             },
             {
-              "startProgress": 0.5,
+              "startProgress": 0.2,
               "endProgress": 1,
               "interpolationType": "constant",
               "parameters": {
-                "degrees": 360
+                "degrees": 270
               }
             }
           ]
@@ -696,7 +885,7 @@
     {
       "id": "line-rncp19-catch-park",
       "color": "#9c755f",
-      "name": "NECTAR_LEFT_CATCH to RIGHT_PARK",
+      "name": "NECTAR fired: NECTAR_LEFT_CATCH to RIGHT_PARK_WALL",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
@@ -705,20 +894,36 @@
       "kind": "atomic",
       "endPoint": {
         "x": 14.5,
-        "y": 96
+        "y": 92.5
       },
       "controlPoints": [
         {
-          "x": 44,
+          "x": 32,
+          "y": 121
+        },
+        {
+          "x": 33,
           "y": 104
         },
         {
-          "x": 34,
-          "y": 96
+          "x": 33,
+          "y": 86
         },
         {
-          "x": 26,
-          "y": 96
+          "x": 33,
+          "y": 76
+        },
+        {
+          "x": 33,
+          "y": 72
+        },
+        {
+          "x": 14.5,
+          "y": 70
+        },
+        {
+          "x": 14.5,
+          "y": 80
         }
       ],
       "heading": {
@@ -727,19 +932,19 @@
           "segments": [
             {
               "startProgress": 0,
-              "endProgress": 0.5,
+              "endProgress": 0.2,
               "interpolationType": "linear",
               "parameters": {
                 "startDeg": 215,
-                "endDeg": 360
+                "endDeg": 270
               }
             },
             {
-              "startProgress": 0.5,
+              "startProgress": 0.2,
               "endProgress": 1,
               "interpolationType": "constant",
               "parameters": {
-                "degrees": 360
+                "degrees": 270
               }
             }
           ]
@@ -762,9 +967,9 @@
       }
     },
     {
-      "id": "line-rncp19-catch-park-kept",
+      "id": "line-rncp19-catch-park-nkept",
       "color": "#9c755f",
-      "name": "NECTAR_LEFT_CATCH to RIGHT_PARK (LEFT not up: the load kept)",
+      "name": "NECTAR kept (LEFT not up): NECTAR_LEFT_CATCH to RIGHT_PARK_WALL",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
@@ -773,20 +978,36 @@
       "kind": "atomic",
       "endPoint": {
         "x": 14.5,
-        "y": 96
+        "y": 92.5
       },
       "controlPoints": [
         {
-          "x": 44,
+          "x": 32,
+          "y": 121
+        },
+        {
+          "x": 33,
           "y": 104
         },
         {
-          "x": 34,
-          "y": 96
+          "x": 33,
+          "y": 86
         },
         {
-          "x": 26,
-          "y": 96
+          "x": 33,
+          "y": 76
+        },
+        {
+          "x": 33,
+          "y": 72
+        },
+        {
+          "x": 14.5,
+          "y": 70
+        },
+        {
+          "x": 14.5,
+          "y": 80
         }
       ],
       "heading": {
@@ -795,19 +1016,19 @@
           "segments": [
             {
               "startProgress": 0,
-              "endProgress": 0.5,
+              "endProgress": 0.2,
               "interpolationType": "linear",
               "parameters": {
                 "startDeg": 215,
-                "endDeg": 360
+                "endDeg": 270
               }
             },
             {
-              "startProgress": 0.5,
+              "startProgress": 0.2,
               "endProgress": 1,
               "interpolationType": "constant",
               "parameters": {
-                "degrees": 360
+                "degrees": 270
               }
             }
           ]
@@ -816,6 +1037,174 @@
     },
     {
       "id": "link-11",
+      "name": "Link (never driven)",
+      "color": "#6b7280",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 40.2,
+        "y": 120.8
+      },
+      "controlPoints": [],
+      "heading": {
+        "type": "constant",
+        "degrees": 215
+      }
+    },
+    {
+      "id": "line-rncp19-catch-park-none",
+      "color": "#9c755f",
+      "name": "No NECTAR: NECTAR_LEFT_CATCH to RIGHT_PARK_WALL",
+      "locked": false,
+      "waitBeforeMs": 0,
+      "waitAfterMs": 0,
+      "waitBeforeName": "",
+      "waitAfterName": "",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 14.5,
+        "y": 92.5
+      },
+      "controlPoints": [
+        {
+          "x": 32,
+          "y": 121
+        },
+        {
+          "x": 33,
+          "y": 104
+        },
+        {
+          "x": 33,
+          "y": 86
+        },
+        {
+          "x": 33,
+          "y": 76
+        },
+        {
+          "x": 33,
+          "y": 72
+        },
+        {
+          "x": 14.5,
+          "y": 70
+        },
+        {
+          "x": 14.5,
+          "y": 80
+        }
+      ],
+      "heading": {
+        "type": "piecewise",
+        "piecewiseHeading": {
+          "segments": [
+            {
+              "startProgress": 0,
+              "endProgress": 0.2,
+              "interpolationType": "linear",
+              "parameters": {
+                "startDeg": 215,
+                "endDeg": 270
+              }
+            },
+            {
+              "startProgress": 0.2,
+              "endProgress": 1,
+              "interpolationType": "constant",
+              "parameters": {
+                "degrees": 270
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "link-12",
+      "name": "Link (never driven)",
+      "color": "#6b7280",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 40.2,
+        "y": 120.8
+      },
+      "controlPoints": [],
+      "heading": {
+        "type": "constant",
+        "degrees": 215
+      }
+    },
+    {
+      "id": "line-rncp19-catch-park-kept",
+      "color": "#9c755f",
+      "name": "NECTAR_LEFT_CATCH to RIGHT_PARK_WALL (LEFT not up: the load kept)",
+      "locked": false,
+      "waitBeforeMs": 0,
+      "waitAfterMs": 0,
+      "waitBeforeName": "",
+      "waitAfterName": "",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 14.5,
+        "y": 92.5
+      },
+      "controlPoints": [
+        {
+          "x": 32,
+          "y": 121
+        },
+        {
+          "x": 33,
+          "y": 104
+        },
+        {
+          "x": 33,
+          "y": 86
+        },
+        {
+          "x": 33,
+          "y": 76
+        },
+        {
+          "x": 33,
+          "y": 72
+        },
+        {
+          "x": 14.5,
+          "y": 70
+        },
+        {
+          "x": 14.5,
+          "y": 80
+        }
+      ],
+      "heading": {
+        "type": "piecewise",
+        "piecewiseHeading": {
+          "segments": [
+            {
+              "startProgress": 0,
+              "endProgress": 0.2,
+              "interpolationType": "linear",
+              "parameters": {
+                "startDeg": 215,
+                "endDeg": 270
+              }
+            },
+            {
+              "startProgress": 0.2,
+              "endProgress": 1,
+              "interpolationType": "constant",
+              "parameters": {
+                "degrees": 270
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "link-13",
       "name": "Link (never driven)",
       "color": "#6b7280",
       "kind": "atomic",
@@ -832,7 +1221,7 @@
     {
       "id": "line-rnc-topup-park-2",
       "color": "#9c755f",
-      "name": "to RIGHT_PARK",
+      "name": "to RIGHT_PARK_WALL",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
@@ -841,46 +1230,57 @@
       "kind": "atomic",
       "endPoint": {
         "x": 14.5,
-        "y": 96
+        "y": 92.5
       },
       "controlPoints": [
         {
-          "x": 40,
-          "y": 95
+          "x": 32,
+          "y": 121
         },
         {
-          "x": 30,
-          "y": 96
+          "x": 33,
+          "y": 104
+        },
+        {
+          "x": 33,
+          "y": 86
+        },
+        {
+          "x": 33,
+          "y": 76
+        },
+        {
+          "x": 33,
+          "y": 72
+        },
+        {
+          "x": 14.5,
+          "y": 70
+        },
+        {
+          "x": 14.5,
+          "y": 80
         }
       ],
       "heading": {
         "type": "piecewise",
-        "startDeg": 298.7,
-        "endDeg": 0,
-        "degrees": 0,
-        "reverse": false,
         "piecewiseHeading": {
           "segments": [
             {
               "startProgress": 0,
-              "endProgress": 0.4,
+              "endProgress": 0.2,
               "interpolationType": "linear",
-              "reversed": false,
-              "continueFromPrevious": false,
               "parameters": {
                 "startDeg": 298.7,
-                "endDeg": 0
+                "endDeg": 270
               }
             },
             {
-              "startProgress": 0.4,
+              "startProgress": 0.2,
               "endProgress": 1,
-              "interpolationType": "linear",
-              "reversed": false,
-              "continueFromPrevious": false,
+              "interpolationType": "constant",
               "parameters": {
-                "startDeg": 0,
-                "endDeg": 0
+                "degrees": 270
               }
             }
           ]
@@ -888,7 +1288,7 @@
       }
     },
     {
-      "id": "link-12",
+      "id": "link-14",
       "name": "Link (never driven)",
       "color": "#6b7280",
       "kind": "atomic",
@@ -905,7 +1305,7 @@
     {
       "id": "line-mw49lw1p-d68tx4",
       "color": "#4e79a7",
-      "name": "to RIGHT_PARK",
+      "name": "to RIGHT_PARK_WALL",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
@@ -914,22 +1314,49 @@
       "kind": "atomic",
       "endPoint": {
         "x": 14.5,
-        "y": 96
+        "y": 92.5
       },
       "controlPoints": [
         {
-          "x": 17.99745547073791,
-          "y": 42.69799875351612
+          "x": 30,
+          "y": 40
+        },
+        {
+          "x": 16,
+          "y": 62
+        },
+        {
+          "x": 14,
+          "y": 72
         }
       ],
       "heading": {
-        "type": "linear",
-        "startDeg": 61,
-        "endDeg": 0
+        "type": "piecewise",
+        "piecewiseHeading": {
+          "segments": [
+            {
+              "startProgress": 0,
+              "endProgress": 0.5,
+              "interpolationType": "linear",
+              "parameters": {
+                "startDeg": 61,
+                "endDeg": 270
+              }
+            },
+            {
+              "startProgress": 0.5,
+              "endProgress": 1,
+              "interpolationType": "constant",
+              "parameters": {
+                "degrees": 270
+              }
+            }
+          ]
+        }
       }
     },
     {
-      "id": "link-13",
+      "id": "link-15",
       "name": "Link (never driven)",
       "color": "#6b7280",
       "kind": "atomic",
@@ -946,7 +1373,7 @@
     {
       "id": "line-rnc-wait-park-2",
       "color": "#4e79a7",
-      "name": "to RIGHT_PARK",
+      "name": "to RIGHT_PARK_WALL",
       "locked": false,
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
@@ -955,18 +1382,45 @@
       "kind": "atomic",
       "endPoint": {
         "x": 14.5,
-        "y": 96
+        "y": 92.5
       },
       "controlPoints": [
         {
-          "x": 17.99745547073791,
-          "y": 42.69799875351612
+          "x": 30,
+          "y": 40
+        },
+        {
+          "x": 16,
+          "y": 62
+        },
+        {
+          "x": 14,
+          "y": 72
         }
       ],
       "heading": {
-        "type": "linear",
-        "startDeg": 61,
-        "endDeg": 0
+        "type": "piecewise",
+        "piecewiseHeading": {
+          "segments": [
+            {
+              "startProgress": 0,
+              "endProgress": 0.5,
+              "interpolationType": "linear",
+              "parameters": {
+                "startDeg": 61,
+                "endDeg": 270
+              }
+            },
+            {
+              "startProgress": 0.5,
+              "endProgress": 1,
+              "interpolationType": "constant",
+              "parameters": {
+                "degrees": 270
+              }
+            }
+          ]
+        }
       }
     }
   ],
@@ -1247,7 +1701,7 @@
     },
     {
       "kind": "path",
-      "lineId": "line-rncp19-catch-park-kept"
+      "lineId": "line-rncp19-catch-park-nkept"
     },
     {
       "kind": "path",
@@ -1255,7 +1709,7 @@
     },
     {
       "kind": "path",
-      "lineId": "line-rnc-topup-park-2"
+      "lineId": "line-rncp19-catch-park-none"
     },
     {
       "kind": "path",
@@ -1263,11 +1717,27 @@
     },
     {
       "kind": "path",
-      "lineId": "line-mw49lw1p-d68tx4"
+      "lineId": "line-rncp19-catch-park-kept"
     },
     {
       "kind": "path",
       "lineId": "link-13"
+    },
+    {
+      "kind": "path",
+      "lineId": "line-rnc-topup-park-2"
+    },
+    {
+      "kind": "path",
+      "lineId": "link-14"
+    },
+    {
+      "kind": "path",
+      "lineId": "line-mw49lw1p-d68tx4"
+    },
+    {
+      "kind": "path",
+      "lineId": "link-15"
     },
     {
       "kind": "path",
@@ -1311,7 +1781,9 @@
         "LaunchOne",
         "SpinUp",
         "PickFlowerLaunch",
-        "CallNectar"
+        "CallNectar",
+        "LaunchOneAimed",
+        "CatchNectar"
       ],
       "conditions": [
         "Empty",
@@ -1322,7 +1794,8 @@
         "Tip",
         "CameraBlind",
         "Always",
-        "CellLastSeenUp"
+        "CellLastSeenUp",
+        "NectarIn"
       ],
       "events": [
         "Tip"
@@ -1334,7 +1807,9 @@
         "LaunchOne": 0.5,
         "SpinUp": 0.1,
         "LaunchAllAimed": 2.5,
-        "CallNectar": 0.1
+        "CallNectar": 0.1,
+        "LaunchOneAimed": 1.2,
+        "CatchNectar": 0.6
       }
     },
     "points": {
@@ -1347,11 +1822,6 @@
         23.1,
         47.2,
         180
-      ],
-      "RIGHT_PARK": [
-        14.5,
-        96,
-        0
       ],
       "R_GARDEN_WALL": [
         7,
@@ -1382,31 +1852,38 @@
         40.2,
         120.8,
         215
+      ],
+      "RIGHT_PARK_WALL": [
+        14.5,
+        92.5,
+        270
       ]
     },
     "pathEnds": {
       "line-mw0c4s3r-aq2td0": "RIGHT_AUTO_OFFSET",
       "line-mw0c4s3s-i2nkle": "RIGHT_AUTO_OFFSET",
-      "line-mw0c4s3s-94a0vo": "RIGHT_PARK",
-      "line-mw0c4s3v-i79x23": "RIGHT_PARK",
-      "line-mw0c4s3v-u2xhur": "RIGHT_PARK",
-      "line-mw0c4s3v-5u6mr8": "RIGHT_PARK",
-      "line-mw49lw1p-d68tx4": "RIGHT_PARK",
-      "line-mwdn0a02-rnpv3": "RIGHT_PARK",
-      "line-rnc-wait-park-2": "RIGHT_PARK",
+      "line-mw0c4s3s-94a0vo": "RIGHT_PARK_WALL",
+      "line-mw0c4s3v-i79x23": "RIGHT_PARK_WALL",
+      "line-mw0c4s3v-u2xhur": "RIGHT_PARK_WALL",
+      "line-mw0c4s3v-5u6mr8": "RIGHT_PARK_WALL",
+      "line-mw49lw1p-d68tx4": "RIGHT_PARK_WALL",
+      "line-mwdn0a02-rnpv3": "RIGHT_PARK_WALL",
+      "line-rnc-wait-park-2": "RIGHT_PARK_WALL",
       "line-rnc-hive-to-garden": "WALL_FLOWER_STAGING",
       "line-rnc-offset-to-flower": "R_GARDEN_WALL",
-      "line-rnc-offset-park-3": "RIGHT_PARK",
+      "line-rnc-offset-park-3": "RIGHT_PARK_WALL",
       "line-rnc-garden-sweep": "GARDEN_SWEEP_END",
       "line-rnc-topup-cross": "LEFT_AUTO_OFFSET",
-      "line-rnc-offset-park": "RIGHT_PARK",
+      "line-rnc-offset-park": "RIGHT_PARK_WALL",
       "line-rncp-into-flower": "SCORING_FLOWER_STAGING",
-      "line-rncp-flower-guard-park": "RIGHT_PARK",
+      "line-rncp-flower-guard-park": "RIGHT_PARK_WALL",
       "line-rncp19-catch-turn": "NECTAR_LEFT_CATCH",
-      "line-rncp19-catch-guard-park": "RIGHT_PARK",
-      "line-rncp19-catch-park": "RIGHT_PARK",
-      "line-rncp19-catch-park-kept": "RIGHT_PARK",
-      "line-rnc-topup-park-2": "RIGHT_PARK"
+      "line-rncp19-catch-guard-park": "RIGHT_PARK_WALL",
+      "line-rncp19-catch-park": "RIGHT_PARK_WALL",
+      "line-rncp19-catch-park-kept": "RIGHT_PARK_WALL",
+      "line-rnc-topup-park-2": "RIGHT_PARK_WALL",
+      "line-rncp19-catch-park-nkept": "RIGHT_PARK_WALL",
+      "line-rncp19-catch-park-none": "RIGHT_PARK_WALL"
     },
     "cards": [
       {
@@ -1593,10 +2070,67 @@
                                         "name": "LaunchAllAimed"
                                       },
                                       {
-                                        "id": "c-rncp19-catch-park",
-                                        "kind": "path",
-                                        "lineId": "line-rncp19-catch-park",
-                                        "park": true
+                                        "id": "c-rncp19-hold",
+                                        "kind": "firstOf",
+                                        "label": "Hold for the NECTAR, intake on: until it is in, or 26.0 s",
+                                        "rows": [
+                                          {
+                                            "when": [
+                                              "NectarIn"
+                                            ],
+                                            "cards": [
+                                              {
+                                                "id": "c-rncp19-nectar-up",
+                                                "kind": "firstOf",
+                                                "label": "LEFT still up? (fire the NECTAR at LEFT)",
+                                                "rows": [
+                                                  {
+                                                    "when": [
+                                                      "CellLastSeenUp"
+                                                    ],
+                                                    "cards": [
+                                                      {
+                                                        "id": "c-rncp19-launchone",
+                                                        "kind": "action",
+                                                        "name": "LaunchOneAimed"
+                                                      },
+                                                      {
+                                                        "id": "c-rncp19-catch-park",
+                                                        "kind": "path",
+                                                        "lineId": "line-rncp19-catch-park",
+                                                        "park": true
+                                                      }
+                                                    ]
+                                                  },
+                                                  {
+                                                    "afterMs": 150,
+                                                    "cards": [
+                                                      {
+                                                        "id": "c-rncp19-catch-park-nkept",
+                                                        "kind": "path",
+                                                        "lineId": "line-rncp19-catch-park-nkept",
+                                                        "park": true
+                                                      }
+                                                    ]
+                                                  }
+                                                ]
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "afterMs": 26000,
+                                            "matchClock": true,
+                                            "cards": [
+                                              {
+                                                "id": "c-rncp19-catch-park-none",
+                                                "kind": "path",
+                                                "lineId": "line-rncp19-catch-park-none",
+                                                "park": true
+                                              }
+                                            ]
+                                          }
+                                        ],
+                                        "alongside": "CatchNectar"
                                       }
                                     ]
                                   },
@@ -1695,7 +2229,9 @@
       "link-10",
       "link-11",
       "link-12",
-      "link-13"
+      "link-13",
+      "link-14",
+      "link-15"
     ],
     "parkFrom": {
       "c-rnc-hive-to-garden": "line-mw0c4s3v-5u6mr8",
@@ -1710,7 +2246,6 @@
       "LEFT_AUTO_OFFSET",
       "NECTAR_LEFT_CATCH",
       "RIGHT_AUTO_OFFSET",
-      "RIGHT_PARK",
       "RIGHT_START",
       "SCORING_FLOWER_STAGING",
       "WALL_FLOWER_STAGING"
