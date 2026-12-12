@@ -1,0 +1,116 @@
+{
+ "designs": [
+  "real robot",
+  "real robot, turret locked forward",
+  "real robot, POLLEN only",
+  "real robot, turret locked forward, POLLEN only",
+  "19429",
+  "20245"
+ ],
+ "robot": "19429",
+ "humanAimRolls": "32.1,17,109|8,98.3|24|facing;32.1,17,109|8,98.3|24|facing",
+ "calibration": "fruitport",
+ "spec": "RSolo3TIPPatrolAuto",
+ "design": "19429",
+ "partnerDesign": null,
+ "alliance": "RED",
+ "entry": {
+  "name": "alone",
+  "folder": "",
+  "spec": "RSolo3TIPPatrolAuto",
+  "partner": null,
+  "partnerSource": null,
+  "timing": null,
+  "timingSlug": null,
+  "lastShotS": null,
+  "partnerWaitUntilS": null,
+  "fails": null,
+  "pushable": false,
+  "oursFails": null,
+  "picks": null,
+  "partnerPicks": null,
+  "rows": [],
+  "runs": 0,
+  "meanPoints": null,
+  "error": "stopped after 0 of 10 seeds"
+ },
+ "runs": [],
+ "entries": [
+  {
+   "name": "alone",
+   "folder": "",
+   "spec": "RSolo3TIPPatrolAuto",
+   "partner": null,
+   "partnerSource": null,
+   "timing": null,
+   "timingSlug": null,
+   "lastShotS": null,
+   "partnerWaitUntilS": null,
+   "fails": null,
+   "pushable": false,
+   "oursFails": null,
+   "picks": null,
+   "partnerPicks": null,
+   "rows": [],
+   "runs": 0,
+   "meanPoints": null,
+   "error": "stopped after 0 of 10 seeds"
+  }
+ ],
+ "error": "This Auto uses names the robot has not registered: command PickFlowerLaunch",
+ "auto": "r-solo-3tip-patrol",
+ "commit": "4c7a4dd1ad151de602dca8e515024a322db54e29",
+ "branch": "auto/r-solo-3tip",
+ "pp": "TeamCode/autos/drafts/r-solo-3tip-patrol.pp",
+ "runUrl": "https://github.com/Mona-Shores-FTC-Robotics/biobuzz/actions/runs/48299708902",
+ "finishedAt": "2026-12-09T12:17:54.031532+00:00",
+ "request": {
+  "pp": "TeamCode/autos/drafts/r-solo-3tip-patrol.pp",
+  "spec": "RSolo3TIPPatrolAuto",
+  "design": "19429",
+  "partnerDesign": null,
+  "partnerSpeed": null,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "partnerSeeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "alliance": "RED",
+  "calibration": "fruitport",
+  "partners": [
+   {
+    "name": "Park late (corner, parks at 25.5 s)",
+    "partner": "PartnerCornerParkLateAuto"
+   }
+  ],
+  "metadata": {
+   "AutoSource": "drafts/r-solo-3tip-patrol.pp",
+   "SavedBy": "session draft for the mentor, 9 Dec 2026",
+   "SimNote": "R-Solo-3TIP-Patrol draft, 9 Dec 2026: Lean as far as volley 4 and the human player's NECTARs at NECTAR_RIGHT_CATCH, then a bonus leg onto the audience wall and along it, intake first, to PATROL_END (50, 9, 0), and a last volley at RIGHT of whatever it took in (TIP 1's spill): one more piece of weight on the third TIP. No wait at the catch spot after volley 4: the draft assumes LaunchCards.holdFeedForNectarS is on, so the NECTARs go out in volley 4's own feed.",
+   "SourceCommit": "4c7a4dd1ad151de602dca8e515024a322db54e29",
+   "SourceBranch": "auto/r-solo-3tip",
+   "SourcePath": "TeamCode/autos/drafts/r-solo-3tip-patrol.pp",
+   "SimRun": "https://github.com/Mona-Shores-FTC-Robotics/biobuzz/actions/runs/48299708902"
+  },
+  "humanAimRolls": "32.1,17,109|8,98.3|24|facing;32.1,17,109|8,98.3|24|facing",
+  "robot": "19429"
+ },
+ "typicalSeed": null,
+ "bestSeed": null,
+ "logs": {},
+ "designFolder": "designs/19429"
+}

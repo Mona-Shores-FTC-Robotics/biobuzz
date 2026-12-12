@@ -1,0 +1,116 @@
+{
+ "designs": [
+  "real robot",
+  "real robot, turret locked forward",
+  "real robot, POLLEN only",
+  "real robot, turret locked forward, POLLEN only",
+  "19429",
+  "20245"
+ ],
+ "robot": "19429",
+ "humanAimRolls": "32.1,17,109|8,98.3|24|facing;32.1,17,109|8,98.3|24|facing",
+ "calibration": "fruitport",
+ "spec": "RSolo3TIPGardenFirstAuto",
+ "design": "19429",
+ "partnerDesign": null,
+ "alliance": "RED",
+ "entry": {
+  "name": "alone",
+  "folder": "",
+  "spec": "RSolo3TIPGardenFirstAuto",
+  "partner": null,
+  "partnerSource": null,
+  "timing": null,
+  "timingSlug": null,
+  "lastShotS": null,
+  "partnerWaitUntilS": null,
+  "fails": null,
+  "pushable": false,
+  "oursFails": null,
+  "picks": null,
+  "partnerPicks": null,
+  "rows": [],
+  "runs": 0,
+  "meanPoints": null,
+  "error": "stopped after 0 of 10 seeds"
+ },
+ "runs": [],
+ "entries": [
+  {
+   "name": "alone",
+   "folder": "",
+   "spec": "RSolo3TIPGardenFirstAuto",
+   "partner": null,
+   "partnerSource": null,
+   "timing": null,
+   "timingSlug": null,
+   "lastShotS": null,
+   "partnerWaitUntilS": null,
+   "fails": null,
+   "pushable": false,
+   "oursFails": null,
+   "picks": null,
+   "partnerPicks": null,
+   "rows": [],
+   "runs": 0,
+   "meanPoints": null,
+   "error": "stopped after 0 of 10 seeds"
+  }
+ ],
+ "error": "This Auto uses names the robot has not registered: command PickFlowerLaunch",
+ "auto": "r-solo-3tip-gardenfirst",
+ "commit": "23d633a07b10f8133bec4cf4fc846f76303853a4",
+ "branch": "auto/r-solo-3tip",
+ "pp": "TeamCode/autos/drafts/r-solo-3tip-gardenfirst.pp",
+ "runUrl": "https://github.com/Mona-Shores-FTC-Robotics/biobuzz/actions/runs/48303686302",
+ "finishedAt": "2026-12-09T12:40:49.009469+00:00",
+ "request": {
+  "pp": "TeamCode/autos/drafts/r-solo-3tip-gardenfirst.pp",
+  "spec": "RSolo3TIPGardenFirstAuto",
+  "design": "19429",
+  "partnerDesign": null,
+  "partnerSpeed": null,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "partnerSeeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "alliance": "RED",
+  "calibration": "fruitport",
+  "partners": [
+   {
+    "name": "Park late (corner, parks at 25.5 s)",
+    "partner": "PartnerCornerParkLateAuto"
+   }
+  ],
+  "metadata": {
+   "AutoSource": "drafts/r-solo-3tip-gardenfirst.pp",
+   "SavedBy": "session draft for the mentor, 9 Dec 2026",
+   "SimNote": "R-Solo-3TIP-GardenFirst draft, 9 Dec 2026: Lean's stops in another order. Preloads at RIGHT, straight to the GARDEN and gather while TIP 1's spill comes down (the robot in the corner as it lands), the super FLOWER pick with the GARDEN's four aboard (eight at LEFT), the WALL FLOWER on the way back, then RIGHT from NECTAR_RIGHT_CATCH with the human player's NECTARs.",
+   "SourceCommit": "23d633a07b10f8133bec4cf4fc846f76303853a4",
+   "SourceBranch": "auto/r-solo-3tip",
+   "SourcePath": "TeamCode/autos/drafts/r-solo-3tip-gardenfirst.pp",
+   "SimRun": "https://github.com/Mona-Shores-FTC-Robotics/biobuzz/actions/runs/48303686302"
+  },
+  "humanAimRolls": "32.1,17,109|8,98.3|24|facing;32.1,17,109|8,98.3|24|facing",
+  "robot": "19429"
+ },
+ "typicalSeed": null,
+ "bestSeed": null,
+ "logs": {},
+ "designFolder": "designs/19429"
+}

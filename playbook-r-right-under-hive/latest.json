@@ -1,0 +1,2693 @@
+{
+ "designs": [
+  "real robot",
+  "real robot, turret locked forward",
+  "real robot, POLLEN only",
+  "real robot, turret locked forward, POLLEN only"
+ ],
+ "scenario": "best",
+ "humanAimRolls": "40.2,120.8,215|8,98.3|24|facing;32.1,17.0,109|8,98.3|24||0.5",
+ "calibration": "fruitport",
+ "spec": "RRightUnderHiveAuto",
+ "design": "real robot",
+ "partnerDesign": null,
+ "alliance": "RED",
+ "entry": {
+  "name": "alone",
+  "folder": "",
+  "spec": "RRightUnderHiveAuto",
+  "partner": null,
+  "partnerSource": null,
+  "timing": null,
+  "timingSlug": null,
+  "lastShotS": null,
+  "partnerWaitUntilS": null,
+  "fails": null,
+  "pushable": false,
+  "oursFails": null,
+  "picks": null,
+  "partnerPicks": null,
+  "rows": [
+   {
+    "seed": 1,
+    "log": "seed-1.wpilog",
+    "points": 28,
+    "launched": 8,
+    "partnerLaunched": null,
+    "launchedAtDownCell": 0,
+    "partnerLaunchedAtDownCell": null,
+    "partnerLastShotAt": null,
+    "tipsAt": [
+     7.74
+    ],
+    "autoTips": 1,
+    "wait": {
+     "label": "Lane full after the gather? (short: LEFT will need the FLOWER load)",
+     "startedAt": 8.66,
+     "outcome": null,
+     "fired": null,
+     "after": null,
+     "at": null
+    },
+    "firstCellUpAt": null,
+    "hasPartnerWait": false,
+    "waits": [
+     {
+      "label": "Lane full after the gather? (short: LEFT will need the FLOWER load)",
+      "startedAt": 8.66,
+      "outcome": null,
+      "fired": null,
+      "after": null,
+      "at": null
+     },
+     {
+      "label": "LEFT up? (TIP 1 came; else wait for L's fix)",
+      "startedAt": 12.24,
+      "outcome": "LeftCellUp",
+      "fired": true,
+      "after": 0.02,
+      "at": 12.26
+     },
+     {
+      "label": "Time for the SCORING FLOWER?",
+      "startedAt": 14.8,
+      "outcome": "Always",
+      "fired": true,
+      "after": 0.02,
+      "at": 14.82
+     },
+     {
+      "label": "RIGHT up already? (TIP 2 came in time for L's NECTAR 2: fire, park left)",
+      "startedAt": 22.42,
+      "outcome": null,
+      "fired": null,
+      "after": null,
+      "at": null
+     },
+     {
+      "label": "RIGHT up? (TIP 2 came)",
+      "startedAt": 22.74,
+      "outcome": "24.2 s on the match clock",
+      "fired": false,
+      "after": 1.46,
+      "at": 24.2
+     }
+    ],
+    "robotsCollidedAt": null,
+    "parked": true,
+    "partnerParked": null,
+    "partnerLeave": null,
+    "autoLeaveParkPoints": 8,
+    "swarm": "needs both end PARKs",
+    "partnerPushedIn": null,
+    "pushingS": null,
+    "finishedAt": 26.94,
+    "partnerFinishedAt": null,
+    "g409": 0,
+    "tipsBy30": 1,
+    "hitHiveAt": null,
+    "partnerHitHiveAt": null,
+    "crossedAt": null,
+    "partnerCrossedAt": null,
+    "againstLoopAt": null,
+    "againstLoopLane": null,
+    "partnerAgainstLoopAt": null,
+    "partnerAgainstLoopLane": null
+   }
+  ],
+  "runs": 1,
+  "meanPoints": 28
+ },
+ "runs": [
+  {
+   "seed": 1,
+   "log": "seed-1.wpilog",
+   "points": 28,
+   "autoTips": 1,
+   "tipsAt": [
+    7.74
+   ],
+   "launched": 8,
+   "scored": 8,
+   "cellLoad": 0.5693966896567917,
+   "held": 4,
+   "robotsCollidedAt": null,
+   "g409": 0,
+   "robots": [
+    {
+     "auto": "r-right-under-hive",
+     "launched": 8,
+     "finishedAt": 26.94,
+     "leave": true,
+     "park": true,
+     "illegalStart": null,
+     "crossedAt": null,
+     "hitHiveAt": null,
+     "hitFlowerAt": 17.080000000000002,
+     "pushedIn": null,
+     "pushStartedAt": null,
+     "pushEndedAt": null,
+     "pushingS": null,
+     "waits": [
+      {
+       "label": "Lane full after the gather? (short: LEFT will need the FLOWER load)",
+       "startedAt": 8.66,
+       "outcome": null,
+       "fired": null,
+       "after": null,
+       "at": null
+      },
+      {
+       "label": "LEFT up? (TIP 1 came; else wait for L's fix)",
+       "startedAt": 12.24,
+       "outcome": "LeftCellUp",
+       "fired": true,
+       "after": 0.02,
+       "at": 12.26
+      },
+      {
+       "label": "Time for the SCORING FLOWER?",
+       "startedAt": 14.8,
+       "outcome": "Always",
+       "fired": true,
+       "after": 0.02,
+       "at": 14.82
+      },
+      {
+       "label": "RIGHT up already? (TIP 2 came in time for L's NECTAR 2: fire, park left)",
+       "startedAt": 22.42,
+       "outcome": null,
+       "fired": null,
+       "after": null,
+       "at": null
+      },
+      {
+       "label": "RIGHT up? (TIP 2 came)",
+       "startedAt": 22.74,
+       "outcome": "24.2 s on the match clock",
+       "fired": false,
+       "after": 1.46,
+       "at": 24.2
+      }
+     ],
+     "timeline": [
+      " 0.00 command SpinUp (holds 4)",
+      " 0.00 path RIGHT_START to RIGHT_AUTO_HIVE (holds 4)",
+      " 0.70 command LaunchAll (holds 4)",
+      " 1.88 turret: on target when the fire step began (firing from (59, 21) at the low-end CELL) (holds 3)",
+      " 1.90 miss: height POLLEN robot 1",
+      " 2.38 miss: height POLLEN robot 1",
+      " 2.84 miss: height POLLEN robot 1",
+      " 3.28 path RIGHT_AUTO_HIVE straight to GARDEN_STAGING (holds 0)",
+      " 3.30 miss: height POLLEN robot 1",
+      " 5.46 turret: the long way round, 351 deg in 1.5 s, to stay inside its 720 deg window (holds 0)",
+      " 5.66 command GardenGather (holds 0)",
+      " 6.38 miss: beside POLLEN robot 1",
+      " 7.64 GardenGather: took 4 in 2.0 s (routine: in 1.24, dwell 0.02, back 0.72), 1 off the corner wheels, holds 4; 4 left in the GARDENs (holds 4)",
+      " 8.66 wait Lane full after the gather? (short: LEFT will need the FLOWER load) (holds 4)",
+      " 8.68 Lane full after the gather? (short: LEFT will need the FLOWER load): IntakeFull after 0.02 s (holds 4)",
+      " 8.68 path GARDEN backward up the corridor under the HIVE to R_LEFT_CATCH (holds 4)",
+      "11.50 turret: switched to the high-end CELL at y 91.3 (holds 4)",
+      "12.24 wait LEFT up? (TIP 1 came; else wait for L's fix) (holds 4)",
+      "12.26 LEFT up? (TIP 1 came; else wait for L's fix): LeftCellUp after 0.02 s (holds 4)",
+      "12.26 command LaunchAll (holds 4)",
+      "12.26 turret: the fire step began 0.8 s after the side switch (holds 4)",
+      "13.40 turret: on target when the fire step began (firing from (61, 123) at the high-end CELL) (holds 3)",
+      "13.40 miss: height POLLEN robot 1",
+      "13.88 miss: height POLLEN robot 1",
+      "14.34 miss: height POLLEN robot 1",
+      "14.80 wait Time for the SCORING FLOWER? (holds 0)",
+      "14.80 miss: height POLLEN robot 1",
+      "14.82 Time for the SCORING FLOWER?: Always after 0.02 s (holds 0)",
+      "14.82 path R_LEFT_CATCH to SCORING_FLOWER_STAGING (holds 0)",
+      "16.30 command PickFlower (holds 0)",
+      "17.08 drives into a FLOWER at (47.4, 128.4) heading 90",
+      "17.08 miss: interval POLLEN robot 1",
+      "17.14 miss: interval POLLEN robot 1",
+      "17.38 miss: interval POLLEN robot 1",
+      "17.44 miss: interval POLLEN robot 1",
+      "17.64 miss: interval POLLEN robot 1",
+      "17.74 miss: interval POLLEN robot 1",
+      "17.94 miss: interval POLLEN robot 1",
+      "18.04 miss: interval POLLEN robot 1",
+      "18.24 miss: interval POLLEN robot 1",
+      "18.54 miss: interval POLLEN robot 1",
+      "19.48 path SCORING FLOWER backward down the corridor under the HIVE to R_RIGHT_CATCH (holds 4)",
+      "21.68 turret: switched to the low-end CELL at y 50.2 (holds 4)",
+      "21.74 turret: on target 0.06 s after the side switch (holds 4)",
+      "22.42 wait RIGHT up already? (TIP 2 came in time for L's NECTAR 2: fire, park left) (holds 4)",
+      "22.74 RIGHT up already? (TIP 2 came in time for L's NECTAR 2: fire, park left): 300 ms passed after 0.32 s (holds 4)",
+      "22.74 wait RIGHT up? (TIP 2 came) (holds 4)",
+      "24.20 RIGHT up? (TIP 2 came): 24.2 s on the match clock after 1.46 s (holds 4)",
+      "24.20 path RIGHT not up: Outer lane: R_RIGHT_CATCH nose first to the park (holds 4)",
+      "26.86 turret: switched to the high-end CELL at y 90.5 (holds 4)",
+      "26.98 turret: on target 0.12 s after the side switch (holds 4)"
+     ]
+    }
+   ],
+   "summary": "r-right-under-hive RED: launched 8, scored 8, HIVE tipped at 7.7 s; finished at 26.9 s; LEAVE yes, PARK yes; TELEOP starts with the raised CELL 57% loaded and 4 held"
+  }
+ ],
+ "entries": [
+  {
+   "name": "alone",
+   "folder": "",
+   "spec": "RRightUnderHiveAuto",
+   "partner": null,
+   "partnerSource": null,
+   "timing": null,
+   "timingSlug": null,
+   "lastShotS": null,
+   "partnerWaitUntilS": null,
+   "fails": null,
+   "pushable": false,
+   "oursFails": null,
+   "picks": null,
+   "partnerPicks": null,
+   "rows": [
+    {
+     "seed": 1,
+     "log": "seed-1.wpilog",
+     "points": 28,
+     "launched": 8,
+     "partnerLaunched": null,
+     "launchedAtDownCell": 0,
+     "partnerLaunchedAtDownCell": null,
+     "partnerLastShotAt": null,
+     "tipsAt": [
+      7.74
+     ],
+     "autoTips": 1,
+     "wait": {
+      "label": "Lane full after the gather? (short: LEFT will need the FLOWER load)",
+      "startedAt": 8.66,
+      "outcome": null,
+      "fired": null,
+      "after": null,
+      "at": null
+     },
+     "firstCellUpAt": null,
+     "hasPartnerWait": false,
+     "waits": [
+      {
+       "label": "Lane full after the gather? (short: LEFT will need the FLOWER load)",
+       "startedAt": 8.66,
+       "outcome": null,
+       "fired": null,
+       "after": null,
+       "at": null
+      },
+      {
+       "label": "LEFT up? (TIP 1 came; else wait for L's fix)",
+       "startedAt": 12.24,
+       "outcome": "LeftCellUp",
+       "fired": true,
+       "after": 0.02,
+       "at": 12.26
+      },
+      {
+       "label": "Time for the SCORING FLOWER?",
+       "startedAt": 14.8,
+       "outcome": "Always",
+       "fired": true,
+       "after": 0.02,
+       "at": 14.82
+      },
+      {
+       "label": "RIGHT up already? (TIP 2 came in time for L's NECTAR 2: fire, park left)",
+       "startedAt": 22.42,
+       "outcome": null,
+       "fired": null,
+       "after": null,
+       "at": null
+      },
+      {
+       "label": "RIGHT up? (TIP 2 came)",
+       "startedAt": 22.74,
+       "outcome": "24.2 s on the match clock",
+       "fired": false,
+       "after": 1.46,
+       "at": 24.2
+      }
+     ],
+     "robotsCollidedAt": null,
+     "parked": true,
+     "partnerParked": null,
+     "partnerLeave": null,
+     "autoLeaveParkPoints": 8,
+     "swarm": "needs both end PARKs",
+     "partnerPushedIn": null,
+     "pushingS": null,
+     "finishedAt": 26.94,
+     "partnerFinishedAt": null,
+     "g409": 0,
+     "tipsBy30": 1,
+     "hitHiveAt": null,
+     "partnerHitHiveAt": null,
+     "crossedAt": null,
+     "partnerCrossedAt": null,
+     "againstLoopAt": null,
+     "againstLoopLane": null,
+     "partnerAgainstLoopAt": null,
+     "partnerAgainstLoopLane": null
+    }
+   ],
+   "runs": 1,
+   "meanPoints": 28
+  },
+  {
+   "name": "LEAVE-PARK early: left start, in the LOADING ZONE corner by about 3 s",
+   "folder": "partner-leave-park/leave-park-early-left-start-in-the-loading-zone-corner-by-about-3-s",
+   "spec": "RRightUnderHiveAuto,PartnerLeaveParkAuto",
+   "partner": "PartnerLeaveParkAuto",
+   "partnerSource": "partner-leave-park.pp",
+   "timing": null,
+   "timingSlug": "default",
+   "lastShotS": null,
+   "partnerWaitUntilS": null,
+   "fails": null,
+   "pushable": false,
+   "oursFails": null,
+   "picks": null,
+   "partnerPicks": null,
+   "rows": [
+    {
+     "seed": 1,
+     "log": "seed-1.wpilog",
+     "points": 36,
+     "launched": 8,
+     "partnerLaunched": 0,
+     "launchedAtDownCell": 0,
+     "partnerLaunchedAtDownCell": 0,
+     "partnerLastShotAt": null,
+     "tipsAt": [
+      7.74
+     ],
+     "autoTips": 1,
+     "wait": {
+      "label": "Lane full after the gather? (short: LEFT will need the FLOWER load)",
+      "startedAt": 8.66,
+      "outcome": null,
+      "fired": null,
+      "after": null,
+      "at": null
+     },
+     "firstCellUpAt": null,
+     "hasPartnerWait": false,
+     "waits": [
+      {
+       "label": "Lane full after the gather? (short: LEFT will need the FLOWER load)",
+       "startedAt": 8.66,
+       "outcome": null,
+       "fired": null,
+       "after": null,
+       "at": null
+      },
+      {
+       "label": "LEFT up? (TIP 1 came; else wait for L's fix)",
+       "startedAt": 12.24,
+       "outcome": "LeftCellUp",
+       "fired": true,
+       "after": 0.02,
+       "at": 12.26
+      },
+      {
+       "label": "Time for the SCORING FLOWER?",
+       "startedAt": 14.8,
+       "outcome": "Always",
+       "fired": true,
+       "after": 0.02,
+       "at": 14.82
+      },
+      {
+       "label": "RIGHT up already? (TIP 2 came in time for L's NECTAR 2: fire, park left)",
+       "startedAt": 22.42,
+       "outcome": null,
+       "fired": null,
+       "after": null,
+       "at": null
+      },
+      {
+       "label": "RIGHT up? (TIP 2 came)",
+       "startedAt": 22.74,
+       "outcome": "24.2 s on the match clock",
+       "fired": false,
+       "after": 1.46,
+       "at": 24.2
+      }
+     ],
+     "robotsCollidedAt": null,
+     "parked": true,
+     "partnerParked": true,
+     "partnerLeave": true,
+     "autoLeaveParkPoints": 16,
+     "swarm": "safe with one end PARK missed",
+     "partnerPushedIn": null,
+     "pushingS": null,
+     "finishedAt": 26.94,
+     "partnerFinishedAt": 3.12,
+     "g409": 0,
+     "tipsBy30": 1,
+     "hitHiveAt": null,
+     "partnerHitHiveAt": null,
+     "crossedAt": null,
+     "partnerCrossedAt": null,
+     "againstLoopAt": null,
+     "againstLoopLane": null,
+     "partnerAgainstLoopAt": null,
+     "partnerAgainstLoopLane": null
+    },
+    {
+     "seed": 2,
+     "log": "seed-2.wpilog",
+     "points": 36,
+     "launched": 8,
+     "partnerLaunched": 0,
+     "launchedAtDownCell": 0,
+     "partnerLaunchedAtDownCell": 0,
+     "partnerLastShotAt": null,
+     "tipsAt": [
+      6.58
+     ],
+     "autoTips": 1,
+     "wait": {
+      "label": "Lane full after the gather? (short: LEFT will need the FLOWER load)",
+      "startedAt": 8.66,
+      "outcome": null,
+      "fired": null,
+      "after": null,
+      "at": null
+     },
+     "firstCellUpAt": null,
+     "hasPartnerWait": false,
+     "waits": [
+      {
+       "label": "Lane full after the gather? (short: LEFT will need the FLOWER load)",
+       "startedAt": 8.66,
+       "outcome": null,
+       "fired": null,
+       "after": null,
+       "at": null
+      },
+      {
+       "label": "LEFT up? (TIP 1 came; else wait for L's fix)",
+       "startedAt": 12.24,
+       "outcome": "LeftCellUp",
+       "fired": true,
+       "after": 0.02,
+       "at": 12.26
+      },
+      {
+       "label": "Time for the SCORING FLOWER?",
+       "startedAt": 14.8,
+       "outcome": "Always",
+       "fired": true,
+       "after": 0.02,
+       "at": 14.82
+      },
+      {
+       "label": "RIGHT up already? (TIP 2 came in time for L's NECTAR 2: fire, park left)",
+       "startedAt": 22.42,
+       "outcome": null,
+       "fired": null,
+       "after": null,
+       "at": null
+      },
+      {
+       "label": "RIGHT up? (TIP 2 came)",
+       "startedAt": 22.74,
+       "outcome": "24.2 s on the match clock",
+       "fired": false,
+       "after": 1.46,
+       "at": 24.2
+      }
+     ],
+     "robotsCollidedAt": null,
+     "parked": true,
+     "partnerParked": true,
+     "partnerLeave": true,
+     "autoLeaveParkPoints": 16,
+     "swarm": "safe with one end PARK missed",
+     "partnerPushedIn": null,
+     "pushingS": null,
+     "finishedAt": 26.94,
+     "partnerFinishedAt": 3.12,
+     "g409": 0,
+     "tipsBy30": 1,
+     "hitHiveAt": null,
+     "partnerHitHiveAt": null,
+     "crossedAt": null,
+     "partnerCrossedAt": null,
+     "againstLoopAt": null,
+     "againstLoopLane": null,
+     "partnerAgainstLoopAt": null,
+     "partnerAgainstLoopLane": null
+    },
+    {
+     "seed": 3,
+     "log": "seed-3.wpilog",
+     "points": 36,
+     "launched": 8,
+     "partnerLaunched": 0,
+     "launchedAtDownCell": 0,
+     "partnerLaunchedAtDownCell": 0,
+     "partnerLastShotAt": null,
+     "tipsAt": [
+      6.0600000000000005
+     ],
+     "autoTips": 1,
+     "wait": {
+      "label": "Lane full after the gather? (short: LEFT will need the FLOWER load)",
+      "startedAt": 8.66,
+      "outcome": null,
+      "fired": null,
+      "after": null,
+      "at": null
+     },
+     "firstCellUpAt": null,
+     "hasPartnerWait": false,
+     "waits": [
+      {
+       "label": "Lane full after the gather? (short: LEFT will need the FLOWER load)",
+       "startedAt": 8.66,
+       "outcome": null,
+       "fired": null,
+       "after": null,
+       "at": null
+      },
+      {
+       "label": "LEFT up? (TIP 1 came; else wait for L's fix)",
+       "startedAt": 12.24,
+       "outcome": "LeftCellUp",
+       "fired": true,
+       "after": 0.02,
+       "at": 12.26
+      },
+      {
+       "label": "Time for the SCORING FLOWER?",
+       "startedAt": 14.8,
+       "outcome": "Always",
+       "fired": true,
+       "after": 0.02,
+       "at": 14.82
+      },
+      {
+       "label": "RIGHT up already? (TIP 2 came in time for L's NECTAR 2: fire, park left)",
+       "startedAt": 22.42,
+       "outcome": null,
+       "fired": null,
+       "after": null,
+       "at": null
+      },
+      {
+       "label": "RIGHT up? (TIP 2 came)",
+       "startedAt": 22.74,
+       "outcome": "24.2 s on the match clock",
+       "fired": false,
+       "after": 1.46,
+       "at": 24.2
+      }
+     ],
+     "robotsCollidedAt": null,
+     "parked": true,
+     "partnerParked": true,
+     "partnerLeave": true,
+     "autoLeaveParkPoints": 16,
+     "swarm": "safe with one end PARK missed",
+     "partnerPushedIn": null,
+     "pushingS": null,
+     "finishedAt": 26.94,
+     "partnerFinishedAt": 3.12,
+     "g409": 0,
+     "tipsBy30": 1,
+     "hitHiveAt": null,
+     "partnerHitHiveAt": null,
+     "crossedAt": null,
+     "partnerCrossedAt": null,
+     "againstLoopAt": null,
+     "againstLoopLane": null,
+     "partnerAgainstLoopAt": null,
+     "partnerAgainstLoopLane": null
+    }
+   ],
+   "partnerDelayS": null,
+   "partnerLaunchS": null,
+   "runs": 3,
+   "meanPoints": 36,
+   "typicalSeed": 2,
+   "bestSeed": 3,
+   "logs": {
+    "3": "playbook-r-right-under-hive-e5030eb-partner-leave-park-leave-park-early-left-start-in-the-loading-zone-corner-by-about-3-s-seed-3.wpilog",
+    "2": "playbook-r-right-under-hive-e5030eb-partner-leave-park-leave-park-early-left-start-in-the-loading-zone-corner-by-about-3-s-seed-2.wpilog"
+   }
+  },
+  {
+   "name": "LEAVE-PARK late: left start, sits to 22 s, then parks in the zone corner",
+   "folder": "partner-leave-park/leave-park-late-left-start-sits-to-22-s-then-parks-in-the-zone-corner",
+   "spec": "RRightUnderHiveAuto,PartnerLeaveParkAuto",
+   "partner": "PartnerLeaveParkAuto",
+   "partnerSource": "partner-leave-park.pp",
+   "timing": {
+    "startDelayS": 22
+   },
+   "timingSlug": "start22s",
+   "lastShotS": null,
+   "partnerWaitUntilS": null,
+   "fails": null,
+   "pushable": false,
+   "oursFails": null,
+   "picks": null,
+   "partnerPicks": null,
+   "rows": [
+    {
+     "seed": 1,
+     "log": "seed-1.wpilog",
+     "points": 36,
+     "launched": 8,
+     "partnerLaunched": 0,
+     "launchedAtDownCell": 0,
+     "partnerLaunchedAtDownCell": 0,
+     "partnerLastShotAt": null,
+     "tipsAt": [
+      7.74
+     ],
+     "autoTips": 1,
+     "wait": {
+      "label": "Lane full after the gather? (short: LEFT will need the FLOWER load)",
+      "startedAt": 8.66,
+      "outcome": null,
+      "fired": null,
+      "after": null,
+      "at": null
+     },
+     "firstCellUpAt": null,
+     "hasPartnerWait": false,
+     "waits": [
+      {
+       "label": "Lane full after the gather? (short: LEFT will need the FLOWER load)",
+       "startedAt": 8.66,
+       "outcome": null,
+       "fired": null,
+       "after": null,
+       "at": null
+      },
+      {
+       "label": "LEFT up? (TIP 1 came; else wait for L's fix)",
+       "startedAt": 12.24,
+       "outcome": "LeftCellUp",
+       "fired": true,
+       "after": 0.02,
+       "at": 12.26
+      },
+      {
+       "label": "Time for the SCORING FLOWER?",
+       "startedAt": 14.8,
+       "outcome": "Always",
+       "fired": true,
+       "after": 0.02,
+       "at": 14.82
+      },
+      {
+       "label": "RIGHT up already? (TIP 2 came in time for L's NECTAR 2: fire, park left)",
+       "startedAt": 22.42,
+       "outcome": null,
+       "fired": null,
+       "after": null,
+       "at": null
+      },
+      {
+       "label": "RIGHT up? (TIP 2 came)",
+       "startedAt": 22.74,
+       "outcome": "24.2 s on the match clock",
+       "fired": false,
+       "after": 1.46,
+       "at": 24.2
+      }
+     ],
+     "robotsCollidedAt": 12.14,
+     "parked": true,
+     "partnerParked": true,
+     "partnerLeave": true,
+     "autoLeaveParkPoints": 16,
+     "swarm": "safe with one end PARK missed",
+     "partnerPushedIn": null,
+     "pushingS": null,
+     "finishedAt": 26.94,
+     "partnerFinishedAt": 25.12,
+     "g409": 0,
+     "tipsBy30": 1,
+     "hitHiveAt": null,
+     "partnerHitHiveAt": null,
+     "crossedAt": null,
+     "partnerCrossedAt": null,
+     "againstLoopAt": null,
+     "againstLoopLane": null,
+     "partnerAgainstLoopAt": null,
+     "partnerAgainstLoopLane": null
+    },
+    {
+     "seed": 2,
+     "log": "seed-2.wpilog",
+     "points": 36,
+     "launched": 8,
+     "partnerLaunched": 0,
+     "launchedAtDownCell": 0,
+     "partnerLaunchedAtDownCell": 0,
+     "partnerLastShotAt": null,
+     "tipsAt": [
+      6.58
+     ],
+     "autoTips": 1,
+     "wait": {
+      "label": "Lane full after the gather? (short: LEFT will need the FLOWER load)",
+      "startedAt": 8.66,
+      "outcome": null,
+      "fired": null,
+      "after": null,
+      "at": null
+     },
+     "firstCellUpAt": null,
+     "hasPartnerWait": false,
+     "waits": [
+      {
+       "label": "Lane full after the gather? (short: LEFT will need the FLOWER load)",
+       "startedAt": 8.66,
+       "outcome": null,
+       "fired": null,
+       "after": null,
+       "at": null
+      },
+      {
+       "label": "LEFT up? (TIP 1 came; else wait for L's fix)",
+       "startedAt": 12.24,
+       "outcome": "LeftCellUp",
+       "fired": true,
+       "after": 0.02,
+       "at": 12.26
+      },
+      {
+       "label": "Time for the SCORING FLOWER?",
+       "startedAt": 14.8,
+       "outcome": "Always",
+       "fired": true,
+       "after": 0.02,
+       "at": 14.82
+      },
+      {
+       "label": "RIGHT up already? (TIP 2 came in time for L's NECTAR 2: fire, park left)",
+       "startedAt": 22.42,
+       "outcome": null,
+       "fired": null,
+       "after": null,
+       "at": null
+      },
+      {
+       "label": "RIGHT up? (TIP 2 came)",
+       "startedAt": 22.74,
+       "outcome": "24.2 s on the match clock",
+       "fired": false,
+       "after": 1.46,
+       "at": 24.2
+      }
+     ],
+     "robotsCollidedAt": 12.14,
+     "parked": true,
+     "partnerParked": true,
+     "partnerLeave": true,
+     "autoLeaveParkPoints": 16,
+     "swarm": "safe with one end PARK missed",
+     "partnerPushedIn": null,
+     "pushingS": null,
+     "finishedAt": 26.94,
+     "partnerFinishedAt": 25.12,
+     "g409": 0,
+     "tipsBy30": 1,
+     "hitHiveAt": null,
+     "partnerHitHiveAt": null,
+     "crossedAt": null,
+     "partnerCrossedAt": null,
+     "againstLoopAt": null,
+     "againstLoopLane": null,
+     "partnerAgainstLoopAt": null,
+     "partnerAgainstLoopLane": null
+    },
+    {
+     "seed": 3,
+     "log": "seed-3.wpilog",
+     "points": 36,
+     "launched": 8,
+     "partnerLaunched": 0,
+     "launchedAtDownCell": 0,
+     "partnerLaunchedAtDownCell": 0,
+     "partnerLastShotAt": null,
+     "tipsAt": [
+      6.0600000000000005
+     ],
+     "autoTips": 1,
+     "wait": {
+      "label": "Lane full after the gather? (short: LEFT will need the FLOWER load)",
+      "startedAt": 8.66,
+      "outcome": null,
+      "fired": null,
+      "after": null,
+      "at": null
+     },
+     "firstCellUpAt": null,
+     "hasPartnerWait": false,
+     "waits": [
+      {
+       "label": "Lane full after the gather? (short: LEFT will need the FLOWER load)",
+       "startedAt": 8.66,
+       "outcome": null,
+       "fired": null,
+       "after": null,
+       "at": null
+      },
+      {
+       "label": "LEFT up? (TIP 1 came; else wait for L's fix)",
+       "startedAt": 12.24,
+       "outcome": "LeftCellUp",
+       "fired": true,
+       "after": 0.02,
+       "at": 12.26
+      },
+      {
+       "label": "Time for the SCORING FLOWER?",
+       "startedAt": 14.8,
+       "outcome": "Always",
+       "fired": true,
+       "after": 0.02,
+       "at": 14.82
+      },
+      {
+       "label": "RIGHT up already? (TIP 2 came in time for L's NECTAR 2: fire, park left)",
+       "startedAt": 22.42,
+       "outcome": null,
+       "fired": null,
+       "after": null,
+       "at": null
+      },
+      {
+       "label": "RIGHT up? (TIP 2 came)",
+       "startedAt": 22.74,
+       "outcome": "24.2 s on the match clock",
+       "fired": false,
+       "after": 1.46,
+       "at": 24.2
+      }
+     ],
+     "robotsCollidedAt": 12.14,
+     "parked": true,
+     "partnerParked": true,
+     "partnerLeave": true,
+     "autoLeaveParkPoints": 16,
+     "swarm": "safe with one end PARK missed",
+     "partnerPushedIn": null,
+     "pushingS": null,
+     "finishedAt": 26.94,
+     "partnerFinishedAt": 25.12,
+     "g409": 0,
+     "tipsBy30": 1,
+     "hitHiveAt": null,
+     "partnerHitHiveAt": null,
+     "crossedAt": null,
+     "partnerCrossedAt": null,
+     "againstLoopAt": null,
+     "againstLoopLane": null,
+     "partnerAgainstLoopAt": null,
+     "partnerAgainstLoopLane": null
+    }
+   ],
+   "partnerDelayS": null,
+   "partnerLaunchS": null,
+   "runs": 3,
+   "meanPoints": 36,
+   "typicalSeed": 2,
+   "bestSeed": 3,
+   "logs": {
+    "3": "playbook-r-right-under-hive-e5030eb-partner-leave-park-leave-park-late-left-start-sits-to-22-s-then-parks-in-the-zone-corner-seed-3.wpilog",
+    "2": "playbook-r-right-under-hive-e5030eb-partner-leave-park-leave-park-late-left-start-sits-to-22-s-then-parks-in-the-zone-corner-seed-2.wpilog"
+   }
+  },
+  {
+   "name": "STILL in the corner past the LOADING ZONE",
+   "folder": "partner-still/still-in-the-corner-past-the-loading-zone",
+   "spec": "RRightUnderHiveAuto,PartnerStillAuto",
+   "partner": "PartnerStillAuto",
+   "partnerSource": "partner-still.pp",
+   "timing": null,
+   "timingSlug": "default",
+   "lastShotS": null,
+   "partnerWaitUntilS": null,
+   "fails": null,
+   "pushable": false,
+   "oursFails": null,
+   "picks": null,
+   "partnerPicks": null,
+   "rows": [
+    {
+     "seed": 1,
+     "log": "seed-1.wpilog",
+     "points": 28,
+     "launched": 8,
+     "partnerLaunched": 0,
+     "launchedAtDownCell": 0,
+     "partnerLaunchedAtDownCell": 0,
+     "partnerLastShotAt": null,
+     "tipsAt": [
+      7.74
+     ],
+     "autoTips": 1,
+     "wait": {
+      "label": "Lane full after the gather? (short: LEFT will need the FLOWER load)",
+      "startedAt": 8.66,
+      "outcome": null,
+      "fired": null,
+      "after": null,
+      "at": null
+     },
+     "firstCellUpAt": null,
+     "hasPartnerWait": false,
+     "waits": [
+      {
+       "label": "Lane full after the gather? (short: LEFT will need the FLOWER load)",
+       "startedAt": 8.66,
+       "outcome": null,
+       "fired": null,
+       "after": null,
+       "at": null
+      },
+      {
+       "label": "LEFT up? (TIP 1 came; else wait for L's fix)",
+       "startedAt": 12.24,
+       "outcome": "LeftCellUp",
+       "fired": true,
+       "after": 0.02,
+       "at": 12.26
+      },
+      {
+       "label": "Time for the SCORING FLOWER?",
+       "startedAt": 14.8,
+       "outcome": "Always",
+       "fired": true,
+       "after": 0.02,
+       "at": 14.82
+      },
+      {
+       "label": "RIGHT up already? (TIP 2 came in time for L's NECTAR 2: fire, park left)",
+       "startedAt": 22.42,
+       "outcome": null,
+       "fired": null,
+       "after": null,
+       "at": null
+      },
+      {
+       "label": "RIGHT up? (TIP 2 came)",
+       "startedAt": 22.74,
+       "outcome": "24.2 s on the match clock",
+       "fired": false,
+       "after": 1.46,
+       "at": 24.2
+      }
+     ],
+     "robotsCollidedAt": null,
+     "parked": true,
+     "partnerParked": false,
+     "partnerLeave": false,
+     "autoLeaveParkPoints": 8,
+     "swarm": "needs both end PARKs",
+     "partnerPushedIn": null,
+     "pushingS": null,
+     "finishedAt": 26.94,
+     "partnerFinishedAt": null,
+     "g409": 0,
+     "tipsBy30": 1,
+     "hitHiveAt": null,
+     "partnerHitHiveAt": null,
+     "crossedAt": null,
+     "partnerCrossedAt": null,
+     "againstLoopAt": null,
+     "againstLoopLane": null,
+     "partnerAgainstLoopAt": null,
+     "partnerAgainstLoopLane": null
+    },
+    {
+     "seed": 2,
+     "log": "seed-2.wpilog",
+     "points": 28,
+     "launched": 8,
+     "partnerLaunched": 0,
+     "launchedAtDownCell": 0,
+     "partnerLaunchedAtDownCell": 0,
+     "partnerLastShotAt": null,
+     "tipsAt": [
+      6.58
+     ],
+     "autoTips": 1,
+     "wait": {
+      "label": "Lane full after the gather? (short: LEFT will need the FLOWER load)",
+      "startedAt": 8.66,
+      "outcome": null,
+      "fired": null,
+      "after": null,
+      "at": null
+     },
+     "firstCellUpAt": null,
+     "hasPartnerWait": false,
+     "waits": [
+      {
+       "label": "Lane full after the gather? (short: LEFT will need the FLOWER load)",
+       "startedAt": 8.66,
+       "outcome": null,
+       "fired": null,
+       "after": null,
+       "at": null
+      },
+      {
+       "label": "LEFT up? (TIP 1 came; else wait for L's fix)",
+       "startedAt": 12.24,
+       "outcome": "LeftCellUp",
+       "fired": true,
+       "after": 0.02,
+       "at": 12.26
+      },
+      {
+       "label": "Time for the SCORING FLOWER?",
+       "startedAt": 14.8,
+       "outcome": "Always",
+       "fired": true,
+       "after": 0.02,
+       "at": 14.82
+      },
+      {
+       "label": "RIGHT up already? (TIP 2 came in time for L's NECTAR 2: fire, park left)",
+       "startedAt": 22.42,
+       "outcome": null,
+       "fired": null,
+       "after": null,
+       "at": null
+      },
+      {
+       "label": "RIGHT up? (TIP 2 came)",
+       "startedAt": 22.74,
+       "outcome": "24.2 s on the match clock",
+       "fired": false,
+       "after": 1.46,
+       "at": 24.2
+      }
+     ],
+     "robotsCollidedAt": null,
+     "parked": true,
+     "partnerParked": false,
+     "partnerLeave": false,
+     "autoLeaveParkPoints": 8,
+     "swarm": "needs both end PARKs",
+     "partnerPushedIn": null,
+     "pushingS": null,
+     "finishedAt": 26.94,
+     "partnerFinishedAt": null,
+     "g409": 0,
+     "tipsBy30": 1,
+     "hitHiveAt": null,
+     "partnerHitHiveAt": null,
+     "crossedAt": null,
+     "partnerCrossedAt": null,
+     "againstLoopAt": null,
+     "againstLoopLane": null,
+     "partnerAgainstLoopAt": null,
+     "partnerAgainstLoopLane": null
+    },
+    {
+     "seed": 3,
+     "log": "seed-3.wpilog",
+     "points": 28,
+     "launched": 8,
+     "partnerLaunched": 0,
+     "launchedAtDownCell": 0,
+     "partnerLaunchedAtDownCell": 0,
+     "partnerLastShotAt": null,
+     "tipsAt": [
+      6.0600000000000005
+     ],
+     "autoTips": 1,
+     "wait": {
+      "label": "Lane full after the gather? (short: LEFT will need the FLOWER load)",
+      "startedAt": 8.66,
+      "outcome": null,
+      "fired": null,
+      "after": null,
+      "at": null
+     },
+     "firstCellUpAt": null,
+     "hasPartnerWait": false,
+     "waits": [
+      {
+       "label": "Lane full after the gather? (short: LEFT will need the FLOWER load)",
+       "startedAt": 8.66,
+       "outcome": null,
+       "fired": null,
+       "after": null,
+       "at": null
+      },
+      {
+       "label": "LEFT up? (TIP 1 came; else wait for L's fix)",
+       "startedAt": 12.24,
+       "outcome": "LeftCellUp",
+       "fired": true,
+       "after": 0.02,
+       "at": 12.26
+      },
+      {
+       "label": "Time for the SCORING FLOWER?",
+       "startedAt": 14.8,
+       "outcome": "Always",
+       "fired": true,
+       "after": 0.02,
+       "at": 14.82
+      },
+      {
+       "label": "RIGHT up already? (TIP 2 came in time for L's NECTAR 2: fire, park left)",
+       "startedAt": 22.42,
+       "outcome": null,
+       "fired": null,
+       "after": null,
+       "at": null
+      },
+      {
+       "label": "RIGHT up? (TIP 2 came)",
+       "startedAt": 22.74,
+       "outcome": "24.2 s on the match clock",
+       "fired": false,
+       "after": 1.46,
+       "at": 24.2
+      }
+     ],
+     "robotsCollidedAt": null,
+     "parked": true,
+     "partnerParked": false,
+     "partnerLeave": false,
+     "autoLeaveParkPoints": 8,
+     "swarm": "needs both end PARKs",
+     "partnerPushedIn": null,
+     "pushingS": null,
+     "finishedAt": 26.94,
+     "partnerFinishedAt": null,
+     "g409": 0,
+     "tipsBy30": 1,
+     "hitHiveAt": null,
+     "partnerHitHiveAt": null,
+     "crossedAt": null,
+     "partnerCrossedAt": null,
+     "againstLoopAt": null,
+     "againstLoopLane": null,
+     "partnerAgainstLoopAt": null,
+     "partnerAgainstLoopLane": null
+    }
+   ],
+   "partnerDelayS": null,
+   "partnerLaunchS": null,
+   "runs": 3,
+   "meanPoints": 28,
+   "typicalSeed": 2,
+   "bestSeed": 3,
+   "logs": {
+    "3": "playbook-r-right-under-hive-e5030eb-partner-still-still-in-the-corner-past-the-loading-zone-seed-3.wpilog",
+    "2": "playbook-r-right-under-hive-e5030eb-partner-still-still-in-the-corner-past-the-loading-zone-seed-2.wpilog"
+   }
+  },
+  {
+   "name": "dead on the left start (never seen)",
+   "folder": "partner-l-broken-down/dead-on-the-left-start-never-seen",
+   "spec": "RRightUnderHiveAuto,PartnerLBrokenDownAuto",
+   "partner": "PartnerLBrokenDownAuto",
+   "partnerSource": "partner-l-broken-down.pp",
+   "timing": null,
+   "timingSlug": "default",
+   "lastShotS": null,
+   "partnerWaitUntilS": null,
+   "fails": null,
+   "pushable": false,
+   "oursFails": null,
+   "picks": null,
+   "partnerPicks": null,
+   "rows": [
+    {
+     "seed": 1,
+     "log": "seed-1.wpilog",
+     "points": 28,
+     "launched": 8,
+     "partnerLaunched": 0,
+     "launchedAtDownCell": 0,
+     "partnerLaunchedAtDownCell": 0,
+     "partnerLastShotAt": null,
+     "tipsAt": [
+      7.74
+     ],
+     "autoTips": 1,
+     "wait": {
+      "label": "Lane full after the gather? (short: LEFT will need the FLOWER load)",
+      "startedAt": 8.66,
+      "outcome": null,
+      "fired": null,
+      "after": null,
+      "at": null
+     },
+     "firstCellUpAt": null,
+     "hasPartnerWait": false,
+     "waits": [
+      {
+       "label": "Lane full after the gather? (short: LEFT will need the FLOWER load)",
+       "startedAt": 8.66,
+       "outcome": null,
+       "fired": null,
+       "after": null,
+       "at": null
+      },
+      {
+       "label": "LEFT up? (TIP 1 came; else wait for L's fix)",
+       "startedAt": 12.24,
+       "outcome": "LeftCellUp",
+       "fired": true,
+       "after": 0.02,
+       "at": 12.26
+      },
+      {
+       "label": "Time for the SCORING FLOWER?",
+       "startedAt": 14.8,
+       "outcome": "Always",
+       "fired": true,
+       "after": 0.02,
+       "at": 14.82
+      },
+      {
+       "label": "RIGHT up already? (TIP 2 came in time for L's NECTAR 2: fire, park left)",
+       "startedAt": 22.42,
+       "outcome": null,
+       "fired": null,
+       "after": null,
+       "at": null
+      },
+      {
+       "label": "RIGHT up? (TIP 2 came)",
+       "startedAt": 22.74,
+       "outcome": "24.2 s on the match clock",
+       "fired": false,
+       "after": 1.46,
+       "at": 24.2
+      }
+     ],
+     "robotsCollidedAt": 12.14,
+     "parked": true,
+     "partnerParked": false,
+     "partnerLeave": false,
+     "autoLeaveParkPoints": 8,
+     "swarm": "needs both end PARKs",
+     "partnerPushedIn": null,
+     "pushingS": null,
+     "finishedAt": 26.94,
+     "partnerFinishedAt": null,
+     "g409": 0,
+     "tipsBy30": 1,
+     "hitHiveAt": null,
+     "partnerHitHiveAt": null,
+     "crossedAt": null,
+     "partnerCrossedAt": null,
+     "againstLoopAt": null,
+     "againstLoopLane": null,
+     "partnerAgainstLoopAt": null,
+     "partnerAgainstLoopLane": null
+    },
+    {
+     "seed": 2,
+     "log": "seed-2.wpilog",
+     "points": 28,
+     "launched": 8,
+     "partnerLaunched": 0,
+     "launchedAtDownCell": 0,
+     "partnerLaunchedAtDownCell": 0,
+     "partnerLastShotAt": null,
+     "tipsAt": [
+      6.58
+     ],
+     "autoTips": 1,
+     "wait": {
+      "label": "Lane full after the gather? (short: LEFT will need the FLOWER load)",
+      "startedAt": 8.66,
+      "outcome": null,
+      "fired": null,
+      "after": null,
+      "at": null
+     },
+     "firstCellUpAt": null,
+     "hasPartnerWait": false,
+     "waits": [
+      {
+       "label": "Lane full after the gather? (short: LEFT will need the FLOWER load)",
+       "startedAt": 8.66,
+       "outcome": null,
+       "fired": null,
+       "after": null,
+       "at": null
+      },
+      {
+       "label": "LEFT up? (TIP 1 came; else wait for L's fix)",
+       "startedAt": 12.24,
+       "outcome": "LeftCellUp",
+       "fired": true,
+       "after": 0.02,
+       "at": 12.26
+      },
+      {
+       "label": "Time for the SCORING FLOWER?",
+       "startedAt": 14.8,
+       "outcome": "Always",
+       "fired": true,
+       "after": 0.02,
+       "at": 14.82
+      },
+      {
+       "label": "RIGHT up already? (TIP 2 came in time for L's NECTAR 2: fire, park left)",
+       "startedAt": 22.42,
+       "outcome": null,
+       "fired": null,
+       "after": null,
+       "at": null
+      },
+      {
+       "label": "RIGHT up? (TIP 2 came)",
+       "startedAt": 22.74,
+       "outcome": "24.2 s on the match clock",
+       "fired": false,
+       "after": 1.46,
+       "at": 24.2
+      }
+     ],
+     "robotsCollidedAt": 12.14,
+     "parked": true,
+     "partnerParked": false,
+     "partnerLeave": false,
+     "autoLeaveParkPoints": 8,
+     "swarm": "needs both end PARKs",
+     "partnerPushedIn": null,
+     "pushingS": null,
+     "finishedAt": 26.94,
+     "partnerFinishedAt": null,
+     "g409": 0,
+     "tipsBy30": 1,
+     "hitHiveAt": null,
+     "partnerHitHiveAt": null,
+     "crossedAt": null,
+     "partnerCrossedAt": null,
+     "againstLoopAt": null,
+     "againstLoopLane": null,
+     "partnerAgainstLoopAt": null,
+     "partnerAgainstLoopLane": null
+    },
+    {
+     "seed": 3,
+     "log": "seed-3.wpilog",
+     "points": 28,
+     "launched": 8,
+     "partnerLaunched": 0,
+     "launchedAtDownCell": 0,
+     "partnerLaunchedAtDownCell": 0,
+     "partnerLastShotAt": null,
+     "tipsAt": [
+      6.0600000000000005
+     ],
+     "autoTips": 1,
+     "wait": {
+      "label": "Lane full after the gather? (short: LEFT will need the FLOWER load)",
+      "startedAt": 8.66,
+      "outcome": null,
+      "fired": null,
+      "after": null,
+      "at": null
+     },
+     "firstCellUpAt": null,
+     "hasPartnerWait": false,
+     "waits": [
+      {
+       "label": "Lane full after the gather? (short: LEFT will need the FLOWER load)",
+       "startedAt": 8.66,
+       "outcome": null,
+       "fired": null,
+       "after": null,
+       "at": null
+      },
+      {
+       "label": "LEFT up? (TIP 1 came; else wait for L's fix)",
+       "startedAt": 12.24,
+       "outcome": "LeftCellUp",
+       "fired": true,
+       "after": 0.02,
+       "at": 12.26
+      },
+      {
+       "label": "Time for the SCORING FLOWER?",
+       "startedAt": 14.8,
+       "outcome": "Always",
+       "fired": true,
+       "after": 0.02,
+       "at": 14.82
+      },
+      {
+       "label": "RIGHT up already? (TIP 2 came in time for L's NECTAR 2: fire, park left)",
+       "startedAt": 22.42,
+       "outcome": null,
+       "fired": null,
+       "after": null,
+       "at": null
+      },
+      {
+       "label": "RIGHT up? (TIP 2 came)",
+       "startedAt": 22.74,
+       "outcome": "24.2 s on the match clock",
+       "fired": false,
+       "after": 1.46,
+       "at": 24.2
+      }
+     ],
+     "robotsCollidedAt": 12.14,
+     "parked": true,
+     "partnerParked": false,
+     "partnerLeave": false,
+     "autoLeaveParkPoints": 8,
+     "swarm": "needs both end PARKs",
+     "partnerPushedIn": null,
+     "pushingS": null,
+     "finishedAt": 26.94,
+     "partnerFinishedAt": null,
+     "g409": 0,
+     "tipsBy30": 1,
+     "hitHiveAt": null,
+     "partnerHitHiveAt": null,
+     "crossedAt": null,
+     "partnerCrossedAt": null,
+     "againstLoopAt": null,
+     "againstLoopLane": null,
+     "partnerAgainstLoopAt": null,
+     "partnerAgainstLoopLane": null
+    }
+   ],
+   "partnerDelayS": null,
+   "partnerLaunchS": null,
+   "runs": 3,
+   "meanPoints": 28,
+   "typicalSeed": 2,
+   "bestSeed": 3,
+   "logs": {
+    "3": "playbook-r-right-under-hive-e5030eb-partner-l-broken-down-dead-on-the-left-start-never-seen-seed-3.wpilog",
+    "2": "playbook-r-right-under-hive-e5030eb-partner-l-broken-down-dead-on-the-left-start-never-seen-seed-2.wpilog"
+   }
+  },
+  {
+   "name": "LEFT shoot + park: preloads at LEFT, last out 5 s, hits",
+   "folder": "partner-l-launch-park/left-shoot-park-preloads-at-left-last-out-5-s-hits",
+   "spec": "RRightUnderHiveAuto,PartnerLLaunchParkAuto",
+   "partner": "PartnerLLaunchParkAuto",
+   "partnerSource": "partner-l-launch-park.pp",
+   "timing": null,
+   "timingSlug": "last5s",
+   "lastShotS": 5,
+   "partnerWaitUntilS": null,
+   "fails": null,
+   "pushable": false,
+   "oursFails": null,
+   "picks": null,
+   "partnerPicks": null,
+   "rows": [
+    {
+     "seed": 1,
+     "log": "seed-1.wpilog",
+     "points": 56,
+     "launched": 12,
+     "partnerLaunched": 4,
+     "launchedAtDownCell": 0,
+     "partnerLaunchedAtDownCell": 0,
+     "partnerLastShotAt": 10.06,
+     "tipsAt": [
+      7.74,
+      18.740000000000002
+     ],
+     "autoTips": 2,
+     "wait": {
+      "label": "Lane full after the gather? (short: LEFT will need the FLOWER load)",
+      "startedAt": 8.66,
+      "outcome": null,
+      "fired": null,
+      "after": null,
+      "at": null
+     },
+     "firstCellUpAt": null,
+     "hasPartnerWait": false,
+     "waits": [
+      {
+       "label": "Lane full after the gather? (short: LEFT will need the FLOWER load)",
+       "startedAt": 8.66,
+       "outcome": null,
+       "fired": null,
+       "after": null,
+       "at": null
+      },
+      {
+       "label": "LEFT up? (TIP 1 came; else wait for L's fix)",
+       "startedAt": 12.24,
+       "outcome": "LeftCellUp",
+       "fired": true,
+       "after": 0.02,
+       "at": 12.26
+      },
+      {
+       "label": "Time for the SCORING FLOWER?",
+       "startedAt": 14.8,
+       "outcome": "Always",
+       "fired": true,
+       "after": 0.02,
+       "at": 14.82
+      },
+      {
+       "label": "RIGHT up already? (TIP 2 came in time for L's NECTAR 2: fire, park left)",
+       "startedAt": 22.42,
+       "outcome": null,
+       "fired": null,
+       "after": null,
+       "at": null
+      }
+     ],
+     "robotsCollidedAt": 28.080000000000002,
+     "parked": true,
+     "partnerParked": true,
+     "partnerLeave": true,
+     "autoLeaveParkPoints": 16,
+     "swarm": "safe with one end PARK missed",
+     "partnerPushedIn": null,
+     "pushingS": null,
+     "finishedAt": 28.66,
+     "partnerFinishedAt": 12.24,
+     "g409": 0,
+     "tipsBy30": 2,
+     "hitHiveAt": null,
+     "partnerHitHiveAt": null,
+     "crossedAt": null,
+     "partnerCrossedAt": null,
+     "againstLoopAt": null,
+     "againstLoopLane": null,
+     "partnerAgainstLoopAt": null,
+     "partnerAgainstLoopLane": null
+    },
+    {
+     "seed": 2,
+     "log": "seed-2.wpilog",
+     "points": 56,
+     "launched": 12,
+     "partnerLaunched": 4,
+     "launchedAtDownCell": 0,
+     "partnerLaunchedAtDownCell": 0,
+     "partnerLastShotAt": 8.88,
+     "tipsAt": [
+      6.58,
+      19.54
+     ],
+     "autoTips": 2,
+     "wait": {
+      "label": "Lane full after the gather? (short: LEFT will need the FLOWER load)",
+      "startedAt": 8.66,
+      "outcome": null,
+      "fired": null,
+      "after": null,
+      "at": null
+     },
+     "firstCellUpAt": null,
+     "hasPartnerWait": false,
+     "waits": [
+      {
+       "label": "Lane full after the gather? (short: LEFT will need the FLOWER load)",
+       "startedAt": 8.66,
+       "outcome": null,
+       "fired": null,
+       "after": null,
+       "at": null
+      },
+      {
+       "label": "LEFT up? (TIP 1 came; else wait for L's fix)",
+       "startedAt": 12.24,
+       "outcome": "LeftCellUp",
+       "fired": true,
+       "after": 0.02,
+       "at": 12.26
+      },
+      {
+       "label": "Time for the SCORING FLOWER?",
+       "startedAt": 14.8,
+       "outcome": "Always",
+       "fired": true,
+       "after": 0.02,
+       "at": 14.82
+      },
+      {
+       "label": "RIGHT up already? (TIP 2 came in time for L's NECTAR 2: fire, park left)",
+       "startedAt": 22.42,
+       "outcome": null,
+       "fired": null,
+       "after": null,
+       "at": null
+      }
+     ],
+     "robotsCollidedAt": 28.080000000000002,
+     "parked": true,
+     "partnerParked": true,
+     "partnerLeave": true,
+     "autoLeaveParkPoints": 16,
+     "swarm": "safe with one end PARK missed",
+     "partnerPushedIn": null,
+     "pushingS": null,
+     "finishedAt": 28.66,
+     "partnerFinishedAt": 11.06,
+     "g409": 0,
+     "tipsBy30": 2,
+     "hitHiveAt": null,
+     "partnerHitHiveAt": null,
+     "crossedAt": null,
+     "partnerCrossedAt": null,
+     "againstLoopAt": null,
+     "againstLoopLane": null,
+     "partnerAgainstLoopAt": null,
+     "partnerAgainstLoopLane": null
+    },
+    {
+     "seed": 3,
+     "log": "seed-3.wpilog",
+     "points": 56,
+     "launched": 12,
+     "partnerLaunched": 4,
+     "launchedAtDownCell": 0,
+     "partnerLaunchedAtDownCell": 0,
+     "partnerLastShotAt": 8.34,
+     "tipsAt": [
+      6.0600000000000005,
+      20.080000000000002
+     ],
+     "autoTips": 2,
+     "wait": {
+      "label": "Lane full after the gather? (short: LEFT will need the FLOWER load)",
+      "startedAt": 8.66,
+      "outcome": null,
+      "fired": null,
+      "after": null,
+      "at": null
+     },
+     "firstCellUpAt": null,
+     "hasPartnerWait": false,
+     "waits": [
+      {
+       "label": "Lane full after the gather? (short: LEFT will need the FLOWER load)",
+       "startedAt": 8.66,
+       "outcome": null,
+       "fired": null,
+       "after": null,
+       "at": null
+      },
+      {
+       "label": "LEFT up? (TIP 1 came; else wait for L's fix)",
+       "startedAt": 12.24,
+       "outcome": "LeftCellUp",
+       "fired": true,
+       "after": 0.02,
+       "at": 12.26
+      },
+      {
+       "label": "Time for the SCORING FLOWER?",
+       "startedAt": 14.8,
+       "outcome": "Always",
+       "fired": true,
+       "after": 0.02,
+       "at": 14.82
+      },
+      {
+       "label": "RIGHT up already? (TIP 2 came in time for L's NECTAR 2: fire, park left)",
+       "startedAt": 22.42,
+       "outcome": null,
+       "fired": null,
+       "after": null,
+       "at": null
+      }
+     ],
+     "robotsCollidedAt": 28.080000000000002,
+     "parked": true,
+     "partnerParked": true,
+     "partnerLeave": true,
+     "autoLeaveParkPoints": 16,
+     "swarm": "safe with one end PARK missed",
+     "partnerPushedIn": null,
+     "pushingS": null,
+     "finishedAt": 28.66,
+     "partnerFinishedAt": 10.52,
+     "g409": 6,
+     "tipsBy30": 2,
+     "hitHiveAt": null,
+     "partnerHitHiveAt": null,
+     "crossedAt": null,
+     "partnerCrossedAt": null,
+     "againstLoopAt": null,
+     "againstLoopLane": null,
+     "partnerAgainstLoopAt": null,
+     "partnerAgainstLoopLane": null
+    }
+   ],
+   "partnerDelayS": 2.62,
+   "partnerLaunchS": 0.46,
+   "runs": 3,
+   "meanPoints": 56,
+   "typicalSeed": 2,
+   "bestSeed": 1,
+   "logs": {
+    "1": "playbook-r-right-under-hive-e5030eb-partner-l-launch-park-left-shoot-park-preloads-at-left-last-out-5-s-hits-seed-1.wpilog",
+    "2": "playbook-r-right-under-hive-e5030eb-partner-l-launch-park-left-shoot-park-preloads-at-left-last-out-5-s-hits-seed-2.wpilog"
+   }
+  },
+  {
+   "name": "LEFT shoot + park: preloads at LEFT, last out 5 s, misses",
+   "folder": "partner-l-launch-park/left-shoot-park-preloads-at-left-last-out-5-s-misses",
+   "spec": "RRightUnderHiveAuto,PartnerLLaunchParkAuto",
+   "partner": "PartnerLLaunchParkAuto",
+   "partnerSource": "partner-l-launch-park.pp",
+   "timing": null,
+   "timingSlug": "last5s-misses",
+   "lastShotS": 5,
+   "partnerWaitUntilS": null,
+   "fails": "misses",
+   "pushable": false,
+   "oursFails": null,
+   "picks": null,
+   "partnerPicks": null,
+   "rows": [
+    {
+     "seed": 1,
+     "log": "seed-1.wpilog",
+     "points": 36,
+     "launched": 8,
+     "partnerLaunched": 4,
+     "launchedAtDownCell": 0,
+     "partnerLaunchedAtDownCell": 0,
+     "partnerLastShotAt": 10.06,
+     "tipsAt": [
+      7.74
+     ],
+     "autoTips": 1,
+     "wait": {
+      "label": "Lane full after the gather? (short: LEFT will need the FLOWER load)",
+      "startedAt": 8.66,
+      "outcome": null,
+      "fired": null,
+      "after": null,
+      "at": null
+     },
+     "firstCellUpAt": null,
+     "hasPartnerWait": false,
+     "waits": [
+      {
+       "label": "Lane full after the gather? (short: LEFT will need the FLOWER load)",
+       "startedAt": 8.66,
+       "outcome": null,
+       "fired": null,
+       "after": null,
+       "at": null
+      },
+      {
+       "label": "LEFT up? (TIP 1 came; else wait for L's fix)",
+       "startedAt": 12.24,
+       "outcome": "LeftCellUp",
+       "fired": true,
+       "after": 0.02,
+       "at": 12.26
+      },
+      {
+       "label": "Time for the SCORING FLOWER?",
+       "startedAt": 14.8,
+       "outcome": "Always",
+       "fired": true,
+       "after": 0.02,
+       "at": 14.82
+      },
+      {
+       "label": "RIGHT up already? (TIP 2 came in time for L's NECTAR 2: fire, park left)",
+       "startedAt": 22.42,
+       "outcome": null,
+       "fired": null,
+       "after": null,
+       "at": null
+      },
+      {
+       "label": "RIGHT up? (TIP 2 came)",
+       "startedAt": 22.74,
+       "outcome": "24.2 s on the match clock",
+       "fired": false,
+       "after": 1.46,
+       "at": 24.2
+      }
+     ],
+     "robotsCollidedAt": null,
+     "parked": true,
+     "partnerParked": true,
+     "partnerLeave": true,
+     "autoLeaveParkPoints": 16,
+     "swarm": "safe with one end PARK missed",
+     "partnerPushedIn": null,
+     "pushingS": null,
+     "finishedAt": 26.94,
+     "partnerFinishedAt": 12.24,
+     "g409": 0,
+     "tipsBy30": 1,
+     "hitHiveAt": null,
+     "partnerHitHiveAt": null,
+     "crossedAt": null,
+     "partnerCrossedAt": null,
+     "againstLoopAt": null,
+     "againstLoopLane": null,
+     "partnerAgainstLoopAt": null,
+     "partnerAgainstLoopLane": null
+    },
+    {
+     "seed": 2,
+     "log": "seed-2.wpilog",
+     "points": 36,
+     "launched": 8,
+     "partnerLaunched": 4,
+     "launchedAtDownCell": 0,
+     "partnerLaunchedAtDownCell": 0,
+     "partnerLastShotAt": 8.88,
+     "tipsAt": [
+      6.58
+     ],
+     "autoTips": 1,
+     "wait": {
+      "label": "Lane full after the gather? (short: LEFT will need the FLOWER load)",
+      "startedAt": 8.66,
+      "outcome": null,
+      "fired": null,
+      "after": null,
+      "at": null
+     },
+     "firstCellUpAt": null,
+     "hasPartnerWait": false,
+     "waits": [
+      {
+       "label": "Lane full after the gather? (short: LEFT will need the FLOWER load)",
+       "startedAt": 8.66,
+       "outcome": null,
+       "fired": null,
+       "after": null,
+       "at": null
+      },
+      {
+       "label": "LEFT up? (TIP 1 came; else wait for L's fix)",
+       "startedAt": 12.24,
+       "outcome": "LeftCellUp",
+       "fired": true,
+       "after": 0.02,
+       "at": 12.26
+      },
+      {
+       "label": "Time for the SCORING FLOWER?",
+       "startedAt": 14.8,
+       "outcome": "Always",
+       "fired": true,
+       "after": 0.02,
+       "at": 14.82
+      },
+      {
+       "label": "RIGHT up already? (TIP 2 came in time for L's NECTAR 2: fire, park left)",
+       "startedAt": 22.42,
+       "outcome": null,
+       "fired": null,
+       "after": null,
+       "at": null
+      },
+      {
+       "label": "RIGHT up? (TIP 2 came)",
+       "startedAt": 22.74,
+       "outcome": "24.2 s on the match clock",
+       "fired": false,
+       "after": 1.46,
+       "at": 24.2
+      }
+     ],
+     "robotsCollidedAt": null,
+     "parked": true,
+     "partnerParked": true,
+     "partnerLeave": true,
+     "autoLeaveParkPoints": 16,
+     "swarm": "safe with one end PARK missed",
+     "partnerPushedIn": null,
+     "pushingS": null,
+     "finishedAt": 26.94,
+     "partnerFinishedAt": 11.06,
+     "g409": 0,
+     "tipsBy30": 1,
+     "hitHiveAt": null,
+     "partnerHitHiveAt": null,
+     "crossedAt": null,
+     "partnerCrossedAt": null,
+     "againstLoopAt": null,
+     "againstLoopLane": null,
+     "partnerAgainstLoopAt": null,
+     "partnerAgainstLoopLane": null
+    },
+    {
+     "seed": 3,
+     "log": "seed-3.wpilog",
+     "points": 36,
+     "launched": 8,
+     "partnerLaunched": 4,
+     "launchedAtDownCell": 0,
+     "partnerLaunchedAtDownCell": 0,
+     "partnerLastShotAt": 8.34,
+     "tipsAt": [
+      6.0600000000000005
+     ],
+     "autoTips": 1,
+     "wait": {
+      "label": "Lane full after the gather? (short: LEFT will need the FLOWER load)",
+      "startedAt": 8.66,
+      "outcome": null,
+      "fired": null,
+      "after": null,
+      "at": null
+     },
+     "firstCellUpAt": null,
+     "hasPartnerWait": false,
+     "waits": [
+      {
+       "label": "Lane full after the gather? (short: LEFT will need the FLOWER load)",
+       "startedAt": 8.66,
+       "outcome": null,
+       "fired": null,
+       "after": null,
+       "at": null
+      },
+      {
+       "label": "LEFT up? (TIP 1 came; else wait for L's fix)",
+       "startedAt": 12.24,
+       "outcome": "LeftCellUp",
+       "fired": true,
+       "after": 0.02,
+       "at": 12.26
+      },
+      {
+       "label": "Time for the SCORING FLOWER?",
+       "startedAt": 14.8,
+       "outcome": "Always",
+       "fired": true,
+       "after": 0.02,
+       "at": 14.82
+      },
+      {
+       "label": "RIGHT up already? (TIP 2 came in time for L's NECTAR 2: fire, park left)",
+       "startedAt": 22.42,
+       "outcome": null,
+       "fired": null,
+       "after": null,
+       "at": null
+      },
+      {
+       "label": "RIGHT up? (TIP 2 came)",
+       "startedAt": 22.74,
+       "outcome": "24.2 s on the match clock",
+       "fired": false,
+       "after": 1.46,
+       "at": 24.2
+      }
+     ],
+     "robotsCollidedAt": null,
+     "parked": true,
+     "partnerParked": true,
+     "partnerLeave": true,
+     "autoLeaveParkPoints": 16,
+     "swarm": "safe with one end PARK missed",
+     "partnerPushedIn": null,
+     "pushingS": null,
+     "finishedAt": 26.94,
+     "partnerFinishedAt": 10.52,
+     "g409": 0,
+     "tipsBy30": 1,
+     "hitHiveAt": null,
+     "partnerHitHiveAt": null,
+     "crossedAt": null,
+     "partnerCrossedAt": null,
+     "againstLoopAt": null,
+     "againstLoopLane": null,
+     "partnerAgainstLoopAt": null,
+     "partnerAgainstLoopLane": null
+    }
+   ],
+   "partnerDelayS": 2.62,
+   "partnerLaunchS": 0.46,
+   "runs": 3,
+   "meanPoints": 36,
+   "typicalSeed": 2,
+   "bestSeed": 3,
+   "logs": {
+    "3": "playbook-r-right-under-hive-e5030eb-partner-l-launch-park-left-shoot-park-preloads-at-left-last-out-5-s-misses-seed-3.wpilog",
+    "2": "playbook-r-right-under-hive-e5030eb-partner-l-launch-park-left-shoot-park-preloads-at-left-last-out-5-s-misses-seed-2.wpilog"
+   }
+  },
+  {
+   "name": "LEFT two volleys: preloads, a FLOWER, again at LEFT, hits",
+   "folder": "partner-l-tip-park/left-two-volleys-preloads-a-flower-again-at-left-hits",
+   "spec": "RRightUnderHiveAuto,PartnerLTipParkAuto",
+   "partner": "PartnerLTipParkAuto",
+   "partnerSource": "partner-l-tip-park.pp",
+   "timing": null,
+   "timingSlug": "last5s",
+   "lastShotS": 5,
+   "partnerWaitUntilS": null,
+   "fails": null,
+   "pushable": false,
+   "oursFails": null,
+   "picks": null,
+   "partnerPicks": null,
+   "rows": [
+    {
+     "seed": 1,
+     "log": "seed-1.wpilog",
+     "points": 56,
+     "launched": 8,
+     "partnerLaunched": 8,
+     "launchedAtDownCell": 0,
+     "partnerLaunchedAtDownCell": 0,
+     "partnerLastShotAt": 18.56,
+     "tipsAt": [
+      7.74,
+      20.48
+     ],
+     "autoTips": 2,
+     "wait": {
+      "label": "Lane full after the gather? (short: LEFT will need the FLOWER load)",
+      "startedAt": 8.66,
+      "outcome": null,
+      "fired": null,
+      "after": null,
+      "at": null
+     },
+     "firstCellUpAt": null,
+     "hasPartnerWait": false,
+     "waits": [
+      {
+       "label": "Lane full after the gather? (short: LEFT will need the FLOWER load)",
+       "startedAt": 8.66,
+       "outcome": null,
+       "fired": null,
+       "after": null,
+       "at": null
+      },
+      {
+       "label": "LEFT up? (TIP 1 came; else wait for L's fix)",
+       "startedAt": 12.24,
+       "outcome": "LeftCellUp",
+       "fired": true,
+       "after": 0.02,
+       "at": 12.26
+      },
+      {
+       "label": "Time for the SCORING FLOWER?",
+       "startedAt": 14.8,
+       "outcome": "Always",
+       "fired": true,
+       "after": 0.02,
+       "at": 14.82
+      },
+      {
+       "label": "RIGHT up already? (TIP 2 came in time for L's NECTAR 2: fire, park left)",
+       "startedAt": 21.72,
+       "outcome": null,
+       "fired": null,
+       "after": null,
+       "at": null
+      }
+     ],
+     "robotsCollidedAt": 11.82,
+     "parked": true,
+     "partnerParked": true,
+     "partnerLeave": true,
+     "autoLeaveParkPoints": 16,
+     "swarm": "safe with one end PARK missed",
+     "partnerPushedIn": null,
+     "pushingS": null,
+     "finishedAt": 25.88,
+     "partnerFinishedAt": 20.48,
+     "g409": 0,
+     "tipsBy30": 2,
+     "hitHiveAt": null,
+     "partnerHitHiveAt": null,
+     "crossedAt": null,
+     "partnerCrossedAt": null,
+     "againstLoopAt": null,
+     "againstLoopLane": null,
+     "partnerAgainstLoopAt": null,
+     "partnerAgainstLoopLane": null
+    },
+    {
+     "seed": 2,
+     "log": "seed-2.wpilog",
+     "points": 56,
+     "launched": 8,
+     "partnerLaunched": 8,
+     "launchedAtDownCell": 0,
+     "partnerLaunchedAtDownCell": 0,
+     "partnerLastShotAt": 17.36,
+     "tipsAt": [
+      6.58,
+      19.48
+     ],
+     "autoTips": 2,
+     "wait": {
+      "label": "Lane full after the gather? (short: LEFT will need the FLOWER load)",
+      "startedAt": 8.66,
+      "outcome": null,
+      "fired": null,
+      "after": null,
+      "at": null
+     },
+     "firstCellUpAt": null,
+     "hasPartnerWait": false,
+     "waits": [
+      {
+       "label": "Lane full after the gather? (short: LEFT will need the FLOWER load)",
+       "startedAt": 8.66,
+       "outcome": null,
+       "fired": null,
+       "after": null,
+       "at": null
+      },
+      {
+       "label": "LEFT up? (TIP 1 came; else wait for L's fix)",
+       "startedAt": 12.24,
+       "outcome": "LeftCellUp",
+       "fired": true,
+       "after": 0.02,
+       "at": 12.26
+      },
+      {
+       "label": "Time for the SCORING FLOWER?",
+       "startedAt": 14.8,
+       "outcome": "Always",
+       "fired": true,
+       "after": 0.02,
+       "at": 14.82
+      },
+      {
+       "label": "RIGHT up already? (TIP 2 came in time for L's NECTAR 2: fire, park left)",
+       "startedAt": 21.72,
+       "outcome": null,
+       "fired": null,
+       "after": null,
+       "at": null
+      }
+     ],
+     "robotsCollidedAt": 12,
+     "parked": true,
+     "partnerParked": true,
+     "partnerLeave": true,
+     "autoLeaveParkPoints": 16,
+     "swarm": "safe with one end PARK missed",
+     "partnerPushedIn": null,
+     "pushingS": null,
+     "finishedAt": 25.88,
+     "partnerFinishedAt": 19.28,
+     "g409": 11,
+     "tipsBy30": 2,
+     "hitHiveAt": null,
+     "partnerHitHiveAt": null,
+     "crossedAt": null,
+     "partnerCrossedAt": null,
+     "againstLoopAt": null,
+     "againstLoopLane": null,
+     "partnerAgainstLoopAt": null,
+     "partnerAgainstLoopLane": null
+    },
+    {
+     "seed": 3,
+     "log": "seed-3.wpilog",
+     "points": 56,
+     "launched": 8,
+     "partnerLaunched": 8,
+     "launchedAtDownCell": 0,
+     "partnerLaunchedAtDownCell": 0,
+     "partnerLastShotAt": 16.8,
+     "tipsAt": [
+      6.0600000000000005,
+      18.76
+     ],
+     "autoTips": 2,
+     "wait": {
+      "label": "Lane full after the gather? (short: LEFT will need the FLOWER load)",
+      "startedAt": 8.66,
+      "outcome": null,
+      "fired": null,
+      "after": null,
+      "at": null
+     },
+     "firstCellUpAt": null,
+     "hasPartnerWait": false,
+     "waits": [
+      {
+       "label": "Lane full after the gather? (short: LEFT will need the FLOWER load)",
+       "startedAt": 8.66,
+       "outcome": null,
+       "fired": null,
+       "after": null,
+       "at": null
+      },
+      {
+       "label": "LEFT up? (TIP 1 came; else wait for L's fix)",
+       "startedAt": 12.24,
+       "outcome": "LeftCellUp",
+       "fired": true,
+       "after": 0.02,
+       "at": 12.26
+      },
+      {
+       "label": "Time for the SCORING FLOWER?",
+       "startedAt": 14.8,
+       "outcome": "Always",
+       "fired": true,
+       "after": 0.02,
+       "at": 14.82
+      },
+      {
+       "label": "RIGHT up already? (TIP 2 came in time for L's NECTAR 2: fire, park left)",
+       "startedAt": 21.72,
+       "outcome": null,
+       "fired": null,
+       "after": null,
+       "at": null
+      }
+     ],
+     "robotsCollidedAt": 12,
+     "parked": true,
+     "partnerParked": true,
+     "partnerLeave": true,
+     "autoLeaveParkPoints": 16,
+     "swarm": "safe with one end PARK missed",
+     "partnerPushedIn": null,
+     "pushingS": null,
+     "finishedAt": 25.88,
+     "partnerFinishedAt": 18.72,
+     "g409": 0,
+     "tipsBy30": 2,
+     "hitHiveAt": null,
+     "partnerHitHiveAt": null,
+     "crossedAt": null,
+     "partnerCrossedAt": null,
+     "againstLoopAt": null,
+     "againstLoopLane": null,
+     "partnerAgainstLoopAt": null,
+     "partnerAgainstLoopLane": null
+    }
+   ],
+   "partnerDelayS": 2.62,
+   "partnerLaunchS": 0.46,
+   "runs": 3,
+   "meanPoints": 56,
+   "typicalSeed": 2,
+   "bestSeed": 3,
+   "logs": {
+    "3": "playbook-r-right-under-hive-e5030eb-partner-l-tip-park-left-two-volleys-preloads-a-flower-again-at-left-hits-seed-3.wpilog",
+    "2": "playbook-r-right-under-hive-e5030eb-partner-l-tip-park-left-two-volleys-preloads-a-flower-again-at-left-hits-seed-2.wpilog"
+   }
+  },
+  {
+   "name": "LEFT two volleys: misses every shot",
+   "folder": "partner-l-tip-park/left-two-volleys-misses-every-shot",
+   "spec": "RRightUnderHiveAuto,PartnerLTipParkAuto",
+   "partner": "PartnerLTipParkAuto",
+   "partnerSource": "partner-l-tip-park.pp",
+   "timing": null,
+   "timingSlug": "last5s-misses",
+   "lastShotS": 5,
+   "partnerWaitUntilS": null,
+   "fails": "misses",
+   "pushable": false,
+   "oursFails": null,
+   "picks": null,
+   "partnerPicks": null,
+   "rows": [
+    {
+     "seed": 1,
+     "log": "seed-1.wpilog",
+     "points": 36,
+     "launched": 8,
+     "partnerLaunched": 8,
+     "launchedAtDownCell": 0,
+     "partnerLaunchedAtDownCell": 0,
+     "partnerLastShotAt": 18.56,
+     "tipsAt": [
+      7.74
+     ],
+     "autoTips": 1,
+     "wait": {
+      "label": "Lane full after the gather? (short: LEFT will need the FLOWER load)",
+      "startedAt": 8.66,
+      "outcome": null,
+      "fired": null,
+      "after": null,
+      "at": null
+     },
+     "firstCellUpAt": null,
+     "hasPartnerWait": false,
+     "waits": [
+      {
+       "label": "Lane full after the gather? (short: LEFT will need the FLOWER load)",
+       "startedAt": 8.66,
+       "outcome": null,
+       "fired": null,
+       "after": null,
+       "at": null
+      },
+      {
+       "label": "LEFT up? (TIP 1 came; else wait for L's fix)",
+       "startedAt": 12.24,
+       "outcome": "LeftCellUp",
+       "fired": true,
+       "after": 0.02,
+       "at": 12.26
+      },
+      {
+       "label": "Time for the SCORING FLOWER?",
+       "startedAt": 14.8,
+       "outcome": "Always",
+       "fired": true,
+       "after": 0.02,
+       "at": 14.82
+      },
+      {
+       "label": "RIGHT up already? (TIP 2 came in time for L's NECTAR 2: fire, park left)",
+       "startedAt": 21.72,
+       "outcome": null,
+       "fired": null,
+       "after": null,
+       "at": null
+      },
+      {
+       "label": "RIGHT up? (TIP 2 came)",
+       "startedAt": 22.02,
+       "outcome": "24.2 s on the match clock",
+       "fired": false,
+       "after": 2.18,
+       "at": 24.2
+      }
+     ],
+     "robotsCollidedAt": 11.82,
+     "parked": true,
+     "partnerParked": true,
+     "partnerLeave": true,
+     "autoLeaveParkPoints": 16,
+     "swarm": "safe with one end PARK missed",
+     "partnerPushedIn": null,
+     "pushingS": null,
+     "finishedAt": 26.94,
+     "partnerFinishedAt": 20.48,
+     "g409": 0,
+     "tipsBy30": 1,
+     "hitHiveAt": null,
+     "partnerHitHiveAt": null,
+     "crossedAt": null,
+     "partnerCrossedAt": null,
+     "againstLoopAt": null,
+     "againstLoopLane": null,
+     "partnerAgainstLoopAt": null,
+     "partnerAgainstLoopLane": null
+    },
+    {
+     "seed": 2,
+     "log": "seed-2.wpilog",
+     "points": 36,
+     "launched": 8,
+     "partnerLaunched": 8,
+     "launchedAtDownCell": 0,
+     "partnerLaunchedAtDownCell": 0,
+     "partnerLastShotAt": 17.36,
+     "tipsAt": [
+      6.58
+     ],
+     "autoTips": 1,
+     "wait": {
+      "label": "Lane full after the gather? (short: LEFT will need the FLOWER load)",
+      "startedAt": 8.66,
+      "outcome": null,
+      "fired": null,
+      "after": null,
+      "at": null
+     },
+     "firstCellUpAt": null,
+     "hasPartnerWait": false,
+     "waits": [
+      {
+       "label": "Lane full after the gather? (short: LEFT will need the FLOWER load)",
+       "startedAt": 8.66,
+       "outcome": null,
+       "fired": null,
+       "after": null,
+       "at": null
+      },
+      {
+       "label": "LEFT up? (TIP 1 came; else wait for L's fix)",
+       "startedAt": 12.24,
+       "outcome": "LeftCellUp",
+       "fired": true,
+       "after": 0.02,
+       "at": 12.26
+      },
+      {
+       "label": "Time for the SCORING FLOWER?",
+       "startedAt": 14.8,
+       "outcome": "Always",
+       "fired": true,
+       "after": 0.02,
+       "at": 14.82
+      },
+      {
+       "label": "RIGHT up already? (TIP 2 came in time for L's NECTAR 2: fire, park left)",
+       "startedAt": 21.72,
+       "outcome": null,
+       "fired": null,
+       "after": null,
+       "at": null
+      },
+      {
+       "label": "RIGHT up? (TIP 2 came)",
+       "startedAt": 22.02,
+       "outcome": "24.2 s on the match clock",
+       "fired": false,
+       "after": 2.18,
+       "at": 24.2
+      }
+     ],
+     "robotsCollidedAt": 12,
+     "parked": true,
+     "partnerParked": true,
+     "partnerLeave": true,
+     "autoLeaveParkPoints": 16,
+     "swarm": "safe with one end PARK missed",
+     "partnerPushedIn": null,
+     "pushingS": null,
+     "finishedAt": 26.94,
+     "partnerFinishedAt": 19.28,
+     "g409": 0,
+     "tipsBy30": 1,
+     "hitHiveAt": null,
+     "partnerHitHiveAt": null,
+     "crossedAt": null,
+     "partnerCrossedAt": null,
+     "againstLoopAt": null,
+     "againstLoopLane": null,
+     "partnerAgainstLoopAt": null,
+     "partnerAgainstLoopLane": null
+    },
+    {
+     "seed": 3,
+     "log": "seed-3.wpilog",
+     "points": 36,
+     "launched": 8,
+     "partnerLaunched": 8,
+     "launchedAtDownCell": 0,
+     "partnerLaunchedAtDownCell": 0,
+     "partnerLastShotAt": 16.8,
+     "tipsAt": [
+      6.0600000000000005
+     ],
+     "autoTips": 1,
+     "wait": {
+      "label": "Lane full after the gather? (short: LEFT will need the FLOWER load)",
+      "startedAt": 8.66,
+      "outcome": null,
+      "fired": null,
+      "after": null,
+      "at": null
+     },
+     "firstCellUpAt": null,
+     "hasPartnerWait": false,
+     "waits": [
+      {
+       "label": "Lane full after the gather? (short: LEFT will need the FLOWER load)",
+       "startedAt": 8.66,
+       "outcome": null,
+       "fired": null,
+       "after": null,
+       "at": null
+      },
+      {
+       "label": "LEFT up? (TIP 1 came; else wait for L's fix)",
+       "startedAt": 12.24,
+       "outcome": "LeftCellUp",
+       "fired": true,
+       "after": 0.02,
+       "at": 12.26
+      },
+      {
+       "label": "Time for the SCORING FLOWER?",
+       "startedAt": 14.8,
+       "outcome": "Always",
+       "fired": true,
+       "after": 0.02,
+       "at": 14.82
+      },
+      {
+       "label": "RIGHT up already? (TIP 2 came in time for L's NECTAR 2: fire, park left)",
+       "startedAt": 21.72,
+       "outcome": null,
+       "fired": null,
+       "after": null,
+       "at": null
+      },
+      {
+       "label": "RIGHT up? (TIP 2 came)",
+       "startedAt": 22.02,
+       "outcome": "24.2 s on the match clock",
+       "fired": false,
+       "after": 2.18,
+       "at": 24.2
+      }
+     ],
+     "robotsCollidedAt": 12,
+     "parked": true,
+     "partnerParked": true,
+     "partnerLeave": true,
+     "autoLeaveParkPoints": 16,
+     "swarm": "safe with one end PARK missed",
+     "partnerPushedIn": null,
+     "pushingS": null,
+     "finishedAt": 26.94,
+     "partnerFinishedAt": 18.72,
+     "g409": 0,
+     "tipsBy30": 1,
+     "hitHiveAt": null,
+     "partnerHitHiveAt": null,
+     "crossedAt": null,
+     "partnerCrossedAt": null,
+     "againstLoopAt": null,
+     "againstLoopLane": null,
+     "partnerAgainstLoopAt": null,
+     "partnerAgainstLoopLane": null
+    }
+   ],
+   "partnerDelayS": 2.62,
+   "partnerLaunchS": 0.46,
+   "runs": 3,
+   "meanPoints": 36,
+   "typicalSeed": 2,
+   "bestSeed": 3,
+   "logs": {
+    "3": "playbook-r-right-under-hive-e5030eb-partner-l-tip-park-left-two-volleys-misses-every-shot-seed-3.wpilog",
+    "2": "playbook-r-right-under-hive-e5030eb-partner-l-tip-park-left-two-volleys-misses-every-shot-seed-2.wpilog"
+   }
+  }
+ ],
+ "auto": "playbook-r-right-under-hive",
+ "commit": "e5030ebcac5653d6e38e6389f4efc7145f85de14",
+ "branch": "claude/partner-playbook-sims",
+ "pp": "TeamCode/autos/r-right-under-hive.pp",
+ "runUrl": "https://github.com/Mona-Shores-FTC-Robotics/biobuzz/actions/runs/46146899258",
+ "finishedAt": "2026-11-28T13:32:34.916308+00:00",
+ "request": {
+  "pp": "TeamCode/autos/r-right-under-hive.pp",
+  "spec": "RRightUnderHiveAuto",
+  "folder": "playbook-r-right-under-hive",
+  "design": "real robot",
+  "calibration": "fruitport",
+  "scenario": "best",
+  "seeds": [
+   1
+  ],
+  "partnerSeeds": [
+   1,
+   2,
+   3
+  ],
+  "alliance": "RED",
+  "partners": [
+   {
+    "name": "LEAVE-PARK early: left start, in the LOADING ZONE corner by about 3 s",
+    "partner": "PartnerLeaveParkAuto"
+   },
+   {
+    "name": "LEAVE-PARK late: left start, sits to 22 s, then parks in the zone corner",
+    "partner": "PartnerLeaveParkAuto",
+    "timing": {
+     "startDelayS": 22
+    }
+   },
+   {
+    "name": "STILL in the corner past the LOADING ZONE",
+    "partner": "PartnerStillAuto"
+   },
+   {
+    "name": "dead on the left start (never seen)",
+    "partner": "PartnerLBrokenDownAuto"
+   },
+   {
+    "name": "LEFT shoot + park: preloads at LEFT, last out 5 s, hits",
+    "partner": "PartnerLLaunchParkAuto",
+    "lastShotS": 5
+   },
+   {
+    "name": "LEFT shoot + park: preloads at LEFT, last out 5 s, misses",
+    "partner": "PartnerLLaunchParkAuto",
+    "lastShotS": 5,
+    "fails": "misses"
+   },
+   {
+    "name": "LEFT two volleys: preloads, a FLOWER, again at LEFT, hits",
+    "partner": "PartnerLTipParkAuto",
+    "lastShotS": 5
+   },
+   {
+    "name": "LEFT two volleys: misses every shot",
+    "partner": "PartnerLTipParkAuto",
+    "lastShotS": 5,
+    "fails": "misses"
+   }
+  ],
+  "metadata": {
+   "AutoSource": "r-right-under-hive.pp",
+   "SavedBy": "Auto Playbook: our Auto beside each outside-partner archetype (doc/partner-autos-belding-fruitport.md), best case and the archetype's likeliest failure; results under sim-results playbook-r-right-under-hive",
+   "SavedAt": "2026-11-28T12:00:00Z",
+   "SourceCommit": "e5030ebcac5653d6e38e6389f4efc7145f85de14",
+   "SourceBranch": "claude/partner-playbook-sims",
+   "SourcePath": "TeamCode/autos/r-right-under-hive.pp",
+   "SimRun": "https://github.com/Mona-Shores-FTC-Robotics/biobuzz/actions/runs/46146899258"
+  },
+  "humanAimRolls": "40.2,120.8,215|8,98.3|24|facing;32.1,17.0,109|8,98.3|24||0.5"
+ },
+ "typicalSeed": 1,
+ "bestSeed": 1,
+ "logs": {
+  "1": "playbook-r-right-under-hive-e5030eb-seed-1.wpilog"
+ },
+ "designFolder": "designs/real-robot",
+ "namedLogs": {
+  "best": "playbook-r-right-under-hive_RealRobot_2026-11-28_best.wpilog",
+  "typical": "playbook-r-right-under-hive_RealRobot_2026-11-28_typical.wpilog"
+ }
+}
