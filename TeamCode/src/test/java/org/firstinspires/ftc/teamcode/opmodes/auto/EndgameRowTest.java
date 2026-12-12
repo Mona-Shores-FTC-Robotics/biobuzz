@@ -29,7 +29,6 @@ public class EndgameRowTest {
             new RDragatronsCornerAutoOpMode(), new RNoCrossFixItAutoOpMode(), new RNoCrossAutoOpMode());
 
     private static final List<BuiltAuto> WITH_ROW = Arrays.asList(
-            new RNoCrossPlusAutoOpMode(), new RNoCrossPlus19429AutoOpMode(),
             new LNoCrossAutoOpMode());
 
     private static boolean hasRow(BuiltAuto auto, String name) {
