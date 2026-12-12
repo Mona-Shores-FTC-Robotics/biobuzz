@@ -115,6 +115,15 @@ public abstract class BuiltAuto extends RobotOpMode {
         return endgameGuard;
     }
 
+    /**
+     * Starts a CHOICE row of this Auto's INIT menu on another choice than the drawing's first
+     * ({@link InitOptions#preset}), for an OpMode that runs a drawing with its own default: call it in the
+     * constructor. The drive team still changes the row with the D-pad.
+     */
+    protected final void presetOption(String option, int index) {
+        options.preset(option, index);
+    }
+
     /** What the Driver Station says while the guard is off: how to get it back. */
     private String guardOffNote() {
         return endgameGuard ? "practice only: no park for time. This Auto's OpMode always runs without the guard"
