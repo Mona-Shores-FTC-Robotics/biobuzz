@@ -311,13 +311,15 @@ public final class RobotDifferences {
                 "Launch speed 10 ticks/s higher everywhere: robot offset 75 over the shared 65 (mentor, 11 Dec 2026)",
                 () -> LaunchSpeedTable.robotOffsetTicksPerSecond = 75.0);
         differs(RobotIdentity.TEAM_19429,
-                "Far shots go short: the speed table's 46 in row 20 ticks/s higher (1532 over the shared 1512), its 53 in"
-                        + " row 25 higher (1560 over 1535) and its 60 in row 20 higher (1598 over 1578), the robot offset on"
-                        + " top (mentor, 11 Dec 2026; 53 in was +15 earlier that day)",
+                "Shots go short: the speed table's rows over the shared ones, the robot offset on top: 35 in 1510 (+15),"
+                        + " 40 in 1520 (+15), 46 in 1547 (+35), 53 in 1575 (+40), 60 in 1613 (+35) (mentor: 46/53/60 in"
+                        + " raised 11 Dec 2026, every row +15 more 12 Dec 2026)",
                 () -> {
-                    LaunchSpeedTable.row3TicksPerSecond = 1532.0;
-                    LaunchSpeedTable.row4TicksPerSecond = 1560.0;
-                    LaunchSpeedTable.row5TicksPerSecond = 1598.0;
+                    LaunchSpeedTable.row1TicksPerSecond = 1510.0;
+                    LaunchSpeedTable.row2TicksPerSecond = 1520.0;
+                    LaunchSpeedTable.row3TicksPerSecond = 1547.0;
+                    LaunchSpeedTable.row4TicksPerSecond = 1575.0;
+                    LaunchSpeedTable.row5TicksPerSecond = 1613.0;
                 });
         differs(RobotIdentity.TEAM_19429,
                 "NECTAR boost 10 ticks/s lower at every range: each boost row and both flat boosts 10 under the shared"
