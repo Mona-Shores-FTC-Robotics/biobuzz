@@ -457,6 +457,16 @@ public final class RobotDifferences {
                         + " went in standing still in TeleOp, and the volleys that opened the gate with the robot"
                         + " still rolling (5.8 and 6.0 in from the path end) missed (mentor, 6 Dec 2026 night)",
                 () -> LaunchCards.launchOnApproach = false);
+        differs(RobotIdentity.TEAM_20245,
+                "NECTAR boost 15 ticks/s higher at the two close rows: 115 at 35 in (shared 100) and 95 at 40 in"
+                        + " (shared 80). On the States NW video of 11 Dec 2026 (Q-2, Q-13, Q-27) four of the five balls"
+                        + " that fell short from 44 in and under were NECTAR, fired with 73 to 86 of boost at 39 to"
+                        + " 44 in; the 45 in row and further stay shared, where NECTAR went in or long (mentor,"
+                        + " 12 Dec 2026; four balls, so tune in Panels if the practice field disagrees)",
+                () -> {
+                    LauncherSubsystem.nectarBoostRow5TicksPerSecond = 115.0;
+                    LauncherSubsystem.nectarBoostRow1TicksPerSecond = 95.0;
+                });
         // Corner wheels: both robots have them (mentor, 26 Nov 2026), so CornerWheelSubsystem.fitted is on in
         // the shared value and no robot has a line here. 19429's, mounted sideways like 20245's since
         // 1 Dec 2026, turn the shared way (left not reversed, right reversed; mentor, bench).
