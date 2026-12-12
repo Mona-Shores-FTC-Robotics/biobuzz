@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "timestamp": "2026-12-12T10:06:50.223Z",
+  "timestamp": "2026-12-12T10:24:57.193Z",
   "startPoint": {
     "x": 55.6,
     "y": 7.7,
@@ -1326,7 +1326,7 @@
             ]
           },
           {
-            "afterMs": 14000,
+            "afterMs": 17000,
             "matchClock": true,
             "adjustable": true,
             "tip": 2,
