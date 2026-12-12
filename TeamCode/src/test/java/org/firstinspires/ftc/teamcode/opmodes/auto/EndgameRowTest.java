@@ -26,10 +26,10 @@ public class EndgameRowTest {
             new RLeftUnderHiveAutoOpMode(), new LLeftUnderHiveAutoOpMode(),
             new RClockwiseAutoOpMode(), new LClockwiseAutoOpMode(), new RSoloAutoOpMode(), new RSoloScoopAutoOpMode(),
             new RDragatronsWithPartnerAutoOpMode(), new LDragatronWallFlowerAutoOpMode(), new LDragatronsScoopAutoOpMode(),
-            new RDragatronsCornerAutoOpMode(), new RNoCrossAutoOpMode());
+            new RDragatronsCornerAutoOpMode());
 
     private static final List<BuiltAuto> WITH_ROW = Arrays.asList(
-            new LNoCrossAutoOpMode());
+            new RNoCrossAutoOpMode(), new LNoCrossAutoOpMode());
 
     private static boolean hasRow(BuiltAuto auto, String name) {
         for (AutoOption option : auto.menu()) if (option.name.equals(name)) return true;

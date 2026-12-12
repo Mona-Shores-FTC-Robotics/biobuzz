@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "timestamp": "2026-12-12T16:55:35.249Z",
+  "timestamp": "2026-12-08T22:21:48.645Z",
   "startPoint": {
     "x": 62.3,
     "y": 133.8,
@@ -185,7 +185,7 @@
       "waitAfterName": "",
       "kind": "atomic",
       "endPoint": {
-        "x": 9,
+        "x": 7,
         "y": 20.5
       },
       "controlPoints": [
@@ -321,7 +321,7 @@
       "color": "#6b7280",
       "kind": "atomic",
       "endPoint": {
-        "x": 9,
+        "x": 7,
         "y": 20.5
       },
       "controlPoints": [],
@@ -855,7 +855,7 @@
         90
       ],
       "L_GARDEN_WALL": [
-        9,
+        7,
         20.5,
         270
       ],

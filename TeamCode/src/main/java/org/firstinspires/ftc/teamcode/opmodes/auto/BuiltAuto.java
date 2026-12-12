@@ -115,36 +115,9 @@ public abstract class BuiltAuto extends RobotOpMode {
         return endgameGuard;
     }
 
-    /**
-     * Starts a CHOICE row of this Auto's INIT menu on another choice than the drawing's first
-     * ({@link InitOptions#preset}), for an OpMode that runs a drawing with its own default: call it in the
-     * constructor. The drive team still changes the row with the D-pad.
-     */
-    protected final void presetOption(String option, int index) {
-        options.preset(option, index);
-    }
-
-    /** As {@link #presetOption}, for a wait's limit on the match clock ({@link InitOptions#presetSeconds}). */
-    protected final void presetSeconds(String option, double seconds) {
-        options.presetSeconds(option, seconds);
-    }
-
-    /**
-     * Whether the guard is off by this Auto's own OpMode, not by the shared practice switch: how the Auto is
-     * meant to run, so the Driver Station states it and does not call it a fault (mentor, 12 Dec 2026).
-     */
-    private boolean guardOffByDesign() {
-        return endgameGuard;
-    }
-
-    /** The guard-off line's level: a fault only when the practice switch was left off. */
-    private Display.Level guardOffLevel() {
-        return guardOffByDesign() ? Display.Level.OK : Display.Level.FAULT;
-    }
-
-    /** What the Driver Station says while the guard is off, and for the practice switch how to get it back. */
+    /** What the Driver Station says while the guard is off: how to get it back. */
     private String guardOffNote() {
-        return guardOffByDesign() ? "this Auto runs without it: no park for time"
+        return endgameGuard ? "practice only: no park for time. This Auto's OpMode always runs without the guard"
                 : "practice only: no park for time. Panels → BuiltAuto.endgameGuard to turn it back on";
     }
 
@@ -303,7 +276,7 @@ public abstract class BuiltAuto extends RobotOpMode {
         options.update(gamepad1.dpad_left, gamepad1.dpad_right, gamepad1.dpad_up, gamepad1.dpad_down);
         options.describe(display);
         if (!guarded()) {
-            display.status("Endgame guard OFF", guardOffLevel(), guardOffNote());
+            display.status("Endgame guard OFF", Display.Level.FAULT, guardOffNote());
         }
         if (!placeholders.isEmpty()) {
             display.status("Placeholders", Display.Level.WARN, String.join(", ", placeholders)
@@ -380,10 +353,7 @@ public abstract class BuiltAuto extends RobotOpMode {
                 .watchPaths(both(pathLog, settle))
                 .picks(options)
                 .guard(guarded());
-        if (!guarded()) {
-            log.event("Endgame guard OFF (" + (guardOffByDesign() ? "this Auto's own" : "practice")
-                    + "): every card runs, no park for time");
-        }
+        if (!guarded()) log.event("Endgame guard OFF (practice): every card runs, no park for time");
         Command auto = build.apply(kit, rotated);
         pathLog.plan(kit.paths());
         auto.schedule();
@@ -410,7 +380,7 @@ public abstract class BuiltAuto extends RobotOpMode {
         }
         settle.update();
         if (!guarded()) {
-            display.status("Endgame guard OFF", guardOffLevel(), guardOffNote());
+            display.status("Endgame guard OFF", Display.Level.FAULT, guardOffNote());
         }
         recordShot();
         if (volleys.volleys() > 0) {

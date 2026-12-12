@@ -21,7 +21,7 @@ public final class LLeftUnderHiveAuto {
     public static final String SOURCE = "l-left-under-hive.pp";
 
     /** When the .pp was saved, Michigan time (empty if unknown); the OpMode's name on the Driver Station ends with it. */
-    public static final String SAVED = "12-12|11:55AM";
+    public static final String SAVED = "12-08|5:21PM";
 
     /** Registered robot commands this Auto uses; checked when the OpMode initialises. */
     public static final String[] COMMANDS = {"GardenGather", "LaunchAll", "LaunchAllAimed", "SpinUp"};
@@ -55,7 +55,7 @@ public final class LLeftUnderHiveAuto {
         Pose leftPark = p.of(14.5, 120, 0);
         Pose leftAutoPark = p.of(17, 124, 180);
         Pose rightAutoFixTip = p.of(55.3, 25.7, 90);
-        Pose lGardenWall = p.of(9, 20.5, 270);
+        Pose lGardenWall = p.of(7, 20.5, 270);
         Pose lGardenSweepEnd = p.of(34, 9.8, 270);
 
         // Other poses the paths need (control points, unnamed endpoints).
@@ -130,7 +130,7 @@ public final class LLeftUnderHiveAuto {
                         kit.when("LeftCellUp").then(
                                 kit.guarded("If LeftCellUp", underHiveParkToLeftAutoPark, 3.7,
                                         kit.command("LaunchAll", 1),
-                                        kit.path("early garden to L_GARDEN_WALL (onto the alliance wall)", earlyGardenToLGardenWallOntoTheAllianceWall, 3.8, gardenAbortParkToLeftPark, 4.5),
+                                        kit.path("early garden to L_GARDEN_WALL (onto the alliance wall)", earlyGardenToLGardenWallOntoTheAllianceWall, 3.9, gardenAbortParkToLeftPark, 4.5),
                                         kit.command("GardenGather", 5.5),
                                         kit.path("L_GARDEN_WALL down onto the audience wall and along it to L_GARDEN_SWEEP_END (intake on: the GARDEN piece it missed) → garden exit to RIGHT_AUTO_HIVE", Paths.path(lGardenWallDownOntoTheAudienceWallAndAlongItToLGardenSweepEndIntakeOnTheGardenPieceItMissed, gardenExitToRightAutoHive), 3.2),
                                         kit.firstOf("RIGHT up before 22 s, otherwise park, then fire at LEFT from the park if it is up",

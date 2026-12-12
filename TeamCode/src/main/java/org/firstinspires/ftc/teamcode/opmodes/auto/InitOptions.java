@@ -44,11 +44,8 @@ public final class InitOptions implements AutoKit.Picks {
 
     /** One press on the partner wait. */
     public static final double STEP_S = 1.0;
-    /**
-     * The latest the partner wait may be set to: the end of AUTO, a wait that never gives up (R-NoCross holds
-     * its load for TIP 2 rather than park; mentor, 12 Dec 2026).
-     */
-    public static final double LATEST_WAIT_S = AutoKit.AUTO_LENGTH_S;
+    /** The latest the partner wait may be set to: past this the Auto has nothing left to wait for. */
+    public static final double LATEST_WAIT_S = 28.0;
     /** One press on a time. */
     public static final double TIME_STEP_S = 0.5;
 
@@ -113,20 +110,6 @@ public final class InitOptions implements AutoKit.Picks {
             if (options[i].name.equals(option) && options[i].kind == AutoOption.Kind.CHOICE
                     && index >= 0 && index < options[i].choices.size()) {
                 choice[i] = index == 0 ? -1 : index;
-            }
-        }
-    }
-
-    /**
-     * Starts the MATCH_SECONDS row {@code option} at {@code value} seconds on the match clock instead of the
-     * drawing's, before the drive team touches it: an OpMode's own default for a wait. Held to the range the
-     * D-pad allows, and the D-pad changes it as any other pick. No such row, NaN, or after PLAY: nothing.
-     */
-    public void presetSeconds(String option, double value) {
-        if (locked || Double.isNaN(value)) return;
-        for (int i = 0; i < options.length; i++) {
-            if (options[i].name.equals(option) && options[i].kind == AutoOption.Kind.MATCH_SECONDS) {
-                set(i, Math.max(0, Math.min(LATEST_WAIT_S, value)));
             }
         }
     }
