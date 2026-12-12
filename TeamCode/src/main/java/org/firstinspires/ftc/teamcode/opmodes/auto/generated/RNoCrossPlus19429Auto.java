@@ -21,7 +21,7 @@ public final class RNoCrossPlus19429Auto {
     public static final String SOURCE = "r-no-cross-plus-19429.pp";
 
     /** When the .pp was saved, Michigan time (empty if unknown); the OpMode's name on the Driver Station ends with it. */
-    public static final String SAVED = "12-12|7:59AM";
+    public static final String SAVED = "12-12|11:55AM";
 
     /** Registered robot commands this Auto uses; checked when the OpMode initialises. */
     public static final String[] COMMANDS = {"CallNectar", "CatchNectar", "GardenGather", "LaunchAll", "LaunchAllAimed", "LaunchOneAimed", "PickFlower", "SpinUp"};
@@ -51,7 +51,7 @@ public final class RNoCrossPlus19429Auto {
         // Named points (x, y in inches, heading in degrees, Pedro field frame).
         Pose rightStart = p.of(55.6, 7.7, 90);
         Pose wallFlowerStaging = p.of(23.1, 47.2, 180);
-        Pose rGardenWall = p.of(7, 20.5, 270);
+        Pose rGardenWall = p.of(9, 20.5, 270);
         Pose rightAutoOffset = p.of(32.1, 16.4, 61);
         Pose gardenSweepEnd = p.of(34, 9.8, 270);
         Pose scoringFlowerStaging = p.of(47.2, 119.3, 90);
@@ -68,7 +68,7 @@ public final class RNoCrossPlus19429Auto {
         Pose rightAutoOffsetParkControl3 = p.of(14, 72, 0);
         Pose rightAutoOffsetParkSegment1Start = p.of(14.5, 92.5, 61);
         Pose rightAutoOffsetToRGardenWallRRightUnderHiveSWayInAlongY21TurnedEarlyControl1 = p.of(20, 21, 0);
-        Pose rightAutoOffsetToRGardenWallRRightUnderHiveSWayInAlongY21TurnedEarlySegment1Start = p.of(7, 20.5, 61);
+        Pose rightAutoOffsetToRGardenWallRRightUnderHiveSWayInAlongY21TurnedEarlySegment1Start = p.of(9, 20.5, 61);
         Pose rGardenWallParkControl1 = p.of(30, 30, 0);
         Pose rGardenWallParkControl2 = p.of(30, 46, 0);
         Pose rGardenWallParkControl3 = p.of(16, 62, 0);
@@ -203,7 +203,7 @@ public final class RNoCrossPlus19429Auto {
                                 kit.when("CellUp").then(
                                         kit.guarded("If CellUp", toRightParkWallPath, 2.6,
                                                 kit.commandAwayFromPark("LaunchAllAimed"),
-                                                kit.path("RIGHT_AUTO_OFFSET to R_GARDEN_WALL (R-RightUnderHive's way in: along y 21, turned early)", rightAutoOffsetToRGardenWallRRightUnderHiveSWayInAlongY21TurnedEarly, 1.7, rGardenWallPark, 2.7),
+                                                kit.path("RIGHT_AUTO_OFFSET to R_GARDEN_WALL (R-RightUnderHive's way in: along y 21, turned early)", rightAutoOffsetToRGardenWallRRightUnderHiveSWayInAlongY21TurnedEarly, 1.7, rGardenWallPark, 2.6),
                                                 kit.command("GardenGather", 5.5),
                                                 kit.path("R_GARDEN_WALL down onto the audience wall and along it to GARDEN_SWEEP_END (intake on: the GARDEN piece it missed) → GARDEN_SWEEP_END to RIGHT_AUTO_OFFSET", Paths.path(rGardenWallDownOntoTheAudienceWallAndAlongItToGardenSweepEndIntakeOnTheGardenPieceItMissed, gardenSweepEndToRightAutoOffset), 2.7),
                                                 kit.firstOf("RIGHT CELL back up?",
