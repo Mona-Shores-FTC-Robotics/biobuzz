@@ -44,8 +44,11 @@ public final class InitOptions implements AutoKit.Picks {
 
     /** One press on the partner wait. */
     public static final double STEP_S = 1.0;
-    /** The latest the partner wait may be set to: past this the Auto has nothing left to wait for. */
-    public static final double LATEST_WAIT_S = 28.0;
+    /**
+     * The latest the partner wait may be set to: the end of AUTO, a wait that never gives up (R-NoCross holds
+     * its load for TIP 2 rather than park; mentor, 12 Dec 2026).
+     */
+    public static final double LATEST_WAIT_S = AutoKit.AUTO_LENGTH_S;
     /** One press on a time. */
     public static final double TIME_STEP_S = 0.5;
 
