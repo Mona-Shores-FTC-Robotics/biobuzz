@@ -20,6 +20,15 @@
    "how": "clock"
   },
   {
+   "file": "USMINWCMP_Q-26_19429.mp4",
+   "match": "Q-26",
+   "team": 19429,
+   "alliance": "Red",
+   "url": "https://www.youtube.com/watch?v=_XkipkJ4F9A",
+   "from": 22585.04,
+   "how": "clock"
+  },
+  {
    "file": "USMINWCMP_Q-27_20245.mp4",
    "match": "Q-27",
    "team": 20245,
@@ -44,6 +53,15 @@
    "alliance": "Blue",
    "url": "https://www.youtube.com/watch?v=4L5qX1V4OYk",
    "from": 23191.89,
+   "how": "clock"
+  },
+  {
+   "file": "USMINWCMP_Q-34_19429.mp4",
+   "match": "Q-34",
+   "team": 19429,
+   "alliance": "Blue",
+   "url": "https://www.youtube.com/watch?v=_XkipkJ4F9A",
+   "from": 25385.27,
    "how": "clock"
   },
   {
