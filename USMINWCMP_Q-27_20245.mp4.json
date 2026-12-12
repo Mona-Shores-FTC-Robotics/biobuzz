@@ -7,8 +7,8 @@
  "station": 1,
  "url": "https://www.youtube.com/watch?v=4L5qX1V4OYk",
  "from": 21239.32,
- "auto_start_in_file": 65.0,
- "how": "clock",
+ "auto_start_in_file": 15,
+ "how": "cut by the FTCScout clock; AUTO start read off the scoreboard in the clip, +/- 1 s",
  "field_start_utc": "2026-12-11T21:46:01.319Z",
  "partner": [
   39391
@@ -16,5 +16,6 @@
  "opponents": [
   10035,
   5663
- ]
+ ],
+ "auto_start_in_stream": 21254.3
 }

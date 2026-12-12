@@ -8,7 +8,8 @@
    "alliance": "Blue",
    "url": "https://www.youtube.com/watch?v=4L5qX1V4OYk",
    "from": 15578.51,
-   "how": "clock"
+   "how": "cut by the FTCScout clock; AUTO start read off the scoreboard in the clip, +/- 1 s",
+   "auto_start_in_file": 15
   },
   {
    "file": "USMINWCMP_Q-17_19429.mp4",
@@ -17,7 +18,8 @@
    "alliance": "Red",
    "url": "https://www.youtube.com/watch?v=_XkipkJ4F9A",
    "from": 18742.22,
-   "how": "clock"
+   "how": "cut by the FTCScout clock; AUTO start read off the scoreboard in the clip, +/- 1 s",
+   "auto_start_in_file": 39
   },
   {
    "file": "USMINWCMP_Q-26_19429.mp4",
@@ -26,7 +28,8 @@
    "alliance": "Red",
    "url": "https://www.youtube.com/watch?v=_XkipkJ4F9A",
    "from": 22585.04,
-   "how": "clock"
+   "how": "cut by the FTCScout clock; AUTO start read off the scoreboard in the clip, +/- 1 s",
+   "auto_start_in_file": 39
   },
   {
    "file": "USMINWCMP_Q-27_20245.mp4",
@@ -35,7 +38,8 @@
    "alliance": "Red",
    "url": "https://www.youtube.com/watch?v=4L5qX1V4OYk",
    "from": 21239.32,
-   "how": "clock"
+   "how": "cut by the FTCScout clock; AUTO start read off the scoreboard in the clip, +/- 1 s",
+   "auto_start_in_file": 15
   },
   {
    "file": "USMINWCMP_Q-2_20245.mp4",
@@ -44,7 +48,8 @@
    "alliance": "Red",
    "url": "https://www.youtube.com/watch?v=4L5qX1V4OYk",
    "from": 11521.97,
-   "how": "clock"
+   "how": "cut by the FTCScout clock; AUTO start read off the scoreboard in the clip, +/- 1 s",
+   "auto_start_in_file": 36
   },
   {
    "file": "USMINWCMP_Q-33_20245.mp4",
@@ -53,7 +58,8 @@
    "alliance": "Blue",
    "url": "https://www.youtube.com/watch?v=4L5qX1V4OYk",
    "from": 23191.89,
-   "how": "clock"
+   "how": "cut by the FTCScout clock; AUTO start read off the scoreboard in the clip, +/- 1 s",
+   "auto_start_in_file": 14
   },
   {
    "file": "USMINWCMP_Q-34_19429.mp4",
@@ -62,7 +68,8 @@
    "alliance": "Blue",
    "url": "https://www.youtube.com/watch?v=_XkipkJ4F9A",
    "from": 25385.27,
-   "how": "clock"
+   "how": "cut by the FTCScout clock; AUTO start read off the scoreboard in the clip, +/- 1 s",
+   "auto_start_in_file": 39
   },
   {
    "file": "USMINWCMP_Q-43_19429.mp4",
@@ -71,7 +78,8 @@
    "alliance": "Blue",
    "url": "https://www.youtube.com/watch?v=_XkipkJ4F9A",
    "from": 28762.67,
-   "how": "clock"
+   "how": "cut by the FTCScout clock; AUTO start read off the scoreboard in the clip, +/- 1 s",
+   "auto_start_in_file": 39
   },
   {
    "file": "USMINWCMP_Q-45_20245.mp4",
@@ -80,7 +88,8 @@
    "alliance": "Red",
    "url": "https://www.youtube.com/watch?v=4L5qX1V4OYk",
    "from": 27751.84,
-   "how": "clock"
+   "how": "cut by the FTCScout clock; AUTO start read off the scoreboard in the clip, +/- 1 s",
+   "auto_start_in_file": 14
   },
   {
    "file": "USMINWCMP_Q-9_19429.mp4",
@@ -89,8 +98,14 @@
    "alliance": "Blue",
    "url": "https://www.youtube.com/watch?v=_XkipkJ4F9A",
    "from": 15607.71,
-   "how": "clock"
+   "how": "cut by the FTCScout clock; AUTO start read off the scoreboard in the clip, +/- 1 s",
+   "auto_start_in_file": 39
   }
  ],
- "missing": []
+ "missing": [],
+ "notes": [
+  "Every clip checked by eye: right match number on the scoreboard, whole match 2:30 to 0:00, right field.",
+  "Clips are about 4 min 43 s (cut by clock with margin), not 3 min 15 s. Lead-in before AUTO: 36 s (Q-2), 14-15 s (other 20245 clips, short of the 20 s asked), 39 s (19429).",
+  "No qualification matches on 10 Dec. Robot logs at 11:00 (20245) and 11:19, 11:26 (19429) on 11 Dec match no qualification match."
+ ]
 }
