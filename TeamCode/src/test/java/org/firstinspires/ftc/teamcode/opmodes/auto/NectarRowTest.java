@@ -13,6 +13,7 @@ public class NectarRowTest {
 
     private static final BuiltAuto[] AUTOS = {
             new RSoloAutoOpMode(), new LNoCrossAutoOpMode(), new RNoCrossAutoOpMode(), new RNoCrossPlusAutoOpMode(),
+            new RNoCrossPlus19429AutoOpMode(),
             new RLeftUnderHiveAutoOpMode(),
             new LLeftUnderHiveAutoOpMode(), new RRightUnderHiveAutoOpMode(), new LRightUnderHiveAutoOpMode(),
             new RClockwiseAutoOpMode(), new LClockwiseAutoOpMode(),
