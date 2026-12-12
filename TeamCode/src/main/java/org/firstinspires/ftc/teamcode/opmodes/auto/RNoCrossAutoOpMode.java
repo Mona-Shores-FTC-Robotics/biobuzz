@@ -13,8 +13,9 @@ import org.firstinspires.ftc.teamcode.opmodes.auto.generated.RNoCrossAuto;
  * With no guard there is no Endgame row. A TIP seen is fired at (one read up after about 27.5 s is still
  * feeding as AUTO ends), then the robot gathers the GARDEN and fires that load at RIGHT whenever the CELL is
  * back up, to the end of AUTO; with no TIP it ends AUTO spun up on its spot. On WAIT FOR PARTNER it never
- * parks (the drawing has no park after the GARDEN volley). To cross and fix a TIP 2, run R-NoCross FIX IT,
- * whose wait is the drawing's.
+ * parks (the drawing has no park after the GARDEN volley). To cross and fix a TIP 2 the drive team picks
+ * CROSS AND FIX IT on the {@code if no TIP 2} row and moves the wait earlier: the crossing, its volley and
+ * its park take about 7.6 s as planned, so 22 s or earlier parks, and by 24 s the volley is still out by 30 s.
  */
 @Autonomous(name = "R-NoCross " + RNoCrossAuto.SAVED, group = "Auto")
 public class RNoCrossAutoOpMode extends BuiltAuto {
