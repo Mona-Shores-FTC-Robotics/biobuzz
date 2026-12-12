@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "timestamp": "2026-12-12T16:52:41.702Z",
+  "timestamp": "2026-12-12T17:55:11.568Z",
   "startPoint": {
     "x": 55.6,
     "y": 7.7,
@@ -330,47 +330,6 @@
       }
     },
     {
-      "id": "line-mw0c4s3s-94a0vo",
-      "color": "#f28e2b",
-      "name": "to RIGHT_PARK",
-      "locked": false,
-      "waitBeforeMs": 0,
-      "waitAfterMs": 0,
-      "waitBeforeName": "",
-      "waitAfterName": "",
-      "kind": "atomic",
-      "endPoint": {
-        "x": 14.5,
-        "y": 96
-      },
-      "controlPoints": [
-        {
-          "x": 15.997166640885917,
-          "y": 48.29877451345818
-        }
-      ],
-      "heading": {
-        "type": "linear",
-        "startDeg": 61,
-        "endDeg": 0
-      }
-    },
-    {
-      "id": "link-5",
-      "name": "Link (never driven)",
-      "color": "#6b7280",
-      "kind": "atomic",
-      "endPoint": {
-        "x": 32.1,
-        "y": 16.4
-      },
-      "controlPoints": [],
-      "heading": {
-        "type": "constant",
-        "degrees": 421
-      }
-    },
-    {
       "id": "line-mwdn0a02-rnpv3",
       "color": "#f28e2b",
       "name": "to RIGHT_PARK",
@@ -397,7 +356,7 @@
       }
     },
     {
-      "id": "link-6",
+      "id": "link-5",
       "name": "Link (never driven)",
       "color": "#6b7280",
       "kind": "atomic",
@@ -438,7 +397,7 @@
       }
     },
     {
-      "id": "link-7",
+      "id": "link-6",
       "name": "Link (never driven)",
       "color": "#6b7280",
       "kind": "atomic",
@@ -479,7 +438,7 @@
       }
     },
     {
-      "id": "link-8",
+      "id": "link-7",
       "name": "Link (never driven)",
       "color": "#6b7280",
       "kind": "atomic",
@@ -582,7 +541,7 @@
       }
     },
     {
-      "id": "link-9",
+      "id": "link-8",
       "name": "Link (never driven)",
       "color": "#6b7280",
       "kind": "atomic",
@@ -655,7 +614,7 @@
       }
     },
     {
-      "id": "link-10",
+      "id": "link-9",
       "name": "Link (never driven)",
       "color": "#6b7280",
       "kind": "atomic",
@@ -725,6 +684,47 @@
             }
           ]
         }
+      }
+    },
+    {
+      "id": "link-10",
+      "name": "Link (never driven)",
+      "color": "#6b7280",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 32.1,
+        "y": 16.4
+      },
+      "controlPoints": [],
+      "heading": {
+        "type": "constant",
+        "degrees": 0
+      }
+    },
+    {
+      "id": "line-mw0c4s3s-94a0vo",
+      "color": "#f28e2b",
+      "name": "to RIGHT_PARK",
+      "locked": false,
+      "waitBeforeMs": 0,
+      "waitAfterMs": 0,
+      "waitBeforeName": "",
+      "waitAfterName": "",
+      "kind": "atomic",
+      "endPoint": {
+        "x": 14.5,
+        "y": 96
+      },
+      "controlPoints": [
+        {
+          "x": 15.997166640885917,
+          "y": 48.29877451345818
+        }
+      ],
+      "heading": {
+        "type": "linear",
+        "startDeg": 61,
+        "endDeg": 0
       }
     }
   ],
@@ -945,7 +945,7 @@
     },
     {
       "kind": "path",
-      "lineId": "line-mw0c4s3s-94a0vo"
+      "lineId": "line-mwdn0a02-rnpv3"
     },
     {
       "kind": "path",
@@ -953,7 +953,7 @@
     },
     {
       "kind": "path",
-      "lineId": "line-mwdn0a02-rnpv3"
+      "lineId": "line-mw49lw1p-d68tx4"
     },
     {
       "kind": "path",
@@ -961,19 +961,11 @@
     },
     {
       "kind": "path",
-      "lineId": "line-mw49lw1p-d68tx4"
-    },
-    {
-      "kind": "path",
-      "lineId": "link-7"
-    },
-    {
-      "kind": "path",
       "lineId": "line-rnc-wait-park-2"
     },
     {
       "kind": "path",
-      "lineId": "link-8"
+      "lineId": "link-7"
     },
     {
       "kind": "path",
@@ -985,7 +977,7 @@
     },
     {
       "kind": "path",
-      "lineId": "link-9"
+      "lineId": "link-8"
     },
     {
       "kind": "path",
@@ -993,11 +985,19 @@
     },
     {
       "kind": "path",
-      "lineId": "link-10"
+      "lineId": "link-9"
     },
     {
       "kind": "path",
       "lineId": "line-rnc-topup-park-2"
+    },
+    {
+      "kind": "path",
+      "lineId": "link-10"
+    },
+    {
+      "kind": "path",
+      "lineId": "line-mw0c4s3s-94a0vo"
     }
   ],
   "fieldPoints": [],
@@ -1188,7 +1188,7 @@
               {
                 "id": "c-mwdn0a02-rncv3",
                 "kind": "firstOf",
-                "label": "RIGHT CELL back up?",
+                "label": "RIGHT CELL back up? (fire the GARDEN load whenever it is, to the end of AUTO; never a park)",
                 "rows": [
                   {
                     "when": [
@@ -1199,17 +1199,11 @@
                         "id": "c-mw0c4s3s-bj8i6",
                         "kind": "action",
                         "name": "LaunchAllAimed"
-                      },
-                      {
-                        "id": "c-mw0c4s3s-nvtgs",
-                        "kind": "path",
-                        "lineId": "line-mw0c4s3s-94a0vo",
-                        "park": true
                       }
                     ]
                   },
                   {
-                    "afterMs": 26000,
+                    "afterMs": 30000,
                     "matchClock": true,
                     "cards": [
                       {

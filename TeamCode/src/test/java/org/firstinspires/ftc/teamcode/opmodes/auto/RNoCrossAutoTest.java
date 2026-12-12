@@ -44,6 +44,8 @@ public class RNoCrossAutoTest {
     private final Map<String, Integer> choices = new HashMap<>();
     private Pose pose;
     private double doneAt, parkedAt = -1;
+    /** The endgame guard: off as the R-NoCross OpModes run it (mentor, 12 Dec 2026). */
+    private boolean guard = true;
 
     @Before public void reset() {
         Scheduler.reset();
@@ -89,7 +91,7 @@ public class RNoCrossAutoTest {
             @Override public boolean poseReferenced() { return true; }
             @Override public void hold(Pose p) { pose = p; }
         };
-        AutoKit kit = new AutoKit(drive, registry, () -> now).trace(trace::add)
+        AutoKit kit = new AutoKit(drive, registry, () -> now).trace(trace::add).guard(guard)
                 .picks(new AutoKit.Picks() {
                     // Endgame on PARK FIRST unless a test picks TIPS FIRST, the robot's default.
                     @Override public int choice(String option) {
@@ -160,5 +162,20 @@ public class RNoCrossAutoTest {
         assertTrue("fired at RIGHT: " + launchedFrom,
                 launchedFrom.size() >= 2 && launchedFrom.get(1).y() < FieldFrame.FIELD_CENTRE_INCHES);
         parkedRightPark();
+    }
+
+    /**
+     * As the OpMode runs it, without the guard (mentor, 12 Dec 2026): TIP 2 comes, R fires at RIGHT, gathers the
+     * GARDEN, fires that load at RIGHT too and never parks.
+     */
+    @Test public void withoutTheGuardATip2IsFiredAtThenTheGardenLoadAndNothingParks() {
+        guard = false;
+        tip2 = 15;
+        run();
+        assertFalse(trace.toString(), trace.contains(CROSSING));
+        assertEquals("preloads, the FLOWER load, the GARDEN load: " + launchedFrom, 3, launchedFrom.size());
+        assertTrue("the GARDEN load at RIGHT: " + launchedFrom,
+                launchedFrom.get(2).y() < FieldFrame.FIELD_CENTRE_INCHES);
+        assertEquals("never parked: " + trace, -1, parkedAt, 0);
     }
 }

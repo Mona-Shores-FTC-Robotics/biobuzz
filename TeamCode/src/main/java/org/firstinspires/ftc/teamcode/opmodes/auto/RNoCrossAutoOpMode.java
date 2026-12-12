@@ -10,9 +10,11 @@ import org.firstinspires.ftc.teamcode.opmodes.auto.generated.RNoCrossAuto;
  * parked with its load; with no TIP 2 we would rather hold the load on the spot than park). Its wait for TIP 2
  * starts at {@link #WAIT_FOR_TIP_2_S} in place of the drawing's 20 s, still a row of the INIT menu, and it runs
  * without the endgame guard, which would end that wait at 26.3 s to park; the Driver Station says so in INIT.
- * With no guard there is no Endgame row. A TIP seen is fired at, and one read up after about 27.5 s is still
- * feeding as AUTO ends; with none the robot ends AUTO spun up on its spot, not parked. To cross and fix a
- * TIP 2, run R-NoCross FIX IT, whose wait is the drawing's.
+ * With no guard there is no Endgame row. A TIP seen is fired at (one read up after about 27.5 s is still
+ * feeding as AUTO ends), then the robot gathers the GARDEN and fires that load at RIGHT whenever the CELL is
+ * back up, to the end of AUTO; with no TIP it ends AUTO spun up on its spot. On WAIT FOR PARTNER it never
+ * parks (the drawing has no park after the GARDEN volley). To cross and fix a TIP 2, run R-NoCross FIX IT,
+ * whose wait is the drawing's.
  */
 @Autonomous(name = "R-NoCross " + RNoCrossAuto.SAVED, group = "Auto")
 public class RNoCrossAutoOpMode extends BuiltAuto {
