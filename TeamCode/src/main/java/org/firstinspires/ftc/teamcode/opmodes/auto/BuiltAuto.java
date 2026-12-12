@@ -124,6 +124,11 @@ public abstract class BuiltAuto extends RobotOpMode {
         options.preset(option, index);
     }
 
+    /** As {@link #presetOption}, for a wait's limit on the match clock ({@link InitOptions#presetSeconds}). */
+    protected final void presetSeconds(String option, double seconds) {
+        options.presetSeconds(option, seconds);
+    }
+
     /** What the Driver Station says while the guard is off: how to get it back. */
     private String guardOffNote() {
         return endgameGuard ? "practice only: no park for time. This Auto's OpMode always runs without the guard"

@@ -114,6 +114,20 @@ public final class InitOptions implements AutoKit.Picks {
         }
     }
 
+    /**
+     * Starts the MATCH_SECONDS row {@code option} at {@code value} seconds on the match clock instead of the
+     * drawing's, before the drive team touches it: an OpMode's own default for a wait. Held to the range the
+     * D-pad allows, and the D-pad changes it as any other pick. No such row, NaN, or after PLAY: nothing.
+     */
+    public void presetSeconds(String option, double value) {
+        if (locked || Double.isNaN(value)) return;
+        for (int i = 0; i < options.length; i++) {
+            if (options[i].name.equals(option) && options[i].kind == AutoOption.Kind.MATCH_SECONDS) {
+                set(i, Math.max(0, Math.min(LATEST_WAIT_S, value)));
+            }
+        }
+    }
+
     /** PLAY: the picks hold for the match. */
     public void lock() {
         locked = true;

@@ -251,4 +251,20 @@ public class InitOptionsTest {
         row.preset("Pickup", 1);
         assertEquals("after PLAY nothing changes", -1, row.choice("Pickup"));
     }
+
+    @Test
+    public void aPresetStartsAWaitAtItsSecondsAndTheDPadStillChangesIt() {
+        InitOptions row = new InitOptions(AutoOption.matchSeconds("Wait", 20, 2));
+        assertTrue("unpicked: the drawing's", Double.isNaN(row.seconds("Wait")));
+        row.presetSeconds("Wait", 27);
+        assertEquals(27, row.seconds("Wait"), 1e-9);
+        row.update(true, false, false, false);
+        assertEquals("left: a second earlier", 26, row.seconds("Wait"), 1e-9);
+        row.presetSeconds("Wait", 99);
+        assertEquals("held to the latest wait", InitOptions.LATEST_WAIT_S, row.seconds("Wait"), 1e-9);
+        row.presetSeconds("no such row", 5);
+        row.lock();
+        row.presetSeconds("Wait", 10);
+        assertEquals("after PLAY nothing changes", InitOptions.LATEST_WAIT_S, row.seconds("Wait"), 1e-9);
+    }
 }
