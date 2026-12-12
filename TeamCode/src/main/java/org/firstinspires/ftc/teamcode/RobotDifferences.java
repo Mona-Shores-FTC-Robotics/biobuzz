@@ -12,7 +12,6 @@ import org.firstinspires.ftc.teamcode.subsystems.FeederSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.FlowerStickSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.IndicatorSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.IntakeSubsystem;
-import org.firstinspires.ftc.teamcode.subsystems.LaunchSpeedTable;
 import org.firstinspires.ftc.teamcode.subsystems.LauncherSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.PrefeedSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.TurretSubsystem;
@@ -481,16 +480,6 @@ public final class RobotDifferences {
                     TeleOpConfig.batteryEveryMs = 200.0;
                     TeleOpConfig.batterySteadyReadings = 40;
                 });
-        differs(RobotIdentity.TEAM_20245,
-                "Robot offset 80 ticks/s (shared 65). At States on 12 Dec 2026 the first preload of four Autos"
-                        + " in a row fell short (three R-NoCrossPlus practice runs and the R-NoCross field run)."
-                        + " In that day's nine Auto logs the first ball of the standstill volley met the wheels"
-                        + " 5 to 34 ticks/s under target (typically 15), the same as on 11 Dec, with every launcher"
-                        + " setting unchanged, so the cause is not in the log (grip, hood or balls). 15 puts that"
-                        + " ball on target; later Auto volleys and TeleOp, about 35 over already, go to about 50"
-                        + " over (mentor, 12 Dec 2026: back to 65 once the mechanical cause is found, or if those"
-                        + " go long)",
-                () -> LaunchSpeedTable.robotOffsetTicksPerSecond = 80.0);
         // Corner wheels: both robots have them (mentor, 26 Nov 2026), so CornerWheelSubsystem.fitted is on in
         // the shared value and no robot has a line here. 19429's, mounted sideways like 20245's since
         // 1 Dec 2026, turn the shared way (left not reversed, right reversed; mentor, bench).
